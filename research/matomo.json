@@ -1,0 +1,63 @@
+{
+  "slug": "matomo",
+  "credentialSummary": "Your Matomo address and a personal auth token from Administration, Personal, Security, Auth tokens.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Matomo user with at least view access to a website"
+  ],
+  "console": {
+    "name": "Matomo",
+    "entryUrl": "https://matomo.org/faq/general/faq_114/",
+    "theme": "light",
+    "brand": "#3152a0"
+  },
+  "steps": [
+    {
+      "title": "Get the matomo address",
+      "body": "The address you open Matomo at, e.g. https://yourcompany.matomo.cloud or https://analytics.example.com.",
+      "url": "https://matomo.org/faq/general/faq_114/"
+    },
+    {
+      "title": "Get the auth token",
+      "body": "In Matomo open Administration (cog) → Personal → Security → Auth tokens → Create new token, confirm your password, and copy it."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Matomo connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Matomo straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Matomo as Connected with your account name. Ask the AI a question about your Matomo data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "Your token_auth is invalid",
+      "cause": "The token was deleted or copied incompletely.",
+      "fix": "Create a new auth token."
+    },
+    {
+      "problem": "You can't access this resource",
+      "cause": "The user has no access to that site.",
+      "fix": "Give the user view (or write) access in Administration, Websites, Manage."
+    },
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Matomo did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Matomo and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Matomo rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://matomo.org/faq/general/faq_114/"
+  ],
+  "apiBaseUrl": "https://<your-matomo>/index.php",
+  "rateLimits": "No fixed limit; large reports can be slow."
+}

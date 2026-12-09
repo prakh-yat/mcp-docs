@@ -1,0 +1,70 @@
+{
+  "slug": "odoo",
+  "credentialSummary": "Your Odoo address, database name, login email and an API key from My Profile, Account Security.",
+  "difficulty": "easy",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "Odoo 14 or later; Odoo Online needs the Custom plan for API access"
+  ],
+  "console": {
+    "name": "Odoo",
+    "entryUrl": "https://www.odoo.com/web/login",
+    "theme": "light",
+    "brand": "#714b67"
+  },
+  "steps": [
+    {
+      "title": "Get the odoo address",
+      "body": "The address you sign in to Odoo at.",
+      "url": "https://www.odoo.com/documentation/18.0/developer/reference/external_api.html"
+    },
+    {
+      "title": "Database (optional)",
+      "body": "Leave blank on Odoo Online (it matches your subdomain). For Odoo.sh or self-hosted, it is shown on the database selector (/web/database/selector) or in Settings → About (activate developer mode)."
+    },
+    {
+      "title": "Get the login email",
+      "body": "The email (login) of the Odoo user the AI acts as."
+    },
+    {
+      "title": "Get the api key",
+      "body": "In Odoo open your avatar → My Profile → Account Security → New API Key, confirm your password, name it, and copy it (it is shown once)."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Odoo connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Odoo straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Odoo as Connected with your account name. Ask the AI a question about your Odoo data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "Access Denied",
+      "cause": "Wrong database, login or API key.",
+      "fix": "Check the database on /web/database/selector and create a new API key."
+    },
+    {
+      "problem": "AccessError",
+      "cause": "The user lacks rights on that model.",
+      "fix": "Give the Odoo user the needed access rights."
+    },
+    {
+      "problem": "Invalid field",
+      "cause": "The field name is not on that model.",
+      "fix": "Ask the AI to read the model's fields first."
+    },
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Odoo did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Odoo and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    }
+  ],
+  "sources": [
+    "https://www.odoo.com/documentation/18.0/developer/reference/external_api.html"
+  ],
+  "apiBaseUrl": "https://<your-odoo>/jsonrpc"
+}

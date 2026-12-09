@@ -1,0 +1,55 @@
+{
+  "slug": "xai",
+  "credentialSummary": "A api key from your xAI (Grok) account.",
+  "difficulty": "easy",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A xAI (Grok) account that can create API credentials"
+  ],
+  "console": {
+    "name": "xAI (Grok)",
+    "entryUrl": "https://docs.grok.com/developers/quickstart",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In the Grok Console (console.x.ai) open API Keys and choose Create API Key. Leave the endpoint and model ACLs open, or pick the ones your AI may use. The key is shown only once. Stored encrypted and used only on our servers.",
+      "url": "https://docs.grok.com/developers/quickstart"
+    },
+    {
+      "title": "Management key (optional)",
+      "body": "Only for billing, usage, API keys, audit logs and collections. A team admin makes it in the Grok Console under Settings, Management Keys (console.x.ai/team/default/settings/management-keys). It is a different key from the API key."
+    },
+    {
+      "title": "Team ID (optional)",
+      "body": "Leave blank: it is read from your keys. Only set it if the management tools say they need it. It is on the Grok Console under Settings, Team."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the xAI (Grok) connector, fill in the fields and click **Connect**. Awwtomation checks the connection with xAI (Grok) straight away."
+    }
+  ],
+  "verify": "Awwtomation shows xAI (Grok) as Connected with your account name. Ask the AI a question about your xAI (Grok) data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "xAI (Grok) did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in xAI (Grok) and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "xAI (Grok) rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://docs.grok.com/developers/quickstart"
+  ]
+}

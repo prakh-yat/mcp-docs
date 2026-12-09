@@ -1,0 +1,60 @@
+{
+  "slug": "mailchimp-transactional",
+  "credentialSummary": "A Mailchimp Transactional (Mandrill) API key from Settings, SMTP & API Info.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Mailchimp Standard plan or higher with the Transactional Email add-on",
+    "A verified sending domain to send from"
+  ],
+  "console": {
+    "name": "Mailchimp Transactional",
+    "entryUrl": "https://mandrillapp.com/settings",
+    "theme": "light",
+    "brand": "#ffe01b"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In Mailchimp Transactional open Settings → SMTP & API Info → Add API Key, and copy it. Test keys send nothing.",
+      "url": "https://mailchimp.com/developer/transactional/guides/quick-start/"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Mailchimp Transactional connector, fill in the field and click **Connect**. Awwtomation checks the connection with Mailchimp Transactional straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Mailchimp Transactional as Connected with your account name. Ask the AI a question about your Mailchimp Transactional data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "Invalid_Key",
+      "cause": "The key was deleted, or it is a Mailchimp Marketing key instead of a Transactional one.",
+      "fix": "Create a key under Settings, SMTP & API Info in Mailchimp Transactional (mandrillapp.com)."
+    },
+    {
+      "problem": "PaymentRequired",
+      "cause": "The Transactional add-on is missing or out of credits.",
+      "fix": "Add Transactional or buy a block of credits in Mailchimp."
+    },
+    {
+      "problem": "Emails rejected as unsigned",
+      "cause": "The from domain is not verified.",
+      "fix": "Verify and authenticate the domain under Settings, Domains."
+    },
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Mailchimp Transactional did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Mailchimp Transactional and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    }
+  ],
+  "sources": [
+    "https://mailchimp.com/developer/transactional/guides/quick-start/"
+  ],
+  "apiBaseUrl": "https://mandrillapp.com/api/1.3",
+  "rateLimits": "Sending is limited by the hourly quota on the account; API calls are not otherwise rate-limited."
+}

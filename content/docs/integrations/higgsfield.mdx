@@ -1,0 +1,83 @@
+---
+title: "Higgsfield"
+description: "Connect Higgsfield to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "higgsfield"
+authKind: "credentials"
+category: "Other"
+providerDocsUrl: "https://docs.higgsfield.ai/docs/authentication"
+tagline: "Connect Higgsfield to make cinematic videos and images with SOUL, Kling, Seedance, Wan and more, train Soul ID characters, restyle clips, and track what you spend."
+---
+A api key id from your Higgsfield account.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Higgsfield account that can create API credentials
+
+## Get your Higgsfield credentials
+
+<Steps>
+
+<Step>
+
+### Get the api key id
+
+In the Higgsfield Console (console.higgsfield.ai) open API keys and create a key. Paste its key ID here, or the whole key_id:key_secret pair and leave the next field empty. Stored encrypted and used only on our servers.
+
+[Go to this page in Higgsfield](https://docs.higgsfield.ai/docs/authentication)
+
+</Step>
+
+<Step>
+
+### API key secret (optional)
+
+The secret shown once when the key is created, under API keys in the Higgsfield Console. Leave empty if you pasted key_id:key_secret above. If the secret is lost, create a new key.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Higgsfield connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Higgsfield straight away.
+
+</Step>
+
+</Steps>
+
+## Add Higgsfield to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Higgsfield** to open **Connect Higgsfield**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="higgsfield" />
+
+**Check and connect.** As you paste, the form checks the credential with Higgsfield and shows the account it reached, and whether the key can make changes or is read-only. **Connect Higgsfield** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Higgsfield while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Higgsfield as Connected with your account name. Ask the AI a question about your Higgsfield data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Higgsfield did not accept the key: it was revoked, expired or copied incompletely.","fix":"Create a new key in Higgsfield and reconnect."},{"problem":"403 Forbidden","cause":"The key lacks a permission or the plan does not include API access.","fix":"Check the key's permissions and the plan, then reconnect."},{"problem":"429 Too Many Requests","cause":"Higgsfield rate-limited the account.","fix":"Wait a moment and retry."}]} />
+
+## Related links
+
+- [Higgsfield API documentation](https://docs.higgsfield.ai/docs/authentication)
+- [Higgsfield credentials screen](https://docs.higgsfield.ai/docs/authentication)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

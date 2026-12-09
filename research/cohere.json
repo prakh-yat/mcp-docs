@@ -1,0 +1,47 @@
+{
+  "slug": "cohere",
+  "credentialSummary": "A api key from your Cohere account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Cohere account that can create API credentials"
+  ],
+  "console": {
+    "name": "Cohere",
+    "entryUrl": "https://docs.cohere.com/v2/docs/rate-limits",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "Sign in to the Cohere dashboard (dashboard.cohere.com) and open API keys. Copy your trial key, or create a production key for real work, and paste it here. Stored encrypted and used only on our servers.",
+      "url": "https://docs.cohere.com/v2/docs/rate-limits"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Cohere connector, fill in the field and click **Connect**. Awwtomation checks the connection with Cohere straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Cohere as Connected with your account name. Ask the AI a question about your Cohere data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Cohere did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Cohere and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Cohere rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://docs.cohere.com/v2/docs/rate-limits"
+  ]
+}

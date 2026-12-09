@@ -1,0 +1,49 @@
+{
+  "slug": "heroku",
+  "credentialSummary": "Your account API key (Account settings, API Key) or a token from heroku authorizations:create.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Heroku account with access to the apps you want to manage"
+  ],
+  "console": {
+    "name": "Heroku",
+    "entryUrl": "https://dashboard.heroku.com/account",
+    "theme": "light",
+    "brand": "#430098"
+  },
+  "steps": [
+    {
+      "title": "Get the api key or authorization token",
+      "body": "In the Heroku Dashboard open Account settings → API Key → Reveal, or run \"heroku authorizations:create -d awwtomation\" for a separate token you can revoke.",
+      "url": "https://devcenter.heroku.com/articles/platform-api-quickstart"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Heroku connector, fill in the field and click **Connect**. Awwtomation checks the connection with Heroku straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Heroku as Connected with your account name. Ask the AI a question about your Heroku data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The API key was regenerated or the authorization was revoked.",
+      "fix": "Reveal the current key or create a new authorization."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The authorization has a limited scope (identity or read).",
+      "fix": "Create one with heroku authorizations:create -s global."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Heroku rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://devcenter.heroku.com/articles/platform-api-quickstart"
+  ],
+  "apiBaseUrl": "https://api.heroku.com",
+  "rateLimits": "About 4,500 requests an hour per account."
+}

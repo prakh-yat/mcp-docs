@@ -1,0 +1,55 @@
+{
+  "slug": "anthropic",
+  "credentialSummary": "A api key from your Anthropic (Claude) account.",
+  "difficulty": "easy",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A Anthropic (Claude) account that can create API credentials"
+  ],
+  "console": {
+    "name": "Anthropic (Claude)",
+    "entryUrl": "https://platform.claude.com/docs/en/manage-claude/api-keys",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In the Claude Console open Settings, API keys (platform.claude.com/keys/api-keys) and choose Create key. It is shown only once. Stored encrypted and used only on our servers.",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-keys"
+    },
+    {
+      "title": "Admin API key (optional)",
+      "body": "Only for members, workspaces, API keys, usage and cost. An organization admin makes it in the Claude Console under Settings, Admin keys (platform.claude.com/keys/admin-keys). On Claude Enterprise, use admin.claude.com, Identity and access, API keys."
+    },
+    {
+      "title": "Workspace ID (optional)",
+      "body": "Leave blank for a normal workspace key. Only a key scoped to the whole organization needs it: copy the ID from the Claude Console under Settings, Workspaces."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Anthropic (Claude) connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Anthropic (Claude) straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Anthropic (Claude) as Connected with your account name. Ask the AI a question about your Anthropic (Claude) data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Anthropic (Claude) did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Anthropic (Claude) and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Anthropic (Claude) rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://platform.claude.com/docs/en/manage-claude/api-keys"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "assemblyai",
+  "credentialSummary": "A api key from your AssemblyAI account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A AssemblyAI account that can create API credentials"
+  ],
+  "console": {
+    "name": "AssemblyAI",
+    "entryUrl": "https://www.assemblyai.com/docs/getting-started/account-management",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In the AssemblyAI dashboard (assemblyai.com/dashboard) open Workspace, Manage, API Keys in the sidebar. Copy a key, or choose Create New API Key. A key belongs to one project. Stored encrypted and used only on our servers.",
+      "url": "https://www.assemblyai.com/docs/getting-started/account-management"
+    },
+    {
+      "title": "Region (optional)",
+      "body": "Leave on Automatic: we check where your key and transcripts are. Choose EU if your audio and transcripts must stay in the European Union."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the AssemblyAI connector, fill in the fields and click **Connect**. Awwtomation checks the connection with AssemblyAI straight away."
+    }
+  ],
+  "verify": "Awwtomation shows AssemblyAI as Connected with your account name. Ask the AI a question about your AssemblyAI data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "AssemblyAI did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in AssemblyAI and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "AssemblyAI rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://www.assemblyai.com/docs/getting-started/account-management"
+  ]
+}

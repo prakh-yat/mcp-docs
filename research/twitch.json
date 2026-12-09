@@ -1,0 +1,59 @@
+{
+  "slug": "twitch",
+  "credentialSummary": "A client id and client secret from your Twitch account.",
+  "difficulty": "easy",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A Twitch account that can create API credentials"
+  ],
+  "console": {
+    "name": "Twitch",
+    "entryUrl": "https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the client id",
+      "body": "At dev.twitch.tv/console (turn on two-factor authentication first) open Applications and click Register Your Application. Give it a name, add the OAuth Redirect URL shown here, pick a Category, set Client Type to Confidential, and click Create. Then click Manage to see the Client ID.",
+      "url": "https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/"
+    },
+    {
+      "title": "Get the client secret",
+      "body": "On the application's Manage page click New Secret and copy it straight away; Twitch shows it once. Stored encrypted and used only on our server."
+    },
+    {
+      "title": "Extension secret (optional)",
+      "body": "Only for extension developers. Lets the extension backend tools (extension configuration, extension chat and PubSub messages, extension secrets) run. In the Developer Console open Extensions, your extension, Extension Settings, and copy a secret under Extension Secrets."
+    },
+    {
+      "title": "Extension Client ID (optional)",
+      "body": "Only with an Extension secret. The extension's Client ID, used when a tool does not name the extension itself."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Twitch connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Twitch straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Twitch as Connected with your account name. Ask the AI a question about your Twitch data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Twitch did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Twitch and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Twitch rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/"
+  ]
+}

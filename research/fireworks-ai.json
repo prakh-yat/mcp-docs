@@ -1,0 +1,51 @@
+{
+  "slug": "fireworks-ai",
+  "credentialSummary": "A api key from your Fireworks AI account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Fireworks AI account that can create API credentials"
+  ],
+  "console": {
+    "name": "Fireworks AI",
+    "entryUrl": "https://docs.fireworks.ai/api-reference/introduction",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In the Fireworks dashboard open Settings, API Keys, and select Create API Key. Name it and copy it right away: it is shown only once. Stored encrypted and used only on our servers.",
+      "url": "https://docs.fireworks.ai/api-reference/introduction"
+    },
+    {
+      "title": "Account ID (optional)",
+      "body": "Leave blank and we find it from the key. Only needed if the check cannot list your accounts, or the key reaches several and you want another one. firectl whoami prints it."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Fireworks AI connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Fireworks AI straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Fireworks AI as Connected with your account name. Ask the AI a question about your Fireworks AI data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Fireworks AI did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Fireworks AI and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Fireworks AI rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://docs.fireworks.ai/api-reference/introduction"
+  ]
+}

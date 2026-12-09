@@ -1,0 +1,75 @@
+---
+title: "Telnyx"
+description: "Connect Telnyx to send SMS, manage numbers, calls and messaging profiles from your AI. Step-by-step setup for Claude, ChatGPT and other MCP clients."
+slug: "telnyx"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://developers.telnyx.com/docs/overview"
+tagline: "Connect Telnyx to send SMS, manage numbers, calls and messaging profiles from your AI."
+---
+An API key from Keys & Credentials in the Telnyx Mission Control Portal.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.telnyx.com/v2"},{"label":"Rate limits","value":"Telnyx returns 429 when a key sends too fast."}]} />
+
+## What you need
+
+- A Telnyx account (verified to Level 1 or 2 for messaging and numbers)
+
+## Get your Telnyx credentials
+
+<Steps>
+
+<Step>
+
+### Get the api key
+
+In the Telnyx Portal open Account settings → Keys & Credentials → API Keys → Create API Key, and copy it (it is shown once).
+
+[Go to this page in Telnyx](https://developers.telnyx.com/docs/overview)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Telnyx connector, fill in the field and click **Connect**. Awwtomation checks the connection with Telnyx straight away.
+
+</Step>
+
+</Steps>
+
+## Add Telnyx to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Telnyx** to open **Connect Telnyx**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="telnyx" />
+
+**Check and connect.** As you paste, the form checks the credential with Telnyx and shows the account it reached, and whether the key can make changes or is read-only. **Connect Telnyx** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Telnyx while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Telnyx as Connected with your account name. Ask the AI a question about your Telnyx data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Authentication failed","cause":"The key was deleted or copied incompletely.","fix":"Create a new API key; it is shown once."},{"problem":"403 on sending","cause":"The account needs verification or the number has no messaging profile.","fix":"Complete verification and assign the number to a messaging profile."},{"problem":"40310 Invalid destination","cause":"The number is not in E.164 format or the destination is blocked.","fix":"Use +country code numbers and check the profile's whitelisted destinations."},{"problem":"429 Too Many Requests","cause":"Telnyx rate-limited the account.","fix":"Wait a moment and retry."}]} />
+
+## Related links
+
+- [Telnyx API documentation](https://developers.telnyx.com/docs/overview)
+- [Telnyx credentials screen](https://portal.telnyx.com/#/app/api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

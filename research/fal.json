@@ -1,0 +1,47 @@
+{
+  "slug": "fal",
+  "credentialSummary": "A api key from your fal.ai account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A fal.ai account that can create API credentials"
+  ],
+  "console": {
+    "name": "fal.ai",
+    "entryUrl": "https://fal.ai/docs/documentation/model-apis/authentication/key-based",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "On fal.ai open Dashboard, Keys (fal.ai/dashboard/keys) and choose Add key. The API preset runs models and reads history and assets. Pick FULL or READONLY if your AI should also read billing and spend. Copy the whole key, both parts and the colon; it is shown only once. Stored encrypted and used only on our servers.",
+      "url": "https://fal.ai/docs/documentation/model-apis/authentication/key-based"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the fal.ai connector, fill in the field and click **Connect**. Awwtomation checks the connection with fal.ai straight away."
+    }
+  ],
+  "verify": "Awwtomation shows fal.ai as Connected with your account name. Ask the AI a question about your fal.ai data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "fal.ai did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in fal.ai and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "fal.ai rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://fal.ai/docs/documentation/model-apis/authentication/key-based"
+  ]
+}

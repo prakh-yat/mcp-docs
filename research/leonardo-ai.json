@@ -1,0 +1,47 @@
+{
+  "slug": "leonardo-ai",
+  "credentialSummary": "A api key from your Leonardo.Ai account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Leonardo.Ai account that can create API credentials"
+  ],
+  "console": {
+    "name": "Leonardo.Ai",
+    "entryUrl": "https://docs.leonardo.ai/docs/getting-started",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In the Leonardo.Ai web app open API Access in the left menu, then select Create New Key. Name it and copy it right away: it is shown only once. The key looks like a long id with dashes. Stored encrypted and used only on our servers.",
+      "url": "https://docs.leonardo.ai/docs/getting-started"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Leonardo.Ai connector, fill in the field and click **Connect**. Awwtomation checks the connection with Leonardo.Ai straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Leonardo.Ai as Connected with your account name. Ask the AI a question about your Leonardo.Ai data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Leonardo.Ai did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Leonardo.Ai and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Leonardo.Ai rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://docs.leonardo.ai/docs/getting-started"
+  ]
+}

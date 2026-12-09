@@ -1,0 +1,91 @@
+---
+title: "Pinecone"
+description: "Connect Pinecone to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "pinecone"
+authKind: "credentials"
+category: "Other"
+providerDocsUrl: "https://docs.pinecone.io/admin/projects/manage-api-keys"
+tagline: "Connect Pinecone to search and update your vector indexes, embed and rerank text, chat with your Pinecone assistants over their files, and manage backups and imports."
+---
+A api key from your Pinecone account.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Pinecone account that can create API credentials
+
+## Get your Pinecone credentials
+
+<Steps>
+
+<Step>
+
+### Get the api key
+
+In the Pinecone console, open your project, then API keys, and select + API key. Give it a name, keep the permissions on All, select Create key and copy it right away: it is shown only once. Stored encrypted and used only on our servers.
+
+[Go to this page in Pinecone](https://docs.pinecone.io/admin/projects/manage-api-keys)
+
+</Step>
+
+<Step>
+
+### Service account client id (optional)
+
+Optional, for admin tools (projects, API keys, users, service accounts, cost exports). In the Pinecone console open Settings, Access, Service accounts, create one with the organization role it needs, add it to the project, and copy its client id.
+
+</Step>
+
+<Step>
+
+### Service account client secret (optional)
+
+The client secret shown once when the service account is created or its secret is rotated.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Pinecone connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Pinecone straight away.
+
+</Step>
+
+</Steps>
+
+## Add Pinecone to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Pinecone** to open **Connect Pinecone**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="pinecone" />
+
+**Check and connect.** As you paste, the form checks the credential with Pinecone and shows the account it reached, and whether the key can make changes or is read-only. **Connect Pinecone** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Pinecone while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Pinecone as Connected with your account name. Ask the AI a question about your Pinecone data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Pinecone did not accept the key: it was revoked, expired or copied incompletely.","fix":"Create a new key in Pinecone and reconnect."},{"problem":"403 Forbidden","cause":"The key lacks a permission or the plan does not include API access.","fix":"Check the key's permissions and the plan, then reconnect."},{"problem":"429 Too Many Requests","cause":"Pinecone rate-limited the account.","fix":"Wait a moment and retry."}]} />
+
+## Related links
+
+- [Pinecone API documentation](https://docs.pinecone.io/admin/projects/manage-api-keys)
+- [Pinecone credentials screen](https://docs.pinecone.io/admin/projects/manage-api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

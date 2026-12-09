@@ -1,0 +1,83 @@
+---
+title: "Deepgram"
+description: "Connect Deepgram to transcribe recordings, turn text into natural speech, analyse text, and keep an eye on your usage, spend, keys and team."
+slug: "deepgram"
+authKind: "credentials"
+category: "Other"
+providerDocsUrl: "https://developers.deepgram.com/docs/create-additional-api-keys"
+tagline: "Connect Deepgram to transcribe recordings, turn text into natural speech, analyse text, and keep an eye on your usage, spend, keys and team."
+---
+A api key from your Deepgram account.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Deepgram account that can create API credentials
+
+## Get your Deepgram credentials
+
+<Steps>
+
+<Step>
+
+### Get the api key
+
+In the Deepgram Console open your project, then API Keys in the left menu, and select Create a New API Key. Name it, pick a role (Member is enough to transcribe and speak; Admin or Owner also manages keys, members and billing), and copy the key right away: it is shown only once. Stored encrypted and used only on our servers.
+
+[Go to this page in Deepgram](https://developers.deepgram.com/docs/create-additional-api-keys)
+
+</Step>
+
+<Step>
+
+### Data region (optional)
+
+Where Deepgram processes your audio and text. Leave Global unless your data has to stay in one region. Your key works in every region.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Deepgram connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Deepgram straight away.
+
+</Step>
+
+</Steps>
+
+## Add Deepgram to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Deepgram** to open **Connect Deepgram**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="deepgram" />
+
+**Check and connect.** As you paste, the form checks the credential with Deepgram and shows the account it reached, and whether the key can make changes or is read-only. **Connect Deepgram** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Deepgram while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Deepgram as Connected with your account name. Ask the AI a question about your Deepgram data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Deepgram did not accept the key: it was revoked, expired or copied incompletely.","fix":"Create a new key in Deepgram and reconnect."},{"problem":"403 Forbidden","cause":"The key lacks a permission or the plan does not include API access.","fix":"Check the key's permissions and the plan, then reconnect."},{"problem":"429 Too Many Requests","cause":"Deepgram rate-limited the account.","fix":"Wait a moment and retry."}]} />
+
+## Related links
+
+- [Deepgram API documentation](https://developers.deepgram.com/docs/create-additional-api-keys)
+- [Deepgram credentials screen](https://developers.deepgram.com/docs/create-additional-api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

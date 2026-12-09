@@ -1,0 +1,83 @@
+---
+title: "Personio"
+description: "Connect Personio to see people, absences, attendance, projects and recruiting from your AI. Step-by-step setup for Claude, ChatGPT and other MCP clients."
+slug: "personio"
+authKind: "credentials"
+category: "People & HR"
+providerDocsUrl: "https://developer.personio.de/docs/getting-started-with-the-personio-api"
+tagline: "Connect Personio to see people, absences, attendance, projects and recruiting from your AI."
+---
+A client ID and client secret from Settings, Integrations, API credentials in Personio, with the scopes you choose.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.personio.de/v2"},{"label":"Rate limits","value":"Personio rate-limits per credential; 429 means slow down."}]} />
+
+## What you need
+
+- A Personio admin who can create API credentials
+
+## Get your Personio credentials
+
+<Steps>
+
+<Step>
+
+### Get the client id
+
+In Personio open Settings → Integrations → API credentials → Generate new credentials. Pick the scopes (e.g. Persons, Absences, Attendances, Projects, Recruiting) and readable attributes, then copy the client ID.
+
+[Go to this page in Personio](https://developer.personio.de/docs/getting-started-with-the-personio-api)
+
+</Step>
+
+<Step>
+
+### Get the client secret
+
+Shown once next to the client ID.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Personio connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Personio straight away.
+
+</Step>
+
+</Steps>
+
+## Add Personio to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Personio** to open **Connect Personio**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="personio" />
+
+**Check and connect.** As you paste, the form checks the credential with Personio and shows the account it reached, and whether the key can make changes or is read-only. **Connect Personio** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Personio while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Personio as Connected with your account name. Ask the AI a question about your Personio data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 invalid_client","cause":"The secret was copied wrongly or the credentials were deleted.","fix":"Generate new credentials; the secret is shown once."},{"problem":"403 on a call","cause":"The credentials lack that scope or attribute.","fix":"Edit the API credentials and add the scope, then reconnect."},{"problem":"429 Too Many Requests","cause":"Personio rate-limited the account.","fix":"Wait a moment and retry."}]} />
+
+## Related links
+
+- [Personio API documentation](https://developer.personio.de/docs/getting-started-with-the-personio-api)
+- [Personio credentials screen](https://app.personio.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

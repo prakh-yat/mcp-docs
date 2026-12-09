@@ -1,0 +1,75 @@
+---
+title: "Hugging Face"
+description: "Connect Hugging Face to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "hugging-face"
+authKind: "credentials"
+category: "Other"
+providerDocsUrl: "https://huggingface.co/docs/hub/security-tokens"
+tagline: "Connect Hugging Face to search models, datasets and Spaces, read and commit repo files, query dataset rows, run models through Inference Providers, and manage your Spaces, Jobs and dedicated model deployments."
+---
+A user access token from your Hugging Face account.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Hugging Face account that can create API credentials
+
+## Get your Hugging Face credentials
+
+<Steps>
+
+<Step>
+
+### Get the user access token
+
+On huggingface.co open your profile menu, then Settings, Access Tokens, and select Create new token. Pick Write (or Fine-grained, and tick the repos and Inference Providers permission you want). Copy it right away: it is shown only once. Stored encrypted and used only on our servers.
+
+[Go to this page in Hugging Face](https://huggingface.co/docs/hub/security-tokens)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Hugging Face connector, fill in the field and click **Connect**. Awwtomation checks the connection with Hugging Face straight away.
+
+</Step>
+
+</Steps>
+
+## Add Hugging Face to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Hugging Face** to open **Connect Hugging Face**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="hugging-face" />
+
+**Check and connect.** As you paste, the form checks the credential with Hugging Face and shows the account it reached, and whether the key can make changes or is read-only. **Connect Hugging Face** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Hugging Face while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Hugging Face as Connected with your account name. Ask the AI a question about your Hugging Face data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Hugging Face did not accept the key: it was revoked, expired or copied incompletely.","fix":"Create a new key in Hugging Face and reconnect."},{"problem":"403 Forbidden","cause":"The key lacks a permission or the plan does not include API access.","fix":"Check the key's permissions and the plan, then reconnect."},{"problem":"429 Too Many Requests","cause":"Hugging Face rate-limited the account.","fix":"Wait a moment and retry."}]} />
+
+## Related links
+
+- [Hugging Face API documentation](https://huggingface.co/docs/hub/security-tokens)
+- [Hugging Face credentials screen](https://huggingface.co/docs/hub/security-tokens)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

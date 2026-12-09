@@ -1,0 +1,55 @@
+{
+  "slug": "exa",
+  "credentialSummary": "A api key from your Exa account.",
+  "difficulty": "easy",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A Exa account that can create API credentials"
+  ],
+  "console": {
+    "name": "Exa",
+    "entryUrl": "https://exa.ai/docs/get-started/quickstart",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In the Exa dashboard (dashboard.exa.ai) open API Keys in the left menu and select Create Key. Give it a name, and a budget if you want a spending cap, then copy the key. Stored encrypted and used only on our servers.",
+      "url": "https://exa.ai/docs/get-started/quickstart"
+    },
+    {
+      "title": "Team Management key (optional)",
+      "body": "Only for managing keys and reading credits and usage. Exa turns on Team Management per team: ask support@exa.ai, then paste the service key they enable here. Leave empty to search, read and build Websets."
+    },
+    {
+      "title": "Data region (optional)",
+      "body": "Leave Global unless your team has an EU key from Exa. EU sends search and page contents to api.eu.exa.ai, which serves auto and lite search only."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Exa connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Exa straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Exa as Connected with your account name. Ask the AI a question about your Exa data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Exa did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Exa and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Exa rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://exa.ai/docs/get-started/quickstart"
+  ]
+}

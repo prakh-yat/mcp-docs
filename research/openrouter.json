@@ -1,0 +1,55 @@
+{
+  "slug": "openrouter",
+  "credentialSummary": "A api key from your OpenRouter account.",
+  "difficulty": "easy",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A OpenRouter account that can create API credentials"
+  ],
+  "console": {
+    "name": "OpenRouter",
+    "entryUrl": "https://openrouter.ai/docs/api-reference/authentication",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "On openrouter.ai open Settings, then API Keys, and choose Create. It is shown only once. Stored encrypted and used only on our servers.",
+      "url": "https://openrouter.ai/docs/api-reference/authentication"
+    },
+    {
+      "title": "Management key (optional)",
+      "body": "Only for managing API keys, credits, activity, analytics, workspaces and guardrails. On openrouter.ai open Settings, then Management Keys. Read only is enough to look; changes need read/write."
+    },
+    {
+      "title": "Data region (optional)",
+      "body": "Leave on Global unless your account uses regional routing. Then model calls go to the regional host, and everything else stays on openrouter.ai."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the OpenRouter connector, fill in the fields and click **Connect**. Awwtomation checks the connection with OpenRouter straight away."
+    }
+  ],
+  "verify": "Awwtomation shows OpenRouter as Connected with your account name. Ask the AI a question about your OpenRouter data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "OpenRouter did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in OpenRouter and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "OpenRouter rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://openrouter.ai/docs/api-reference/authentication"
+  ]
+}

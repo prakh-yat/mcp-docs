@@ -1,0 +1,91 @@
+---
+title: "xAI (Grok)"
+description: "Connect xAI to ask Grok models, make images, video and speech, transcribe audio, run batches and search collections, and see your team's balance and usage."
+slug: "xai"
+authKind: "credentials"
+category: "Other"
+providerDocsUrl: "https://docs.grok.com/developers/quickstart"
+tagline: "Connect xAI to ask Grok models, make images, video and speech, transcribe audio, run batches and search collections, and see your team's balance and usage."
+---
+A api key from your xAI (Grok) account.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A xAI (Grok) account that can create API credentials
+
+## Get your xAI (Grok) credentials
+
+<Steps>
+
+<Step>
+
+### Get the api key
+
+In the Grok Console (console.x.ai) open API Keys and choose Create API Key. Leave the endpoint and model ACLs open, or pick the ones your AI may use. The key is shown only once. Stored encrypted and used only on our servers.
+
+[Go to this page in xAI (Grok)](https://docs.grok.com/developers/quickstart)
+
+</Step>
+
+<Step>
+
+### Management key (optional)
+
+Only for billing, usage, API keys, audit logs and collections. A team admin makes it in the Grok Console under Settings, Management Keys (console.x.ai/team/default/settings/management-keys). It is a different key from the API key.
+
+</Step>
+
+<Step>
+
+### Team ID (optional)
+
+Leave blank: it is read from your keys. Only set it if the management tools say they need it. It is on the Grok Console under Settings, Team.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the xAI (Grok) connector, fill in the fields and click **Connect**. Awwtomation checks the connection with xAI (Grok) straight away.
+
+</Step>
+
+</Steps>
+
+## Add xAI (Grok) to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **xAI (Grok)** to open **Connect xAI (Grok)**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="xai" />
+
+**Check and connect.** As you paste, the form checks the credential with xAI (Grok) and shows the account it reached, and whether the key can make changes or is read-only. **Connect xAI (Grok)** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in xAI (Grok) while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows xAI (Grok) as Connected with your account name. Ask the AI a question about your xAI (Grok) data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"xAI (Grok) did not accept the key: it was revoked, expired or copied incompletely.","fix":"Create a new key in xAI (Grok) and reconnect."},{"problem":"403 Forbidden","cause":"The key lacks a permission or the plan does not include API access.","fix":"Check the key's permissions and the plan, then reconnect."},{"problem":"429 Too Many Requests","cause":"xAI (Grok) rate-limited the account.","fix":"Wait a moment and retry."}]} />
+
+## Related links
+
+- [xAI (Grok) API documentation](https://docs.grok.com/developers/quickstart)
+- [xAI (Grok) credentials screen](https://docs.grok.com/developers/quickstart)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -973,6 +973,56 @@
     "platformManaged": false
   },
   {
+    "slug": "anthropic",
+    "id": "ANTHROPIC",
+    "name": "Anthropic (Claude)",
+    "displayName": "Anthropic (Claude)",
+    "toolPrefix": "anthropic",
+    "authKind": "credentials",
+    "logo": "anthropic.svg",
+    "tagline": "Connect Anthropic to ask Claude models, run message batches, files, skills and Managed Agents, and see your organization's members, keys, usage and cost.",
+    "intro": "Paste an API key from the Claude Console. Your AI can then ask Claude models, run batches, work with files and skills, and run Managed Agents. Add an Admin API key too to read members, workspaces, usage and cost.",
+    "docsUrl": "https://platform.claude.com/docs/en/manage-claude/api-keys",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "sk-ant-api03-...",
+        "help": "In the Claude Console open Settings, API keys (platform.claude.com/keys/api-keys) and choose Create key. It is shown only once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "adminKey",
+        "label": "Admin API key",
+        "type": "password",
+        "placeholder": "sk-ant-admin01-...",
+        "help": "Only for members, workspaces, API keys, usage and cost. An organization admin makes it in the Claude Console under Settings, Admin keys (platform.claude.com/keys/admin-keys). On Claude Enterprise, use admin.claude.com, Identity and access, API keys.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "workspaceId",
+        "label": "Workspace ID",
+        "type": "text",
+        "placeholder": "wrkspc_...",
+        "help": "Leave blank for a normal workspace key. Only a key scoped to the whole organization needs it: copy the ID from the Claude Console under Settings, Workspaces.",
+        "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "apify",
     "id": "APIFY",
     "name": "Apify",
@@ -1217,6 +1267,46 @@
     "platformManaged": false
   },
   {
+    "slug": "assemblyai",
+    "id": "ASSEMBLYAI",
+    "name": "AssemblyAI",
+    "displayName": "AssemblyAI",
+    "toolPrefix": "assemblyai",
+    "authKind": "credentials",
+    "logo": "assemblyai.svg",
+    "tagline": "Connect AssemblyAI to transcribe recordings, find who said what, make subtitles, ask models about your calls, and turn text into speech.",
+    "intro": "Paste an API key from the AssemblyAI dashboard. Your AI can then transcribe recordings, find who said what, make subtitles, ask models about your calls, and turn text into speech.",
+    "docsUrl": "https://www.assemblyai.com/docs/getting-started/account-management",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your AssemblyAI API key",
+        "help": "In the AssemblyAI dashboard (assemblyai.com/dashboard) open Workspace, Manage, API Keys in the sidebar. Copy a key, or choose Create New API Key. A key belongs to one project. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "region",
+        "label": "Region",
+        "type": "select",
+        "placeholder": null,
+        "help": "Leave on Automatic: we check where your key and transcripts are. Choose EU if your audio and transcripts must stay in the European Union.",
+        "required": false,
+        "value": "auto",
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "attentive",
     "id": "ATTENTIVE",
     "name": "Attentive",
@@ -1238,6 +1328,36 @@
         "type": "password",
         "placeholder": "Your Attentive API key",
         "help": "In Attentive go to ui.attentivemobile.com → Integrations → Custom apps (Manage custom apps), create a private app, and copy its API key. Sent as an Authorization: Bearer header, stored encrypted, used server-side only. The connection is locked to this key's Attentive company.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "attio",
+    "id": "ATTIO",
+    "name": "Attio",
+    "displayName": "Attio",
+    "toolPrefix": "attio",
+    "authKind": "credentials",
+    "logo": "attio.svg",
+    "tagline": "Connect Attio to search and update people, companies, deals and custom objects, and work with lists, notes, tasks, comments, meetings and webhooks.",
+    "intro": "Connect Attio with a workspace access token. The AI can then search and update people, companies, deals and custom objects, work with lists, notes, tasks, comments, meetings, files and webhooks.",
+    "docsUrl": "https://attio.com/help/reference/apps/generating-an-api-key",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "accessToken",
+        "label": "Access token",
+        "type": "password",
+        "placeholder": "Paste your Attio access token",
+        "help": "In Attio, open the menu next to your workspace name, then Workspace settings, Developers, New access token. Name it, set its scopes, and copy the token. Only workspace admins can make one.",
         "required": true,
         "value": null,
         "options": null
@@ -1732,6 +1852,76 @@
         "help": "In Bitly open Settings → API, enter your password and click Generate token, then copy it. Stored encrypted and used server-side only.",
         "required": true,
         "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "bitrix24",
+    "id": "BITRIX24",
+    "name": "Bitrix24",
+    "displayName": "Bitrix24",
+    "toolPrefix": "bitrix24",
+    "authKind": "credentials",
+    "logo": "bitrix24.png",
+    "tagline": "Connect Bitrix24 to work with CRM deals, contacts, tasks, calendars and chats from your AI.",
+    "intro": "Connect Bitrix24 with an inbound webhook URL from your portal. No developer app or redirect URL. Tick the permissions the AI should have when you create the webhook (CRM, Tasks, Calendar, Users, Drive…); it can only use those.",
+    "docsUrl": "https://apidocs.bitrix24.com/local-integrations/local-webhooks.html",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "webhookUrl",
+        "label": "Inbound webhook URL",
+        "type": "password",
+        "placeholder": "https://yourcompany.bitrix24.com/rest/1/abc123def456/",
+        "help": "In Bitrix24 open Developer resources → Other → Inbound webhook. Tick the permissions to allow (e.g. CRM, Tasks, Calendar, Users, Drive), save, and copy the webhook URL. It is a secret: stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "black-forest-labs",
+    "id": "BLACK_FOREST_LABS",
+    "name": "Black Forest Labs (FLUX)",
+    "displayName": "Black Forest Labs (FLUX)",
+    "toolPrefix": "bfl",
+    "authKind": "credentials",
+    "logo": "black-forest-labs.svg",
+    "tagline": "Connect Black Forest Labs to make and edit images with FLUX 3 and FLUX.2, make short videos, erase, extend and fix photos, run your own LoRAs, and check your credit balance.",
+    "intro": "Paste an API key from the Black Forest Labs dashboard. Your AI can then make and edit images with FLUX 3 and FLUX.2, make video, run your own LoRAs, and check your credits.",
+    "docsUrl": "https://docs.bfl.ai/account_management/organizations_projects",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "bfl_...",
+        "help": "In the BFL dashboard (dashboard.bfl.ai) open your project, then API, Keys in the sidebar, and choose Add Key. Copy it right away: it is shown only once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "region",
+        "label": "Region",
+        "type": "select",
+        "placeholder": null,
+        "help": "Leave on Global. Choose EU only or US only if your images must be processed inside that region. The same key works for all three.",
+        "required": false,
+        "value": "global",
         "options": null
       }
     ],
@@ -2964,6 +3154,36 @@
     "platformManaged": false
   },
   {
+    "slug": "cohere",
+    "id": "COHERE",
+    "name": "Cohere",
+    "displayName": "Cohere",
+    "toolPrefix": "cohere",
+    "authKind": "credentials",
+    "logo": "cohere.svg",
+    "tagline": "Connect Cohere to chat with Command models, embed and rerank text, read document images, transcribe audio, and run batch and embed jobs over your datasets.",
+    "intro": "Connect Cohere with an API key. Your AI can then use Cohere models to chat, embed and rerank text, read document images and transcribe audio, and run batch and embed jobs over your datasets.",
+    "docsUrl": "https://docs.cohere.com/v2/docs/rate-limits",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Cohere API key",
+        "help": "Sign in to the Cohere dashboard (dashboard.cohere.com) and open API keys. Copy your trial key, or create a production key for real work, and paste it here. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "confluence",
     "id": "CONFLUENCE",
     "name": "Confluence",
@@ -3151,6 +3371,46 @@
         "type": "password",
         "placeholder": "12|AbCdEfGh...",
         "help": "Coolify shows it once, when you create it. Copy all of it, including the number and | at the start. Stored encrypted.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "copper",
+    "id": "COPPER",
+    "name": "Copper",
+    "displayName": "Copper",
+    "toolPrefix": "copper",
+    "authKind": "credentials",
+    "logo": "copper.png",
+    "tagline": "Connect Copper CRM to manage leads, people, companies, opportunities, projects and tasks from your AI.",
+    "intro": "Connect Copper with an API key and the email of the Copper user who created it. No developer app or redirect URL. It covers leads, people, companies, opportunities, projects, tasks, activities, pipelines and custom fields. API keys need a Copper admin.",
+    "docsUrl": "https://developer.copper.com/introduction/authentication.html",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "32-character key",
+        "help": "In Copper open Settings → Integrations → API Keys → Generate API Key (admins only), and copy it. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "email",
+        "label": "Copper user email",
+        "type": "text",
+        "placeholder": "you@company.com",
+        "help": "The email address of the Copper user who generated the key.",
         "required": true,
         "value": null,
         "options": null
@@ -3397,6 +3657,76 @@
       "family": "deel",
       "vendor": "Deel"
     }
+  },
+  {
+    "slug": "deepgram",
+    "id": "DEEPGRAM",
+    "name": "Deepgram",
+    "displayName": "Deepgram",
+    "toolPrefix": "deepgram",
+    "authKind": "credentials",
+    "logo": "deepgram.svg",
+    "tagline": "Connect Deepgram to transcribe recordings, turn text into natural speech, analyse text, and keep an eye on your usage, spend, keys and team.",
+    "intro": "Paste an API key from your Deepgram project. Your AI can then transcribe recordings, make speech, analyse text, and read your usage, requests and balances.",
+    "docsUrl": "https://developers.deepgram.com/docs/create-additional-api-keys",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Deepgram API key",
+        "help": "In the Deepgram Console open your project, then API Keys in the left menu, and select Create a New API Key. Name it, pick a role (Member is enough to transcribe and speak; Admin or Owner also manages keys, members and billing), and copy the key right away: it is shown only once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "region",
+        "label": "Data region",
+        "type": "select",
+        "placeholder": null,
+        "help": "Where Deepgram processes your audio and text. Leave Global unless your data has to stay in one region. Your key works in every region.",
+        "required": false,
+        "value": "global",
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "deepseek",
+    "id": "DEEPSEEK",
+    "name": "DeepSeek",
+    "displayName": "DeepSeek",
+    "toolPrefix": "deepseek",
+    "authKind": "credentials",
+    "logo": "deepseek.svg",
+    "tagline": "Connect DeepSeek to chat with DeepSeek models, complete code, read documents and scans, search and fetch the web, transcribe speech, and check your balance.",
+    "intro": "Connect DeepSeek with an API key. Your AI can then use DeepSeek models for chat, code completion and documents, search the web, read pages, run OCR, turn speech into text, and check your balance.",
+    "docsUrl": "https://api-docs.deepseek.com/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your DeepSeek API key",
+        "help": "On the DeepSeek Platform (platform.deepseek.com) open API keys, choose Create new API key, give it a name and copy it right away. It is shown only once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
   },
   {
     "slug": "deputy",
@@ -3834,6 +4164,36 @@
     "platformManaged": false
   },
   {
+    "slug": "dub",
+    "id": "DUB",
+    "name": "Dub",
+    "displayName": "Dub",
+    "toolPrefix": "dub",
+    "authKind": "credentials",
+    "logo": "dub.svg",
+    "tagline": "Connect Dub to make branded short links and QR codes, read click, lead and sale analytics, and run your partner program.",
+    "intro": "Paste an API key from your Dub workspace. Your AI can then make and manage short links, read click and conversion analytics, make QR codes, and run your partner program.",
+    "docsUrl": "https://dub.co/docs/api-reference/authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "dub_...",
+        "help": "In Dub (app.dub.co) open your workspace, then Settings, API Keys, and select Create. Choose All permissions (or Read only for a read-only connection), create it and copy the key, which starts with dub_. It is shown once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "ebay",
     "id": "EBAY",
     "name": "eBay",
@@ -4206,6 +4566,56 @@
     }
   },
   {
+    "slug": "exa",
+    "id": "EXA",
+    "name": "Exa",
+    "displayName": "Exa",
+    "toolPrefix": "exa",
+    "authKind": "credentials",
+    "logo": "exa.svg",
+    "tagline": "Connect Exa to search the web, read pages, get cited answers, run deep research, and build enriched lists of companies and people.",
+    "intro": "Paste an API key from your Exa dashboard. Your AI can then search the web, read pages, get cited answers, run deep research, and build and read Websets.",
+    "docsUrl": "https://exa.ai/docs/get-started/quickstart",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Exa API key",
+        "help": "In the Exa dashboard (dashboard.exa.ai) open API Keys in the left menu and select Create Key. Give it a name, and a budget if you want a spending cap, then copy the key. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "serviceKey",
+        "label": "Team Management key",
+        "type": "password",
+        "placeholder": "Optional: your team's service key",
+        "help": "Only for managing keys and reading credits and usage. Exa turns on Team Management per team: ask support@exa.ai, then paste the service key they enable here. Leave empty to search, read and build Websets.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "region",
+        "label": "Data region",
+        "type": "select",
+        "placeholder": null,
+        "help": "Leave Global unless your team has an EU key from Exa. EU sends search and page contents to api.eu.exa.ai, which serves auto and lite search only.",
+        "required": false,
+        "value": "global",
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "expensify",
     "id": "EXPENSIFY",
     "name": "Expensify",
@@ -4342,6 +4752,36 @@
     }
   },
   {
+    "slug": "fal",
+    "id": "FAL",
+    "name": "fal.ai",
+    "displayName": "fal.ai",
+    "toolPrefix": "fal",
+    "authKind": "credentials",
+    "logo": "fal.svg",
+    "tagline": "Connect fal.ai to find image, video, audio and speech models, check their prices, run them and collect the results, and see your spend, past requests and saved assets.",
+    "intro": "Paste an API key from fal.ai. Your AI can then find models, check prices, make images, video, audio and speech, collect the results, and keep them in your Assets library.",
+    "docsUrl": "https://fal.ai/docs/documentation/model-apis/authentication/key-based",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "key_id:key_secret",
+        "help": "On fal.ai open Dashboard, Keys (fal.ai/dashboard/keys) and choose Add key. The API preset runs models and reads history and assets. Pick FULL or READONLY if your AI should also read billing and spend. Copy the whole key, both parts and the colon; it is shown only once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "fera",
     "id": "FERA",
     "name": "Fera",
@@ -4468,6 +4908,46 @@
         "placeholder": "Paste your Fireflies API key",
         "help": "In Fireflies, open Integrations, choose Fireflies API, and copy the API key shown there. Stored encrypted and used server side only. The key inherits your Fireflies permissions and plan, and stays valid until you regenerate it. Free plans allow 50 requests a day and Pro 500 a day, so a Business plan is best for heavy use.",
         "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "fireworks-ai",
+    "id": "FIREWORKS_AI",
+    "name": "Fireworks AI",
+    "displayName": "Fireworks AI",
+    "toolPrefix": "fireworks",
+    "authKind": "credentials",
+    "logo": "fireworks-ai.svg",
+    "tagline": "Connect Fireworks AI to run open models for chat, embeddings and rerank, and manage your models, dedicated deployments, LoRA adapters, training jobs and costs.",
+    "intro": "Paste an API key from your Fireworks AI account. Your AI can then run open models for chat, embeddings and rerank, and manage your models, deployments, LoRA adapters, training jobs, users, keys and costs.",
+    "docsUrl": "https://docs.fireworks.ai/api-reference/introduction",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Fireworks AI API key",
+        "help": "In the Fireworks dashboard open Settings, API Keys, and select Create API Key. Name it and copy it right away: it is shown only once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "accountId",
+        "label": "Account ID",
+        "type": "text",
+        "placeholder": "my-account",
+        "help": "Leave blank and we find it from the key. Only needed if the check cannot list your accounts, or the key reaches several and you want another one. firectl whoami prints it.",
+        "required": false,
         "value": null,
         "options": null
       }
@@ -6365,6 +6845,36 @@
     "platformManaged": false
   },
   {
+    "slug": "groq",
+    "id": "GROQ",
+    "name": "Groq",
+    "displayName": "Groq",
+    "toolPrefix": "groq",
+    "authKind": "credentials",
+    "logo": "groq.svg",
+    "tagline": "Connect Groq to run fast open models for chat, transcription, translation and speech, and to manage your batch jobs and files.",
+    "intro": "Connect Groq with an API key. Your AI can then run fast open models on Groq for chat, transcription, translation and speech, and manage your files and batch jobs.",
+    "docsUrl": "https://console.groq.com/docs/quickstart",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Groq API key",
+        "help": "In the GroqCloud console (console.groq.com), pick the project at the top, open API Keys and click Create API Key. Copy it right away, it is shown only once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "gumroad",
     "id": "GUMROAD",
     "name": "Gumroad",
@@ -6694,6 +7204,36 @@
     "platformManaged": false
   },
   {
+    "slug": "heroku",
+    "id": "HEROKU",
+    "name": "Heroku",
+    "displayName": "Heroku",
+    "toolPrefix": "heroku",
+    "authKind": "credentials",
+    "logo": "heroku.svg",
+    "tagline": "Connect Heroku to see and manage apps, dynos, releases, add-ons and config from your AI.",
+    "intro": "Connect Heroku with an API key or a long-lived authorization token. No developer app or redirect URL. It covers apps, dynos and scaling, releases, builds, config vars, add-ons, domains, pipelines, teams and log sessions.",
+    "docsUrl": "https://devcenter.heroku.com/articles/platform-api-quickstart",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key or authorization token",
+        "type": "password",
+        "placeholder": "HRKU-…",
+        "help": "In the Heroku Dashboard open Account settings → API Key → Reveal, or run \"heroku authorizations:create -d awwtomation\" for a separate token you can revoke. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "heygen",
     "id": "HEYGEN",
     "name": "HeyGen",
@@ -6716,6 +7256,46 @@
         "placeholder": "Paste your HeyGen API key",
         "help": "HeyGen dashboard → Settings → API (or Space Settings → API Token). Sent as the X-Api-Key header. Stored encrypted; used server-side only. The connection is locked to this key's account.",
         "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "higgsfield",
+    "id": "HIGGSFIELD",
+    "name": "Higgsfield",
+    "displayName": "Higgsfield",
+    "toolPrefix": "higgsfield",
+    "authKind": "credentials",
+    "logo": "higgsfield.png",
+    "tagline": "Connect Higgsfield to make cinematic videos and images with SOUL, Kling, Seedance, Wan and more, train Soul ID characters, restyle clips, and track what you spend.",
+    "intro": "Paste an API key from the Higgsfield Console. Your AI can then make images and cinematic video with SOUL, Kling, Seedance, Wan and more, train Soul ID characters, and check your usage.",
+    "docsUrl": "https://docs.higgsfield.ai/docs/authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key ID",
+        "type": "password",
+        "placeholder": "Key ID, or key_id:key_secret",
+        "help": "In the Higgsfield Console (console.higgsfield.ai) open API keys and create a key. Paste its key ID here, or the whole key_id:key_secret pair and leave the next field empty. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "apiSecret",
+        "label": "API key secret",
+        "type": "password",
+        "placeholder": "Key secret",
+        "help": "The secret shown once when the key is created, under API keys in the Higgsfield Console. Leave empty if you pasted key_id:key_secret above. If the secret is lost, create a new key.",
+        "required": false,
         "value": null,
         "options": null
       }
@@ -6891,6 +7471,36 @@
     }
   },
   {
+    "slug": "hugging-face",
+    "id": "HUGGING_FACE",
+    "name": "Hugging Face",
+    "displayName": "Hugging Face",
+    "toolPrefix": "huggingface",
+    "authKind": "credentials",
+    "logo": "hugging-face.svg",
+    "tagline": "Connect Hugging Face to search models, datasets and Spaces, read and commit repo files, query dataset rows, run models through Inference Providers, and manage your Spaces, Jobs and dedicated model deployments.",
+    "intro": "Paste a Hugging Face User Access Token. Your AI can then search models, datasets and Spaces, read and commit repo files, read dataset rows, run models through Inference Providers, and manage your Spaces, Jobs and Inference Endpoints.",
+    "docsUrl": "https://huggingface.co/docs/hub/security-tokens",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "token",
+        "label": "User Access Token",
+        "type": "password",
+        "placeholder": "hf_...",
+        "help": "On huggingface.co open your profile menu, then Settings, Access Tokens, and select Create new token. Pick Write (or Fine-grained, and tick the repos and Inference Providers permission you want). Copy it right away: it is shown only once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "humanitix",
     "id": "HUMANITIX",
     "name": "Humanitix",
@@ -6942,6 +7552,36 @@
         "type": "password",
         "placeholder": "Paste your Hunter API key",
         "help": "Hunter dashboard (hunter.io) → sign in → account menu → API → copy your API key. Stored encrypted; used server-side only (sent as the api_key parameter). The connection is locked to this key's account.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "ideogram",
+    "id": "IDEOGRAM",
+    "name": "Ideogram",
+    "displayName": "Ideogram",
+    "toolPrefix": "ideogram",
+    "authKind": "credentials",
+    "logo": "ideogram.svg",
+    "tagline": "Connect Ideogram to make and edit images with clear text in them, remove or replace backgrounds, upscale, make SVGs and short videos, resize ads, and check your Ideogram spend.",
+    "intro": "Connect Ideogram with an API key. Your AI can then make and edit images with clear text in them, remove or replace backgrounds, upscale, make SVGs and short videos, resize ads, and check your Ideogram spend.",
+    "docsUrl": "https://developer.ideogram.ai/v2/ideogram-api/authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Ideogram API key",
+        "help": "In the Ideogram app open your avatar, then Settings, API (or go to ideogram.ai/platform). Choose Create key, name it, and copy it right away: it is shown only once. Add credits under Wallet & Billing first, or calls will be refused. Stored encrypted and used only on our servers.",
         "required": true,
         "value": null,
         "options": null
@@ -7003,6 +7643,46 @@
       "singular": "account",
       "plural": "accounts"
     }
+  },
+  {
+    "slug": "insightly",
+    "id": "INSIGHTLY",
+    "name": "Insightly",
+    "displayName": "Insightly",
+    "toolPrefix": "insightly",
+    "authKind": "credentials",
+    "logo": "insightly.svg",
+    "tagline": "Connect Insightly to manage contacts, organizations, leads, opportunities, projects and tasks from your AI.",
+    "intro": "Connect Insightly with your API key and API URL, both shown on one page in Insightly. No developer app or redirect URL. It covers contacts, organisations, leads, opportunities, projects, tasks, events, notes, products, quotes and custom objects.",
+    "docsUrl": "https://api.insightly.com/v3.1/Help",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "00000000-0000-0000-0000-000000000000",
+        "help": "In Insightly click your profile picture → User Settings → API, and copy the API key. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "apiUrl",
+        "label": "API URL",
+        "type": "text",
+        "placeholder": "https://api.na1.insightly.com/v3.1",
+        "help": "Shown under the key on the same page. It names your account’s region (na1, eu1, au1…). Leave blank for na1.",
+        "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
   },
   {
     "slug": "instagram",
@@ -7120,6 +7800,46 @@
         "type": "text",
         "placeholder": "us",
         "help": "Where your Intercom workspace is hosted: us (default, api.intercom.io), eu (api.eu.intercom.io), or au (api.au.intercom.io). Tokens only work against their own region's host.",
+        "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "invoice-ninja",
+    "id": "INVOICE_NINJA",
+    "name": "Invoice Ninja",
+    "displayName": "Invoice Ninja",
+    "toolPrefix": "invoiceninja",
+    "authKind": "credentials",
+    "logo": "invoice-ninja.png",
+    "tagline": "Connect Invoice Ninja to manage clients, invoices, quotes, payments and expenses from your AI.",
+    "intro": "Connect Invoice Ninja with an API token. Works with the hosted service (invoicing.co) and self-hosted installs. It covers clients, invoices, quotes, credits, recurring invoices, payments, expenses, products, tasks, projects and reports.",
+    "docsUrl": "https://invoiceninja.github.io/en/api-tokens",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiToken",
+        "label": "API token",
+        "type": "password",
+        "placeholder": "Your API token",
+        "help": "In Invoice Ninja open Settings → Account Management → API Tokens → New Token, and copy it. The hosted service needs the Pro or Enterprise plan for API access. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "url",
+        "label": "Invoice Ninja address",
+        "type": "text",
+        "placeholder": "https://invoicing.co",
+        "help": "Leave blank for the hosted service. For a self-hosted install, enter its address, e.g. https://invoices.example.com.",
         "required": false,
         "value": null,
         "options": null
@@ -7647,6 +8367,66 @@
     "platformManaged": false
   },
   {
+    "slug": "kling-ai",
+    "id": "KLING_AI",
+    "name": "Kling AI",
+    "displayName": "Kling AI",
+    "toolPrefix": "kling",
+    "authKind": "credentials",
+    "logo": "kling-ai.svg",
+    "tagline": "Connect Kling AI to make videos and images with Kling 4.0 and earlier models, add effects, lip-sync, voices and sound, try clothes on a model, and keep an eye on your resource packs.",
+    "intro": "Paste an API key from the Kling AI developer console. Your AI can then make videos and images with Kling 4.0 and earlier models, add effects, lip-sync and sound, run virtual try-on, and check your resource packs.",
+    "docsUrl": "https://kling.ai/document-api/api/get-started/authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Kling AI API key",
+        "help": "In the Kling AI console (kling.ai/dev) open Developer Platform, then API Keys, and choose + Create a new API Key. Copy it right away: it is shown only once. Have only an older Access Key and Secret Key? Leave this empty and fill them in under More options. Stored encrypted and used only on our servers.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "accessKey",
+        "label": "Access Key (older keys)",
+        "type": "password",
+        "placeholder": null,
+        "help": "Only if you use the older Access Key and Secret Key pair from the Kling AI console instead of an API key. With this pair only the tools that pick the model with model_name work; Kling 4.0 and the other model-version tools need an API key.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "secretKey",
+        "label": "Secret Key (older keys)",
+        "type": "password",
+        "placeholder": null,
+        "help": "The Secret Key shown with the Access Key above. It signs a short-lived token for each request and is never sent itself.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "region",
+        "label": "Region",
+        "type": "select",
+        "placeholder": null,
+        "help": "Leave on Detect. Keys made on klingai.com use the global host; keys made on the China platform use the Beijing host. Detect tries both.",
+        "required": false,
+        "value": "auto",
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "kogan",
     "id": "KOGAN",
     "name": "Kogan",
@@ -7748,6 +8528,86 @@
         "type": "text",
         "placeholder": "acme",
         "help": "The first part of your Kustomer address, as in acme.kustomerapp.com. We usually find it for you. Public help center tools use it.",
+        "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "langfuse",
+    "id": "LANGFUSE",
+    "name": "Langfuse",
+    "displayName": "Langfuse",
+    "toolPrefix": "langfuse",
+    "authKind": "credentials",
+    "logo": "langfuse.svg",
+    "tagline": "Connect Langfuse to read your AI app traces, cost and latency, manage and deploy prompts, score answers, and run datasets and experiments to see which changes make your agents better.",
+    "intro": "Paste a public and secret key pair from your Langfuse project. Your AI can then read traces, cost and latency, manage and deploy prompts, score outputs, and run datasets and experiments.",
+    "docsUrl": "https://langfuse.com/docs/api-and-data-platform/features/public-api",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "publicKey",
+        "label": "Public key",
+        "type": "text",
+        "placeholder": "pk-lf-...",
+        "help": "In Langfuse open your project, then Settings > API Keys > Create new API keys. Keep Full access, select Create API key, and copy the public key (pk-lf-...).",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "secretKey",
+        "label": "Secret key",
+        "type": "password",
+        "placeholder": "sk-lf-...",
+        "help": "The secret key (sk-lf-...) from the same dialog. Langfuse shows it only once, so make a new pair if you closed it. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "region",
+        "label": "Region",
+        "type": "select",
+        "placeholder": null,
+        "help": "The Langfuse Cloud region your project is in, as in the address you open it at. If the keys do not work in the region chosen, the other cloud regions are tried.",
+        "required": false,
+        "value": "eu",
+        "options": null
+      },
+      {
+        "key": "baseUrl",
+        "label": "Self-hosted address",
+        "type": "text",
+        "placeholder": "https://langfuse.yourcompany.com",
+        "help": "Only for a self-hosted Langfuse: the public https address you open it at. Leave empty for Langfuse Cloud.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "orgPublicKey",
+        "label": "Organization public key",
+        "type": "text",
+        "placeholder": "Optional: pk-lf-...",
+        "help": "Only to manage projects, members, API keys and SCIM. Create one in Langfuse under Organization Settings > API Keys > Create new API keys. Leave empty for traces, prompts and datasets.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "orgSecretKey",
+        "label": "Organization secret key",
+        "type": "password",
+        "placeholder": "Optional: sk-lf-...",
+        "help": "The secret key of the same organization key pair.",
         "required": false,
         "value": null,
         "options": null
@@ -7881,6 +8741,36 @@
       "singular": "store",
       "plural": "stores"
     }
+  },
+  {
+    "slug": "leonardo-ai",
+    "id": "LEONARDO_AI",
+    "name": "Leonardo.Ai",
+    "displayName": "Leonardo.Ai",
+    "toolPrefix": "leonardo",
+    "authKind": "credentials",
+    "logo": "leonardo-ai.webp",
+    "tagline": "Connect Leonardo.Ai to make images, video and 3D with current models, upscale and clean up images, improve prompts, run Blueprints and train your own styles.",
+    "intro": "Paste a Leonardo.Ai production API key. Your AI can then make images, video and 3D with Leonardo's models, upscale and clean up images, improve prompts, run Blueprints, and manage your uploads, datasets and trained models.",
+    "docsUrl": "https://docs.leonardo.ai/docs/getting-started",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Leonardo.Ai API key",
+        "help": "In the Leonardo.Ai web app open API Access in the left menu, then select Create New Key. Name it and copy it right away: it is shown only once. The key looks like a long id with dashes. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
   },
   {
     "slug": "lever",
@@ -8345,6 +9235,46 @@
     "platformManaged": false
   },
   {
+    "slug": "luma-ai",
+    "id": "LUMA_AI",
+    "name": "Luma AI (Dream Machine)",
+    "displayName": "Luma AI (Dream Machine)",
+    "toolPrefix": "lumaai",
+    "authKind": "credentials",
+    "logo": "luma-ai.svg",
+    "tagline": "Connect Luma AI to make and edit images with Uni-1, make, extend and reframe video with Ray 3.2, brief Luma's creative agent, upload reference files, and check your credits.",
+    "intro": "Paste a Luma API key. Your AI can then make and edit images with Uni-1, make, edit, extend and reframe video with Ray 3.2, brief Luma's creative agent, and check your credits. An older Dream Machine key works too.",
+    "docsUrl": "https://docs.lumalabs.ai/guides/quickstart/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "luma-api-...",
+        "help": "In Luma, open Settings, then Developer (app.lumalabs.ai/settings/developer), or the developer dashboard at platform.lumalabs.ai, and choose Create API key. Copy it right away: it is shown only once. An older Dream Machine key from lumalabs.ai/dream-machine/api/keys also works, for the Dream Machine tools. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "adminKey",
+        "label": "Admin read key (optional)",
+        "type": "password",
+        "placeholder": null,
+        "help": "Enterprise accounts only, for team usage reports. In Developer settings an account owner chooses New Read key. It can read usage and nothing else. Leave empty if you do not need it.",
+        "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "lusha",
     "id": "LUSHA",
     "name": "Lusha",
@@ -8455,6 +9385,36 @@
     "platformManaged": false
   },
   {
+    "slug": "mailchimp-transactional",
+    "id": "MAILCHIMP_TRANSACTIONAL",
+    "name": "Mailchimp Transactional",
+    "displayName": "Mailchimp Transactional",
+    "toolPrefix": "mandrill",
+    "authKind": "credentials",
+    "logo": "mailchimp-transactional.png",
+    "tagline": "Connect Mailchimp Transactional (Mandrill) to send email, manage templates and see delivery stats from your AI.",
+    "intro": "Connect Mailchimp Transactional (Mandrill) with an API key. No developer app or redirect URL. It covers sending email, templates, sending domains, message search and delivery stats, webhooks, rejects and subaccounts. Transactional email needs a Mailchimp Standard plan or higher with the Transactional add-on.",
+    "docsUrl": "https://mailchimp.com/developer/transactional/guides/quick-start/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "md-…",
+        "help": "In Mailchimp Transactional open Settings → SMTP & API Info → Add API Key, and copy it. Test keys send nothing. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "mailer-lite",
     "id": "MAILERLITE",
     "name": "MailerLite",
@@ -8525,6 +9485,46 @@
     "platformManaged": false
   },
   {
+    "slug": "mailjet",
+    "id": "MAILJET",
+    "name": "Mailjet",
+    "displayName": "Mailjet",
+    "toolPrefix": "mailjet",
+    "authKind": "credentials",
+    "logo": "mailjet.png",
+    "tagline": "Connect Mailjet to send email, manage contacts and lists, and read campaign stats from your AI.",
+    "intro": "Connect Mailjet with an API key and secret key. No developer app or redirect URL. It covers sending email, contacts and lists, campaigns, templates, senders and domains, and delivery statistics.",
+    "docsUrl": "https://dev.mailjet.com/email/guides/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "text",
+        "placeholder": "32-character key",
+        "help": "In Mailjet open Account settings → REST API → API key management (primary and sub-account), and copy the API key.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "secretKey",
+        "label": "Secret key",
+        "type": "password",
+        "placeholder": "32-character secret",
+        "help": "Shown next to the API key (click Show). Regenerating it disconnects this connection. Both are stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "manychat",
     "id": "MANYCHAT",
     "name": "Manychat",
@@ -8546,6 +9546,46 @@
         "type": "password",
         "placeholder": "Paste your Manychat API key",
         "help": "In Manychat open Settings → API and generate or copy the API key. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "matomo",
+    "id": "MATOMO",
+    "name": "Matomo",
+    "displayName": "Matomo",
+    "toolPrefix": "matomo",
+    "authKind": "credentials",
+    "logo": "matomo.png",
+    "tagline": "Connect Matomo to report on visits, goals, ecommerce and campaigns and manage sites from your AI.",
+    "intro": "Connect Matomo (Cloud or self-hosted) with its address and a personal auth token. No developer app or redirect URL. The token has your Matomo user’s access: view access reads reports, write or admin access also manages goals, sites and users.",
+    "docsUrl": "https://matomo.org/faq/general/faq_114/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "url",
+        "label": "Matomo address",
+        "type": "text",
+        "placeholder": "https://yourcompany.matomo.cloud",
+        "help": "The address you open Matomo at, e.g. https://yourcompany.matomo.cloud or https://analytics.example.com.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "token",
+        "label": "Auth token",
+        "type": "password",
+        "placeholder": "32-character token",
+        "help": "In Matomo open Administration (cog) → Personal → Security → Auth tokens → Create new token, confirm your password, and copy it. Stored encrypted and used server-side only.",
         "required": true,
         "value": null,
         "options": null
@@ -9456,6 +10496,46 @@
     "platformManaged": false
   },
   {
+    "slug": "mistral",
+    "id": "MISTRAL",
+    "name": "Mistral AI",
+    "displayName": "Mistral AI",
+    "toolPrefix": "mistral",
+    "authKind": "credentials",
+    "logo": "mistral.svg",
+    "tagline": "Connect Mistral AI to chat with Mistral models, read documents with OCR, transcribe audio, embed text, and manage files, batch jobs, agents, conversations and document libraries.",
+    "intro": "Connect Mistral AI with an API key. Your AI can then use Mistral models for chat, embeddings, OCR, transcription and speech, and work with your files, batch jobs, agents, conversations and document libraries.",
+    "docsUrl": "https://docs.mistral.ai/admin/identity-access/api-keys",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Mistral API key",
+        "help": "In Mistral Studio (console.mistral.ai) open API keys and create a key for the Workspace your AI should use. Copy it right away, it is shown only once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "adminKey",
+        "label": "Admin key",
+        "type": "password",
+        "placeholder": "Paste an admin-scoped key",
+        "help": "Only for the admin tools: users, workspaces, spending limits, audit logs and API keys. An Organization Admin creates it in the Mistral Admin panel. Leave blank otherwise.",
+        "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "mixpanel",
     "id": "MIXPANEL",
     "name": "Mixpanel",
@@ -10041,6 +11121,66 @@
     "platformManaged": false
   },
   {
+    "slug": "odoo",
+    "id": "ODOO",
+    "name": "Odoo",
+    "displayName": "Odoo",
+    "toolPrefix": "odoo",
+    "authKind": "credentials",
+    "logo": "odoo.svg",
+    "tagline": "Connect Odoo to search, read and update any record (contacts, sales, invoices, stock, CRM) from your AI.",
+    "intro": "Connect Odoo (Odoo Online, Odoo.sh or self-hosted) with your address, database, login email and an API key. No developer app or redirect URL. The connection works on every installed app, contacts, CRM, sales, invoicing, inventory, purchase, projects, with the access rights of that Odoo user. Odoo Online needs a Custom plan for API access.",
+    "docsUrl": "https://www.odoo.com/documentation/18.0/developer/reference/external_api.html",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "url",
+        "label": "Odoo address",
+        "type": "text",
+        "placeholder": "https://yourcompany.odoo.com",
+        "help": "The address you sign in to Odoo at.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "db",
+        "label": "Database",
+        "type": "text",
+        "placeholder": "yourcompany",
+        "help": "Leave blank on Odoo Online (it matches your subdomain). For Odoo.sh or self-hosted, it is shown on the database selector (/web/database/selector) or in Settings → About (activate developer mode).",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "login",
+        "label": "Login email",
+        "type": "text",
+        "placeholder": "you@company.com",
+        "help": "The email (login) of the Odoo user the AI acts as.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "40-character key",
+        "help": "In Odoo open your avatar → My Profile → Account Security → New API Key, confirm your password, name it, and copy it (it is shown once). Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "okendo",
     "id": "OKENDO",
     "name": "Okendo",
@@ -10062,6 +11202,46 @@
         "type": "text",
         "placeholder": "e.g. 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
         "help": "Okendo app → Settings → Integrations → Credentials → Okendo User ID (also shown as your subscriber ID). This is a public storefront identifier (not a secret); it scopes the MCP to your store.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "okta",
+    "id": "OKTA",
+    "name": "Okta",
+    "displayName": "Okta",
+    "toolPrefix": "okta",
+    "authKind": "credentials",
+    "logo": "okta.svg",
+    "tagline": "Connect Okta to manage users, groups, apps and policies and review sign-in logs from your AI.",
+    "intro": "Connect Okta with your Okta domain and an API token created by an admin. No developer app or redirect URL. The token has the same permissions as the admin who created it: a read-only admin keeps the connection to reading users, groups, apps and logs.",
+    "docsUrl": "https://developer.okta.com/docs/guides/create-an-api-token/main/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "domain",
+        "label": "Okta domain",
+        "type": "text",
+        "placeholder": "acme.okta.com",
+        "help": "The address you sign in to Okta at, e.g. acme.okta.com or a custom domain like login.acme.com.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "apiToken",
+        "label": "API token",
+        "type": "password",
+        "placeholder": "00Ab…",
+        "help": "In the Okta Admin Console open Security → API → Tokens → Create token, name it, and copy the value (it is shown once). Tokens expire after 30 days unused. Stored encrypted and used server-side only.",
         "required": true,
         "value": null,
         "options": null
@@ -10239,6 +11419,56 @@
         "help": null,
         "required": false,
         "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "openrouter",
+    "id": "OPENROUTER",
+    "name": "OpenRouter",
+    "displayName": "OpenRouter",
+    "toolPrefix": "openrouter",
+    "authKind": "credentials",
+    "logo": "openrouter.svg",
+    "tagline": "Connect OpenRouter to run hundreds of AI models through one key, compare their prices, and track spend, keys and credits.",
+    "intro": "Paste an API key from your OpenRouter account. Your AI can then run hundreds of models from one place, compare their prices, and read what each call cost.",
+    "docsUrl": "https://openrouter.ai/docs/api-reference/authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "sk-or-v1-...",
+        "help": "On openrouter.ai open Settings, then API Keys, and choose Create. It is shown only once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "managementKey",
+        "label": "Management key",
+        "type": "password",
+        "placeholder": "sk-or-v1-...",
+        "help": "Only for managing API keys, credits, activity, analytics, workspaces and guardrails. On openrouter.ai open Settings, then Management Keys. Read only is enough to look; changes need read/write.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "dataRegion",
+        "label": "Data region",
+        "type": "select",
+        "placeholder": null,
+        "help": "Leave on Global unless your account uses regional routing. Then model calls go to the regional host, and everything else stays on openrouter.ai.",
+        "required": false,
+        "value": "global",
         "options": null
       }
     ],
@@ -10956,6 +12186,96 @@
         "type": "password",
         "placeholder": null,
         "help": "Optional, to read audit events. An org admin creates it under organization settings, Enterprise APIs, Audit API. Audit logging must be on.",
+        "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "personio",
+    "id": "PERSONIO",
+    "name": "Personio",
+    "displayName": "Personio",
+    "toolPrefix": "personio",
+    "authKind": "credentials",
+    "logo": "personio.svg",
+    "tagline": "Connect Personio to see people, absences, attendance, projects and recruiting from your AI.",
+    "intro": "Connect Personio with API credentials (a client ID and secret) created in Personio settings. No developer app or redirect URL. Choose the scopes and employee attributes the credentials can read; the connection can only see what you allow there.",
+    "docsUrl": "https://developer.personio.de/docs/getting-started-with-the-personio-api",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "clientId",
+        "label": "Client ID",
+        "type": "text",
+        "placeholder": "papi-…",
+        "help": "In Personio open Settings → Integrations → API credentials → Generate new credentials. Pick the scopes (e.g. Persons, Absences, Attendances, Projects, Recruiting) and readable attributes, then copy the client ID.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "clientSecret",
+        "label": "Client secret",
+        "type": "password",
+        "placeholder": "papi-…",
+        "help": "Shown once next to the client ID. Both are stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "pinecone",
+    "id": "PINECONE",
+    "name": "Pinecone",
+    "displayName": "Pinecone",
+    "toolPrefix": "pinecone",
+    "authKind": "credentials",
+    "logo": "pinecone.svg",
+    "tagline": "Connect Pinecone to search and update your vector indexes, embed and rerank text, chat with your Pinecone assistants over their files, and manage backups and imports.",
+    "intro": "Paste an API key from your Pinecone project. Your AI can then search and write your indexes, embed and rerank text, chat with your assistants, and manage backups and imports.",
+    "docsUrl": "https://docs.pinecone.io/admin/projects/manage-api-keys",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "pcsk_...",
+        "help": "In the Pinecone console, open your project, then API keys, and select + API key. Give it a name, keep the permissions on All, select Create key and copy it right away: it is shown only once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "clientId",
+        "label": "Service account client id",
+        "type": "text",
+        "placeholder": "Only for admin tools",
+        "help": "Optional, for admin tools (projects, API keys, users, service accounts, cost exports). In the Pinecone console open Settings, Access, Service accounts, create one with the organization role it needs, add it to the project, and copy its client id.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "clientSecret",
+        "label": "Service account client secret",
+        "type": "password",
+        "placeholder": "Only for admin tools",
+        "help": "The client secret shown once when the service account is created or its secret is rotated.",
         "required": false,
         "value": null,
         "options": null
@@ -11981,6 +13301,36 @@
         "placeholder": null,
         "help": "Shown once by Refersion when the client is made.",
         "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "render",
+    "id": "RENDER",
+    "name": "Render",
+    "displayName": "Render",
+    "toolPrefix": "render",
+    "authKind": "credentials",
+    "logo": "render.svg",
+    "tagline": "Connect Render to see services, deploys, logs and databases and manage them from your AI.",
+    "intro": "Connect Render with an API key from Account settings. No developer app or redirect URL. A key reaches every workspace you belong to: services, deploys, logs, metrics, Postgres, Key Value, env vars, custom domains and blueprints.",
+    "docsUrl": "https://render.com/docs/api",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "rnd_…",
+        "help": "In the Render Dashboard open Account settings → API Keys → Create API Key, and copy it. Stored encrypted and used server-side only.",
+        "required": true,
         "value": null,
         "options": null
       }
@@ -14493,6 +15843,46 @@
     "platformManaged": false
   },
   {
+    "slug": "tavily",
+    "id": "TAVILY",
+    "name": "Tavily",
+    "displayName": "Tavily",
+    "toolPrefix": "tavily",
+    "authKind": "credentials",
+    "logo": "tavily.svg",
+    "tagline": "Connect Tavily to search the web in real time, read and crawl pages, map sites, run cited research reports, and track your credit usage.",
+    "intro": "Connect Tavily with an API key. Your AI can then search the web, read and crawl pages, map sites, run cited research reports and check your credit usage.",
+    "docsUrl": "https://docs.tavily.com/documentation/api-headers",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "tvly-...",
+        "help": "Sign in at app.tavily.com. On the Overview page, under API Keys, copy the default key or choose + to create a new one. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "projectId",
+        "label": "Project ID",
+        "type": "text",
+        "placeholder": "my-project",
+        "help": "Optional. Any name you choose: it is sent as X-Project-ID so the Tavily dashboard and usage logs show these calls under that project.",
+        "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "tawk",
     "id": "TAWK",
     "name": "tawk.to",
@@ -14546,6 +15936,46 @@
         "help": "In your school's admin open Settings, then API, click Create API Key, name it Awwtomation, click Create and copy the key. Stored encrypted and used only on our servers.",
         "required": true,
         "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "teamtailor",
+    "id": "TEAMTAILOR",
+    "name": "Teamtailor",
+    "displayName": "Teamtailor",
+    "toolPrefix": "teamtailor",
+    "authKind": "credentials",
+    "logo": "teamtailor.png",
+    "tagline": "Connect Teamtailor to manage jobs, candidates, applications and interviews from your AI.",
+    "intro": "Connect Teamtailor with an API key. No developer app or redirect URL. An Admin key with read and write access covers jobs, candidates, applications, stages, interviews, notes and users; a read-only key keeps the AI to reading.",
+    "docsUrl": "https://docs.teamtailor.com/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Your API key",
+        "help": "In Teamtailor open Settings → Integrations → API keys → New API key. Choose the Admin scope (Public keys only see published jobs) and Read or Read and write, then copy it. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "region",
+        "label": "Data region",
+        "type": "select",
+        "placeholder": null,
+        "help": "Pick the region your Teamtailor address is in.",
+        "required": true,
+        "value": "eu",
         "options": null
       }
     ],
@@ -14630,6 +16060,36 @@
         "placeholder": "@yourchannel",
         "help": "Optional. The channel or group the AI uses when you do not name one: its @username or numeric id. Add the bot to it first (as an administrator for a channel).",
         "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "telnyx",
+    "id": "TELNYX",
+    "name": "Telnyx",
+    "displayName": "Telnyx",
+    "toolPrefix": "telnyx",
+    "authKind": "credentials",
+    "logo": "telnyx.svg",
+    "tagline": "Connect Telnyx to send SMS, manage numbers, calls and messaging profiles from your AI.",
+    "intro": "Connect Telnyx with an API key from the Mission Control Portal. No developer app or redirect URL. It covers SMS and MMS, phone numbers, voice and Call Control, SIP connections, verify, fax, porting, number lookup and usage records.",
+    "docsUrl": "https://developers.telnyx.com/docs/overview",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "KEY…",
+        "help": "In the Telnyx Portal open Account settings → Keys & Credentials → API Keys → Create API Key, and copy it (it is shown once). Stored encrypted and used server-side only.",
+        "required": true,
         "value": null,
         "options": null
       }
@@ -15098,6 +16558,36 @@
     }
   },
   {
+    "slug": "together-ai",
+    "id": "TOGETHER_AI",
+    "name": "Together AI",
+    "displayName": "Together AI",
+    "toolPrefix": "together",
+    "authKind": "credentials",
+    "logo": "together-ai.svg",
+    "tagline": "Connect Together AI to run open models for chat, images, video and speech, and manage your files, batches, fine-tunes and dedicated model deployments.",
+    "intro": "Paste an API key from your Together AI project. Your AI can then run open models for chat, images, video, speech and transcription, and manage your files, batches, fine-tunes and dedicated endpoints.",
+    "docsUrl": "https://docs.together.ai/docs/api-keys-authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Together AI API key",
+        "help": "In the Together AI dashboard open your project, then Settings, API keys, and select Create API Key. Name it and copy it right away: it is shown only once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "toggl-track",
     "id": "TOGGL_TRACK",
     "name": "Toggl Track",
@@ -15282,6 +16772,70 @@
     "platformManaged": false
   },
   {
+    "slug": "twitch",
+    "id": "TWITCH",
+    "name": "Twitch",
+    "displayName": "Twitch",
+    "toolPrefix": "twitch",
+    "authKind": "oauth",
+    "logo": "twitch.svg",
+    "tagline": "Connect Twitch to run your channel: update stream details, post in chat, make clips, polls and predictions, and moderate, follow and check who is live.",
+    "intro": "Connect Twitch by signing in with your own Twitch application: you approve access on Twitch's page, so your password is never shared. The connection acts as the account that signs in, and its channel is used by default.",
+    "docsUrl": "https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/",
+    "connectButtonLabel": "Sign in with Twitch",
+    "redirect": {
+      "label": "OAuth Redirect URL",
+      "help": "In the Twitch Developer Console open your application, paste this under OAuth Redirect URLs and click Save. It must match exactly, or Twitch refuses the sign-in.",
+      "path": "/api/providers/twitch/callback"
+    },
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "clientId",
+        "label": "Client ID",
+        "type": "text",
+        "placeholder": "The Client ID from your application's Manage page",
+        "help": "At dev.twitch.tv/console (turn on two-factor authentication first) open Applications and click Register Your Application. Give it a name, add the OAuth Redirect URL shown here, pick a Category, set Client Type to Confidential, and click Create. Then click Manage to see the Client ID.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "clientSecret",
+        "label": "Client Secret",
+        "type": "password",
+        "placeholder": "Click New Secret on the Manage page",
+        "help": "On the application's Manage page click New Secret and copy it straight away; Twitch shows it once. Stored encrypted and used only on our server.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "extensionSecret",
+        "label": "Extension secret",
+        "type": "password",
+        "placeholder": null,
+        "help": "Only for extension developers. Lets the extension backend tools (extension configuration, extension chat and PubSub messages, extension secrets) run. In the Developer Console open Extensions, your extension, Extension Settings, and copy a secret under Extension Secrets.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "extensionClientId",
+        "label": "Extension Client ID",
+        "type": "text",
+        "placeholder": null,
+        "help": "Only with an Extension secret. The extension's Client ID, used when a tool does not name the extension itself.",
+        "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "typeform",
     "id": "TYPEFORM",
     "name": "Typeform",
@@ -15455,6 +17009,76 @@
         "help": "Shown once, next to the Client ID. If you closed that window, create new credentials. Stored encrypted, and used only to get short-lived access tokens from Upfluence.",
         "required": true,
         "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "uptimerobot",
+    "id": "UPTIMEROBOT",
+    "name": "UptimeRobot",
+    "displayName": "UptimeRobot",
+    "toolPrefix": "uptimerobot",
+    "authKind": "credentials",
+    "logo": "uptimerobot.png",
+    "tagline": "Connect UptimeRobot to check monitors, incidents and status pages and manage alerts from your AI.",
+    "intro": "Connect UptimeRobot with an API key from Integrations & API. No developer app or redirect URL. The Main API key lets the AI also create and pause monitors; the read-only key keeps it to checking monitors, incidents and status pages.",
+    "docsUrl": "https://uptimerobot.com/api/v3/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "u1234567-…",
+        "help": "In UptimeRobot open Integrations & API → API → Main API key (or Read-only API key) → Create, and copy it. Monitor-specific keys only see one monitor. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "vapi",
+    "id": "VAPI",
+    "name": "Vapi",
+    "displayName": "Vapi",
+    "toolPrefix": "vapi",
+    "authKind": "credentials",
+    "logo": "vapi.svg",
+    "tagline": "Connect Vapi to read call transcripts, recordings and costs, tune your voice assistants, numbers and tools, run outbound calling campaigns, and test your agents before they talk to customers.",
+    "intro": "Paste a private API key from your Vapi organization. Your AI can then read calls, transcripts and recordings, edit assistants, numbers and tools, run campaigns and tests, and query call analytics.",
+    "docsUrl": "https://docs.vapi.ai/security-and-privacy/api-keys",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "Private API key",
+        "type": "password",
+        "placeholder": "Paste your Vapi private API key",
+        "help": "In the Vapi Dashboard open Org Settings, then API Keys. Under Private API Keys select Add Key (or copy an existing one with the copy icon). Use the private key, not the public key. A private key reaches everything in the organization. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "region",
+        "label": "Region",
+        "type": "select",
+        "placeholder": null,
+        "help": "Leave United States unless your organization is on Vapi's EU region (you sign in at dashboard.eu.vapi.ai).",
+        "required": false,
+        "value": "us",
         "options": null
       }
     ],
@@ -16268,6 +17892,331 @@
       "family": "wrike",
       "vendor": "Wrike"
     }
+  },
+  {
+    "slug": "x-twitter",
+    "id": "X_TWITTER",
+    "name": "X (Twitter)",
+    "displayName": "X (Twitter)",
+    "toolPrefix": "x",
+    "authKind": "oauth",
+    "logo": "x-twitter.svg",
+    "tagline": "Connect X to publish and reply, search recent posts, read your mentions and timelines, manage likes, follows, lists and bookmarks, and send direct messages from your own account.",
+    "intro": "Connect X through your own X developer app: paste its Client ID, add the callback URL below to the app, then sign in to X. X's API is paid per use, billed to your developer account, so every call spends your credits. For read-only public data you can paste the app's Bearer Token alone instead.",
+    "docsUrl": "https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code",
+    "connectButtonLabel": "Sign in with X",
+    "redirect": {
+      "label": "Callback URI / Redirect URL",
+      "help": "Paste this into your X app's User authentication settings, under Callback URI / Redirect URL. It must match exactly.",
+      "path": "/api/providers/x-twitter/callback"
+    },
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "clientId",
+        "label": "Client ID",
+        "type": "text",
+        "placeholder": "Paste your X app's OAuth 2.0 Client ID",
+        "help": "X Developer Console, open your app, then Keys and tokens, OAuth 2.0 Client ID and Client Secret. Under User authentication settings turn on OAuth 2.0, pick Web App or Native App, set App permissions to Read and write and Direct message, and add the callback URL shown here.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "clientSecret",
+        "label": "Client Secret",
+        "type": "password",
+        "placeholder": "Only for a Web App",
+        "help": "Shown under the Client ID for a Web App or Automated App (a confidential client). Leave it empty for a Native App or Single page App. Stored encrypted.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "appBearerToken",
+        "label": "App-only Bearer Token",
+        "type": "password",
+        "placeholder": "Optional",
+        "help": "Keys and tokens, Bearer Token. Some tools take only this token: compliance jobs, filtered stream rules, post usage and full-archive counts. Paste it with no Client ID for a read-only connection to public data with no sign-in. Stored encrypted.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "scopes",
+        "label": "Permissions to ask for",
+        "type": "scopes",
+        "placeholder": null,
+        "help": "What the sign-in may do. offline.access is always added so the connection stays signed in.",
+        "required": false,
+        "value": null,
+        "options": [
+          {
+            "value": "tweet.read",
+            "label": "Read posts",
+            "help": null,
+            "group": "Posts",
+            "default": true
+          },
+          {
+            "value": "tweet.write",
+            "label": "Publish and delete posts",
+            "help": null,
+            "group": "Posts",
+            "default": true
+          },
+          {
+            "value": "tweet.moderate.write",
+            "label": "Hide and unhide replies",
+            "help": null,
+            "group": "Posts",
+            "default": true
+          },
+          {
+            "value": "users.read",
+            "label": "Read profiles",
+            "help": null,
+            "group": "People",
+            "default": true
+          },
+          {
+            "value": "follows.read",
+            "label": "See followers and following",
+            "help": null,
+            "group": "People",
+            "default": true
+          },
+          {
+            "value": "follows.write",
+            "label": "Follow and unfollow",
+            "help": null,
+            "group": "People",
+            "default": true
+          },
+          {
+            "value": "mute.read",
+            "label": "See muted accounts",
+            "help": null,
+            "group": "People",
+            "default": true
+          },
+          {
+            "value": "mute.write",
+            "label": "Mute and unmute",
+            "help": null,
+            "group": "People",
+            "default": true
+          },
+          {
+            "value": "block.read",
+            "label": "See blocked accounts",
+            "help": null,
+            "group": "People",
+            "default": true
+          },
+          {
+            "value": "block.write",
+            "label": "Block and unblock",
+            "help": null,
+            "group": "People",
+            "default": true
+          },
+          {
+            "value": "like.read",
+            "label": "See likes",
+            "help": null,
+            "group": "Engagement",
+            "default": true
+          },
+          {
+            "value": "like.write",
+            "label": "Like and unlike",
+            "help": null,
+            "group": "Engagement",
+            "default": true
+          },
+          {
+            "value": "bookmark.read",
+            "label": "Read bookmarks",
+            "help": null,
+            "group": "Engagement",
+            "default": true
+          },
+          {
+            "value": "bookmark.write",
+            "label": "Add and remove bookmarks",
+            "help": null,
+            "group": "Engagement",
+            "default": true
+          },
+          {
+            "value": "list.read",
+            "label": "Read lists",
+            "help": null,
+            "group": "Lists",
+            "default": true
+          },
+          {
+            "value": "list.write",
+            "label": "Create and manage lists",
+            "help": null,
+            "group": "Lists",
+            "default": true
+          },
+          {
+            "value": "dm.read",
+            "label": "Read direct messages",
+            "help": null,
+            "group": "Messages",
+            "default": true
+          },
+          {
+            "value": "dm.write",
+            "label": "Send direct messages",
+            "help": null,
+            "group": "Messages",
+            "default": true
+          },
+          {
+            "value": "media",
+            "label": "Upload media",
+            "help": null,
+            "group": "Media",
+            "default": true
+          },
+          {
+            "value": "space.read",
+            "label": "Read Spaces",
+            "help": null,
+            "group": "Spaces and live",
+            "default": true
+          },
+          {
+            "value": "broadcast.read",
+            "label": "Read live broadcasts",
+            "help": null,
+            "group": "Spaces and live",
+            "default": false
+          },
+          {
+            "value": "broadcast.write",
+            "label": "Manage live broadcasts",
+            "help": null,
+            "group": "Spaces and live",
+            "default": false
+          },
+          {
+            "value": "media.library.read",
+            "label": "Read the media library",
+            "help": null,
+            "group": "Media",
+            "default": false
+          },
+          {
+            "value": "media.library.write",
+            "label": "Manage the media library",
+            "help": null,
+            "group": "Media",
+            "default": false
+          },
+          {
+            "value": "timeline.read",
+            "label": "Read timelines",
+            "help": null,
+            "group": "Posts",
+            "default": false
+          },
+          {
+            "value": "calls.read",
+            "label": "Read calls",
+            "help": null,
+            "group": "Calls",
+            "default": false
+          },
+          {
+            "value": "calls.write",
+            "label": "Start and schedule calls",
+            "help": null,
+            "group": "Calls",
+            "default": false
+          },
+          {
+            "value": "calls.join",
+            "label": "Join calls",
+            "help": null,
+            "group": "Calls",
+            "default": false
+          },
+          {
+            "value": "developer.read",
+            "label": "Read the developer account",
+            "help": null,
+            "group": "Developer account",
+            "default": false
+          },
+          {
+            "value": "developer.write",
+            "label": "Create the developer account",
+            "help": null,
+            "group": "Developer account",
+            "default": false
+          }
+        ]
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "xai",
+    "id": "XAI",
+    "name": "xAI (Grok)",
+    "displayName": "xAI (Grok)",
+    "toolPrefix": "xai",
+    "authKind": "credentials",
+    "logo": "xai.svg",
+    "tagline": "Connect xAI to ask Grok models, make images, video and speech, transcribe audio, run batches and search collections, and see your team's balance and usage.",
+    "intro": "Paste an API key from the Grok Console. Your AI can then ask Grok models, make images, video and speech, transcribe audio, run batches, and work with files. Add a management key too to read billing, usage, API keys and audit logs.",
+    "docsUrl": "https://docs.grok.com/developers/quickstart",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "xai-...",
+        "help": "In the Grok Console (console.x.ai) open API Keys and choose Create API Key. Leave the endpoint and model ACLs open, or pick the ones your AI may use. The key is shown only once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "managementKey",
+        "label": "Management key",
+        "type": "password",
+        "placeholder": "xai-...",
+        "help": "Only for billing, usage, API keys, audit logs and collections. A team admin makes it in the Grok Console under Settings, Management Keys (console.x.ai/team/default/settings/management-keys). It is a different key from the API key.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "teamId",
+        "label": "Team ID",
+        "type": "text",
+        "placeholder": "5ea6f6bd-7815-4b8a-9135-28b2d7ba6722",
+        "help": "Leave blank: it is read from your keys. Only set it if the management tools say they need it. It is on the Grok Console under Settings, Team.",
+        "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
   },
   {
     "slug": "xero",

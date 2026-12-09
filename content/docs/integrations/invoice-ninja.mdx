@@ -1,0 +1,83 @@
+---
+title: "Invoice Ninja"
+description: "Connect Invoice Ninja to manage clients, invoices, quotes, payments and expenses from your AI. Setup guide for Claude, ChatGPT and other MCP clients."
+slug: "invoice-ninja"
+authKind: "credentials"
+category: "Finance & Billing"
+providerDocsUrl: "https://invoiceninja.github.io/en/api-tokens"
+tagline: "Connect Invoice Ninja to manage clients, invoices, quotes, payments and expenses from your AI."
+---
+An API token from Settings, Account Management, API Tokens, plus your Invoice Ninja address if self-hosted.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://invoicing.co/api/v1"}]} />
+
+## What you need
+
+- Invoice Ninja v5, hosted on invoicing.co (Pro or Enterprise plan) or self-hosted
+
+## Get your Invoice Ninja credentials
+
+<Steps>
+
+<Step>
+
+### Get the api token
+
+In Invoice Ninja open Settings → Account Management → API Tokens → New Token, and copy it. The hosted service needs the Pro or Enterprise plan for API access.
+
+[Go to this page in Invoice Ninja](https://invoiceninja.github.io/en/api-tokens)
+
+</Step>
+
+<Step>
+
+### Invoice Ninja address (optional)
+
+Leave blank for the hosted service. For a self-hosted install, enter its address, e.g. `https://invoices.example.com`.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Invoice Ninja connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Invoice Ninja straight away.
+
+</Step>
+
+</Steps>
+
+## Add Invoice Ninja to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Invoice Ninja** to open **Connect Invoice Ninja**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="invoice-ninja" />
+
+**Check and connect.** As you paste, the form checks the credential with Invoice Ninja and shows the account it reached, and whether the key can make changes or is read-only. **Connect Invoice Ninja** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Invoice Ninja while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Invoice Ninja as Connected with your account name. Ask the AI a question about your Invoice Ninja data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 or 403","cause":"The token was deleted, or the hosted plan has no API access.","fix":"Create a new token; on invoicing.co upgrade to Pro or Enterprise."},{"problem":"Not found at that address","cause":"The self-hosted address is wrong or includes a page path.","fix":"Enter the address you sign in at, without /login or /dashboard."},{"problem":"429 Too Many Requests","cause":"Invoice Ninja rate-limited the account.","fix":"Wait a moment and retry."}]} />
+
+## Related links
+
+- [Invoice Ninja API documentation](https://invoiceninja.github.io/en/api-tokens)
+- [Invoice Ninja credentials screen](https://app.invoicing.co/#/settings/account_management)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

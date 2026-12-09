@@ -1,0 +1,51 @@
+{
+  "slug": "higgsfield",
+  "credentialSummary": "A api key id from your Higgsfield account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Higgsfield account that can create API credentials"
+  ],
+  "console": {
+    "name": "Higgsfield",
+    "entryUrl": "https://docs.higgsfield.ai/docs/authentication",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key id",
+      "body": "In the Higgsfield Console (console.higgsfield.ai) open API keys and create a key. Paste its key ID here, or the whole key_id:key_secret pair and leave the next field empty. Stored encrypted and used only on our servers.",
+      "url": "https://docs.higgsfield.ai/docs/authentication"
+    },
+    {
+      "title": "API key secret (optional)",
+      "body": "The secret shown once when the key is created, under API keys in the Higgsfield Console. Leave empty if you pasted key_id:key_secret above. If the secret is lost, create a new key."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Higgsfield connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Higgsfield straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Higgsfield as Connected with your account name. Ask the AI a question about your Higgsfield data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Higgsfield did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Higgsfield and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Higgsfield rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://docs.higgsfield.ai/docs/authentication"
+  ]
+}

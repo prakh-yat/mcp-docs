@@ -1,0 +1,47 @@
+{
+  "slug": "groq",
+  "credentialSummary": "A api key from your Groq account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Groq account that can create API credentials"
+  ],
+  "console": {
+    "name": "Groq",
+    "entryUrl": "https://console.groq.com/docs/quickstart",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In the GroqCloud console (console.groq.com), pick the project at the top, open API Keys and click Create API Key. Copy it right away, it is shown only once. Stored encrypted and used only on our servers.",
+      "url": "https://console.groq.com/docs/quickstart"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Groq connector, fill in the field and click **Connect**. Awwtomation checks the connection with Groq straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Groq as Connected with your account name. Ask the AI a question about your Groq data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Groq did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Groq and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Groq rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://console.groq.com/docs/quickstart"
+  ]
+}

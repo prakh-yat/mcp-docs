@@ -1,0 +1,54 @@
+{
+  "slug": "telnyx",
+  "credentialSummary": "An API key from Keys & Credentials in the Telnyx Mission Control Portal.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Telnyx account (verified to Level 1 or 2 for messaging and numbers)"
+  ],
+  "console": {
+    "name": "Telnyx",
+    "entryUrl": "https://portal.telnyx.com/#/app/api-keys",
+    "theme": "light",
+    "brand": "#00e3aa"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In the Telnyx Portal open Account settings → Keys & Credentials → API Keys → Create API Key, and copy it (it is shown once).",
+      "url": "https://developers.telnyx.com/docs/overview"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Telnyx connector, fill in the field and click **Connect**. Awwtomation checks the connection with Telnyx straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Telnyx as Connected with your account name. Ask the AI a question about your Telnyx data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Authentication failed",
+      "cause": "The key was deleted or copied incompletely.",
+      "fix": "Create a new API key; it is shown once."
+    },
+    {
+      "problem": "403 on sending",
+      "cause": "The account needs verification or the number has no messaging profile.",
+      "fix": "Complete verification and assign the number to a messaging profile."
+    },
+    {
+      "problem": "40310 Invalid destination",
+      "cause": "The number is not in E.164 format or the destination is blocked.",
+      "fix": "Use +country code numbers and check the profile's whitelisted destinations."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Telnyx rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://developers.telnyx.com/docs/overview"
+  ],
+  "apiBaseUrl": "https://api.telnyx.com/v2",
+  "rateLimits": "Telnyx returns 429 when a key sends too fast."
+}

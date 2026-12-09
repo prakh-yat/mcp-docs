@@ -1,0 +1,75 @@
+---
+title: "Bitrix24"
+description: "Connect Bitrix24 to work with CRM deals, contacts, tasks, calendars and chats from your AI. Step-by-step setup for Claude, ChatGPT and other MCP clients."
+slug: "bitrix24"
+authKind: "credentials"
+category: "CRM & Sales"
+providerDocsUrl: "https://apidocs.bitrix24.com/local-integrations/local-webhooks.html"
+tagline: "Connect Bitrix24 to work with CRM deals, contacts, tasks, calendars and chats from your AI."
+---
+An inbound webhook URL from Developer resources, Other, Inbound webhook in Bitrix24, with the permissions you tick.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://<portal>.bitrix24.com/rest/<user>/<secret>"},{"label":"Rate limits","value":"About 2 requests a second per portal, with bursts."}]} />
+
+## What you need
+
+- A Bitrix24 user allowed to create webhooks (usually an administrator)
+
+## Get your Bitrix24 credentials
+
+<Steps>
+
+<Step>
+
+### Get the inbound webhook url
+
+In Bitrix24 open Developer resources → Other → Inbound webhook. Tick the permissions to allow (e.g. CRM, Tasks, Calendar, Users, Drive), save, and copy the webhook URL. It is a secret:
+
+[Go to this page in Bitrix24](https://apidocs.bitrix24.com/local-integrations/local-webhooks.html)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Bitrix24 connector, fill in the field and click **Connect**. Awwtomation checks the connection with Bitrix24 straight away.
+
+</Step>
+
+</Steps>
+
+## Add Bitrix24 to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Bitrix24** to open **Connect Bitrix24**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="bitrix24" />
+
+**Check and connect.** As you paste, the form checks the credential with Bitrix24 and shows the account it reached, and whether the key can make changes or is read-only. **Connect Bitrix24** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Bitrix24 while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Bitrix24 as Connected with your account name. Ask the AI a question about your Bitrix24 data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"INVALID_CREDENTIALS or NO_AUTH_FOUND","cause":"The webhook was deleted or its user deactivated.","fix":"Create a new inbound webhook and paste its URL."},{"problem":"insufficient_scope","cause":"The webhook lacks the permission for that area.","fix":"Edit the webhook, tick the permission and save."},{"problem":"QUERY_LIMIT_EXCEEDED","cause":"Too many requests a second.","fix":"Wait a moment and retry."},{"problem":"401 Unauthorized","cause":"Bitrix24 did not accept the key: it was revoked, expired or copied incompletely.","fix":"Create a new key in Bitrix24 and reconnect."},{"problem":"403 Forbidden","cause":"The key lacks a permission or the plan does not include API access.","fix":"Check the key's permissions and the plan, then reconnect."}]} />
+
+## Related links
+
+- [Bitrix24 API documentation](https://apidocs.bitrix24.com/local-integrations/local-webhooks.html)
+- [Bitrix24 credentials screen](https://www.bitrix24.com/apps/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

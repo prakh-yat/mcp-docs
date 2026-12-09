@@ -1,0 +1,54 @@
+{
+  "slug": "render",
+  "credentialSummary": "An API key from Account settings, API Keys in the Render Dashboard.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Render account in at least one workspace"
+  ],
+  "console": {
+    "name": "Render",
+    "entryUrl": "https://dashboard.render.com/u/settings#api-keys",
+    "theme": "light",
+    "brand": "#000000"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In the Render Dashboard open Account settings → API Keys → Create API Key, and copy it.",
+      "url": "https://render.com/docs/api"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Render connector, fill in the field and click **Connect**. Awwtomation checks the connection with Render straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Render as Connected with your account name. Ask the AI a question about your Render data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key was revoked.",
+      "fix": "Create a new key under Account settings, API Keys."
+    },
+    {
+      "problem": "404 on a service",
+      "cause": "The service is in a workspace the key owner is not a member of.",
+      "fix": "Use list_owners to see reachable workspaces."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Render rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://render.com/docs/api"
+  ],
+  "apiBaseUrl": "https://api.render.com/v1",
+  "rateLimits": "Render limits requests a minute per key; 429 means slow down."
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "kling-ai",
+  "credentialSummary": "A sign-in from your Kling AI account.",
+  "difficulty": "easy",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A Kling AI account that can create API credentials"
+  ],
+  "console": {
+    "name": "Kling AI",
+    "entryUrl": "https://kling.ai/document-api/api/get-started/authentication",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "API key (optional)",
+      "body": "In the Kling AI console (kling.ai/dev) open Developer Platform, then API Keys, and choose + Create a new API Key. Copy it right away: it is shown only once. Have only an older Access Key and Secret Key? Leave this empty and fill them in under More options. Stored encrypted and used only on our servers.",
+      "url": "https://kling.ai/document-api/api/get-started/authentication"
+    },
+    {
+      "title": "Access Key (older keys) (optional)",
+      "body": "Only if you use the older Access Key and Secret Key pair from the Kling AI console instead of an API key. With this pair only the tools that pick the model with model_name work; Kling 4.0 and the other model-version tools need an API key."
+    },
+    {
+      "title": "Secret Key (older keys) (optional)",
+      "body": "The Secret Key shown with the Access Key above. It signs a short-lived token for each request and is never sent itself."
+    },
+    {
+      "title": "Region (optional)",
+      "body": "Leave on Detect. Keys made on klingai.com use the global host; keys made on the China platform use the Beijing host. Detect tries both."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Kling AI connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Kling AI straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Kling AI as Connected with your account name. Ask the AI a question about your Kling AI data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Kling AI did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Kling AI and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Kling AI rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://kling.ai/document-api/api/get-started/authentication"
+  ]
+}

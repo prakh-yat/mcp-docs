@@ -1,0 +1,75 @@
+---
+title: "UptimeRobot"
+description: "Connect UptimeRobot to check monitors, incidents and status pages and manage alerts from your AI. Setup guide for Claude, ChatGPT and other MCP clients."
+slug: "uptimerobot"
+authKind: "credentials"
+category: "Developer & Infrastructure"
+providerDocsUrl: "https://uptimerobot.com/api/v3/"
+tagline: "Connect UptimeRobot to check monitors, incidents and status pages and manage alerts from your AI."
+---
+The Main API key (or Read-only API key) from Integrations & API in UptimeRobot.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.uptimerobot.com/v3"},{"label":"Rate limits","value":"10 requests a minute on Free, more on paid plans."}]} />
+
+## What you need
+
+- An UptimeRobot account
+
+## Get your UptimeRobot credentials
+
+<Steps>
+
+<Step>
+
+### Get the api key
+
+In UptimeRobot open Integrations & API → API → Main API key (or Read-only API key) → Create, and copy it. Monitor-specific keys only see one monitor.
+
+[Go to this page in UptimeRobot](https://uptimerobot.com/api/v3/)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the UptimeRobot connector, fill in the field and click **Connect**. Awwtomation checks the connection with UptimeRobot straight away.
+
+</Step>
+
+</Steps>
+
+## Add UptimeRobot to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **UptimeRobot** to open **Connect UptimeRobot**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="uptimerobot" />
+
+**Check and connect.** As you paste, the form checks the credential with UptimeRobot and shows the account it reached, and whether the key can make changes or is read-only. **Connect UptimeRobot** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in UptimeRobot while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows UptimeRobot as Connected with your account name. Ask the AI a question about your UptimeRobot data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"A monitor-specific key was used, or the key was reset.","fix":"Create a Main or Read-only API key."},{"problem":"429 Too Many Requests","cause":"The plan's per-minute limit was reached.","fix":"Wait a minute and retry."},{"problem":"403 Forbidden","cause":"The key lacks a permission or the plan does not include API access.","fix":"Check the key's permissions and the plan, then reconnect."}]} />
+
+## Related links
+
+- [UptimeRobot API documentation](https://uptimerobot.com/api/v3/)
+- [UptimeRobot credentials screen](https://dashboard.uptimerobot.com/integrations)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,83 @@
+---
+title: "Tavily"
+description: "Connect Tavily to search the web in real time, read and crawl pages, map sites, run cited research reports, and track your credit usage."
+slug: "tavily"
+authKind: "credentials"
+category: "Other"
+providerDocsUrl: "https://docs.tavily.com/documentation/api-headers"
+tagline: "Connect Tavily to search the web in real time, read and crawl pages, map sites, run cited research reports, and track your credit usage."
+---
+A api key from your Tavily account.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Tavily account that can create API credentials
+
+## Get your Tavily credentials
+
+<Steps>
+
+<Step>
+
+### Get the api key
+
+Sign in at app.tavily.com. On the Overview page, under API Keys, copy the default key or choose + to create a new one. Stored encrypted and used only on our servers.
+
+[Go to this page in Tavily](https://docs.tavily.com/documentation/api-headers)
+
+</Step>
+
+<Step>
+
+### Project ID (optional)
+
+Optional. Any name you choose: it is sent as X-Project-ID so the Tavily dashboard and usage logs show these calls under that project.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Tavily connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Tavily straight away.
+
+</Step>
+
+</Steps>
+
+## Add Tavily to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Tavily** to open **Connect Tavily**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="tavily" />
+
+**Check and connect.** As you paste, the form checks the credential with Tavily and shows the account it reached, and whether the key can make changes or is read-only. **Connect Tavily** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Tavily while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Tavily as Connected with your account name. Ask the AI a question about your Tavily data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Tavily did not accept the key: it was revoked, expired or copied incompletely.","fix":"Create a new key in Tavily and reconnect."},{"problem":"403 Forbidden","cause":"The key lacks a permission or the plan does not include API access.","fix":"Check the key's permissions and the plan, then reconnect."},{"problem":"429 Too Many Requests","cause":"Tavily rate-limited the account.","fix":"Wait a moment and retry."}]} />
+
+## Related links
+
+- [Tavily API documentation](https://docs.tavily.com/documentation/api-headers)
+- [Tavily credentials screen](https://docs.tavily.com/documentation/api-headers)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

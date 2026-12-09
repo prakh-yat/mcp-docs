@@ -1,0 +1,75 @@
+---
+title: "Render"
+description: "Connect Render to see services, deploys, logs and databases and manage them from your AI. Step-by-step setup for Claude, ChatGPT and other MCP clients."
+slug: "render"
+authKind: "credentials"
+category: "Developer & Infrastructure"
+providerDocsUrl: "https://render.com/docs/api"
+tagline: "Connect Render to see services, deploys, logs and databases and manage them from your AI."
+---
+An API key from Account settings, API Keys in the Render Dashboard.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.render.com/v1"},{"label":"Rate limits","value":"Render limits requests a minute per key; 429 means slow down."}]} />
+
+## What you need
+
+- A Render account in at least one workspace
+
+## Get your Render credentials
+
+<Steps>
+
+<Step>
+
+### Get the api key
+
+In the Render Dashboard open Account settings → API Keys → Create API Key, and copy it.
+
+[Go to this page in Render](https://render.com/docs/api)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Render connector, fill in the field and click **Connect**. Awwtomation checks the connection with Render straight away.
+
+</Step>
+
+</Steps>
+
+## Add Render to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Render** to open **Connect Render**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="render" />
+
+**Check and connect.** As you paste, the form checks the credential with Render and shows the account it reached, and whether the key can make changes or is read-only. **Connect Render** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Render while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Render as Connected with your account name. Ask the AI a question about your Render data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The key was revoked.","fix":"Create a new key under Account settings, API Keys."},{"problem":"404 on a service","cause":"The service is in a workspace the key owner is not a member of.","fix":"Use list_owners to see reachable workspaces."},{"problem":"403 Forbidden","cause":"The key lacks a permission or the plan does not include API access.","fix":"Check the key's permissions and the plan, then reconnect."},{"problem":"429 Too Many Requests","cause":"Render rate-limited the account.","fix":"Wait a moment and retry."}]} />
+
+## Related links
+
+- [Render API documentation](https://render.com/docs/api)
+- [Render credentials screen](https://dashboard.render.com/u/settings#api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

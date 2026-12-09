@@ -1,0 +1,59 @@
+{
+  "slug": "bitrix24",
+  "credentialSummary": "An inbound webhook URL from Developer resources, Other, Inbound webhook in Bitrix24, with the permissions you tick.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Bitrix24 user allowed to create webhooks (usually an administrator)"
+  ],
+  "console": {
+    "name": "Bitrix24",
+    "entryUrl": "https://www.bitrix24.com/apps/",
+    "theme": "light",
+    "brand": "#2fc6f6"
+  },
+  "steps": [
+    {
+      "title": "Get the inbound webhook url",
+      "body": "In Bitrix24 open Developer resources → Other → Inbound webhook. Tick the permissions to allow (e.g. CRM, Tasks, Calendar, Users, Drive), save, and copy the webhook URL. It is a secret:",
+      "url": "https://apidocs.bitrix24.com/local-integrations/local-webhooks.html"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Bitrix24 connector, fill in the field and click **Connect**. Awwtomation checks the connection with Bitrix24 straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Bitrix24 as Connected with your account name. Ask the AI a question about your Bitrix24 data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "INVALID_CREDENTIALS or NO_AUTH_FOUND",
+      "cause": "The webhook was deleted or its user deactivated.",
+      "fix": "Create a new inbound webhook and paste its URL."
+    },
+    {
+      "problem": "insufficient_scope",
+      "cause": "The webhook lacks the permission for that area.",
+      "fix": "Edit the webhook, tick the permission and save."
+    },
+    {
+      "problem": "QUERY_LIMIT_EXCEEDED",
+      "cause": "Too many requests a second.",
+      "fix": "Wait a moment and retry."
+    },
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Bitrix24 did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Bitrix24 and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    }
+  ],
+  "sources": [
+    "https://apidocs.bitrix24.com/local-integrations/local-webhooks.html"
+  ],
+  "apiBaseUrl": "https://<portal>.bitrix24.com/rest/<user>/<secret>",
+  "rateLimits": "About 2 requests a second per portal, with bursts."
+}

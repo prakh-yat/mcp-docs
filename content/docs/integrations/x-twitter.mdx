@@ -1,0 +1,107 @@
+---
+title: "X (Twitter)"
+description: "Connect X (Twitter) to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step OAuth app setup, plus fixes for common errors."
+slug: "x-twitter"
+authKind: "oauth"
+category: "Other"
+providerDocsUrl: "https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code"
+tagline: "Connect X to publish and reply, search recent posts, read your mentions and timelines, manage likes, follows, lists and bookmarks, and send direct messages from your own account."
+---
+A sign-in from your X (Twitter) account.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"OAuth authorization"}]} />
+
+## What you need
+
+- A X (Twitter) account that can create API credentials
+
+## Get your X (Twitter) credentials
+
+<Steps>
+
+<Step>
+
+### Client ID (optional)
+
+X Developer Console, open your app, then Keys and tokens, OAuth 2.0 Client ID and Client Secret. Under User authentication settings turn on OAuth 2.0, pick Web App or Native App, set App permissions to Read and write and Direct message, and add the callback URL shown here.
+
+[Go to this page in X (Twitter)](https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code)
+
+</Step>
+
+<Step>
+
+### Client Secret (optional)
+
+Shown under the Client ID for a Web App or Automated App (a confidential client). Leave it empty for a Native App or Single page App. Stored encrypted.
+
+</Step>
+
+<Step>
+
+### App-only Bearer Token (optional)
+
+Keys and tokens, Bearer Token. Some tools take only this token: compliance jobs, filtered stream rules, post usage and full-archive counts. Paste it with no Client ID for a read-only connection to public data with no sign-in. Stored encrypted.
+
+</Step>
+
+<Step>
+
+### Permissions to ask for (optional)
+
+What the sign-in may do. offline.access is always added so the connection stays signed in.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the X (Twitter) connector, fill in the fields and click **Connect**. Awwtomation checks the connection with X (Twitter) straight away.
+
+</Step>
+
+</Steps>
+
+## Add X (Twitter) to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **X (Twitter)** to open **Connect X (Twitter)**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="x-twitter" />
+
+<CallbackUrl slug="x-twitter" />
+
+**Connect.** Click **Sign in with X**, sign in to X (Twitter) and approve the request. X (Twitter) signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in X (Twitter) while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Choose the permissions
+
+The connect form lists X (Twitter)'s permissions as checkboxes, and Awwtomation asks for exactly the ones you tick. A tool whose permission is left out stays listed but fails when called, so keep the defaults unless you mean to narrow access.
+
+<ScopePicker slug="x-twitter" />
+
+## Check the connection
+
+Awwtomation shows X (Twitter) as Connected with your account name. Ask the AI a question about your X (Twitter) data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"X (Twitter) did not accept the key: it was revoked, expired or copied incompletely.","fix":"Create a new key in X (Twitter) and reconnect."},{"problem":"403 Forbidden","cause":"The key lacks a permission or the plan does not include API access.","fix":"Check the key's permissions and the plan, then reconnect."},{"problem":"429 Too Many Requests","cause":"X (Twitter) rate-limited the account.","fix":"Wait a moment and retry."}]} />
+
+## Related links
+
+- [X (Twitter) API documentation](https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code)
+- [X (Twitter) credentials screen](https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

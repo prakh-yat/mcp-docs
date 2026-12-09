@@ -1,0 +1,75 @@
+---
+title: "DeepSeek"
+description: "Connect DeepSeek to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "deepseek"
+authKind: "credentials"
+category: "Other"
+providerDocsUrl: "https://api-docs.deepseek.com/"
+tagline: "Connect DeepSeek to chat with DeepSeek models, complete code, read documents and scans, search and fetch the web, transcribe speech, and check your balance."
+---
+A api key from your DeepSeek account.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A DeepSeek account that can create API credentials
+
+## Get your DeepSeek credentials
+
+<Steps>
+
+<Step>
+
+### Get the api key
+
+On the DeepSeek Platform (platform.deepseek.com) open API keys, choose Create new API key, give it a name and copy it right away. It is shown only once. Stored encrypted and used only on our servers.
+
+[Go to this page in DeepSeek](https://api-docs.deepseek.com/)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the DeepSeek connector, fill in the field and click **Connect**. Awwtomation checks the connection with DeepSeek straight away.
+
+</Step>
+
+</Steps>
+
+## Add DeepSeek to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **DeepSeek** to open **Connect DeepSeek**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="deepseek" />
+
+**Check and connect.** As you paste, the form checks the credential with DeepSeek and shows the account it reached, and whether the key can make changes or is read-only. **Connect DeepSeek** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in DeepSeek while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows DeepSeek as Connected with your account name. Ask the AI a question about your DeepSeek data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"DeepSeek did not accept the key: it was revoked, expired or copied incompletely.","fix":"Create a new key in DeepSeek and reconnect."},{"problem":"403 Forbidden","cause":"The key lacks a permission or the plan does not include API access.","fix":"Check the key's permissions and the plan, then reconnect."},{"problem":"429 Too Many Requests","cause":"DeepSeek rate-limited the account.","fix":"Wait a moment and retry."}]} />
+
+## Related links
+
+- [DeepSeek API documentation](https://api-docs.deepseek.com/)
+- [DeepSeek credentials screen](https://api-docs.deepseek.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

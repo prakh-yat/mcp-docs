@@ -1,0 +1,101 @@
+---
+title: "Twitch"
+description: "Connect Twitch to run your channel: update stream details, post in chat, make clips, polls and predictions, and moderate, follow and check who is live."
+slug: "twitch"
+authKind: "oauth"
+category: "Other"
+providerDocsUrl: "https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/"
+tagline: "Connect Twitch to run your channel: update stream details, post in chat, make clips, polls and predictions, and moderate, follow and check who is live."
+---
+A client id and client secret from your Twitch account.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"OAuth authorization"}]} />
+
+## What you need
+
+- A Twitch account that can create API credentials
+
+## Get your Twitch credentials
+
+<Steps>
+
+<Step>
+
+### Get the client id
+
+At dev.twitch.tv/console (turn on two-factor authentication first) open Applications and click Register Your Application. Give it a name, add the OAuth Redirect URL shown here, pick a Category, set Client Type to Confidential, and click Create. Then click Manage to see the Client ID.
+
+[Go to this page in Twitch](https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/)
+
+</Step>
+
+<Step>
+
+### Get the client secret
+
+On the application's Manage page click New Secret and copy it straight away; Twitch shows it once. Stored encrypted and used only on our server.
+
+</Step>
+
+<Step>
+
+### Extension secret (optional)
+
+Only for extension developers. Lets the extension backend tools (extension configuration, extension chat and PubSub messages, extension secrets) run. In the Developer Console open Extensions, your extension, Extension Settings, and copy a secret under Extension Secrets.
+
+</Step>
+
+<Step>
+
+### Extension Client ID (optional)
+
+Only with an Extension secret. The extension's Client ID, used when a tool does not name the extension itself.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Twitch connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Twitch straight away.
+
+</Step>
+
+</Steps>
+
+## Add Twitch to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Twitch** to open **Connect Twitch**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="twitch" />
+
+<CallbackUrl slug="twitch" />
+
+**Connect.** Click **Sign in with Twitch**, sign in to Twitch and approve the request. Twitch signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Twitch while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Twitch as Connected with your account name. Ask the AI a question about your Twitch data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Twitch did not accept the key: it was revoked, expired or copied incompletely.","fix":"Create a new key in Twitch and reconnect."},{"problem":"403 Forbidden","cause":"The key lacks a permission or the plan does not include API access.","fix":"Check the key's permissions and the plan, then reconnect."},{"problem":"429 Too Many Requests","cause":"Twitch rate-limited the account.","fix":"Wait a moment and retry."}]} />
+
+## Related links
+
+- [Twitch API documentation](https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/)
+- [Twitch credentials screen](https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

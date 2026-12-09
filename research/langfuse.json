@@ -1,0 +1,67 @@
+{
+  "slug": "langfuse",
+  "credentialSummary": "A public key and secret key from your Langfuse account.",
+  "difficulty": "easy",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A Langfuse account that can create API credentials"
+  ],
+  "console": {
+    "name": "Langfuse",
+    "entryUrl": "https://langfuse.com/docs/api-and-data-platform/features/public-api",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the public key",
+      "body": "In Langfuse open your project, then Settings > API Keys > Create new API keys. Keep Full access, select Create API key, and copy the public key (pk-lf-...).",
+      "url": "https://langfuse.com/docs/api-and-data-platform/features/public-api"
+    },
+    {
+      "title": "Get the secret key",
+      "body": "The secret key (sk-lf-...) from the same dialog. Langfuse shows it only once, so make a new pair if you closed it. Stored encrypted and used only on our servers."
+    },
+    {
+      "title": "Region (optional)",
+      "body": "The Langfuse Cloud region your project is in, as in the address you open it at. If the keys do not work in the region chosen, the other cloud regions are tried."
+    },
+    {
+      "title": "Self-hosted address (optional)",
+      "body": "Only for a self-hosted Langfuse: the public https address you open it at. Leave empty for Langfuse Cloud."
+    },
+    {
+      "title": "Organization public key (optional)",
+      "body": "Only to manage projects, members, API keys and SCIM. Create one in Langfuse under Organization Settings > API Keys > Create new API keys. Leave empty for traces, prompts and datasets."
+    },
+    {
+      "title": "Organization secret key (optional)",
+      "body": "The secret key of the same organization key pair."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Langfuse connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Langfuse straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Langfuse as Connected with your account name. Ask the AI a question about your Langfuse data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Langfuse did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Langfuse and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Langfuse rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://langfuse.com/docs/api-and-data-platform/features/public-api"
+  ]
+}

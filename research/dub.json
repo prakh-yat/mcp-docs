@@ -1,0 +1,47 @@
+{
+  "slug": "dub",
+  "credentialSummary": "A api key from your Dub account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Dub account that can create API credentials"
+  ],
+  "console": {
+    "name": "Dub",
+    "entryUrl": "https://dub.co/docs/api-reference/authentication",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In Dub (app.dub.co) open your workspace, then Settings, API Keys, and select Create. Choose All permissions (or Read only for a read-only connection), create it and copy the key, which starts with dub_. It is shown once. Stored encrypted and used only on our servers.",
+      "url": "https://dub.co/docs/api-reference/authentication"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Dub connector, fill in the field and click **Connect**. Awwtomation checks the connection with Dub straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Dub as Connected with your account name. Ask the AI a question about your Dub data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Dub did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Dub and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Dub rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://dub.co/docs/api-reference/authentication"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "x-twitter",
+  "credentialSummary": "A sign-in from your X (Twitter) account.",
+  "difficulty": "easy",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A X (Twitter) account that can create API credentials"
+  ],
+  "console": {
+    "name": "X (Twitter)",
+    "entryUrl": "https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Client ID (optional)",
+      "body": "X Developer Console, open your app, then Keys and tokens, OAuth 2.0 Client ID and Client Secret. Under User authentication settings turn on OAuth 2.0, pick Web App or Native App, set App permissions to Read and write and Direct message, and add the callback URL shown here.",
+      "url": "https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code"
+    },
+    {
+      "title": "Client Secret (optional)",
+      "body": "Shown under the Client ID for a Web App or Automated App (a confidential client). Leave it empty for a Native App or Single page App. Stored encrypted."
+    },
+    {
+      "title": "App-only Bearer Token (optional)",
+      "body": "Keys and tokens, Bearer Token. Some tools take only this token: compliance jobs, filtered stream rules, post usage and full-archive counts. Paste it with no Client ID for a read-only connection to public data with no sign-in. Stored encrypted."
+    },
+    {
+      "title": "Permissions to ask for (optional)",
+      "body": "What the sign-in may do. offline.access is always added so the connection stays signed in."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the X (Twitter) connector, fill in the fields and click **Connect**. Awwtomation checks the connection with X (Twitter) straight away."
+    }
+  ],
+  "verify": "Awwtomation shows X (Twitter) as Connected with your account name. Ask the AI a question about your X (Twitter) data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "X (Twitter) did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in X (Twitter) and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "X (Twitter) rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code"
+  ]
+}

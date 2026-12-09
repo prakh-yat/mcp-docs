@@ -1,0 +1,53 @@
+{
+  "slug": "copper",
+  "credentialSummary": "A Copper API key from Settings, Integrations, API Keys, and the email of the user who created it.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Copper admin on a paid plan"
+  ],
+  "console": {
+    "name": "Copper",
+    "entryUrl": "https://app.copper.com/companies/settings/integrations",
+    "theme": "light",
+    "brand": "#ff3465"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In Copper open Settings → Integrations → API Keys → Generate API Key (admins only), and copy it.",
+      "url": "https://developer.copper.com/introduction/authentication.html"
+    },
+    {
+      "title": "Get the copper user email",
+      "body": "The email address of the Copper user who generated the key."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Copper connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Copper straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Copper as Connected with your account name. Ask the AI a question about your Copper data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The email does not match the user who generated the key.",
+      "fix": "Enter that user's exact email."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "More than 180 requests in a minute.",
+      "fix": "Wait a minute and retry."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    }
+  ],
+  "sources": [
+    "https://developer.copper.com/introduction/authentication.html"
+  ],
+  "apiBaseUrl": "https://api.copper.com/developer_api/v1",
+  "rateLimits": "180 requests a minute per user."
+}

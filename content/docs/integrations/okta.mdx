@@ -1,0 +1,83 @@
+---
+title: "Okta"
+description: "Connect Okta to manage users, groups, apps and policies and review sign-in logs from your AI. Step-by-step setup for Claude, ChatGPT and other MCP clients."
+slug: "okta"
+authKind: "credentials"
+category: "Developer & Infrastructure"
+providerDocsUrl: "https://developer.okta.com/docs/guides/create-an-api-token/main/"
+tagline: "Connect Okta to manage users, groups, apps and policies and review sign-in logs from your AI."
+---
+Your Okta domain and an API token from Security, API, Tokens in the Admin Console.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://<your-org>.okta.com/api/v1"},{"label":"Rate limits","value":"Okta rate-limits per endpoint; responses carry X-Rate-Limit headers."}]} />
+
+## What you need
+
+- An Okta admin account (Read-only Administrator or higher) to create the token
+
+## Get your Okta credentials
+
+<Steps>
+
+<Step>
+
+### Get the okta domain
+
+The address you sign in to Okta at, e.g. acme.okta.com or a custom domain like login.acme.com.
+
+[Go to this page in Okta](https://developer.okta.com/docs/guides/create-an-api-token/main/)
+
+</Step>
+
+<Step>
+
+### Get the api token
+
+In the Okta Admin Console open Security → API → Tokens → Create token, name it, and copy the value (it is shown once). Tokens expire after 30 days unused.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Okta connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Okta straight away.
+
+</Step>
+
+</Steps>
+
+## Add Okta to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Okta** to open **Connect Okta**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="okta" />
+
+**Check and connect.** As you paste, the form checks the credential with Okta and shows the account it reached, and whether the key can make changes or is read-only. **Connect Okta** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Okta while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Okta as Connected with your account name. Ask the AI a question about your Okta data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Invalid token provided","cause":"The token expired (30 days unused) or the domain is the -admin address.","fix":"Create a new token and use acme.okta.com, not acme-admin.okta.com."},{"problem":"403 You do not have permission","cause":"The admin who created the token lacks that permission.","fix":"Create the token as an admin with the needed role."},{"problem":"429 Too Many Requests","cause":"Okta rate-limited the account.","fix":"Wait a moment and retry."}]} />
+
+## Related links
+
+- [Okta API documentation](https://developer.okta.com/docs/guides/create-an-api-token/main/)
+- [Okta credentials screen](https://login.okta.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

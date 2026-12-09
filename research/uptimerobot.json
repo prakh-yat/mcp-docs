@@ -1,0 +1,49 @@
+{
+  "slug": "uptimerobot",
+  "credentialSummary": "The Main API key (or Read-only API key) from Integrations & API in UptimeRobot.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "An UptimeRobot account"
+  ],
+  "console": {
+    "name": "UptimeRobot",
+    "entryUrl": "https://dashboard.uptimerobot.com/integrations",
+    "theme": "light",
+    "brand": "#3bd671"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In UptimeRobot open Integrations & API → API → Main API key (or Read-only API key) → Create, and copy it. Monitor-specific keys only see one monitor.",
+      "url": "https://uptimerobot.com/api/v3/"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the UptimeRobot connector, fill in the field and click **Connect**. Awwtomation checks the connection with UptimeRobot straight away."
+    }
+  ],
+  "verify": "Awwtomation shows UptimeRobot as Connected with your account name. Ask the AI a question about your UptimeRobot data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "A monitor-specific key was used, or the key was reset.",
+      "fix": "Create a Main or Read-only API key."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "The plan's per-minute limit was reached.",
+      "fix": "Wait a minute and retry."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    }
+  ],
+  "sources": [
+    "https://uptimerobot.com/api/v3/"
+  ],
+  "apiBaseUrl": "https://api.uptimerobot.com/v3",
+  "rateLimits": "10 requests a minute on Free, more on paid plans."
+}

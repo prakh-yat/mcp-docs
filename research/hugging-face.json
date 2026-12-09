@@ -1,0 +1,47 @@
+{
+  "slug": "hugging-face",
+  "credentialSummary": "A user access token from your Hugging Face account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Hugging Face account that can create API credentials"
+  ],
+  "console": {
+    "name": "Hugging Face",
+    "entryUrl": "https://huggingface.co/docs/hub/security-tokens",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the user access token",
+      "body": "On huggingface.co open your profile menu, then Settings, Access Tokens, and select Create new token. Pick Write (or Fine-grained, and tick the repos and Inference Providers permission you want). Copy it right away: it is shown only once. Stored encrypted and used only on our servers.",
+      "url": "https://huggingface.co/docs/hub/security-tokens"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Hugging Face connector, fill in the field and click **Connect**. Awwtomation checks the connection with Hugging Face straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Hugging Face as Connected with your account name. Ask the AI a question about your Hugging Face data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Hugging Face did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Hugging Face and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Hugging Face rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://huggingface.co/docs/hub/security-tokens"
+  ]
+}

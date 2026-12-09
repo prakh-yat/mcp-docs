@@ -1,0 +1,47 @@
+{
+  "slug": "ideogram",
+  "credentialSummary": "A api key from your Ideogram account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Ideogram account that can create API credentials"
+  ],
+  "console": {
+    "name": "Ideogram",
+    "entryUrl": "https://developer.ideogram.ai/v2/ideogram-api/authentication",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In the Ideogram app open your avatar, then Settings, API (or go to ideogram.ai/platform). Choose Create key, name it, and copy it right away: it is shown only once. Add credits under Wallet & Billing first, or calls will be refused. Stored encrypted and used only on our servers.",
+      "url": "https://developer.ideogram.ai/v2/ideogram-api/authentication"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Ideogram connector, fill in the field and click **Connect**. Awwtomation checks the connection with Ideogram straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Ideogram as Connected with your account name. Ask the AI a question about your Ideogram data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Ideogram did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Ideogram and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Ideogram rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://developer.ideogram.ai/v2/ideogram-api/authentication"
+  ]
+}

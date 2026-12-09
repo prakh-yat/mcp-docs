@@ -1,0 +1,53 @@
+{
+  "slug": "insightly",
+  "credentialSummary": "The API key and API URL shown under User Settings, API in Insightly.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A paid Insightly plan (the free plan has no API access)"
+  ],
+  "console": {
+    "name": "Insightly",
+    "entryUrl": "https://crm.na1.insightly.com/Users/UserSettings",
+    "theme": "light",
+    "brand": "#f26722"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In Insightly click your profile picture → User Settings → API, and copy the API key.",
+      "url": "https://api.insightly.com/v3.1/Help"
+    },
+    {
+      "title": "API URL (optional)",
+      "body": "Shown under the key on the same page. It names your account’s region (na1, eu1, au1…). Leave blank for na1."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Insightly connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Insightly straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Insightly as Connected with your account name. Ask the AI a question about your Insightly data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key is wrong or the API URL is for another region.",
+      "fix": "Copy both the key and the API URL from User Settings, API."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "The daily or per-second quota was reached.",
+      "fix": "Wait for the quota to reset."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    }
+  ],
+  "sources": [
+    "https://api.insightly.com/v3.1/Help"
+  ],
+  "apiBaseUrl": "https://api.<pod>.insightly.com/v3.1",
+  "rateLimits": "5 to 10 requests a second and a daily quota by plan."
+}

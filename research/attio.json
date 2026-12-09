@@ -1,0 +1,47 @@
+{
+  "slug": "attio",
+  "credentialSummary": "A access token from your Attio account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Attio account that can create API credentials"
+  ],
+  "console": {
+    "name": "Attio",
+    "entryUrl": "https://attio.com/help/reference/apps/generating-an-api-key",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the access token",
+      "body": "In Attio, open the menu next to your workspace name, then Workspace settings, Developers, New access token. Name it, set its scopes, and copy the token. Only workspace admins can make one.",
+      "url": "https://attio.com/help/reference/apps/generating-an-api-key"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Attio connector, fill in the field and click **Connect**. Awwtomation checks the connection with Attio straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Attio as Connected with your account name. Ask the AI a question about your Attio data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Attio did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Attio and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Attio rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://attio.com/help/reference/apps/generating-an-api-key"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "pinecone",
+  "credentialSummary": "A api key from your Pinecone account.",
+  "difficulty": "easy",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A Pinecone account that can create API credentials"
+  ],
+  "console": {
+    "name": "Pinecone",
+    "entryUrl": "https://docs.pinecone.io/admin/projects/manage-api-keys",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In the Pinecone console, open your project, then API keys, and select + API key. Give it a name, keep the permissions on All, select Create key and copy it right away: it is shown only once. Stored encrypted and used only on our servers.",
+      "url": "https://docs.pinecone.io/admin/projects/manage-api-keys"
+    },
+    {
+      "title": "Service account client id (optional)",
+      "body": "Optional, for admin tools (projects, API keys, users, service accounts, cost exports). In the Pinecone console open Settings, Access, Service accounts, create one with the organization role it needs, add it to the project, and copy its client id."
+    },
+    {
+      "title": "Service account client secret (optional)",
+      "body": "The client secret shown once when the service account is created or its secret is rotated."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Pinecone connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Pinecone straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Pinecone as Connected with your account name. Ask the AI a question about your Pinecone data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Pinecone did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Pinecone and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Pinecone rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://docs.pinecone.io/admin/projects/manage-api-keys"
+  ]
+}

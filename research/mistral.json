@@ -1,0 +1,51 @@
+{
+  "slug": "mistral",
+  "credentialSummary": "A api key from your Mistral AI account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Mistral AI account that can create API credentials"
+  ],
+  "console": {
+    "name": "Mistral AI",
+    "entryUrl": "https://docs.mistral.ai/admin/identity-access/api-keys",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In Mistral Studio (console.mistral.ai) open API keys and create a key for the Workspace your AI should use. Copy it right away, it is shown only once. Stored encrypted and used only on our servers.",
+      "url": "https://docs.mistral.ai/admin/identity-access/api-keys"
+    },
+    {
+      "title": "Admin key (optional)",
+      "body": "Only for the admin tools: users, workspaces, spending limits, audit logs and API keys. An Organization Admin creates it in the Mistral Admin panel. Leave blank otherwise."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Mistral AI connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Mistral AI straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Mistral AI as Connected with your account name. Ask the AI a question about your Mistral AI data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Mistral AI did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Mistral AI and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Mistral AI rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://docs.mistral.ai/admin/identity-access/api-keys"
+  ]
+}

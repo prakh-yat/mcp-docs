@@ -1,0 +1,53 @@
+{
+  "slug": "personio",
+  "credentialSummary": "A client ID and client secret from Settings, Integrations, API credentials in Personio, with the scopes you choose.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Personio admin who can create API credentials"
+  ],
+  "console": {
+    "name": "Personio",
+    "entryUrl": "https://app.personio.com",
+    "theme": "light",
+    "brand": "#1c1c1c"
+  },
+  "steps": [
+    {
+      "title": "Get the client id",
+      "body": "In Personio open Settings → Integrations → API credentials → Generate new credentials. Pick the scopes (e.g. Persons, Absences, Attendances, Projects, Recruiting) and readable attributes, then copy the client ID.",
+      "url": "https://developer.personio.de/docs/getting-started-with-the-personio-api"
+    },
+    {
+      "title": "Get the client secret",
+      "body": "Shown once next to the client ID."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Personio connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Personio straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Personio as Connected with your account name. Ask the AI a question about your Personio data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 invalid_client",
+      "cause": "The secret was copied wrongly or the credentials were deleted.",
+      "fix": "Generate new credentials; the secret is shown once."
+    },
+    {
+      "problem": "403 on a call",
+      "cause": "The credentials lack that scope or attribute.",
+      "fix": "Edit the API credentials and add the scope, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Personio rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://developer.personio.de/docs/getting-started-with-the-personio-api"
+  ],
+  "apiBaseUrl": "https://api.personio.de/v2",
+  "rateLimits": "Personio rate-limits per credential; 429 means slow down."
+}

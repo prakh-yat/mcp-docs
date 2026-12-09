@@ -1,0 +1,115 @@
+---
+title: "Langfuse"
+description: "Connect Langfuse to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "langfuse"
+authKind: "credentials"
+category: "Other"
+providerDocsUrl: "https://langfuse.com/docs/api-and-data-platform/features/public-api"
+tagline: "Connect Langfuse to read your AI app traces, cost and latency, manage and deploy prompts, score answers, and run datasets and experiments to see which changes make your agents better."
+---
+A public key and secret key from your Langfuse account.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Langfuse account that can create API credentials
+
+## Get your Langfuse credentials
+
+<Steps>
+
+<Step>
+
+### Get the public key
+
+In Langfuse open your project, then Settings > API Keys > Create new API keys. Keep Full access, select Create API key, and copy the public key (pk-lf-...).
+
+[Go to this page in Langfuse](https://langfuse.com/docs/api-and-data-platform/features/public-api)
+
+</Step>
+
+<Step>
+
+### Get the secret key
+
+The secret key (sk-lf-...) from the same dialog. Langfuse shows it only once, so make a new pair if you closed it. Stored encrypted and used only on our servers.
+
+</Step>
+
+<Step>
+
+### Region (optional)
+
+The Langfuse Cloud region your project is in, as in the address you open it at. If the keys do not work in the region chosen, the other cloud regions are tried.
+
+</Step>
+
+<Step>
+
+### Self-hosted address (optional)
+
+Only for a self-hosted Langfuse: the public https address you open it at. Leave empty for Langfuse Cloud.
+
+</Step>
+
+<Step>
+
+### Organization public key (optional)
+
+Only to manage projects, members, API keys and SCIM. Create one in Langfuse under Organization Settings > API Keys > Create new API keys. Leave empty for traces, prompts and datasets.
+
+</Step>
+
+<Step>
+
+### Organization secret key (optional)
+
+The secret key of the same organization key pair.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Langfuse connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Langfuse straight away.
+
+</Step>
+
+</Steps>
+
+## Add Langfuse to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Langfuse** to open **Connect Langfuse**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="langfuse" />
+
+**Check and connect.** As you paste, the form checks the credential with Langfuse and shows the account it reached, and whether the key can make changes or is read-only. **Connect Langfuse** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Langfuse while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Langfuse as Connected with your account name. Ask the AI a question about your Langfuse data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Langfuse did not accept the key: it was revoked, expired or copied incompletely.","fix":"Create a new key in Langfuse and reconnect."},{"problem":"403 Forbidden","cause":"The key lacks a permission or the plan does not include API access.","fix":"Check the key's permissions and the plan, then reconnect."},{"problem":"429 Too Many Requests","cause":"Langfuse rate-limited the account.","fix":"Wait a moment and retry."}]} />
+
+## Related links
+
+- [Langfuse API documentation](https://langfuse.com/docs/api-and-data-platform/features/public-api)
+- [Langfuse credentials screen](https://langfuse.com/docs/api-and-data-platform/features/public-api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

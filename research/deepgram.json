@@ -1,0 +1,51 @@
+{
+  "slug": "deepgram",
+  "credentialSummary": "A api key from your Deepgram account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Deepgram account that can create API credentials"
+  ],
+  "console": {
+    "name": "Deepgram",
+    "entryUrl": "https://developers.deepgram.com/docs/create-additional-api-keys",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In the Deepgram Console open your project, then API Keys in the left menu, and select Create a New API Key. Name it, pick a role (Member is enough to transcribe and speak; Admin or Owner also manages keys, members and billing), and copy the key right away: it is shown only once. Stored encrypted and used only on our servers.",
+      "url": "https://developers.deepgram.com/docs/create-additional-api-keys"
+    },
+    {
+      "title": "Data region (optional)",
+      "body": "Where Deepgram processes your audio and text. Leave Global unless your data has to stay in one region. Your key works in every region."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Deepgram connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Deepgram straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Deepgram as Connected with your account name. Ask the AI a question about your Deepgram data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Deepgram did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Deepgram and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Deepgram rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://developers.deepgram.com/docs/create-additional-api-keys"
+  ]
+}

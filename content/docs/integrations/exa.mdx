@@ -1,0 +1,91 @@
+---
+title: "Exa"
+description: "Connect Exa to search the web, read pages, get cited answers, run deep research, and build enriched lists of companies and people."
+slug: "exa"
+authKind: "credentials"
+category: "Other"
+providerDocsUrl: "https://exa.ai/docs/get-started/quickstart"
+tagline: "Connect Exa to search the web, read pages, get cited answers, run deep research, and build enriched lists of companies and people."
+---
+A api key from your Exa account.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Exa account that can create API credentials
+
+## Get your Exa credentials
+
+<Steps>
+
+<Step>
+
+### Get the api key
+
+In the Exa dashboard (dashboard.exa.ai) open API Keys in the left menu and select Create Key. Give it a name, and a budget if you want a spending cap, then copy the key. Stored encrypted and used only on our servers.
+
+[Go to this page in Exa](https://exa.ai/docs/get-started/quickstart)
+
+</Step>
+
+<Step>
+
+### Team Management key (optional)
+
+Only for managing keys and reading credits and usage. Exa turns on Team Management per team: ask support@exa.ai, then paste the service key they enable here. Leave empty to search, read and build Websets.
+
+</Step>
+
+<Step>
+
+### Data region (optional)
+
+Leave Global unless your team has an EU key from Exa. EU sends search and page contents to api.eu.exa.ai, which serves auto and lite search only.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Exa connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Exa straight away.
+
+</Step>
+
+</Steps>
+
+## Add Exa to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Exa** to open **Connect Exa**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="exa" />
+
+**Check and connect.** As you paste, the form checks the credential with Exa and shows the account it reached, and whether the key can make changes or is read-only. **Connect Exa** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Exa while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Exa as Connected with your account name. Ask the AI a question about your Exa data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Exa did not accept the key: it was revoked, expired or copied incompletely.","fix":"Create a new key in Exa and reconnect."},{"problem":"403 Forbidden","cause":"The key lacks a permission or the plan does not include API access.","fix":"Check the key's permissions and the plan, then reconnect."},{"problem":"429 Too Many Requests","cause":"Exa rate-limited the account.","fix":"Wait a moment and retry."}]} />
+
+## Related links
+
+- [Exa API documentation](https://exa.ai/docs/get-started/quickstart)
+- [Exa credentials screen](https://exa.ai/docs/get-started/quickstart)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

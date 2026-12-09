@@ -1,0 +1,51 @@
+{
+  "slug": "black-forest-labs",
+  "credentialSummary": "A api key from your Black Forest Labs (FLUX) account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Black Forest Labs (FLUX) account that can create API credentials"
+  ],
+  "console": {
+    "name": "Black Forest Labs (FLUX)",
+    "entryUrl": "https://docs.bfl.ai/account_management/organizations_projects",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In the BFL dashboard (dashboard.bfl.ai) open your project, then API, Keys in the sidebar, and choose Add Key. Copy it right away: it is shown only once. Stored encrypted and used only on our servers.",
+      "url": "https://docs.bfl.ai/account_management/organizations_projects"
+    },
+    {
+      "title": "Region (optional)",
+      "body": "Leave on Global. Choose EU only or US only if your images must be processed inside that region. The same key works for all three."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Black Forest Labs (FLUX) connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Black Forest Labs (FLUX) straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Black Forest Labs (FLUX) as Connected with your account name. Ask the AI a question about your Black Forest Labs (FLUX) data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Black Forest Labs (FLUX) did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Black Forest Labs (FLUX) and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Black Forest Labs (FLUX) rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://docs.bfl.ai/account_management/organizations_projects"
+  ]
+}

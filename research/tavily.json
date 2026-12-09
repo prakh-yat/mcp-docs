@@ -1,0 +1,51 @@
+{
+  "slug": "tavily",
+  "credentialSummary": "A api key from your Tavily account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Tavily account that can create API credentials"
+  ],
+  "console": {
+    "name": "Tavily",
+    "entryUrl": "https://docs.tavily.com/documentation/api-headers",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "Sign in at app.tavily.com. On the Overview page, under API Keys, copy the default key or choose + to create a new one. Stored encrypted and used only on our servers.",
+      "url": "https://docs.tavily.com/documentation/api-headers"
+    },
+    {
+      "title": "Project ID (optional)",
+      "body": "Optional. Any name you choose: it is sent as X-Project-ID so the Tavily dashboard and usage logs show these calls under that project."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Tavily connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Tavily straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Tavily as Connected with your account name. Ask the AI a question about your Tavily data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Tavily did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Tavily and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Tavily rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://docs.tavily.com/documentation/api-headers"
+  ]
+}

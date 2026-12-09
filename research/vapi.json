@@ -1,0 +1,51 @@
+{
+  "slug": "vapi",
+  "credentialSummary": "A private api key from your Vapi account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Vapi account that can create API credentials"
+  ],
+  "console": {
+    "name": "Vapi",
+    "entryUrl": "https://docs.vapi.ai/security-and-privacy/api-keys",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the private api key",
+      "body": "In the Vapi Dashboard open Org Settings, then API Keys. Under Private API Keys select Add Key (or copy an existing one with the copy icon). Use the private key, not the public key. A private key reaches everything in the organization. Stored encrypted and used only on our servers.",
+      "url": "https://docs.vapi.ai/security-and-privacy/api-keys"
+    },
+    {
+      "title": "Region (optional)",
+      "body": "Leave United States unless your organization is on Vapi's EU region (you sign in at dashboard.eu.vapi.ai)."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Vapi connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Vapi straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Vapi as Connected with your account name. Ask the AI a question about your Vapi data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Vapi did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Vapi and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Vapi rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://docs.vapi.ai/security-and-privacy/api-keys"
+  ]
+}

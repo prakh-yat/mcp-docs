@@ -1,0 +1,83 @@
+---
+title: "Matomo"
+description: "Connect Matomo to report on visits, goals, ecommerce and campaigns and manage sites from your AI. Setup guide for Claude, ChatGPT and other MCP clients."
+slug: "matomo"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://matomo.org/faq/general/faq_114/"
+tagline: "Connect Matomo to report on visits, goals, ecommerce and campaigns and manage sites from your AI."
+---
+Your Matomo address and a personal auth token from Administration, Personal, Security, Auth tokens.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://<your-matomo>/index.php"},{"label":"Rate limits","value":"No fixed limit; large reports can be slow."}]} />
+
+## What you need
+
+- A Matomo user with at least view access to a website
+
+## Get your Matomo credentials
+
+<Steps>
+
+<Step>
+
+### Get the matomo address
+
+The address you open Matomo at, e.g. https://yourcompany.matomo.cloud or `https://analytics.example.com`.
+
+[Go to this page in Matomo](https://matomo.org/faq/general/faq_114/)
+
+</Step>
+
+<Step>
+
+### Get the auth token
+
+In Matomo open Administration (cog) → Personal → Security → Auth tokens → Create new token, confirm your password, and copy it.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Matomo connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Matomo straight away.
+
+</Step>
+
+</Steps>
+
+## Add Matomo to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Matomo** to open **Connect Matomo**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="matomo" />
+
+**Check and connect.** As you paste, the form checks the credential with Matomo and shows the account it reached, and whether the key can make changes or is read-only. **Connect Matomo** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Matomo while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Matomo as Connected with your account name. Ask the AI a question about your Matomo data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Your token_auth is invalid","cause":"The token was deleted or copied incompletely.","fix":"Create a new auth token."},{"problem":"You can't access this resource","cause":"The user has no access to that site.","fix":"Give the user view (or write) access in Administration, Websites, Manage."},{"problem":"401 Unauthorized","cause":"Matomo did not accept the key: it was revoked, expired or copied incompletely.","fix":"Create a new key in Matomo and reconnect."},{"problem":"403 Forbidden","cause":"The key lacks a permission or the plan does not include API access.","fix":"Check the key's permissions and the plan, then reconnect."},{"problem":"429 Too Many Requests","cause":"Matomo rate-limited the account.","fix":"Wait a moment and retry."}]} />
+
+## Related links
+
+- [Matomo API documentation](https://matomo.org/faq/general/faq_114/)
+- [Matomo credentials screen](https://matomo.org/faq/general/faq_114/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

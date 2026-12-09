@@ -1,0 +1,53 @@
+{
+  "slug": "teamtailor",
+  "credentialSummary": "An API key from Settings, Integrations, API keys in Teamtailor, with Admin scope.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Teamtailor admin account"
+  ],
+  "console": {
+    "name": "Teamtailor",
+    "entryUrl": "https://app.teamtailor.com",
+    "theme": "light",
+    "brand": "#f9a8e0"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In Teamtailor open Settings → Integrations → API keys → New API key. Choose the Admin scope (Public keys only see published jobs) and Read or Read and write, then copy it.",
+      "url": "https://docs.teamtailor.com/"
+    },
+    {
+      "title": "Get the data region",
+      "body": "Pick the region your Teamtailor address is in."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Teamtailor connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Teamtailor straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Teamtailor as Connected with your account name. Ask the AI a question about your Teamtailor data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key is wrong or the region does not match your account (North America uses app.na.teamtailor.com).",
+      "fix": "Pick the region that matches your Teamtailor address."
+    },
+    {
+      "problem": "403 or missing records",
+      "cause": "The key has Public scope.",
+      "fix": "Create an Admin key."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Teamtailor rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://docs.teamtailor.com/"
+  ],
+  "apiBaseUrl": "https://api.teamtailor.com/v1",
+  "rateLimits": "50 requests per 10 seconds per key."
+}

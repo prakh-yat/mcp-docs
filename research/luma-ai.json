@@ -1,0 +1,51 @@
+{
+  "slug": "luma-ai",
+  "credentialSummary": "A api key from your Luma AI (Dream Machine) account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Luma AI (Dream Machine) account that can create API credentials"
+  ],
+  "console": {
+    "name": "Luma AI (Dream Machine)",
+    "entryUrl": "https://docs.lumalabs.ai/guides/quickstart/",
+    "theme": "light",
+    "brand": "#7c3aed"
+  },
+  "steps": [
+    {
+      "title": "Get the api key",
+      "body": "In Luma, open Settings, then Developer (app.lumalabs.ai/settings/developer), or the developer dashboard at platform.lumalabs.ai, and choose Create API key. Copy it right away: it is shown only once. An older Dream Machine key from lumalabs.ai/dream-machine/api/keys also works, for the Dream Machine tools. Stored encrypted and used only on our servers.",
+      "url": "https://docs.lumalabs.ai/guides/quickstart/"
+    },
+    {
+      "title": "Admin read key (optional) (optional)",
+      "body": "Enterprise accounts only, for team usage reports. In Developer settings an account owner chooses New Read key. It can read usage and nothing else. Leave empty if you do not need it."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Luma AI (Dream Machine) connector, fill in the fields and click **Connect**. Awwtomation checks the connection with Luma AI (Dream Machine) straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Luma AI (Dream Machine) as Connected with your account name. Ask the AI a question about your Luma AI (Dream Machine) data to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Luma AI (Dream Machine) did not accept the key: it was revoked, expired or copied incompletely.",
+      "fix": "Create a new key in Luma AI (Dream Machine) and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks a permission or the plan does not include API access.",
+      "fix": "Check the key's permissions and the plan, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Luma AI (Dream Machine) rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://docs.lumalabs.ai/guides/quickstart/"
+  ]
+}

@@ -1,0 +1,76 @@
+---
+title: "Mailchimp Transactional"
+description: "Connect Mailchimp Transactional (Mandrill) to send email, manage templates and see delivery stats from your AI. MCP setup guide for Claude and ChatGPT."
+slug: "mailchimp-transactional"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://mailchimp.com/developer/transactional/guides/quick-start/"
+tagline: "Connect Mailchimp Transactional (Mandrill) to send email, manage templates and see delivery stats from your AI."
+---
+A Mailchimp Transactional (Mandrill) API key from Settings, SMTP & API Info.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://mandrillapp.com/api/1.3"},{"label":"Rate limits","value":"Sending is limited by the hourly quota on the account; API calls are not otherwise rate-limited."}]} />
+
+## What you need
+
+- A Mailchimp Standard plan or higher with the Transactional Email add-on
+- A verified sending domain to send from
+
+## Get your Mailchimp Transactional credentials
+
+<Steps>
+
+<Step>
+
+### Get the api key
+
+In Mailchimp Transactional open Settings → SMTP & API Info → Add API Key, and copy it. Test keys send nothing.
+
+[Go to this page in Mailchimp Transactional](https://mailchimp.com/developer/transactional/guides/quick-start/)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Mailchimp Transactional connector, fill in the field and click **Connect**. Awwtomation checks the connection with Mailchimp Transactional straight away.
+
+</Step>
+
+</Steps>
+
+## Add Mailchimp Transactional to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Mailchimp Transactional** to open **Connect Mailchimp Transactional**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="mailchimp-transactional" />
+
+**Check and connect.** As you paste, the form checks the credential with Mailchimp Transactional and shows the account it reached, and whether the key can make changes or is read-only. **Connect Mailchimp Transactional** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Mailchimp Transactional while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Mailchimp Transactional as Connected with your account name. Ask the AI a question about your Mailchimp Transactional data to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Invalid_Key","cause":"The key was deleted, or it is a Mailchimp Marketing key instead of a Transactional one.","fix":"Create a key under Settings, SMTP & API Info in Mailchimp Transactional (mandrillapp.com)."},{"problem":"PaymentRequired","cause":"The Transactional add-on is missing or out of credits.","fix":"Add Transactional or buy a block of credits in Mailchimp."},{"problem":"Emails rejected as unsigned","cause":"The from domain is not verified.","fix":"Verify and authenticate the domain under Settings, Domains."},{"problem":"401 Unauthorized","cause":"Mailchimp Transactional did not accept the key: it was revoked, expired or copied incompletely.","fix":"Create a new key in Mailchimp Transactional and reconnect."},{"problem":"403 Forbidden","cause":"The key lacks a permission or the plan does not include API access.","fix":"Check the key's permissions and the plan, then reconnect."}]} />
+
+## Related links
+
+- [Mailchimp Transactional API documentation](https://mailchimp.com/developer/transactional/guides/quick-start/)
+- [Mailchimp Transactional credentials screen](https://mandrillapp.com/settings)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)
