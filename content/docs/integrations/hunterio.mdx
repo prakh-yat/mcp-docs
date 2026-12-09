@@ -1,0 +1,101 @@
+---
+title: "Hunter"
+description: "Connect Hunter to find and verify professional email addresses, enrich people and companies, and manage your leads and outreach campaigns."
+slug: "hunterio"
+authKind: "credentials"
+category: "CRM & Sales"
+providerDocsUrl: "https://hunter.io/api-documentation/v2"
+tagline: "Connect Hunter to find and verify professional email addresses, enrich people and companies, and manage your leads and outreach campaigns."
+---
+One Hunter API key, generated on the API keys page of your Hunter dashboard, pasted into Awwtomation's API key field.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.hunter.io/v2"},{"label":"Rate limits","value":"Per endpoint: Domain Search, Email Finder and the Enrichment endpoints allow 15 requests per second and 500 per minute, Email Verifier 10 per second and 300 per minute, Discover 5 per second and 50 per minute. Monthly request volume is set by your plan."}]} />
+
+## What you need
+
+- A Hunter account, including the Free plan with its smaller monthly request allowance
+- Sign in as the account whose data Awwtomation should see, because the connection is locked to that key's account
+- Enough monthly search and verification credits on the plan for the tools you intend to run
+
+## Get your Hunter credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to Hunter
+
+Sign in at **hunter.io** with the account that owns the data you want Awwtomation to reach.
+
+[Go to this page in Hunter](https://hunter.io/users/sign_in)
+
+</Step>
+
+<Step>
+
+### Open the API keys page
+
+Open **hunter.io/api-keys** from the account menu. Existing keys are listed with their name, masked value and creation date.
+
+[Go to this page in Hunter](https://hunter.io/api-keys)
+
+<StepScreen console={{"name":"Hunter","theme":"light","brand":"#FA5320","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Discover","icon":"Search","section":"Find"},{"label":"Domain Search","icon":"Globe","section":"Find"},{"label":"Email Finder","icon":"Mail","section":"Find"},{"label":"Email Verifier","icon":"Shield","section":"Find"},{"label":"Bulk tasks","icon":"Layers","section":"Find"},{"label":"Leads","icon":"Users","section":"Engage"},{"label":"Sequences","icon":"Megaphone","section":"Engage"},{"label":"API keys","icon":"Key","section":"Account"},{"label":"Integrations","icon":"Plug","section":"Account"},{"label":"Team","icon":"Users","section":"Account"},{"label":"Billing","icon":"CreditCard","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search a domain or a name","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"hunter.io/api-keys","sidebarActive":"API keys","breadcrumb":"Account / API keys","bodyTitle":"API keys","bodySubtitle":"Retrieve, generate or delete the keys that authenticate your API requests.","elements":[{"kind":"banner","tone":"info","text":"Your API key identifies your account. Keep it secret."},{"kind":"toolbar","buttons":[{"label":"Create a new API key","primary":true,"mark":true}]},{"kind":"table","head":["Name","API key","Created","Status"],"rows":[[{"t":"Default","sub":"Created with your account"},"a1b2****7f3e","Mar 4, 2026",{"pill":"Active","tone":"success"}],[{"t":"Sheets add-on","sub":"Google Sheets"},"5e77****c410","Nov 12, 2025",{"pill":"Active","tone":"success"}]]},{"kind":"note","text":"Hunter keys carry no scope picker. One key reaches every endpoint your plan includes."}]}} />
+
+</Step>
+
+<Step>
+
+### Generate a key named for Awwtomation
+
+Click **Create a new API key**, name it `Awwtomation`, then click **Create**. Copy the value with the **Copy** button rather than by selecting the text.
+
+[Go to this page in Hunter](https://hunter.io/api-keys)
+
+<StepScreen console={{"name":"Hunter","theme":"light","brand":"#FA5320","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Discover","icon":"Search","section":"Find"},{"label":"Domain Search","icon":"Globe","section":"Find"},{"label":"Email Finder","icon":"Mail","section":"Find"},{"label":"Email Verifier","icon":"Shield","section":"Find"},{"label":"Bulk tasks","icon":"Layers","section":"Find"},{"label":"Leads","icon":"Users","section":"Engage"},{"label":"Sequences","icon":"Megaphone","section":"Engage"},{"label":"API keys","icon":"Key","section":"Account"},{"label":"Integrations","icon":"Plug","section":"Account"},{"label":"Team","icon":"Users","section":"Account"},{"label":"Billing","icon":"CreditCard","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search a domain or a name","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"hunter.io/api-keys","sidebarActive":"API keys","breadcrumb":"Account / API keys","bodyTitle":"API keys","bodySubtitle":"Retrieve, generate or delete the keys that authenticate your API requests.","elements":[{"kind":"modal","title":"Create a new API key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"Name this key","mono":false},{"label":"API key","value":"c93f****2d10","placeholder":null,"mono":true}],"checks":[],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Done","primary":false,"mark":false}]},{"kind":"note","text":"A key per integration lets you delete one without breaking the others."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+In Awwtomation, open the Hunter connector and paste the value into **API key**. Click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Hunter to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Hunter** to open **Connect Hunter**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="hunterio" />
+
+**Check and connect.** As you paste, the form checks the credential with Hunter and shows the account it reached, and whether the key can make changes or is read-only. **Connect Hunter** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Hunter while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Hunter connector Connected and shows your Hunter account email and remaining monthly credits. A test Domain Search returns email results for the domain you try.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized on every call","cause":"The key was mistyped, carries a trailing space, or was deleted from hunter.io/api-keys.","fix":"Re-copy the key from hunter.io/api-keys with the copy button rather than by selecting text, then re-save the Awwtomation connection."},{"problem":"Requests succeed but return no emails and no error","cause":"Your monthly credits are exhausted, or the domain has no public addresses in Hunter's index.","fix":"Check the remaining credits on your Hunter dashboard, then upgrade the plan or wait for the monthly reset."},{"problem":"429 Too Many Requests","cause":"You crossed a per-endpoint rate limit. Discover is the tightest at 5 requests per second.","fix":"Slow the calls down and retry. The limits are per second and per minute, so a short pause clears them."},{"problem":"Data looks like a different company's","cause":"The key belongs to a different Hunter account, such as a personal one rather than the team workspace.","fix":"Sign out, sign in as the correct account, generate a fresh key there and reconnect."},{"problem":"Deleting a key broke another tool","cause":"Hunter keys are account-wide and often shared across the browser extension, the Sheets add-on and other integrations.","fix":"Keep one named key per integration so you can delete the Awwtomation key on its own."}]} />
+
+## Related links
+
+- [Hunter API documentation](https://hunter.io/api-documentation/v2)
+- [Hunter credentials screen](https://hunter.io/api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,121 @@
+---
+title: "Brex"
+description: "Connect Brex to review card spend, chase missing receipts, manage cards, budgets and vendors, and pay vendors from one place."
+slug: "brex"
+authKind: "credentials"
+category: "Finance & Billing"
+providerDocsUrl: "https://developer.brex.com/guides/authentication"
+tagline: "Connect Brex to review card spend, chase missing receipts, manage cards, budgets and vendors, and pay vendors from one place."
+---
+You end up pasting one API token that you make in your Brex dashboard. It starts with bxt_, and Brex shows it only once.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.brex.com"},{"label":"Rate limits","value":"Brex allows 1,000 requests in 60 seconds, 1,000 transfers and 5,000 new cards in 24 hours, and 100 international wires in 24 hours, per account."}]} />
+
+## What you need
+
+- A Brex account where you are an account admin or card admin: only they can make an API token
+- Your company accepting Brex's developer terms, which the Developer page asks for the first time
+- Custom fields are in beta: an admin turns them on in Settings, Beta features. Accounting records are in alpha, by invitation from Brex
+
+## Get your Brex credentials
+
+<Steps>
+
+<Step>
+
+### Open the Developer page
+
+Sign in to Brex as an account admin or card admin and go to **Settings**, then **Developer**. If your company has not accepted Brex's developer terms yet, read and accept them here. Then click **Create Token**.
+
+[Go to this page in Brex](https://dashboard.brex.com/settings/developer)
+
+<StepScreen console={{"name":"Brex","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"Expenses","icon":"ReceiptText"},{"label":"Cards","icon":"CreditCard"},{"label":"Accounts","icon":"Landmark"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"dashboard.brex.com/settings/developer","sidebarActive":"Settings","breadcrumb":"Settings / Developer","bodyTitle":"API tokens","bodySubtitle":"Tokens that connect other tools to the Brex API.","elements":[{"kind":"toolbar","buttons":[{"label":"Create Token","primary":true,"mark":true}]},{"kind":"empty","text":"No tokens yet."}]}} />
+
+</Step>
+
+<Step>
+
+### Name it and pick its scopes
+
+Under **Token name** type `Awwtomation`. Under **Scopes**, each area has a choice of **None**, **Read only** or **Write**. Pick **Write** for what the AI should change, **Read only** for what it should only see, and **None** for the rest. Leave card numbers at **None**: Awwtomation never uses them. Scopes cannot be changed later.
+
+[Go to this page in Brex](https://dashboard.brex.com/settings/developer)
+
+<StepScreen console={{"name":"Brex","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"Expenses","icon":"ReceiptText"},{"label":"Cards","icon":"CreditCard"},{"label":"Accounts","icon":"Landmark"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"dashboard.brex.com/settings/developer","sidebarActive":"Settings","breadcrumb":"Settings / Developer / Create API token","bodyTitle":"Create API token","elements":[{"kind":"kv","title":"Token name and scopes","rows":[["Token name","Awwtomation"],["Budgets","Read only"],["Card Expenses","Write"],["Cards","Write"],["Company","Read only"],["Transfers","Read only"],["Users","Read only"],["Vendors","Read only"]]},{"kind":"banner","tone":"warn","text":"Write on Transfers lets the AI send real money. Brex has no sandbox for customers."}]}} />
+
+</Step>
+
+<Step>
+
+### Allow access
+
+Brex lists what you picked. Check it and click **Allow Access**.
+
+[Go to this page in Brex](https://dashboard.brex.com/settings/developer)
+
+<StepScreen console={{"name":"Brex","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"Expenses","icon":"ReceiptText"},{"label":"Cards","icon":"CreditCard"},{"label":"Accounts","icon":"Landmark"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"dashboard.brex.com/settings/developer","sidebarActive":"Settings","breadcrumb":"Settings / Developer / Create API token","bodyTitle":"Create API token","elements":[{"kind":"modal","title":"Brex Developer Portal would like to:","fields":[{"label":"Cards","value":"View and manage card data"},{"label":"Vendors","value":"View vendor data"}],"buttons":[{"label":"Allow Access","primary":true,"mark":true},{"label":"Don't Allow","primary":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Copy the token that starts with `bxt_`. This is the only time Brex shows it. If you lose it, make a new one.
+
+[Go to this page in Brex](https://dashboard.brex.com/settings/developer)
+
+<StepScreen console={{"name":"Brex","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"Expenses","icon":"ReceiptText"},{"label":"Cards","icon":"CreditCard"},{"label":"Accounts","icon":"Landmark"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"dashboard.brex.com/settings/developer","sidebarActive":"Settings","breadcrumb":"Settings / Developer / Create API token","bodyTitle":"Your token has been created","elements":[{"kind":"kv","title":"Token","rows":[["Awwtomation","bxt_****cvU"]]},{"kind":"note","text":"Copy and store it securely. This is the only time you will see this token."}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+Paste the token into Awwtomation's Brex form and click **Connect Brex**. Awwtomation checks it with Brex and shows your company's name.
+
+[Go to this page in Brex](https://developer.brex.com/guides/authentication)
+
+</Step>
+
+</Steps>
+
+## Add Brex to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Brex through its own Brex app. When the form says **One click, no setup**, click **Connect Brex**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Brex** to open **Connect Brex**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="brex" />
+
+**Check and connect.** As you paste, the form checks the credential with Brex and shows the account it reached, and whether the key can make changes or is read-only. **Connect Brex** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Brex; the switch then shows **Grant write access at Brex**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Brex while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Brex connector as Connected with your company's name, and says it is your live account, because Brex has no sandbox for customers. If your token cannot read the company it shows your email instead and says which scope to add next time.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Brex did not accept that token","cause":"The token was cut short or copied with something extra, it was revoked, its owner is no longer active, or it went 90 days without a call.","fix":"Make a new token under Settings, Developer, copy all of it, and connect again."},{"problem":"A tool says it needs one of these Brex scopes","cause":"The token was made without that scope, and a token's scopes cannot change.","fix":"Make a new token with that area set to Read only or Write, then reconnect Brex in Awwtomation with it."},{"problem":"Cash accounts or vendors answer that they need Brex business accounts, an admin, a bookkeeper or an AP clerk","cause":"Brex business accounts are not on for your company, or the token's owner cannot see them. Brex reports this as a 401, the same as a dead token.","fix":"Ask the account owner to turn on Brex business accounts, or make the token as someone with that access."},{"problem":"Custom fields or accounting records answer 403 even with the scope","cause":"Custom fields are in beta and accounting records in alpha at Brex.","fix":"For custom fields, an admin goes to Settings, Beta features. For accounting records, email developer-support@brex.com."},{"problem":"Brex's own tools say the server refused","cause":"Brex's own server needs a beta turned on, and an admin's token.","fix":"A Brex admin goes to Settings, Beta features, and selects Brex in AI assistants."},{"problem":"A transaction I can see in Brex is not in the answer","cause":"Brex's API only returns settled transactions, and new ones can take a day to appear.","fix":"Check again once it has settled."},{"problem":"A transfer stays pending approval","cause":"It was sent with approval_type MANUAL, or your Brex policy holds it for a cash admin.","fix":"Approve it in Brex, then check it with brex_get_transfer."}]} />
+
+## Related links
+
+- [Brex API documentation](https://developer.brex.com/guides/authentication)
+- [Brex credentials screen](https://dashboard.brex.com/settings/developer)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

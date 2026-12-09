@@ -1,0 +1,157 @@
+{
+  "slug": "linkedin",
+  "credentialSummary": "You end up pasting the Client ID and Primary Client Secret from the Auth tab of your app in the LinkedIn Developer Portal, plus the list of API products that app has been granted.",
+  "difficulty": "moderate",
+  "timeEstimate": "15 min for a self-serve app, days to weeks if you need the Community Management or Advertising API",
+  "prerequisites": [
+    "A LinkedIn member account that is a Super admin of the LinkedIn Page the app will be associated with",
+    "A LinkedIn Page to associate the app with, created first if you do not already have one",
+    "A Super admin of that Page available to open the verification link LinkedIn generates",
+    "Self-serve products only cover Sign In with LinkedIn using OpenID Connect and Share on LinkedIn, which posts to a personal profile",
+    "Posting to a Company Page requires the Community Management API, an approved product that asks for a registered company, a verified Page and a screencast of your integration",
+    "Ad campaign tools require Advertising API approval through the LinkedIn Marketing Partner process"
+  ],
+  "console": {
+    "name": "LinkedIn Developer Portal",
+    "entryUrl": "https://www.linkedin.com/developers/apps",
+    "theme": "light",
+    "brand": "#0A66C2",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search documentation",
+      "account": "Northwind Supply Co.",
+      "actions": ["Help", "Notifications"]
+    },
+    "nav": [
+      {"label": "Products", "icon": "Puzzle"},
+      {"label": "Docs and tools", "icon": "FileText"},
+      {"label": "Resources", "icon": "Globe"},
+      {"label": "Legal", "icon": "Shield"},
+      {"label": "My apps", "icon": "Boxes", "section": "Account", "badge": "3"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Create the app against a LinkedIn Page",
+      "body": "Go to **linkedin.com/developers/apps** and click **Create app**. Enter the **App name**, pick the **LinkedIn Page** that owns it, add a **Privacy policy URL** and a square logo, tick the API Terms of Use box and click **Create app**.",
+      "url": "https://www.linkedin.com/developers/apps/new",
+      "screen": {
+        "url": "www.linkedin.com/developers/apps/new",
+        "sidebarActive": "My apps",
+        "breadcrumb": "My apps / Create an app",
+        "bodyTitle": "Create an app",
+        "bodySubtitle": "Apps are always owned by a LinkedIn Page.",
+        "elements": [
+          {"kind": "panel", "title": "App details",
+           "fields": [
+             {"label": "App name", "value": "Awwtomation Integration", "placeholder": null, "mono": false},
+             {"label": "LinkedIn Page", "value": "Northwind Supply Co.", "placeholder": "Search for a Page", "mono": false},
+             {"label": "Privacy policy URL", "value": "https://example.com/privacy", "placeholder": "https://", "mono": false},
+             {"label": "App logo", "value": "logo-square.png", "placeholder": "Upload a square image", "mono": false}
+           ],
+           "checks": [{"label": "I have read and agree to these terms", "checked": true, "hint": "LinkedIn API Terms of Use"}],
+           "buttons": [{"label": "Create app", "primary": true, "mark": true}]},
+          {"kind": "note", "text": "The LinkedIn Page field is mandatory. Without one the Create app button stays disabled."}
+        ]
+      }
+    },
+    {
+      "title": "Verify the app with a Page admin",
+      "body": "Open the **Settings** tab and click **Verify** next to the associated Page. Send the generated link to a **Super admin** of that Page, who opens it and confirms.",
+      "url": "https://www.linkedin.com/developers/apps",
+      "screen": null
+    },
+    {
+      "title": "Request the API products you need",
+      "body": "Open the **Products** tab and click **Request access** on each product you need. **Sign In with LinkedIn using OpenID Connect** and **Share on LinkedIn** are granted straight away, and **Community Management API** and **Advertising API** go into review.",
+      "url": "https://www.linkedin.com/developers/apps",
+      "screen": {
+        "url": "www.linkedin.com/developers/apps/2210348/products",
+        "sidebarActive": "My apps",
+        "breadcrumb": "My apps / Awwtomation Integration",
+        "bodyTitle": "Awwtomation Integration",
+        "bodySubtitle": "Northwind Supply Co.",
+        "tabs": {"items": ["Settings", "Auth", "Products", "Analytics"], "active": "Products"},
+        "elements": [
+          {"kind": "table", "head": ["Product", "Access", "Added"],
+           "rows": [
+             [{"t": "Sign In with LinkedIn using OpenID Connect", "sub": "Self-serve"}, {"pill": "Added", "tone": "success"}, "Mar 4, 2026"],
+             [{"t": "Share on LinkedIn", "sub": "Self-serve"}, {"pill": "Added", "tone": "success"}, "Mar 4, 2026"],
+             [{"t": "Community Management API", "sub": "Requires review"}, {"pill": "In review", "tone": "warn"}, "Mar 4, 2026"],
+             [{"t": "Advertising API", "sub": "Marketing Partner programme"}, {"pill": "Not requested", "tone": "neutral"}, "-"]
+           ]},
+          {"kind": "toolbar", "buttons": [{"label": "Request access", "primary": true, "mark": true}, {"label": "View product catalogue"}]},
+          {"kind": "note", "text": "Whatever ends up granted here is what you type into Awwtomation's API products field."}
+        ]
+      }
+    },
+    {
+      "title": "Add the Awwtomation callback as an authorized redirect URL",
+      "body": "Open the **Auth** tab, click the pencil icon on **OAuth 2.0 settings**, then click **Add redirect URL**. Paste the callback from the Awwtomation connect screen and click **Update**.",
+      "url": "https://www.linkedin.com/developers/apps",
+      "screen": {
+        "url": "www.linkedin.com/developers/apps/2210348/auth",
+        "sidebarActive": "My apps",
+        "breadcrumb": "My apps / Awwtomation Integration",
+        "bodyTitle": "Awwtomation Integration",
+        "bodySubtitle": "Northwind Supply Co.",
+        "tabs": {"items": ["Settings", "Auth", "Products", "Analytics"], "active": "Auth"},
+        "elements": [
+          {"kind": "panel", "title": "OAuth 2.0 settings",
+           "fields": [{"label": "Authorized redirect URLs for your app", "value": "https://app.awwtomation.com/api/providers/linkedin/callback", "placeholder": "https://", "mono": true}],
+           "checks": [],
+           "buttons": [{"label": "Add redirect URL"}, {"label": "Update", "primary": true, "mark": true}]},
+          {"kind": "kv", "title": "OAuth 2.0 scopes", "rows": [["Granted", "openid, profile, email, w_member_social"], ["Pending product", "r_organization_social, w_organization_social"]]},
+          {"kind": "note", "text": "A URL containing a # is rejected. A URL containing ?id=1 is saved without the query string."}
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and Primary Client Secret",
+      "body": "Still on the **Auth** tab, find **Application credentials** and copy the **Client ID**. Click **Show** on the **Primary Client Secret**, click **Copy**, and paste both into Awwtomation along with your granted products.",
+      "url": "https://www.linkedin.com/developers/apps",
+      "screen": {
+        "url": "www.linkedin.com/developers/apps/2210348/auth",
+        "sidebarActive": "My apps",
+        "breadcrumb": "My apps / Awwtomation Integration",
+        "bodyTitle": "Awwtomation Integration",
+        "bodySubtitle": "Northwind Supply Co.",
+        "tabs": {"items": ["Settings", "Auth", "Products", "Analytics"], "active": "Auth"},
+        "elements": [
+          {"kind": "kv", "title": "Application credentials", "rows": [["Client ID", "86xk2n9qw4****"], ["Primary Client Secret", "WPL_AP1.****9fQz"], ["Created", "Mar 4, 2026"], ["Expires", "Mar 4, 2028"]]},
+          {"kind": "toolbar", "buttons": [{"label": "Show", "primary": true, "mark": true}, {"label": "Copy"}, {"label": "Create new client secret"}]},
+          {"kind": "note", "text": "An app can hold two client secrets at once, which is how you rotate without downtime."}
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {"scope": "openid", "why": "Identifies the connecting member so Awwtomation can label the connection."},
+    {"scope": "profile", "why": "Returns the member's name, headline and photo. Comes with Sign In with LinkedIn using OpenID Connect."},
+    {"scope": "email", "why": "Returns the member's primary email address."},
+    {"scope": "w_member_social", "why": "Posts, comments and likes on behalf of the signed-in member. Granted by the self-serve Share on LinkedIn product."},
+    {"scope": "r_organization_social", "why": "Reads Company Page posts and comments. Requires Community Management API approval."},
+    {"scope": "w_organization_social", "why": "Publishes and comments as a Company Page. Requires Community Management API approval."},
+    {"scope": "r_organization_admin", "why": "Reads Page and follower analytics. Requires Community Management API approval."},
+    {"scope": "r_ads / rw_ads", "why": "Reads and manages ad accounts and campaigns. Requires Advertising API approval."}
+  ],
+  "verify": "Awwtomation shows the LinkedIn connector as Connected with your member name, and the Company Page appears in the account picker if the Community Management API was granted. Access tokens last 60 days, so the connector shows a refresh date roughly two months out.",
+  "troubleshooting": [
+    {"problem": "401 with \"Redirect_uri doesn't match\"", "cause": "The callback Awwtomation sends is not one of the Authorized redirect URLs on the Auth tab.", "fix": "Paste the exact callback from Awwtomation into Auth, OAuth 2.0 settings, then Update. LinkedIn drops query strings, so do not add one."},
+    {"problem": "401 \"Invalid scope\" on the authorization request", "cause": "Awwtomation is asking for a scope your app has not been granted, usually an organization or ads scope.", "fix": "Check the scopes listed under OAuth 2.0 scopes on the Auth tab, request the matching product on the Products tab, and reconnect once it is approved."},
+    {"problem": "The Products tab shows everything as unavailable", "cause": "The app's LinkedIn Page association has not been verified.", "fix": "Open Settings, click Verify, then have a Super admin of the Page open the generated link."},
+    {"problem": "Newly granted product does not show its scopes", "cause": "The Auth tab caches the scope list from the previous page load.", "fix": "Reload the app page after the product moves to Added."},
+    {"problem": "Posting to a Company Page returns 403 ACCESS_DENIED", "cause": "Only Share on LinkedIn is granted, which covers the personal profile. Company Page publishing needs w_organization_social.", "fix": "Request the Community Management API on the Products tab and reconnect after approval."},
+    {"problem": "Connection stops working after about two months", "cause": "LinkedIn access tokens expire in 60 days and programmatic refresh tokens are enabled only for selected partners.", "fix": "Reconnect the connector in Awwtomation to re-run the consent flow."}
+  ],
+  "apiBaseUrl": "https://api.linkedin.com/rest",
+  "rateLimits": "Throttles are daily quotas applied per application and per member, and they differ by product and endpoint. Your app's current limits and usage appear on its Analytics tab in the Developer Portal.",
+  "sources": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/developer-portal-tools",
+    "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-api-migration-guide",
+    "https://workos.com/docs/integrations/linkedin-oauth"
+  ]
+}

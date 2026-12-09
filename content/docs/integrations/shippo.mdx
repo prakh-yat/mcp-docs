@@ -1,0 +1,112 @@
+---
+title: "Shippo"
+description: "Connect Shippo to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "shippo"
+authKind: "credentials"
+category: "Shipping & Fulfilment"
+providerDocsUrl: "https://docs.goshippo.com/docs/guides_general/authentication/"
+tagline: "Connect Shippo to rate-shop carriers, buy and refund shipping labels, validate addresses, track packages, handle customs, and run orders, manifests, pickups, and batches."
+---
+You end up pasting a single Shippo API token into Awwtomation, either shippo_live_… for real postage or shippo_test_… for mock labels.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.goshippo.com"},{"label":"Rate limits","value":"Per-endpoint and per-minute, quoted as live / test. Most objects (Address, Parcel, Shipment, Rate, Transaction, Customs, Refund, Manifest, Carrier Account) allow 500 / 50 POST, 4000 / 400 GET single, 50 / 10 GET multiple and 500 / 50 PUT. Batch is 50 / 10 POST and Tracking 750 / 50. Exceeding a limit returns HTTP 429."}]} />
+
+## What you need
+
+- A Shippo account. The free pay-as-you-go tier is enough.
+- An account role that can see API Configuration. Shippo hides Developer keys from restricted users.
+- A funded Shippo account if you want a live key, because a live token buys real postage.
+- A free slot. Shippo allows two active live tokens and two active test tokens per account.
+
+## Get your Shippo credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to the Shippo API portal
+
+Open **portal.goshippo.com/api-config/api** and sign in with your Shippo credentials. The app also answers on **apps.goshippo.com**.
+
+[Go to this page in Shippo](https://portal.goshippo.com/api-config/api)
+
+</Step>
+
+<Step>
+
+### Open API Configuration and Developer keys
+
+In the **API Configuration** menu select **Developer keys**. The page splits into **Live keys** and **Test keys**.
+
+[Go to this page in Shippo](https://portal.goshippo.com/api-config/api)
+
+<StepScreen console={{"name":"Shippo","theme":"light","brand":"#1F7A54","sidebarDark":false,"nav":[{"label":"Overview","icon":"Package","section":"Activity"},{"label":"Labels","icon":"FileText","section":"Activity"},{"label":"Status","icon":"Activity","section":"Activity"},{"label":"Carrier accounts","icon":"Truck","section":"Settings"},{"label":"Labels","icon":"Tag","section":"Settings"},{"label":"Parcel templates","icon":"Boxes","section":"Settings"},{"label":"Webhooks","icon":"Webhook","section":"API Configuration"},{"label":"Developer keys","icon":"Key","section":"API Configuration"},{"label":"Billing","icon":"CreditCard","section":"Account"},{"label":"Invoices","icon":"Receipt","section":"Account"},{"label":"Plan","icon":"BadgeCheck","section":"Account"},{"label":"Profile","icon":"User","section":"Account"}],"topbar":{"search":false,"searchPlaceholder":"Search shipments","account":"Acme Supply Co.","actions":["Help","Account"]}}} screen={{"url":"portal.goshippo.com/api-config/api","sidebarActive":"Developer keys","breadcrumb":"API Configuration / Developer keys","bodyTitle":"Developer keys","bodySubtitle":"Tokens that authenticate your calls to the Shippo API.","elements":[{"kind":"note","text":"Live keys allow you to authenticate API requests in your production environment. You can create a maximum of two live keys."},{"kind":"toolbar","buttons":[{"label":"Create new live key","primary":true,"mark":true}]},{"kind":"table","head":["Key","Created","Actions"],"rows":[["••••••••19ba","29 Nov 2023, 10:42 am GMT","Delete"]]},{"kind":"note","text":"Test keys allow you to authenticate API requests in your test environment. You can create a maximum of two test keys."},{"kind":"toolbar","buttons":[{"label":"Create new test key","primary":false,"mark":false}]},{"kind":"table","head":["Key","Created","Actions"],"rows":[["••••••••f853","18 Nov 2022, 0:08 pm GMT","Delete"]]},{"kind":"note","text":"Live and test keys are separate credentials and their data never mixes. Shippo does not name keys, so the last four characters are how you tell them apart."}]}} />
+
+</Step>
+
+<Step>
+
+### Create the key
+
+Click **Create new live key** for production, or **Create new test key** for mock labels.
+
+[Go to this page in Shippo](https://portal.goshippo.com/api-config/api)
+
+<StepScreen console={{"name":"Shippo","theme":"light","brand":"#1F7A54","sidebarDark":false,"nav":[{"label":"Overview","icon":"Package","section":"Activity"},{"label":"Labels","icon":"FileText","section":"Activity"},{"label":"Status","icon":"Activity","section":"Activity"},{"label":"Carrier accounts","icon":"Truck","section":"Settings"},{"label":"Labels","icon":"Tag","section":"Settings"},{"label":"Parcel templates","icon":"Boxes","section":"Settings"},{"label":"Webhooks","icon":"Webhook","section":"API Configuration"},{"label":"Developer keys","icon":"Key","section":"API Configuration"},{"label":"Billing","icon":"CreditCard","section":"Account"},{"label":"Invoices","icon":"Receipt","section":"Account"},{"label":"Plan","icon":"BadgeCheck","section":"Account"},{"label":"Profile","icon":"User","section":"Account"}],"topbar":{"search":false,"searchPlaceholder":"Search shipments","account":"Acme Supply Co.","actions":["Help","Account"]}}} screen={{"url":"portal.goshippo.com/api-config/api","sidebarActive":"Developer keys","breadcrumb":"API Configuration / Developer keys","bodyTitle":"Developer keys","bodySubtitle":"Tokens that authenticate your calls to the Shippo API.","elements":[{"kind":"banner","tone":"info","text":"Shippo creates the key as soon as you click. There is no name or scope to fill in first."},{"kind":"toolbar","buttons":[{"label":"Create new live key","primary":true,"mark":true},{"label":"Create new test key","primary":false,"mark":false}]},{"kind":"note","text":"Once two keys of that type exist the button greys out and the page reads 'A maximum of two tokens have been created.' Delete an old key to free a slot."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token before closing the dialog
+
+Copy the full token from the dialog, then click **Close**.
+
+<StepScreen console={{"name":"Shippo","theme":"light","brand":"#1F7A54","sidebarDark":false,"nav":[{"label":"Overview","icon":"Package","section":"Activity"},{"label":"Labels","icon":"FileText","section":"Activity"},{"label":"Status","icon":"Activity","section":"Activity"},{"label":"Carrier accounts","icon":"Truck","section":"Settings"},{"label":"Labels","icon":"Tag","section":"Settings"},{"label":"Parcel templates","icon":"Boxes","section":"Settings"},{"label":"Webhooks","icon":"Webhook","section":"API Configuration"},{"label":"Developer keys","icon":"Key","section":"API Configuration"},{"label":"Billing","icon":"CreditCard","section":"Account"},{"label":"Invoices","icon":"Receipt","section":"Account"},{"label":"Plan","icon":"BadgeCheck","section":"Account"},{"label":"Profile","icon":"User","section":"Account"}],"topbar":{"search":false,"searchPlaceholder":"Search shipments","account":"Acme Supply Co.","actions":["Help","Account"]}}} screen={{"url":"portal.goshippo.com/api-config/api","sidebarActive":"Developer keys","breadcrumb":"API Configuration / Developer keys","bodyTitle":"Developer keys","bodySubtitle":"Tokens that authenticate your calls to the Shippo API.","elements":[{"kind":"modal","title":"Copy your API key","fields":[{"label":"Live token","value":"shippo_live_****9c31","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":false,"mark":false},{"label":"Close","primary":true,"mark":true}]},{"kind":"banner","tone":"danger","text":"You can only see your full API key once. Store it in a secure place."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+Put the value in Awwtomation's **API Token** field and save. Paste the raw token only, starting with `shippo_live_` or `shippo_test_`.
+
+</Step>
+
+</Steps>
+
+## Add Shippo to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Shippo** to open **Connect Shippo**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="shippo" />
+
+**Check and connect.** As you paste, the form checks the credential with Shippo and shows the account it reached, and whether the key can make changes or is read-only. **Connect Shippo** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Shippo while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Shippo connector as Connected and a test call such as listing addresses returns JSON instead of "Authentication credentials were not provided."
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Authentication credentials were not provided\" or 401","cause":"The token was pasted with the ShippoToken prefix attached, or it was truncated on copy.","fix":"Paste only the raw token starting with shippo_live_ or shippo_test_. Awwtomation adds the ShippoToken prefix itself."},{"problem":"Labels come back as mock labels with no tracking","cause":"A test token is connected.","fix":"Create a live key under Developer keys and re-save the connection with the shippo_live_ token."},{"problem":"The token was never copied before the dialog closed","cause":"Shippo displays the full key only at creation time and masks it afterwards.","fix":"Delete that key from Developer keys and create a new one, copying it before you click Close."},{"problem":"The create button is greyed out and the page reads \"A maximum of two tokens have been created\"","cause":"The account already holds two active tokens of that type.","fix":"Delete a key you no longer use from the Key list under Developer keys, then create the new one."}]} />
+
+## Related links
+
+- [Shippo API documentation](https://docs.goshippo.com/docs/guides_general/authentication/)
+- [Shippo credentials screen](https://portal.goshippo.com/api-config/api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

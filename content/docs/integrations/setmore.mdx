@@ -1,0 +1,109 @@
+---
+title: "Setmore"
+description: "Connect Setmore to book and manage appointments, services, staff, customers, and available time slots. Step-by-step MCP setup for Claude and ChatGPT."
+slug: "setmore"
+authKind: "credentials"
+category: "Scheduling"
+providerDocsUrl: "https://www.setmore.com/developers"
+tagline: "Connect Setmore to book and manage appointments, services, staff, customers, and available time slots."
+---
+You end up pasting a single long-lived Setmore refresh token, issued to your account by Setmore's API team, into Awwtomation.
+
+<FactRow items={[{"label":"Setup time","value":"5 min, plus 1-2 business days for Setmore to reply"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://developer.setmore.com/api/v1"},{"label":"Rate limits","value":"Setmore says the developer documentation covers rate limits but publishes no figures publicly."}]} />
+
+## What you need
+
+- A Setmore Pro subscription. The API is not available on the Free plan.
+- Access to the mailbox of the email address the Setmore account is registered under
+- Patience for Setmore's API team to reply. There is no self-serve key screen.
+
+## Get your Setmore credentials
+
+<Steps>
+
+<Step>
+
+### Confirm the account is on Setmore Pro
+
+Sign in at **go.setmore.com** and open **Settings → Billing**. Confirm the current plan reads **Setmore Pro** or higher.
+
+[Go to this page in Setmore](https://go.setmore.com)
+
+<StepScreen console={{"name":"Setmore","theme":"light","brand":"#1D90F5","sidebarDark":true,"nav":[{"label":"Calendar","icon":"Calendar"},{"label":"Customers","icon":"Users"},{"label":"Services & classes","icon":"Tag"},{"label":"Apps & Integrations","icon":"Puzzle"},{"label":"Connect","icon":"MessageSquare"},{"label":"Settings","icon":"Settings","section":"Account"},{"label":"Help & support","icon":"LifeBuoy","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search customers","account":"Bright Studio","actions":["Get Pro","Help"]}}} screen={{"url":"go.setmore.com/settings/billing","sidebarActive":"Settings","breadcrumb":"Settings / Billing","bodyTitle":"Billing","bodySubtitle":"Your subscription, invoices and payment method.","tabs":{"items":["Plan","Invoices","Payment method"],"active":"Plan"},"elements":[{"kind":"panel","title":"Your plan","fields":[{"label":"Current plan","value":"Setmore Pro","placeholder":null,"mono":false},{"label":"Billing cycle","value":"Annual","placeholder":null,"mono":false},{"label":"Renews","value":"Mar 4, 2027","placeholder":null,"mono":false},{"label":"Seats","value":"4 of 5 used","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Manage plan","primary":false,"mark":false},{"label":"Compare plans","primary":false,"mark":false}]},{"kind":"kv","title":"Account","rows":[["Registered email","owner@brightstudio.com"],["Account owner","Dana Reyes"],["Time zone","Australia/Sydney"]]},{"kind":"note","text":"Setmore has no in-app API key screen. Billing only confirms the plan, and the registered email is the address Setmore will accept an API request from."}]}} />
+
+</Step>
+
+<Step>
+
+### Note the registered login email
+
+Open **Settings → Your profile** and copy the email address shown there. Setmore answers API requests only when they come from that address.
+
+[Go to this page in Setmore](https://go.setmore.com)
+
+</Step>
+
+<Step>
+
+### Request API access
+
+Open **setmore.com/developers** and click **Request API access**. Email **api@setmore.com** from the registered address with your name, that email address, and a short description of how you will use the API.
+
+[Go to this page in Setmore](https://www.setmore.com/developers)
+
+<StepScreen console={{"name":"Setmore","theme":"light","brand":"#1D90F5","sidebarDark":true,"nav":[{"label":"Calendar","icon":"Calendar"},{"label":"Customers","icon":"Users"},{"label":"Services & classes","icon":"Tag"},{"label":"Apps & Integrations","icon":"Puzzle"},{"label":"Connect","icon":"MessageSquare"},{"label":"Settings","icon":"Settings","section":"Account"},{"label":"Help & support","icon":"LifeBuoy","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search customers","account":"Bright Studio","actions":["Get Pro","Help"]}}} screen={{"url":"setmore.com/developers","sidebarActive":null,"breadcrumb":"Developers","bodyTitle":"Setmore API","bodySubtitle":"Build with the Setmore API. You'll need a Pro account.","elements":[{"kind":"banner","tone":"info","text":"Email api@setmore.com with your name, registered email, and a short description of how you'll use the API."},{"kind":"toolbar","buttons":[{"label":"Request API access","primary":true,"mark":true},{"label":"Read the docs","primary":false,"mark":false}]},{"kind":"kv","title":"What you get back","rows":[["Credential","Refresh token"],["Plan required","Setmore Pro"],["Typical reply time","1-2 business days"]]},{"kind":"note","text":"There is no button anywhere in the Setmore app that mints a token."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the refresh token out of Setmore's reply
+
+Open the reply from Setmore and copy the **refresh token** it contains. Take the whole string with no surrounding spaces or line breaks.
+
+</Step>
+
+<Step>
+
+### Paste the refresh token into Awwtomation
+
+Paste the value into the **Refresh token** field in the Awwtomation connect form and save.
+
+</Step>
+
+</Steps>
+
+## Add Setmore to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Setmore** to open **Connect Setmore**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="setmore" />
+
+**Check and connect.** As you paste, the form checks the credential with Setmore and shows the account it reached, and whether the key can make changes or is read-only. **Connect Setmore** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Setmore while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Setmore connector as Connected and a test call such as listing services returns your real service list instead of an unauthorized_request error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"invalid_refresh_token or \"no token found for this refresh token\"","cause":"The token was mistyped, truncated on copy, or Setmore regenerated it for the account.","fix":"Re-copy the whole string from Setmore's email with no surrounding spaces or line breaks. If it still fails, reply to api@setmore.com and ask for the current token."},{"problem":"401 unauthorized_request on every call","cause":"The access token minted from the refresh token expired and was not renewed, or the token belongs to a different Setmore account than the data you are querying.","fix":"Reconnect the connector in Awwtomation so it mints a fresh access token, then confirm the token was issued for the account that owns the calendar."},{"problem":"Setmore replies that API access is unavailable","cause":"The account is on the Free plan, or the request came from an address that is not the registered account email.","fix":"Upgrade to Pro and resend the request from the registered login email shown on Settings → Your profile."},{"problem":"You want to invalidate the token later","cause":"The token stays valid indefinitely unless Setmore regenerates it.","fix":"Email api@setmore.com and ask for the token to be regenerated, then re-save the new value in Awwtomation."}]} />
+
+## Related links
+
+- [Setmore API documentation](https://www.setmore.com/developers)
+- [Setmore credentials screen](https://go.setmore.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

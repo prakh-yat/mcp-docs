@@ -1,0 +1,250 @@
+{
+  "slug": "freshsales",
+  "credentialSummary": "You end up pasting your Freshsales bundle alias and the API key from the API Settings tab of Profile Settings. Awwtomation sends it as an Authorization: Token token=<key> header.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Freshsales or Freshworks CRM account on any plan",
+    "A user login that can see the records you want the AI to reach, because the key inherits that user's permissions and territory scope",
+    "Know whether your account sits on the newer myfreshworks.com host or the legacy freshsales.io host"
+  ],
+  "console": {
+    "name": "Freshsales",
+    "entryUrl": "https://YOUR-BUNDLE.myfreshworks.com/crm/sales/personal-settings/api-settings",
+    "theme": "light",
+    "brand": "#2C5CC5",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme Sales",
+      "actions": [
+        "Add",
+        "Help",
+        "Notifications",
+        "Admin Settings"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "LayoutDashboard"
+      },
+      {
+        "label": "Contacts",
+        "icon": "Users"
+      },
+      {
+        "label": "Accounts",
+        "icon": "Building2"
+      },
+      {
+        "label": "Deals",
+        "icon": "CircleDollarSign",
+        "badge": "8"
+      },
+      {
+        "label": "Conversations",
+        "icon": "MessagesSquare"
+      },
+      {
+        "label": "Activities",
+        "icon": "Calendar"
+      },
+      {
+        "label": "Sales Sequences",
+        "icon": "Send"
+      },
+      {
+        "label": "Reports",
+        "icon": "ChartBar"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Profile Settings",
+      "body": "Sign in to Freshsales, click your **profile picture** in the top-right corner, and select **Profile Settings**.",
+      "url": "https://YOUR-BUNDLE.myfreshworks.com/crm/sales/personal-settings",
+      "screen": {
+        "url": "acme.myfreshworks.com/crm/sales/contacts",
+        "sidebarActive": "Contacts",
+        "breadcrumb": null,
+        "bodyTitle": "Contacts",
+        "bodySubtitle": "All contacts in your territory.",
+        "tabs": {
+          "items": [
+            "All Contacts",
+            "My Contacts",
+            "Recently Modified"
+          ],
+          "active": "All Contacts"
+        },
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Dana Okafor",
+            "fields": [],
+            "buttons": [
+              {
+                "label": "Profile Settings",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Switch Product",
+                "primary": false
+              },
+              {
+                "label": "Logout",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "This is the personal menu, not the Admin Settings gear."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Open the API Settings tab",
+      "body": "In Profile Settings click the **API Settings** tab. The key sits in **Your API key**, with **Bundle alias** printed directly below it.",
+      "url": "https://YOUR-BUNDLE.myfreshworks.com/crm/sales/personal-settings/api-settings",
+      "screen": {
+        "url": "acme.myfreshworks.com/crm/sales/personal-settings/api-settings",
+        "sidebarActive": "Contacts",
+        "breadcrumb": "Profile Settings / API Settings",
+        "bodyTitle": "API Settings",
+        "bodySubtitle": "Credentials for calling the Freshsales REST API as this user.",
+        "tabs": {
+          "items": [
+            "Personal Settings",
+            "Email Settings",
+            "Calendar Settings",
+            "API Settings"
+          ],
+          "active": "API Settings"
+        },
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "This key carries your own record permissions and territory scope."
+          },
+          {
+            "kind": "kv",
+            "title": "Your API key",
+            "rows": [
+              [
+                "Your API key",
+                "sfg9****t7t8"
+              ],
+              [
+                "Bundle alias",
+                "acme.myfreshworks.com"
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Reset API key",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Both values Awwtomation needs are on this one tab."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the bundle alias into the domain field",
+      "body": "Paste **Bundle alias** into Awwtomation's **Freshsales domain** field. Newer accounts read `acme.myfreshworks.com` and legacy accounts read `acme.freshsales.io`.",
+      "url": null
+    },
+    {
+      "title": "Paste the API key and connect",
+      "body": "Copy the value from **Your API key** into Awwtomation's **API key** field and click **Connect**.",
+      "url": null,
+      "screen": {
+        "url": "acme.myfreshworks.com/crm/sales/personal-settings/api-settings",
+        "sidebarActive": "Contacts",
+        "breadcrumb": "Profile Settings / API Settings",
+        "bodyTitle": "API Settings",
+        "tabs": {
+          "items": [
+            "Personal Settings",
+            "Email Settings",
+            "Calendar Settings",
+            "API Settings"
+          ],
+          "active": "API Settings"
+        },
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "API key copied",
+            "fields": [
+              {
+                "label": "Your API key",
+                "value": "sfg9****t7t8",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Done",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Resetting the key here immediately breaks any app using the old one."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [],
+  "verify": "Awwtomation shows the Freshsales connection as Connected against your bundle alias, and asking it to list recent contacts or open deals returns real records from your CRM.",
+  "troubleshooting": [
+    {
+      "problem": "401 Authentication Failure",
+      "cause": "The key was pasted with the `Token token=` prefix included, or it belongs to a different Freshworks bundle than the domain entered.",
+      "fix": "Paste only the raw key value from the API Settings tab, and confirm the domain matches the bundle alias printed under it."
+    },
+    {
+      "problem": "404 on every endpoint",
+      "cause": "The domain field points at the wrong host, for example freshsales.io for an account that lives on myfreshworks.com.",
+      "fix": "Copy the bundle alias exactly as Freshsales prints it on the API Settings tab and reconnect."
+    },
+    {
+      "problem": "403 Access Denied on some records",
+      "cause": "The key inherits the permissions and territory scope of the user who owns it.",
+      "fix": "Generate the key from a user with wider record access, or broaden that user's role in Admin Settings."
+    },
+    {
+      "problem": "429 Too many requests",
+      "cause": "The account exceeded 1,000 API requests in the rolling hour.",
+      "fix": "Wait for the hour to reset and batch requests instead of looping record by record."
+    }
+  ],
+  "apiBaseUrl": "https://YOUR-BUNDLE.myfreshworks.com/crm/sales/api",
+  "rateLimits": "1,000 API requests per hour per account. Going over returns HTTP 429 Too many requests.",
+  "sources": [
+    "https://developers.freshworks.com/crm/api/"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "slug": "typeform",
+  "credentialSummary": "You end up pasting one Typeform personal access token that starts with `tfp_`, plus a region code of us, eu or eu2 if your account is on EU data residency.",
+  "difficulty": "easy",
+  "timeEstimate": "4 min",
+  "prerequisites": [
+    "A Typeform account you can sign in to at admin.typeform.com",
+    "Access to the organization whose forms and responses you want Awwtomation to read, because the token carries your own user's access",
+    "If your organization is on EU data residency, knowledge of which EU data centre it uses, api.eu.typeform.com or api.typeform.eu"
+  ],
+  "console": {
+    "name": "Typeform",
+    "entryUrl": "https://admin.typeform.com/user/tokens",
+    "theme": "light",
+    "brand": "#262627",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search typeforms",
+      "account": "Acme Research",
+      "actions": ["Upgrade", "Help", "Notifications"]
+    },
+    "nav": [
+      {"label": "Profile", "icon": "User", "section": "Account"},
+      {"label": "Personal tokens", "icon": "Key", "section": "Account"},
+      {"label": "Connected accounts", "icon": "Plug", "section": "Account"},
+      {"label": "Notifications", "icon": "Bell", "section": "Account"},
+      {"label": "Organization", "icon": "Building2", "section": "Organization"},
+      {"label": "Members", "icon": "Users", "section": "Organization"},
+      {"label": "Plan", "icon": "Layers", "section": "Organization"},
+      {"label": "Billing", "icon": "CreditCard", "section": "Organization"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Personal tokens in your account settings",
+      "body": "Sign in at `admin.typeform.com` and open the dropdown next to your username, then click **Account**. In the left menu click **Personal tokens**.",
+      "url": "https://admin.typeform.com/user/tokens",
+      "screen": {
+        "url": "admin.typeform.com/user/tokens",
+        "sidebarActive": "Personal tokens",
+        "breadcrumb": "Account / Personal tokens",
+        "bodyTitle": "Personal tokens",
+        "bodySubtitle": "Tokens that let your own scripts and tools call the Typeform APIs as you.",
+        "elements": [
+          {"kind": "table", "head": ["Name", "Scopes", "Created", "Status"],
+           "rows": [[{"t": "reporting-sync", "sub": "Created by you"}, "5 scopes", "Mar 4, 2026", {"pill": "Active", "tone": "success"}]]},
+          {"kind": "toolbar", "buttons": [{"label": "Generate a new token", "primary": true, "mark": true}]},
+          {"kind": "note", "text": "An empty list means you have never created one. The button sits in the same place."}
+        ]
+      }
+    },
+    {
+      "title": "Name the token and pick its scopes",
+      "body": "Click **Generate a new token** and type a name such as `awwtomation` in **Token name**. Tick every read and write scope for the full connector, or only the `:read` scopes for a read-only connection.",
+      "url": null,
+      "screen": {
+        "url": "admin.typeform.com/user/tokens",
+        "sidebarActive": "Personal tokens",
+        "breadcrumb": "Account / Personal tokens",
+        "bodyTitle": "Generate a new token",
+        "bodySubtitle": "Pick only the scopes this integration needs.",
+        "elements": [
+          {"kind": "panel", "title": "Token details", "fields": [
+            {"label": "Token name", "value": "awwtomation", "placeholder": "My token", "mono": false}
+          ], "checks": [
+            {"label": "forms:read", "checked": true, "hint": "Retrieve a list of forms from your Typeform account"},
+            {"label": "forms:write", "checked": true, "hint": "Create, update and delete forms"},
+            {"label": "responses:read", "checked": true, "hint": "Return form responses and submission information"},
+            {"label": "responses:write", "checked": false, "hint": "Delete form responses"},
+            {"label": "workspaces:read", "checked": true, "hint": "Retrieve all workspaces in your account"},
+            {"label": "themes:write", "checked": false, "hint": "Create, update and delete themes"}
+          ], "buttons": [{"label": "Generate token", "primary": true, "mark": true}, {"label": "Cancel", "primary": false}]},
+          {"kind": "note", "text": "The full list also includes accounts:read, images:read, images:write, themes:read, webhooks:read, webhooks:write and workspaces:write."}
+        ]
+      }
+    },
+    {
+      "title": "Copy the token into Awwtomation",
+      "body": "Copy the generated `tfp_` value and paste it into Awwtomation's **Personal access token** field.",
+      "url": null,
+      "screen": {
+        "url": "admin.typeform.com/user/tokens",
+        "sidebarActive": "Personal tokens",
+        "breadcrumb": "Account / Personal tokens",
+        "bodyTitle": "Personal tokens",
+        "elements": [
+          {"kind": "modal", "title": "Your new personal token", "fields": [
+            {"label": "Token", "value": "tfp_a1b2c3d4****9f0e", "mono": true}
+          ], "buttons": [{"label": "Copy", "primary": true, "mark": true}, {"label": "Done", "primary": false}]},
+          {"kind": "banner", "tone": "warn", "text": "This token is shown once. Store it somewhere safe."},
+          {"kind": "note", "text": "To replace a lost token, open the three-dot menu next to it and choose Regenerate token."}
+        ]
+      }
+    },
+    {
+      "title": "Set the data region if you are not on US hosting",
+      "body": "Leave Awwtomation's **Data region** field as `us` unless your organization uses EU data residency. Enter `eu` for accounts served by `api.eu.typeform.com` and `eu2` for accounts on the newer `api.typeform.eu`.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {"scope": "forms:read", "why": "Needed to list forms and fetch a form definition. Every other tool starts from a form ID."},
+    {"scope": "forms:write", "why": "Needed to create, update or delete typeforms."},
+    {"scope": "responses:read", "why": "Needed to pull submissions and insights."},
+    {"scope": "responses:write", "why": "Only needed if you want the connector to delete responses."},
+    {"scope": "workspaces:read", "why": "Needed to browse forms by workspace."},
+    {"scope": "themes:read", "why": "Needed to read theme details when inspecting or cloning a form's look."},
+    {"scope": "images:read", "why": "Needed to list the images in your account for reuse in forms."},
+    {"scope": "accounts:read", "why": "Returns basic account info, which is what the connection test reads."}
+  ],
+  "verify": "Awwtomation marks the connector Connected and shows your Typeform account email. Listing forms returns your workspaces' typeforms rather than an empty array.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The token was truncated on paste, or it was regenerated in Typeform after you saved it.",
+      "fix": "Generate a fresh token at admin.typeform.com/user/tokens and paste the entire tfp_ string."
+    },
+    {
+      "problem": "403 Forbidden on one tool only",
+      "cause": "The token was created without the scope that tool needs, for example a missing responses:read.",
+      "fix": "Scopes are fixed at creation. Delete the token, generate a new one with the missing scope ticked, then update Awwtomation."
+    },
+    {
+      "problem": "The connection succeeds but no forms are returned",
+      "cause": "The account is on EU data residency and the request went to the US host, which sees an empty account.",
+      "fix": "Set the Data region field to eu. If that still returns nothing, try eu2."
+    },
+    {
+      "problem": "The token stopped working right after you pushed code",
+      "cause": "Typeform's GitHub secret-scanning partnership auto-revokes tokens that appear in public repositories.",
+      "fix": "Remove the token from the repository history, generate a new one, and store it only in Awwtomation."
+    }
+  ],
+  "apiBaseUrl": "https://api.typeform.com",
+  "rateLimits": "Two requests per second per Typeform account, applied to the Create and Responses APIs. The limit is per account rather than per token, and exceeding it is throttled. Webhooks are not rate limited.",
+  "sources": [
+    "https://www.typeform.com/developers/get-started/personal-access-token/",
+    "https://www.typeform.com/developers/get-started/scopes/",
+    "https://www.typeform.com/developers/get-started/responses-data-center/",
+    "https://help.typeform.com/hc/en-us/articles/13599952215572-typeform-api-personal-access-token"
+  ]
+}

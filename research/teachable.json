@@ -1,0 +1,149 @@
+{
+  "slug": "teachable",
+  "credentialSummary": "You paste one value into Awwtomation: an API key the school owner makes under Settings, API in the Teachable admin. The key belongs to one school, so there is nothing else to choose.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Teachable school on the Growth plan or higher. Teachable does not offer the API on lower plans",
+    "You are the school owner. Only the owner can open Settings, API",
+    "No OAuth app, redirect URL or review is needed: the key is the whole setup"
+  ],
+  "console": {
+    "name": "Teachable",
+    "entryUrl": "https://www.teachable.com/login",
+    "theme": "light",
+    "brand": "#000000",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Academy",
+      "actions": []
+    },
+    "nav": [
+      { "label": "Home", "icon": "Home" },
+      { "label": "Products", "icon": "BookOpen" },
+      { "label": "Users", "icon": "Users" },
+      { "label": "Sales", "icon": "ChartBar" },
+      { "label": "Settings", "icon": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in as the school owner",
+      "body": "Sign in to Teachable and open your school's admin. The API page is only there for the **school owner**, so use that account. If you run several schools, open the one you want to connect: a key only ever works for the school it was made in.",
+      "url": "https://www.teachable.com/login",
+      "screen": null
+    },
+    {
+      "title": "Open Settings, then API",
+      "body": "In the admin sidebar open **Settings**, then the **API** tab. The page lists your school's API keys. Click **Create API Key**.",
+      "url": null,
+      "screen": {
+        "url": "acme-academy.teachable.com/admin/settings/api",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Create and manage your school's API keys",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              { "label": "Create API Key", "primary": true, "mark": true }
+            ]
+          },
+          {
+            "kind": "empty",
+            "text": "No API keys yet."
+          },
+          {
+            "kind": "note",
+            "text": "If there is no API tab, check that you are the school owner and that the school is on the Growth plan or higher."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the key and create it",
+      "body": "In the popup window type a **Name** you will recognise, such as **Awwtomation**, and click **Create**. Then copy the key.",
+      "url": null,
+      "screen": {
+        "url": "acme-academy.teachable.com/admin/settings/api",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Create and manage your school's API keys",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create API Key",
+            "fields": [
+              { "label": "Name", "value": "Awwtomation", "placeholder": null, "mono": false }
+            ],
+            "buttons": [
+              { "label": "Create", "primary": true, "mark": true },
+              { "label": "Cancel", "primary": false, "mark": false }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it with one small request and the connection is ready. New connections start read-only: allow write actions when you want the AI to create users or enroll students.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "API key",
+      "why": "Teachable keys have no permission levels: a key can read the school and change students and enrollments. To keep a connection to reading only, choose read-only access for it in Awwtomation."
+    },
+    {
+      "scope": "One school per key",
+      "why": "A key works for the school it was made in. To connect a second school, make a key there and connect it separately."
+    },
+    {
+      "scope": "No test mode",
+      "why": "Teachable has no sandbox, so every call works on the real school. Enrolling someone gives them real access to the course."
+    },
+    {
+      "scope": "What the API cannot do",
+      "why": "The API cannot create or edit courses, lectures or pricing plans, refund a sale, change a user's email or create webhooks. Those are done in the Teachable admin."
+    }
+  ],
+  "verify": "Awwtomation marks the Teachable connection Verified and names it after one of the school's courses, because the Teachable API has no call that returns the school's own name. Asking the AI to list your courses, or for last month's sales, returns them from that school.",
+  "troubleshooting": [
+    {
+      "problem": "\"Teachable did not accept this API key. Copy it again from Settings, then API, or create a new one. Only the school owner can see that page.\"",
+      "cause": "The key was copied only in part or has been revoked.",
+      "fix": "Open **Settings**, **API** as the school owner, create a new key and paste the whole of it."
+    },
+    {
+      "problem": "\"Teachable refused this key. The API needs the Growth plan or higher, so check the school's plan in Teachable.\"",
+      "cause": "The school is not on a plan that includes the API, for example after a downgrade.",
+      "fix": "Move the school to Growth or higher, then connect again."
+    },
+    {
+      "problem": "\"Teachable is limiting requests for this school right now. Try again in a minute.\"",
+      "cause": "The school went over 100 requests a minute. On Growth there is also a limit of 10,000 requests a month.",
+      "fix": "Wait a minute and try again. If it keeps happening, ask the AI for summaries and filtered lists rather than reading everything, or check whether the month's allowance has run out."
+    },
+    {
+      "problem": "There is no API tab under Settings.",
+      "cause": "You are not signed in as the school owner, or the school's plan does not include the API.",
+      "fix": "Sign in with the owner's account and check the plan."
+    }
+  ],
+  "apiBaseUrl": "https://developers.teachable.com/v1",
+  "rateLimits": "100 requests a minute per school; over that Teachable answers 429 with RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset headers. Teachable's pricing page lists 10,000 requests a month on the Growth plan, with higher limits on Custom by contacting sales.",
+  "sources": [
+    "https://docs.teachable.com/docs/quickstart-guide",
+    "https://docs.teachable.com/docs/authentication",
+    "https://docs.teachable.com/docs/rate-limits",
+    "https://docs.teachable.com/docs/pagination",
+    "https://docs.teachable.com/docs/overview-1",
+    "https://docs.teachable.com/reference/listcourses",
+    "https://teachable.com/pricing"
+  ]
+}

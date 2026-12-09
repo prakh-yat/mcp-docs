@@ -1,0 +1,116 @@
+---
+title: "HubSpot"
+description: "Connect HubSpot to manage contacts, companies, deals, tickets, custom objects, pipelines, lists, and marketing. MCP setup guide for Claude and ChatGPT."
+slug: "hubspot"
+authKind: "credentials"
+category: "CRM & Sales"
+providerDocsUrl: "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/account-service-keys"
+tagline: "Connect HubSpot to manage contacts, companies, deals, tickets, custom objects, pipelines, lists, and marketing."
+---
+You end up with one HubSpot access token (it looks like pat-na1-…) that you paste into Awwtomation's "Private App access token" field.
+
+<FactRow items={[{"label":"Setup time","value":"6 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.hubapi.com"},{"label":"Rate limits","value":"Free and Starter allow 100 requests per 10 seconds per app and 250,000 per day. Professional gets 190 per 10 seconds and 625,000 per day. Enterprise gets 190 per 10 seconds and 1,000,000 per day."}]} />
+
+## What you need
+
+- A HubSpot account on any tier, including Free
+- Super Admin permissions, because only Super Admins can see or create private apps and service keys
+- A list of the data you want Awwtomation to reach, since you tick the scopes yourself and a missing scope fails at call time
+- Somewhere safe to store the token. It is revealed only behind a Show token click and is treated as a password
+
+## Get your HubSpot credentials
+
+<Steps>
+
+<Step>
+
+### Open Legacy apps in HubSpot
+
+In the main left sidebar click **Development**, then click **Legacy apps**.
+
+[Go to this page in HubSpot](https://app.hubspot.com/l/legacy-apps)
+
+<StepScreen console={{"name":"HubSpot","theme":"light","brand":"#FF4800","sidebarDark":false,"nav":[{"label":"Global Home","icon":"House"},{"label":"Bookmarks","icon":"Bookmark"},{"label":"CRM","icon":"Users"},{"label":"Marketing","icon":"Megaphone"},{"label":"Content","icon":"FileText"},{"label":"Sales","icon":"Handshake"},{"label":"Revenue","icon":"CreditCard"},{"label":"Service","icon":"LifeBuoy"},{"label":"Data management","icon":"Database"},{"label":"Automations","icon":"Zap"},{"label":"Reporting","icon":"ChartBar"},{"label":"Breeze","icon":"Sparkles"},{"label":"Development","icon":"Code"}],"topbar":{"search":true,"searchPlaceholder":"Search HubSpot","account":"Acme Supply Co.","actions":["Quick Create","Marketplace","Help","Settings","Notifications"]}}} screen={{"url":"app.hubspot.com/legacy-apps/12345678","sidebarActive":"Development","breadcrumb":"Development / Legacy apps","bodyTitle":"Legacy apps","bodySubtitle":"Private and public apps built before the new developer platform.","tabs":{"items":["Legacy apps","Keys","Test accounts"],"active":"Legacy apps"},"elements":[{"kind":"banner","tone":"info","text":"Legacy apps are still supported by HubSpot, but don't have access to the latest app features."},{"kind":"toolbar","buttons":[{"label":"Create legacy app","primary":true,"mark":true}]},{"kind":"table","head":["Name","Type","Scopes","Status","Last modified"],"rows":[[{"t":"Warehouse sync","sub":"Created by Dana Reyes"},"Private","6",{"pill":"Active","tone":"success"},"Jan 12, 2026"],[{"t":"Reporting export","sub":"Created by Sam Okoye"},"Private","3",{"pill":"Active","tone":"success"},"Mar 4, 2026"]]},{"kind":"note","text":"Development also holds Keys, where service keys live if your account can no longer create legacy apps."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a private app and name it
+
+Click **Create legacy app** in the top right and choose **Private**. On the **Basic Info** tab, name the app `Awwtomation`.
+
+</Step>
+
+<Step>
+
+### Grant the scopes Awwtomation needs
+
+Open the **Scopes** tab and search for the objects you want to reach. Tick at least `crm.objects.contacts.read` and `crm.objects.contacts.write`, plus a write scope for anything Awwtomation should change.
+
+[Go to this page in HubSpot](https://app.hubspot.com/l/legacy-apps)
+
+<StepScreen console={{"name":"HubSpot","theme":"light","brand":"#FF4800","sidebarDark":false,"nav":[{"label":"Global Home","icon":"House"},{"label":"Bookmarks","icon":"Bookmark"},{"label":"CRM","icon":"Users"},{"label":"Marketing","icon":"Megaphone"},{"label":"Content","icon":"FileText"},{"label":"Sales","icon":"Handshake"},{"label":"Revenue","icon":"CreditCard"},{"label":"Service","icon":"LifeBuoy"},{"label":"Data management","icon":"Database"},{"label":"Automations","icon":"Zap"},{"label":"Reporting","icon":"ChartBar"},{"label":"Breeze","icon":"Sparkles"},{"label":"Development","icon":"Code"}],"topbar":{"search":true,"searchPlaceholder":"Search HubSpot","account":"Acme Supply Co.","actions":["Quick Create","Marketplace","Help","Settings","Notifications"]}}} screen={{"url":"app.hubspot.com/legacy-apps/12345678/create","sidebarActive":"Development","breadcrumb":"Development / Legacy apps / Create private app","bodyTitle":"Awwtomation","bodySubtitle":"Private app","tabs":{"items":["Basic Info","Scopes","Webhooks","Auth","Logs"],"active":"Scopes"},"elements":[{"kind":"toolbar","buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Create app","primary":true,"mark":false}]},{"kind":"panel","title":"CRM","fields":[{"label":"Find a scope","value":"crm.objects","placeholder":"Search scopes","mono":true}],"checks":[{"label":"crm.objects.contacts.read","checked":true,"hint":"Contacts"},{"label":"crm.objects.contacts.write","checked":true,"hint":"Contacts"},{"label":"crm.objects.companies.read","checked":true,"hint":"Companies"},{"label":"crm.objects.deals.write","checked":true,"hint":"Deals"},{"label":"tickets","checked":false,"hint":"Service tickets"}],"buttons":[{"label":"Update","primary":true,"mark":true}]},{"kind":"note","text":"Selected scopes: 4. The counter sits above the scope list and updates as you tick."}]}} />
+
+</Step>
+
+<Step>
+
+### Create the app and copy the access token
+
+Click **Create app** in the top right, then **Continue creating** in the confirmation dialog. On the **Auth** tab click **Show token**, then **Copy**.
+
+[Go to this page in HubSpot](https://app.hubspot.com/l/legacy-apps)
+
+<StepScreen console={{"name":"HubSpot","theme":"light","brand":"#FF4800","sidebarDark":false,"nav":[{"label":"Global Home","icon":"House"},{"label":"Bookmarks","icon":"Bookmark"},{"label":"CRM","icon":"Users"},{"label":"Marketing","icon":"Megaphone"},{"label":"Content","icon":"FileText"},{"label":"Sales","icon":"Handshake"},{"label":"Revenue","icon":"CreditCard"},{"label":"Service","icon":"LifeBuoy"},{"label":"Data management","icon":"Database"},{"label":"Automations","icon":"Zap"},{"label":"Reporting","icon":"ChartBar"},{"label":"Breeze","icon":"Sparkles"},{"label":"Development","icon":"Code"}],"topbar":{"search":true,"searchPlaceholder":"Search HubSpot","account":"Acme Supply Co.","actions":["Quick Create","Marketplace","Help","Settings","Notifications"]}}} screen={{"url":"app.hubspot.com/legacy-apps/12345678/87654321","sidebarActive":"Development","breadcrumb":"Development / Legacy apps / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Private app","tabs":{"items":["Basic Info","Scopes","Webhooks","Auth","Logs"],"active":"Auth"},"elements":[{"kind":"panel","title":"Access token","fields":[{"label":"Access token","value":"pat-na1-****-****-****-********2b7d","placeholder":null,"mono":true}],"checks":[],"buttons":[{"label":"Show token","primary":false,"mark":false},{"label":"Copy","primary":true,"mark":true},{"label":"Rotate","primary":false,"mark":false}]},{"kind":"kv","title":"App details","rows":[["App ID","8765****"],["Hub ID","1234****"],["Scopes granted","4"],["Created","Mar 4, 2026"]]},{"kind":"note","text":"Private apps have no client secret. The access token is the whole credential."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+Open the HubSpot connector in Awwtomation and paste the value into **Private App access token**. Click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add HubSpot to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect HubSpot through its own HubSpot app. When the form says **One click, no setup**, click **Connect HubSpot**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **HubSpot** to open **Connect HubSpot**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="hubspot" />
+
+**Check and connect.** As you paste, the form checks the credential with HubSpot and shows the account it reached, and whether the key can make changes or is read-only. **Connect HubSpot** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at HubSpot; the switch then shows **Grant write access at HubSpot**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in HubSpot while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows HubSpot as Connected with your Hub ID, and asking it for your five most recently created contacts returns real records instead of a scope error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized on every call","cause":"The token was truncated on copy, or the private app was deleted or rotated after you pasted it.","fix":"Reopen the app's Auth tab, click Show token then Copy rather than selecting the masked text by hand, and re-paste it into Awwtomation. HubSpot does not email or rotate the token on a schedule, so the same value stays valid until you rotate it."},{"problem":"403 with MISSING_SCOPES on some tools only","cause":"The token authenticated fine but the private app was never granted that object's scope.","fix":"Development → Legacy apps → your app → Scopes → Add new scope, tick the missing scope, then Update and Save. The existing token picks up the new scope with no re-copy needed."},{"problem":"I cannot see Legacy apps or Private apps anywhere","cause":"You are not a Super Admin, or your account can no longer create legacy private apps. HubSpot is winding legacy private apps down in favour of account service keys.","fix":"Ask a Super Admin to create it, or use the replacement path: Development → Keys → Service keys → Create service key, add the same scopes, then Show and Copy. The resulting pat-na1 token works in the same Awwtomation field."},{"problem":"429 Too Many Requests during a large sync","cause":"You hit the per-app burst limit of 100 to 190 requests per 10 seconds.","fix":"Let Awwtomation retry, narrow the request, or add the API add-on to raise the ceiling to 200 requests per 10 seconds."}]} />
+
+## Related links
+
+- [HubSpot API documentation](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/account-service-keys)
+- [HubSpot credentials screen](https://app.hubspot.com/l/legacy-apps)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

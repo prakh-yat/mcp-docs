@@ -1,0 +1,105 @@
+---
+title: "Bluesky"
+description: "Connect Bluesky to read your timeline and notifications, search, post and reply, follow people, and handle your direct messages."
+slug: "bluesky"
+authKind: "oauth"
+category: "Ads & Social"
+providerDocsUrl: "https://bsky.network/docs/oauth"
+tagline: "Connect Bluesky to read your timeline and notifications, search, post and reply, follow people, and handle your direct messages."
+---
+Nothing has to be typed into Awwtomation. You click Authorize with Bluesky, sign in to Bluesky and approve Awwtomation. There is no developer app, callback URL or approval to wait for. Under More options you can connect with your handle and an app password instead of signing in, made in Bluesky under Settings, Privacy and security, App passwords. Never your main password.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://bsky.social/xrpc"}]} />
+
+## What you need
+
+- A Bluesky account. Any plan: Bluesky has no paid tier for its API
+- Pop-up blockers must allow the Bluesky sign-in window to open
+- Only if the AI should post or change anything: an owner or admin in Awwtomation to allow write actions
+
+## Get your Bluesky credentials
+
+<Steps>
+
+<Step>
+
+### Start the connection from Awwtomation
+
+Open the **Bluesky** connector in Awwtomation and click **Authorize with Bluesky**. There are no fields to fill in: no API key, no developer app and nothing to register. If your account is hosted outside Bluesky, type your handle under **More options** first.
+
+</Step>
+
+<Step>
+
+### Sign in to Bluesky and approve
+
+The sign-in window opens on **bsky.social**. Sign in with the account the AI should work with, then approve Awwtomation. Bluesky lists what is being asked for: posting and reading on your behalf, and your direct messages. Awwtomation never sees your password.
+
+<StepScreen console={{"name":"Bluesky","theme":"light","brand":"#1185FE","sidebarDark":false,"nav":[{"icon":"Home","label":"Home"},{"icon":"Search","label":"Explore"},{"icon":"Bell","label":"Notifications"},{"icon":"MessageSquare","label":"Chat"},{"icon":"Settings","label":"Settings"}],"topbar":{"account":"alice.bsky.social","actions":[],"search":false}}} screen={{"bodySubtitle":"Awwtomation is asking to use your Bluesky account.","bodyTitle":"Sign in to Bluesky","breadcrumb":null,"elements":[{"kind":"panel","title":"Sign in","fields":[{"label":"Username or email address","mono":false,"placeholder":"alice.bsky.social","value":"alice.bsky.social"},{"label":"Password","mono":false,"placeholder":"Password","value":""}],"buttons":[{"label":"Sign in","mark":true,"primary":true}],"checks":[]},{"kind":"note","text":"This page belongs to Bluesky. You approve Awwtomation on the next screen, and you can remove its access later from your Bluesky account."}],"sidebarActive":null,"url":"bsky.social/oauth/authorize"}} />
+
+</Step>
+
+<Step>
+
+### Or use an app password
+
+Optional, instead of signing in. In Bluesky open **Settings**, **Privacy and security**, **App passwords**, then **Add App Password**. Give it a name of at least 4 characters. Tick **Allow access to your direct messages** if the AI should read or send them. Click **Next**, then **Copy App Password**: Bluesky shows it only once. In Awwtomation paste it with your handle under **More options**.
+
+[Go to this page in Bluesky](https://bsky.app/settings/app-passwords)
+
+<StepScreen console={{"name":"Bluesky","theme":"light","brand":"#1185FE","sidebarDark":false,"nav":[{"icon":"Home","label":"Home"},{"icon":"Search","label":"Explore"},{"icon":"Bell","label":"Notifications"},{"icon":"MessageSquare","label":"Chat"},{"icon":"Settings","label":"Settings"}],"topbar":{"account":"alice.bsky.social","actions":[],"search":false}}} screen={{"bodySubtitle":"Please enter a unique name for this app password or use our randomly generated one.","bodyTitle":"Add App Password","breadcrumb":"Settings / Privacy and security / App passwords","elements":[{"kind":"panel","title":"App password","fields":[{"label":"App Password","mono":false,"placeholder":"Awwtomation","value":"Awwtomation"}],"buttons":[{"label":"Next","mark":true,"primary":true}],"checks":[{"label":"Allow access to your direct messages","checked":true}]},{"kind":"note","text":"An app password looks like abcd-efgh-ijkl-mnop. Awwtomation refuses anything else, so your main password can never be used by mistake."}],"sidebarActive":"Settings","url":"bsky.app/settings/app-passwords"}} />
+
+</Step>
+
+<Step>
+
+### Check it is connected
+
+The Bluesky card in Awwtomation reads **Connected**, with your handle. New connections start read-only: the AI can read your timeline, notifications and direct messages, and posting waits until an owner or admin allows write actions in Awwtomation.
+
+<StepScreen console={{"name":"Bluesky","theme":"light","brand":"#1185FE","sidebarDark":false,"nav":[{"icon":"Home","label":"Home"},{"icon":"Search","label":"Explore"},{"icon":"Bell","label":"Notifications"},{"icon":"MessageSquare","label":"Chat"},{"icon":"Settings","label":"Settings"}],"topbar":{"account":"alice.bsky.social","actions":[],"search":false}}} screen={{"bodyTitle":"Bluesky","breadcrumb":"Connectors / Bluesky","elements":[{"kind":"kv","title":"Connection","rows":[["Status","Connected"],["Account","@alice.bsky.social"],["Access","Read only"]]}],"sidebarActive":null,"url":"app.awwtomation.com"}} />
+
+</Step>
+
+</Steps>
+
+## Add Bluesky to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Bluesky** to open **Connect Bluesky**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Details.** Fill in the form:
+
+<ConnectFields slug="bluesky" />
+
+**Connect.** Click **Authorize with Bluesky**, sign in to Bluesky and approve the request. Bluesky signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Bluesky while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Bluesky shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="bluesky" notes={[{"scope":"atproto","why":"Required on every Bluesky sign-in. It names your account to Awwtomation."},{"scope":"transition:generic","why":"Read and write your posts, likes, follows, lists, preferences and files. It does not reach your email, password or account settings."},{"scope":"transition:chat.bsky","why":"Read and send your direct messages."}]} />
+
+## Check the connection
+
+The Bluesky card in Awwtomation shows Connected with your handle. Asking the AI for the connection profile (`bluesky_connection_profile`) names the account, and asking how the account is doing (`bluesky_account_summary`) returns your follower count and recent posts rather than an authorization error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The sign-in window never opens","cause":"A pop-up blocker is stopping the Bluesky sign-in window.","fix":"Allow pop-ups for Awwtomation in your browser and click Authorize with Bluesky again."},{"problem":"\"That is not an app password\"","cause":"The value is not in the form abcd-efgh-ijkl-mnop. It may be your main password, which Awwtomation never accepts.","fix":"Make an app password in Bluesky under Settings, Privacy and security, App passwords, and paste that."},{"problem":"\"Bluesky did not accept that handle and app password\"","cause":"The handle has a typo, the password was copied in part, or it was deleted.","fix":"Check the handle, including the part after the dot. Bluesky shows an app password only once, so if in doubt add a new one."},{"problem":"\"Bluesky limits how often an account can log in\"","cause":"Too many logins with an app password in a short time.","fix":"Wait for the time the message gives, then connect again. Once connected, Awwtomation renews the session without logging in again."},{"problem":"\"Bluesky sign-in needs a public web address\"","cause":"Awwtomation is running on a local address, which Bluesky cannot reach to check who is asking.","fix":"Connect with an app password under More options."},{"problem":"\"Direct messages need extra permission\"","cause":"An app password made without direct message access.","fix":"Add a new app password with Allow access to your direct messages ticked, then reconnect Bluesky with it."},{"problem":"\"Your Bluesky sign-in has ended\"","cause":"The sign-in went unused for six months, or Awwtomation's access was removed in Bluesky.","fix":"Reconnect Bluesky in Awwtomation: one click on Authorize with Bluesky."}]} />
+
+## Related links
+
+- [Bluesky API documentation](https://bsky.network/docs/oauth)
+- [Bluesky credentials screen](https://bsky.app/settings/app-passwords)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

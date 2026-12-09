@@ -1,0 +1,169 @@
+{
+  "slug": "metricool",
+  "credentialSummary": "Nothing has to be typed into Awwtomation. You click Sign in with Metricool, sign in, allow access and choose your brand. There is no developer app or callback URL to set up. Under More options you can use an API token and your user ID instead of signing in, which adds the inbox, SmartLinks, autolists, reports and team tools. The token comes with the Advanced and Custom plans.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Metricool account. Metricool says signing in works on every plan, including Free",
+    "At least one brand in Metricool, with the social networks you care about connected to it",
+    "Pop-up blockers must allow the Metricool sign-in window to open",
+    "Only if the AI should schedule or change anything: an owner or admin in Awwtomation to allow write actions",
+    "Only for an API token: the Advanced or Custom plan"
+  ],
+  "console": {
+    "brand": "#2D1A29",
+    "entryUrl": "https://app.metricool.com",
+    "name": "Metricool",
+    "nav": [
+      {
+        "icon": "CalendarDays",
+        "label": "Planning"
+      },
+      {
+        "icon": "Settings",
+        "label": "Settings"
+      }
+    ],
+    "sidebarDark": false,
+    "theme": "light",
+    "topbar": {
+      "account": "you@example.com",
+      "actions": [
+        "Help"
+      ],
+      "search": false
+    }
+  },
+  "steps": [
+    {
+      "body": "Open the **Metricool** connector in Awwtomation and click **Sign in with Metricool**. There are no fields to fill in: no API token, no developer app and nothing to register.",
+      "screen": null,
+      "title": "Start the connection from Awwtomation",
+      "url": null
+    },
+    {
+      "body": "If you are not signed in to Metricool in this browser, Metricool shows its normal login page first. Then it asks you to allow **Awwtomation** to reach your account. Allow it to carry on.",
+      "screen": null,
+      "title": "Sign in and allow access",
+      "url": null
+    },
+    {
+      "body": "Back in Awwtomation, pick the brand this connection is for and the workspace it belongs in. If you manage several brands, each one you pick becomes its own connection, and each connection refuses requests for any other brand.",
+      "screen": null,
+      "title": "Choose your brand",
+      "url": null
+    },
+    {
+      "body": "New connections are read-only: your AI can read analytics, posts and best times, and nothing can be scheduled or changed. An owner or admin in Awwtomation can allow write actions when you want it to schedule posts. A scheduled post publishes to your real accounts at its date.",
+      "screen": null,
+      "title": "Back in Awwtomation",
+      "url": null
+    },
+    {
+      "body": "Optional, instead of signing in, for the inbox, SmartLinks, autolists, reports and team tools. On the Advanced or Custom plan, open **Settings** in Metricool and go to the **API** tab. Copy the token from the **REST API Accesstoken** section. In Awwtomation open **More options** and paste it into **API token**. To have both ways, add a second connection.",
+      "screen": {
+        "bodySubtitle": null,
+        "bodyTitle": "API",
+        "breadcrumb": [
+          "Settings",
+          "API"
+        ],
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "REST API Accesstoken",
+            "fields": [
+              {
+                "label": "Token",
+                "value": "Your token",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [],
+            "checks": []
+          }
+        ],
+        "sidebarActive": "Settings",
+        "url": "app.metricool.com"
+      },
+      "title": "Or copy your API token",
+      "url": "https://help.metricool.com/basic-guide-for-api-integration-r97af"
+    },
+    {
+      "body": "A token also needs your user ID. Open any brand in Metricool and look at the address in your browser: it looks like **app.metricool.com/evolution/web?blogId=...&userId=...**. Copy the number after **userId=** into **User ID** under **More options**, or paste the whole address and Awwtomation reads the number from it. Then pick your brand, as above.",
+      "screen": null,
+      "title": "Add your user ID",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "mcp:read",
+      "why": "Lets your AI read your brands, analytics, posts and best times."
+    },
+    {
+      "scope": "mcp:write",
+      "why": "Lets your AI schedule and change posts, once write actions are allowed in Awwtomation. Without that, Awwtomation refuses those tools even though the permission was granted."
+    }
+  ],
+  "verify": "The Metricool card in Awwtomation shows Connected with your brand's name. Asking the AI for the connection profile (`metricool_connection_profile`) shows the brand, the tools available and which of them change data.",
+  "troubleshooting": [
+    {
+      "problem": "The sign-in window never opens",
+      "cause": "A pop-up blocker is stopping the Metricool sign-in window.",
+      "fix": "Allow pop-ups for Awwtomation in your browser and click Sign in with Metricool again."
+    },
+    {
+      "problem": "Awwtomation lists Your Metricool account and no brands",
+      "cause": "Awwtomation could not read your brand list at that moment. The connection still works, and your AI names the brand on each call.",
+      "fix": "Pick it to carry on, or connect again a little later to choose one brand."
+    },
+    {
+      "problem": "Awwtomation says Metricool did not accept the API token and user ID",
+      "cause": "The token was copied in part, it was regenerated, or the user ID is not the number from your own address.",
+      "fix": "Copy the token again from Settings, on the API tab, and paste your Metricool address into User ID."
+    },
+    {
+      "problem": "Awwtomation says the token is real but Metricool refused it",
+      "cause": "API access comes with the Advanced and Custom plans.",
+      "fix": "Connect by signing in, which works on every plan, or move to one of those plans."
+    },
+    {
+      "problem": "The connection stopped working after someone regenerated the token",
+      "cause": "Regenerating a token in Metricool ends the old one at once, everywhere it is used.",
+      "fix": "Copy the new token and connect again."
+    },
+    {
+      "problem": "The AI says a post was not scheduled because of its length or missing media",
+      "cause": "X allows 280 characters and Bluesky 300. Instagram, TikTok, Pinterest and YouTube posts need media, a Pinterest post needs a board and a YouTube post needs a title.",
+      "fix": "Change the post and try again. The AI is told not to change your text by itself."
+    },
+    {
+      "problem": "A post went out with no image or video",
+      "cause": "The media link was private or temporary, so Metricool could not read it.",
+      "fix": "Use a public link that does not expire. Metricool's guide explains this."
+    },
+    {
+      "problem": "The AI says this connection is bound to another brand",
+      "cause": "Each connection works on one brand.",
+      "fix": "Connect the other brand too, then ask your AI to use that connection."
+    },
+    {
+      "problem": "Numbers look lower than expected on the Free plan",
+      "cause": "Metricool's Free plan keeps a limited analytics history, and your plan's limits apply here too.",
+      "fix": "Check your plan in Metricool."
+    }
+  ],
+  "apiBaseUrl": "https://app.metricool.com/api",
+  "sources": [
+    "https://help.metricool.com/how-to-connect-metricools-mcp-eqp9h",
+    "https://help.metricool.com/mcp-vs-api-access-what-is-the-difference-5y3ib",
+    "https://help.metricool.com/mcp-limits-and-plan-requirements-h72jg",
+    "https://help.metricool.com/basic-guide-for-api-integration-r97af",
+    "https://help.metricool.com/regenerate-your-api-connection-token-d6cdf",
+    "https://help.metricool.com/plans-add-ons-and-api-access-explained-xux1u",
+    "https://help.metricool.com/common-questions-and-errors-when-using-the-api-8x9nq",
+    "https://app.metricool.com/resources/apidocs/index.html"
+  ]
+}

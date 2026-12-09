@@ -1,0 +1,131 @@
+{
+  "slug": "fera",
+  "credentialSummary": "You paste one value into Awwtomation: the secret key from Fera's API keys page. Awwtomation reads your store's name and public key with it.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Fera account with a store, signed in to app.fera.ai",
+    "No app, redirect URL or review is needed"
+  ],
+  "console": {
+    "name": "Fera",
+    "entryUrl": "https://app.fera.ai/integrations/api_keys",
+    "theme": "light",
+    "brand": "#FD4136",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Store",
+      "actions": []
+    },
+    "nav": [
+      { "label": "Configuration", "icon": "Settings" },
+      { "label": "Apps & Integrations", "icon": "LayoutGrid" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Fera's API keys page",
+      "body": "Sign in to Fera, then open [app.fera.ai/integrations/api_keys](https://app.fera.ai/integrations/api_keys). If you run several stores in Fera, switch to the one you want first: each key belongs to one store.",
+      "url": "https://app.fera.ai/integrations/api_keys",
+      "screen": {
+        "url": "app.fera.ai/integrations/api_keys",
+        "sidebarActive": "Apps & Integrations",
+        "breadcrumb": "Apps & Integrations / API Keys",
+        "bodyTitle": "API Keys",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API Keys",
+            "fields": [
+              { "label": "Public key", "value": "pk_XXXXXXXX", "placeholder": null, "mono": true },
+              { "label": "Secret key", "value": "••••••••••••••••••••", "placeholder": null, "mono": true }
+            ],
+            "buttons": []
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the secret key",
+      "body": "Copy the secret key, also called the private key. It is not the public key, which starts with `pk_`. Treat it like a password: it can read and change everything in the store, including customer data.",
+      "url": "https://app.fera.ai/integrations/api_keys",
+      "screen": {
+        "url": "app.fera.ai/integrations/api_keys",
+        "sidebarActive": "Apps & Integrations",
+        "breadcrumb": "Apps & Integrations / API Keys",
+        "bodyTitle": "API Keys",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API Keys",
+            "fields": [
+              { "label": "Secret key", "value": "••••••••••••••••••••", "placeholder": null, "mono": true }
+            ],
+            "buttons": [
+              { "label": "Copy", "primary": false, "mark": true }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Keep your secret key private. Never put it on your storefront."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "Paste the key into **Secret key** in Awwtomation and click connect. Awwtomation checks it with Fera straight away and shows your store's name. To keep the AI to reading, choose read-only access in Awwtomation: Fera has no read-only key of its own.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "No permissions to choose",
+      "why": "A Fera secret key has no scopes: it reaches everything in the store. To keep the AI to reading, choose read-only access in Awwtomation."
+    },
+    {
+      "scope": "Public key",
+      "why": "Awwtomation reads it from Fera for the tools that show what shoppers see. You do not need to copy it."
+    }
+  ],
+  "verify": "Awwtomation marks the Fera connection Verified and shows your store's name. Ask the AI to summarize last month's reviews or show what is waiting for approval, and it answers from your store.",
+  "troubleshooting": [
+    {
+      "problem": "\"Fera did not accept this key.\"",
+      "cause": "The key was copied in part, it was changed in Fera, or it is from another store.",
+      "fix": "Copy the secret key again from [Fera's API keys page](https://app.fera.ai/integrations/api_keys), with the right store selected."
+    },
+    {
+      "problem": "\"That is your public key\"",
+      "cause": "The value that starts with `pk_` went into the field.",
+      "fix": "Copy the secret key on the same page. Awwtomation gets the public key by itself."
+    },
+    {
+      "problem": "A tool says Fera's limit was reached",
+      "cause": "Fera allows 10 requests a minute on a free account and 100 on a paid one.",
+      "fix": "Wait a minute and try again. Asking for a summary or an overview uses fewer requests than many single lookups."
+    },
+    {
+      "problem": "A tool answers 405 when changing a review",
+      "cause": "Fera does not allow some edits, such as on a verified review.",
+      "fix": "Make the change in Fera if it lets you, or decline the review rather than editing it."
+    },
+    {
+      "problem": "A change to a product or order goes back to how it was",
+      "cause": "On Shopify, Wix and other linked platforms, Fera syncs products and orders itself.",
+      "fix": "Change it on your store platform instead."
+    }
+  ],
+  "apiBaseUrl": "https://api.fera.ai/v3",
+  "rateLimits": "Fera allows 10 requests a minute on a free account and 100 on a paid one, and answers 429 past that.",
+  "sources": [
+    "https://developers.fera.ai/reference/authentication",
+    "https://developers.fera.ai/docs/api-key-authentication",
+    "https://developers.fera.ai/reference/errors",
+    "https://developers.fera.ai/reference/pagination",
+    "https://developers.fera.ai/reference/public-api-intro"
+  ]
+}

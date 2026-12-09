@@ -1,0 +1,372 @@
+{
+  "slug": "buffer",
+  "credentialSummary": "One Buffer personal API key, the Bearer token you paste into Awwtomation's Personal API key field.",
+  "difficulty": "easy",
+  "timeEstimate": "4 min",
+  "prerequisites": [
+    "A Buffer account. Free works, and allows 1 personal key, Essentials 3, Team 5",
+    "The key acts on your own Buffer account and reaches every organization and channel in it",
+    "Personal keys always carry an expiry, so plan to reconnect when it lapses"
+  ],
+  "console": {
+    "name": "Buffer",
+    "entryUrl": "https://publish.buffer.com/settings/api",
+    "theme": "light",
+    "brand": "#2C4BFF",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "searchPlaceholder": null,
+      "account": "Acme Studio",
+      "actions": [
+        "Notifications",
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Home",
+        "icon": "House"
+      },
+      {
+        "label": "Create",
+        "icon": "SquarePen"
+      },
+      {
+        "label": "Publish",
+        "icon": "CalendarDays"
+      },
+      {
+        "label": "Community",
+        "icon": "MessagesSquare"
+      },
+      {
+        "label": "Analytics",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "Start Page",
+        "icon": "Link"
+      },
+      {
+        "label": "Connect more channels",
+        "icon": "Plus",
+        "section": "Channels"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Buffer's API settings",
+      "body": "Click the **profile icon** in the lower-left corner of the dashboard and choose **API**.",
+      "url": "https://publish.buffer.com/settings/api",
+      "screen": {
+        "url": "publish.buffer.com",
+        "sidebarActive": "Publish",
+        "breadcrumb": null,
+        "bodyTitle": "Queue",
+        "bodySubtitle": "Posts scheduled across your connected channels.",
+        "tabs": {
+          "items": [
+            "Queue",
+            "Drafts",
+            "Sent",
+            "Approvals"
+          ],
+          "active": "Queue"
+        },
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "vikas@acme.com",
+            "fields": [],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Switch organization",
+                "primary": false
+              },
+              {
+                "label": "Channels",
+                "primary": false
+              },
+              {
+                "label": "Plans and Billing",
+                "primary": false
+              },
+              {
+                "label": "Settings",
+                "primary": false
+              },
+              {
+                "label": "API",
+                "primary": false,
+                "mark": true
+              },
+              {
+                "label": "Log out",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The account menu sits behind the avatar at the bottom of the left rail."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Start a new personal key",
+      "body": "Open the **Personal Access** tab and click **+ New Key** in the **Keys** section.",
+      "url": "https://publish.buffer.com/settings/api",
+      "screen": {
+        "url": "publish.buffer.com/settings/api",
+        "sidebarActive": "Publish",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Personal keys and OAuth clients for this Buffer account.",
+        "tabs": {
+          "items": [
+            "Personal Access",
+            "App Clients"
+          ],
+          "active": "Personal Access"
+        },
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "API usage: 412 of 3,000 requests in the current 30 day window. Keys and Active Integrations share this limit."
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "+ New Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Key",
+              "Permissions",
+              "Status",
+              "Expires"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Zapier",
+                  "sub": "Personal key"
+                },
+                "****91be",
+                "All",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                },
+                "Nov 2, 2026"
+              ],
+              [
+                {
+                  "t": "n8n workflow",
+                  "sub": "Personal key"
+                },
+                "****3d70",
+                "All",
+                {
+                  "pill": "Expiring",
+                  "tone": "warn"
+                },
+                "Sep 14, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Free allows 1 personal key, Essentials 3, Team 5."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the key, keep the permissions, pick an expiry",
+      "body": "Name the key `Awwtomation` and leave every box under **Permissions** ticked. Set the expiry to **1 year**, then click **Generate API Key**.",
+      "url": "https://publish.buffer.com/settings/api",
+      "screen": {
+        "url": "publish.buffer.com/settings/api",
+        "sidebarActive": "Publish",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Personal keys and OAuth clients for this Buffer account.",
+        "tabs": {
+          "items": [
+            "Personal Access",
+            "App Clients"
+          ],
+          "active": "Personal Access"
+        },
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create a Personal Key",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": "e.g. n8n workflow",
+                "mono": false
+              },
+              {
+                "label": "Expiration",
+                "value": "1 year",
+                "placeholder": "7 days, 30 days, 60 days, 90 days, 1 year",
+                "mono": false
+              }
+            ],
+            "checks": [
+              {
+                "label": "postsRead / postsWrite",
+                "checked": true,
+                "hint": "Read, schedule, update and delete posts."
+              },
+              {
+                "label": "ideasRead / ideasWrite",
+                "checked": true,
+                "hint": "Read and write ideas in the content pool."
+              },
+              {
+                "label": "accountRead / accountWrite",
+                "checked": true,
+                "hint": "Organizations and channels."
+              },
+              {
+                "label": "insightsRead",
+                "checked": true,
+                "hint": "Post and channel performance."
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false
+              },
+              {
+                "label": "Generate API Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "All permissions are ticked by default."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key into Awwtomation",
+      "body": "Click **Copy key** in the dialog. Paste the token into Awwtomation's **Personal API key** field and save.",
+      "url": null,
+      "screen": {
+        "url": "publish.buffer.com/settings/api",
+        "sidebarActive": "Publish",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Personal keys and OAuth clients for this Buffer account.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Buffer will not show this token again."
+          },
+          {
+            "kind": "modal",
+            "title": "Your new personal key",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "****4a2f",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy key",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Done",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The value is masked on screen. Copy key still copies the whole token."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "All permissions (postsRead/Write, ideasRead/Write, accountRead/Write, insightsRead)",
+      "why": "Awwtomation schedules, updates and deletes posts, reads channels and pulls performance, so tick every permission when you mint the key."
+    },
+    {
+      "scope": "Expiry",
+      "why": "Buffer forces an expiry on personal keys. The choices are 7, 30, 60 or 90 days, or 1 year, and 1 year is the longest."
+    },
+    {
+      "scope": "Account-wide reach",
+      "why": "A personal key covers every organization and channel on your Buffer account. There is no way to limit it to one brand."
+    }
+  ],
+  "verify": "The Buffer connector in Awwtomation shows Connected. Asking it to list your channels returns the social accounts you have linked in Buffer.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key expired, was revoked, or the Authorization header lost the token.",
+      "fix": "Create a fresh personal key on Settings then API, and reconnect in Awwtomation."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "You crossed one of Buffer's three windows: 15 minute, 24 hour or 30 day.",
+      "fix": "The 429 body names the window that was exhausted. Wait it out, or ask Buffer developer support for a higher limit."
+    },
+    {
+      "problem": "Buffer refuses to create another key",
+      "cause": "Your plan's key allowance is used up: 1 on Free, 3 on Essentials, 5 on Team.",
+      "fix": "Delete a key you no longer use, or upgrade the plan."
+    },
+    {
+      "problem": "Posts land on the wrong brand",
+      "cause": "The personal key spans every organization on the account.",
+      "fix": "Name the channel or organization explicitly in your prompt. The credential cannot be narrowed."
+    },
+    {
+      "problem": "You want to revoke access later",
+      "cause": "Keys and connected clients are managed in two places on the same tab.",
+      "fix": "Delete the key under Keys, or remove the entry under Active Integrations, which revokes access straight away."
+    }
+  ],
+  "apiBaseUrl": "https://api.buffer.com",
+  "rateLimits": "Per client: 100 requests per 15 minutes on every plan, 250 requests per 24 hours (500 on Team), and 3,000 / 7,500 / 15,000 requests per 30 days on Free / Essentials / Team.",
+  "sources": [
+    "https://developers.buffer.com/guides/getting-started.html",
+    "https://developers.buffer.com/guides/authentication.html",
+    "https://developers.buffer.com/guides/api-limits.html",
+    "https://support.buffer.com/en-us/articles/how-to-create-your-buffer-api-key-ShIgYVwM6j",
+    "https://support.buffer.com/en-us/articles/connecting-buffer-to-automation-tools-and-ai-assistants-MMoXpjDEEo",
+    "https://support.buffer.com/article/946-navigating-buffers-new-dashboard",
+    "https://buffer.com/api"
+  ]
+}

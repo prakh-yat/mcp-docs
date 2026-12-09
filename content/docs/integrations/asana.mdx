@@ -1,0 +1,107 @@
+---
+title: "Asana"
+description: "Connect Asana to manage tasks, subtasks, projects, sections, custom fields, tags, portfolios, and goals for your team. MCP setup for Claude and ChatGPT."
+slug: "asana"
+authKind: "credentials"
+category: "Productivity & Docs"
+providerDocsUrl: "https://developers.asana.com/docs/personal-access-token"
+tagline: "Connect Asana to manage tasks, subtasks, projects, sections, custom fields, tags, portfolios, and goals for your team."
+---
+You paste a single Asana Personal Access Token, generated in the Asana developer console and shown only once.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://app.asana.com/api/1.0"},{"label":"Rate limits","value":"150 requests per minute on free domains and 1,500 per minute on paid domains. The search API is capped at 60 per minute. Over-limit calls return 429 with a Retry-After header."}]} />
+
+## What you need
+
+- An Asana account on any plan: Personal, Starter, Advanced or Enterprise.
+- The token acts as you. It reaches only the workspaces, teams and projects your own user can already see.
+- On Enterprise, an admin may have restricted app and token creation.
+
+## Get your Asana credentials
+
+<Steps>
+
+<Step>
+
+### Open the Asana developer console
+
+Go to **https://app.asana.com/0/my-apps**. From inside Asana, click your profile photo, then **My Settings → Apps → Manage Developer Apps**.
+
+[Go to this page in Asana](https://app.asana.com/0/my-apps)
+
+</Step>
+
+<Step>
+
+### Create a new personal access token
+
+In the console sidebar click **Personal access tokens**, then click **+ Create new token**.
+
+[Go to this page in Asana](https://app.asana.com/0/my-apps)
+
+<StepScreen console={{"name":"Asana developer console","theme":"light","brand":"#F06A6A","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"My tasks","icon":"ListChecks"},{"label":"Inbox","icon":"Inbox","badge":"3"},{"label":"Reporting","icon":"ChartBar","section":"Insights"},{"label":"Portfolios","icon":"Briefcase","section":"Insights"},{"label":"Goals","icon":"Target","section":"Insights"},{"label":"My apps","icon":"Puzzle","section":"Developer console"},{"label":"Personal access tokens","icon":"Key","section":"Developer console"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Product Team","actions":["Create","Help","Notifications"]}}} screen={{"url":"app.asana.com/0/my-apps","sidebarActive":"Personal access tokens","breadcrumb":"Developer console / Personal access tokens","bodyTitle":"Personal access tokens","bodySubtitle":"Tokens that authenticate scripts and integrations as your Asana user.","elements":[{"kind":"toolbar","buttons":[{"label":"+ Create new token","primary":true,"mark":true}]},{"kind":"table","head":["Name","Created","Last used","Status"],"rows":[[{"t":"Reporting script","sub":"2/1204****7c31"},"Mar 4, 2026","Aug 20, 2026",{"pill":"Active","tone":"success"}],[{"t":"Old sheet sync","sub":"2/1198****0ab4"},"Nov 2, 2025","Never",{"pill":"Unused","tone":"neutral"}]]},{"kind":"note","text":"Existing tokens stay listed here, so you can revoke one without touching the others."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the token and accept the API terms
+
+Type `Awwtomation` in **Token name**, tick **I agree to the Asana API Terms**, and click **Create token**.
+
+[Go to this page in Asana](https://app.asana.com/0/my-apps)
+
+<StepScreen console={{"name":"Asana developer console","theme":"light","brand":"#F06A6A","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"My tasks","icon":"ListChecks"},{"label":"Inbox","icon":"Inbox","badge":"3"},{"label":"Reporting","icon":"ChartBar","section":"Insights"},{"label":"Portfolios","icon":"Briefcase","section":"Insights"},{"label":"Goals","icon":"Target","section":"Insights"},{"label":"My apps","icon":"Puzzle","section":"Developer console"},{"label":"Personal access tokens","icon":"Key","section":"Developer console"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Product Team","actions":["Create","Help","Notifications"]}}} screen={{"url":"app.asana.com/0/my-apps","sidebarActive":"Personal access tokens","breadcrumb":"Developer console / Personal access tokens","bodyTitle":"Personal access tokens","bodySubtitle":"Tokens that authenticate scripts and integrations as your Asana user.","elements":[{"kind":"modal","title":"New access token","fields":[{"label":"Token name","value":"Awwtomation","mono":false}],"checks":[{"label":"I agree to the Asana API Terms","checked":true,"hint":"Required before Create token becomes active."}],"buttons":[{"label":"Cancel","primary":false},{"label":"Create token","primary":true,"mark":true}]},{"kind":"note","text":"There is no scope picker. The token inherits everything your Asana user can reach."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token into Awwtomation
+
+Click **Copy** in the dialog, then paste the string into Awwtomation's **Personal Access Token** field.
+
+<StepScreen console={{"name":"Asana developer console","theme":"light","brand":"#F06A6A","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"My tasks","icon":"ListChecks"},{"label":"Inbox","icon":"Inbox","badge":"3"},{"label":"Reporting","icon":"ChartBar","section":"Insights"},{"label":"Portfolios","icon":"Briefcase","section":"Insights"},{"label":"Goals","icon":"Target","section":"Insights"},{"label":"My apps","icon":"Puzzle","section":"Developer console"},{"label":"Personal access tokens","icon":"Key","section":"Developer console"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Product Team","actions":["Create","Help","Notifications"]}}} screen={{"url":"app.asana.com/0/my-apps","sidebarActive":"Personal access tokens","breadcrumb":"Developer console / Personal access tokens","bodyTitle":"Personal access tokens","bodySubtitle":"Tokens that authenticate scripts and integrations as your Asana user.","elements":[{"kind":"banner","tone":"warn","text":"This token is shown once. Copy it before closing this dialog."},{"kind":"modal","title":"Copy your token","fields":[{"label":"Personal access token","value":"2/1204****9f2c","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Done","primary":false}]},{"kind":"note","text":"Asana treats token strings as opaque. The prefix may differ from the one shown here."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Asana to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Asana** to open **Connect Asana**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="asana" />
+
+**Accounts.** The form has no workspace step: you choose the Asana workspaces to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Asana and shows the account it reached, and whether the key can make changes or is read-only. **Connect Asana** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the Asana workspaces to connect
+
+After you sign in, Awwtomation lists the Asana workspaces this login can reach under **Select Asana workspaces to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each Asana workspace becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Asana while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+The Asana connection shows Connected in Awwtomation and the Asana tools load. Listing your workspaces or the tasks assigned to you returns real Asana records.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"You closed the dialog before copying the token","cause":"Asana reveals the full string once and never again.","fix":"Delete that entry on the Personal access tokens page and create a new token."},{"problem":"401 Unauthorized","cause":"The token was truncated on copy, or it has since been deleted from the developer console.","fix":"Open app.asana.com/0/my-apps, go to Personal access tokens, delete the old entry, create a fresh token and paste the whole string."},{"problem":"403 Forbidden on a specific project","cause":"The token inherits your access, and your user is not a member of that project or team.","fix":"Add your user to the project or team in Asana, or generate the token from a user that already has access."},{"problem":"429 Too Many Requests","cause":"The domain's per-minute quota was exceeded: 150 on free domains, 1,500 on paid, 60 for search.","fix":"Wait the number of seconds given in the Retry-After header before retrying. Early retries still count against the quota."},{"problem":"The token works but sees none of your team's work","cause":"It was created from a personal Asana account that is not a member of the organisation's workspace.","fix":"Sign in to the Asana account that belongs to the organisation, switch to that workspace, and create the token again from app.asana.com/0/my-apps."}]} />
+
+## Related links
+
+- [Asana API documentation](https://developers.asana.com/docs/personal-access-token)
+- [Asana credentials screen](https://app.asana.com/0/my-apps)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

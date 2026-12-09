@@ -1,0 +1,99 @@
+---
+title: "Chargebee"
+description: "Connect Chargebee to manage customers, subscriptions, invoices, credit notes, transactions, coupons, and quotes. MCP setup guide for Claude and ChatGPT."
+slug: "chargebee"
+authKind: "credentials"
+category: "Finance & Billing"
+providerDocsUrl: "https://apidocs.chargebee.com/docs/api"
+tagline: "Connect Chargebee to manage customers, subscriptions, invoices, credit notes, transactions, coupons, and quotes."
+---
+You end up with two values: your Chargebee site name (the part before .chargebee.com) and a full-access API key that starts with live_ or test_.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://{site}.chargebee.com/api/v2"},{"label":"Rate limits","value":"Live sites default to 150 calls a minute on Starter, 1,000 on Performance and 3,500 on Enterprise. Test sites are capped at 150 a minute, and anything over returns HTTP 429."}]} />
+
+## What you need
+
+- A Chargebee Billing site, live or test
+- An Admin or Owner user. The API Keys screen is hidden from users without configuration rights
+- Decide up front whether you are connecting the live site or the test site. Keys never work across the two
+
+## Get your Chargebee credentials
+
+<Steps>
+
+<Step>
+
+### Sign in and note your site name
+
+Sign in at **app.chargebee.com/login** and read the address bar. In `https://acme.chargebee.com` the site name is `acme`, and that is what Awwtomation's **Site name** field wants.
+
+[Go to this page in Chargebee](https://app.chargebee.com/login)
+
+</Step>
+
+<Step>
+
+### Open the API keys screen
+
+Go to **Settings → Configure Chargebee → API Keys and Webhooks**, then click the **API Keys** tab.
+
+<StepScreen console={{"name":"Chargebee","theme":"light","brand":"#FF3300","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Customers","icon":"Users"},{"label":"Subscriptions","icon":"Repeat","badge":"412"},{"label":"Invoices","icon":"FileText"},{"label":"Credit Notes","icon":"Receipt"},{"label":"Transactions","icon":"CreditCard"},{"label":"Quotes","icon":"ScrollText"},{"label":"Product Catalog","icon":"Boxes"},{"label":"Reports","icon":"ChartBar"},{"label":"Settings","icon":"Settings","section":"Configure"}],"topbar":{"search":true,"searchPlaceholder":"Search customers, subscriptions, invoices","account":"acme-test.chargebee.com","actions":["Test Site","Help","Notifications"]}}} screen={{"url":"acme.chargebee.com/api_keys","sidebarActive":"Settings","breadcrumb":"Settings / Configure Chargebee / API Keys and Webhooks","bodyTitle":"API Keys and Webhooks","bodySubtitle":"Keys and endpoints that let other systems talk to this site.","tabs":{"items":["API Keys","Webhooks"],"active":"API Keys"},"elements":[{"kind":"banner","tone":"warn","text":"You are on the test site acme-test. Keys created here will not authenticate against the live site."},{"kind":"toolbar","buttons":[{"label":"+ Add API Key","primary":true,"mark":true}]},{"kind":"table","head":["Name","Type","Key","Status","Created"],"rows":[[{"t":"Checkout page","sub":"browser only"},"Publishable","test_****7ab3",{"pill":"Active","tone":"success"},"Mar 4, 2026"],[{"t":"Data warehouse","sub":"nightly export"},"Read-Only: All","test_****02e9",{"pill":"Active","tone":"success"},"Jan 12, 2026"],[{"t":"Old billing script","sub":"retired"},"Full-Access","test_****55c7",{"pill":"Disabled","tone":"neutral"},"Aug 2, 2025"]]},{"kind":"note","text":"The three-dot menu on a row offers Disable and Delete."}]}} />
+
+</Step>
+
+<Step>
+
+### Add a full-access key
+
+Click **+ Add API Key**, select **Full-Access Key**, name it `Awwtomation`, and click **Create Key**.
+
+<StepScreen console={{"name":"Chargebee","theme":"light","brand":"#FF3300","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Customers","icon":"Users"},{"label":"Subscriptions","icon":"Repeat","badge":"412"},{"label":"Invoices","icon":"FileText"},{"label":"Credit Notes","icon":"Receipt"},{"label":"Transactions","icon":"CreditCard"},{"label":"Quotes","icon":"ScrollText"},{"label":"Product Catalog","icon":"Boxes"},{"label":"Reports","icon":"ChartBar"},{"label":"Settings","icon":"Settings","section":"Configure"}],"topbar":{"search":true,"searchPlaceholder":"Search customers, subscriptions, invoices","account":"acme-test.chargebee.com","actions":["Test Site","Help","Notifications"]}}} screen={{"url":"acme.chargebee.com/api_keys","sidebarActive":"Settings","breadcrumb":"Settings / Configure Chargebee / API Keys and Webhooks","bodyTitle":"API Keys and Webhooks","tabs":{"items":["API Keys","Webhooks"],"active":"API Keys"},"elements":[{"kind":"modal","title":"Create an API Key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"e.g. awwtomation-2026-03","mono":false}],"checks":[{"label":"Full-Access Key","checked":true,"hint":"Read, write and update across every API resource. Sub-options: All, Update key, Write key."},{"label":"Read-Only Key","checked":false,"hint":"All, or Restricted to transactional data and the Product Catalog."},{"label":"Publishable Key","checked":false,"hint":"Browser checkout calls only."}],"buttons":[{"label":"Cancel","primary":false},{"label":"Create Key","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key and paste both values into Awwtomation
+
+Copy the key from the dialog and paste it into Awwtomation's **API key** field, then type your site name into **Site name**.
+
+<StepScreen console={{"name":"Chargebee","theme":"light","brand":"#FF3300","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Customers","icon":"Users"},{"label":"Subscriptions","icon":"Repeat","badge":"412"},{"label":"Invoices","icon":"FileText"},{"label":"Credit Notes","icon":"Receipt"},{"label":"Transactions","icon":"CreditCard"},{"label":"Quotes","icon":"ScrollText"},{"label":"Product Catalog","icon":"Boxes"},{"label":"Reports","icon":"ChartBar"},{"label":"Settings","icon":"Settings","section":"Configure"}],"topbar":{"search":true,"searchPlaceholder":"Search customers, subscriptions, invoices","account":"acme-test.chargebee.com","actions":["Test Site","Help","Notifications"]}}} screen={{"url":"acme.chargebee.com/api_keys","sidebarActive":"Settings","breadcrumb":null,"bodyTitle":"API Keys and Webhooks","elements":[{"kind":"modal","title":"API key created","fields":[{"label":"Full-Access Key","value":"live_****9c1d","mono":true}],"buttons":[{"label":"Copy & Close","primary":true,"mark":true}]},{"kind":"kv","title":"What Awwtomation needs","rows":[["Site name","acme"],["API key","live_****9c1d"],["Auth","HTTP Basic, key as username, empty password"]]},{"kind":"note","text":"Chargebee reveals the full key once, at creation."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Chargebee to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Chargebee** to open **Connect Chargebee**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="chargebee" />
+
+**Check and connect.** As you paste, the form checks the credential with Chargebee and shows the account it reached, and whether the key can make changes or is read-only. **Connect Chargebee** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Chargebee while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Chargebee connection as Connected and a customer or subscription list tool returns records from your site.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The key belongs to the other environment, or it was disabled on the API Keys tab.","fix":"Open API Keys on the exact site you typed into Awwtomation and create a new full-access key there."},{"problem":"Requests fail before Chargebee answers, or the host is not found","cause":"The Site name field holds the full URL, a trailing slash, or is missing the -test suffix.","fix":"Enter just the subdomain, for example acme or acme-test."},{"problem":"Write tools return an error but reads work","cause":"You pasted a read-only key.","fix":"Create a Full-Access Key and reconnect."},{"problem":"You closed the dialog before copying the key","cause":"Chargebee shows the full value once and stores only a masked version afterwards.","fix":"Delete that key and add a new one."},{"problem":"429 Too Many Requests","cause":"Per-minute request or concurrency limit hit.","fix":"Retry after about a minute, or contact Chargebee support for a higher limit on your plan."}]} />
+
+## Related links
+
+- [Chargebee API documentation](https://apidocs.chargebee.com/docs/api)
+- [Chargebee credentials screen](https://app.chargebee.com/login)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

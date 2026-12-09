@@ -1,0 +1,121 @@
+---
+title: "MYOB"
+description: "Connect MYOB to raise invoices and quotes, enter bills, record payments, manage contacts and stock, and read your reports."
+slug: "myob"
+authKind: "oauth"
+category: "Finance & Billing"
+providerDocsUrl: "https://developer.myob.com/api/myob-business-api/api-overview/getting-started/"
+tagline: "Connect MYOB to raise invoices and quotes, enter bills, record payments, manage contacts and stock, and read your reports."
+---
+If Awwtomation shows Sign in with MYOB with no fields, click it, sign in as an administrator of the company file, and approve the file. If it asks for an API Key and API Secret, apply to MYOB for API access, register an app in the Developer tab in my.MYOB with Awwtomation's redirect URL, enter its details, then sign in the same way. This covers MYOB Business, Essentials and AccountRight online files. MYOB Acumatica and EXO are separate products and are not covered.
+
+<FactRow items={[{"label":"Setup time","value":"5 min once you have MYOB API access"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.myob.com/accountright/{businessId}"},{"label":"Rate limits","value":"Per API key, by default 8 calls a second and 1,000,000 a day according to a MYOB staff answer on its API forum. The app's page in my.MYOB shows the key's own figures. Going over answers 403 RateLimitError."}]} />
+
+## What you need
+
+- A my.MYOB login that is an administrator of the company file you want to connect. MYOB lets only an administrator approve access, one file at a time.
+- The file must be held online. AccountRight files kept on a desktop cannot be reached from Awwtomation.
+- To use your own API key: API access from MYOB, which you apply for. MYOB's developer program page lists membership levels with monthly fees. You also need Awwtomation's redirect URL from the connect form: https://app.awwtomation.com/api/providers/myob/callback
+
+## Get your MYOB credentials
+
+<Steps>
+
+<Step>
+
+### Check whether you need your own key at all
+
+Open MYOB in Awwtomation. If you see **Sign in with MYOB** and no fields, click it and skip to the last step. If the form asks for an **API Key** and **API Secret**, carry on.
+
+</Step>
+
+<Step>
+
+### Apply to MYOB for API access
+
+Open MYOB's **Getting Started** page and click **Submit your Application**. MYOB sets up your access, creating a my.MYOB login if you do not have one, and invites you to a sandbox company file for testing. MYOB's developer program page lists the levels and what each costs, so read it first.
+
+[Go to this page in MYOB](https://developer.myob.com/api/myob-business-api/api-overview/getting-started/)
+
+</Step>
+
+<Step>
+
+### Register an app with Awwtomation's redirect URL
+
+Sign in to **my.MYOB**, click the **Developer** tab, then click **Register App**. Enter a name such as `Awwtomation`, and under the redirect URL enter `https://app.awwtomation.com/api/providers/myob/callback` exactly. Click **Register App**.
+
+[Go to this page in MYOB](https://my.myob.com.au/Pages/Default.aspx)
+
+<StepScreen console={{"name":"my.MYOB","theme":"light","brand":"#8700F9","sidebarDark":false,"nav":[{"label":"Developer","icon":"LayoutGrid","section":"my.MYOB"}],"topbar":{"search":false,"account":"Northwind Studio","actions":[]}}} screen={{"url":"my.myob.com.au","sidebarActive":"Developer","breadcrumb":"Developer","bodyTitle":"Register App","elements":[{"kind":"modal","title":"Register App","fields":[{"label":"App name","value":"Awwtomation"},{"label":"Redirect URL","value":"https://app.awwtomation.com/api/providers/myob/callback","mono":true}],"buttons":[{"label":"Register App","primary":true,"mark":true}]},{"kind":"note","text":"This view is a simplified sketch: the labels on your page may differ slightly."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the API Key and API Secret
+
+MYOB shows the **API Key** and **API Secret** on the page, with the app's usage and limits. Copy both.
+
+[Go to this page in MYOB](https://my.myob.com.au/Pages/Default.aspx)
+
+<StepScreen console={{"name":"my.MYOB","theme":"light","brand":"#8700F9","sidebarDark":false,"nav":[{"label":"Developer","icon":"LayoutGrid","section":"my.MYOB"}],"topbar":{"search":false,"account":"Northwind Studio","actions":[]}}} screen={{"url":"my.myob.com.au","sidebarActive":"Developer","breadcrumb":"Developer / Awwtomation","bodyTitle":"Awwtomation","elements":[{"kind":"kv","title":"App details","rows":[["API Key","wxyzxxxxxxxxxxxxxx3h7k"],["API Secret","Qp9xxxxxxxxxxxxxxxKe2"]]},{"kind":"note","text":"This view is a simplified sketch: the labels on your page may differ slightly."}]}} />
+
+</Step>
+
+<Step>
+
+### Sign in and approve the company file
+
+Enter the **API Key** and **API Secret** in Awwtomation, or skip that if there were no fields, and click **Sign in with MYOB**. Sign in on MYOB's page as an administrator of the file, choose the file, and approve access. Awwtomation connects to that one file. If your company file still has its own user name and password rather than a my.MYOB sign-on, enter them in Awwtomation under **More options** first. To connect another file, repeat this step in another workspace.
+
+</Step>
+
+</Steps>
+
+## Add MYOB to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect MYOB through its own MYOB app. When the form says **One click, no setup**, click **Connect MYOB**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **MYOB** to open **Connect MYOB**. When you use your own app, the form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="myob" />
+
+<CallbackUrl slug="myob" />
+
+**Connect.** Click **Sign in with MYOB**, sign in to MYOB and approve the request. MYOB signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at MYOB; the switch then shows **Grant write access at MYOB**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in MYOB while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+MYOB shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="myob" notes={[{"scope":"sme-company-file","why":"Reads the company file itself. MYOB lists it for every connection."},{"scope":"sme-company-settings","why":"Reads the file's business details, preferences, form templates and custom lists."},{"scope":"sme-general-ledger","why":"Reads and writes accounts, categories, jobs, journals, tax codes and budgets, and reads the profit and loss, balance sheet and tax reports."},{"scope":"sme-sales","why":"Reads and writes invoices, quotes, sale orders, customer payments and credits."},{"scope":"sme-purchases","why":"Reads and writes bills, purchase orders, supplier payments and debits."},{"scope":"sme-banking","why":"Reads and writes spend, receive and transfer money transactions, and reads bank accounts and bank feed lines."},{"scope":"sme-inventory","why":"Reads and writes items, price matrices, adjustments and builds, and reads locations."},{"scope":"sme-timebilling","why":"Reads and writes activities and activity slips."},{"scope":"sme-payroll","why":"Reads and writes payroll categories and timesheets, and reads the payroll reports. These hold personal data."},{"scope":"sme-contacts-customer","why":"Reads and writes customer cards."},{"scope":"sme-contacts-supplier","why":"Reads and writes supplier cards."},{"scope":"sme-contacts-personal","why":"Reads and writes personal contact cards."},{"scope":"sme-contacts-employee","why":"Reads and writes employee cards, payroll details, payment details and standard pay. These hold personal data."}]} />
+
+## Check the connection
+
+Awwtomation shows MYOB as Connected under your company file's name, and myob_company_overview returns the file with its tax codes and accounts.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"MYOB shows an error page instead of asking for access","cause":"Awwtomation's redirect URL is not on your app, or differs by a character.","fix":"In the **Developer** tab in my.MYOB, set your app's redirect URL to `https://app.awwtomation.com/api/providers/myob/callback` and connect again."},{"problem":"\"MYOB signed you in but this company file refused access\"","cause":"The person who signed in is not an administrator of the file, or the file still has its own user name and password rather than a my.MYOB sign-on.","fix":"Connect again as an administrator. If the file has its own sign-on, enter its user name and password in Awwtomation under **More options**."},{"problem":"\"MYOB did not say which company file you approved\"","cause":"The sign-in finished without a file being chosen.","fix":"Connect again and choose a file on MYOB's page. If it does not offer the file, check the login is an administrator of it."},{"problem":"\"MYOB did not accept the app's API Key and API Secret\"","cause":"One was mistyped, or the key is inactive.","fix":"Copy both again from the **Developer** tab in my.MYOB, and connect again."},{"problem":"\"MYOB says this API key is missing or inactive\"","cause":"The key has been disabled, or the developer access behind it has lapsed.","fix":"Check the key in the **Developer** tab, and with MYOB if it stays inactive. Connect again afterwards."},{"problem":"A tool answers that the sign-in did not grant a scope","cause":"Access to that part of the file was not approved when you connected.","fix":"Connect MYOB again as an administrator of the file and approve access."},{"problem":"A tool answers that MYOB is limiting calls","cause":"MYOB limits each API key to a few calls a second and a daily total, and calls beyond that get a 403.","fix":"Wait a moment and try again. Run calls one after another rather than side by side."},{"problem":"A delete is refused and the error says transactions must be reversed","cause":"This file is set to require reversals in its preferences.","fix":"Enter a reversing transaction instead, or change the preference in MYOB if your accountant agrees."}]} />
+
+## Related links
+
+- [MYOB API documentation](https://developer.myob.com/api/myob-business-api/api-overview/getting-started/)
+- [MYOB credentials screen](https://my.myob.com.au/Pages/Default.aspx)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

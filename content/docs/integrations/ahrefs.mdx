@@ -1,0 +1,103 @@
+---
+title: "Ahrefs"
+description: "Connect Ahrefs to research backlinks, organic keywords, competitors, rank tracking, site audits, and domain ratings. MCP setup for Claude and ChatGPT."
+slug: "ahrefs"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://docs.ahrefs.com/docs/api/reference/introduction"
+tagline: "Connect Ahrefs to research backlinks, organic keywords, competitors, rank tracking, site audits, and domain ratings."
+---
+You paste a single Ahrefs API v3 key, created in Account settings under API keys. Awwtomation sends it as an Authorization: Bearer header.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.ahrefs.com/v3"},{"label":"Rate limits","value":"60 requests per minute per key (HTTP 429 above that). Most endpoints also consume API units with a 50-unit minimum per request."}]} />
+
+## What you need
+
+- An Ahrefs subscription on an eligible paid plan. Other plans get only a limited set of free test queries
+- Workspace owner or admin role. Only those roles can create and manage API keys
+- API calls burn API units from the workspace balance, so agree a budget before pointing an AI agent at it
+
+## Get your Ahrefs credentials
+
+<Steps>
+
+<Step>
+
+### Open Account settings and click API keys
+
+Sign in to Ahrefs, click your avatar in the top right and choose **Account settings**. Click **API keys** in the settings sidebar.
+
+[Go to this page in Ahrefs](https://app.ahrefs.com/account/api-keys)
+
+<StepScreen console={{"name":"Ahrefs","theme":"light","brand":"#3A57FC","sidebarDark":false,"nav":[{"label":"My account","icon":"User"},{"label":"Members","icon":"Users","badge":"6"},{"label":"Subscriptions","icon":"CreditCard"},{"label":"Billing","icon":"Receipt"},{"label":"Limits & usage","icon":"ChartBar"},{"label":"API keys","icon":"Key"}],"topbar":{"search":true,"searchPlaceholder":"Search for a domain, URL or keyword","account":"Northwind Media","actions":["Help","Notifications","Account"]}}} screen={{"url":"app.ahrefs.com/account/api-keys","sidebarActive":"API keys","breadcrumb":"Account settings / API keys","bodyTitle":"API keys","bodySubtitle":"Keys authenticate requests to the Ahrefs API v3 and spend this workspace's API units.","tabs":{"items":["API keys","Usage"],"active":"API keys"},"elements":[{"kind":"toolbar","buttons":[{"label":"Create API key","primary":true,"mark":true}]},{"kind":"table","head":["Name","Key","Created by","Expires","Units limit","Status"],"rows":[[{"t":"Reporting sheet","sub":"Created Mar 4, 2026"},"01ab****7f92","Sam Okafor","Mar 4, 2027","500,000",{"pill":"Active","tone":"success"}],[{"t":"Legacy export","sub":"Created Jan 9, 2025"},"9d4c****b118","Priya Raman","Jan 9, 2026","No limit",{"pill":"Expired","tone":"danger"}]]},{"kind":"note","text":"If this item is missing you are not an owner or admin, or the workspace has no API access."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a key for Awwtomation
+
+Click **Create API key** and name it `Awwtomation`. Set a **Monthly API units limit** if you want a cap on what the connection can spend.
+
+[Go to this page in Ahrefs](https://app.ahrefs.com/account/api-keys)
+
+<StepScreen console={{"name":"Ahrefs","theme":"light","brand":"#3A57FC","sidebarDark":false,"nav":[{"label":"My account","icon":"User"},{"label":"Members","icon":"Users","badge":"6"},{"label":"Subscriptions","icon":"CreditCard"},{"label":"Billing","icon":"Receipt"},{"label":"Limits & usage","icon":"ChartBar"},{"label":"API keys","icon":"Key"}],"topbar":{"search":true,"searchPlaceholder":"Search for a domain, URL or keyword","account":"Northwind Media","actions":["Help","Notifications","Account"]}}} screen={{"url":"app.ahrefs.com/account/api-keys","sidebarActive":"API keys","breadcrumb":"Account settings / API keys","bodyTitle":"API keys","elements":[{"kind":"modal","title":"Create API key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"e.g. Reporting sheet","mono":false},{"label":"Monthly API units limit","value":"","placeholder":"Leave empty for no limit","mono":false}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Create","primary":true,"mark":true}]},{"kind":"note","text":"A workspace can hold up to 1,000 keys. The unit cap can be changed later on this page."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key before you close the dialog
+
+Ahrefs shows the full key once. Click **Copy** and store it somewhere safe.
+
+[Go to this page in Ahrefs](https://app.ahrefs.com/account/api-keys)
+
+<StepScreen console={{"name":"Ahrefs","theme":"light","brand":"#3A57FC","sidebarDark":false,"nav":[{"label":"My account","icon":"User"},{"label":"Members","icon":"Users","badge":"6"},{"label":"Subscriptions","icon":"CreditCard"},{"label":"Billing","icon":"Receipt"},{"label":"Limits & usage","icon":"ChartBar"},{"label":"API keys","icon":"Key"}],"topbar":{"search":true,"searchPlaceholder":"Search for a domain, URL or keyword","account":"Northwind Media","actions":["Help","Notifications","Account"]}}} screen={{"url":"app.ahrefs.com/account/api-keys","sidebarActive":"API keys","breadcrumb":"Account settings / API keys","bodyTitle":"API keys","elements":[{"kind":"banner","tone":"warn","text":"This key will not be shown again."},{"kind":"modal","title":"Your new API key","fields":[{"label":"API key","value":"01ab****7f92","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Done","primary":false,"mark":false}]},{"kind":"kv","title":"Key details","rows":[["Name","Awwtomation"],["Expires","Aug 30, 2027"],["Units limit","No limit"]]},{"kind":"note","text":"Lose it and you have to delete the key and create another."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+Put the value in **API key** and connect.
+
+</Step>
+
+</Steps>
+
+## Add Ahrefs to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Ahrefs** to open **Connect Ahrefs**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="ahrefs" />
+
+**Check and connect.** As you paste, the form checks the credential with Ahrefs and shows the account it reached, and whether the key can make changes or is read-only. **Connect Ahrefs** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Ahrefs while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Ahrefs as Connected and a domain-rating or backlinks lookup returns metrics rather than an authorization error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Each key lasts one year from creation. The key may have expired, been deleted, or been killed because the person who created it left the workspace.","fix":"Create a fresh key in Account settings, API keys, and reconnect Awwtomation with it. Set a reminder roughly 11 months out."},{"problem":"403, or no API keys item in the sidebar","cause":"You are a member rather than an owner or admin, or the plan is not one of the eligible paid plans.","fix":"Ask a workspace owner to create the key, or move the workspace to an eligible plan."},{"problem":"429 Too Many Requests","cause":"More than 60 requests in a minute from the same key.","fix":"Slow the agent down and retry with backoff. The window is a rolling minute."},{"problem":"Requests suddenly fail mid-month","cause":"The key hit its monthly API-unit limit, or the workspace ran out of units.","fix":"Raise the per-key limit on the API keys page, or top up units under Limits & usage."}]} />
+
+## Related links
+
+- [Ahrefs API documentation](https://docs.ahrefs.com/docs/api/reference/introduction)
+- [Ahrefs credentials screen](https://app.ahrefs.com/account/api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

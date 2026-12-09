@@ -1,0 +1,435 @@
+{
+  "slug": "mixpanel",
+  "credentialSummary": "A Mixpanel service account username and secret, the numeric project ID and your data region, plus an optional project token and GDPR OAuth token.",
+  "difficulty": "moderate",
+  "timeEstimate": "6 min",
+  "prerequisites": [
+    "Mixpanel account with Owner or Admin permissions on the organization, because Analysts and Consumers cannot create service accounts",
+    "The project you want Awwtomation to read, since the connection is locked to one project ID",
+    "Know your data residency: US by default, or EU or India"
+  ],
+  "console": {
+    "name": "Mixpanel",
+    "entryUrl": "https://mixpanel.com/settings/org#serviceaccounts",
+    "theme": "light",
+    "brand": "#7856FF",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search Mixpanel",
+      "account": "Acme Supply / Web App",
+      "actions": [
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Home",
+        "icon": "House"
+      },
+      {
+        "label": "Boards",
+        "icon": "LayoutDashboard"
+      },
+      {
+        "label": "Reports",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "Users",
+        "icon": "Users"
+      },
+      {
+        "label": "Session Replay",
+        "icon": "Video"
+      },
+      {
+        "label": "Feature Flags",
+        "icon": "Flag"
+      },
+      {
+        "label": "Data",
+        "icon": "Database"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Organization Settings and the Service Accounts tab",
+      "body": "Click the **gear icon** at the bottom of the left nav and choose **Organization Settings**, then select **Service Accounts** from the settings menu. EU residency orgs do this on `eu.mixpanel.com` and India orgs on `in.mixpanel.com`.",
+      "url": "https://mixpanel.com/settings/org#serviceaccounts",
+      "screen": {
+        "url": "mixpanel.com/settings/org#serviceaccounts",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Organization Settings / Service Accounts",
+        "bodyTitle": "Service Accounts",
+        "bodySubtitle": "Machine credentials for the Mixpanel APIs, scoped to the projects you pick.",
+        "tabs": {
+          "items": [
+            "Overview",
+            "Projects",
+            "Persons & Teams",
+            "Service Accounts",
+            "Access Security"
+          ],
+          "active": "Service Accounts"
+        },
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Only Owners and Admins can see this tab."
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Add Service Account",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Username",
+              "Role",
+              "Projects",
+              "Expires",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "etl-sync.a1b2c3.mp-service-account",
+                  "sub": "Created Mar 4, 2026"
+                },
+                "Analyst",
+                "Web App",
+                "Never",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "legacy-import.d4e5f6.mp-service-account",
+                  "sub": "Created Aug 9, 2025"
+                },
+                "Consumer",
+                "Web App, iOS",
+                "Jan 1, 2026",
+                {
+                  "pill": "Expired",
+                  "tone": "danger"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Secrets are never listed here. Only usernames are shown."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Add the service account",
+      "body": "Click **Add Service Account**, name it `awwtomation`, and pick an **Organization Role**. Tick the projects it may reach and leave **Expiration** empty.",
+      "url": null,
+      "screen": {
+        "url": "mixpanel.com/settings/org#serviceaccounts",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Organization Settings / Service Accounts",
+        "bodyTitle": "Add Service Account",
+        "bodySubtitle": "The role you pick here caps what every Awwtomation tool can do.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Add Service Account",
+            "fields": [
+              {
+                "label": "Service Account Name",
+                "value": "awwtomation",
+                "placeholder": "Name this service account",
+                "mono": false
+              },
+              {
+                "label": "Organization Role",
+                "value": "Analyst",
+                "placeholder": "Select a role",
+                "mono": false
+              },
+              {
+                "label": "Granted Projects",
+                "value": "Web App",
+                "placeholder": "Select projects",
+                "mono": false
+              },
+              {
+                "label": "Expiration",
+                "value": "No expiration",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Add",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Analyst covers reads. Admin is needed to create or edit saved cohorts, boards and Lexicon entries."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the username and secret",
+      "body": "Copy both the generated username and the secret before you close the dialog. The username ends in `.mp-service-account`.",
+      "url": null,
+      "screen": {
+        "url": "mixpanel.com/settings/org#serviceaccounts",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Organization Settings / Service Accounts",
+        "bodyTitle": "Service Accounts",
+        "bodySubtitle": "Machine credentials for the Mixpanel APIs, scoped to the projects you pick.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Save your credentials",
+            "fields": [
+              {
+                "label": "Username",
+                "value": "awwtomation.a1b2c3.mp-service-account",
+                "placeholder": null,
+                "mono": true
+              },
+              {
+                "label": "Secret",
+                "value": "****************9f2a",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Copy secret",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Done",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The secret is shown once. Service accounts authenticate with HTTP Basic auth, username as the user and secret as the password."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Find the numeric project ID",
+      "body": "Open **Project Settings** and read the **Project ID** on the **Overview** tab. It is also the number in any Mixpanel URL, such as `mixpanel.com/project/3210987/`.",
+      "url": "https://mixpanel.com/settings/project",
+      "screen": {
+        "url": "mixpanel.com/settings/project",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Project Settings / Overview",
+        "bodyTitle": "Overview",
+        "bodySubtitle": "Identifiers and residency for this project.",
+        "tabs": {
+          "items": [
+            "Overview",
+            "Access Keys",
+            "Persons & Teams",
+            "Service Accounts"
+          ],
+          "active": "Overview"
+        },
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Project details",
+            "rows": [
+              [
+                "Project Name",
+                "Web App"
+              ],
+              [
+                "Project ID",
+                "3210987"
+              ],
+              [
+                "Data Residency",
+                "US"
+              ],
+              [
+                "Timezone",
+                "Australia/Sydney"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Awwtomation locks the connection to this one project ID. The project name and token are different values."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Project Token only if Awwtomation will write events",
+      "body": "Open **Project Settings** and the **Access Keys** tab, then copy the **Project Token**. Skip this step if Awwtomation only queries data.",
+      "url": "https://mixpanel.com/settings/project",
+      "screen": {
+        "url": "mixpanel.com/settings/project#accesskeys",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Project Settings / Access Keys",
+        "bodyTitle": "Access Keys",
+        "bodySubtitle": "Ingestion credentials for this project.",
+        "tabs": {
+          "items": [
+            "Overview",
+            "Access Keys",
+            "Persons & Teams",
+            "Service Accounts"
+          ],
+          "active": "Access Keys"
+        },
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "Key",
+              "Value",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Project Token",
+                  "sub": "Write only"
+                },
+                "****c4f1",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "API Secret",
+                  "sub": "Legacy auth"
+                },
+                "****7b03",
+                {
+                  "pill": "Deprecated",
+                  "tone": "warn"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The Project Token can send events and profile updates. It cannot read data."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste everything into Awwtomation",
+      "body": "Enter the username, secret and project ID, then set **Region** to `us`, `eu` or `in`. Leave **GDPR OAuth Token** blank unless you need the data deletion and retrieval endpoints.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Organization role: Analyst",
+      "why": "Enough for segmentation, funnels, retention, profile lookups and raw export."
+    },
+    {
+      "scope": "Organization role: Admin",
+      "why": "Needed if Awwtomation should create or edit saved cohorts, boards or Lexicon entries."
+    },
+    {
+      "scope": "Granted projects",
+      "why": "A service account only reaches the projects ticked at creation time. Awwtomation is locked to one project ID."
+    },
+    {
+      "scope": "Project Token",
+      "why": "Write-only credential required for track, engage and groups ingestion and for feature-flag evaluation."
+    },
+    {
+      "scope": "GDPR OAuth token",
+      "why": "The GDPR deletion and retrieval API refuses service accounts and needs its own bearer token."
+    }
+  ],
+  "verify": "Awwtomation shows the connector as Connected and names your project, and a test segmentation query returns event counts rather than a 401 Invalid credentials error.",
+  "troubleshooting": [
+    {
+      "problem": "401 Invalid credentials",
+      "cause": "Wrong regional host, or the username was pasted without its full .mp-service-account suffix.",
+      "fix": "Copy the whole username string and set Region to us, eu or in to match the project's residency."
+    },
+    {
+      "problem": "Queries succeed but return no data",
+      "cause": "The credentials are valid but aimed at the wrong regional host, so the project looks empty.",
+      "fix": "Check whether you sign in at mixpanel.com, eu.mixpanel.com or in.mixpanel.com and set Region to match."
+    },
+    {
+      "problem": "403 on one specific project",
+      "cause": "That project was not ticked under Granted Projects when the service account was created.",
+      "fix": "Delete and recreate the service account with the project selected, or create a project-level service account instead."
+    },
+    {
+      "problem": "You lost the secret",
+      "cause": "Mixpanel displays the secret only on the creation dialog.",
+      "fix": "Delete the service account under Organization Settings, Service Accounts, and create a new one."
+    },
+    {
+      "problem": "Ingestion tools fail with a missing token error",
+      "cause": "The track, engage and groups endpoints need the Project Token, which is a separate credential.",
+      "fix": "Copy the Project Token from Project Settings, Access Keys, into the optional Project Token field."
+    },
+    {
+      "problem": "Credentials stopped working after a few months",
+      "cause": "An expiration date was set when the service account was created.",
+      "fix": "Create a replacement service account with no expiration and rotate it on your own schedule."
+    },
+    {
+      "problem": "The Service Accounts tab is not visible",
+      "cause": "Your organization role is below Admin.",
+      "fix": "Ask an Owner or Admin to create the service account and hand you the username and secret."
+    }
+  ],
+  "apiBaseUrl": "https://mixpanel.com/api",
+  "rateLimits": "Query endpoints are throttled per project at roughly 5 concurrent queries and 60 queries per hour. Ingestion endpoints accept large batched imports, and heavy exports should be paged rather than run in parallel.",
+  "sources": [
+    "https://docs.mixpanel.com/reference/service-accounts",
+    "https://docs.mixpanel.com/reference/overview",
+    "https://docs.mixpanel.com/docs/privacy/eu-residency",
+    "https://github.com/mixpanel/docs/blob/main/reference/Mixpanel%20APIs/authentication/service-accounts.md"
+  ]
+}

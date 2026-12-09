@@ -1,0 +1,81 @@
+---
+title: Zed
+seoTitle: Connect Zed to Awwtomation MCP
+description: Connect the Zed editor to Awwtomation as a remote context server in settings.json, sign in with OAuth when Zed asks, and check the status dot turns green.
+---
+
+Zed connects to Awwtomation as a remote context server. Add one entry to `settings.json`, or use **Add Remote Server** in the settings screen, and Zed asks you to sign in because the entry carries no `Authorization` header.
+
+<FactRow
+  items={[
+    { label: "Server name", value: "awwtomation" },
+    { label: "URL", value: "https://app.awwtomation.com/mcp" },
+    { label: "Settings key", value: "context_servers" },
+    { label: "Sign-in", value: "OAuth, nothing to paste" }
+  ]}
+/>
+
+## Connect Zed to Awwtomation
+
+<Steps>
+<Step>
+
+### Add Awwtomation to settings.json
+
+Open your Zed `settings.json` and add the `awwtomation` entry under `context_servers`, beside any servers already there. Save the file.
+
+```json
+{
+  "context_servers": {
+    "awwtomation": {
+      "url": "https://app.awwtomation.com/mcp"
+    }
+  }
+}
+```
+
+You can do the same from **Settings → AI → MCP Servers**: choose **Add Server**, then **Add Remote Server**.
+
+</Step>
+<Step>
+
+### Sign in and approve
+
+Zed asks you to sign in and opens Awwtomation in your browser. Sign in if needed, tick the connections Zed may reach, and press **Authorize**.
+
+</Step>
+<Step>
+
+### Confirm the tools loaded
+
+Under **Settings → AI → MCP Servers**, the dot beside awwtomation turns green. Ask Zed's agent to `list_connections` to see what it was granted.
+
+</Step>
+</Steps>
+
+## Troubleshooting
+
+<Troubleshooting
+  items={[
+    {
+      problem: "Zed never asks you to sign in",
+      cause: "The prompt only appears when the entry has a url and no Authorization header.",
+      fix: "Remove any headers you added to the entry and save the file again."
+    },
+    {
+      problem: "The dot never turns green",
+      cause: "The sign-in in the browser did not finish.",
+      fix: "Finish signing in to Awwtomation in the browser Zed opened and press Authorize. If it keeps looping, remove the entry, add it again and check that cookies are allowed for Awwtomation."
+    },
+    {
+      problem: "Write tools are missing",
+      cause: "Your access to that connection is read only.",
+      fix: "An Owner or Admin can switch on Allow write actions on the connection's Configure page and set your access to Read and write."
+    }
+  ]}
+/>
+
+## Related
+
+- [VS Code](/docs/clients/vscode/) and [Cline](/docs/clients/cline/) for other editors.
+- [Zed MCP documentation](https://zed.dev/docs/ai/mcp)

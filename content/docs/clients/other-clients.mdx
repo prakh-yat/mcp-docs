@@ -1,0 +1,93 @@
+---
+title: Any other client
+seoTitle: Connect any MCP client to Awwtomation
+description: "Connect any MCP client that supports remote servers to Awwtomation with three facts: the MCP URL, Streamable HTTP and OAuth sign-in with nothing to paste."
+---
+
+Any client that supports remote MCP servers can connect to Awwtomation, even if it has no page of its own here. It needs three facts: the URL, the Streamable HTTP transport, and OAuth sign-in. There is never a key or token to paste.
+
+<FactRow
+  items={[
+    { label: "URL", value: "https://app.awwtomation.com/mcp" },
+    { label: "Transport", value: "Streamable HTTP" },
+    { label: "Sign-in", value: "OAuth, nothing to paste" },
+    { label: "Suggested name", value: "awwtomation" }
+  ]}
+/>
+
+## Connect another MCP client to Awwtomation
+
+<Steps>
+<Step>
+
+### Add a remote MCP server
+
+In your client's MCP settings, add a remote server. Some clients call it a custom connector, others an HTTP server. Enter the URL above and pick Streamable HTTP and OAuth if the client asks.
+
+If the client takes JSON, a common shape looks like this:
+
+```json
+{
+  "mcpServers": {
+    "awwtomation": {
+      "url": "https://app.awwtomation.com/mcp"
+    }
+  }
+}
+```
+
+Key names differ from client to client, so check its own documentation before pasting.
+
+</Step>
+<Step>
+
+### Approve the connectors
+
+Your client sends you to Awwtomation in your browser. Sign in if you are not already, tick the connections this client may reach, and press **Authorize**.
+
+</Step>
+<Step>
+
+### Confirm the tools loaded
+
+Ask the client to `list_connections` to see what it was granted.
+
+</Step>
+</Steps>
+
+## Checking whether a client will work
+
+Before you start, look in the client's documentation for these three things:
+
+- **Remote or hosted MCP servers.** A client that only launches local commands cannot reach a hosted gateway.
+- **Streamable HTTP.** A client that offers only SSE cannot connect.
+- **OAuth sign-in.** The client has to handle the browser sign-in itself. Awwtomation does not issue API keys or tokens to paste.
+
+If your client is one of the ones with a dedicated guide, use that instead. The full list is on [choosing an AI client](/docs/get-started/choosing-a-client/).
+
+## Troubleshooting
+
+<Troubleshooting
+  items={[
+    {
+      problem: "The client asks for an API key or a token",
+      cause: "Awwtomation has none to give: it signs in with OAuth.",
+      fix: "Choose OAuth if the client offers it, or leave the key empty. A client that only supports keys or local commands cannot connect yet."
+    },
+    {
+      problem: "The client only offers SSE",
+      cause: "Awwtomation speaks Streamable HTTP, not the older SSE transport.",
+      fix: "Update the client, or pick another one from the list of supported clients."
+    },
+    {
+      problem: "Stuck in a sign-in loop",
+      cause: "Sign-in must finish in the browser the client opened, with cookies allowed for Awwtomation.",
+      fix: "Finish signing in there and press Authorize. If it keeps looping, remove the server, add it again and check cookies."
+    },
+    {
+      problem: "Connected, but no tools show",
+      cause: "The client only gets the connections ticked on the consent screen.",
+      fix: "Connect a tool in Awwtomation first, then remove the server, add it again and approve once more. Some clients need a new chat or a restart."
+    }
+  ]}
+/>

@@ -1,0 +1,105 @@
+---
+title: "Brevo"
+description: "Connect Brevo to manage contacts and lists, send email, SMS, and WhatsApp, run campaigns, and use the sales CRM. MCP setup guide for Claude and ChatGPT."
+slug: "brevo"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://developers.brevo.com/docs/api-key-authentication"
+tagline: "Connect Brevo to manage contacts and lists, send email, SMS, and WhatsApp, run campaigns, and use the sales CRM."
+---
+One Brevo v3 API key beginning with xkeysib- that you paste into Awwtomation's API key field.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.brevo.com/v3"},{"label":"Rate limits","value":"Most endpoints allow 100 requests per hour on standard accounts and 200 on Professional and Enterprise. Contacts and events allow 10 requests per second, and transactional email up to 1,000 per second."}]} />
+
+## What you need
+
+- A Brevo account on any plan, including the free tier
+- A user who can open the account dropdown and reach SMTP & API settings, so an owner or an admin
+- SMS, WhatsApp and Sales platform endpoints only answer if your plan includes those products
+
+## Get your Brevo credentials
+
+<Steps>
+
+<Step>
+
+### Open the account menu
+
+Sign in at app.brevo.com and click **your account name** in the top-right corner. Choose **SMTP & API** from the dropdown.
+
+[Go to this page in Brevo](https://app.brevo.com/settings/keys/api)
+
+<StepScreen console={{"name":"Brevo","theme":"light","brand":"#0B996E","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Contacts","icon":"Users"},{"label":"Marketing","icon":"Megaphone"},{"label":"Automations","icon":"Zap"},{"label":"Transactional","icon":"Mail"},{"label":"Conversations","icon":"MessageSquare","badge":"4"},{"label":"Commerce","icon":"ShoppingCart"},{"label":"Analytics","icon":"ChartBar"}],"topbar":{"search":true,"searchPlaceholder":"Search contacts, campaigns, help","account":"Acme Pty Ltd","actions":["Usage and plan","Help","Settings"]}}} screen={{"url":"app.brevo.com","sidebarActive":"Home","breadcrumb":null,"bodyTitle":"Dashboard","bodySubtitle":"Sending activity and contact growth for the last 30 days.","elements":[{"kind":"panel","title":"Acme Pty Ltd","fields":[],"checks":[],"buttons":[{"label":"SMTP & API","primary":false,"mark":true},{"label":"Plans & credits","primary":false},{"label":"Senders, domains & dedicated IPs","primary":false},{"label":"Security","primary":false},{"label":"Log out","primary":false}]},{"kind":"note","text":"The account dropdown opens from your account name in the top menu, not from the left rail."}]}} />
+
+</Step>
+
+<Step>
+
+### Open the API Keys & MCP tab
+
+On the **SMTP & API** page, select the **API Keys & MCP** tab.
+
+[Go to this page in Brevo](https://app.brevo.com/settings/keys/api)
+
+<StepScreen console={{"name":"Brevo","theme":"light","brand":"#0B996E","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Contacts","icon":"Users"},{"label":"Marketing","icon":"Megaphone"},{"label":"Automations","icon":"Zap"},{"label":"Transactional","icon":"Mail"},{"label":"Conversations","icon":"MessageSquare","badge":"4"},{"label":"Commerce","icon":"ShoppingCart"},{"label":"Analytics","icon":"ChartBar"}],"topbar":{"search":true,"searchPlaceholder":"Search contacts, campaigns, help","account":"Acme Pty Ltd","actions":["Usage and plan","Help","Settings"]}}} screen={{"url":"app.brevo.com/settings/keys/api","sidebarActive":null,"breadcrumb":"Settings / SMTP & API","bodyTitle":"SMTP & API","bodySubtitle":"Keys, SMTP credentials and webhooks used by your integrations.","tabs":{"items":["API Keys & MCP","SMTP","Webhooks"],"active":"API Keys & MCP"},"elements":[{"kind":"toolbar","buttons":[{"label":"Generate a new API key","primary":true}]},{"kind":"table","head":["Name","API key","Status","Created"],"rows":[[{"t":"Website form","sub":"v3 REST"},"xkeysib-****91be",{"pill":"Active","tone":"success"},"Jan 12, 2026"],[{"t":"Shopify sync","sub":"v3 REST"},"xkeysib-****77d0",{"pill":"Active","tone":"success"},"Feb 2, 2026"],[{"t":"Old Zapier key","sub":"v3 REST"},"xkeysib-****0c14",{"pill":"Revoked","tone":"danger"},"Aug 9, 2025"]]},{"kind":"note","text":"Brevo shows only the last digits of each existing key."}]}} />
+
+</Step>
+
+<Step>
+
+### Generate a new API key
+
+Click **Generate a new API key**, type `Awwtomation` into the name field, set **Expiry** to **No expiration**, then click **Generate**.
+
+[Go to this page in Brevo](https://app.brevo.com/settings/keys/api)
+
+<StepScreen console={{"name":"Brevo","theme":"light","brand":"#0B996E","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Contacts","icon":"Users"},{"label":"Marketing","icon":"Megaphone"},{"label":"Automations","icon":"Zap"},{"label":"Transactional","icon":"Mail"},{"label":"Conversations","icon":"MessageSquare","badge":"4"},{"label":"Commerce","icon":"ShoppingCart"},{"label":"Analytics","icon":"ChartBar"}],"topbar":{"search":true,"searchPlaceholder":"Search contacts, campaigns, help","account":"Acme Pty Ltd","actions":["Usage and plan","Help","Settings"]}}} screen={{"url":"app.brevo.com/settings/keys/api","sidebarActive":null,"breadcrumb":"Settings / SMTP & API","bodyTitle":"SMTP & API","bodySubtitle":"Keys, SMTP credentials and webhooks used by your integrations.","tabs":{"items":["API Keys & MCP","SMTP","Webhooks"],"active":"API Keys & MCP"},"elements":[{"kind":"modal","title":"Generate a new API key","fields":[{"label":"Name your API key","value":"Awwtomation","placeholder":"e.g. Production API","mono":false},{"label":"Expiry","value":"No expiration","placeholder":"7 days to 1 year, or no expiration","mono":false}],"checks":[{"label":"Create MCP server API key","checked":false,"hint":"Leave this off. Turning it on deactivates the plain v3 key that Awwtomation needs."}],"buttons":[{"label":"Cancel","primary":false},{"label":"Generate","primary":true,"mark":true}]},{"kind":"note","text":"If you choose a date instead, Brevo emails you 3 days before the key lapses and again on the day."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key into Awwtomation
+
+Copy the key from the dialog before you close it. Paste it into Awwtomation's **API key** field and save the connection.
+
+<StepScreen console={{"name":"Brevo","theme":"light","brand":"#0B996E","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Contacts","icon":"Users"},{"label":"Marketing","icon":"Megaphone"},{"label":"Automations","icon":"Zap"},{"label":"Transactional","icon":"Mail"},{"label":"Conversations","icon":"MessageSquare","badge":"4"},{"label":"Commerce","icon":"ShoppingCart"},{"label":"Analytics","icon":"ChartBar"}],"topbar":{"search":true,"searchPlaceholder":"Search contacts, campaigns, help","account":"Acme Pty Ltd","actions":["Usage and plan","Help","Settings"]}}} screen={{"url":"app.brevo.com/settings/keys/api","sidebarActive":null,"breadcrumb":"Settings / SMTP & API","bodyTitle":"SMTP & API","bodySubtitle":"Keys, SMTP credentials and webhooks used by your integrations.","elements":[{"kind":"banner","tone":"warn","text":"The API key is displayed once. Copy it now and store it securely."},{"kind":"modal","title":"Your new API key","fields":[{"label":"API key","value":"xkeysib-****4a2f","mono":true}],"buttons":[{"label":"Copy","primary":false},{"label":"OK","primary":true,"mark":true}]},{"kind":"note","text":"Closing the dialog without copying means starting over."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Brevo to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Brevo** to open **Connect Brevo**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="brevo" />
+
+**Check and connect.** As you paste, the form checks the credential with Brevo and shows the account it reached, and whether the key can make changes or is read-only. **Connect Brevo** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Brevo while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+The Brevo connector in Awwtomation flips to Connected and the connection card names your Brevo account. Asking for your contact lists returns the lists that exist in Brevo.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The key was deleted, expired or regenerated in Brevo, or a stray space or line break was pasted with it.","fix":"Generate a fresh key on the API keys tab and paste it again with no surrounding whitespace."},{"problem":"403 Forbidden on some tools only","cause":"Your Brevo plan does not include that product, for example SMS or the Sales platform.","fix":"Upgrade the plan or avoid those tools. The key itself is fine if contacts and email calls succeed."},{"problem":"429 Too Many Requests","cause":"You crossed Brevo's per-endpoint rate limit. Most non-sending endpoints are capped per hour rather than per second.","fix":"Slow the calls down, or move to a Professional or Enterprise plan, which doubles the allowance."},{"problem":"You closed the dialog before copying","cause":"Brevo never redisplays a key. The list only shows the last few characters.","fix":"Delete the half-created key and click Generate a new API key again."}]} />
+
+## Related links
+
+- [Brevo API documentation](https://developers.brevo.com/docs/api-key-authentication)
+- [Brevo credentials screen](https://app.brevo.com/settings/keys/api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

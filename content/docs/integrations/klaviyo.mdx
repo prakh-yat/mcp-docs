@@ -1,0 +1,101 @@
+---
+title: "Klaviyo"
+description: "Connect Klaviyo to manage profiles and segments, run email and SMS campaigns and flows, and track customer events. MCP setup guide for Claude and ChatGPT."
+slug: "klaviyo"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://developers.klaviyo.com/en/reference/api_overview"
+tagline: "Connect Klaviyo to manage profiles and segments, run email and SMS campaigns and flows, and track customer events."
+---
+You end up with one Klaviyo private API key (it starts with pk_) that you paste into Awwtomation's "Private API key" field.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://a.klaviyo.com/api"},{"label":"Rate limits","value":"Klaviyo rate-limits per endpoint against a burst bucket and a steady bucket, commonly around 75 requests per second burst and 700 requests per minute steady. It returns 429 with a Retry-After header when you exceed either."}]} />
+
+## What you need
+
+- A Klaviyo account on any plan, including free
+- The Owner or Admin role. Klaviyo restricts creating, cloning and deleting private keys to those two roles
+- A password manager or vault to paste the key into. Klaviyo never shows it again after creation
+
+## Get your Klaviyo credentials
+
+<Steps>
+
+<Step>
+
+### Open the API keys page in Klaviyo settings
+
+Click your account name in the bottom-left corner and choose **Settings**. Open **API keys** in the settings menu.
+
+[Go to this page in Klaviyo](https://www.klaviyo.com/settings/account/api-keys)
+
+<StepScreen console={{"name":"Klaviyo","theme":"light","brand":"#0F1114","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Campaigns","icon":"Megaphone"},{"label":"Flows","icon":"Workflow"},{"label":"Sign-up forms","icon":"FileText"},{"label":"Audience","icon":"Users"},{"label":"Content","icon":"Layers"},{"label":"Analytics","icon":"ChartBar"},{"label":"Conversations","icon":"MessageSquare"},{"label":"Integrations","icon":"Plug","section":"Account"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"www.klaviyo.com/settings/account/api-keys","sidebarActive":"Settings","breadcrumb":"Settings / API keys","bodyTitle":"API keys","bodySubtitle":"Public and private keys that authenticate requests to this Klaviyo account.","elements":[{"kind":"banner","tone":"info","text":"Only Owners and Admins can create, clone or delete a private API key."},{"kind":"kv","title":"Public API key (Site ID)","rows":[["Site ID","ABC123"],["Used by","Klaviyo.js, forms, client-side tracking"]]},{"kind":"toolbar","buttons":[{"label":"Create Private API Key","primary":true,"mark":true}]},{"kind":"table","head":["Name","Key","Access level","Created"],"rows":[[{"t":"Storefront sync","sub":"Created by Dana R."},"pk_****9f31",{"pill":"Full access","tone":"success"},"Mar 4, 2026"],[{"t":"Reporting export","sub":"Created by Dana R."},"pk_****71c8",{"pill":"Read-only","tone":"neutral"},"Jan 12, 2026"]]},{"kind":"note","text":"Private keys are listed masked. Klaviyo never re-displays a full private key."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a private API key
+
+Click **Create Private API Key** and give it a name you will recognise later, such as `Awwtomation`. Select **Full Access** and click **Create**.
+
+[Go to this page in Klaviyo](https://www.klaviyo.com/settings/account/api-keys)
+
+<StepScreen console={{"name":"Klaviyo","theme":"light","brand":"#0F1114","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Campaigns","icon":"Megaphone"},{"label":"Flows","icon":"Workflow"},{"label":"Sign-up forms","icon":"FileText"},{"label":"Audience","icon":"Users"},{"label":"Content","icon":"Layers"},{"label":"Analytics","icon":"ChartBar"},{"label":"Conversations","icon":"MessageSquare"},{"label":"Integrations","icon":"Plug","section":"Account"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"www.klaviyo.com/settings/account/api-keys","sidebarActive":"Settings","breadcrumb":"Settings / API keys","bodyTitle":"Create private API key","elements":[{"kind":"panel","title":"Create private API key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"e.g. My integration","mono":false}],"checks":[{"label":"Full Access","checked":true,"hint":"Read and write on every endpoint"},{"label":"Read-only Access","checked":false,"hint":"Read on every endpoint"},{"label":"Custom Access","checked":false,"hint":"Pick a scope per endpoint group"}],"buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"Scopes are fixed at creation. Changing them means deleting the key and making a new one."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key before you close the dialog
+
+Click the copy icon next to the key and paste it straight into your password manager. Click **Done** to close the dialog.
+
+<StepScreen console={{"name":"Klaviyo","theme":"light","brand":"#0F1114","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Campaigns","icon":"Megaphone"},{"label":"Flows","icon":"Workflow"},{"label":"Sign-up forms","icon":"FileText"},{"label":"Audience","icon":"Users"},{"label":"Content","icon":"Layers"},{"label":"Analytics","icon":"ChartBar"},{"label":"Conversations","icon":"MessageSquare"},{"label":"Integrations","icon":"Plug","section":"Account"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"www.klaviyo.com/settings/account/api-keys","sidebarActive":"Settings","breadcrumb":"Settings / API keys","bodyTitle":"API keys","elements":[{"kind":"modal","title":"Copy your private API key","fields":[{"label":"Private API key","value":"pk_****************4a2f","mono":true}],"buttons":[{"label":"Copy","primary":false,"mark":true},{"label":"Done","primary":true}]},{"kind":"note","text":"This is the only time the full key is visible."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+Open the Klaviyo connector in Awwtomation, paste the key into **Private API key**, and save.
+
+</Step>
+
+</Steps>
+
+## Add Klaviyo to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Klaviyo** to open **Connect Klaviyo**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="klaviyo" />
+
+**Check and connect.** As you paste, the form checks the credential with Klaviyo and shows the account it reached, and whether the key can make changes or is read-only. **Connect Klaviyo** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Klaviyo while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+The Klaviyo connector in Awwtomation flips to Connected and the tool list loads. Asking for your Klaviyo lists or metrics returns real names from your account.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized on every call","cause":"You pasted the public Site ID, a short six-character string, instead of a private key. Or the key was deleted in Klaviyo.","fix":"Private keys start with pk_ and are long. Create a fresh private key on the API keys page and paste that."},{"problem":"403 Forbidden on some tools only","cause":"The key was created with Read-only or Custom Access and is missing the scope that tool needs.","fix":"Klaviyo cannot edit scopes after creation. Delete the key and create a new one with Full Access, or with the specific scopes added."},{"problem":"You closed the dialog without copying the key","cause":"Klaviyo displays a private key exactly once.","fix":"Delete that key from the API keys page and create a replacement, or use the three-dot menu and Clone to mint a new key with the same name and scopes."},{"problem":"The API keys page is not visible, or Create Private API Key is greyed out","cause":"Only Owner and Admin users can create, clone or delete a private API key.","fix":"Ask an Owner or Admin to create the key, or to raise your role under Settings, Users."},{"problem":"The key works but nothing rotates it","cause":"Klaviyo does not expire private keys or email replacements on a schedule.","fix":"Rotate on your own cadence. Clone the key, paste the new value into Awwtomation, then delete the old key."}]} />
+
+## Related links
+
+- [Klaviyo API documentation](https://developers.klaviyo.com/en/reference/api_overview)
+- [Klaviyo credentials screen](https://www.klaviyo.com/settings/account/api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

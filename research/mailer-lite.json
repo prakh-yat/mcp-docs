@@ -1,0 +1,363 @@
+{
+  "slug": "mailer-lite",
+  "credentialSummary": "You end up pasting a single MailerLite API token, created under Integrations and shown only once.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A MailerLite account on any plan. The API is available on Free and paid plans.",
+    "A user who can open the Integrations area of the account",
+    "The new MailerLite dashboard at dashboard.mailerlite.com. Tokens from the legacy Classic account do not work with the new API."
+  ],
+  "console": {
+    "name": "MailerLite",
+    "entryUrl": "https://dashboard.mailerlite.com/integrations/api",
+    "theme": "light",
+    "brand": "#09C269",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme Supply",
+      "actions": [
+        "Upgrade",
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "House"
+      },
+      {
+        "label": "Campaigns",
+        "icon": "Mail"
+      },
+      {
+        "label": "Subscribers",
+        "icon": "Users",
+        "badge": "8.4k"
+      },
+      {
+        "label": "Forms",
+        "icon": "FileText"
+      },
+      {
+        "label": "Sites",
+        "icon": "Globe"
+      },
+      {
+        "label": "Automations",
+        "icon": "Zap"
+      },
+      {
+        "label": "Integrations",
+        "icon": "Plug"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API integration",
+      "body": "Sign in at dashboard.mailerlite.com and click **Integrations** in the left sidebar. Find the **MailerLite API** card and click **Use** next to **API**.",
+      "url": "https://dashboard.mailerlite.com/integrations",
+      "screen": {
+        "url": "dashboard.mailerlite.com/integrations",
+        "sidebarActive": "Integrations",
+        "breadcrumb": null,
+        "bodyTitle": "Integrations",
+        "bodySubtitle": "Connect MailerLite to the tools you already use.",
+        "tabs": {
+          "items": [
+            "All",
+            "Connected",
+            "Developer"
+          ],
+          "active": "Developer"
+        },
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "Integration",
+              "Description",
+              "Status",
+              ""
+            ],
+            "rows": [
+              [
+                {
+                  "t": "MailerLite API",
+                  "sub": "Developer"
+                },
+                "Integrate with other applications",
+                {
+                  "pill": "Available",
+                  "tone": "neutral"
+                },
+                "Use"
+              ],
+              [
+                {
+                  "t": "E-commerce API",
+                  "sub": "Developer"
+                },
+                "Connect an external shop",
+                {
+                  "pill": "Available",
+                  "tone": "neutral"
+                },
+                "Use"
+              ],
+              [
+                {
+                  "t": "Webhooks",
+                  "sub": "Developer"
+                },
+                "Push account events to your endpoint",
+                {
+                  "pill": "Available",
+                  "tone": "neutral"
+                },
+                "Use"
+              ],
+              [
+                {
+                  "t": "Shopify",
+                  "sub": "E-commerce"
+                },
+                "Sync store customers and orders",
+                {
+                  "pill": "Connected",
+                  "tone": "success"
+                },
+                "Manage"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The API sits in the same list as the pre-built integrations."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Generate a new token",
+      "body": "On the API screen, click **Generate new token**.",
+      "url": "https://dashboard.mailerlite.com/integrations/api",
+      "screen": {
+        "url": "dashboard.mailerlite.com/integrations/api",
+        "sidebarActive": "Integrations",
+        "breadcrumb": "Integrations / MailerLite API",
+        "bodyTitle": "MailerLite API",
+        "bodySubtitle": "Tokens authenticate requests to connect.mailerlite.com.",
+        "tabs": {
+          "items": [
+            "API tokens",
+            "Groups",
+            "Documentation"
+          ],
+          "active": "API tokens"
+        },
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Generate new token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "IP restrictions",
+              "Created",
+              "Last used",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Reporting script",
+                  "sub": "Created by alex@example.com"
+                },
+                "Any IP address",
+                "Mar 4, 2026",
+                "Mar 11, 2026",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "Old website form",
+                  "sub": "Created by dana@example.com"
+                },
+                "IP allowlist",
+                "Nov 12, 2025",
+                "Never",
+                {
+                  "pill": "Unused",
+                  "tone": "warn"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Existing tokens are listed by name. The value is never shown again."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the token and set IP restrictions",
+      "body": "In the **Create new API token** dialog, type a name such as `Awwtomation` in the **Name** field. Leave **Allow any IP address** selected, then click **Create token**.",
+      "url": null,
+      "screen": {
+        "url": "dashboard.mailerlite.com/integrations/api",
+        "sidebarActive": "Integrations",
+        "breadcrumb": "Integrations / MailerLite API",
+        "bodyTitle": "MailerLite API",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create new API token",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": "e.g. My integration",
+                "mono": false
+              }
+            ],
+            "checks": [
+              {
+                "label": "Allow any IP address",
+                "checked": true,
+                "hint": "Recommended for hosted integrations."
+              },
+              {
+                "label": "IP allowlist",
+                "checked": false,
+                "hint": "Restrict the token to a list of trusted IP addresses."
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false
+              },
+              {
+                "label": "Create token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Awwtomation calls MailerLite from rotating egress addresses, so an allowlist will block it."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "Click **Copy** to put the token on your clipboard, or **Download** to save it as a text file. Do this before you close the dialog.",
+      "url": null,
+      "screen": {
+        "url": "dashboard.mailerlite.com/integrations/api",
+        "sidebarActive": "Integrations",
+        "breadcrumb": "Integrations / MailerLite API",
+        "bodyTitle": "MailerLite API",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "This token will not be shown again."
+          },
+          {
+            "kind": "modal",
+            "title": "Your new API token",
+            "fields": [
+              {
+                "label": "API token",
+                "value": "eyJ0eXAiOi****9c3d",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Download",
+                "primary": false
+              },
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation",
+      "body": "In Awwtomation, paste the value into the **API token** field and click **Save**.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Full account access",
+      "why": "MailerLite tokens carry no scope selector. One token can read and write subscribers, groups, segments, fields, campaigns and automations, so treat it like an account password."
+    },
+    {
+      "scope": "IP allowlist",
+      "why": "The only restriction MailerLite offers is a list of trusted IP addresses, set when the token is created."
+    }
+  ],
+  "verify": "The MailerLite connector in Awwtomation flips to Connected, and listing subscriber groups returns your real group names instead of an error.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The token was truncated on copy, has been revoked, or belongs to a legacy MailerLite Classic account.",
+      "fix": "Generate a fresh token at dashboard.mailerlite.com/integrations/api on the new dashboard and paste the whole string with no surrounding spaces."
+    },
+    {
+      "problem": "403 Forbidden from a working token",
+      "cause": "The token was created with an IP allowlist that does not include Awwtomation's egress addresses.",
+      "fix": "Create a replacement token with **Allow any IP address** selected, then delete the restricted one."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "You crossed the 120 requests per minute account limit, or the 5 per minute limit on import endpoints.",
+      "fix": "Wait for the interval named in the Retry-After header. If a bulk import is running, let it finish first."
+    },
+    {
+      "problem": "The token screen is empty or missing",
+      "cause": "You are still in the old MailerLite Classic interface.",
+      "fix": "Switch to the new dashboard at dashboard.mailerlite.com. The new API lives at connect.mailerlite.com and only accepts tokens minted there."
+    },
+    {
+      "problem": "You closed the dialog without copying",
+      "cause": "MailerLite shows the token value once and never redisplays it.",
+      "fix": "Delete the token from the API tokens list and generate a replacement."
+    }
+  ],
+  "apiBaseUrl": "https://connect.mailerlite.com/api",
+  "rateLimits": "120 requests per minute across the account, with import endpoints capped at 5 requests per minute. A 429 response carries a Retry-After header.",
+  "sources": [
+    "https://developers.mailerlite.com/docs/",
+    "https://developers.mailerlite.com/docs/#mailerlite-api",
+    "https://www.mailerlite.com/help/where-to-find-the-mailerlite-api-key-groupid-and-documentation",
+    "https://www.mailerlite.com/video-tutorials/quick-overview"
+  ]
+}

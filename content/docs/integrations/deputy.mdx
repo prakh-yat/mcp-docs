@@ -1,0 +1,113 @@
+---
+title: "Deputy"
+description: "Connect Deputy to build and publish rosters, see who is working, clock people in and out, approve timesheets and handle leave."
+slug: "deputy"
+authKind: "credentials"
+category: "Productivity & Docs"
+providerDocsUrl: "https://developer.deputy.com/docs/using-a-permanent-token"
+tagline: "Connect Deputy to build and publish rosters, see who is working, clock people in and out, approve timesheets and handle leave."
+---
+You enter two things: your Deputy address, such as acme.au.deputy.com, and a permanent token you make inside Deputy. Deputy asks for an OAuth client before it gives you a token, so you make one first, even though only the token is used. There is nothing to apply for.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://{install}.{geo}.deputy.com/api"},{"label":"Rate limits","value":"Deputy publishes no request limit. Searches return at most 500 records a page."}]} />
+
+## What you need
+
+- A Deputy account, on any plan or a trial
+- Sign in as a System Administrator if every tool should work: a token acts as the person who made it, with that person's access level at each location
+- Only if the AI should change anything: an owner or admin in Awwtomation to allow write actions
+
+## Get your Deputy credentials
+
+<Steps>
+
+<Step>
+
+### Copy your Deputy address
+
+Sign in to Deputy and pick your business if you have several. Look at your browser's address bar and copy the first part, such as **acme.au.deputy.com**. The letters after your business name are your region: **au**, **eu**, **uk** or **na**. Awwtomation needs this because each Deputy business has its own address.
+
+</Step>
+
+<Step>
+
+### Open the OAuth clients page
+
+Add **/exec/devapp/oauth_clients** to the end of your address and open it, for example **https://acme.au.deputy.com/exec/devapp/oauth_clients**. Then click **New OAuth Client**. Deputy wants a client before it issues a token, even though Awwtomation only uses the token.
+
+[Go to this page in Deputy](https://{install}.{geo}.deputy.com/exec/devapp/oauth_clients)
+
+<StepScreen console={{"name":"Deputy","theme":"light","brand":"#F26A60","sidebarDark":false,"nav":[{"label":"Me","icon":"UserRound"},{"label":"News Feed","icon":"Newspaper"},{"label":"Schedule","icon":"CalendarDays"},{"label":"Timesheets","icon":"Clock"},{"label":"People","icon":"Users"},{"label":"Locations","icon":"MapPin"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"acme.au.deputy.com/exec/devapp/oauth_clients","sidebarActive":null,"breadcrumb":null,"bodyTitle":"OAuth Clients","bodySubtitle":null,"elements":[{"kind":"toolbar","buttons":[{"label":"New OAuth Client","primary":true,"mark":true}]},{"kind":"empty","text":"No OAuth clients yet","hint":"A client added here works for this Deputy business only."}]}} />
+
+</Step>
+
+<Step>
+
+### Fill in the form and save
+
+For **Name** type Awwtomation, and for **Description** anything you like. Leave **Logo Url** empty. **Redirect Uri** has to be filled in but is not used for a token, so type **http://localhost**. Click **Save this OAuth Client**.
+
+<StepScreen console={{"name":"Deputy","theme":"light","brand":"#F26A60","sidebarDark":false,"nav":[{"label":"Me","icon":"UserRound"},{"label":"News Feed","icon":"Newspaper"},{"label":"Schedule","icon":"CalendarDays"},{"label":"Timesheets","icon":"Clock"},{"label":"People","icon":"Users"},{"label":"Locations","icon":"MapPin"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"acme.au.deputy.com/exec/devapp/oauth_clients","sidebarActive":null,"breadcrumb":null,"bodyTitle":"New OAuth Client","bodySubtitle":null,"elements":[{"kind":"panel","title":"Client details","fields":[{"label":"Name","mono":false,"placeholder":null,"value":"Awwtomation"},{"label":"Description","mono":false,"placeholder":null,"value":"Connects Deputy to our AI tools"},{"label":"Logo Url","mono":false,"placeholder":null,"value":null},{"label":"Redirect Uri","mono":true,"placeholder":null,"value":"http://localhost"}],"buttons":[{"label":"Save this OAuth Client","primary":true,"mark":true}],"checks":[]}]}} />
+
+</Step>
+
+<Step>
+
+### Get the permanent token
+
+You land on the client's summary page. Click **Get an Access Token**. A window shows the permanent token. Copy it before you close the window: Deputy shows it only once. If you lose it, click the button again for a new one.
+
+<StepScreen console={{"name":"Deputy","theme":"light","brand":"#F26A60","sidebarDark":false,"nav":[{"label":"Me","icon":"UserRound"},{"label":"News Feed","icon":"Newspaper"},{"label":"Schedule","icon":"CalendarDays"},{"label":"Timesheets","icon":"Clock"},{"label":"People","icon":"Users"},{"label":"Locations","icon":"MapPin"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"acme.au.deputy.com/exec/devapp/oauth_clients","sidebarActive":null,"breadcrumb":null,"bodyTitle":"Awwtomation","bodySubtitle":"OAuth client details","elements":[{"kind":"toolbar","buttons":[{"label":"Get an Access Token","primary":true,"mark":true}]},{"kind":"banner","tone":"warn","text":"The permanent token is shown once, in the window that opens. Copy it before you click OK."}]}} />
+
+</Step>
+
+<Step>
+
+### Connect it in Awwtomation
+
+Open **Deputy** in Awwtomation. Paste your address into **Deputy address** and the token into **Permanent token**, then connect. Awwtomation asks Deputy who the token belongs to, stores the token encrypted and keeps this connection on that one business. New connections start read-only until an owner or admin allows write actions.
+
+<StepScreen console={{"name":"Deputy","theme":"light","brand":"#F26A60","sidebarDark":false,"nav":[{"label":"Me","icon":"UserRound"},{"label":"News Feed","icon":"Newspaper"},{"label":"Schedule","icon":"CalendarDays"},{"label":"Timesheets","icon":"Clock"},{"label":"People","icon":"Users"},{"label":"Locations","icon":"MapPin"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.awwtomation.com/connectors/deputy","sidebarActive":null,"breadcrumb":"Connectors / Deputy","bodyTitle":"Connect Deputy","bodySubtitle":null,"elements":[{"kind":"panel","title":"Your details","fields":[{"label":"Deputy address","mono":true,"placeholder":null,"value":"acme.au.deputy.com"},{"label":"Permanent token","mono":true,"placeholder":null,"value":"••••••••••••"}],"buttons":[{"label":"Connect Deputy","primary":true,"mark":true}],"checks":[]}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Deputy to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Deputy through its own Deputy app. When the form says **One click, no setup**, click **Connect Deputy**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Deputy** to open **Connect Deputy**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="deputy" />
+
+**Check and connect.** As you paste, the form checks the credential with Deputy and shows the account it reached, and whether the key can make changes or is read-only. **Connect Deputy** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Deputy; the switch then shows **Grant write access at Deputy**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Deputy while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Deputy connection Verified under your business name and address and notes whose token it is. Asking the AI who is working right now, or for this week's shifts, returns your own people and areas.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"That is not a Deputy business address.\"","cause":"The address is another site, or Deputy's sign-in page at once.deputy.com, which is not your business.","fix":"Open your business in Deputy and copy the address from your browser. It looks like **acme.au.deputy.com**."},{"problem":"\"Deputy did not accept this permanent token at acme.au.deputy.com.\"","cause":"The token was copied incompletely, was made in a different Deputy business, or has been removed.","fix":"On **/exec/devapp/oauth_clients** in this business, open your client, click **Get an Access Token** and copy the new token."},{"problem":"\"Deputy could not be reached at acme.au.deputy.com.\"","cause":"The address has a typing mistake or the wrong region, or Deputy is having trouble.","fix":"Copy the address from your browser again. If it is right, check **status.deputy.com**."},{"problem":"The page at /exec/devapp/oauth_clients will not open","cause":"Your Deputy login may not have the access level that manages clients.","fix":"Ask a System Administrator to make the token, or to raise your access level."},{"problem":"A tool answers 403","cause":"The person who made the token is not allowed to do this in Deputy, at this location or at all.","fix":"Make the token as a System Administrator, or use the tools that person's access level allows."}]} />
+
+## Related links
+
+- [Deputy API documentation](https://developer.deputy.com/docs/using-a-permanent-token)
+- [Deputy credentials screen](https://once.deputy.com/my/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,96 @@
+---
+title: "Patreon"
+description: "Connect Patreon to see your members, tiers, benefits, and posts, find declined payments, and get notified when patrons join or leave."
+slug: "patreon"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://docs.patreon.com/#clients-and-api-keys"
+tagline: "Connect Patreon to see your members, tiers, benefits, and posts, find declined payments, and get notified when patrons join or leave."
+---
+You create a free client on Patreon's Clients & API Keys page and copy four values from it: the Creator's Access Token, the Creator's Refresh Token, the Client ID and the Client Secret. Nobody at Patreon has to approve it. With all four, Awwtomation keeps the token renewed.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://www.patreon.com/api/oauth2/v2"},{"label":"Rate limits","value":"100 requests a minute per access token, and 100 requests every 2 seconds per client. Over a limit Patreon answers 429, usually with retry_after_seconds. More than 2,000 refused requests in 10 minutes blocks the API for 30 minutes."}]} />
+
+## What you need
+
+- A Patreon account with a creator page, signed in as the creator
+- A verified email address on that Patreon account
+
+## Get your Patreon credentials
+
+<Steps>
+
+<Step>
+
+### Create a client
+
+Sign in to Patreon as the creator, open **Clients & API Keys** using the link below and click **Create Client**. Give it a name such as Awwtomation and fill in the short description. For **Redirect URIs** paste the Redirect URI shown on Awwtomation's connect form. For **Client API Version** choose **2**. Patreon switched version 1 off, and its tokens will not work here.
+
+[Go to this page in Patreon](https://www.patreon.com/portal/registration/register-clients)
+
+<StepScreen console={{"name":"Patreon","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"Home","icon":"Home","section":"Platform"},{"label":"Clients & API Keys","icon":"KeyRound","section":"Platform"},{"label":"Webhooks","icon":"Webhook","section":"Platform"}],"topbar":{"search":false,"account":"Acme Studio","actions":["Documentation"]}}} screen={{"url":"www.patreon.com/portal/registration/register-clients","sidebarActive":"Clients & API Keys","breadcrumb":"Platform / Clients & API Keys","bodyTitle":"Clients & API Keys","bodySubtitle":"Clients let apps connect to your Patreon.","elements":[{"kind":"toolbar","buttons":[{"label":"Create Client","primary":true,"mark":true}]},{"kind":"modal","title":"Create Client","fields":[{"label":"App Name","value":"Awwtomation","placeholder":"","mono":false},{"label":"Description","value":"Connects my page to my AI tools","placeholder":"","mono":false},{"label":"Redirect URIs","value":"https://app.awwtomation.com/api/providers/patreon/callback","placeholder":"","mono":true},{"label":"Client API Version","value":"2","placeholder":"","mono":false}],"buttons":[{"label":"Create Client","primary":true,"mark":true}]},{"kind":"note","text":"Patreon may ask for a few more details, such as a category. Any honest answer is fine: the client is only for your own page."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the four values
+
+Open your new client. The same page lists all four values Awwtomation asks for. Copy each one into its field on Awwtomation's connect form. Keep this client just for Awwtomation: **each renewal replaces the tokens shown on this page**, so another app using the same client would stop working.
+
+[Go to this page in Patreon](https://www.patreon.com/portal/registration/register-clients)
+
+<StepScreen console={{"name":"Patreon","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"Home","icon":"Home","section":"Platform"},{"label":"Clients & API Keys","icon":"KeyRound","section":"Platform"},{"label":"Webhooks","icon":"Webhook","section":"Platform"}],"topbar":{"search":false,"account":"Acme Studio","actions":["Documentation"]}}} screen={{"url":"www.patreon.com/portal/registration/register-clients","sidebarActive":"Clients & API Keys","breadcrumb":"Platform / Clients & API Keys / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Client API version 2","elements":[{"kind":"panel","title":"Your client","fields":[{"label":"Client ID","value":"aB3dE5gH7jK9mN1pQ3sT5vX7zA9cE1gI","placeholder":"","mono":true},{"label":"Client Secret","value":"qW2eR4tY6uI8oP0aS2dF4gH6jK8lZ0xC","placeholder":"","mono":true},{"label":"Creator's Access Token","value":"zX1cV3bN5mQ7wE9rT1yU3iO5pA7sD9fG","placeholder":"","mono":true},{"label":"Creator's Refresh Token","value":"hJ2kL4zX6cV8bN0mQ2wE4rT6yU8iO0pA","placeholder":"","mono":true}],"buttons":[{"label":"Refresh Token","primary":false}]},{"kind":"banner","tone":"warn","text":"Treat these like a password. Together they reach your members, their emails and their addresses."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste them into Awwtomation
+
+Paste the four values into Awwtomation and connect. Awwtomation checks them with Patreon and finds your creator page, and the connection locks to it. You never type a campaign ID. Only the Creator's Access Token is required, but a connection with that alone stops working when the token expires.
+
+</Step>
+
+</Steps>
+
+## Add Patreon to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Patreon through its own Patreon app. When the form says **One click, no setup**, click **Connect Patreon**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Patreon** to open **Connect Patreon**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="patreon" />
+
+<CallbackUrl slug="patreon" />
+
+**Check and connect.** As you paste, the form checks the credential with Patreon and shows the account it reached, and whether the key can make changes or is read-only. **Connect Patreon** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Patreon; the switch then shows **Grant write access at Patreon**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Patreon while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Patreon as Verified with your creator page's name as the label. Ask for a page overview: patreon_campaign_overview returns your tiers and latest posts instead of an authentication error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Patreon did not accept this Creator's Access Token\"","cause":"The token has expired, was cut short when copied, or came from a version 1 client.","fix":"On the Clients & API Keys page click Refresh Token on a version 2 client, then copy the values again and paste them whole."},{"problem":"\"Patreon no longer accepts this connection's refresh token, or the client's ID and secret\"","cause":"The token was refreshed on Patreon's page, or another app used the same client, which replaced the tokens Awwtomation held.","fix":"Copy all four values from the Clients & API Keys page and connect again. Keep this client just for Awwtomation."},{"problem":"\"To keep this connected, fill in all three\"","cause":"One or two of the Creator's Refresh Token, Client ID and Client Secret were filled in, but Awwtomation needs all three to renew the token.","fix":"Fill in all three, or leave all three empty and accept that the connection stops when the token expires."},{"problem":"\"This Patreon account has no creator page\"","cause":"This login is a patron's. Members, tiers and posts belong to a creator page.","fix":"Create a creator page on Patreon, or connect while signed in as the creator. Your profile and the creators you support can still be read."},{"problem":"The livestream tools answer with a refusal","cause":"Patreon's Live API is in early access and is opened per partner.","fix":"Check is_eligible_for_live with patreon_get_campaign and ask Patreon for access. Everything else works without it."}]} />
+
+## Related links
+
+- [Patreon API documentation](https://docs.patreon.com/#clients-and-api-keys)
+- [Patreon credentials screen](https://www.patreon.com/portal/registration/register-clients)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

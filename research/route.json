@@ -1,0 +1,90 @@
+{
+  "slug": "route",
+  "credentialSummary": "You paste one Secret API token from the Route dashboard. The token belongs to one merchant account, so there is nothing else to choose.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Route merchant account. You can make one at dashboard.route.com/onboarding/account-creation",
+    "A login to the Route dashboard, or the email Route sent you when the account was made, because both have your token"
+  ],
+  "console": {
+    "name": "Route",
+    "entryUrl": "https://dashboard.route.com",
+    "theme": "light",
+    "brand": "#1A1618",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Outfitters",
+      "actions": []
+    },
+    "nav": [
+      { "label": "Admin", "icon": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Find your Secret API token",
+      "body": "Sign in at **dashboard.route.com** and open the **Admin** section. Your tokens are there. Route also emailed them to you when your account was made, so you can copy the token from that email instead.",
+      "url": "https://dashboard.route.com"
+    },
+    {
+      "title": "Choose the right token",
+      "body": "Copy the **Secret** token to work with your real orders. To try things first, copy the **Test-Secret** token, which starts with `test-`: Route flags the orders it creates as test orders. Do not use the public API key, because it only works in the storefront widget.",
+      "url": null
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "Open the Route connector in Awwtomation. Paste the token into **Secret API token** and click **Connect**. Awwtomation checks it with Route and marks the connection as live or test.",
+      "url": null
+    },
+    {
+      "title": "Add your merchant ID (optional)",
+      "body": "To price protection quotes without being asked for it each time, open **More options** and paste your **Merchant ID**, which starts with `merch_`. It is shown in the Route dashboard. Everything else works without it.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    { "scope": "Secret API token", "why": "Your real account. Orders and shipments the AI creates are real." },
+    { "scope": "Test-Secret API token", "why": "Starts with test-. It works the same way, and Route flags the orders it creates as test orders." },
+    { "scope": "Public API key", "why": "For the storefront widget only. It cannot make these calls, so Awwtomation does not use it." }
+  ],
+  "verify": "Awwtomation marks Route Connected and shows whether the token is live or test. Asking where a package is, with its tracking number and order number, returns its status.",
+  "troubleshooting": [
+    {
+      "problem": "Route did not accept this token",
+      "cause": "The token was cut off when pasted, or it is the public API key.",
+      "fix": "Copy the Secret API token again from the Admin section of the Route dashboard and paste the whole value."
+    },
+    {
+      "problem": "Route knows this token, but says it may not read shipments",
+      "cause": "This can be the public API key, or a merchant account Route has not enabled for this call.",
+      "fix": "Paste the Secret API token. If that is what you pasted, ask Route support to enable API access for your account."
+    },
+    {
+      "problem": "The AI cannot list my orders, or read a claim",
+      "cause": "Route publishes no call to list orders or shipments, read an order, or read or file a claim.",
+      "fix": "Give the AI the order number and tracking number, and use the Route dashboard for claims."
+    },
+    {
+      "problem": "A package comes back as not found",
+      "cause": "Route needs both the tracking number and the store's own order id, and a shipment exists only after it has been sent to Route.",
+      "fix": "Check both values. If the package was never sent to Route, ask the AI to add it to the order."
+    },
+    {
+      "problem": "A quote says there is no agreement for this merchant",
+      "cause": "The merchant ID is wrong, or the account is not set up for Route Protect.",
+      "fix": "Check the merchant ID in the Route dashboard. If it is right, ask Route support."
+    }
+  ],
+  "apiBaseUrl": "https://api.route.com",
+  "rateLimits": "120 requests a minute for orders and 120 for shipments. Over that, Route answers 429.",
+  "sources": [
+    "https://docs.route.com/docs/protect-v2/k2vmvtzpdvc4i-account-setup",
+    "https://docs.route.com/docs/protect-v2/5w41yjkjx9z88-authentication",
+    "https://docs.route.com/docs/protect-v2/uiwh6ugo7cfiq-rate-limits",
+    "https://docs.route.com/docs/protect-v2/pfx0qgsd8vjui-status-and-error-codes",
+    "https://docs.route.com/docs/protect-v2/71onbfth2lou2-claim-resolution",
+    "https://api.route.com/docs/compiled.yaml"
+  ]
+}

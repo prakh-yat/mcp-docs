@@ -1,0 +1,268 @@
+{
+  "slug": "contentful",
+  "credentialSummary": "You paste one value into Awwtomation: a Contentful personal access token (a CMA token starting with CFPAT-), created under Settings, CMA tokens in the Contentful web app. Then you pick the spaces to connect.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Contentful account with access to at least one space. Any plan works, including the free one",
+    "Your own Contentful role is the ceiling: the token can read and change only what you can in the web app, so ask a space admin if you need more access",
+    "EU data residency accounts work the same way: sign in at app.eu.contentful.com and Awwtomation finds the region itself"
+  ],
+  "console": {
+    "name": "Contentful",
+    "entryUrl": "https://app.contentful.com/",
+    "theme": "light",
+    "brand": "#1773EB",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "account": "Marketing site",
+      "actions": [
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Home",
+        "icon": "House"
+      },
+      {
+        "label": "Content model",
+        "icon": "Boxes"
+      },
+      {
+        "label": "Content",
+        "icon": "FileText"
+      },
+      {
+        "label": "Media",
+        "icon": "Image"
+      },
+      {
+        "label": "Apps",
+        "icon": "LayoutGrid"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      },
+      {
+        "label": "CMA tokens",
+        "icon": "Key",
+        "section": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in and open a space",
+      "body": "Sign in at app.contentful.com (EU data residency accounts use app.eu.contentful.com) and open any space with the space selector in the top left. The token you create works for every space your user can open, so any one will do.",
+      "url": "https://app.contentful.com/",
+      "screen": null
+    },
+    {
+      "title": "Open Settings, then CMA tokens",
+      "body": "Click **Settings** and choose **CMA tokens** from the menu. Under **Personal access tokens**, click **Create personal access token**.",
+      "url": "https://app.contentful.com/account/profile/cma_tokens",
+      "screen": {
+        "url": "app.contentful.com/account/profile/cma_tokens",
+        "sidebarActive": "CMA tokens",
+        "breadcrumb": "Settings / CMA tokens",
+        "bodyTitle": "CMA tokens",
+        "bodySubtitle": "Content management tokens act with your own access in every space you can open.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create personal access token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Expires",
+              "Created",
+              ""
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Build pipeline",
+                  "sub": "Personal access token"
+                },
+                "Never",
+                "Mar 2, 2026",
+                {
+                  "pill": "Revoke",
+                  "tone": "neutral"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Delivery and Preview API keys under Settings, API keys are a different kind of key and cannot be used here."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name it, pick an expiry and generate",
+      "body": "Enter a name such as **Awwtomation** and pick an expiry. Click **Generate**. When the token expires you paste a new one into Awwtomation, so a longer expiry means fewer reconnects.",
+      "url": "https://app.contentful.com/account/profile/cma_tokens",
+      "screen": {
+        "url": "app.contentful.com/account/profile/cma_tokens",
+        "sidebarActive": "CMA tokens",
+        "breadcrumb": "Settings / CMA tokens",
+        "bodyTitle": "CMA tokens",
+        "bodySubtitle": "Content management tokens act with your own access in every space you can open.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create personal access token",
+            "fields": [
+              {
+                "label": "Token name",
+                "value": "Awwtomation",
+                "placeholder": "e.g. Build pipeline",
+                "mono": false
+              },
+              {
+                "label": "Expiration date",
+                "value": "1 year",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Generate",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "Copy the token right away: Contentful shows it once. It starts with `CFPAT-`. If you lose it, revoke it and create a new one.",
+      "url": "https://app.contentful.com/account/profile/cma_tokens",
+      "screen": {
+        "url": "app.contentful.com/account/profile/cma_tokens",
+        "sidebarActive": "CMA tokens",
+        "breadcrumb": "Settings / CMA tokens",
+        "bodyTitle": "CMA tokens",
+        "bodySubtitle": "Content management tokens act with your own access in every space you can open.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Your personal access token",
+            "fields": [
+              {
+                "label": "Token",
+                "value": "CFPAT-Vh4****************************7Qe",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy to clipboard",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Done",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Make sure to copy your token now. You won't be able to see it again."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste it into Awwtomation and pick your spaces",
+      "body": "In Awwtomation, paste the token into **Personal access token** and connect. Awwtomation lists every space your user can open: pick the ones to connect and the Awwtomation workspace each one goes into. Tools use the **master** environment; to use another, open **More options** and type its id under **Environment**.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Personal access token",
+      "why": "Acts with your own Contentful roles in every space you can open: tools can read and change exactly what you can in the web app, and nothing more. Contentful's web app has no read-only token, so turn on read-only for the connection in Awwtomation when the AI should only read."
+    },
+    {
+      "scope": "One connection per space",
+      "why": "Each space you pick becomes its own connection, pinned to that space and its organization, so the AI never passes a space id and cannot reach a space mapped to another workspace. Other environments of the same space stay reachable."
+    },
+    {
+      "scope": "Delivery, Preview and GraphQL",
+      "why": "Reading published content uses the space's own Content Delivery API key, which Awwtomation reads with your token. A space with no key yet needs one: create it under Settings, API keys, or ask the AI to create it."
+    }
+  ],
+  "verify": "Awwtomation marks each connection Verified with the space's name (Contentful · Marketing site) and notes when the account uses EU data residency. Asking the AI for the content model or the latest entries returns them from that space.",
+  "troubleshooting": [
+    {
+      "problem": "\"Contentful did not accept this token.\"",
+      "cause": "The token was copied incompletely, has expired or was revoked.",
+      "fix": "Create a new token under **Settings**, **CMA tokens** and paste only the token itself, which starts with CFPAT-."
+    },
+    {
+      "problem": "\"That is a Content Delivery API key, which can only read published content.\"",
+      "cause": "A key from **Settings**, **API keys** was pasted. Those keys only read published content and cannot reach the management API.",
+      "fix": "Create a personal access token under **Settings**, **CMA tokens** instead."
+    },
+    {
+      "problem": "\"This token can no longer open the connected space.\"",
+      "cause": "Your user was removed from the space, or the space was deleted.",
+      "fix": "Ask a space admin to add you back, or reconnect with a token from a user who is a member."
+    },
+    {
+      "problem": "\"The space has no environment called ...\"",
+      "cause": "The Environment typed under More options does not exist in the space.",
+      "fix": "Leave it blank for master, or copy the environment id from **Settings**, **Environments**."
+    },
+    {
+      "problem": "Writes fail with 403 AccessDenied",
+      "cause": "Your Contentful role does not allow that change in this space, for example editing content types or publishing.",
+      "fix": "A space admin can do it, or can give your role the permission under **Settings**, **Roles & permissions**."
+    },
+    {
+      "problem": "\"This space has no Content Delivery API key for the master environment yet.\"",
+      "cause": "Delivery, Preview and GraphQL tools need a delivery key and the space has none for that environment.",
+      "fix": "Create one under **Settings**, **API keys** with access to the environment, then try again."
+    },
+    {
+      "problem": "Tools fail with 429",
+      "cause": "Contentful allows 7 management requests a second by default.",
+      "fix": "Wait a second and retry; Awwtomation retries automatically. Avoid running many calls at once."
+    }
+  ],
+  "apiBaseUrl": "https://api.contentful.com",
+  "rateLimits": "The Content Management API allows 7 requests a second by default, more on some plans. Over the limit Contentful answers 429 with X-Contentful-RateLimit-Reset, the seconds to wait. The Delivery API's limits are separate and higher.",
+  "sources": [
+    "https://www.contentful.com/developers/docs/references/authentication/",
+    "https://www.contentful.com/developers/docs/references/content-management-api/",
+    "https://www.npmjs.com/package/contentful-management"
+  ]
+}

@@ -1,0 +1,281 @@
+{
+ "slug": "eventbrite",
+ "credentialSummary": "You paste one value into Awwtomation: the Private token of an API key in your Eventbrite account (Account Settings, Developer Links, API Keys). If your login belongs to several organizations, you then choose which one the connection is for.",
+ "difficulty": "easy",
+ "timeEstimate": "2 min",
+ "prerequisites": [
+  "An Eventbrite account you manage events with. API access is free on every Eventbrite plan",
+  "To change events, tickets and orders, a role in the organization that allows it (an admin can do everything)",
+  "Refunds through the API are switched on by Eventbrite for selected organizations only; everything else works for every organizer"
+ ],
+ "console": {
+  "name": "Eventbrite",
+  "entryUrl": "https://www.eventbrite.com/platform/api-keys",
+  "theme": "light",
+  "brand": "#FF5E30",
+  "sidebarDark": false,
+  "topbar": {
+   "search": false,
+   "account": "Sunrise Events",
+   "actions": [
+    "Help Center"
+   ]
+  },
+  "nav": [
+   {
+    "label": "Contact Info",
+    "icon": "User",
+    "section": "Account Settings"
+   },
+   {
+    "label": "Password",
+    "icon": "Lock",
+    "section": "Account Settings"
+   },
+   {
+    "label": "Email Preferences",
+    "icon": "Mail",
+    "section": "Account Settings"
+   },
+   {
+    "label": "API Keys",
+    "icon": "Key",
+    "section": "Developer Links"
+   },
+   {
+    "label": "Webhooks",
+    "icon": "Webhook",
+    "section": "Developer Links"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": "Sign in and open Account Settings",
+   "body": "Sign in at eventbrite.com with the login you manage your events with. Open the account menu at the top right and choose **Account Settings**.",
+   "url": "https://www.eventbrite.com/account-settings/",
+   "screen": null
+  },
+  {
+   "title": "Open API Keys under Developer Links",
+   "body": "In the left sidebar, open **Developer Links** and click **API Keys**. If a key is already listed, skip to the step that shows its tokens.",
+   "url": "https://www.eventbrite.com/platform/api-keys",
+   "screen": {
+    "url": "eventbrite.com/platform/api-keys",
+    "sidebarActive": "API Keys",
+    "breadcrumb": "Account Settings / Developer Links / API Keys",
+    "bodyTitle": "API Keys",
+    "bodySubtitle": "Keys and tokens for building with the Eventbrite API.",
+    "elements": [
+     {
+      "kind": "empty",
+      "text": "You have no API keys yet",
+      "hint": "Create one to get your private token."
+     },
+     {
+      "kind": "toolbar",
+      "buttons": [
+       {
+        "label": "Create API Key",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Create an API key (only if none is listed)",
+   "body": "Click **Create API Key**. Under Contact Information enter your first and last name. Under Application Details enter any **Application URL** (your website is fine), an **Application Name** such as Awwtomation and a short **Description**. Leave **OAuth Redirect URI** empty. Tick **I have read the terms of use** and click **Create Key**. Eventbrite reviews nothing here: the key works at once.",
+   "url": "https://www.eventbrite.com/platform/api-keys",
+   "screen": {
+    "url": "eventbrite.com/platform/api-keys",
+    "sidebarActive": "API Keys",
+    "breadcrumb": "Account Settings / Developer Links / API Keys",
+    "bodyTitle": "API Keys",
+    "bodySubtitle": "Keys and tokens for building with the Eventbrite API.",
+    "elements": [
+     {
+      "kind": "modal",
+      "title": "Create API Key",
+      "fields": [
+       {
+        "label": "First Name",
+        "value": "Ada"
+       },
+       {
+        "label": "Last Name",
+        "value": "Lovelace"
+       },
+       {
+        "label": "Company Name",
+        "value": "Sunrise Events"
+       },
+       {
+        "label": "Application URL",
+        "value": "https://www.sunrise-events.com"
+       },
+       {
+        "label": "OAuth Redirect URI",
+        "placeholder": "Leave empty",
+        "hint": "Only needed for apps that sign other people in"
+       },
+       {
+        "label": "Application Name",
+        "value": "Awwtomation"
+       },
+       {
+        "label": "Description",
+        "value": "AI assistant access to my events"
+       }
+      ],
+      "checks": [
+       {
+        "label": "I have read the terms of use",
+        "checked": true
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Cancel"
+       },
+       {
+        "label": "Create Key",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Show the tokens and copy the Private token",
+   "body": "On the key's row click **Show API key, client secret and tokens**. Four values appear. Copy the **Private token**: it is the one that acts for your account. The API key, the client secret and the public token are different values and are not accepted.",
+   "url": "https://www.eventbrite.com/platform/api-keys",
+   "screen": {
+    "url": "eventbrite.com/platform/api-keys",
+    "sidebarActive": "API Keys",
+    "breadcrumb": "Account Settings / Developer Links / API Keys",
+    "bodyTitle": "API Keys",
+    "bodySubtitle": "Keys and tokens for building with the Eventbrite API.",
+    "elements": [
+     {
+      "kind": "table",
+      "head": [
+       "Application",
+       "Created",
+       ""
+      ],
+      "rows": [
+       [
+        {
+         "t": "Awwtomation",
+         "sub": "AI assistant access to my events"
+        },
+        "Oct 25, 2026",
+        {
+         "pill": "Show API key, client secret and tokens",
+         "tone": "brand"
+        }
+       ]
+      ]
+     },
+     {
+      "kind": "kv",
+      "title": "Awwtomation",
+      "rows": [
+       [
+        "API key",
+        "4XK2********"
+       ],
+       [
+        "Client secret",
+        "QW8r****************************"
+       ],
+       [
+        "Private token",
+        "ABCD****************  (copy this one)"
+       ],
+       [
+        "Public token",
+        "ZYXW****************"
+       ]
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "Anyone with the private token can manage your events, so keep it to Awwtomation. Deleting the key here disconnects it."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Paste the token into Awwtomation and choose the organization",
+   "body": "In Awwtomation, paste the token into **Private token** and connect. Awwtomation checks it and lists the Eventbrite organizations your login belongs to; choose the one this connection is for (each organization goes into its own workspace). The connection is then locked to that organization.",
+   "url": null,
+   "screen": null
+  }
+ ],
+ "scopeNotes": [
+  {
+   "scope": "Private token",
+   "why": "Eventbrite tokens have no scopes: the token can do whatever your login can in each organization you belong to. Turn off write actions in Awwtomation to keep the AI read-only."
+  },
+  {
+   "scope": "One organization per connection",
+   "why": "Awwtomation fills in the organization on every call and refuses another organization's id, so an AI working for one organization cannot touch another."
+  },
+  {
+   "scope": "Your role in the organization",
+   "why": "Calls run as your login, so a role that cannot see orders or edit events gets a permission error from Eventbrite for those calls."
+  },
+  {
+   "scope": "Refunds",
+   "why": "Eventbrite turns API refunds on for selected organizations only. Elsewhere refund_order answers with a permission error and you refund in Eventbrite under Manage Event, Orders."
+  }
+ ],
+ "verify": "Awwtomation marks the Eventbrite connection Verified with your organization's name and records the login's name and email. Asking the AI to list your upcoming events returns them with their status and dates.",
+ "troubleshooting": [
+  {
+   "problem": "\"Eventbrite did not accept this token. Copy the Private token (not the API key, client secret or public token)...\"",
+   "cause": "The API key, client secret or public token was pasted, the token was copied incompletely, or the key was deleted.",
+   "fix": "Open **API Keys**, click **Show API key, client secret and tokens** and copy the **Private token** again, on its own."
+  },
+  {
+   "problem": "\"This Eventbrite login does not belong to any organization yet\"",
+   "cause": "The login has never created or managed an event, so Eventbrite has not made an organization for it.",
+   "fix": "Sign in at eventbrite.com and start creating an event once (Eventbrite creates the organization), then connect again."
+  },
+  {
+   "problem": "\"This Eventbrite login no longer belongs to the organization\"",
+   "cause": "You were removed from the organization the connection was made for, or it was closed.",
+   "fix": "Ask an admin of that organization to add you back, or reconnect Eventbrite and choose another organization."
+  },
+  {
+   "problem": "Creating an event fails with NO_PACKAGE_SELECTED",
+   "cause": "The organization has not chosen an Eventbrite package yet.",
+   "fix": "Choose one in Eventbrite when you create your first event, or ask the AI to read the current one with get_organization_package."
+  },
+  {
+   "problem": "Publishing fails",
+   "cause": "Eventbrite publishes an event only with a name, a description, an organizer, at least one ticket type and, for paid tickets, payout settings.",
+   "fix": "The error names what is missing. Add it (payout settings are under Manage Event, Payments in Eventbrite), then publish again."
+  },
+  {
+   "problem": "Tools fail with 429",
+   "cause": "Eventbrite allows 2,000 calls an hour and 48,000 a day per token, and 200 an hour for creating, copying and publishing events.",
+   "fix": "Wait and retry. Ask for fewer, larger pages and use the overview tools instead of one call per event."
+  }
+ ],
+ "apiBaseUrl": "https://www.eventbriteapi.com/v3",
+ "rateLimits": "Per token: 2,000 calls an hour and 48,000 a day, plus 200 an hour each for creating or copying events, publishing events and creating event schedules (Eventbrite Rate Limits, updated June 2025). Over a limit Eventbrite answers 429 HIT_RATE_LIMIT.",
+ "sources": [
+  "https://www.eventbrite.com/platform/docs/authentication",
+  "https://www.eventbrite.com/platform/api",
+  "https://www.eventbrite.com/platform/docs/rate-limits",
+  "https://www.eventbrite.com/platform/docs/organizations",
+  "https://www.eventbrite.com/platform/docs/webhooks"
+ ]
+}

@@ -1,0 +1,88 @@
+---
+title: "SpyFu"
+description: "Connect SpyFu to see what any domain ranks for and pays for, find competitors, research keywords and ad history, and manage tracked projects."
+slug: "spyfu"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://developer.spyfu.com/"
+tagline: "Connect SpyFu to see what any domain ranks for and pays for, find competitors, research keywords and ad history, and manage tracked projects."
+---
+You paste one value, the Base 64 Key from Account Settings, API Usage in SpyFu. It holds your API ID and Secret Key together, so there is nothing else to fill in.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.spyfu.com"},{"label":"Rate limits","value":"Per endpoint, over a rolling second, and they vary widely: 1,000 requests a second on competitors and most domain stats, around 10 on most research lists, and 2 on top pages. Over the limit, SpyFu answers HTTP 429 and asks you to wait a second. Awwtomation retries those on its own."}]} />
+
+## What you need
+
+- A SpyFu plan with API access. SpyFu's pricing guide says it is included with Pro + AI and Team/Agency.
+- A payment method you are happy for SpyFu to charge. SpyFu bills research calls per row returned, and anything above your plan's monthly API credit goes to that payment method.
+
+## Get your SpyFu credentials
+
+<Steps>
+
+<Step>
+
+### Open API Usage in SpyFu
+
+Sign in to SpyFu, open **Account Settings**, then **API Usage**. The page lists your **API ID**, your **Secret Key** and a **Base 64 Key**, and shows what the API has cost this month.
+
+[Go to this page in SpyFu](https://www.spyfu.com/account/api)
+
+<StepScreen console={{"name":"SpyFu","theme":"light","brand":"#EC1C27","sidebarDark":false,"nav":[{"label":"API Usage","icon":"Key","section":"Account Settings"}],"topbar":{"search":false,"account":"Acme Marketing","actions":[]}}} screen={{"url":"www.spyfu.com/account/api","sidebarActive":"API Usage","breadcrumb":"Account Settings / API Usage","bodyTitle":"API Usage","elements":[{"kind":"table","head":["Credential","Value"],"rows":[["API ID","3f2b8c1a-••••-••••-••••-••••••••5a69"],["Secret Key","••••••••"],[{"t":"Base 64 Key","sub":"Copy this one"},"M2YyYjhjMWEt••••••••••••••••"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Base 64 Key
+
+Copy the value labelled **Base 64 Key**. It is your API ID and Secret Key joined together, which is why it is the only thing Awwtomation asks for. The Secret Key on its own is not enough.
+
+[Go to this page in SpyFu](https://www.spyfu.com/account/api)
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+Paste it into **SpyFu Base 64 Key**. Awwtomation checks it by reading your API usage for this month, which has no per-row charge.
+
+</Step>
+
+</Steps>
+
+## Add SpyFu to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **SpyFu** to open **Connect SpyFu**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="spyfu" />
+
+**Check and connect.** As you paste, the form checks the credential with SpyFu and shows the account it reached, and whether the key can make changes or is read-only. **Connect SpyFu** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in SpyFu while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows SpyFu as Verified. Ask for your projects: spyfu_list_projects answers with each project's id and name, with no per-row charge. Ask about any domain to try research: spyfu_analyze_domain answers with its stats, competitors, keywords and pages, and says the most those rows could cost.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Paste the Base 64 Key\"","cause":"The value pasted was the Secret Key or the API ID on its own, or it was copied incompletely.","fix":"Copy the value labelled Base 64 Key from Account Settings, API Usage."},{"problem":"\"SpyFu did not accept that key\"","cause":"The key has been replaced, or the plan does not include API access. SpyFu gives the same answer to both.","fix":"Copy the Base 64 Key again. If it still fails, check that your SpyFu plan includes the API."},{"problem":"A tool asks you to confirm a large page","cause":"More than 1,000 rows were requested from a tool SpyFu bills per row. The message says the most that page could cost.","fix":"Tell the AI to go ahead if the cost is fine, or ask for fewer rows."},{"problem":"A tool answers 429 Too Many Requests","cause":"SpyFu limits each endpoint per second, and some are low.","fix":"Wait a second and try again. Awwtomation retries these on its own first."},{"problem":"A research list comes back empty","cause":"SpyFu has no rows for that site, keyword or market, or the filters ruled everything out.","fix":"Remove filters, or try another country code. The default market is the US."},{"problem":"A change failed with a server error","cause":"SpyFu had a problem and the change may or may not have gone through. Awwtomation does not repeat changes on its own, so nothing is created twice.","fix":"Check the current state in My SpyFu, then try again if it is needed."}]} />
+
+## Related links
+
+- [SpyFu API documentation](https://developer.spyfu.com/)
+- [SpyFu credentials screen](https://www.spyfu.com/account/api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

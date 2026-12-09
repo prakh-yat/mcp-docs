@@ -1,0 +1,330 @@
+{
+  "slug": "dodo-payments",
+  "credentialSummary": "You paste one Dodo Payments API key into Awwtomation, plus the word \"test\" or \"live\" in the Environment box to say which mode that key belongs to.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "Dodo Payments merchant account with access to the business dashboard",
+    "Account Verification completed if you want a live-mode key that can move real money. Test mode works from day one."
+  ],
+  "console": {
+    "name": "Dodo Payments",
+    "entryUrl": "https://app.dodopayments.com/",
+    "theme": "light",
+    "brand": "#779812",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Press /",
+      "account": "Acme Supply",
+      "actions": [
+        "Test mode",
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Home",
+        "icon": "House"
+      },
+      {
+        "label": "Analytics",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "Products",
+        "icon": "Boxes",
+        "section": "Business"
+      },
+      {
+        "label": "Customers",
+        "icon": "Users",
+        "section": "Business"
+      },
+      {
+        "label": "Transactions",
+        "icon": "CreditCard",
+        "section": "Business"
+      },
+      {
+        "label": "Entitlements",
+        "icon": "KeyRound",
+        "section": "Business"
+      },
+      {
+        "label": "Discounts",
+        "icon": "Tag",
+        "section": "Business"
+      },
+      {
+        "label": "Payouts",
+        "icon": "Wallet",
+        "section": "Business"
+      },
+      {
+        "label": "Storefront",
+        "icon": "Store",
+        "section": "Business"
+      },
+      {
+        "label": "API Keys",
+        "icon": "Code",
+        "section": "Developer"
+      },
+      {
+        "label": "Webhooks",
+        "icon": "Webhook",
+        "section": "Developer"
+      },
+      {
+        "label": "Team",
+        "icon": "UsersRound",
+        "section": "Account"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings",
+        "section": "Account"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Pick the mode you want a key for",
+      "body": "Open `app.dodopayments.com` and use the mode switch at the bottom of the left sidebar to put the dashboard in **Test mode** or **Live mode**.",
+      "url": "https://app.dodopayments.com/",
+      "screen": {
+        "url": "app.dodopayments.com",
+        "sidebarActive": "Home",
+        "breadcrumb": null,
+        "bodyTitle": "Home",
+        "bodySubtitle": "Your day so far, hour by hour.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "You are in Test mode. Products, payments, webhooks and API keys are kept separate per mode."
+          },
+          {
+            "kind": "kv",
+            "title": "Today",
+            "rows": [
+              [
+                "Gross Volume Today",
+                "$3,432.86"
+              ],
+              [
+                "Cash Position",
+                "$7,832.00 available"
+              ],
+              [
+                "Next Payout",
+                "$7,832.00 on Aug 4, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The Live and Test switch sits under your avatar at the foot of the sidebar."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Open Developer, then API Keys",
+      "body": "In the left sidebar click **Developer**, then **API Keys**.",
+      "url": null,
+      "screen": {
+        "url": "app.dodopayments.com/developer/api-keys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Developer / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Keys authenticate server-side requests with a Bearer token.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Add API Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Key",
+              "Access",
+              "Created"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Checkout server",
+                  "sub": "Created by ops@acme.com"
+                },
+                "••••••••••••7c4d",
+                {
+                  "pill": "Read and write",
+                  "tone": "success"
+                },
+                "Mar 4, 2026"
+              ],
+              [
+                {
+                  "t": "Reporting job",
+                  "sub": "Created by billing@acme.com"
+                },
+                "••••••••••••1f0a",
+                {
+                  "pill": "Read only",
+                  "tone": "neutral"
+                },
+                "Feb 18, 2026"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Add a key and grant write access",
+      "body": "Click **Add API Key**, name it `Awwtomation`, and leave **Enable write access** ticked. Click **Create**.",
+      "url": null,
+      "screen": {
+        "url": "app.dodopayments.com/developer/api-keys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Developer / API Keys",
+        "bodyTitle": "API Keys",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Add API Key",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": "e.g. Production server",
+                "mono": false
+              }
+            ],
+            "checks": [
+              {
+                "label": "Enable write access",
+                "checked": true,
+                "hint": "Full read and write permissions for all API operations"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false
+              },
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Unchecked, the key can only fetch payments, subscriptions, customers and products."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key before you close the dialog",
+      "body": "Click **Copy**, paste the key into Awwtomation's **API key** field, then click **Done**.",
+      "url": null,
+      "screen": {
+        "url": "app.dodopayments.com/developer/api-keys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Developer / API Keys",
+        "bodyTitle": "API Keys",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Copy your API key",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "••••••••••••••••7c4d",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": false
+              },
+              {
+                "label": "Done",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Dodo shows the full key once. Never put it in client-side code or a public repo."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Tell Awwtomation which mode the key is in",
+      "body": "In Awwtomation type `test` in **Environment** for a Test Mode key, or `live` for a Live Mode key. Leaving it blank defaults to live.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Enable write access",
+      "why": "Required for Awwtomation's create and update tools: payment links, subscriptions, customers, discounts and refunds. A read-only key limits the connector to fetching data."
+    }
+  ],
+  "verify": "Awwtomation shows the Dodo Payments connector as Connected with the business name and the mode it detected. Asking for your recent payments returns real payment IDs such as pay_… from that environment.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized on every call",
+      "cause": "The key was revoked, mistyped, or belongs to the other mode. Test keys are rejected by live.dodopayments.com and live keys by test.dodopayments.com.",
+      "fix": "Re-copy the key from Developer, API Keys, and make sure the Environment field says the same mode the dashboard was in when you created it."
+    },
+    {
+      "problem": "403 on anything that creates or changes data",
+      "cause": "The key was created with Enable write access unchecked, so it is read-only.",
+      "fix": "Create a new key with Enable write access ticked and swap it into Awwtomation."
+    },
+    {
+      "problem": "You lost the key before copying it",
+      "cause": "Dodo displays the full key only in the creation dialog.",
+      "fix": "Delete the key from Developer, API Keys, and create a replacement."
+    },
+    {
+      "problem": "Live payments fail even though the key works",
+      "cause": "Live Mode is available immediately, but real payments and payouts only switch on after Account Verification.",
+      "fix": "Finish the verification flow in the dashboard, or use a test-mode key until it clears."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Default Tier 0 limits are 40 requests per second and 240 per minute.",
+      "fix": "Slow the request rate and watch the X-RateLimit-Remaining and X-RateLimit-Reset headers, or ask Dodo support about a higher tier."
+    }
+  ],
+  "apiBaseUrl": "https://live.dodopayments.com (test mode: https://test.dodopayments.com)",
+  "rateLimits": "Default Tier 0 allows 40 requests per second and 240 per minute. Higher business tiers reach 500/s and 5,000/min, and going over returns HTTP 429.",
+  "sources": [
+    "https://docs.dodopayments.com/api-reference/introduction",
+    "https://docs.dodopayments.com/features/api-keys",
+    "https://docs.dodopayments.com/miscellaneous/test-mode-vs-live-mode",
+    "https://docs.dodopayments.com/developer-resources/integration-guide",
+    "https://docs.dodopayments.com/changelog/v1.47.0",
+    "https://docs.dodopayments.com/features/payouts",
+    "https://app.dodopayments.com/"
+  ]
+}

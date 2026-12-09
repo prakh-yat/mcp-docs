@@ -1,0 +1,232 @@
+{
+  "slug": "campaignmonitor",
+  "credentialSummary": "You paste your Campaign Monitor account API key, then pick the client (brand) each Awwtomation workspace works with. One client's own API key also works if you add its Client ID.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Campaign Monitor user with full access. Campaign Monitor only shows the API keys page to full-access users.",
+    "A verified email address on that login. The API key stays hidden until the address is verified.",
+    "At least one client in the account. Awwtomation pins every connection to one client and stops with an error on an account that has none.",
+    "Only if you use a client's own API key instead of the account key: that client's Client ID, listed on the same API keys page"
+  ],
+  "console": {
+    "name": "Campaign Monitor",
+    "entryUrl": "https://YOUR-ACCOUNT.createsend.com/login",
+    "theme": "light",
+    "brand": "#7856FD",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Supply",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Campaigns",
+        "icon": "Send"
+      },
+      {
+        "label": "Lists & subscribers",
+        "icon": "Users"
+      },
+      {
+        "label": "Account settings",
+        "icon": "Settings",
+        "section": "Account"
+      },
+      {
+        "label": "API keys",
+        "icon": "Key",
+        "section": "Account"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Account settings",
+      "body": "Sign in to Campaign Monitor. Click your profile picture in the top right corner and choose **Account settings**.",
+      "url": "https://YOUR-ACCOUNT.createsend.com/login",
+      "screen": {
+        "url": "acme.createsend.com",
+        "sidebarActive": "Account settings",
+        "breadcrumb": "Profile menu",
+        "bodyTitle": "Acme Supply",
+        "bodySubtitle": "Your profile picture menu, top right of every page.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Signed in as dana@acmesupply.com",
+            "fields": [],
+            "buttons": [
+              {
+                "label": "Account settings",
+                "primary": false,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Account settings is only useful to a full-access user: others cannot open the API keys page."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Open API keys and reveal the key",
+      "body": "Select **API keys**. Click **Show API key**, or **Generate API key** if the account has never had one. The same page lists each client's Client ID.",
+      "url": "https://YOUR-ACCOUNT.createsend.com/login",
+      "screen": {
+        "url": "acme.createsend.com",
+        "sidebarActive": "API keys",
+        "breadcrumb": "Account settings / API keys",
+        "bodyTitle": "API keys",
+        "bodySubtitle": "Your account API key and the IDs of your clients.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Account API key",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "********************************",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Show API key",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Generate a new API key",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Client IDs",
+            "rows": [
+              [
+                "Acme Supply",
+                "5a1d********************8c2e"
+              ],
+              [
+                "Northwind Coffee",
+                "c93b********************04fa"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Generate a new API key only to rotate: the old key keeps working for 24 hours, then stops."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the account API key",
+      "body": "Copy the revealed key in full. Leave the Client IDs alone unless you are connecting with a single client's own API key.",
+      "url": "https://YOUR-ACCOUNT.createsend.com/login",
+      "screen": {
+        "url": "acme.createsend.com",
+        "sidebarActive": "API keys",
+        "breadcrumb": "Account settings / API keys",
+        "bodyTitle": "API keys",
+        "bodySubtitle": "Your account API key and the IDs of your clients.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Account API key",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "************************************a7f2",
+                "mono": true,
+                "hint": "Reaches every client in this account"
+              }
+            ],
+            "buttons": []
+          },
+          {
+            "kind": "note",
+            "text": "The account key does not expire. Awwtomation sends it as the Basic-auth username on every call."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation and pick the client",
+      "body": "In Awwtomation, paste the key into **Campaign Monitor API key** and leave **Client ID (only for a client API key)** blank. Click **Connect Campaign Monitor**, choose the client for each Awwtomation workspace, and confirm. If you pasted one client's own API key instead, fill in that client's ID in **Client ID (only for a client API key)** before connecting.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Account API key",
+      "why": "Reaches every client in the account plus the account-level tools (clients, administrators, billing details, primary contact). Awwtomation lists the clients and pins each connection to the one you pick."
+    },
+    {
+      "scope": "Client API key with Client ID",
+      "why": "Reaches only that client. It cannot list clients, so Awwtomation needs the Client ID, and the account-level tools (listing or creating clients, administrators, billing details, embedded sessions) are unavailable."
+    },
+    {
+      "scope": "Full access user permission",
+      "why": "Needed to open the API keys page at all. A user without full access cannot show or generate the key."
+    },
+    {
+      "scope": "Agency account",
+      "why": "Client billing, credits, and creating or deleting clients only work on an agency account. Elsewhere Campaign Monitor answers those tools with error 403."
+    }
+  ],
+  "verify": "Awwtomation shows the connection as Verified under the client's company name, and asking the AI to list your lists returns that client's real subscriber lists. The connection profile also shows the client's time zone, which Campaign Monitor uses for campaign send dates.",
+  "troubleshooting": [
+    {
+      "problem": "401 `{\"Code\":100,\"Message\":\"Invalid API Key\"}`",
+      "cause": "The key was copied incompletely, or it is an old key more than 24 hours after a new one was generated.",
+      "fix": "Click Show API key again, copy the current value in full, and reconnect."
+    },
+    {
+      "problem": "Campaign Monitor didn't accept that API key",
+      "cause": "You pasted one client's own API key and left the Client ID blank. A client key cannot list clients, so Awwtomation had nothing to pick from.",
+      "fix": "Either paste the account API key, or keep the client key and fill in that client's ID in Client ID (only for a client API key)."
+    },
+    {
+      "problem": "There is no Show API key or Generate API key button",
+      "cause": "Your user does not have full access, or the email address on your login is not verified yet.",
+      "fix": "Verify your email address, or ask an account administrator with full access to copy the key for you."
+    },
+    {
+      "problem": "This Campaign Monitor account has no clients yet",
+      "cause": "Awwtomation connects one client per workspace and the account has none.",
+      "fix": "Create a client in Campaign Monitor, then connect again."
+    },
+    {
+      "problem": "Client isn't reachable with this API key any more",
+      "cause": "The pinned client was deleted, or the key changed so it no longer reaches that client (Campaign Monitor error 102, invalid ClientID).",
+      "fix": "Reconnect Campaign Monitor in Awwtomation and choose a client from the fresh list."
+    },
+    {
+      "problem": "Integrations broke a day after you generated a new key",
+      "cause": "After Generate a new API key, the previous key keeps working for 24 hours and then stops.",
+      "fix": "Reconnect Awwtomation with the new key within that window, along with every other integration that used the old one."
+    },
+    {
+      "problem": "429 `{\"Code\": 429, \"Message\": \"Rate limit exceeded\"}` on transactional tools",
+      "cause": "Campaign Monitor rate-limits the transactional endpoints. The X-RateLimit-Reset header says how many seconds remain.",
+      "fix": "Wait for the reset and retry, and send transactional email in fewer, larger batches (up to 25 recipients per call)."
+    }
+  ],
+  "apiBaseUrl": "https://api.createsend.com/api/v3.3",
+  "rateLimits": "Campaign Monitor documents rate limiting only for its transactional endpoints and publishes no fixed number. Responses carry X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers, and calls over the limit get 429 `Rate limit exceeded`.",
+  "sources": [
+    "https://help.campaignmonitor.com/s/article/api-keys",
+    "https://www.campaignmonitor.com/api/v3-3/getting-started/",
+    "https://www.campaignmonitor.com/pricing/"
+  ]
+}

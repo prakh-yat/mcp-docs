@@ -1,0 +1,136 @@
+{
+  "slug": "acuity-scheduling",
+  "credentialSummary": "You paste two values from one Acuity screen: the numeric User ID and the matching API Key. Awwtomation sends them together as HTTP Basic auth.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "An Acuity Scheduling (formerly Squarespace Scheduling) account on any paid plan",
+    "Owner or admin sign-in. Team-member logins without Business Settings access cannot open Integrations",
+    "The credentials belong to the whole account, so the connection is locked to that one Acuity business"
+  ],
+  "console": {
+    "name": "Acuity Scheduling",
+    "entryUrl": "https://secure.acuityscheduling.com/app.php?action=settings&key=api",
+    "theme": "light",
+    "brand": "#1B2737",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "searchPlaceholder": "Search clients",
+      "account": "Northside Physio",
+      "actions": ["Help", "Account"]
+    },
+    "nav": [
+      {"label": "Calendar", "icon": "Calendar"},
+      {"label": "Clients", "icon": "Users"},
+      {"label": "Products", "icon": "Tag"},
+      {"label": "Reports", "icon": "ChartBar"},
+      {"label": "Appointment Types", "icon": "Layers", "section": "Business Settings"},
+      {"label": "Availability", "icon": "Clock", "section": "Business Settings"},
+      {"label": "Client's Scheduling Page", "icon": "Globe", "section": "Business Settings"},
+      {"label": "Payment Settings", "icon": "CreditCard", "section": "Business Settings"},
+      {"label": "Integrations", "icon": "Puzzle", "section": "Business Settings"},
+      {"label": "Import & Export", "icon": "Database", "section": "Business Settings"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Integrations under Business Settings",
+      "body": "Sign in at secure.acuityscheduling.com. In the left sidebar scroll to the **Business Settings** group and click **Integrations**.",
+      "url": "https://secure.acuityscheduling.com/app.php?action=settings&key=api",
+      "screen": {
+        "url": "secure.acuityscheduling.com/app.php?action=settings&key=integrations",
+        "sidebarActive": "Integrations",
+        "breadcrumb": "Business Settings / Integrations",
+        "bodyTitle": "Integrations",
+        "bodySubtitle": "Connect Acuity to the other tools your business runs on.",
+        "tabs": {
+          "items": ["Featured", "Payment Processors", "Calendar Sync", "Email Marketing", "Analytics + Custom Integrations"],
+          "active": "Featured"
+        },
+        "elements": [
+          {"kind": "table", "head": ["Integration", "Category", "Status"],
+           "rows": [
+             [{"t": "Google Calendar", "sub": "Two-way sync"}, "Calendar Sync", {"pill": "Connected", "tone": "success"}],
+             [{"t": "Stripe", "sub": "Card payments"}, "Payment Processors", {"pill": "Connected", "tone": "success"}],
+             [{"t": "Zapier", "sub": "8,000+ apps"}, "Analytics + Custom Integrations", {"pill": "Not set up", "tone": "neutral"}],
+             [{"t": "API", "sub": "Direct REST access"}, "Analytics + Custom Integrations", {"pill": "Available", "tone": "warn"}]
+           ]},
+          {"kind": "note", "text": "Acuity has no separate developer console. Everything API-related lives on this page."}
+        ]
+      }
+    },
+    {
+      "title": "Open Analytics + Custom Integrations and click view credentials",
+      "body": "Click **Analytics + Custom Integrations** in the category menu, then scroll to the **API** block. Click **view credentials**, next to the **Developer's Site** button.",
+      "url": "https://secure.acuityscheduling.com/app.php?action=settings&key=api",
+      "screen": {
+        "url": "secure.acuityscheduling.com/app.php?action=settings&key=api",
+        "sidebarActive": "Integrations",
+        "breadcrumb": "Business Settings / Integrations",
+        "bodyTitle": "Analytics + Custom Integrations",
+        "tabs": {
+          "items": ["Featured", "Payment Processors", "Calendar Sync", "Email Marketing", "Analytics + Custom Integrations"],
+          "active": "Analytics + Custom Integrations"
+        },
+        "elements": [
+          {"kind": "table", "head": ["Integration", "Status", ""],
+           "rows": [
+             ["Google Analytics", {"pill": "Not set up", "tone": "neutral"}, "Set up"],
+             ["Google Tag Manager", {"pill": "Not set up", "tone": "neutral"}, "Set up"],
+             ["Webhooks", {"pill": "Available", "tone": "warn"}, "Configure"]
+           ]},
+          {"kind": "panel", "title": "API",
+           "fields": [{"label": "Access", "value": "Direct API access for this account", "placeholder": null, "mono": false}],
+           "checks": [],
+           "buttons": [
+             {"label": "Developer's Site", "primary": false, "mark": false},
+             {"label": "view credentials", "primary": true, "mark": true}
+           ]},
+          {"kind": "note", "text": "The API block sits at the bottom of this category."}
+        ]
+      }
+    },
+    {
+      "title": "Copy the User ID and API Key",
+      "body": "Copy the numeric **User ID** and the **API Key** from the expanded panel. The User ID is the Basic-auth username and the API Key is the password.",
+      "url": "https://secure.acuityscheduling.com/app.php?action=settings&key=api",
+      "screen": {
+        "url": "secure.acuityscheduling.com/app.php?action=settings&key=api",
+        "sidebarActive": "Integrations",
+        "breadcrumb": "Business Settings / Integrations / API",
+        "bodyTitle": "API credentials",
+        "bodySubtitle": "Use the User ID as the username and the API Key as the password.",
+        "elements": [
+          {"kind": "banner", "tone": "warn", "text": "Anyone with this pair can read and write every appointment on the account."},
+          {"kind": "kv", "title": "Credentials", "rows": [["User ID", "1234****"], ["API Key", "a1b2****9f3c"]]},
+          {"kind": "toolbar", "buttons": [{"label": "Copy", "primary": true, "mark": true}, {"label": "Regenerate API Key", "primary": false, "mark": false}]},
+          {"kind": "note", "text": "Both values appear together, so copy them in one visit."}
+        ]
+      }
+    },
+    {
+      "title": "Paste both values into Awwtomation",
+      "body": "Put the numeric value in **User ID** and the secret in **API Key**, then click connect."
+    }
+  ],
+  "scopeNotes": [
+    {"scope": "Full account access", "why": "Acuity's Basic-auth key has no scope picker. It grants read and write across appointments, clients, forms, availability and orders for the whole business."}
+  ],
+  "verify": "Awwtomation marks Acuity Scheduling as Connected and the appointment-type tool returns your real appointment types instead of an auth error.",
+  "troubleshooting": [
+    {"problem": "401 Unauthorized", "cause": "The User ID and API Key are swapped, mistyped, or copied with surrounding whitespace. A stray leading space in the key is the most common cause.", "fix": "Reopen Integrations, Analytics + Custom Integrations, API, view credentials, and re-copy both values. Make sure the numeric one goes in User ID."},
+    {"problem": "No API block on the Integrations page", "cause": "You are signed in as a team member whose permissions exclude Business Settings, or on a sub-account rather than the owning account.", "fix": "Sign in as the account owner or ask them to read the credentials for you."},
+    {"problem": "The key stopped working after months of use", "cause": "Acuity does not email or rotate these on a schedule, so the same pair stays valid until somebody regenerates it.", "fix": "Check whether a colleague clicked Regenerate API Key, then re-copy the current pair into Awwtomation."},
+    {"problem": "429 Too Many Requests", "cause": "Acuity limits callers to 10 requests per second and 20 concurrent connections per IP.", "fix": "Space out bulk operations. The limit resets immediately, so a short retry with backoff clears it."}
+  ],
+  "apiBaseUrl": "https://acuityscheduling.com/api/v1",
+  "rateLimits": "10 requests per second and 20 concurrent connections per IP address. Going over returns HTTP 429.",
+  "sources": [
+    "https://developers.acuityscheduling.com/reference/quick-start",
+    "https://help.acuityscheduling.com/hc/en-us/articles/29337601548557-Using-integrations",
+    "https://docs.welkinhealth.com/integrations/acuity/acuity-settings",
+    "https://docs.n8n.io/integrations/builtin/credentials/acuityscheduling/",
+    "https://rollout.com/integration-guides/acuity-scheduling/api-essentials"
+  ]
+}

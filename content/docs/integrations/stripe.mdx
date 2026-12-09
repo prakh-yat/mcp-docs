@@ -1,0 +1,101 @@
+---
+title: "Stripe"
+description: "Connect Stripe to manage charges, payments, customers, subscriptions, invoices, refunds, and payouts. Step-by-step MCP setup for Claude and ChatGPT."
+slug: "stripe"
+authKind: "credentials"
+category: "Finance & Billing"
+providerDocsUrl: "https://docs.stripe.com/api"
+tagline: "Connect Stripe to manage charges, payments, customers, subscriptions, invoices, refunds, and payouts."
+---
+You end up with one Stripe server-side key, either a restricted key (rk_live_...) or a secret key (sk_live_...), that you paste into Awwtomation's "Secret API key" field.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.stripe.com/v1"},{"label":"Rate limits","value":"Stripe allows roughly 100 read and 100 write requests per second in live mode, and about 25 per second in sandboxes. It returns 429 when you exceed that."}]} />
+
+## What you need
+
+- A Stripe account with the Developer or Administrator role. View-only users cannot create keys
+- Two-factor authentication on your Stripe user. Stripe emails or texts a verification code before it will mint a key
+- A live-mode account if you want real data. Sandbox keys only ever see test objects
+
+## Get your Stripe credentials
+
+<Steps>
+
+<Step>
+
+### Open the API keys page in live mode
+
+Click **Developers** at the bottom of the left sidebar, then **API keys**. Check the mode switch in the top bar and set it to **live mode**.
+
+[Go to this page in Stripe](https://dashboard.stripe.com/apikeys)
+
+<StepScreen console={{"name":"Stripe Dashboard","theme":"light","brand":"#635BFF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Balances","icon":"Wallet"},{"label":"Transactions","icon":"CreditCard"},{"label":"Customers","icon":"Users"},{"label":"Product catalog","icon":"Boxes"},{"label":"Connect","icon":"Plug","section":"Products"},{"label":"Payments","icon":"CircleDollarSign","section":"Products"},{"label":"Billing","icon":"FileText","section":"Products"},{"label":"Reporting","icon":"ChartBar","section":"Products"},{"label":"More","icon":"Layers","section":"Products"},{"label":"Developers","icon":"Code"}],"topbar":{"search":true,"searchPlaceholder":"Search businesses, payments, customers...","account":"Acme Supply","actions":["Sandboxes","Notifications","Help","Settings"]}}} screen={{"url":"dashboard.stripe.com/apikeys","sidebarActive":"Developers","breadcrumb":"Developers / API keys","bodyTitle":"API keys","bodySubtitle":"Create, reveal, expire and rotate the keys that authenticate your API requests.","tabs":{"items":["API keys","Access policies","Webhooks","Event destinations"],"active":"API keys"},"elements":[{"kind":"banner","tone":"warn","text":"You are viewing sandbox data. Switch to live mode to create live keys."},{"kind":"toolbar","buttons":[{"label":"Create restricted key","primary":true,"mark":true},{"label":"Create secret key","primary":false}]},{"kind":"table","head":["Name","Token","Last used","Created"],"rows":[[{"t":"Publishable key","sub":"Standard keys"},"pk_live_****************8dQr","Today","Jan 12, 2026"],[{"t":"Secret key","sub":"Standard keys"},"sk_live_****************9c11","Mar 4, 2026","Jan 12, 2026"],[{"t":"Warehouse reporting","sub":"Restricted keys"},"rk_live_****************31bd","Yesterday","Feb 2, 2026"]]},{"kind":"note","text":"Standard keys and Restricted keys are two separate lists on this page."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a restricted key with the permissions Awwtomation needs
+
+Click **Create restricted key** and type `Awwtomation` into **Key name**. Set each resource to **Read** or **Write**, then click **Create key**.
+
+[Go to this page in Stripe](https://dashboard.stripe.com/apikeys/create)
+
+<StepScreen console={{"name":"Stripe Dashboard","theme":"light","brand":"#635BFF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Balances","icon":"Wallet"},{"label":"Transactions","icon":"CreditCard"},{"label":"Customers","icon":"Users"},{"label":"Product catalog","icon":"Boxes"},{"label":"Connect","icon":"Plug","section":"Products"},{"label":"Payments","icon":"CircleDollarSign","section":"Products"},{"label":"Billing","icon":"FileText","section":"Products"},{"label":"Reporting","icon":"ChartBar","section":"Products"},{"label":"More","icon":"Layers","section":"Products"},{"label":"Developers","icon":"Code"}],"topbar":{"search":true,"searchPlaceholder":"Search businesses, payments, customers...","account":"Acme Supply","actions":["Sandboxes","Notifications","Help","Settings"]}}} screen={{"url":"dashboard.stripe.com/apikeys/create","sidebarActive":"Developers","breadcrumb":"Developers / API keys / Create","bodyTitle":"Create a restricted key","bodySubtitle":"Grant only the permissions this integration needs.","elements":[{"kind":"panel","title":"Restricted key","fields":[{"label":"Key name","value":"Awwtomation","placeholder":"e.g. Reporting service","mono":false}],"checks":[{"label":"Charges, Write","checked":true,"hint":"Create and refund payments"},{"label":"Customers, Write","checked":true,"hint":"Create and update customers"},{"label":"Subscriptions, Write","checked":true,"hint":"Manage recurring plans"},{"label":"Invoices, Write","checked":true,"hint":"Draft, finalise and void invoices"},{"label":"Balance and Payouts, Read","checked":true,"hint":"Report on settlements"}],"buttons":[{"label":"Create key","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"Anything left as None returns a 403 with a clear permission message."}]}} />
+
+</Step>
+
+<Step>
+
+### Verify, then copy the key value
+
+Enter the verification code Stripe emails or texts you, then click **Continue**. Click the key value to copy it, then click **Done**.
+
+<StepScreen console={{"name":"Stripe Dashboard","theme":"light","brand":"#635BFF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Balances","icon":"Wallet"},{"label":"Transactions","icon":"CreditCard"},{"label":"Customers","icon":"Users"},{"label":"Product catalog","icon":"Boxes"},{"label":"Connect","icon":"Plug","section":"Products"},{"label":"Payments","icon":"CircleDollarSign","section":"Products"},{"label":"Billing","icon":"FileText","section":"Products"},{"label":"Reporting","icon":"ChartBar","section":"Products"},{"label":"More","icon":"Layers","section":"Products"},{"label":"Developers","icon":"Code"}],"topbar":{"search":true,"searchPlaceholder":"Search businesses, payments, customers...","account":"Acme Supply","actions":["Sandboxes","Notifications","Help","Settings"]}}} screen={{"url":"dashboard.stripe.com/apikeys","sidebarActive":"Developers","breadcrumb":"Developers / API keys","bodyTitle":"API keys","elements":[{"kind":"modal","title":"Your new restricted key","fields":[{"label":"Restricted key","value":"rk_live_****************4a2f","mono":true},{"label":"Add a note","value":"","placeholder":"Where did you store this key?","mono":false}],"buttons":[{"label":"Copy","primary":false,"mark":true},{"label":"Done","primary":true}]},{"kind":"note","text":"A live key you created yourself is shown once and cannot be revealed again."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+Open the Stripe connector in Awwtomation, paste the key into **Secret API key**, and save.
+
+</Step>
+
+</Steps>
+
+## Add Stripe to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Stripe** to open **Connect Stripe**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="stripe" />
+
+**Check and connect.** As you paste, the form checks the credential with Stripe and shows the account it reached, and whether the key can make changes or is read-only. **Connect Stripe** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Stripe while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+The Stripe connector in Awwtomation shows Connected with your account name. Asking for recent payments or your balance returns figures that match the Stripe Dashboard.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 \"Invalid API Key provided\"","cause":"The key was expired or rotated in Stripe, or you pasted a publishable key (pk_...), which cannot make server-side calls.","fix":"Use a key beginning rk_ or sk_. Mint a fresh one on the API keys page and reconnect."},{"problem":"403 \"This API key does not have the required permissions\"","cause":"A restricted key with that resource set to None or Read.","fix":"On the API keys page open the key's overflow menu, choose Edit key, raise that resource to Write, and save. There is no need to re-copy the key."},{"problem":"Every query comes back empty","cause":"You copied a sandbox key (rk_test_ or sk_test_). Test mode has its own separate objects.","fix":"Switch the Dashboard to live mode, create the key there, and reconnect."},{"problem":"Requests are blocked from Awwtomation's servers","cause":"An access policy restricting the key to specific IPs, ASNs or countries.","fix":"On the API keys page, open the key's overflow menu, choose Manage access policy, and set it to None or widen the policy."},{"problem":"You closed the dialog before copying","cause":"Stripe shows a self-created live key only once.","fix":"Open the key's overflow menu, choose Rotate key, pick an expiry, and copy the replacement value. Both keys keep working for up to 7 days."}]} />
+
+## Related links
+
+- [Stripe API documentation](https://docs.stripe.com/api)
+- [Stripe credentials screen](https://dashboard.stripe.com/apikeys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

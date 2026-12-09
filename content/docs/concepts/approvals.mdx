@@ -1,0 +1,98 @@
+---
+title: Approvals and one-time codes
+seoTitle: Approvals and one-time codes in Awwtomation
+description: How approvals work in Awwtomation. Members request connectors from an Owner or Admin, a second admin can approve new members, and risky actions need a code.
+---
+
+Awwtomation has two kinds of approval. A Member who wants a new connector sends a request to one Owner or Admin they choose. And if your Owner turns it on, new members and promotions need a second Owner or Admin to sign off. Separately, some risky actions ask the person doing them for a one-time code sent by email.
+
+## Connector requests from Members
+
+A Member cannot connect a tool directly. Instead they fill in the connector's form as usual and send it as a request.
+
+- Only connectors that use a pasted key can be requested. A connector that signs in with OAuth has to be connected by an Owner or Admin, and the app tells the Member to ask one.
+- The connection goes into a workspace that already exists. A Member cannot create a workspace as part of a request.
+- Owners and Admins never send requests. They connect directly.
+
+<Steps>
+<Step>
+
+### The Member sends the request
+
+They pick **one** Owner or Admin by name from the people who can approve, then send. The app confirms with "Request sent for approval. You'll be emailed when it's reviewed." Everything in the request, including any key they entered, is encrypted with AES-256-GCM before it is stored.
+
+</Step>
+<Step>
+
+### The approver gets an email
+
+The email holds a single-use review link. The token behind it is 256 bits of randomness and only a SHA-256 hash of it is stored, so the database row cannot be turned back into a working link.
+
+</Step>
+<Step>
+
+### The approver decides
+
+The link opens an **Approve request** page. Having the link is not enough: the decision needs a signed-in session belonging to the approver who was named, and their authority is checked again at that moment rather than when the request was sent.
+
+</Step>
+<Step>
+
+### The connection is made
+
+On approval, Awwtomation runs the connection itself with the Member recorded as the person who made it. The stored key is wiped from the request as soon as it has been used. The Member is emailed the outcome.
+
+</Step>
+</Steps>
+
+### Request statuses
+
+Members follow their requests under **Requests** in the app, on a page called **My requests**.
+
+| Status | What it means |
+| --- | --- |
+| Pending | Waiting for the named approver. |
+| In progress | Approved, and the connection is being made. |
+| Approved | Done. The connection exists. |
+| Rejected | The approver declined. |
+| Expired | Nobody decided within 7 days. |
+
+<Callout type="info">
+  If the named approver loses their Owner or Admin role, they can no longer approve. Because authority is checked at decision time, the Member simply sends a new request to someone else.
+</Callout>
+
+## Second-admin approval for new members
+
+An Owner can switch on **Require a second admin to approve new members** under **Settings → Security**. While it is on:
+
+- Every new invitation waits until a second Owner or Admin approves it.
+- Every promotion to a higher role waits in the same way.
+- The person who asked can never approve their own request. Another Owner or Admin has to.
+
+Waiting approvals show in **Settings → General**, where an Owner or Admin can **Approve** or **Reject** them and the person who asked can **Cancel request**.
+
+The setting needs at least two Owners or Admins. When you turn it on, invitations already waiting are paused until approved, and shareable invite links that were not made for a named person are revoked.
+
+## One-time codes
+
+Some actions ask for a code that Awwtomation emails to the person doing them. This is a second check on that person, not a second person.
+
+| When | Why |
+| --- | --- |
+| Signing in with email and password | Confirms you own the address. |
+| Signing up with email | Confirms the address before the account exists. |
+| Resetting your password | Proves the reset request is yours. |
+| Deleting a connection | Guards against removing a tool by mistake. |
+| Deleting a dashboard | Same, for dashboards. |
+| Deleting the organization's account | The most destructive action there is. |
+
+Codes are never stored as written. Awwtomation keeps only a keyed hash of the purpose, email and code together. A code issued to delete one connection or dashboard is tied to that item and cannot be used on another. Wrong attempts are counted and codes expire.
+
+<Callout type="warn">
+  A Member cannot delete a connection at all, code or no code. The code is an extra check on an Owner or Admin. It never raises anyone's role.
+</Callout>
+
+<Cards>
+  <Card title="Roles and permissions" href="/docs/concepts/members-and-permissions/" description="What Owners, Admins and Members can each do." />
+  <Card title="Connect your first integration" href="/docs/get-started/first-integration/" description="The connect form a request starts from." />
+</Cards>

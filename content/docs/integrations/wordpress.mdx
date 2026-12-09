@@ -1,0 +1,112 @@
+---
+title: "WordPress"
+description: "Connect WordPress to manage posts, pages, media, comments, categories, tags, and users for your site. Step-by-step MCP setup for Claude and ChatGPT."
+slug: "wordpress"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developer.wordpress.org/rest-api/"
+tagline: "Connect WordPress to manage posts, pages, media, comments, categories, tags, and users for your site."
+---
+You paste three things into Awwtomation: your site's home URL, the WordPress username, and a 24-character application password generated on that user's profile screen.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://example.com/wp-json/wp/v2"},{"label":"Rate limits","value":"WordPress core does not rate-limit the REST API. Any throttling comes from your host or a security plugin."}]} />
+
+## What you need
+
+- Self-hosted WordPress 5.6 or newer. Application Passwords ship in core from 5.6
+- The site must be served over HTTPS. WordPress hides the Application Passwords section on non-SSL sites
+- A WordPress user with the role you want Awwtomation to act as. Administrator for users and settings, Editor is enough for posts, pages and media
+- The REST API must answer at /wp-json. Some security plugins and hosts disable it or strip Basic auth headers
+
+## Get your WordPress credentials
+
+<Steps>
+
+<Step>
+
+### Check that the REST API answers
+
+Open `https://your-site.com/wp-json` in a browser. A JSON response naming your site means the route Awwtomation calls is live.
+
+Open `https://example.com/wp-json` (replace example.com with your WordPress domain).
+
+</Step>
+
+<Step>
+
+### Open the profile of the user Awwtomation will act as
+
+Go to **Users** in the left sidebar, then **Profile** for your own account. For a different account click **All Users**, hover the row and click **Edit**.
+
+Open `https://example.com/wp-admin/profile.php` (replace example.com with your WordPress domain).
+
+<StepScreen console={{"name":"WordPress admin","theme":"light","brand":"#2271b1","sidebarDark":true,"nav":[{"label":"Dashboard","icon":"Gauge"},{"label":"Posts","icon":"Pin"},{"label":"Media","icon":"Image"},{"label":"Pages","icon":"FileText"},{"label":"Comments","icon":"MessageSquare","badge":"3"},{"label":"Appearance","icon":"Paintbrush"},{"label":"Plugins","icon":"Plug","badge":"2"},{"label":"Users","icon":"Users"},{"label":"Tools","icon":"Wrench"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"searchPlaceholder":"Search","account":"Northwind Journal","actions":["+ New","Howdy, contentbot"]}}} screen={{"url":"example.com/wp-admin/users.php","sidebarActive":"Users","breadcrumb":"Users / All Users","bodyTitle":"Users","bodySubtitle":"Application passwords belong to one user and inherit that user's role.","tabs":{"items":["All (4)","Administrator (1)","Editor (2)","Subscriber (1)"],"active":"All (4)"},"elements":[{"kind":"toolbar","buttons":[{"label":"Add New User","primary":true,"mark":false}]},{"kind":"table","head":["Username","Name","Email","Role","Posts"],"rows":[[{"t":"contentbot","sub":"Edit | Delete"},"Content Bot","ops@example.com",{"pill":"Editor","tone":"success"},"0"],[{"t":"amelia","sub":"Edit | Delete"},"Amelia Reid","amelia@example.com",{"pill":"Administrator","tone":"warn"},"128"],[{"t":"newsletter","sub":"Edit | Delete"},"Newsletter","news@example.com",{"pill":"Subscriber","tone":"neutral"},"0"]]},{"kind":"note","text":"Application Passwords sits near the bottom of the profile screen, below Account Management."}]}} />
+
+</Step>
+
+<Step>
+
+### Create the application password
+
+Scroll to **Application Passwords**, type `Awwtomation` in **New Application Password Name**, and click **Add New Application Password**.
+
+Open `https://example.com/wp-admin/profile.php#application-passwords-section` (replace example.com with your WordPress domain).
+
+<StepScreen console={{"name":"WordPress admin","theme":"light","brand":"#2271b1","sidebarDark":true,"nav":[{"label":"Dashboard","icon":"Gauge"},{"label":"Posts","icon":"Pin"},{"label":"Media","icon":"Image"},{"label":"Pages","icon":"FileText"},{"label":"Comments","icon":"MessageSquare","badge":"3"},{"label":"Appearance","icon":"Paintbrush"},{"label":"Plugins","icon":"Plug","badge":"2"},{"label":"Users","icon":"Users"},{"label":"Tools","icon":"Wrench"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"searchPlaceholder":"Search","account":"Northwind Journal","actions":["+ New","Howdy, contentbot"]}}} screen={{"url":"example.com/wp-admin/profile.php","sidebarActive":"Users","breadcrumb":"Users / Profile","bodyTitle":"Profile","bodySubtitle":"Application passwords allow authentication via non-interactive systems, such as the REST API, without providing your actual password.","elements":[{"kind":"banner","tone":"info","text":"Application passwords are only available on sites served over HTTPS."},{"kind":"panel","title":"Application Passwords","fields":[{"label":"New Application Password Name","value":"Awwtomation","placeholder":"WordPress App on My Phone","mono":false}],"checks":[],"buttons":[{"label":"Add New Application Password","primary":true,"mark":true}]},{"kind":"table","head":["Name","Created","Last Used","Last IP","Revoke"],"rows":[[{"t":"Old CMS sync","sub":"Created by amelia"},"Mar 4, 2026","Never","-","Revoke"]]},{"kind":"toolbar","buttons":[{"label":"Revoke all application passwords","primary":false,"mark":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the password before you leave the page
+
+Copy the 24-character value from the green confirmation box, or click **Copy**, then click **Dismiss**.
+
+<StepScreen console={{"name":"WordPress admin","theme":"light","brand":"#2271b1","sidebarDark":true,"nav":[{"label":"Dashboard","icon":"Gauge"},{"label":"Posts","icon":"Pin"},{"label":"Media","icon":"Image"},{"label":"Pages","icon":"FileText"},{"label":"Comments","icon":"MessageSquare","badge":"3"},{"label":"Appearance","icon":"Paintbrush"},{"label":"Plugins","icon":"Plug","badge":"2"},{"label":"Users","icon":"Users"},{"label":"Tools","icon":"Wrench"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"searchPlaceholder":"Search","account":"Northwind Journal","actions":["+ New","Howdy, contentbot"]}}} screen={{"url":"example.com/wp-admin/profile.php","sidebarActive":"Users","breadcrumb":"Users / Profile","bodyTitle":"Profile","elements":[{"kind":"modal","title":"Your new password for Awwtomation is:","fields":[{"label":"Application password","value":"wXyZ **** **** **** **** 9f2k","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Dismiss","primary":false,"mark":false}]},{"kind":"banner","tone":"warn","text":"Be sure to save this in a safe location. You will not be able to retrieve it."},{"kind":"note","text":"The spaces are cosmetic. WordPress accepts the value with or without them."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the three values into Awwtomation
+
+Enter your home URL in **Site URL** with no trailing `/wp-json`, the login name in **WordPress username**, and the copied value in **Application password**. Click connect.
+
+</Step>
+
+</Steps>
+
+## Add WordPress to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **WordPress** to open **Connect WordPress**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="wordpress" />
+
+**Check and connect.** As you paste, the form checks the credential with WordPress and shows the account it reached, and whether the key can make changes or is read-only. **Connect WordPress** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in WordPress while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks WordPress as Connected and names your site, using the title returned by /wp-json. Asking it to list your most recent posts returns real titles from the site.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized on every call","cause":"Many Apache and LiteSpeed hosts strip the HTTP Authorization header before PHP sees it, so WordPress never receives the Basic auth credentials.","fix":"Add `SetEnvIf Authorization \"(.*)\" HTTP_AUTHORIZATION=$1` to .htaccess, or the CGIPassAuth equivalent, then reconnect. Also confirm you used the username and not the email address."},{"problem":"The Application Passwords section is missing from the profile screen","cause":"The site is not served over HTTPS, or a plugin has used the wp_is_application_passwords_available filter to switch the feature off.","fix":"Install a valid TLS certificate, set WordPress Address and Site URL to https under Settings, General, then reload the profile page."},{"problem":"403 rest_forbidden or rest_cannot_edit","cause":"The user behind the application password lacks the capability for that route, for example a Subscriber trying to create posts.","fix":"Generate the application password on an Editor or Administrator account instead, then reconnect."},{"problem":"404 on /wp-json","cause":"Permalinks are set to Plain, or a security plugin such as Wordfence or Solid Security is blocking the REST API for unauthenticated probes.","fix":"Set Settings, Permalinks to Post name and save, then allow-list the REST API in the security plugin."},{"problem":"The password stops working after a colleague edits the account","cause":"Changing a user's WordPress password does not revoke application passwords, but deleting the row under Application Passwords does.","fix":"Check the Application Passwords table on that user's profile. If the Awwtomation row is gone, create a new one and reconnect."}]} />
+
+## Related links
+
+- [WordPress API documentation](https://developer.wordpress.org/rest-api/)
+- WordPress credentials screen: `https://example.com/wp-admin/profile.php` (replace example.com with your WordPress domain)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

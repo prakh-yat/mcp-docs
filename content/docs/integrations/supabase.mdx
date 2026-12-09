@@ -1,0 +1,111 @@
+---
+title: "Supabase"
+description: "Connect Supabase to query and change your database, run migrations, manage users, files and Edge Functions, and check logs and advisors."
+slug: "supabase"
+authKind: "credentials"
+category: "Developer & Infrastructure"
+providerDocsUrl: "https://supabase.com/docs/guides/platform/personal-access-tokens"
+tagline: "Connect Supabase to query and change your database, run migrations, manage users, files and Edge Functions, and check logs and advisors."
+---
+You paste one value into Awwtomation: an access token from your Supabase account. You then choose a whole organization, or one project, for the connection.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.supabase.com"},{"label":"Rate limits","value":"120 requests a minute per user, per project or organization, per endpoint; logs and usage analytics 30 a minute; database context 10 a minute (Supabase Management API introduction). Responses carry X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset; over a limit Supabase answers 429 for the rest of the minute."}]} />
+
+## What you need
+
+- A Supabase login. Access tokens are free on every plan, including Free
+- To make changes, an organization role that allows them. A token can never do more than your own role allows
+- To reach a project's users, files and rows, a role of Owner, Administrator or Developer, because those tools use the project's secret key
+
+## Get your Supabase credentials
+
+<Steps>
+
+<Step>
+
+### Open Access Tokens in your account
+
+Sign in at supabase.com and open your account's **Access Tokens** page. Choose **Generate new token**.
+
+[Go to this page in Supabase](https://supabase.com/dashboard/account/tokens)
+
+<StepScreen console={{"name":"Supabase","theme":"dark","brand":"#3ECF8E","sidebarDark":true,"nav":[{"label":"Preferences","icon":"User","section":"Account settings"},{"label":"Access Tokens","icon":"Key","section":"Account settings"}],"topbar":{"search":false,"account":"Ada Dev","actions":["Docs"]}}} screen={{"url":"supabase.com/dashboard/account/tokens","sidebarActive":"Access Tokens","breadcrumb":"Account settings / Access Tokens","bodyTitle":"Access Tokens","bodySubtitle":"Tokens let tools use the Supabase Management API as you.","elements":[{"kind":"toolbar","buttons":[{"label":"Generate new token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Name the token and choose what it can reach
+
+Give it a name such as Awwtomation. Supabase scopes tokens by default: choose the organizations or projects it may use and the permissions it gets. For every tool, give it read and write on them, plus Read on **Organizations** and **Projects (account-wide)** so Awwtomation can list them. To also reach users, files and rows, include **API Keys** and **API Key Secrets**. A token with full access works too, and shows a Legacy badge in the list.
+
+[Go to this page in Supabase](https://supabase.com/dashboard/account/tokens)
+
+<StepScreen console={{"name":"Supabase","theme":"dark","brand":"#3ECF8E","sidebarDark":true,"nav":[{"label":"Preferences","icon":"User","section":"Account settings"},{"label":"Access Tokens","icon":"Key","section":"Account settings"}],"topbar":{"search":false,"account":"Ada Dev","actions":["Docs"]}}} screen={{"url":"supabase.com/dashboard/account/tokens","sidebarActive":"Access Tokens","breadcrumb":"Account settings / Access Tokens","bodyTitle":"Access Tokens","bodySubtitle":"Tokens let tools use the Supabase Management API as you.","elements":[{"kind":"modal","title":"Generate new token","fields":[{"label":"Name","value":"Awwtomation","placeholder":null,"mono":false},{"label":"Organizations and projects","value":"Acme","placeholder":null,"mono":false},{"label":"Permissions","value":"Read and write","placeholder":null,"mono":false}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Generate token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Supabase shows the token once. It starts with **sbp_**. Copy it now: you cannot see it again later.
+
+[Go to this page in Supabase](https://supabase.com/dashboard/account/tokens)
+
+<StepScreen console={{"name":"Supabase","theme":"dark","brand":"#3ECF8E","sidebarDark":true,"nav":[{"label":"Preferences","icon":"User","section":"Account settings"},{"label":"Access Tokens","icon":"Key","section":"Account settings"}],"topbar":{"search":false,"account":"Ada Dev","actions":["Docs"]}}} screen={{"url":"supabase.com/dashboard/account/tokens","sidebarActive":"Access Tokens","breadcrumb":"Account settings / Access Tokens","bodyTitle":"Access Tokens","bodySubtitle":"Tokens let tools use the Supabase Management API as you.","elements":[{"kind":"banner","tone":"warn","text":"Copy your token now. You will not be able to see it again."},{"kind":"panel","title":"Awwtomation","fields":[{"label":"Token","value":"sbp_8f31****************************c7a9","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation and choose what to connect
+
+In Awwtomation, paste the token into **Access token** and connect. Awwtomation lists your organizations and their projects. Choose **All projects** in an organization, or one project to keep the connection to that project and its branches. Each choice goes into its own workspace.
+
+</Step>
+
+</Steps>
+
+## Add Supabase to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Supabase through its own Supabase app. When the form says **One click, no setup**, click **Connect Supabase**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Supabase** to open **Connect Supabase**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="supabase" />
+
+**Accounts.** The form has no workspace step: you choose the projects to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Supabase and shows the account it reached, and whether the key can make changes or is read-only. **Connect Supabase** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the projects to connect
+
+After you sign in, Awwtomation lists the projects this login can reach under **Select projects to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each project becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Supabase; the switch then shows **Grant write access at Supabase**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Supabase while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Supabase connection Verified with the project's or organization's name and records the region, status or plan. Asking the AI to list your tables returns them with row estimates and whether Row Level Security is on.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"That is one of a project's API keys...\"","cause":"You copied a key from a project's API Keys page. Awwtomation needs a token from your account.","fix":"Open your account's **Access Tokens** page and generate a token. It starts with **sbp_**."},{"problem":"\"Supabase did not accept this token...\"","cause":"It expired on the date chosen when it was made, it was deleted, or it was copied incompletely.","fix":"Generate a new token under **Access Tokens** and connect again."},{"problem":"\"This token cannot list your organizations and projects...\"","cause":"The token was scoped without Read on **Organizations** and **Projects (account-wide)**.","fix":"Generate a new token with those two permissions added."},{"problem":"A tool says it needs the project's secret key","cause":"The token lacks **API Keys** and **API Key Secrets** read, or your organization role cannot read them.","fix":"Generate a token with those permissions, or ask an owner for a role that has them. SQL tools keep working without it."},{"problem":"A tool answers that the project is paused","cause":"Free projects pause after a period without use, and a paused project's database cannot be reached.","fix":"Ask the AI to restore the project, or restore it in the Supabase dashboard, then try again."},{"problem":"\"...is outside this connection...\"","cause":"The AI named a project you did not choose when you connected.","fix":"Connect that project or its organization too, in its own workspace."}]} />
+
+## Related links
+
+- [Supabase API documentation](https://supabase.com/docs/guides/platform/personal-access-tokens)
+- [Supabase credentials screen](https://supabase.com/dashboard/account/tokens)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

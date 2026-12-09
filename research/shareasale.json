@@ -1,0 +1,172 @@
+{
+  "slug": "shareasale",
+  "credentialSummary": "ShareASale closed on 6 October 2025 and its accounts moved to Awin, so you connect your Awin login. You paste one value into Awwtomation: your personal Awin API token, from API Credentials in your user menu. If your login belongs to several publisher or advertiser accounts, you then choose which one the connection is for.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "An Awin login. Awin moved eligible ShareASale accounts across and sent an invitation email. If you did not get one, you can register with Awin directly",
+    "Nothing to apply for as a publisher: your token works as soon as you show it",
+    "As an advertiser, the Accelerate or Advanced plan, or an Access login listed on more than one programme",
+    "Old ShareASale tokens and secrets are not used, and do not work"
+  ],
+  "console": {
+    "name": "Awin",
+    "entryUrl": "https://ui.awin.com/awin-api",
+    "theme": "light",
+    "brand": "#f76300",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Sam Lee",
+      "actions": ["Help"]
+    },
+    "nav": [
+      { "label": "API Credentials", "icon": "KeyRound" },
+      { "label": "Create-a-Feed", "icon": "Package" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in to Awin, not ShareASale",
+      "body": "ShareASale's site now redirects to Awin, and ShareASale logins no longer open anything. Sign in to Awin with the account Awin set up when it upgraded you. Then open your user menu at the top right and select **API Credentials**, or go straight to ui.awin.com/awin-api. If you see no account there, ask your admin to add you.",
+      "url": "https://ui.awin.com/awin-api",
+      "screen": {
+        "url": "ui.awin.com/awin-api",
+        "sidebarActive": "API Credentials",
+        "breadcrumb": "User menu / API Credentials",
+        "bodyTitle": "API Credentials",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Show your API token",
+            "fields": [
+              { "label": "Password", "value": "****************", "hint": "The password you sign in to Awin with" }
+            ],
+            "buttons": [
+              { "label": "Show my API token", "primary": true, "mark": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Show and copy your token",
+      "body": "Enter the password you use to sign in and select **Show my API token**. Awin creates the token the first time and shows it. Copy it. It works like a password and reaches every Awin account your login belongs to, so keep it out of chats and shared files.",
+      "url": "https://help.awin.com/apidocs/api-authentication",
+      "screen": {
+        "url": "ui.awin.com/awin-api",
+        "sidebarActive": "API Credentials",
+        "breadcrumb": "User menu / API Credentials",
+        "bodyTitle": "API Credentials",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Your API token",
+            "fields": [
+              { "label": "API token", "value": "b5d2c1e0-****-****-****-************", "hint": "Copy this" }
+            ],
+            "buttons": [
+              { "label": "Copy", "primary": true, "mark": true },
+              { "label": "Revoke my API token" }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Revoking stops everything that uses this token straight away, including Awwtomation. Only do it if the token has leaked."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation and choose the account",
+      "body": "In Awwtomation, open **ShareASale**, paste the token into **API token** and connect. Awwtomation checks it with Awin and lists the accounts your login belongs to; choose the one this connection is for. Your ShareASale merchant account is now an Awin advertiser account, and your affiliate account is now an Awin publisher account. The connection is then locked to that account.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Optional: add a product feed key",
+      "body": "Only for publishers who want Awin's standard product feeds. Enhanced feeds need no key. In Awin, open **Toolbox**, then **Create-a-Feed**, choose a language and a feed, go through column selection, and copy the generated link. In Awwtomation, open **More options** and paste the whole link into **Product feed key**. Awwtomation takes the key out of it. This key is separate from your API token.",
+      "url": "https://help.awin.com/developers/docs/downloading-feeds-using-create-a-feed",
+      "screen": {
+        "url": "ui.awin.com",
+        "sidebarActive": "Create-a-Feed",
+        "breadcrumb": "Toolbox / Create-a-Feed",
+        "bodyTitle": "Create-a-Feed",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Your feed download link",
+            "fields": [
+              { "label": "Download URL", "value": "https://productdata.awin.com/datafeed/download/apikey/****...", "hint": "Copy the whole link" }
+            ],
+            "buttons": [
+              { "label": "Copy", "primary": true, "mark": true }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "ShareASale's API",
+      "why": "It is not used. Its endpoints no longer work and its credentials can no longer be issued. Every call goes to Awin's API, which is where Awin sends people who used the ShareASale API."
+    },
+    {
+      "scope": "API token",
+      "why": "Awin tokens have no scopes: a token can do whatever your login can, on every account you belong to. Turn off write actions in Awwtomation to keep the AI read-only."
+    },
+    {
+      "scope": "One account per connection",
+      "why": "Awwtomation fills in the account on every call and refuses another one before anything is sent. To work on another account, connect it too."
+    },
+    {
+      "scope": "Publisher or advertiser",
+      "why": "Awin keeps separate endpoints for each. A connection loads the tools for its own side, and a tool for the other side is refused with a sentence saying why."
+    },
+    {
+      "scope": "Advertiser plan",
+      "why": "Awin offers its advertiser APIs on the Accelerate and Advanced plans, and to Access logins listed on more than one programme. Awin refuses the calls on other plans."
+    }
+  ],
+  "verify": "Awwtomation marks the connection Verified with the Awin account's name, and records whether it is a publisher or an advertiser and your role in it. Asking the AI how much commission is pending returns totals by currency.",
+  "troubleshooting": [
+    {
+      "problem": "Awin did not accept this token",
+      "fix": "ShareASale tokens and secrets do not work here. Open API Credentials in Awin, enter your password, and copy your Awin API token. If it was revoked, a new one is made when you show it."
+    },
+    {
+      "problem": "I have no Awin login",
+      "fix": "Check your spam folder for Awin's invitation email. Awin says it upgraded publishers it approved who had registered after January 2023, been active since January 2024, or had five or more approved partnerships. Anyone else can register with Awin directly."
+    },
+    {
+      "problem": "My old merchant or affiliate id is refused",
+      "fix": "Upgraded advertisers received a new Awin id in place of their ShareASale Merchant ID. Use the account you chose when connecting: Awwtomation fills in its id."
+    },
+    {
+      "problem": "A date like 02/10/2025 is refused",
+      "fix": "ShareASale used month, day, year. Use a form like 2025-02-10. Transactions cover 31 days a call, and reports 400 days."
+    },
+    {
+      "problem": "An old ShareASale action has no tool",
+      "fix": "Ask the AI what the action became. Some, such as approving affiliates or reading a ledger, have no call in Awin's API, and the answer says so and where to go instead."
+    },
+    {
+      "problem": "Awin allows 20 API calls a minute",
+      "fix": "The limit is per person and covers everything using your token, including any other tool you connected with it. Wait a minute and try again."
+    },
+    {
+      "problem": "Advertiser tools are refused with 403",
+      "fix": "Awin offers its advertiser APIs on the Accelerate and Advanced plans. Check your plan with your Awin contact."
+    }
+  ],
+  "apiBaseUrl": "https://api.awin.com",
+  "rateLimits": "20 API calls a minute per person, across everything using the token, with no monthly cap. Enhanced feed downloads: 5 a minute, one at a time per advertiser.",
+  "sources": [
+    "https://help.awin.com/docs/post-upgrade-checklist-sas",
+    "https://help.awin.com/docs/comparison-between-shareasale-and-awin-apis",
+    "https://help.awin.com/docs/glossary-of-terms-sas-vs-awin",
+    "https://success.awin.com/articles/en_US/Knowledge/ShareASale-to-Awin-platform-upgrade-FAQ",
+    "https://help.awin.com/apidocs/api-authentication"
+  ]
+}

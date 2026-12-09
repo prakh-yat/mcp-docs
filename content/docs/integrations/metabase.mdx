@@ -1,0 +1,115 @@
+---
+title: "Metabase"
+description: "Connect Metabase to find and run saved questions, read dashboards, run SQL, build reports, and manage collections, alerts, people and permissions."
+slug: "metabase"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://www.metabase.com/docs/latest/people-and-groups/api-keys"
+tagline: "Connect Metabase to find and run saved questions, read dashboards, run SQL, build reports, and manage collections, alerts, people and permissions."
+---
+You paste two values into Awwtomation: your Metabase address and an API key an admin creates in Metabase under Admin, Settings, Authentication, API keys.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://YOUR-METABASE/api"},{"label":"Rate limits","value":"Metabase publishes no request limit for its API: it is your own server, so what it can take depends on its size and your database. Sign-in attempts are throttled, which API keys are not part of."}]} />
+
+## What you need
+
+- Metabase Cloud, or self-hosted Metabase version 0.49 or later, on any plan including the free open-source edition
+- A Metabase address the internet can reach over HTTPS. A Metabase only on a private network or VPN cannot be connected
+- An admin account in Metabase: only admins can create API keys
+
+## Get your Metabase credentials
+
+<Steps>
+
+<Step>
+
+### Open Metabase Admin
+
+Sign in to Metabase as an admin. Click the **grid** icon in the upper right and select **Admin**, then go to the **Settings** tab.
+
+Open `https://YOUR-METABASE/admin/settings` (replace YOUR-METABASE with your Metabase metabase).
+
+</Step>
+
+<Step>
+
+### Find API keys
+
+In the left menu, open **Authentication** and click **API keys**. On some older versions it is further down the Authentication page: scroll to **API Keys** and click **Manage**.
+
+Open `https://YOUR-METABASE/admin/settings/authentication/api-keys` (replace YOUR-METABASE with your Metabase metabase).
+
+<StepScreen console={{"name":"Metabase Admin","theme":"light","brand":"#509EE3","sidebarDark":false,"nav":[{"label":"General","icon":"Settings"},{"label":"Authentication","icon":"Lock"},{"label":"Email","icon":"Mail"},{"label":"Localization","icon":"Globe"},{"label":"Maps","icon":"Map"}],"topbar":{"search":false,"account":"Acme Analytics","actions":["Exit admin"]}}} screen={{"url":"yourcompany.metabaseapp.com/admin/settings/authentication/api-keys","sidebarActive":"Authentication","breadcrumb":"Admin / Settings / Authentication / API keys","bodyTitle":"API keys","bodySubtitle":"Create API keys to let users authenticate API calls or make them programmatically.","elements":[{"kind":"toolbar","buttons":[{"label":"Create an API key","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Create the key
+
+Click **Create an API key**. Under **Key name** type `Awwtomation`. Under **Group this key should belong to**, choose **Administrators** if you want every tool, including people, settings and permissions. Any other group works too: the key can then reach only the questions, dashboards and data that group has access to. Click **Create**.
+
+Open `https://YOUR-METABASE/admin/settings/authentication/api-keys` (replace YOUR-METABASE with your Metabase metabase).
+
+<StepScreen console={{"name":"Metabase Admin","theme":"light","brand":"#509EE3","sidebarDark":false,"nav":[{"label":"General","icon":"Settings"},{"label":"Authentication","icon":"Lock"},{"label":"Email","icon":"Mail"},{"label":"Localization","icon":"Globe"},{"label":"Maps","icon":"Map"}],"topbar":{"search":false,"account":"Acme Analytics","actions":["Exit admin"]}}} screen={{"url":"yourcompany.metabaseapp.com/admin/settings/authentication/api-keys","sidebarActive":"Authentication","breadcrumb":"Admin / Settings / Authentication / API keys","bodyTitle":"API keys","bodySubtitle":"Create API keys to let users authenticate API calls or make them programmatically.","elements":[{"kind":"modal","title":"Create a new API key","fields":[{"label":"Key name","value":"Awwtomation","placeholder":null,"mono":false},{"label":"Group this key should belong to","value":"Administrators","placeholder":null,"mono":false}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Create","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key
+
+Metabase shows the new key, which starts with `mb_`, and will not show it again. Copy the whole key. If you lose it, you can edit the key in the same list and regenerate it, which stops the old one.
+
+Open `https://YOUR-METABASE/admin/settings/authentication/api-keys` (replace YOUR-METABASE with your Metabase metabase).
+
+<StepScreen console={{"name":"Metabase Admin","theme":"light","brand":"#509EE3","sidebarDark":false,"nav":[{"label":"General","icon":"Settings"},{"label":"Authentication","icon":"Lock"},{"label":"Email","icon":"Mail"},{"label":"Localization","icon":"Globe"},{"label":"Maps","icon":"Map"}],"topbar":{"search":false,"account":"Acme Analytics","actions":["Exit admin"]}}} screen={{"url":"yourcompany.metabaseapp.com/admin/settings/authentication/api-keys","sidebarActive":"Authentication","breadcrumb":"Admin / Settings / Authentication / API keys","bodyTitle":"API keys","bodySubtitle":"Create API keys to let users authenticate API calls or make them programmatically.","elements":[{"kind":"modal","title":"Copy and save this API key","fields":[{"label":"The API key","value":"mb_oSmlT3wc****d1Sxg=","placeholder":null,"mono":true}],"buttons":[{"label":"Done","primary":true,"mark":false}]},{"kind":"note","text":"Store this key somewhere safe. For security reasons, we can't show it to you again."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the values into Awwtomation and connect
+
+In Awwtomation open **Metabase**. Under **Metabase address** paste the address you sign in at, like `https://yourcompany.metabaseapp.com`, or with its subdirectory if it has one. Paste the key under **API key** and click **Connect Metabase**. Awwtomation checks that the address is a Metabase and that the key works, then names the connection after your site.
+
+[Go to this page in Metabase](https://app.awwtomation.com/marketplace)
+
+</Step>
+
+</Steps>
+
+## Add Metabase to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Metabase** to open **Connect Metabase**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="metabase" />
+
+**Check and connect.** As you paste, the form checks the credential with Metabase and shows the account it reached, and whether the key can make changes or is read-only. **Connect Metabase** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Metabase while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation checks that the address answers as Metabase, then that Metabase accepts the key, and marks the connection Verified under your site name, noting whether the key is in the Administrators group. Asking the AI for an overview of your Metabase returns its version, the databases the key can see and what is at the top of Our analytics.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"... does not answer like Metabase ...\"","cause":"The address is not your Metabase, or something other than Metabase answers there, such as a sign-in proxy.","fix":"Paste the address you sign in to Metabase at, without anything after it. If a proxy or single sign-on gateway sits in front of Metabase, it has to let `/api` through."},{"problem":"\"Metabase at ... did not accept this API key ...\"","cause":"The key was cut off when copied, or it was deleted or regenerated.","fix":"Make a new key under Admin, Settings, Authentication, API keys and paste all of it, starting with `mb_`."},{"problem":"\"... is a private address ...\" or \"We could not reach ...\"","cause":"Your Metabase is only on a private network or VPN, or is not on HTTPS.","fix":"Awwtomation has to reach Metabase over the internet with HTTPS. Put Metabase behind a public HTTPS address, or use Metabase Cloud."},{"problem":"A tool answers 403","cause":"The key's group does not have access to that thing, or the tool is for admins only.","fix":"In Metabase, give the group access under Admin, Permissions, or edit the key and pick the Administrators group."},{"problem":"A tool answers 402 or 404","cause":"402 means a paid Metabase feature. 404 means a wrong id, or a tool newer than your version of Metabase.","fix":"The AI can find the right id with search and read your version from the connection profile. Upgrading Metabase adds the newer tools."},{"problem":"SQL is refused on a read-only connection","cause":"It is not a single statement that only reads, or it has a word like DELETE or UPDATE in it, sometimes as a column name.","fix":"Put a column with such a name in double quotes. To run other statements, turn on write actions for the connection in Awwtomation."},{"problem":"A query times out or returns too much","cause":"Queries run on your own database, and Awwtomation waits about 100 seconds and reads up to 10 MB.","fix":"Ask for filters, aggregates or fewer columns. Metabase itself stops at 2,000 raw rows or 10,000 aggregated rows unless an admin changed that."}]} />
+
+## Related links
+
+- [Metabase API documentation](https://www.metabase.com/docs/latest/people-and-groups/api-keys)
+- Metabase credentials screen: `https://YOUR-METABASE/admin/settings/authentication` (replace YOUR-METABASE with your Metabase metabase)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

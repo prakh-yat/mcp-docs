@@ -1,0 +1,96 @@
+---
+title: "Faire"
+description: "Connect Faire to accept and ship wholesale orders, update stock and prices, manage products, and read retailer reviews. MCP setup for Claude and ChatGPT."
+slug: "faire"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developers.faire.com/docs"
+tagline: "Connect Faire to accept and ship wholesale orders, update stock and prices, manage products, and read retailer reviews."
+---
+You paste one value into Awwtomation: your brand's access token from the Faire brand portal. Awwtomation reads which brand it belongs to, so there is nothing else to fill in.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://www.faire.com/external-api/v2"},{"label":"Rate limits","value":"Faire publishes no request limit and answers 429 when a client should slow down. Orders come back at most 50 to a page and products at most 250, and paging by cursor avoids the limit Faire puts on page numbers. Connections through Awwtomation's own Faire app are held to fair use."}]} />
+
+## What you need
+
+- A Faire brand account that Faire has approved. Faire has no API for retailer accounts
+- Access to your brand's settings in the Faire brand portal, or the email address on the account if you need to ask Faire for the token
+
+## Get your Faire credentials
+
+<Steps>
+
+<Step>
+
+### Open your Integrations settings
+
+Sign in to your Faire brand portal (the link below) and open **Settings**, then **Integrations**. This needs your brand account, not a retailer account.
+
+[Go to this page in Faire](https://www.faire.com/brand-portal)
+
+<StepScreen console={{"name":"Faire brand portal","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Orders","icon":"ShoppingBag"},{"label":"Products","icon":"ShoppingBag"},{"label":"Insights","icon":"ChartBar"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Candles","actions":[]}}} screen={{"url":"faire.com/brand-portal","sidebarActive":"Settings","breadcrumb":"Settings / Integrations","bodyTitle":"Integrations","elements":[{"kind":"note","text":"This view is a simplified sketch: the labels on your page may differ slightly."},{"kind":"toolbar","buttons":[{"label":"Generate API key","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Generate the key, or ask Faire for it
+
+Generate an API key there and copy it. Faire's developer documents tell a single brand to make the token in the brand portal, but other integrators report that some brands do not see the option. If you do not, email `integrations.support@faire.com` from the email address on your Faire account, name your brand and ask for your API access token. Faire issues it to the brand.
+
+[Go to this page in Faire](https://developers.faire.com/docs)
+
+<StepScreen console={{"name":"Faire brand portal","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Orders","icon":"ShoppingBag"},{"label":"Products","icon":"ShoppingBag"},{"label":"Insights","icon":"ChartBar"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Candles","actions":[]}}} screen={{"url":"faire.com/brand-portal","sidebarActive":"Settings","breadcrumb":"Settings / Integrations","bodyTitle":"API key","elements":[{"kind":"modal","title":"API key","fields":[{"label":"Access token","value":"aBcD1234eFgH5678…","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]},{"kind":"banner","tone":"warn","text":"Treat the token like a password. It has full access to your brand on Faire."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation open Faire in the marketplace, paste the token into **Access token** and click connect. Awwtomation calls Faire's brand profile to check it, shows your brand's name and stores the token encrypted. The connection starts read-only, so nothing changes on Faire until an owner or admin allows write actions.
+
+<StepScreen console={{"name":"Faire brand portal","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Orders","icon":"ShoppingBag"},{"label":"Products","icon":"ShoppingBag"},{"label":"Insights","icon":"ChartBar"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Candles","actions":[]}}} screen={{"url":"app.awwtomation.com/marketplace","sidebarActive":"Home","breadcrumb":"Marketplace / Faire","bodyTitle":"Connect Faire","elements":[{"kind":"panel","title":"Connect Faire","fields":[{"label":"Access token","value":"aBcD1234eFgH5678…","placeholder":null,"mono":true}],"buttons":[{"label":"Connect","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Faire to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Faire through its own Faire app. When the form says **One click, no setup**, click **Connect Faire**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Faire** to open **Connect Faire**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="faire" />
+
+**Check and connect.** As you paste, the form checks the credential with Faire and shows the account it reached, and whether the key can make changes or is read-only. **Connect Faire** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Faire; the switch then shows **Grant write access at Faire**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Faire while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Faire connection Verified under your brand's name. Asking the AI which orders still need to ship returns your open orders with their items and ship dates.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Faire did not accept this access token.\"","cause":"The token was cut short, has been replaced, or is not an API token.","fix":"Copy the whole key again from **Settings**, **Integrations** in the brand portal, or ask `integrations.support@faire.com` for a new one."},{"problem":"\"That does not look like a Faire access token.\"","cause":"Something other than the token was pasted, such as a link or a sentence.","fix":"Paste only the token. Awwtomation never needs your Faire password."},{"problem":"There is no way to generate a key in the brand portal","cause":"Faire does not show the option to every brand.","fix":"Email `integrations.support@faire.com` from the email address on your Faire account and ask for your API access token."},{"problem":"A write tool is missing or refused","cause":"New connections start read-only.","fix":"Ask an owner or admin to allow write actions on the Faire connection in Awwtomation."},{"problem":"Stock looks wrong after an update","cause":"On hand and available are different numbers. Available is on hand minus what open orders hold, so a number that already excludes open orders has them subtracted twice if it is sent as on hand.","fix":"Ask the AI to set available stock when your number is what can still be sold, and on hand stock only when it is what is physically on the shelf."},{"problem":"A stock or price update fails and nothing changes","cause":"By default one unknown SKU fails the whole batch.","fix":"Ask the AI to apply what it can with partial success. It reports the SKUs that were not applied."}]} />
+
+## Related links
+
+- [Faire API documentation](https://developers.faire.com/docs)
+- [Faire credentials screen](https://www.faire.com/brand-portal)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,108 @@
+---
+title: "Memberful"
+description: "Connect Memberful to look up members and their access, manage subscriptions and coupons, and track plans, renewals and recurring revenue."
+slug: "memberful"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://memberful.com/docs/api-reference/memberful-api"
+tagline: "Connect Memberful to look up members and their access, manage subscriptions and coupons, and track plans, renewals and recurring revenue."
+---
+You paste two values into Awwtomation: your Memberful site address, ending in .memberful.com, and the API key of a custom application, which you make under Settings, Custom applications in your Memberful dashboard.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://YOUR-SITE.memberful.com/api/graphql"},{"label":"Rate limits","value":"Memberful publishes no request limit for its API. Tools that add up many records read at most 2,000 of them per call and say when they stopped early."}]} />
+
+## What you need
+
+- A Memberful account you can sign in to, with access to Settings in the dashboard
+- Your site address, the one you sign in to, ending in .memberful.com. You use it even if members see your own domain
+
+## Get your Memberful credentials
+
+<Steps>
+
+<Step>
+
+### Find your site address
+
+Sign in to your Memberful dashboard and look at the address bar. Your site address is the part ending in `.memberful.com`, for example `acme.memberful.com`. Copy it, or just remember the first part.
+
+Open `https://YOUR-SITE.memberful.com/admin` (replace YOUR-SITE with your Memberful site).
+
+</Step>
+
+<Step>
+
+### Open Custom applications
+
+In the dashboard go to **Settings**, then **Custom applications**, and click **Add a new Custom Application**.
+
+<StepScreen console={{"name":"Memberful dashboard","theme":"light","brand":"#F04E23","sidebarDark":false,"nav":[{"label":"Members","icon":"Users"},{"label":"Plans","icon":"CreditCard"},{"label":"Coupons","icon":"Tag"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Club","actions":[]}}} screen={{"url":"acme.memberful.com/admin","sidebarActive":"Settings","breadcrumb":"Settings / Custom applications","bodyTitle":"Custom applications","bodySubtitle":"Add a new Custom Application and develop your own integration with Memberful.","elements":[{"kind":"toolbar","buttons":[{"label":"Add a new Custom Application","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Create the application
+
+Enter `Awwtomation` as the **Application name**. Leave **Include OAuth tokens with this application** unticked: Awwtomation only needs the API key. Click **Create Custom Application**.
+
+<StepScreen console={{"name":"Memberful dashboard","theme":"light","brand":"#F04E23","sidebarDark":false,"nav":[{"label":"Members","icon":"Users"},{"label":"Plans","icon":"CreditCard"},{"label":"Coupons","icon":"Tag"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Club","actions":[]}}} screen={{"url":"acme.memberful.com/admin","sidebarActive":"Settings","breadcrumb":"Settings / Custom applications / New","bodyTitle":"New custom application","bodySubtitle":null,"elements":[{"kind":"panel","title":"New custom application","fields":[{"label":"Application name","value":"Awwtomation","placeholder":null,"mono":false}],"buttons":[{"label":"Create Custom Application","primary":true,"mark":true}]},{"kind":"note","text":"Leave Include OAuth tokens with this application unticked. That option is for signing your members in to your own app."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the API key
+
+The application's page shows its **API Key**. Click **Copy** next to it. You can come back to this page later, and **Delete Application** turns the key off for good.
+
+<StepScreen console={{"name":"Memberful dashboard","theme":"light","brand":"#F04E23","sidebarDark":false,"nav":[{"label":"Members","icon":"Users"},{"label":"Plans","icon":"CreditCard"},{"label":"Coupons","icon":"Tag"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Club","actions":[]}}} screen={{"url":"acme.memberful.com/admin","sidebarActive":"Settings","breadcrumb":"Settings / Custom applications / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Custom application","elements":[{"kind":"panel","title":"API Key","fields":[{"label":"API Key","value":"TQhd****XnD7","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Delete Application","primary":false,"mark":false}]},{"kind":"banner","tone":"warn","text":"This key reaches your real member data. Memberful has no test mode, so changes made with it are real at once."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both values into Awwtomation and connect
+
+In Awwtomation open **Memberful**, enter your **Site address** and paste the **API key**, then click **Connect Memberful**. Awwtomation checks the key with a small read of your site and names the connection after your site address.
+
+[Go to this page in Memberful](https://app.awwtomation.com/marketplace)
+
+</Step>
+
+</Steps>
+
+## Add Memberful to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Memberful** to open **Connect Memberful**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="memberful" />
+
+**Check and connect.** As you paste, the form checks the credential with Memberful and shows the account it reached, and whether the key can make changes or is read-only. **Connect Memberful** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Memberful while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation sends one small read to your site, which returns no member details, and marks the connection Verified under your site address. Asking the AI how many active members you have on each plan then returns your real numbers.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Memberful refused this key ...\"","cause":"The key was copied incompletely, its custom application was deleted, or it belongs to a different Memberful site.","fix":"Open **Settings**, **Custom applications**, open your application, click **Copy** next to **API Key**, and reconnect with the address of that same site."},{"problem":"\"We could not find a Memberful site at ...\"","cause":"The address is mistyped, or it is your own domain rather than your Memberful address.","fix":"Use the address you sign in to, ending in `.memberful.com`, even if members see your own domain."},{"problem":"\"That is not a Memberful site address ...\"","cause":"The address entered is your own custom domain or a link to another site.","fix":"Enter only your address ending in `.memberful.com`, for example `acme.memberful.com`."},{"problem":"The AI says a plan does not exist when you can see it in Memberful","cause":"The words are crossed: what the dashboard calls a Plan is a pass in Memberful's API, and what the dashboard calls a Price is a plan in the API.","fix":"Ask the AI to look in Memberful's passes. The connector's descriptions already tell it this, so naming the plan usually works."},{"problem":"A custom field is missing from an answer","cause":"Memberful's API only includes custom fields enabled before July 2021.","fix":"Read newer custom fields in the Memberful dashboard, or receive them with the custom_fields.updated webhook. This is a limit in Memberful's API."}]} />
+
+## Related links
+
+- [Memberful API documentation](https://memberful.com/docs/api-reference/memberful-api)
+- Memberful credentials screen: `https://YOUR-SITE.memberful.com/admin` (replace YOUR-SITE with your Memberful site)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

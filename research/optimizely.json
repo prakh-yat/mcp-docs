@@ -1,0 +1,188 @@
+{
+  "slug": "optimizely",
+  "credentialSummary": "You paste one value into Awwtomation: a personal access token, made in Optimizely under Profile, API Access. You then choose one project or all of them. Data Platform, CMS and Content Marketing Platform use their own credentials, which are optional and go under More options.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A login on an Optimizely Feature or Web Experimentation account. Anyone with a role can make a token for themselves: administrators, project owners, editors and viewers",
+    "For Data Platform: access to Settings, APIs in Optimizely Data Platform, for the Private key",
+    "For CMS (SaaS): access to Settings, API Keys in your CMS",
+    "For Content Marketing Platform: access to Admin, Apps and Webhooks, to register an app"
+  ],
+  "console": {
+    "name": "Optimizely",
+    "entryUrl": "https://app.optimizely.com/v2/profile/api",
+    "theme": "light",
+    "brand": "#0D3A29",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Sam Lee",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Flags",
+        "icon": "Zap"
+      },
+      {
+        "label": "Experiments",
+        "icon": "Layers"
+      },
+      {
+        "label": "Audiences",
+        "icon": "Users"
+      },
+      {
+        "label": "Events",
+        "icon": "Activity"
+      },
+      {
+        "label": "Reports",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      },
+      {
+        "label": "Profile",
+        "icon": "User"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open API Access in your profile",
+      "body": "Sign in to [Optimizely](https://app.optimizely.com/v2/profile/api), open your **Profile** and choose the **API Access** tab. The link goes straight there.",
+      "url": "https://app.optimizely.com/v2/profile/api",
+      "screen": {
+        "url": "app.optimizely.com/v2/profile/api",
+        "sidebarActive": "Profile",
+        "breadcrumb": "Profile / API Access",
+        "bodyTitle": "API Access",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Generate New Token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "empty",
+            "text": "No personal access tokens yet",
+            "hint": "Generate a token to use the Optimizely REST APIs."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the token and copy it",
+      "body": "Click **Generate New Token**, enter a name such as **Awwtomation**, click **Create**, then copy the token. Do this now: once you leave the API Access tab, Optimizely no longer shows it.",
+      "url": "https://app.optimizely.com/v2/profile/api",
+      "screen": {
+        "url": "app.optimizely.com/v2/profile/api",
+        "sidebarActive": "Profile",
+        "breadcrumb": "Profile / API Access",
+        "bodyTitle": "API Access",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Copy your token now. It is no longer visible once you leave this tab."
+          },
+          {
+            "kind": "panel",
+            "title": "Awwtomation",
+            "fields": [
+              {
+                "label": "Token",
+                "value": "••••••••••••••••••••••••••••••••c81f",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation and choose the project",
+      "body": "In Awwtomation, paste the token into **Personal access token** and connect. Awwtomation checks it and lists your projects. Choose one project, and the connection is locked to it, or choose **All projects** so the AI can work across the account and names the project each time. An account with one project skips that choice.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Optional: add your other Optimizely products",
+      "body": "Open **More options** in the same form. For **Data Platform**, paste the **Private key** from Settings, APIs: Awwtomation finds your region. For **CMS (SaaS)**, go to Settings, API Keys, click **Create API Key** and paste its **Client ID** and **Secret**. For **Content Marketing Platform**, go to Admin, Apps and Webhooks, click **Register App** and paste its client ID and client secret. If you only use one of these products, leave the token empty.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Personal access token",
+      "why": "Optimizely tokens have no scopes: a token can do whatever your role allows in each project. Turn off write actions in Awwtomation to keep the AI read-only."
+    },
+    {
+      "scope": "One project or all projects",
+      "why": "A connection on one project fills that project in and refuses anything in another, before the change is sent. All projects covers the account, and is needed for what reaches across it, such as creating a project, cross-project holdouts and event export credentials."
+    },
+    {
+      "scope": "Your role",
+      "why": "Calls run as you. Starting experiments, changing flags in production or managing people needs the matching role in that project, and Optimizely refuses what your role does not allow."
+    },
+    {
+      "scope": "Your plan",
+      "why": "What your Optimizely plan does not include, such as some approvals, holdouts or Data Platform APIs, is refused by Optimizely for those calls."
+    }
+  ],
+  "verify": "Awwtomation marks the Optimizely connection Verified with your project's name and records your name, email and account. For a Data Platform key it also records the region. Asking the AI to list your projects, or the flags in one, returns them.",
+  "troubleshooting": [
+    {
+      "problem": "Optimizely did not accept this personal access token",
+      "fix": "The token was revoked or was not copied whole. Tokens cannot be viewed twice, so generate a new one under Profile, API Access and paste that."
+    },
+    {
+      "problem": "This token can no longer open the project",
+      "fix": "You were removed from the project, or it was archived. Ask an administrator to add you back, or connect another project."
+    },
+    {
+      "problem": "Optimizely Data Platform did not accept this key",
+      "fix": "It has to be the Private key from Settings, APIs in Data Platform. The Public key, also called the Tracker ID, can only send data."
+    },
+    {
+      "problem": "CMS or Content Marketing Platform did not accept this client id and secret",
+      "fix": "Copy both again, or create a new API key or app. Each pair has to be complete."
+    },
+    {
+      "problem": "A flag tool answers not found",
+      "fix": "Flags only exist in Feature Experimentation projects, and are named by key rather than name. Check that is_flags_enabled is true on the project, and list the flags to see their keys."
+    },
+    {
+      "problem": "Optimizely is limiting requests",
+      "fix": "The main API allows 100 requests a minute, 20 for results. The Flags API allows 120 a minute and 2 a second. Wait a minute and try again."
+    }
+  ],
+  "apiBaseUrl": "https://api.optimizely.com",
+  "rateLimits": "Optimizely API: 100 requests a minute, 20 a minute for experiment and campaign results. Flags API: 2 requests a second and 120 a minute. Data Platform: 10 a second for profiles and lists.",
+  "sources": [
+    "https://docs.optimizely.com/feature-experimentation/api",
+    "https://docs.optimizely.com/feature-experimentation/api/pQfa-generate-tokens-and-use-the-rest-apis",
+    "https://docs.optimizely.com/data-platform/api/authentication",
+    "https://docs.optimizely.com/cms-saas/api/authentication-and-authorization",
+    "https://docs.optimizely.com/content-marketing-platform/docs/authenticate"
+  ]
+}

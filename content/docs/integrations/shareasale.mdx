@@ -1,0 +1,108 @@
+---
+title: "ShareASale"
+description: "Connect ShareASale to the Awin account it moved to after closing, to track commission, build tracking links, read offers and approve sales."
+slug: "shareasale"
+authKind: "credentials"
+category: "Ads & Social"
+providerDocsUrl: "https://help.awin.com/docs/comparison-between-shareasale-and-awin-apis"
+tagline: "Connect ShareASale to the Awin account it moved to after closing, to track commission, build tracking links, read offers and approve sales."
+---
+ShareASale closed on 6 October 2025 and its accounts moved to Awin, so you connect your Awin login. You paste one value into Awwtomation: your personal Awin API token, from API Credentials in your user menu. If your login belongs to several publisher or advertiser accounts, you then choose which one the connection is for.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.awin.com"},{"label":"Rate limits","value":"20 API calls a minute per person, across everything using the token, with no monthly cap. Enhanced feed downloads: 5 a minute, one at a time per advertiser."}]} />
+
+## What you need
+
+- An Awin login. Awin moved eligible ShareASale accounts across and sent an invitation email. If you did not get one, you can register with Awin directly
+- Nothing to apply for as a publisher: your token works as soon as you show it
+- As an advertiser, the Accelerate or Advanced plan, or an Access login listed on more than one programme
+- Old ShareASale tokens and secrets are not used, and do not work
+
+## Get your ShareASale credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to Awin, not ShareASale
+
+ShareASale's site now redirects to Awin, and ShareASale logins no longer open anything. Sign in to Awin with the account Awin set up when it upgraded you. Then open your user menu at the top right and select **API Credentials**, or go straight to ui.awin.com/awin-api. If you see no account there, ask your admin to add you.
+
+[Go to this page in ShareASale](https://ui.awin.com/awin-api)
+
+<StepScreen console={{"name":"Awin","theme":"light","brand":"#f76300","sidebarDark":false,"nav":[{"label":"API Credentials","icon":"KeyRound"},{"label":"Create-a-Feed","icon":"Package"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"ui.awin.com/awin-api","sidebarActive":"API Credentials","breadcrumb":"User menu / API Credentials","bodyTitle":"API Credentials","elements":[{"kind":"panel","title":"Show your API token","fields":[{"label":"Password","value":"****************","hint":"The password you sign in to Awin with"}],"buttons":[{"label":"Show my API token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Show and copy your token
+
+Enter the password you use to sign in and select **Show my API token**. Awin creates the token the first time and shows it. Copy it. It works like a password and reaches every Awin account your login belongs to, so keep it out of chats and shared files.
+
+[Go to this page in ShareASale](https://help.awin.com/apidocs/api-authentication)
+
+<StepScreen console={{"name":"Awin","theme":"light","brand":"#f76300","sidebarDark":false,"nav":[{"label":"API Credentials","icon":"KeyRound"},{"label":"Create-a-Feed","icon":"Package"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"ui.awin.com/awin-api","sidebarActive":"API Credentials","breadcrumb":"User menu / API Credentials","bodyTitle":"API Credentials","elements":[{"kind":"panel","title":"Your API token","fields":[{"label":"API token","value":"b5d2c1e0-****-****-****-************","hint":"Copy this"}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Revoke my API token"}]},{"kind":"note","text":"Revoking stops everything that uses this token straight away, including Awwtomation. Only do it if the token has leaked."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation and choose the account
+
+In Awwtomation, open **ShareASale**, paste the token into **API token** and connect. Awwtomation checks it with Awin and lists the accounts your login belongs to; choose the one this connection is for. Your ShareASale merchant account is now an Awin advertiser account, and your affiliate account is now an Awin publisher account. The connection is then locked to that account.
+
+</Step>
+
+<Step>
+
+### Optional: add a product feed key
+
+Only for publishers who want Awin's standard product feeds. Enhanced feeds need no key. In Awin, open **Toolbox**, then **Create-a-Feed**, choose a language and a feed, go through column selection, and copy the generated link. In Awwtomation, open **More options** and paste the whole link into **Product feed key**. Awwtomation takes the key out of it. This key is separate from your API token.
+
+[Go to this page in ShareASale](https://help.awin.com/developers/docs/downloading-feeds-using-create-a-feed)
+
+<StepScreen console={{"name":"Awin","theme":"light","brand":"#f76300","sidebarDark":false,"nav":[{"label":"API Credentials","icon":"KeyRound"},{"label":"Create-a-Feed","icon":"Package"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"ui.awin.com","sidebarActive":"Create-a-Feed","breadcrumb":"Toolbox / Create-a-Feed","bodyTitle":"Create-a-Feed","elements":[{"kind":"panel","title":"Your feed download link","fields":[{"label":"Download URL","value":"https://productdata.awin.com/datafeed/download/apikey/****...","hint":"Copy the whole link"}],"buttons":[{"label":"Copy","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+</Steps>
+
+## Add ShareASale to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **ShareASale** to open **Connect ShareASale**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="shareasale" />
+
+**Accounts.** The form has no workspace step: you choose the accounts to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with ShareASale and shows the account it reached, and whether the key can make changes or is read-only. **Connect ShareASale** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the accounts to connect
+
+After you sign in, Awwtomation lists the accounts this login can reach under **Select accounts to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each account becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in ShareASale while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the connection Verified with the Awin account's name, and records whether it is a publisher or an advertiser and your role in it. Asking the AI how much commission is pending returns totals by currency.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Awin did not accept this token","cause":"","fix":"ShareASale tokens and secrets do not work here. Open API Credentials in Awin, enter your password, and copy your Awin API token. If it was revoked, a new one is made when you show it."},{"problem":"I have no Awin login","cause":"","fix":"Check your spam folder for Awin's invitation email. Awin says it upgraded publishers it approved who had registered after January 2023, been active since January 2024, or had five or more approved partnerships. Anyone else can register with Awin directly."},{"problem":"My old merchant or affiliate id is refused","cause":"","fix":"Upgraded advertisers received a new Awin id in place of their ShareASale Merchant ID. Use the account you chose when connecting: Awwtomation fills in its id."},{"problem":"A date like 02/10/2025 is refused","cause":"","fix":"ShareASale used month, day, year. Use a form like 2025-02-10. Transactions cover 31 days a call, and reports 400 days."},{"problem":"An old ShareASale action has no tool","cause":"","fix":"Ask the AI what the action became. Some, such as approving affiliates or reading a ledger, have no call in Awin's API, and the answer says so and where to go instead."},{"problem":"Awin allows 20 API calls a minute","cause":"","fix":"The limit is per person and covers everything using your token, including any other tool you connected with it. Wait a minute and try again."},{"problem":"Advertiser tools are refused with 403","cause":"","fix":"Awin offers its advertiser APIs on the Accelerate and Advanced plans. Check your plan with your Awin contact."}]} />
+
+## Related links
+
+- [ShareASale API documentation](https://help.awin.com/docs/comparison-between-shareasale-and-awin-apis)
+- [ShareASale credentials screen](https://ui.awin.com/awin-api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

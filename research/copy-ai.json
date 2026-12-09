@@ -1,0 +1,168 @@
+{
+  "slug": "copy-ai",
+  "credentialSummary": "You paste one value into Awwtomation: a Copy.ai API key, from Configuration, then View API Keys, in your workspace.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Copy.ai workspace with API access. Copy.ai's pricing page lists API access on its Enterprise plan",
+    "At least one workflow built in Copy.ai, because the API runs workflows and cannot create them",
+    "The id of each workflow you want to run: open the workflow, then its API tab. The API cannot list workflows, so your AI will ask you for it",
+    "Enough workflow credits for what you plan to run. Each run spends credits, and the amount depends on the workflow's steps"
+  ],
+  "console": {
+    "name": "Copy.ai",
+    "entryUrl": "https://app.copy.ai/login",
+    "theme": "light",
+    "brand": "#171717",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Inc",
+      "actions": []
+    },
+    "nav": [
+      {
+        "label": "Workflows",
+        "icon": "Workflow"
+      },
+      {
+        "label": "Configuration",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in to Copy.ai and open Configuration",
+      "body": "Sign in at app.copy.ai and click **Configuration** in the left sidebar. A key reaches one workspace, so if you have more than one, open the right one first. You can connect another later with its own key.",
+      "url": "https://app.copy.ai/login",
+      "screen": null
+    },
+    {
+      "title": "Open API Keys and click Create",
+      "body": "Click **View API Keys**, then **Create** at the top right of the page. If you do not see API Keys, your workspace may not have API access: ask your Copy.ai contact.",
+      "url": "https://app.copy.ai/login",
+      "screen": {
+        "url": "app.copy.ai",
+        "sidebarActive": "Configuration",
+        "breadcrumb": "Configuration / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Keys that let other tools run this workspace's workflows.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Create your API Key",
+            "fields": [
+              {
+                "label": "Key Name",
+                "value": "Awwtomation",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "User",
+                "value": "you@example.com",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Expiry Date",
+                "value": "Never",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "This view is a simplified sketch: the labels on your page may differ slightly. Expiry Date offers Never or 12 Months. A key made to expire stops working after that, and you would then make a new one."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key straight away",
+      "body": "Name the key something you will recognise, like Awwtomation, choose a user and an expiry, then click **Create**. Copy the key now and keep it somewhere safe: Copy.ai does not show it again.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it by reading the workspace's webhooks, which spends no credits. New connections start read-only, so your AI can read runs and webhooks but cannot run a workflow or spend credits until an owner or admin allows write actions.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Give your AI a workflow id",
+      "body": "Copy.ai's API cannot list workflows, so tell your AI which one to use. Open the workflow in Copy.ai, click its **API** tab, and copy the link in **API ENDPOINT**. The id is the part at the end, starting with letters like WCFG-. Pasting the whole link works too.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Copy.ai API key",
+      "why": "Copy.ai keys have no scopes. A key can run every workflow in its workspace, read their runs and manage its webhooks."
+    },
+    {
+      "scope": "Read-only connection in Awwtomation",
+      "why": "The limit lives in Awwtomation. On read-only your AI can read runs, input names and webhooks, while running workflows and changing webhooks stay blocked, so no credits are spent."
+    }
+  ],
+  "verify": "Awwtomation marks the Copy.ai connection Verified and labels it Copy.ai workspace, since Copy.ai's API does not report a workspace name. Giving the AI a workflow id and asking for the inputs its earlier runs used returns those names, and a wrong id comes back as not found.",
+  "troubleshooting": [
+    {
+      "problem": "\"Copy.ai did not accept this API key...\"",
+      "cause": "The key was copied incompletely, has expired or was deleted. Copy.ai shows a key only once, so it cannot be copied again.",
+      "fix": "In Copy.ai click **Configuration**, then **View API Keys**, make a new key and paste it into Awwtomation."
+    },
+    {
+      "problem": "\"That is a workflow or run id...\"",
+      "cause": "A workflow id or run id was pasted in place of the key. These start with letters like WCFG- or WRUN-.",
+      "fix": "Paste the key from **View API Keys**. Give workflow ids to your AI in the chat instead."
+    },
+    {
+      "problem": "There is no API Keys option under Configuration",
+      "cause": "Copy.ai's pricing page lists API access on its Enterprise plan, so the workspace may not have it.",
+      "fix": "Ask your Copy.ai contact about API access for the workspace."
+    },
+    {
+      "problem": "The AI says a workflow was not found",
+      "cause": "The id is mistyped or belongs to another workspace. A key only reaches its own workspace.",
+      "fix": "Copy the id again from the workflow's **API** tab, or connect that workspace with its own key."
+    },
+    {
+      "problem": "The AI says the credit limit has been reached",
+      "cause": "Copy.ai answered WORKFLOW_CREDIT_LIMIT_REACHED, so no run was started.",
+      "fix": "Add credits in Copy.ai or wait for your plan's credits to renew. Trying again will not help until then."
+    },
+    {
+      "problem": "The output looks wrong or empty",
+      "cause": "An input name may not match the workflow. Copy.ai's API does not describe a workflow's inputs, so Awwtomation can only compare them with earlier runs.",
+      "fix": "Look at input_check in the AI's result, and at the workflow's inputs in Copy.ai, then run it with the right names. Another run spends credits, so check first."
+    },
+    {
+      "problem": "A run says done is false",
+      "cause": "The workflow is still running. Runs can outlast the wait of up to 45 seconds.",
+      "fix": "Ask the AI to keep waiting, which uses wait_for_workflow_run and spends nothing. Do not start the workflow again, because that would spend credits twice."
+    }
+  ],
+  "apiBaseUrl": "https://api.copy.ai/api",
+  "rateLimits": "Copy.ai does not publish a rate limit for this API. Runs are asynchronous: starting one returns an id, and the output follows when the status reaches COMPLETE. The run tools check every few seconds, and each call stops after a fixed number of requests.",
+  "sources": [
+    "https://support.fullcast.com/apidocs/quick-start-guide",
+    "https://support.fullcast.com/apidocs/start-a-workflow-run-2",
+    "https://support.fullcast.com/apidocs/get-workflow-run-2",
+    "https://support.fullcast.com/apidocs/get-all-workflow-runs-2",
+    "https://support.fullcast.com/apidocs/register-webhook-2",
+    "https://www.copy.ai/prices",
+    "https://www.copy.ai/fullcast-acquires-copy-ai"
+  ]
+}

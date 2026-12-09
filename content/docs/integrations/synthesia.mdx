@@ -1,0 +1,96 @@
+---
+title: "Synthesia"
+description: "Connect Synthesia to make AI avatar videos from a script or template, dub and translate them, and manage your videos and webhooks."
+slug: "synthesia"
+authKind: "credentials"
+category: "AI, Voice & Media"
+providerDocsUrl: "https://developers.synthesia.io/docs/scopes"
+tagline: "Connect Synthesia to make AI avatar videos from a script or template, dub and translate them, and manage your videos and webhooks."
+---
+You paste one value into Awwtomation: a Synthesia API key, made under Developers in Synthesia with the right scopes ticked.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Synthesia account. Making videos through the API needs a Pro plan or above. Dubbing through the Localization API works on every plan
+- Credit in the workspace, if your AI will make real videos or dub them. Free test videos and reading your videos need none
+
+## Get your Synthesia credentials
+
+<Steps>
+
+<Step>
+
+### Open Developers in Synthesia
+
+Sign in to **Synthesia** and select **Developers** in the sidebar, then the **API keys** tab. A key belongs to the workspace you are in, so switch to the right workspace first. To work in another one later, connect it with its own key.
+
+[Go to this page in Synthesia](https://app.synthesia.io/)
+
+</Step>
+
+<Step>
+
+### Make a key for Awwtomation
+
+Select **New API key** and name it **Awwtomation**. Under **Scopes**, tick **Legacy (v2)** for videos, templates, webhooks and uploads, and **Localization (write)** for dubbing. Tick **Interactive Avatars (write)** if you use live avatars. Your plan decides which ones you can tick. Under **Expires**, pick a longer time or **Never**: the default is 30 days, and your connection stops when the key expires. Then select **Create API key**.
+
+[Go to this page in Synthesia](https://app.synthesia.io/)
+
+<StepScreen console={{"name":"Synthesia","theme":"light","brand":"#3E57DA","sidebarDark":false,"nav":[{"label":"Videos","icon":"Video"},{"label":"Avatars","icon":"User"},{"label":"Developers","icon":"Code"}],"topbar":{"search":false,"account":"Acme","actions":[]}}} screen={{"url":"app.synthesia.io","sidebarActive":"Developers","breadcrumb":"Developers / API keys","bodyTitle":"New API key","bodySubtitle":"Choose what this key can reach, and when it expires.","elements":[{"kind":"panel","title":"New API key","fields":[{"label":"Name","value":"Awwtomation","placeholder":null,"mono":false},{"label":"Scopes","value":"Legacy (v2), Localization (write)","placeholder":null,"mono":false},{"label":"Expires","value":"Never","placeholder":null,"mono":false}],"buttons":[{"label":"Create API key","primary":true,"mark":true}]},{"kind":"note","text":"This view is a simplified sketch: the labels on your page may differ slightly."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key right away
+
+Copy the key as soon as it appears. Synthesia only shows it in full once. If you lose it, delete it and make a new one.
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+In Awwtomation, paste the key into **API key** and connect. Awwtomation tries your videos, your dubbing languages and your credit balance with free reads, and tells you if a scope is missing. New connections start read-only, so your AI can look at your videos and templates but cannot make anything or spend credit until an owner or admin allows write actions.
+
+</Step>
+
+</Steps>
+
+## Add Synthesia to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Synthesia** to open **Connect Synthesia**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="synthesia" />
+
+**Check and connect.** As you paste, the form checks the credential with Synthesia and shows the account it reached, and whether the key can make changes or is read-only. **Connect Synthesia** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Synthesia while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Synthesia connection Verified and notes any scope the key is missing. Asking the AI how many credits you have left, then to list your videos, returns real results at no cost.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Synthesia did not accept this API key...\"","cause":"The key was copied incompletely, or it has been disabled or deleted. Synthesia also disables a key when the person who made it leaves the workspace.","fix":"Open Developers, then API keys, in Synthesia and make a new key. It is only shown in full once."},{"problem":"\"This Synthesia API key has expired...\"","cause":"Keys expire on the date chosen when they were made. The default is 30 days.","fix":"Make a new key with a longer time or Never, and connect it in Awwtomation."},{"problem":"\"This key cannot reach videos or dubbing...\"","cause":"The key has neither the Legacy (v2) nor the Localization scope, or your plan does not allow them.","fix":"Under Developers, then API keys, choose Edit key on this key and tick the scopes. Legacy (v2) needs a Pro plan or above. You do not need a new key for this."},{"problem":"Videos answer 403, but dubbing works","cause":"The key has a Localization scope but not Legacy (v2). The two are separate: neither covers the other.","fix":"Tick Legacy (v2) under Edit key. Asking the AI to check the key's access shows which parts it can reach."},{"problem":"The AI says it cannot make a video","cause":"The connection is read-only, which is how every new connection starts. Making a video can spend credit, so it counts as a write.","fix":"Have an owner or admin allow write actions on the connection in Awwtomation."},{"problem":"The video has a watermark","cause":"Awwtomation's video tools make a free test unless told otherwise. Tests carry a watermark and are limited to 30 a day.","fix":"Once you are happy with it, ask the AI to make the final version without test mode. That one spends credit."},{"problem":"A video stays in progress for a long time","cause":"Rendering takes a few minutes, and a finished video stays in progress while it passes moderation review.","fix":"Ask the AI to check on it again. It keeps the same video, so nothing is started twice."},{"problem":"A download link no longer opens","cause":"Synthesia's download links are time-limited.","fix":"Ask the AI to get the video again. A fresh read gives a new link."}]} />
+
+## Related links
+
+- [Synthesia API documentation](https://developers.synthesia.io/docs/scopes)
+- [Synthesia credentials screen](https://app.synthesia.io/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

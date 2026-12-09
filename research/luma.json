@@ -1,0 +1,174 @@
+{
+  "slug": "luma",
+  "credentialSummary": "Nothing has to be typed into Awwtomation. You click Authorize with Luma, sign in to Luma and approve Awwtomation. There is no developer app or callback URL to set up, and any Luma account works. Under More options you can use an API key instead, from a calendar on Luma Plus, for webhooks, cancelling events and organization tools.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Luma account that manages the events or calendars you want to work with",
+    "Pop-up blockers must allow the Luma sign-in window to open",
+    "Only for the API key route: Luma Plus on the calendar",
+    "Only if the AI should change anything: an owner or admin in Awwtomation to allow write actions"
+  ],
+  "console": {
+    "brand": "#131517",
+    "entryUrl": "https://luma.com/calendar/manage/api-keys",
+    "name": "Luma",
+    "nav": [
+      { "icon": "Calendar", "label": "Events" },
+      { "icon": "Users", "label": "People" },
+      { "icon": "Settings", "label": "Settings" }
+    ],
+    "sidebarDark": false,
+    "theme": "light",
+    "topbar": {
+      "account": "you@example.com",
+      "actions": ["Help"],
+      "search": false
+    }
+  },
+  "steps": [
+    {
+      "body": "Open the **Luma** connector in Awwtomation and click **Authorize with Luma**. There are no fields to fill in: no API key, no developer app and nothing to register.",
+      "screen": null,
+      "title": "Start the connection from Awwtomation",
+      "url": null
+    },
+    {
+      "body": "The window opens on **luma.com**. Sign in with the account that manages your events if you are not signed in already, then click **Authorize**. Luma may show an **Unverified App** notice with Awwtomation's address, because it has not reviewed the app. Your AI will see what this account can see in Luma, and changes are made as this account.",
+      "screen": {
+        "bodySubtitle": "Once authorized, Awwtomation will be able to view and manage your events, calendars, and guest lists on your behalf.",
+        "bodyTitle": "Awwtomation is requesting access",
+        "breadcrumb": null,
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Unverified App. This app (app.awwtomation.com) is not verified by Luma. Only authorize apps you trust."
+          },
+          {
+            "kind": "panel",
+            "title": "Approve",
+            "fields": [],
+            "buttons": [
+              { "label": "Authorize", "mark": true, "primary": true },
+              { "label": "Cancel", "mark": false, "primary": false }
+            ],
+            "checks": []
+          }
+        ],
+        "sidebarActive": null,
+        "url": "luma.com/oauth/consent"
+      },
+      "title": "Sign in to Luma and approve",
+      "url": null
+    },
+    {
+      "body": "Optional, and only if you need webhooks, cancelling events or organization tools. It needs **Luma Plus** on the calendar. Open **luma.com/calendar/manage/api-keys**, choose the calendar, generate an API key and copy it. Back in Awwtomation, open **More options**, paste it into **API key** and connect. A key replaces signing in, and each key reaches only the calendar it was made on.",
+      "screen": {
+        "bodySubtitle": "Your API Keys give you API access to events that are managed by the calendar. Luma Plus is required to use the API.",
+        "bodyTitle": "Manage API Keys",
+        "breadcrumb": "Calendar / Settings / Developer",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API key",
+            "fields": [
+              { "label": "API key", "mono": true, "placeholder": null, "value": "4b71...c0d2" }
+            ],
+            "buttons": [
+              { "label": "Generate", "mark": true, "primary": true }
+            ],
+            "checks": []
+          },
+          {
+            "kind": "note",
+            "text": "This key grants full access to the calendar, so treat it like a password."
+          }
+        ],
+        "sidebarActive": "Settings",
+        "url": "luma.com/calendar/manage/api-keys"
+      },
+      "title": "Use an API key instead, if you need one",
+      "url": "https://luma.com/calendar/manage/api-keys"
+    },
+    {
+      "body": "The Luma card in Awwtomation reads **Connected**. New connections start read-only, so anything that changes Luma or contacts your guests waits until an owner or admin allows write actions in Awwtomation.",
+      "screen": {
+        "bodyTitle": "Luma",
+        "breadcrumb": "Connectors / Luma",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Connection",
+            "rows": [
+              ["Status", "Connected"],
+              ["Account", "you@example.com"],
+              ["Access", "Read only"]
+            ]
+          }
+        ],
+        "sidebarActive": null,
+        "url": "app.awwtomation.com"
+      },
+      "title": "Check it is connected",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "No scopes to choose",
+      "why": "Luma's sign-in asks for no scopes. Luma's approval page says the app can view and manage your events, calendars and guest lists on your behalf. Use Awwtomation's read-only setting to limit it."
+    },
+    {
+      "scope": "API key",
+      "why": "A key has no permission settings: it grants full access to its calendar. An organization key reaches every calendar in the organization."
+    }
+  ],
+  "verify": "The Luma card in Awwtomation shows Connected. Asking the AI for the connection profile (`luma_connection_profile`) shows how it is connected and what it can reach, and asking for your upcoming events returns them rather than an authorization error.",
+  "troubleshooting": [
+    {
+      "problem": "The sign-in window never opens",
+      "cause": "A pop-up blocker is stopping the Luma window.",
+      "fix": "Allow pop-ups for Awwtomation in your browser and click Authorize with Luma again."
+    },
+    {
+      "problem": "Luma shows Page Not Found instead of the approval page",
+      "cause": "Luma has to read Awwtomation's sign-in details from its address, and could not reach them. This happens on a private or local Awwtomation address.",
+      "fix": "Connect from your public Awwtomation address, or use an API key under More options."
+    },
+    {
+      "problem": "\"Your Luma sign-in has ended\"",
+      "cause": "The sign-in expired, or Awwtomation's access was removed in Luma.",
+      "fix": "Reconnect Luma in Awwtomation. It takes one click and a sign-in."
+    },
+    {
+      "problem": "\"Luma did not accept this API key\"",
+      "cause": "The key was copied in part, or it was deleted or replaced.",
+      "fix": "Copy it again from your calendar's Developer settings in Luma, or generate a new one."
+    },
+    {
+      "problem": "\"Luma refused this API key\"",
+      "cause": "API keys need Luma Plus on the calendar.",
+      "fix": "Upgrade the calendar in Luma, or connect by signing in, which needs no plan."
+    },
+    {
+      "problem": "The AI says a tool needs an API key connection",
+      "cause": "Webhooks, cancelling events and organization tools are only on Luma's API.",
+      "fix": "Reconnect Luma with an API key from a calendar on Luma Plus, under More options."
+    },
+    {
+      "problem": "Luma answers 429",
+      "cause": "Luma allows 200 requests a minute per calendar, and 500 for an organization key. Going over blocks the key for one minute.",
+      "fix": "Wait a minute, then try again with a narrower request."
+    }
+  ],
+  "apiBaseUrl": "https://mcp.luma.com",
+  "sources": [
+    "https://help.luma.com/p/mcp",
+    "https://api.luma.com/.well-known/oauth-authorization-server",
+    "https://mcp.luma.com/.well-known/oauth-protected-resource",
+    "https://docs.luma.com/reference/getting-started-with-your-api",
+    "https://docs.luma.com/reference/rate-limits",
+    "https://public-api.luma.com/openapi.json"
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "slug": "workable",
+  "credentialSummary": "Nothing has to be typed into Awwtomation. You click Connect Workable, sign in to Workable and approve Awwtomation, then choose which Workable account to connect if your login has several. Awwtomation is already registered with Workable, so there is no developer app, callback URL or subdomain to deal with. If you prefer a token, an access token an Admin makes under Settings, Integrations, Apps can be pasted under More options instead.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Workable account. Your role decides what a sign-in can reach",
+    "Employees, time off, time tracking, reviews and surveys need Workable's HR product on the account. Requisitions need its Hiring Plan feature",
+    "An access token, if you use one, can only be made by a Workable Admin",
+    "Pop-up blockers must allow the Workable sign-in window to open",
+    "Only if the AI should move candidates or change anything: an owner or admin in Awwtomation to allow write actions"
+  ],
+  "console": {
+    "brand": "#00544C",
+    "entryUrl": "https://www.workable.com/backend/account/integrations",
+    "name": "Workable",
+    "nav": [
+      { "icon": "Briefcase", "label": "Jobs" },
+      { "icon": "Users", "label": "Candidates" },
+      { "icon": "Settings", "label": "Settings" }
+    ],
+    "sidebarDark": false,
+    "theme": "light",
+    "topbar": {
+      "account": "you@example.com",
+      "actions": ["Help"],
+      "search": false
+    }
+  },
+  "steps": [
+    {
+      "title": "Start the connection from Awwtomation",
+      "body": "Open the **Workable** connector in Awwtomation and click **Connect Workable**. There is nothing you have to fill in: no token, no subdomain and no developer app. To have comments and stage moves show under your name, open **More options** first and add **Your Workable email**.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Sign in to Workable in the pop-up",
+      "body": "The sign-in window opens on **workable.com**. Sign in with the Workable login the AI should work as. What it can reach follows that login's role in Workable.",
+      "url": null,
+      "screen": {
+        "url": "workable.com/oauth_signin",
+        "sidebarActive": null,
+        "breadcrumb": null,
+        "bodyTitle": "Sign in to Workable",
+        "bodySubtitle": null,
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Sign in",
+            "fields": [
+              { "label": "Email", "mono": false, "placeholder": "you@example.com", "value": "you@example.com" },
+              { "label": "Password", "mono": false, "placeholder": null, "value": "••••••••" }
+            ],
+            "buttons": [{ "label": "Sign in", "primary": true, "mark": true }],
+            "checks": []
+          },
+          { "kind": "note", "text": "Awwtomation never sees your Workable password. Workable hands back a token once you approve." }
+        ]
+      }
+    },
+    {
+      "title": "Approve Awwtomation",
+      "body": "Workable lists the permissions Awwtomation is asking for, across recruiting and HR. Approve them. They set the most a connection could ever do: your role in Workable still decides what it can reach, and Awwtomation starts every connection read-only.",
+      "url": null,
+      "screen": {
+        "url": "workable.com/oauth/authorize",
+        "sidebarActive": null,
+        "breadcrumb": null,
+        "bodyTitle": "Grant access to Awwtomation",
+        "bodySubtitle": "Awwtomation is asking to use your Workable account.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Awwtomation will be able to",
+            "checks": [
+              { "checked": true, "label": "Read and change candidates", "hint": "r_candidates, w_candidates" },
+              { "checked": true, "label": "Read jobs", "hint": "r_jobs" },
+              { "checked": true, "label": "Read and change employees", "hint": "r_employees, w_employees" }
+            ],
+            "fields": [],
+            "buttons": [{ "label": "Authorize", "primary": true, "mark": true }]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Choose the Workable account in Awwtomation",
+      "body": "Back in Awwtomation, pick the Workable account this connection is for. With one account it is chosen for you. The connection is locked to it, and every request goes to that account. To work with another account, connect it as a second connection.",
+      "url": null,
+      "screen": {
+        "url": "app.awwtomation.com/connectors/workable",
+        "sidebarActive": null,
+        "breadcrumb": "Connectors / Workable",
+        "bodyTitle": "Choose an account",
+        "bodySubtitle": "Your Workable login reaches these accounts.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Accounts",
+            "checks": [
+              { "checked": true, "label": "Sterling Cooper", "hint": "sterling-cooper.workable.com" },
+              { "checked": false, "label": "Cooper Studio", "hint": "cooper-studio.workable.com" }
+            ],
+            "fields": [],
+            "buttons": [{ "label": "Connect", "primary": true, "mark": true }]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Or paste an access token instead",
+      "body": "Prefer a token? A Workable **Admin** clicks the profile icon at the top right, opens **Settings**, then **Integrations**, then **Apps**. In **API Access Tokens**, click **Generate API token**, name it, choose an expiry (30 days, 90 days, 6 months, 1 year or 2 years), and tick what the AI may do. **r_jobs** is required, because Awwtomation uses it to find your account. Copy the token: Workable shows it only once. In Awwtomation open **More options**, paste it into **Access token** and connect. A token's scopes cannot be changed later, and it allows 10 requests every 10 seconds.",
+      "url": "https://www.workable.com/backend/account/integrations",
+      "screen": {
+        "url": "www.workable.com/backend/account/integrations",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Integrations / Apps",
+        "bodyTitle": "API Access Tokens",
+        "bodySubtitle": "Only Admins can make or revoke tokens.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [{ "label": "Generate API token", "primary": true, "mark": true, "icon": "Plus" }]
+          },
+          {
+            "kind": "panel",
+            "title": "Generate API token",
+            "fields": [
+              { "label": "Token name", "mono": false, "placeholder": null, "value": "Awwtomation" },
+              { "label": "Expires", "mono": false, "placeholder": null, "value": "1 year" }
+            ],
+            "checks": [
+              { "checked": true, "label": "r_jobs", "hint": "Required: lets Awwtomation find your account" },
+              { "checked": true, "label": "r_candidates", "hint": "Read candidates" },
+              { "checked": false, "label": "w_candidates", "hint": "Move, comment on and change candidates" },
+              { "checked": false, "label": "r_employees", "hint": "Confidential employee data: only if needed" }
+            ],
+            "buttons": [{ "label": "Generate", "primary": true }]
+          },
+          { "kind": "note", "text": "Copy the token now. Workable shows it only once." }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Signing in",
+      "why": "Awwtomation asks for the same permissions as Workable's own MCP server. They are a ceiling: a sign-in acts as you, with your role in Workable. New connections start read-only in Awwtomation, and an owner or admin decides whether write actions are allowed."
+    },
+    {
+      "scope": "r_jobs (access token)",
+      "why": "Required on a token. Awwtomation uses it to find your account and to read jobs, stages and members."
+    },
+    {
+      "scope": "r_candidates, w_candidates, w_comments (access token)",
+      "why": "Read candidates. Move, disqualify, rate and change them. Comment on them with w_comments alone if that is all the AI should change."
+    },
+    {
+      "scope": "r_employees, w_employees (access token)",
+      "why": "Confidential employee data. Tick these only if the AI needs them. Awwtomation masks bank and national id numbers in every answer."
+    },
+    {
+      "scope": "r_offers, w_offers",
+      "why": "Workable lets only sign-ins read, approve or reject offers. An access token cannot reach them."
+    }
+  ],
+  "verify": "The Workable card in Awwtomation shows Connected with the company name. Asking the AI for the connection profile (`workable_connection_profile`) names the account and whose name changes will show under, and asking how a job is going (`workable_job_pipeline`) returns stage counts rather than an authorization error.",
+  "troubleshooting": [
+    {
+      "problem": "The sign-in window never opens",
+      "cause": "A pop-up blocker is stopping the Workable sign-in window.",
+      "fix": "Allow pop-ups for Awwtomation in your browser and click Connect Workable again."
+    },
+    {
+      "problem": "\"Workable did not accept this sign-in\"",
+      "cause": "The sign-in could not be used on your account.",
+      "fix": "Connect Workable again. If it keeps failing, have an Admin make an access token and paste it under More options."
+    },
+    {
+      "problem": "\"Workable did not accept this token\"",
+      "cause": "The token was copied in part, was revoked, or has reached the expiry date chosen when it was made.",
+      "fix": "An Admin makes a new one under Settings, Integrations, Apps, Generate API token, and you paste it again."
+    },
+    {
+      "problem": "\"This token cannot read your account because the r_jobs scope is not ticked\"",
+      "cause": "Awwtomation finds your account with r_jobs, and a token's scopes cannot be changed afterwards.",
+      "fix": "Make a new token with r_jobs ticked, along with the other scopes you want."
+    },
+    {
+      "problem": "The AI says Workable records who did this, and asks for a member",
+      "cause": "Comments, stage moves and ratings carry a member's name, and Awwtomation could not tell which member you are because the account has several Admins.",
+      "fix": "Reconnect with Your Workable email under More options, or tell the AI whose name to use."
+    },
+    {
+      "problem": "HR or requisition tools answer not found or not available",
+      "cause": "The account does not have Workable's HR product or Hiring Plan feature, or your role cannot reach them.",
+      "fix": "Check with your Workable Admin. Recruiting tools keep working either way."
+    },
+    {
+      "problem": "\"Workable allows 10 requests per 10 seconds on an access token\"",
+      "cause": "An access token has a lower request limit, shared by everything using that token.",
+      "fix": "Wait ten seconds and ask again, or connect by signing in instead."
+    }
+  ],
+  "apiBaseUrl": "https://{subdomain}.workable.com/spi/v3",
+  "sources": [
+    "https://workable.readme.io/llms.txt",
+    "https://workable.readme.io/reference/generate-an-access-token",
+    "https://workable.readme.io/reference/rate-limits",
+    "https://workable.readme.io/page/oauth",
+    "https://workable.readme.io/reference/workable-mcp-server",
+    "https://workable.readme.io/reference/webhook-subscriptions-candidates-employees",
+    "https://help.workable.com/hc/en-us/articles/115015785428",
+    "https://mcp.workable.com/.well-known/oauth-authorization-server"
+  ]
+}

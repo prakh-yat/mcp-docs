@@ -1,0 +1,359 @@
+{
+  "slug": "jira",
+  "credentialSummary": "You enter three values into Awwtomation: your Jira Cloud site (yourcompany.atlassian.net), the email you sign in to Atlassian with, and an Atlassian API token, either a classic one or one with scopes.",
+  "difficulty": "easy",
+  "timeEstimate": "4 min",
+  "prerequisites": [
+    "A Jira Cloud site on atlassian.net. Jira Server and Jira Data Center are not supported",
+    "An Atlassian account that can open Jira on that site. The MCP works as this account and sees only what it can see",
+    "Access to the inbox of your Atlassian email: if you sign in with a password or a third-party login, Atlassian emails a one-time code before it lets you create a token",
+    "Permission to create API tokens. An organization admin can block them for managed accounts through an authentication policy"
+  ],
+  "console": {
+    "name": "Atlassian account",
+    "entryUrl": "https://id.atlassian.com/manage-profile/security/api-tokens",
+    "theme": "light",
+    "brand": "#0C66E4",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Dana Reyes",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Profile and visibility",
+        "icon": "User"
+      },
+      {
+        "label": "Email",
+        "icon": "Mail"
+      },
+      {
+        "label": "Security",
+        "icon": "Shield"
+      },
+      {
+        "label": "Account preferences",
+        "icon": "Settings"
+      },
+      {
+        "label": "Connected apps",
+        "icon": "Plug"
+      },
+      {
+        "label": "Products",
+        "icon": "LayoutGrid"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Copy your Jira site address",
+      "body": "Open Jira in your browser and copy the host from the address bar, for example `yourcompany.atlassian.net`. The name on its own (`yourcompany`) is enough for Awwtomation. Older sites that still answer on `yourcompany.jira.com` work too.",
+      "url": "https://YOUR-SITE.atlassian.net",
+      "screen": null
+    },
+    {
+      "title": "Open API tokens in your Atlassian account",
+      "body": "Go to `id.atlassian.com`, open **Security** and click **Create and manage API tokens**, or use the direct link. If Atlassian asks you to verify your identity, enter the one-time code it emails you.",
+      "url": "https://id.atlassian.com/manage-profile/security/api-tokens",
+      "screen": {
+        "url": "id.atlassian.com/manage-profile/security/api-tokens",
+        "sidebarActive": "Security",
+        "breadcrumb": "Atlassian account / Security / API tokens",
+        "bodyTitle": "API tokens",
+        "bodySubtitle": "A script or other process can use an API token to perform basic authentication with Jira Cloud applications.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create API token",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Create API token with scopes",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Created",
+              "Expires",
+              ""
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Release script",
+                  "sub": "Scopes: read:jira-work"
+                },
+                "Mar 4, 2026",
+                "Mar 4, 2027",
+                {
+                  "pill": "Revoke",
+                  "tone": "danger"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Create API token makes a classic token that can do whatever your account can. Create API token with scopes limits it to the scopes you pick."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a classic API token",
+      "body": "Click **Create API token**. Name it `Awwtomation`, choose an expiry date between 1 and 365 days from today, and click **Create**. When the token expires, the connection stops working until you paste a new one.",
+      "url": "https://id.atlassian.com/manage-profile/security/api-tokens",
+      "screen": {
+        "url": "id.atlassian.com/manage-profile/security/api-tokens",
+        "sidebarActive": "Security",
+        "breadcrumb": "Atlassian account / Security / API tokens",
+        "bodyTitle": "API tokens",
+        "bodySubtitle": "A script or other process can use an API token to perform basic authentication with Jira Cloud applications.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create an API token",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "mono": false
+              },
+              {
+                "label": "Expiration date",
+                "value": "Oct 19, 2027",
+                "hint": "1 to 365 days from today",
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "A classic token works directly against your site and reaches everything your Jira account can, so every Awwtomation Jira tool can run."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "Click **Copy to clipboard** in the dialog. Tokens created now start with `ATATT`. Atlassian does not show the token again, so paste it somewhere safe or straight into Awwtomation.",
+      "url": "https://id.atlassian.com/manage-profile/security/api-tokens",
+      "screen": {
+        "url": "id.atlassian.com/manage-profile/security/api-tokens",
+        "sidebarActive": "Security",
+        "breadcrumb": "Atlassian account / Security / API tokens",
+        "bodyTitle": "API tokens",
+        "bodySubtitle": "A script or other process can use an API token to perform basic authentication with Jira Cloud applications.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Your new API token",
+            "fields": [
+              {
+                "label": "API token",
+                "value": "ATATT3xFfGF0****************************9C1A",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy to clipboard",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Done",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Lost it? Revoke the token on this page and create a new one."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Or create a token with scopes",
+      "body": "To limit what the MCP can do, click **Create API token with scopes** instead. Name it and set its expiry, choose **Jira** as the app, then tick the scopes the tools need: `read:jira-work` and `read:jira-user` for reading, `write:jira-work` to create and change issues, the Jira Software scopes such as `read:board-scope:jira-software` and `read:sprint:jira-software` for boards and sprints, and `read:servicedesk-request` for service desks. Click **Create** and copy the token. Awwtomation detects a scoped token when you connect and sends it through Atlassian's API gateway, which is the only place Atlassian accepts it.",
+      "url": "https://id.atlassian.com/manage-profile/security/api-tokens",
+      "screen": {
+        "url": "id.atlassian.com/manage-profile/security/api-tokens",
+        "sidebarActive": "Security",
+        "breadcrumb": "Atlassian account / Security / API tokens",
+        "bodyTitle": "API tokens",
+        "bodySubtitle": "A script or other process can use an API token to perform basic authentication with Jira Cloud applications.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create API token with scopes",
+            "fields": [
+              {
+                "label": "App",
+                "value": "Jira",
+                "mono": false
+              }
+            ],
+            "checks": [
+              {
+                "label": "read:jira-work",
+                "checked": true,
+                "hint": "Issues, projects, JQL search, comments and worklogs"
+              },
+              {
+                "label": "read:jira-user",
+                "checked": true,
+                "hint": "Users, assignees and your own profile"
+              },
+              {
+                "label": "write:jira-work",
+                "checked": true,
+                "hint": "Create and edit issues, comments, worklogs, transitions"
+              },
+              {
+                "label": "read:sprint:jira-software",
+                "checked": true,
+                "hint": "Sprints and their issues"
+              },
+              {
+                "label": "read:servicedesk-request",
+                "checked": false,
+                "hint": "Service desks, queues and requests"
+              },
+              {
+                "label": "manage:jira-project",
+                "checked": false,
+                "hint": "Versions, components and project settings"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Back",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "A scoped token answers 401 for any tool outside its scopes. Tick the scopes for every kind of work you want the AI to do."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Enter the three values in Awwtomation",
+      "body": "In Awwtomation, fill in **Jira site** with your site address, **Atlassian email** with the email you sign in to Atlassian with, and **API token** with the token you copied. Connect, and Awwtomation checks the token against your site (and Atlassian's API gateway for a scoped token) straight away.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Classic API token",
+      "why": "Created with Create API token. It can do whatever your Jira account can, works directly against your site, and lets every tool run, including Jira administration if your account is an admin."
+    },
+    {
+      "scope": "API token with scopes",
+      "why": "Created with Create API token with scopes. Only accepted through Atlassian's API gateway, which Awwtomation finds automatically, and any tool outside its scopes answers 401."
+    },
+    {
+      "scope": "read:jira-work",
+      "why": "Issues, JQL search, projects, fields, comments and worklogs. Without it almost every read fails."
+    },
+    {
+      "scope": "read:jira-user",
+      "why": "User search, assignable users and your own profile. Without it Awwtomation still connects but cannot show who it acts as, and user lookups fail."
+    },
+    {
+      "scope": "write:jira-work",
+      "why": "Creating and editing issues, transitions, assignments, comments, worklogs, links and attachments."
+    },
+    {
+      "scope": "Jira Software scopes (read:board-scope:jira-software, read:sprint:jira-software, write:sprint:jira-software)",
+      "why": "Boards, backlogs and sprints (the agile_ tools and sprint_summary). Creating a sprint or moving issues into one needs write:sprint:jira-software. Jira Software endpoints only offer these granular scopes."
+    },
+    {
+      "scope": "read:servicedesk-request / write:servicedesk-request",
+      "why": "Jira Service Management desks, queues and customer requests (the servicedesk_ tools)."
+    },
+    {
+      "scope": "manage:jira-project / manage:jira-configuration",
+      "why": "manage:jira-project creates project-level objects such as versions and components; manage:jira-configuration covers Jira administration such as custom fields and the audit log. Leave them off unless the AI should change how Jira is set up."
+    }
+  ],
+  "verify": "Awwtomation marks the Jira connection Verified, labelled with your site (yourcompany.atlassian.net) and a note saying which Atlassian user it acts as. For a scoped token it also notes that Jira only allows what the scopes cover. Asking the AI for your open issues returns real issue keys such as PAY-142.",
+  "troubleshooting": [
+    {
+      "problem": "\"Jira rejected that email and API token for yourcompany.atlassian.net.\"",
+      "cause": "The email is not the one the Atlassian account signs in with, the token was copied incompletely or has expired, or the account cannot open Jira on that site.",
+      "fix": "Check the email under **Email** in your Atlassian account, create a fresh token and paste it in one piece, and confirm you can open Jira on that site in your browser."
+    },
+    {
+      "problem": "\"There is no Jira Cloud site at yourcompany.atlassian.net.\"",
+      "cause": "The site name is mistyped or belongs to a different Atlassian organization.",
+      "fix": "Copy the host from your browser's address bar while Jira is open and paste it into **Jira site**."
+    },
+    {
+      "problem": "\"yourcompany.atlassian.net is an Atlassian site, but Jira did not answer there.\"",
+      "cause": "The site exists but has no Jira product on it, for example a Confluence-only site.",
+      "fix": "Use the site where your Jira projects live. Its address is in the browser when you open a Jira board or issue."
+    },
+    {
+      "problem": "The site address is refused as \"not a Jira Cloud site\"",
+      "cause": "The address is a Jira Server or Data Center host, or anything other than an atlassian.net (or older jira.com) site.",
+      "fix": "This connector works with Jira Cloud only. Enter your site's atlassian.net address."
+    },
+    {
+      "problem": "Some tools answer 401 while others work",
+      "cause": "The connection uses a token with scopes, and those tools need a scope it was not given.",
+      "fix": "Create a new token with the missing scopes (or a classic token) and reconnect Jira with it."
+    },
+    {
+      "problem": "403 on a project, board or admin tool",
+      "cause": "Your Atlassian account lacks the Jira permission that operation needs, such as Browse projects, Administer projects or Jira administrator.",
+      "fix": "Ask a Jira admin to grant the permission, or connect with the account of someone who has it. jira_describe_tool shows the permission a tool needs."
+    },
+    {
+      "problem": "There is no way to create an API token, or a working token suddenly stops",
+      "cause": "Your organization admin blocks API tokens for managed accounts through an authentication policy, or the token reached its expiry date (one year at most).",
+      "fix": "Ask your Atlassian organization admin to allow API tokens for your account, or create a new token and reconnect."
+    }
+  ],
+  "apiBaseUrl": "https://YOUR-SITE.atlassian.net/rest/api/3",
+  "rateLimits": "API token traffic is governed by Jira Cloud's burst limits, per site and per endpoint: by default 100 requests a second for GET and POST and 50 for PUT and DELETE, plus per-issue write limits of 20 writes per 2 seconds and 100 per 30 seconds. The hourly points quota for apps does not apply. Throttled requests get 429 with Retry-After and a RateLimit-Reason header.",
+  "sources": [
+    "https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/",
+    "https://developer.atlassian.com/cloud/jira/platform/rate-limiting/",
+    "https://www.atlassian.com/software/guard/guide/api-token-controls",
+    "https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps/"
+  ]
+}

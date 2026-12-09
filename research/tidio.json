@@ -1,0 +1,139 @@
+{
+  "slug": "tidio",
+  "credentialSummary": "You paste a Client ID and a Client Secret from your Tidio panel. The same pair works for live records and for analytics, and Awwtomation finds your project from them.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Tidio project on the Plus or Premium plan, which is what Tidio's API needs. On a paid Lyro plan alone, only product uploads for Lyro work.",
+    "To be an owner or admin of the project. Only they can open the page that makes the keys."
+  ],
+  "console": {
+    "name": "Tidio panel",
+    "entryUrl": "https://www.tidio.com/panel/settings/developer",
+    "theme": "light",
+    "brand": "#0566FF",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Store",
+      "actions": ["Help"]
+    },
+    "nav": [
+      { "label": "Contact Properties", "icon": "Users", "section": "General" },
+      { "label": "Project data", "icon": "Code", "section": "Developer" },
+      { "label": "OpenAPI", "icon": "Key", "section": "Developer" },
+      { "label": "Webhooks", "icon": "Webhook", "section": "Developer" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the OpenAPI page",
+      "body": "Sign in to the Tidio panel. Open **Settings**, then **Developer**, then **OpenAPI**. You need to be an owner or admin of the project to see it.",
+      "url": "https://www.tidio.com/panel/settings/developer",
+      "screen": {
+        "url": "tidio.com/panel/settings/developer",
+        "sidebarActive": "OpenAPI",
+        "breadcrumb": "Settings / Developer / OpenAPI",
+        "bodyTitle": "Tidio OpenAPI",
+        "bodySubtitle": "Generate the keys below to authorize requests. You can generate up to 5 API key pairs.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              { "label": "Generate OpenAPI key", "primary": true, "mark": true }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": ["Client ID", "Date created"],
+            "rows": [
+              ["ci_1e76275f56dd42ca...", "03/20/2026"]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Generate a key pair and copy both values",
+      "body": "Select **Generate OpenAPI key**. Tidio shows a **Client ID**, starting `ci_`, and a **Client Secret**, starting `cs_`. Copy both now: the Client Secret is only shown once. A new pair just for Awwtomation is the safest choice, because you can delete it on its own.",
+      "url": "https://www.tidio.com/panel/settings/developer",
+      "screen": {
+        "url": "tidio.com/panel/settings/developer",
+        "sidebarActive": "OpenAPI",
+        "breadcrumb": "Settings / Developer / OpenAPI",
+        "bodyTitle": "Tidio OpenAPI",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "OpenAPI Key",
+            "fields": [
+              { "label": "Client ID", "value": "ci_f7f0b40bc395...", "placeholder": null, "mono": true },
+              { "label": "Client Secret", "value": "cs_829b02e7a1d4...", "placeholder": null, "mono": true }
+            ],
+            "buttons": [
+              { "label": "Ok, got it!", "primary": true, "mark": true }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Make a note of your Client Secret because it is only displayed once."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste them into Awwtomation",
+      "body": "Open **Tidio** in Awwtomation, paste the **Client ID** and the **Client Secret**, and connect. Awwtomation checks the pair with Tidio and names the connection after your project. There is nothing else to fill in. New connections start read-only, and an owner or admin can allow writes."
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "No scopes",
+      "why": "A Tidio key pair has no scopes or read-only setting: it reaches everything in the project, including contacts and tickets. To limit what the AI can do, leave the connection read-only in Awwtomation, which is how new connections start."
+    }
+  ],
+  "verify": "Awwtomation shows Tidio as Verified, named with your project id. Ask for an overview: tidio_project_overview answers with your team, departments, ticket tags, custom fields and contact properties.",
+  "troubleshooting": [
+    {
+      "problem": "\"Tidio did not accept these keys\"",
+      "cause": "A value was copied incompletely, or the pair was deleted in Tidio. The Client Secret cannot be shown again.",
+      "fix": "Generate a new pair under Settings, Developer, OpenAPI, and paste both values."
+    },
+    {
+      "problem": "Awwtomation says only the Lyro product tools can work",
+      "cause": "The keys are real, but Tidio says this project's plan does not include its full API.",
+      "fix": "Move the project to the Plus or Premium plan, then reconnect. Product uploads for Lyro work on a paid Lyro plan."
+    },
+    {
+      "problem": "A tool says there have been too many requests",
+      "cause": "Tidio limits each project per minute: 60 requests on Plus and 120 on Premium.",
+      "fix": "Wait a minute and ask again. Asking for fewer pages at once helps."
+    },
+    {
+      "problem": "Analytics come back empty for today or yesterday",
+      "cause": "Tidio loads analytics once a day. Yesterday's data arrives at about 10:00 UTC, and today's is never complete.",
+      "fix": "Ask about a range that ends earlier. Live tools such as tidio_list_tickets show what is happening now."
+    },
+    {
+      "problem": "An analytics question times out",
+      "cause": "Tidio gives each query 25 seconds, and some of its tables are large.",
+      "fix": "Ask about a shorter date range or fewer columns."
+    },
+    {
+      "problem": "The AI cannot answer a live chat",
+      "cause": "Tidio's API has no way to send an operator's live chat reply. It can read those conversations and reply to tickets.",
+      "fix": "Answer live chats in Tidio, or use tickets for replies the AI should send."
+    }
+  ],
+  "apiBaseUrl": "Live records: https://api.tidio.com. Analytics: https://taa.data.tidio.com. Awwtomation picks the right one for each tool.",
+  "rateLimits": "Live records, per project: 60 requests a minute on Plus, 120 on Premium, and 10 on plans with product uploads only. Over a limit Tidio answers HTTP 429. Analytics: 50 requests a second shared by all its users, and 25 seconds per query.",
+  "sources": [
+    "https://developers.tidio.com/docs/openapi-enable",
+    "https://developers.tidio.com/docs/openapi-authorization",
+    "https://developers.tidio.com/docs/openapi-rate-limiting",
+    "https://developers.tidio.com/docs/enable-analytics-api",
+    "https://developers.tidio.com/docs/data-availability",
+    "https://developers.tidio.com/reference/get_contacts"
+  ]
+}

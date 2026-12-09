@@ -1,0 +1,102 @@
+---
+title: "OptinMonster"
+description: "Connect OptinMonster to report on campaigns and leads, build and edit popups, set who sees them, and pause or duplicate campaigns."
+slug: "optinmonster"
+authKind: "oauth"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://optinmonster.com/mcp/"
+tagline: "Connect OptinMonster to report on campaigns and leads, build and edit popups, set who sees them, and pause or duplicate campaigns."
+---
+Nothing has to be typed into Awwtomation. You click Sign in with OptinMonster, approve Awwtomation, sign in to OptinMonster and choose what your AI may do. There is no developer app or callback URL to set up. Under More options you can use an OptinMonster API key instead of signing in, which reaches lead export and delete, tags, integrations and revenue reporting, but not campaign design or display rules.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://mcp.optinmonster.com/mcp"}]} />
+
+## What you need
+
+- An OptinMonster account. Its pricing page lists MCP access from the Basic plan
+- A login whose role in OptinMonster allows what the AI should do: the AI can never do more than your own role
+- Pop-up blockers must allow the OptinMonster sign-in window to open
+- Only if the AI should change anything: an owner or admin in Awwtomation to allow write actions
+
+## Get your OptinMonster credentials
+
+<Steps>
+
+<Step>
+
+### Start the connection from Awwtomation
+
+Open the **OptinMonster** connector in Awwtomation and click **Sign in with OptinMonster**. There are no fields to fill in: no API key, no developer app and nothing to register.
+
+</Step>
+
+<Step>
+
+### Approve Awwtomation
+
+A page on **mcp.optinmonster.com** asks **Approve this connection?** and names Awwtomation. Click **Continue**. Choose **Cancel** if you do not recognize the application or address it shows.
+
+<StepScreen console={{"name":"OptinMonster","theme":"light","brand":"#0D82DF","sidebarDark":false,"nav":[{"icon":"LayoutDashboard","label":"Dashboard"},{"icon":"Megaphone","label":"Campaigns"},{"icon":"Users","label":"Subscribers"},{"icon":"Plug","label":"Integrations"},{"icon":"Settings","label":"My Account"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"bodySubtitle":"Awwtomation wants to use your OptinMonster account through the OptinMonster MCP Server.","bodyTitle":"Approve this connection?","breadcrumb":null,"elements":[{"kind":"panel","title":"Next, OptinMonster will ask you to sign in and confirm the permissions you grant.","fields":[],"buttons":[{"label":"Continue","mark":true,"primary":true},{"label":"Cancel","mark":false,"primary":false}],"checks":[]}],"sidebarActive":null,"url":"mcp.optinmonster.com/authorize"}} />
+
+</Step>
+
+<Step>
+
+### Sign in and choose permissions
+
+Sign in to OptinMonster and choose the permissions to grant. Reading and editing are separate, and lead details such as emails are separate from lead counts, so you can leave off anything your AI should not touch. You return to Awwtomation when you are done.
+
+</Step>
+
+<Step>
+
+### Or connect with an API key
+
+Optional, instead of signing in. Open **My Account, then API** in OptinMonster, create or copy an API key, then in Awwtomation open **More options** and paste it. A key reaches lead lists, export and delete, tags, integrations and revenue reporting, but not campaign design or display rules. To have both, add a second connection.
+
+[Go to this page in OptinMonster](https://app.optinmonster.com/account/api/)
+
+</Step>
+
+</Steps>
+
+## Add OptinMonster to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **OptinMonster** to open **Connect OptinMonster**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Details.** Fill in the form:
+
+<ConnectFields slug="optinmonster" />
+
+**Connect.** Click **Sign in with OptinMonster**, sign in to OptinMonster and approve the request. OptinMonster signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in OptinMonster while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+OptinMonster shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="optinmonster" notes={[{"scope":"account:read","why":"Names the OptinMonster account the connection acts on."},{"scope":"campaigns:delete","why":"Remove campaigns. Leave it off if your AI should never delete."},{"scope":"analytics:read","why":"Read campaign results."},{"scope":"leads:read","why":"Read lead counts, with no personal details."},{"scope":"leads:pii","why":"Read lead details such as emails. Leave it off if your AI should see counts only."}]} />
+
+## Check the connection
+
+The OptinMonster card in Awwtomation shows Connected with the number of tools your permissions allow. Asking the AI for the connection profile (`optinmonster_connection_profile`) lists them by area.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The sign-in window never opens","cause":"A pop-up blocker is stopping the OptinMonster sign-in window.","fix":"Allow pop-ups for Awwtomation in your browser and click Sign in with OptinMonster again."},{"problem":"A tool you expected is missing or refused","cause":"That permission was not granted at sign-in, or your role in OptinMonster does not allow it.","fix":"Reconnect OptinMonster in Awwtomation and tick that permission, or ask an account owner about your role."},{"problem":"Awwtomation says no permissions were granted","cause":"Every permission was left off during sign-in.","fix":"Connect again and tick at least the read permissions."},{"problem":"Your API key is not accepted","cause":"The key was mistyped or revoked, or it is the older API username and key pair.","fix":"Create a key under My Account, then API, in OptinMonster and paste it again."}]} />
+
+## Related links
+
+- [OptinMonster API documentation](https://optinmonster.com/mcp/)
+- [OptinMonster credentials screen](https://app.optinmonster.com/account/api/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,96 @@
+---
+title: "Upfluence"
+description: "Connect Upfluence to find and vet creators, read their audiences, manage lists and campaigns, track posts in streams and request creator payments."
+slug: "upfluence"
+authKind: "credentials"
+category: "Ads & Social"
+providerDocsUrl: "https://help.upfluence.co/en/articles/16005099-how-to-generate-and-manage-your-api-client-credentials"
+tagline: "Connect Upfluence to find and vet creators, read their audiences, manage lists and campaigns, track posts in streams and request creator payments."
+---
+You paste two values into Awwtomation: the Client ID and Client secret you create under Settings, then API access, in the Upfluence app.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.upfluence.co/v1"},{"label":"Rate limits","value":"About 20 requests a second and/or 100 at once, per application and token. Over that it answers 429. Separately, data calls spend API tokens, and it answers 402 when they run out."}]} />
+
+## What you need
+
+- An Upfluence account that can open Settings, then API access. Upfluence does not say which roles or plans see this tab, so if it is missing, ask your account manager
+- Upfluence API tokens for data calls. Upfluence's help center says API access is purchased in tokens, through your account manager at success@upfluence.com or the live chat
+
+## Get your Upfluence credentials
+
+<Steps>
+
+<Step>
+
+### Open API access in Upfluence
+
+Sign in to Upfluence, go to **Settings** and open the **API access** tab. It lists any credentials you already have, with their name, client ID, creation date and last-used date.
+
+[Go to this page in Upfluence](https://software.upfluence.co/)
+
+<StepScreen console={{"name":"Upfluence","theme":"light","brand":"#0C0CE5","sidebarDark":false,"nav":[{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Marketing","actions":[]}}} screen={{"url":"software.upfluence.co","sidebarActive":"Settings","breadcrumb":"Settings / API access","bodyTitle":"API access","bodySubtitle":"Client credentials let your tools authenticate with the Upfluence API.","elements":[{"kind":"panel","title":"Client credentials","fields":[],"buttons":[{"label":"Create client credentials","primary":true,"mark":true}]},{"kind":"note","text":"This view is a simplified sketch: the labels and layout on your page may differ."}]}} />
+
+</Step>
+
+<Step>
+
+### Create the credentials and copy both values
+
+Click **Create client credentials**, enter a **Credential name** such as Awwtomation, and click **Create credentials**. Use the copy icons to copy the **client ID** and **client secret**. The secret is shown only once, so copy it before you close the window. If you lose it, create new credentials.
+
+<StepScreen console={{"name":"Upfluence","theme":"light","brand":"#0C0CE5","sidebarDark":false,"nav":[{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Marketing","actions":[]}}} screen={{"url":"software.upfluence.co","sidebarActive":"Settings","breadcrumb":"Settings / API access","bodyTitle":"API access","bodySubtitle":"Copy your client secret now. You will not be able to see it again.","elements":[{"kind":"panel","title":"Awwtomation","fields":[{"label":"Client ID","value":"****************","placeholder":null,"mono":true},{"label":"Client secret","value":"****************************","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]},{"kind":"note","text":"This view is a simplified sketch: the labels and layout on your page may differ."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both into Awwtomation
+
+In Awwtomation, paste the values into **Client ID** and **Client secret** and connect. Awwtomation gets an access token from Upfluence, reads your lists, and shows your token balance when Upfluence shares it. Credentials belong to one account, so there is nothing else to choose.
+
+</Step>
+
+<Step>
+
+### Decide which AI clients may use it
+
+New connections start read-only, but read-only will not stop spending here. Searches, profiles and audiences are reads, so they stay available and use your Upfluence API tokens. Tick Upfluence on the Awwtomation consent screen only for AI clients that should spend them. Editing lists, creating streams and requesting payments wait until an owner or admin allows write actions.
+
+</Step>
+
+</Steps>
+
+## Add Upfluence to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Upfluence** to open **Connect Upfluence**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="upfluence" />
+
+**Check and connect.** As you paste, the form checks the credential with Upfluence and shows the account it reached, and whether the key can make changes or is read-only. **Connect Upfluence** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Upfluence while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Upfluence connection Verified and shows it as Upfluence credentials ending in the last four characters of your Client ID. Your token balance appears beside it when Upfluence shares it. Asking the AI to check your Upfluence token balance returns the same numbers.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Upfluence did not accept this Client ID and Client secret...\"","cause":"A value was copied incompletely, the two were swapped, or the credentials were revoked.","fix":"Open Settings, then API access, in Upfluence and copy the Client ID again. The secret cannot be shown twice, so if you do not have it, create new credentials."},{"problem":"There is no API access tab in Settings","cause":"Upfluence does not publish which roles or plans include it.","fix":"Ask your Upfluence account manager at success@upfluence.com, or use the live chat."},{"problem":"Awwtomation says the account is not set up as an API account","cause":"Upfluence answers no_api_account on its balance calls when the account is not an API account.","fix":"Ask Upfluence Customer Success to turn on API access. Other calls may still work in the meantime, as Upfluence's docs say they can on any account."},{"problem":"402 or \"Limit exceeded\"","cause":"The account has used its Upfluence API tokens.","fix":"Ask the AI to check your Upfluence token balance, then get more through your account manager."},{"problem":"Awwtomation says these credentials could not reach campaigns or streams","cause":"Upfluence says each access token is scoped to an application, and this credential was refused on that part of the API.","fix":"Ask Upfluence support to add that part to your account, then check the connection again. Everything else keeps working."},{"problem":"A creator's link answers 404","cause":"Upfluence does not know that profile yet.","fix":"Ask the AI to add it from the link. The ingest tool does that, once write actions are allowed."},{"problem":"429 Too Many Requests","cause":"Upfluence allows about 20 requests a second and 100 at once.","fix":"Wait a second or two and run calls one at a time."}]} />
+
+## Related links
+
+- [Upfluence API documentation](https://help.upfluence.co/en/articles/16005099-how-to-generate-and-manage-your-api-client-credentials)
+- [Upfluence credentials screen](https://software.upfluence.co/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

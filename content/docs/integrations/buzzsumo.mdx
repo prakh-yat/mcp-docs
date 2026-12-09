@@ -1,0 +1,88 @@
+---
+title: "BuzzSumo"
+description: "Connect BuzzSumo to find the most shared articles, spot trends and influencers, read your brand mentions, and manage your Alerts and Projects."
+slug: "buzzsumo"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://developers.buzzsumo.com/reference"
+tagline: "Connect BuzzSumo to find the most shared articles, spot trends and influencers, read your brand mentions, and manage your Alerts and Projects."
+---
+One BuzzSumo API key, generated in Settings on the API tab and pasted into Awwtomation's API key field. The same key works for BuzzSumo's Search API and Account API.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.buzzsumo.com and https://account-api.buzzsumo.com"},{"label":"Rate limits","value":"10 calls in every 10 seconds on the Search API (answered with HTTP 420) and on the Account API (answered with HTTP 429), and 3 calls in 10 seconds for backlinks. BuzzSumo's docs give paid web plans 100 Search API calls a month. For the Account API its pages give both 100,000 and 100 a month."}]} />
+
+## What you need
+
+- A BuzzSumo account you can sign in to
+- A paid BuzzSumo plan, since BuzzSumo says API access comes with paid plans. Without one, you can apply for a trial key through the form linked from BuzzSumo's API docs, and BuzzSumo approves those case by case
+
+## Get your BuzzSumo credentials
+
+<Steps>
+
+<Step>
+
+### Open the API tab
+
+Sign in to BuzzSumo, open **Settings**, and click the **API** tab. The link below takes you there, and asks you to sign in first if you have not.
+
+[Go to this page in BuzzSumo](https://app.buzzsumo.com/settings/api)
+
+</Step>
+
+<Step>
+
+### Generate your key
+
+Click **Generate API key** if there is no key yet, then copy the key. Every paid account can make one this way, with nothing to apply for.
+
+[Go to this page in BuzzSumo](https://app.buzzsumo.com/settings/api)
+
+<StepScreen console={{"name":"BuzzSumo","theme":"light","brand":"#3B79CC","sidebarDark":false,"nav":[{"label":"API","icon":"KeyRound","section":"Settings"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"app.buzzsumo.com/settings/api","sidebarActive":"API","breadcrumb":"Settings / API","bodyTitle":"API","elements":[{"kind":"panel","title":"Your API key","fields":[{"label":"API key","value":"a1b2****e5f6","placeholder":null,"mono":true}],"buttons":[{"label":"Generate API key","primary":true,"mark":true}]},{"kind":"note","text":"This view is a simplified sketch: the labels on your page may differ slightly."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+Paste the key into Awwtomation's **API key** field and connect. Awwtomation checks it on BuzzSumo's Account API, so connecting spends none of your searches.
+
+</Step>
+
+</Steps>
+
+## Add BuzzSumo to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **BuzzSumo** to open **Connect BuzzSumo**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="buzzsumo" />
+
+**Check and connect.** As you paste, the form checks the credential with BuzzSumo and shows the account it reached, and whether the key can make changes or is read-only. **Connect BuzzSumo** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in BuzzSumo while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks BuzzSumo as Connected, and asking it to list your BuzzSumo Projects returns them rather than an authentication error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Invalid API Key\" or \"You are not authorized!\" (HTTP 401)","cause":"The key was cut short on copy, or it has been replaced by a newer key.","fix":"Open Settings, then the API tab, copy the whole key again and paste it into Awwtomation."},{"problem":"Searches fail after working earlier in the month","cause":"The Search API allowance has run out. BuzzSumo's docs give paid web plans 100 Search API calls a month.","fix":"Ask your AI for the quota on its last answer. Wait for the new month, or apply for more through the form linked from BuzzSumo's API docs. Alerts and Projects count against the Account API, so they can still work."},{"problem":"HTTP 420 or 429","cause":"More than 10 calls in 10 seconds, or more than 3 in 10 seconds for backlinks.","fix":"Wait 10 seconds and send the same request once."},{"problem":"The backlinks tool answers 403 or 404","cause":"BuzzSumo describes its Backlinks API as a private beta, so your account may not have it yet.","fix":"Ask BuzzSumo about access. Every other tool works without it."}]} />
+
+## Related links
+
+- [BuzzSumo API documentation](https://developers.buzzsumo.com/reference)
+- [BuzzSumo credentials screen](https://app.buzzsumo.com/settings/api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

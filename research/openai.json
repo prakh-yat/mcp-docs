@@ -1,0 +1,217 @@
+{
+  "slug": "openai",
+  "credentialSummary": "You paste one value into Awwtomation: an OpenAI API key, which starts with sk-. An Admin key, for usage, costs and organization work, is optional.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "An account on the OpenAI API platform at platform.openai.com. It is separate from a ChatGPT plan, and a ChatGPT plan does not pay for API use",
+    "API credit, if your AI will generate anything. You add it in the billing settings of the API dashboard. Connecting and listing models cost nothing",
+    "For the optional Admin key: the Owner role in your OpenAI organization"
+  ],
+  "console": {
+    "name": "OpenAI",
+    "entryUrl": "https://platform.openai.com/api-keys",
+    "theme": "light",
+    "brand": "#000000",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme",
+      "actions": []
+    },
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "LayoutDashboard"
+      },
+      {
+        "label": "API keys",
+        "icon": "Key"
+      },
+      {
+        "label": "Usage",
+        "icon": "BarChart3"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open API keys in OpenAI",
+      "body": "Sign in at **platform.openai.com/api-keys**, with the same login you use for ChatGPT if you have one. Check that the project shown at the top of the page is the one your AI should work in, because a key reaches one project's files, batches and vector stores.",
+      "url": "https://platform.openai.com/api-keys",
+      "screen": null
+    },
+    {
+      "title": "Create a secret key and copy it",
+      "body": "Choose **Create new secret key**. Name it **Awwtomation**, pick the project, and leave Permissions on **All** so that read and write tools both work. Choose **Read only** instead if your AI should never change anything. Copy the key straight away: OpenAI shows it only once.",
+      "url": "https://platform.openai.com/api-keys",
+      "screen": {
+        "url": "platform.openai.com/api-keys",
+        "sidebarActive": "API keys",
+        "breadcrumb": "API keys",
+        "bodyTitle": "Create new secret key",
+        "bodySubtitle": "Secret keys let your apps call the OpenAI API.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "New key",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Project",
+                "value": "Default project",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Permissions",
+                "value": "All",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create secret key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Save your key",
+            "fields": [
+              {
+                "label": "Key",
+                "value": "sk-proj-****************************",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "This view is a simplified sketch: the labels on your page may differ slightly."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it by listing the models it can use, which costs nothing. New connections start read-only, so your AI can list models and read files but cannot generate anything or spend credit until an owner or admin allows write actions.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Optional: add an Admin key for usage and costs",
+      "body": "Usage, costs, projects, members and audit logs only answer to a separate Admin key, which starts with **sk-admin-**. If you are an organization owner, make one at **platform.openai.com/settings/organization/admin-keys** and paste it into **Admin key** under **More options**. Leave it out if you only want to use models and files.",
+      "url": "https://platform.openai.com/settings/organization/admin-keys",
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "API key, Permissions: All",
+      "why": "Lets your AI use every model route in the key's project: responses, images, audio, embeddings, files, vector stores, batches and agents."
+    },
+    {
+      "scope": "API key, Permissions: Read only",
+      "why": "OpenAI refuses anything that changes data or generates, whatever Awwtomation allows. Useful if you want that limit at OpenAI as well."
+    },
+    {
+      "scope": "API key, Permissions: Restricted",
+      "why": "You choose per resource. A call the key has no permission for is refused, and your AI is told which permission to add."
+    },
+    {
+      "scope": "Admin key",
+      "why": "Reaches organization routes only: usage, costs, projects, keys, members, roles and audit logs. It cannot call a model, and it can change a lot, so add it only if you need those."
+    },
+    {
+      "scope": "Read-only connection in Awwtomation",
+      "why": "The limit lives in Awwtomation. On read-only your AI can list models, read files and batches, count tokens and run the free moderation check. Everything that generates, uploads, changes or deletes stays blocked, so no credit is spent."
+    }
+  ],
+  "verify": "Awwtomation marks the OpenAI connection Verified and labels it with the last four characters of your key, because no OpenAI route says who a key belongs to. Asking the AI to list the models your key can use returns real results at no cost.",
+  "troubleshooting": [
+    {
+      "problem": "\"OpenAI did not accept this API key...\"",
+      "cause": "The key was copied incompletely, has been deleted, or does not match an Organization ID or Project ID you set.",
+      "fix": "Make a new key at platform.openai.com/api-keys and copy it right away. Leave the fields under More options blank unless you need them."
+    },
+    {
+      "problem": "\"That is not an OpenAI secret key...\"",
+      "cause": "An organization ID, project ID, webhook secret or another company's key was pasted.",
+      "fix": "Paste a secret key from platform.openai.com/api-keys. It starts with sk-."
+    },
+    {
+      "problem": "\"This call needs a normal OpenAI API key...\"",
+      "cause": "The connection only has an Admin key, which works for organization routes alone.",
+      "fix": "Make a normal key at platform.openai.com/api-keys and connect OpenAI again with both."
+    },
+    {
+      "problem": "\"This call needs an OpenAI Admin key...\"",
+      "cause": "Usage, costs, projects, members and audit logs only answer to an Admin key, and this connection has none.",
+      "fix": "Have an organization owner make one at platform.openai.com/settings/organization/admin-keys, then add it under More options."
+    },
+    {
+      "problem": "The AI says it has no API credit",
+      "cause": "OpenAI answered 429 because the organization has no credit left. This is not a rate limit, so waiting will not help. A ChatGPT plan does not pay for API use.",
+      "fix": "Add credit in the billing settings of the API dashboard. It can take a few minutes to show."
+    },
+    {
+      "problem": "The AI says a spend limit was reached",
+      "cause": "A limit set on the organization or project has been reached.",
+      "fix": "An owner can raise it in the OpenAI limits or billing settings."
+    },
+    {
+      "problem": "The AI says it cannot generate anything",
+      "cause": "The connection is read-only, which is how every new connection starts. Generating spends credit, so it counts as a write.",
+      "fix": "Have an owner or admin allow write actions on the connection in Awwtomation."
+    },
+    {
+      "problem": "The key lacks a permission, or a model is refused",
+      "cause": "The key is Restricted or Read only, or the project does not allow that model.",
+      "fix": "Change the key's permissions at platform.openai.com/api-keys, and ask the AI to list the models the key can use."
+    },
+    {
+      "problem": "Your project uses data residency and calls are refused",
+      "cause": "OpenAI asks such projects to call a host for their region.",
+      "fix": "Connect OpenAI again and enter the region code, like eu, in Data region under More options."
+    },
+    {
+      "problem": "Generated audio does not play in the chat",
+      "cause": "Chat clients show images from a tool but do not play audio.",
+      "fix": "A short clip comes back as base64. A longer one is saved to your OpenAI files for seven days, and the AI gives you its file id."
+    }
+  ],
+  "apiBaseUrl": "https://api.openai.com/v1",
+  "rateLimits": "OpenAI limits requests and tokens per minute and per day, and images per minute, by model and by your organization's usage tier. Over a limit it answers 429, and the answer says whether waiting will help. Your limits are on the Limits page of the API dashboard.",
+  "sources": [
+    "https://developers.openai.com/api/reference/overview",
+    "https://developers.openai.com/api/reference/administration/overview",
+    "https://developers.openai.com/api/docs/guides/error-codes",
+    "https://developers.openai.com/api/docs/guides/rate-limits",
+    "https://developers.openai.com/api/docs/guides/your-data",
+    "https://developers.openai.com/api/docs/deprecations",
+    "https://help.openai.com/en/articles/8867743-assign-api-key-permissions",
+    "https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform",
+    "https://github.com/openai/openai-openapi"
+  ]
+}

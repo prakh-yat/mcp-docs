@@ -1,0 +1,195 @@
+{
+  "slug": "omnisend",
+  "credentialSummary": "One Omnisend API key, created under Store settings, Integrations & API, API keys, with the permissions it needs ticked. Omnisend shows the key once, so copy it before closing the dialog.",
+  "difficulty": "easy",
+  "timeEstimate": "4 min",
+  "prerequisites": [
+    "An Omnisend account with a connected store, on any plan including Free",
+    "A user who can open Store settings. Owners and admins can, restricted seats often cannot reach the API keys screen",
+    "Somewhere safe to paste the key immediately, because Omnisend never shows it again"
+  ],
+  "console": {
+    "name": "Omnisend",
+    "entryUrl": "https://app.omnisend.com/integrations/api-keys",
+    "theme": "light",
+    "brand": "#2F8481",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "searchPlaceholder": "Search",
+      "account": "Acme Supply",
+      "actions": ["Upgrade", "Help", "Profile"]
+    },
+    "nav": [
+      {"label": "Dashboard", "icon": "House"},
+      {"label": "Campaigns", "icon": "Megaphone"},
+      {"label": "Automation", "icon": "Zap"},
+      {"label": "Forms", "icon": "FileText"},
+      {"label": "Audience", "icon": "Users"},
+      {"label": "Reports", "icon": "ChartBar"},
+      {"label": "Store settings", "icon": "Settings", "section": "Account"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API keys screen",
+      "body": "Sign in at app.omnisend.com and click your profile in the top-right corner, then **Store settings**. Open **Integrations & API** and select **API keys**.",
+      "url": "https://app.omnisend.com/integrations/api-keys",
+      "screen": {
+        "url": "app.omnisend.com/integrations/api-keys",
+        "sidebarActive": "Store settings",
+        "breadcrumb": "Store settings / Integrations & API",
+        "bodyTitle": "Integrations & API",
+        "bodySubtitle": "Connect other apps to Omnisend and manage the keys they use.",
+        "tabs": {"items": ["API keys", "API logs", "Custom events"], "active": "API keys"},
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [{"label": "Create API key", "primary": true, "mark": true}]
+          },
+          {
+            "kind": "table",
+            "head": ["Name", "Key", "Permissions", "Created"],
+            "rows": [
+              [
+                {"t": "Reporting sync", "sub": "Custom integration"},
+                "6512••••••••••••ab3d",
+                "Campaigns, Orders",
+                "Mar 4, 2026"
+              ],
+              [
+                {"t": "Signup form", "sub": "Custom integration"},
+                "6512••••••••••••71c9",
+                "Contacts",
+                "Jan 12, 2026"
+              ]
+            ]
+          },
+          {"kind": "note", "text": "Existing keys stay masked. There is no reveal action, only Delete."}
+        ]
+      }
+    },
+    {
+      "title": "Name the key and tick its permissions",
+      "body": "Click **Create API key**, name it `Awwtomation`, then tick **Campaigns**, **Contacts**, **Orders**, **Products**, **Carts** and **Events**. Click **Create API key** to confirm.",
+      "url": "https://app.omnisend.com/integrations/api-keys",
+      "screen": {
+        "url": "app.omnisend.com/integrations/api-keys",
+        "sidebarActive": "Store settings",
+        "breadcrumb": "Store settings / Integrations & API",
+        "bodyTitle": "Create API key",
+        "bodySubtitle": "Pick the data this key is allowed to reach.",
+        "tabs": {"items": ["API keys", "API logs", "Custom events"], "active": "API keys"},
+        "elements": [
+          {"kind": "banner", "tone": "info", "text": "Naming a key after a known app, such as Zapier or Typeform, opens that app's setup wizard instead of the permission picker."},
+          {
+            "kind": "panel",
+            "title": "Create API key",
+            "fields": [
+              {"label": "Name", "value": "Awwtomation", "placeholder": "e.g. Custom integration", "mono": false}
+            ],
+            "checks": [
+              {"label": "Campaigns", "checked": true, "hint": "Download campaign reports and recipient lists."},
+              {"label": "Contacts", "checked": true, "hint": "Create, edit, download and delete contacts."},
+              {"label": "Orders", "checked": true, "hint": "Create, edit, download and delete orders."},
+              {"label": "Products", "checked": true, "hint": "Create, edit, download and delete products."},
+              {"label": "Carts", "checked": true, "hint": "Create, edit, download and delete carts."},
+              {"label": "Events", "checked": true, "hint": "Trigger and retrieve custom events for Automation workflows."}
+            ],
+            "buttons": [
+              {"label": "Cancel", "primary": false},
+              {"label": "Create API key", "primary": true, "mark": true}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key before you close the dialog",
+      "body": "Click **Copy API key** and paste it somewhere safe. Omnisend shows the full key only on this screen.",
+      "url": null,
+      "screen": {
+        "url": "app.omnisend.com/integrations/api-keys",
+        "sidebarActive": "Store settings",
+        "breadcrumb": "Store settings / Integrations & API",
+        "bodyTitle": "Integrations & API",
+        "bodySubtitle": "Connect other apps to Omnisend and manage the keys they use.",
+        "tabs": {"items": ["API keys", "API logs", "Custom events"], "active": "API keys"},
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "API key created",
+            "fields": [
+              {"label": "API key", "value": "6512••••••••••••4a2f", "mono": true}
+            ],
+            "buttons": [
+              {"label": "Copy API key", "primary": true, "mark": true},
+              {"label": "Done", "primary": false}
+            ]
+          },
+          {"kind": "note", "text": "Omnisend's wording: \"You can't view the key again after closing this screen. If you lose it, generate a new one.\""}
+        ]
+      }
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "Paste the key into Awwtomation's **API key** field and connect.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Per-key permissions",
+      "why": "Omnisend keys are scoped at creation across six areas: Campaigns, Contacts, Orders, Products, Carts and Events. Whatever you leave unticked stays blocked for that key, and permissions cannot be widened afterwards."
+    },
+    {
+      "scope": "One brand per key",
+      "why": "Data access and rate limits are enforced per brand, so a key issued in one Omnisend store cannot see another store's contacts."
+    },
+    {
+      "scope": "Headers Awwtomation sends",
+      "why": "Awwtomation calls https://api.omnisend.com/api server-side with Authorization: Omnisend-API-Key and the required Omnisend-Version header, so you never assemble either yourself."
+    }
+  ],
+  "verify": "Awwtomation shows Omnisend as Connected, and asking it to look up a contact by email returns that contact's subscription status and tags instead of an authentication error.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized on every call",
+      "cause": "The key was mistyped, truncated on copy, or has since been deleted in Omnisend.",
+      "fix": "Create a fresh key at app.omnisend.com/integrations/api-keys, copy it straight from the one-time dialog, and re-paste it into Awwtomation."
+    },
+    {
+      "problem": "403 Forbidden on some tools while others work",
+      "cause": "The key was created without the permission that endpoint needs. Events left unticked, for example, blocks Flow triggers while contact lookups keep working.",
+      "fix": "Create a new key with every required permission ticked, paste it into Awwtomation, then delete the old key. There is no cap on how many keys you can create."
+    },
+    {
+      "problem": "The name you typed opened a setup wizard instead of the permission list",
+      "cause": "Omnisend matches the key name against known apps and routes recognised names into that app's guided flow.",
+      "fix": "Back out and enter an unrecognised name such as Awwtomation to get the manual permission picker."
+    },
+    {
+      "problem": "429 \"Rate limit exceeded\"",
+      "cause": "You crossed the per-brand sliding-window limit of 400 requests a minute, or a tighter per-endpoint cap.",
+      "fix": "Wait for the window to slide, honour the retryAfter value when the response includes one, and spread bulk work out rather than looping tightly over segments or analytics."
+    },
+    {
+      "problem": "You cannot find API keys in the menu",
+      "cause": "Your seat does not have permission to open Store settings.",
+      "fix": "Ask the Omnisend account owner to create the key, or to raise your role, then repeat the steps."
+    }
+  ],
+  "apiBaseUrl": "https://api.omnisend.com/api",
+  "rateLimits": "400 requests per minute per brand by default, with tighter caps on some endpoints: segment writes 15 a minute, contact tag changes 60 a minute, template rendering 40 a minute, and analytics 10 a minute or 55 per 24 hours.",
+  "sources": [
+    "https://api-docs.omnisend.com/reference/authentication",
+    "https://api-docs.omnisend.com/reference/getting-started",
+    "https://api-docs.omnisend.com/reference/rate-limit-timeouts-errors.md",
+    "https://support.omnisend.com/en/articles/1061890-generate-an-api-key-in-omnisend",
+    "https://support.omnisend.com/en/articles/13363021-configure-store-settings",
+    "https://support.omnisend.com/en/articles/2901036-navigate-your-omnisend-dashboard",
+    "https://app.omnisend.com/asset-manifest.json",
+    "https://app.omnisend.com/static/css/68.593fd39a.chunk.css"
+  ]
+}

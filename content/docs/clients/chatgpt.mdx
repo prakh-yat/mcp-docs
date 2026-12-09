@@ -1,0 +1,95 @@
+---
+title: ChatGPT
+seoTitle: Connect ChatGPT to Awwtomation MCP
+description: Connect ChatGPT to Awwtomation from Plugins with Add custom MCP server. Paste the URL, choose OAuth, approve your connectors, then use it with @ in a chat.
+---
+
+ChatGPT connects to Awwtomation as a custom MCP server, created as a plugin from the **Plugins** page on chatgpt.com. You paste the server URL, pick OAuth, and approve on Awwtomation which connectors ChatGPT may use. Developer mode no longer has to be switched on first.
+
+<FactRow
+  items={[
+    { label: "Name", value: "Awwtomation" },
+    { label: "Server URL", value: "https://app.awwtomation.com/mcp" },
+    { label: "Authentication", value: "OAuth" },
+    { label: "Works on", value: "chatgpt.com on the web" }
+  ]}
+/>
+
+## Which ChatGPT plans can use it
+
+Custom MCP servers work in ChatGPT on the web only, not in the mobile apps. OpenAI lists full read and write access for Business, Enterprise and Edu, where an admin decides who may create plugins with MCPs. Pro gets read and fetch only. Check [OpenAI's article on custom MCP servers](https://help.openai.com/en/articles/12584461) for the current list.
+
+## Connect ChatGPT to Awwtomation
+
+<Steps>
+<Step>
+
+### Open Plugins
+
+In ChatGPT on the web, go to **Plugins**, select the plus button, and choose **Add custom MCP server**.
+
+</Step>
+<Step>
+
+### Fill in the form
+
+| Field | Value |
+| --- | --- |
+| Name | `Awwtomation` |
+| Server URL | `https://app.awwtomation.com/mcp` |
+| Authentication | OAuth |
+
+Under **Connection**, keep **Server URL** selected. Tick **I understand and want to continue**, then press **Create as a plugin**.
+
+</Step>
+<Step>
+
+### Approve the connectors
+
+ChatGPT opens Awwtomation's consent screen. Sign in if you are not already, tick the connectors ChatGPT should reach, and press **Authorize**.
+
+</Step>
+<Step>
+
+### Use it in a chat
+
+Install the Awwtomation plugin if ChatGPT offers it, then start a new chat. Type `@`, pick Awwtomation, and ask a question that needs your data. ChatGPT calls `list_connections` first to learn what it has.
+
+</Step>
+</Steps>
+
+<Callout type="info">
+  ChatGPT asks you to confirm each write action by default. You can tell it to remember your choice for a tool for the rest of that chat. Separately, Awwtomation only offers write tools on connections where your access is Read and write. See [access modes](/docs/concepts/access-modes/).
+</Callout>
+
+## Troubleshooting
+
+<Troubleshooting
+  items={[
+    {
+      problem: "There is no Add custom MCP server option",
+      cause: "Custom MCP servers are on the web only, and in Business, Enterprise and Edu workspaces an admin controls who may create plugins with MCPs.",
+      fix: "Use chatgpt.com in a browser. In a managed workspace, ask your ChatGPT admin for access. OpenAI's article lists what each plan includes."
+    },
+    {
+      problem: "ChatGPT asks before every change",
+      cause: "Write actions need your confirmation by default in ChatGPT.",
+      fix: "Approve the action, or have ChatGPT remember your choice for that tool for the rest of the chat."
+    },
+    {
+      problem: "Connected, but no tools show",
+      cause: "ChatGPT only gets the connections you ticked, and you may have none yet.",
+      fix: "Connect a tool in Awwtomation, then remove the plugin and add it again so ChatGPT asks for consent once more. Start a new chat afterwards."
+    },
+    {
+      problem: "Stuck in a sign-in loop",
+      cause: "The sign-in did not finish in the browser ChatGPT opened, or cookies are blocked for Awwtomation.",
+      fix: "Finish signing in to Awwtomation in that browser and press Authorize. If it keeps looping, remove the plugin, add it again and allow cookies for Awwtomation."
+    }
+  ]}
+/>
+
+## Related
+
+- [Codex](/docs/clients/codex/) has its own configuration. ChatGPT on the web does not read it.
+- [OpenAI's guide to connecting ChatGPT](https://developers.openai.com/plugins/deploy/connect-chatgpt)

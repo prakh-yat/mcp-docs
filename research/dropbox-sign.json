@@ -1,0 +1,285 @@
+{
+  "slug": "dropbox-sign",
+  "credentialSummary": "You paste one Dropbox Sign API key into Awwtomation, plus the word \"test\" in the Key type box if it came from a free test-mode API account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "Dropbox Sign account. Sign up free at app.sign.dropbox.com.",
+    "Account owner or an admin who can see the API tab. Ordinary team members cannot reveal keys.",
+    "A paid API plan (Essentials or above) if you need real, legally binding signature requests. The free API tier is test mode only."
+  ],
+  "console": {
+    "name": "Dropbox Sign",
+    "entryUrl": "https://app.hellosign.com/home/myAccount#api",
+    "theme": "light",
+    "brand": "#0061FF",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search documents",
+      "account": "Acme Supply",
+      "actions": [
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Home",
+        "icon": "House"
+      },
+      {
+        "label": "Templates",
+        "icon": "Layers"
+      },
+      {
+        "label": "Documents",
+        "icon": "FileText"
+      },
+      {
+        "label": "Integrations",
+        "icon": "Puzzle"
+      },
+      {
+        "label": "API",
+        "icon": "Code"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open your API settings",
+      "body": "Sign in at `app.sign.dropbox.com`, then click **API** in the left sidebar. The API settings page opens at `app.hellosign.com/home/myAccount#api`.",
+      "url": "https://app.hellosign.com/home/myAccount#api",
+      "screen": {
+        "url": "app.hellosign.com/home/myAccount#api",
+        "sidebarActive": "API",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "Settings",
+        "bodySubtitle": "Keys, apps, callbacks and usage for your integrations.",
+        "tabs": {
+          "items": [
+            "Standard Features",
+            "Profile",
+            "Integrations",
+            "API",
+            "Billing"
+          ],
+          "active": "API"
+        },
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "View API Dashboard",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Value",
+              "Created (UTC)",
+              "Last used (UTC)",
+              "Primary key"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Untitled Key",
+                  "sub": "Owner: ops@acme.com"
+                },
+                "a1b2••••••••••••••••4a2f",
+                "Mar 4, 2026, 7:37 PM",
+                "11:05 AM",
+                {
+                  "pill": "Yes",
+                  "tone": "success"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "You sign in at app.sign.dropbox.com, but the API settings page itself is served from app.hellosign.com."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create or reveal your API key",
+      "body": "Under **API key**, click **Create Key** for a new key, or **Reveal Key** to show an existing one.",
+      "url": null,
+      "screen": {
+        "url": "app.hellosign.com/home/myAccount#api",
+        "sidebarActive": "API",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "API key",
+        "tabs": {
+          "items": [
+            "Standard Features",
+            "Profile",
+            "Integrations",
+            "API",
+            "Billing"
+          ],
+          "active": "API"
+        },
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Your plan is Free (test mode). Signature requests are watermarked and are not legally binding."
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create Key",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Reveal Key",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Value",
+              "Created (UTC)",
+              "Last used (UTC)",
+              "Primary key"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Awwtomation",
+                  "sub": "Owner: ops@acme.com"
+                },
+                "a1b2••••••••••••••••4a2f",
+                "Mar 4, 2026, 7:37 PM",
+                "Never",
+                {
+                  "pill": "Yes",
+                  "tone": "success"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Create a key dedicated to Awwtomation so you can revoke it without breaking other integrations."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key into Awwtomation",
+      "body": "Click **Reveal Key**, copy the full string, and paste it into Awwtomation's **API key** field.",
+      "url": null,
+      "screen": {
+        "url": "app.hellosign.com/home/myAccount#api",
+        "sidebarActive": "API",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "API keys",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Your API key",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "a1b2••••••••••••••••4a2f",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Close",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Awwtomation sends the key as the HTTP Basic username with an empty password."
+          }
+        ],
+        "tabs": {
+          "items": [
+            "Standard Features",
+            "Profile",
+            "Integrations",
+            "API",
+            "Billing"
+          ],
+          "active": "API"
+        }
+      }
+    },
+    {
+      "title": "Set the Key type",
+      "body": "Type `test` in Awwtomation's **Key type** field if the account is on the free API tier. Leave it blank, or type `live`, on a paid Essentials, Standard or Premium API plan.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Full account access",
+      "why": "Dropbox Sign API key permissions cannot be restricted. One key grants everything the account can do, so use a dedicated key for Awwtomation that you can revoke on its own."
+    }
+  ],
+  "verify": "Awwtomation shows the Dropbox Sign connector as Connected with your account email. Listing signature requests returns real request IDs, and anything created on a test key comes back flagged as test mode.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key was mistyped or truncated, or it was deleted from Settings, API.",
+      "fix": "Reveal the key again in Settings, API, and paste the whole string. If it is gone, click Create Key and use the new one."
+    },
+    {
+      "problem": "Upgrade required, or non-test requests rejected",
+      "cause": "The account is on the free API tier, which can only create test signature requests that are not legally binding.",
+      "fix": "Enter \"test\" as the Key type so Awwtomation sends everything in test mode, or upgrade to an Essentials or higher API plan."
+    },
+    {
+      "problem": "Documents arrive watermarked as a test and cannot be legally signed",
+      "cause": "Key type is still set to \"test\" on a paid plan.",
+      "fix": "Clear the Key type field, or set it to \"live\", and reconnect."
+    },
+    {
+      "problem": "You cannot see the API tab at all",
+      "cause": "You are signed in as a team member rather than the account owner or an admin.",
+      "fix": "Ask the account owner to reveal the key, or to grant you admin rights on the Dropbox Sign team."
+    },
+    {
+      "problem": "Revoking a key broke other tools",
+      "cause": "Keys never expire and cannot be moved between accounts, so a shared key is often reused across integrations.",
+      "fix": "Issue a separate key per integration and rotate them one at a time."
+    }
+  ],
+  "apiBaseUrl": "https://api.hellosign.com/v3",
+  "rateLimits": null,
+  "sources": [
+    "https://help.dropbox.com/integrations/api-account-api-key-dropbox-sign",
+    "https://help.dropbox.com/integrations/how-to-manage-your-dropbox-sign-api-apps",
+    "https://help.dropbox.com/integrations/create-or-find-client-id-dropbox-sign",
+    "https://help.dropbox.com/integrations/the-dropbox-sign-api-dashboard",
+    "https://developers.hellosign.com/api/reference/",
+    "https://developer.hellosign.com/api/api-reference-authentication",
+    "https://learn.dropbox.com/self-guided-learning/dropbox-sign-admin-course/api-essentials-for-dropbox-sign-admins",
+    "https://sign.dropbox.com/info/api-pricing",
+    "https://brand.dropbox.com/color"
+  ]
+}

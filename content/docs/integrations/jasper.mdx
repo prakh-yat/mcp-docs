@@ -1,0 +1,90 @@
+---
+title: "Jasper"
+description: "Connect Jasper to write on-brand content, run marketing agents and templates, edit images, and track how AI answers describe your brand."
+slug: "jasper"
+authKind: "credentials"
+category: "AI, Voice & Media"
+providerDocsUrl: "https://developers.jasper.ai/docs/authentication"
+tagline: "Connect Jasper to write on-brand content, run marketing agents and templates, edit images, and track how AI answers describe your brand."
+---
+You paste one value into Awwtomation: a Jasper API key, from the API Tokens page in your workspace's settings.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.jasper.ai/v1"},{"label":"Rate limits","value":"Jasper limits each workspace per minute: 105 requests for commands, templates, Agent runs and Knowledge search, 200 for most reads and for Knowledge and voice writes, 60 for style guides and 30 for each image endpoint. Over the limit it answers 429. Your Customer Success Manager can raise them."}]} />
+
+## What you need
+
+- A Jasper workspace on the Business plan with API access. Jasper's API is not available on other plans
+- The Admin or Developer role in that workspace, or someone who has it, because only they can make a key
+- Credits on your Jasper plan if you will run Agents or GEO analyses
+- The Image API on your plan if you want the image editing tools, and Product IQ if you want the product tools
+
+## Get your Jasper credentials
+
+<Steps>
+
+<Step>
+
+### Open API Tokens in Jasper
+
+Sign in to Jasper and go to **Settings**, then **Developer tools**, then **API Tokens**. The link goes straight there. If you cannot see Developer tools, your role is not Admin or Developer, or your workspace does not have API access: ask a workspace admin, or your Jasper account team.
+
+[Go to this page in Jasper](https://app.jasper.ai/settings/dev-tools/tokens)
+
+</Step>
+
+<Step>
+
+### Make a token and copy it
+
+Generate a new token and name it something you will recognise, like Awwtomation. Copy it straight away. Jasper's tokens have no permission options: a token can do everything in the workspace, so treat it like a password.
+
+[Go to this page in Jasper](https://app.jasper.ai/settings/dev-tools/tokens)
+
+<StepScreen console={{"name":"Jasper","theme":"light","brand":"#FA4028","sidebarDark":false,"nav":[{"label":"Workspace","icon":"Building2"},{"label":"Members","icon":"Users"},{"label":"API Tokens","icon":"Key"},{"label":"OAuth clients","icon":"ShieldCheck"}],"topbar":{"search":false,"account":"Acme Marketing","actions":[]}}} screen={{"url":"app.jasper.ai/settings/dev-tools/tokens","sidebarActive":"API Tokens","breadcrumb":"Settings / Developer tools","bodyTitle":"API Tokens","bodySubtitle":"Tokens that let other tools use this workspace through Jasper's API.","elements":[{"kind":"panel","title":"New token","fields":[{"label":"Name","value":"Awwtomation","placeholder":null,"mono":false},{"label":"Token","value":"****************************","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]},{"kind":"note","text":"This view is a simplified sketch: the labels on your page may differ slightly. Each token belongs to this workspace."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+In Awwtomation, paste the token into **API key** and connect. Awwtomation checks it by reading your brand voices from Jasper. New connections start read-only, so your AI can read your brand context, documents and GEO results and search Knowledge, but cannot generate anything until an owner or admin allows write actions.
+
+</Step>
+
+</Steps>
+
+## Add Jasper to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Jasper** to open **Connect Jasper**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="jasper" />
+
+**Check and connect.** As you paste, the form checks the credential with Jasper and shows the account it reached, and whether the key can make changes or is read-only. **Connect Jasper** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Jasper while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Jasper connection Verified and labels it with the email domain of your workspace, like Jasper workspace (acme.com), since Jasper's API does not report a workspace name. Asking the AI to show your brand context returns your voices, audiences and style guides.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Jasper did not accept this API key...\"","cause":"The key was copied incompletely, or it has been deleted.","fix":"Open API Tokens in Jasper, make a new token and paste only the token."},{"problem":"\"Jasper knows this key but will not let it use the API...\"","cause":"The workspace does not have API access. Jasper offers the API on the Business plan.","fix":"Ask your Jasper account team to turn on API access, then try again."},{"problem":"\"That is an OAuth access token...\"","cause":"An access token from a Jasper OAuth client was pasted. Those expire within a day.","fix":"Make a token on the API Tokens page and paste that instead."},{"problem":"The AI says it cannot generate content","cause":"The connection is read-only, which is how every new connection starts.","fix":"An owner or admin turns on write actions on the Jasper connector page in Awwtomation."},{"problem":"Image or product tools answer 403","cause":"The workspace does not have that feature. Images need the Image API, and products need Product IQ.","fix":"Ask your Jasper account team to add it. Everything else keeps working in the meantime."},{"problem":"An Agent run stops with a message not to repeat it","cause":"The task took longer than a tool call can wait, and it may already have used credits.","fix":"Ask the AI to use run_agent_streaming, which keeps what was written so far, or give it a smaller job."},{"problem":"Tools fail with 429","cause":"Jasper limits each workspace per minute: 105 for generation and Knowledge search, 200 for most reads, 60 for style guides, 30 for each image tool.","fix":"Wait a minute and try again. Your Jasper Customer Success Manager can raise the limits."}]} />
+
+## Related links
+
+- [Jasper API documentation](https://developers.jasper.ai/docs/authentication)
+- [Jasper credentials screen](https://app.jasper.ai/settings/dev-tools/tokens)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

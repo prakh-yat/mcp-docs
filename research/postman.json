@@ -1,0 +1,257 @@
+{
+  "slug": "postman",
+  "credentialSummary": "You end up with a single Postman API key beginning with PMAK- that you paste into Awwtomation's API key field.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Postman account. The Free plan is enough.",
+    "If you belong to a Postman team, an Admin must leave **Allow anyone in your team to generate API keys** turned on.",
+    "Access to the workspaces you want Awwtomation to reach. The key inherits your own Postman permissions."
+  ],
+  "console": {
+    "name": "Postman",
+    "entryUrl": "https://go.postman.co/settings/me/api-keys",
+    "theme": "light",
+    "brand": "#FF6C37",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search Postman",
+      "account": "Acme Supply",
+      "actions": [
+        "Invite",
+        "Notifications",
+        "Settings"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Account",
+        "icon": "Users"
+      },
+      {
+        "label": "Notifications",
+        "icon": "Bell"
+      },
+      {
+        "label": "Connected accounts",
+        "icon": "Plug"
+      },
+      {
+        "label": "API keys",
+        "icon": "Key"
+      },
+      {
+        "label": "Active sessions",
+        "icon": "Laptop"
+      },
+      {
+        "label": "Two-factor authentication",
+        "icon": "Shield"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open your Postman account settings",
+      "body": "Sign in at **go.postman.co** and click the gear icon in the top right of the Postman header. Choose **Settings**, then **Account settings**.",
+      "url": "https://go.postman.co/settings/me"
+    },
+    {
+      "title": "Open API keys and start a new key",
+      "body": "In the account settings sidebar click **API keys**, then click **Generate API Key**.",
+      "url": "https://go.postman.co/settings/me/api-keys",
+      "screen": {
+        "url": "go.postman.co/settings/me/api-keys",
+        "sidebarActive": "API keys",
+        "breadcrumb": "Account settings / API keys",
+        "bodyTitle": "API keys",
+        "bodySubtitle": "Use a Postman API key to authenticate requests to the Postman API.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "API key settings",
+                "primary": false
+              },
+              {
+                "label": "Generate API Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Key",
+              "Last used",
+              "Expires",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Local scripts",
+                  "sub": "Created Mar 4, 2026"
+                },
+                "PMAK-****71bd",
+                "Aug 12, 2026",
+                "Never",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "CI runner",
+                  "sub": "Created Jan 9, 2026"
+                },
+                "PMAK-****02e8",
+                "Jul 30, 2026",
+                "Sep 9, 2026",
+                {
+                  "pill": "Revoked",
+                  "tone": "danger"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "On a managed team the Generate API Key button is greyed out until an Admin allows member keys."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the key and generate it",
+      "body": "Type a name you will recognise later, such as **Awwtomation**, set an expiry if you want one, then click **Generate API Key**.",
+      "url": null,
+      "screen": {
+        "url": "go.postman.co/settings/me/api-keys",
+        "sidebarActive": "API keys",
+        "breadcrumb": "Account settings / API keys",
+        "bodyTitle": "API keys",
+        "bodySubtitle": "Use a Postman API key to authenticate requests to the Postman API.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Generate API key",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": "Enter a name",
+                "mono": false
+              },
+              {
+                "label": "Expiration",
+                "value": "90 days",
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false
+              },
+              {
+                "label": "Generate API Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key into Awwtomation",
+      "body": "Click **Copy** in the dialog, then paste the key into the **API key** field on Awwtomation's Postman connect form.",
+      "url": null,
+      "screen": {
+        "url": "go.postman.co/settings/me/api-keys",
+        "sidebarActive": "API keys",
+        "breadcrumb": "Account settings / API keys",
+        "bodyTitle": "API keys",
+        "bodySubtitle": "Use a Postman API key to authenticate requests to the Postman API.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "API key generated",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "PMAK-****************4a2f",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Close",
+                "primary": false
+              },
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Awwtomation sends the key as the X-API-Key header."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Inherited user permissions",
+      "why": "Postman API keys have no scope picker. The key can do whatever your Postman user can do, so create it from an account that already has access to the workspaces Awwtomation should manage."
+    }
+  ],
+  "verify": "The Postman connector in Awwtomation flips to Connected and a tool call such as listing workspaces returns your workspace names instead of an authentication error.",
+  "troubleshooting": [
+    {
+      "problem": "401 with \"Invalid API Key. Every request requires a valid API Key to be sent.\"",
+      "cause": "The key was mistyped, truncated on paste, or has been revoked.",
+      "fix": "Generate a fresh key on the API keys page and paste the whole PMAK- string with no leading or trailing spaces."
+    },
+    {
+      "problem": "You closed the dialog before copying the key",
+      "cause": "Postman shows a new key once. After the dialog closes it can only be revoked or regenerated, never shown again.",
+      "fix": "Use the more actions icon next to the key on the API keys page to regenerate or delete it, then create a replacement."
+    },
+    {
+      "problem": "The Generate API Key button is disabled",
+      "cause": "A team Admin turned off \"Allow anyone in your team to generate API keys\".",
+      "fix": "Ask a Postman Admin or Super Admin to re-enable key generation, or to issue you a key."
+    },
+    {
+      "problem": "The connector worked and then stopped",
+      "cause": "The key hit its expiry, or Postman's Secret Scanner auto-revoked it after finding it published somewhere public.",
+      "fix": "Generate a replacement key, update it in Awwtomation, and keep the key out of public repos and collections."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "More than 300 calls in a minute on that key, or the plan's monthly Postman API allowance is used up.",
+      "fix": "Slow the calls down and check your plan's Postman API usage in billing."
+    }
+  ],
+  "apiBaseUrl": "https://api.getpostman.com",
+  "rateLimits": "300 requests per minute per API key, on top of a monthly Postman API call allowance that varies by plan.",
+  "sources": [
+    "https://learning.postman.com/docs/developer/postman-api/authentication/",
+    "https://learning.postman.com/docs/reference/postman-api/authentication",
+    "https://learning.postman.com/docs/developer/postman-api/postman-api-rate-limits/",
+    "https://learning.postman.com/docs/administration/managing-your-team/managing-api-keys",
+    "https://learning.postman.com/docs/getting-started/account/settings",
+    "https://learning.postman.com/docs/getting-started/basics/navigating-postman/"
+  ]
+}

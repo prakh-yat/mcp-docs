@@ -1,0 +1,114 @@
+---
+title: "Google Gemini"
+description: "Connect Google Gemini to generate text, images, and video, analyze documents and media, create embeddings, and run batch and research jobs."
+slug: "google-gemini"
+authKind: "credentials"
+category: "AI, Voice & Media"
+providerDocsUrl: "https://ai.google.dev/gemini-api/docs/api-key"
+tagline: "Connect Google Gemini to generate text, images, and video, analyze documents and media, create embeddings, and run batch and research jobs."
+---
+You paste one value into Awwtomation: a Gemini API key created in Google AI Studio. Keys made since May 28, 2026 start with AQ., older ones with AIza, and both work.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://generativelanguage.googleapis.com/v1beta"},{"label":"Rate limits","value":"Limits apply per Google Cloud project, not per key, as requests per minute, input tokens per minute and requests per day, and they vary by model and tier (Free, then Tier 1 once billing is linked). Requests per day reset at midnight Pacific time. AI Studio's rate limit page shows your project's current numbers."}]} />
+
+## What you need
+
+- A Google account that can sign in to Google AI Studio and accept its terms of service
+- A Google Cloud project for the key. New AI Studio users get a default project made for them; if you already use Google Cloud, AI Studio does not create one, so you import a project first
+- Permission to create API keys on that project, such as the Editor role (it includes apikeys.keys.create and iam.serviceAccountApiKeyBindings.create)
+- Billing linked to the project only if you want image generation, Veo video, Pro models or the Batch API. Creating the key is free
+
+## Get your Google Gemini credentials
+
+<Steps>
+
+<Step>
+
+### Open the API keys page in Google AI Studio
+
+Sign in at **aistudio.google.com** with your Google account and accept the terms if asked. Open **Dashboard** in the left panel and choose **API keys**, or go straight to the API keys link below.
+
+[Go to this page in Google Gemini](https://aistudio.google.com/apikey)
+
+<StepScreen console={{"name":"Google AI Studio","theme":"dark","brand":"#8AB4F8","sidebarDark":true,"nav":[{"label":"API keys","icon":"Key","section":"Dashboard"},{"label":"Projects","icon":"FolderOpen","section":"Dashboard"},{"label":"Usage","icon":"ChartColumn","section":"Dashboard"},{"label":"Rate limit","icon":"Gauge","section":"Dashboard"},{"label":"Billing","icon":"CreditCard","section":"Dashboard"}],"topbar":{"search":false,"account":"you@example.com","actions":["Settings"]}}} screen={{"url":"aistudio.google.com/apikey","sidebarActive":"API keys","breadcrumb":"Dashboard / API keys","bodyTitle":"API keys","elements":[{"kind":"toolbar","buttons":[{"label":"Create API key","primary":true,"mark":true}]},{"kind":"table","head":["Key","Project","Key Type","Billing Tier"],"rows":[[{"t":"AQ.…k3Rw","sub":"Created Mar 4, 2026"},"acme-gemini","Auth",{"pill":"Free tier","tone":"neutral"}]]},{"kind":"note","text":"Rate limits belong to the project, not the key, so every key in one project shares them."}]}} />
+
+</Step>
+
+<Step>
+
+### Import your Cloud project, if you already use Google Cloud
+
+New AI Studio users already have a default project and can skip this step. Otherwise open **Dashboard → Projects**, click **Import projects**, search for the project by name or ID, select it and click **Import**.
+
+<StepScreen console={{"name":"Google AI Studio","theme":"dark","brand":"#8AB4F8","sidebarDark":true,"nav":[{"label":"API keys","icon":"Key","section":"Dashboard"},{"label":"Projects","icon":"FolderOpen","section":"Dashboard"},{"label":"Usage","icon":"ChartColumn","section":"Dashboard"},{"label":"Rate limit","icon":"Gauge","section":"Dashboard"},{"label":"Billing","icon":"CreditCard","section":"Dashboard"}],"topbar":{"search":false,"account":"you@example.com","actions":["Settings"]}}} screen={{"url":"aistudio.google.com","sidebarActive":"Projects","breadcrumb":"Dashboard / Projects","bodyTitle":"Projects","elements":[{"kind":"modal","title":"Import projects","fields":[{"label":"Search","value":"acme-gemini","placeholder":"Project name or ID","mono":false}],"checks":[{"label":"acme-gemini","checked":true}],"buttons":[{"label":"Cancel","primary":false},{"label":"Import","primary":true,"mark":true}]},{"kind":"note","text":"AI Studio shows up to 50 projects and 100 keys on these pages."}]}} />
+
+</Step>
+
+<Step>
+
+### Create the API key
+
+Back on **API keys**, click **Create API key**. Give the key a name such as `Awwtomation`, choose the project it should belong to, confirm, and copy the new key. If **Create API key** is unavailable, you lack permission to create keys on that project: ask an admin for the Editor role, or use a project that is not tied to an organisation.
+
+[Go to this page in Google Gemini](https://aistudio.google.com/apikey)
+
+<StepScreen console={{"name":"Google AI Studio","theme":"dark","brand":"#8AB4F8","sidebarDark":true,"nav":[{"label":"API keys","icon":"Key","section":"Dashboard"},{"label":"Projects","icon":"FolderOpen","section":"Dashboard"},{"label":"Usage","icon":"ChartColumn","section":"Dashboard"},{"label":"Rate limit","icon":"Gauge","section":"Dashboard"},{"label":"Billing","icon":"CreditCard","section":"Dashboard"}],"topbar":{"search":false,"account":"you@example.com","actions":["Settings"]}}} screen={{"url":"aistudio.google.com/apikey","sidebarActive":"API keys","breadcrumb":"Dashboard / API keys","bodyTitle":"API keys","elements":[{"kind":"modal","title":"Create API key","fields":[{"label":"Name","value":"Awwtomation","placeholder":null,"mono":false},{"label":"Project","value":"acme-gemini","placeholder":null,"mono":false}],"buttons":[{"label":"Cancel","primary":false},{"label":"Create key","primary":true,"mark":true}]},{"kind":"note","text":"Treat the key like a password. Awwtomation stores it encrypted and only uses it server-side."}]}} />
+
+</Step>
+
+<Step>
+
+### Set up billing if you need images, video or Pro models
+
+Optional. A free-tier key covers the Flash text models, embeddings and File Search. For image generation, Veo video, Pro models and the Batch API, click **Set up billing** in the **Billing Tier** column next to the project, pick or add a Cloud Billing account, and prepay at least $5, or choose a postpay plan if you are offered one.
+
+[Go to this page in Google Gemini](https://aistudio.google.com/apikey)
+
+<StepScreen console={{"name":"Google AI Studio","theme":"dark","brand":"#8AB4F8","sidebarDark":true,"nav":[{"label":"API keys","icon":"Key","section":"Dashboard"},{"label":"Projects","icon":"FolderOpen","section":"Dashboard"},{"label":"Usage","icon":"ChartColumn","section":"Dashboard"},{"label":"Rate limit","icon":"Gauge","section":"Dashboard"},{"label":"Billing","icon":"CreditCard","section":"Dashboard"}],"topbar":{"search":false,"account":"you@example.com","actions":["Settings"]}}} screen={{"url":"aistudio.google.com/apikey","sidebarActive":"API keys","breadcrumb":"Dashboard / API keys","bodyTitle":"API keys","elements":[{"kind":"table","head":["Key","Project","Key Type","Billing Tier"],"rows":[[{"t":"Awwtomation","sub":"AQ.…7fQe"},"acme-gemini","Auth",{"pill":"Free tier","tone":"warn"}]]},{"kind":"toolbar","buttons":[{"label":"Set up billing","primary":true,"mark":true}]},{"kind":"note","text":"Linking billing moves the project to Tier 1, which also raises its rate limits."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+In Awwtomation, paste the key into **Gemini API key** and save. Awwtomation lists the models the key can use and runs a free token count to check it, so nothing is billed.
+
+</Step>
+
+</Steps>
+
+## Add Google Gemini to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Google Gemini** to open **Connect Google Gemini**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="google-gemini" />
+
+**Check and connect.** As you paste, the form checks the credential with Google Gemini and shows the account it reached, and whether the key can make changes or is read-only. **Connect Google Gemini** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Google Gemini while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the connection as Connected, labelled Gemini API key followed by the key's last four characters. Ask the AI to list the models the key can use; on a free-tier key, image and Veo models only start working once billing is set up.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Google says this API key is not valid\" or \"Google did not accept this key\"","cause":"Part of the key was missed when copying, or the key was deleted. A bad AIza key answers 400 API_KEY_INVALID and a bad AQ. key answers 401.","fix":"Copy the whole key again from the API keys page in AI Studio, or create a new one, and paste only the key with no quotes or spaces."},{"problem":"\"Google blocks this key for the Gemini API\" (API_KEY_SERVICE_BLOCKED)","cause":"It is an older AIza key with no API restrictions. The Gemini API rejects unrestricted standard keys.","fix":"Restrict it with Add restrictions → Restrict to Gemini API only on the API keys page, or create a new key in AI Studio."},{"problem":"\"The Gemini API (Generative Language API) is not enabled for this key's Google Cloud project\"","cause":"The key was made in the Google Cloud console on a project where the Generative Language API is off.","fix":"Enable the Generative Language API on that project, or create the key in Google AI Studio, which turns it on for you."},{"problem":"\"Google does not offer the Gemini API free tier in this region\"","cause":"The free tier is not available where the project is used, so Google answers FAILED_PRECONDITION.","fix":"Click Set up billing for the project in AI Studio, then connect again."},{"problem":"Image, Veo or Pro model calls fail with 403 or 429 while text works","cause":"The key's project is on the free tier, which does not cover those models.","fix":"Set up billing for the project in AI Studio. The key stays the same, so there is nothing to change in Awwtomation."},{"problem":"429 RESOURCE_EXHAUSTED during a busy run","cause":"A requests-per-minute, tokens-per-minute or requests-per-day limit ran out. Limits are per project, so every key in the project shares them, and a spend cap over a rolling 10 minutes can apply on paid tiers.","fix":"Wait and retry; daily counts reset at midnight Pacific time. Check AI Studio's rate limit page for the project's current limits, and link billing to move up a tier."},{"problem":"\"This project's prepaid Gemini credits are used up\"","cause":"The project is on prepaid billing and its balance reached zero.","fix":"Add credit on the AI Studio Billing page, then retry."}]} />
+
+## Related links
+
+- [Google Gemini API documentation](https://ai.google.dev/gemini-api/docs/api-key)
+- [Google Gemini credentials screen](https://aistudio.google.com/apikey)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

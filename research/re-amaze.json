@@ -1,0 +1,162 @@
+{
+  "slug": "re-amaze",
+  "credentialSummary": "You paste three things: your Re:amaze brand address, the email you sign in with, and your API token from Settings, Developer, API Token. The token acts as you, so your Re:amaze role decides what it can do. One connection covers one brand.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Re:amaze account you can sign in to. Re:amaze says API access comes with every account.",
+    "To see API Token under Developer in Settings. If it isn't there for you, ask an admin on your account."
+  ],
+  "console": {
+    "name": "Re:amaze",
+    "entryUrl": "https://reamaze.reamaze.io/kb/advanced-settings/does-re-amaze-have-an-api",
+    "theme": "light",
+    "brand": "#459cb2",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Brand Settings",
+        "icon": "Store",
+        "section": "Settings"
+      },
+      {
+        "label": "API Token",
+        "icon": "Key",
+        "section": "Developer"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Find your brand address",
+      "body": "Sign in to Re:amaze and look at the address in your browser: it starts with your brand, as in `acme.reamaze.io`. You can also find it under **Brand Settings**. If your account has several brands, use the one you want to connect. Each brand needs its own connection, and a custom domain won't work here.",
+      "url": null,
+      "screen": {
+        "url": "acme.reamaze.io/admin",
+        "sidebarActive": "Brand Settings",
+        "breadcrumb": "Settings / Brand Settings",
+        "bodyTitle": "Brand Settings",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Your brand",
+            "fields": [
+              {
+                "label": "Brand address",
+                "value": "acme",
+                "placeholder": null,
+                "mono": true,
+                "suffix": ".reamaze.io"
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Awwtomation accepts acme, acme.reamaze.io or the whole address from your browser."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Open API Token",
+      "body": "Open **Settings**, then under **Developer** select **API Token**. Select **Generate New Token** if you don't have one yet, then copy the token shown. Every user has their own token, and it acts on behalf of that person, so use the account of whoever should appear as the author of replies and notes.",
+      "url": null,
+      "screen": {
+        "url": "acme.reamaze.io/admin",
+        "sidebarActive": "API Token",
+        "breadcrumb": "Settings / Developer / API Token",
+        "bodyTitle": "API Token",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Your Token",
+            "fields": [
+              {
+                "label": "API token",
+                "value": "••••••••••••••••3f9c",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Generate New Token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "This token belongs to you. Requests made with it act on your behalf."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste them into Awwtomation",
+      "body": "Enter your address in **Brand address**, the email you sign in with in **Login email**, and the token in **API token**. Awwtomation checks all three with one small read of your channels. The email and token must belong to the same person. If you generate a new token later, reconnect with the new one.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Your Re:amaze role",
+      "why": "A token has no scopes of its own. It can do what the person it belongs to can do, and there is no read-only token. For look-ups only, set the connection to read-only in Awwtomation, which hides every write tool."
+    },
+    {
+      "scope": "access_reports",
+      "why": "Reports and satisfaction ratings need this permission in the person's role. Without it, those tools are refused and the rest keep working."
+    }
+  ],
+  "verify": "Awwtomation shows Re:amaze as Verified, labelled with your brand's name. Ask for your channels: reamaze_list_channels answers with their names and slugs, or reamaze_get_brand_overview adds staff and status page details.",
+  "troubleshooting": [
+    {
+      "problem": "\"Re:amaze refused this email and API token\"",
+      "cause": "The email is not the one you sign in with, the token belongs to someone else, or a newer token has been generated.",
+      "fix": "Check the email, then copy the current token from Settings, Developer, API Token and connect again."
+    },
+    {
+      "problem": "\"No Re:amaze brand answered at\" your address",
+      "cause": "The brand address has a typo, or it isn't the one Re:amaze gave the brand.",
+      "fix": "Copy the address from your browser while signed in to Re:amaze, or from Brand Settings."
+    },
+    {
+      "problem": "\"That doesn't look like a Re:amaze brand address\"",
+      "cause": "You entered a custom domain or another site's address. API requests only work on the address ending in .reamaze.io.",
+      "fix": "Use the one ending in .reamaze.io, such as acme.reamaze.io."
+    },
+    {
+      "problem": "A report or satisfaction ratings tool is refused",
+      "cause": "The person behind the token doesn't have the access_reports permission.",
+      "fix": "Ask an admin to change their role, or reconnect with a token from someone who has it."
+    },
+    {
+      "problem": "A tool answers that this connection is bound to a brand",
+      "cause": "The request asked for another brand. Each connection stays on one brand.",
+      "fix": "Connect that brand separately, with its own address."
+    },
+    {
+      "problem": "A tool answers that Re:amaze is limiting requests",
+      "cause": "Re:amaze limits each token to a number of requests a minute, and answers HTTP 429 above it.",
+      "fix": "Wait a minute and try again."
+    }
+  ],
+  "apiBaseUrl": "https://YOUR-BRAND.reamaze.io/api/v1",
+  "rateLimits": "Re:amaze limits each API token to a number of requests a minute and doesn't publish the number. Over the limit, it answers HTTP 429.",
+  "sources": [
+    "https://www.reamaze.com/api",
+    "https://reamaze.reamaze.io/kb/advanced-settings/does-re-amaze-have-an-api",
+    "https://www.reamaze.com/api/get_satisfaction_ratings",
+    "https://www.reamaze.com/developer"
+  ]
+}

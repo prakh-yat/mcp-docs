@@ -1,0 +1,109 @@
+---
+title: "Redo"
+description: "Connect Redo to manage returns, exchanges, warranties, refunds, orders, and package protection for your store. MCP setup guide for Claude and ChatGPT."
+slug: "redo"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developers.redo.com/docs/api-reference/authentication"
+tagline: "Connect Redo to manage returns, exchanges, warranties, refunds, orders, and package protection for your store."
+---
+Two values from one Redo page: the 24-character Store ID, and the API secret created by adding an API client, which is shown only once.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.getredo.com/v2.2"}]} />
+
+## What you need
+
+- A Redo merchant account with dashboard access at app.getredo.com
+- A role that carries the Manage team development permission, since Settings then Developer is hidden without it
+- The dashboard and API still live on getredo.com even though Redo's marketing site is now redo.com
+
+## Get your Redo credentials
+
+<Steps>
+
+<Step>
+
+### Open Settings then Developer
+
+Sign in at **app.getredo.com** and click **Settings** in the left sidebar. Open **Developer**.
+
+[Go to this page in Redo](https://app.getredo.com/)
+
+<StepScreen console={{"name":"Redo","theme":"light","brand":"#FF4405","sidebarDark":false,"nav":[{"label":"Summary","icon":"LayoutDashboard"},{"label":"Returns","icon":"PackageOpen","badge":"7"},{"label":"Orders","icon":"ShoppingBag"},{"label":"Support","icon":"LifeBuoy"},{"label":"Marketing","icon":"Megaphone"},{"label":"Analytics","icon":"ChartBar"},{"label":"Settings","icon":"Settings","section":"Workspace"}],"topbar":{"search":true,"searchPlaceholder":"Search orders, returns, customers","account":"Acme Outfitters","actions":["Help","Notifications"]}}} screen={{"url":"app.getredo.com/stores/<storeId>/settings/developer","sidebarActive":"Settings","breadcrumb":"Settings / Developer","bodyTitle":"Developer","bodySubtitle":"API clients and webhooks for this store.","tabs":{"items":["API clients","Webhooks"],"active":"API clients"},"elements":[{"kind":"kv","title":"General","rows":[["Store ID","6a2f91c4****4ac4e9"],["API base URL","https://api.getredo.com/v2.2"]]},{"kind":"toolbar","buttons":[{"label":"Add API Client","primary":true,"mark":true}]},{"kind":"table","head":["Name","Secret","Scopes","Created","Status"],"rows":[[{"t":"Storefront sync","sub":"API client"},"****4a2f","returns_read, orders_read","Mar 4, 2026",{"pill":"Active","tone":"success"}]]},{"kind":"note","text":"Store ID sits in General. API clients are listed underneath it."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Store ID
+
+Copy the 24-character **Store ID** from the **General** section at the top of the page. If you cannot see it, copy any dashboard URL containing `/stores/<id>/` and paste that instead.
+
+</Step>
+
+<Step>
+
+### Add an API client
+
+Click **Add API Client**, name it something you will recognise such as `Awwtomation`, and tick the scopes you need. Click **Create**.
+
+[Go to this page in Redo](https://app.getredo.com/)
+
+<StepScreen console={{"name":"Redo","theme":"light","brand":"#FF4405","sidebarDark":false,"nav":[{"label":"Summary","icon":"LayoutDashboard"},{"label":"Returns","icon":"PackageOpen","badge":"7"},{"label":"Orders","icon":"ShoppingBag"},{"label":"Support","icon":"LifeBuoy"},{"label":"Marketing","icon":"Megaphone"},{"label":"Analytics","icon":"ChartBar"},{"label":"Settings","icon":"Settings","section":"Workspace"}],"topbar":{"search":true,"searchPlaceholder":"Search orders, returns, customers","account":"Acme Outfitters","actions":["Help","Notifications"]}}} screen={{"url":"app.getredo.com/stores/<storeId>/settings/developer","sidebarActive":"Settings","breadcrumb":"Settings / Developer","bodyTitle":"Developer","elements":[{"kind":"panel","title":"Add API client","fields":[{"label":"Name","value":"Awwtomation","placeholder":"e.g. Warehouse sync","mono":false}],"checks":[{"label":"returns_read","checked":true,"hint":"List and retrieve returns and return tags"},{"label":"returns_write","checked":true,"hint":"Create, update, and process returns"},{"label":"orders_read","checked":true,"hint":"Retrieve orders"},{"label":"customers_read","checked":true,"hint":"Retrieve customers"},{"label":"inventory_read","checked":false,"hint":"List inventory items and levels"}],"buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"Scopes can be changed later without reissuing the token."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the API secret while it is on screen
+
+Copy the secret from the confirmation dialog and store it somewhere safe. Dismiss the dialog only once you have it.
+
+<StepScreen console={{"name":"Redo","theme":"light","brand":"#FF4405","sidebarDark":false,"nav":[{"label":"Summary","icon":"LayoutDashboard"},{"label":"Returns","icon":"PackageOpen","badge":"7"},{"label":"Orders","icon":"ShoppingBag"},{"label":"Support","icon":"LifeBuoy"},{"label":"Marketing","icon":"Megaphone"},{"label":"Analytics","icon":"ChartBar"},{"label":"Settings","icon":"Settings","section":"Workspace"}],"topbar":{"search":true,"searchPlaceholder":"Search orders, returns, customers","account":"Acme Outfitters","actions":["Help","Notifications"]}}} screen={{"url":"app.getredo.com/stores/<storeId>/settings/developer","sidebarActive":"Settings","breadcrumb":null,"bodyTitle":"Developer","elements":[{"kind":"modal","title":"API client created","fields":[{"label":"API secret","value":"redo_sk_****4a2f","mono":true}],"buttons":[{"label":"Copy secret","primary":true,"mark":true},{"label":"Done","primary":false}]},{"kind":"banner","tone":"warn","text":"Store your API secret securely. It will only be shown once when created."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both values into Awwtomation
+
+Open the Redo connector in Awwtomation. Paste the id into **Store ID** and the secret into **API Secret**, then click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Redo to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Redo** to open **Connect Redo**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="redo" />
+
+**Check and connect.** As you paste, the form checks the credential with Redo and shows the account it reached, and whether the key can make changes or is read-only. **Connect Redo** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Redo while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Redo connector Connected and echoes the store it resolved. Asking for recent returns lists real return ids from that store rather than an empty array.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The API secret was truncated on paste, or the API client was deleted under Settings then Developer.","fix":"Create a new API client and paste the full secret. The old one cannot be revealed again."},{"problem":"404 on every call even though the secret is valid","cause":"The Store ID is wrong. Redo paths are store scoped, so a bad id fails before auth is checked.","fix":"Re-copy the 24-character id from the General section, or paste a dashboard URL containing /stores/<id>/ and let Awwtomation pull it out."},{"problem":"403 Forbidden on some tools only","cause":"The API client is missing the scope that endpoint needs. The response names the missing scope.","fix":"Edit the client's scopes under Settings then Developer. Redo applies the change without reissuing the token."},{"problem":"Developer does not appear under Settings","cause":"Your seat lacks the Manage team development permission, or you are on redo.com rather than the dashboard.","fix":"Ask a Redo store admin to create the client, and sign in at app.getredo.com."}]} />
+
+## Related links
+
+- [Redo API documentation](https://developers.redo.com/docs/api-reference/authentication)
+- [Redo credentials screen](https://app.getredo.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,188 @@
+{
+  "slug": "se-ranking",
+  "credentialSummary": "You paste one SE Ranking API key, from API, Dashboard in your account. The same key opens keyword, domain and backlink data, your projects, Local Marketing and SE Visible, as far as your plan includes them.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "An SE Ranking account on a current plan: Essential, Pro, Business, Core, Growth or Enterprise. All of them include the API. Trial accounts work too, limited to 1 data request a second.",
+    "The main account login. API access lives with the main account, so on a sub-account ask your account administrator for the key.",
+    "API credits for data tools. Every plan includes a monthly allowance, from 10,000 on Essential to 100,000 on Business, Growth and Enterprise."
+  ],
+  "console": {
+    "name": "SE Ranking",
+    "entryUrl": "https://online.seranking.com/admin.api.dashboard.html",
+    "theme": "light",
+    "brand": "#123AF8",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Marketing",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Projects",
+        "icon": "LayoutDashboard",
+        "section": "SEO"
+      },
+      {
+        "label": "Keyword Research",
+        "icon": "Search",
+        "section": "SEO"
+      },
+      {
+        "label": "Backlink Checker",
+        "icon": "Link",
+        "section": "SEO"
+      },
+      {
+        "label": "Dashboard",
+        "icon": "Key",
+        "section": "API"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API dashboard",
+      "body": "Sign in at `online.seranking.com`. In the left-hand menu, click the **API** icon, then **Dashboard**. The **API Keys** table lists your keys, and most accounts already have one there.",
+      "url": "https://online.seranking.com/admin.api.dashboard.html",
+      "screen": {
+        "url": "online.seranking.com/admin.api.dashboard.html",
+        "sidebarActive": "Dashboard",
+        "breadcrumb": "API / Dashboard",
+        "bodyTitle": "API Dashboard",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "+ CREATE API KEY",
+                "primary": true,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "API key name",
+              "API key"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Default",
+                  "sub": "Works for every SE Ranking API"
+                },
+                "3f2b8c1a-••••-••••-••••-••••••••5a69"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy a key, or create one for Awwtomation",
+      "body": "Copy a key from the **API Keys** table. To keep Awwtomation on its own key, click **+ CREATE API KEY** at the top right, enter a name like `Awwtomation` under **API key name**, then click **CREATE KEY**. The new key appears in the table, ready to copy. There is no separate key per product, so one is enough.",
+      "url": "https://online.seranking.com/admin.api.dashboard.html",
+      "screen": {
+        "url": "online.seranking.com/admin.api.dashboard.html",
+        "sidebarActive": "Dashboard",
+        "breadcrumb": "API / Dashboard",
+        "bodyTitle": "API Dashboard",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create API key",
+            "fields": [
+              {
+                "label": "API key name",
+                "value": "Awwtomation",
+                "placeholder": "Demo",
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "CREATE KEY",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "Paste it into **SE Ranking API key**. Awwtomation checks it with three free calls, which spend no credits, and tells you what the key reaches and how many credits are left.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Data API",
+      "why": "Keyword research, domain analysis, backlinks, SERP results, AI search and website audits for any site. Spends API credits, and each tool says how many. Failed calls are free."
+    },
+    {
+      "scope": "Project API",
+      "why": "Your projects, rank tracking, competitors, audits, backlink checker, AI Result Tracker, marketing plan and sub-accounts. Uses your plan's limits, not credits."
+    },
+    {
+      "scope": "Local Marketing API",
+      "why": "Read-only reports on your locations: Google Business Profile, business listings, reviews, local rankings and audits. Uses no credits. Every plan includes 3 locations."
+    },
+    {
+      "scope": "SE Visible API",
+      "why": "AI visibility projects, brands, topics, prompts and sources. Needs an SE Visible subscription. Uses no credits."
+    }
+  ],
+  "verify": "Awwtomation shows SE Ranking as Verified, labelled with your name and email, and lists what the key reaches. Ask for your projects: seranking_list_projects answers with each project's id and name. Ask about any domain to try the data side: seranking_check_domain spends about 215 credits.",
+  "troubleshooting": [
+    {
+      "problem": "\"SE Ranking didn't accept this key\"",
+      "cause": "The key was copied incompletely or has been deleted, or it belongs to a sub-account.",
+      "fix": "Copy it again from API, Dashboard, or create a new one there. On a sub-account, ask your account administrator for the key."
+    },
+    {
+      "problem": "\"SE Ranking knows this key, but the subscription behind it has ended\"",
+      "cause": "The plan has lapsed.",
+      "fix": "Check Profile & Preferences, Billing in SE Ranking, then connect again."
+    },
+    {
+      "problem": "A tool answers Insufficient funds",
+      "cause": "The account is out of API credits. Project, Local Marketing and SE Visible tools keep working.",
+      "fix": "Add credits on the Subscription page in SE Ranking, or wait for the monthly allowance."
+    },
+    {
+      "problem": "A tool answers 429 Too Many Requests",
+      "cause": "Something else is sharing this key, as limits count per key. Awwtomation spaces out its own calls.",
+      "fix": "Wait a moment and try again. Repeated overruns can lock a key for 10 minutes or longer, so give busy scripts their own key."
+    },
+    {
+      "problem": "A domain returns nothing",
+      "cause": "SE Ranking has no data for it, or it is one of the very large sites the API doesn't serve, such as google.com.",
+      "fix": "Try a smaller domain, or a different country with source."
+    },
+    {
+      "problem": "A tool answers that this key can't use that",
+      "cause": "Your plan may not include that product, or the project belongs to another account.",
+      "fix": "seranking_connection_profile shows what the key reaches. Check the plan under Billing in SE Ranking."
+    }
+  ],
+  "apiBaseUrl": "https://api.seranking.com",
+  "rateLimits": "Per key, over a rolling second: 10 requests a second on the Data API, and 5 on the Project API. Data API trial accounts get 1 a second. Over the limit, SE Ranking answers HTTP 429, and repeated overruns on the Project API lock the key for 10 minutes or longer. Awwtomation spaces out its calls on each key.",
+  "sources": [
+    "https://seranking.com/api/how-to-get-api/",
+    "https://seranking.com/api/rate-limits/",
+    "https://seranking.com/api/data/getting-started/",
+    "https://seranking.com/api/project/getting-started/",
+    "https://seranking.com/api/local-marketing-api/getting-started/",
+    "https://seranking.com/api/se-visible/getting-started/",
+    "https://github.com/seranking/openapi"
+  ]
+}

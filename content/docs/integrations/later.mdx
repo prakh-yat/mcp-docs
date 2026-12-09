@@ -1,0 +1,97 @@
+---
+title: "Later Influence"
+description: "Connect Later Influence to pull read-only influencer marketing reports on campaign, creator, and post performance. MCP setup guide for Claude and ChatGPT."
+slug: "later"
+authKind: "credentials"
+category: "Ads & Social"
+providerDocsUrl: "https://docs.reporting.api.later.com/getting-started"
+tagline: "Connect Later Influence to pull read-only influencer marketing reports on campaign, creator, and post performance."
+---
+You paste a Client ID and Client secret that Later issues by hand for the Later Influence Reporting API. There is no self-serve page.
+
+<FactRow items={[{"label":"Setup time","value":"2 min of work, plus however long Later takes to send the credentials"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://reporting.api.later.com/v2"},{"label":"Rate limits","value":"120 requests per minute per IP. Over the limit returns 429, and every response carries X-Ratelimit-Limit and X-Ratelimit-Window headers."}]} />
+
+## What you need
+
+- A Later Influence subscription, formerly Mavrck. The Reporting API covers influencer marketing reports, not Later Social scheduling plans
+- Someone at Later to ask: your account team, or the Reporting API contact in Later's docs
+- Read-only expectations. The API reports on campaigns, creators and posts and cannot publish or schedule
+
+## Get your Later Influence credentials
+
+<Steps>
+
+<Step>
+
+### Check that you are on Later Influence
+
+The API Later documents is the read-only **Later Influence Reporting API**, which returns campaign, creator and post analytics. We found no public API for Later Social, the scheduling product. If you only use Later for scheduling, this connection has nothing to read.
+
+[Go to this page in Later Influence](https://docs.reporting.api.later.com/getting-started)
+
+</Step>
+
+<Step>
+
+### Ask Later for Reporting API access
+
+Email your Later account team, or **urvash.chheda@later.com**, with the subject **Reporting API access**. Say which **instances**, meaning your Later Influence workspaces, the connection should read. Later sets this up by hand and sends back a `clientId` and a `clientSecret`.
+
+[Go to this page in Later Influence](https://docs.reporting.api.later.com/getting-started)
+
+<StepScreen console={{"name":"Later Influence Reporting API docs","theme":"light","brand":"#5124C1","sidebarDark":false,"nav":[{"label":"Getting started","icon":"Rocket","section":"Guides"},{"label":"Authentication","icon":"Key","section":"Guides"},{"label":"Querying the API","icon":"Code","section":"Guides"},{"label":"Errors & troubleshooting","icon":"Wrench","section":"Guides"},{"label":"API Reference","icon":"FileText","section":"Reference"}],"topbar":{"search":true,"searchPlaceholder":"Search documentation","account":"Later Influence","actions":["Support","later.com"]}}} screen={{"url":"docs.reporting.api.later.com/getting-started","sidebarActive":"Getting started","breadcrumb":"Reporting API / Getting started","bodyTitle":"Getting started","bodySubtitle":"Query influencer campaign, creator and post performance from your own systems.","elements":[{"kind":"banner","tone":"info","text":"Access is granted by Later. Request credentials through your account team."},{"kind":"kv","title":"What Later sends back","rows":[["clientId","****7b19"],["clientSecret","****c204"]]},{"kind":"note","text":"No button anywhere in the Later app creates these values."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the pair into Awwtomation
+
+Put the values in **Client ID** and **Client secret**, then click connect. Awwtomation checks them with Later straight away and tells you what to do if something is wrong. There is nothing else to set up: it signs in for you and keeps access fresh.
+
+</Step>
+
+<Step>
+
+### Ask your first question
+
+Try **How did my influencer program do last month compared with the month before?** or **Who were my top creators this quarter?** Your agent can also find a campaign by name, so you don't need any ids.
+
+</Step>
+
+</Steps>
+
+## Add Later Influence to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Later Influence** to open **Connect Later Influence**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="later" />
+
+**Check and connect.** As you paste, the form checks the credential with Later Influence and shows the account it reached, and whether the key can make changes or is read-only. **Connect Later Influence** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Later Influence while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks Later Influence as Connected and shows how many instances it can read. It checks by signing in with your Client ID and Client secret and listing your instances.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Later did not accept this Client ID and Client secret","cause":"One of the two values is wrong or incomplete. Later answered 401 with type ANL_00401.","fix":"Copy both again exactly as Later sent them. If it still fails, ask Later to check them or issue a new pair."},{"problem":"This API client is turned off","cause":"The values are right but Later has deactivated the client. Later answered 403 with the title Client Disabled.","fix":"Trying again will not help. Ask your Later account team to turn it back on."},{"problem":"No Later Influence instances are linked","cause":"The values are right but no instances are attached to them. Later answered 403 with the title No Accessible Instances.","fix":"Trying again will not help. Ask your Later account team to link your instances."},{"problem":"A report refuses one of the instances","cause":"That instance is not linked to these credentials. Later answered 403 with the title Forbidden.","fix":"Leave the instance out, or ask Later to add it to your credentials."},{"problem":"A report comes back empty","cause":"By default a date range means content published in that range, and nothing went out in those days.","fix":"Widen the dates, or ask for activity recorded in the range, which uses Later's performance date view."},{"problem":"Too many requests","cause":"Later allows 120 requests a minute from one server address, and answered 429.","fix":"Wait a minute and try again. Asking for one report instead of many small ones also helps."},{"problem":"You expected to schedule or publish posts","cause":"The Reporting API is read-only analytics for Later Influence. Later documents no API for Later Social scheduling.","fix":"Use the Later app for scheduling. Awwtomation can only read reporting data."}]} />
+
+## Related links
+
+- [Later Influence API documentation](https://docs.reporting.api.later.com/getting-started)
+- [Later Influence credentials screen](https://docs.reporting.api.later.com/getting-started)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

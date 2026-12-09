@@ -1,0 +1,105 @@
+---
+title: "AiSensy"
+description: "Connect AiSensy to send WhatsApp campaigns and messages, manage contacts and templates, and track campaign analytics. MCP setup for Claude and ChatGPT."
+slug: "aisensy"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://aisensy.stoplight.io/docs/project-api"
+tagline: "Connect AiSensy to send WhatsApp campaigns and messages, manage contacts and templates, and track campaign analytics."
+---
+You paste the project's API key from AiSensy's Manage screen. Pro-plan projects also hand you a Project ID and an App Password, which unlock the Project API tools.
+
+<FactRow items={[{"label":"Setup time","value":"6 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://backend.aisensy.com"},{"label":"Rate limits","value":"Not documented publicly. Throughput is governed by your WhatsApp Business API messaging tier and plan, for example 40 messages per second on higher AiSensy plans."}]} />
+
+## What you need
+
+- An AiSensy project with a verified WhatsApp Business API number (a live, approved WABA)
+- At least one approved WhatsApp template message. API campaigns can only send approved templates
+- A live API campaign, because the Send Campaign tool sends by campaign name
+- A Pro plan if you want the Project API tools, plus a request to AiSensy support for the Project ID and App Password. Basic plans expose only the API key
+- Direct API and Partner API access are granted by AiSensy on request. Skip those fields unless AiSensy has enabled them for you
+
+## Get your AiSensy credentials
+
+<Steps>
+
+<Step>
+
+### Sign in and switch to the right project
+
+Go to app.aisensy.com and sign in. Use the project switcher above the sidebar to select the project holding the WhatsApp number you want Awwtomation to use.
+
+[Go to this page in AiSensy](https://app.aisensy.com/dashboard)
+
+<StepScreen console={{"name":"AiSensy","theme":"light","brand":"#1FA548","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Live Chat","icon":"MessageSquare","badge":"4"},{"label":"Contacts","icon":"Users"},{"label":"Campaigns","icon":"Megaphone"},{"label":"Templates","icon":"FileText"},{"label":"Chatbot","icon":"Zap"},{"label":"Ads Manager","icon":"Tag"},{"label":"Analytics","icon":"ChartBar"},{"label":"Manage","icon":"Wrench","section":"Settings"},{"label":"Billing & Usage","icon":"CreditCard","section":"Settings"}],"topbar":{"search":false,"searchPlaceholder":"Search contacts","account":"Northwind Retail","actions":["Wallet","Help","Notifications"]}}} screen={{"url":"app.aisensy.com/dashboard","sidebarActive":"Dashboard","breadcrumb":null,"bodyTitle":"Dashboard","bodySubtitle":"Northwind Retail / +91 98765 ***21","elements":[{"kind":"banner","tone":"info","text":"Every credential below belongs to the selected project alone."},{"kind":"table","head":["WhatsApp number","Quality","Messaging tier","Status"],"rows":[[{"t":"+91 98765 ***21","sub":"Northwind Retail"},{"pill":"High","tone":"success"},"10,000 / 24h",{"pill":"Connected","tone":"success"}]]},{"kind":"note","text":"Check the project name in the switcher before copying anything."}]}} />
+
+</Step>
+
+<Step>
+
+### Launch a live API campaign
+
+Open **Campaigns**, click **Launch** and choose **API Campaign**. Pick your approved template, set the campaign live, and copy its name exactly.
+
+[Go to this page in AiSensy](https://app.aisensy.com/campaigns)
+
+<StepScreen console={{"name":"AiSensy","theme":"light","brand":"#1FA548","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Live Chat","icon":"MessageSquare","badge":"4"},{"label":"Contacts","icon":"Users"},{"label":"Campaigns","icon":"Megaphone"},{"label":"Templates","icon":"FileText"},{"label":"Chatbot","icon":"Zap"},{"label":"Ads Manager","icon":"Tag"},{"label":"Analytics","icon":"ChartBar"},{"label":"Manage","icon":"Wrench","section":"Settings"},{"label":"Billing & Usage","icon":"CreditCard","section":"Settings"}],"topbar":{"search":false,"searchPlaceholder":"Search contacts","account":"Northwind Retail","actions":["Wallet","Help","Notifications"]}}} screen={{"url":"app.aisensy.com/campaigns","sidebarActive":"Campaigns","breadcrumb":null,"bodyTitle":"Campaigns","bodySubtitle":"API campaigns are the only campaigns the send endpoint can trigger.","tabs":{"items":["All","One-time","API","Ongoing"],"active":"API"},"elements":[{"kind":"toolbar","buttons":[{"label":"Launch","primary":true,"mark":true}]},{"kind":"table","head":["Campaign","Template","Type","Status"],"rows":[[{"t":"order_updates","sub":"Created Mar 4, 2026"},"order_shipped_v2","API",{"pill":"Live","tone":"success"}],[{"t":"cart_recovery","sub":"Created Feb 18, 2026"},"cart_reminder_v1","API",{"pill":"Paused","tone":"warn"}]]},{"kind":"note","text":"Awwtomation references the campaign name verbatim."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the credentials from Manage
+
+Click **Manage** in the sidebar, then **API Keys**. Copy the **API Key**. On a Pro plan also copy the **Project ID** and **App Password** that AiSensy support issued for the project.
+
+[Go to this page in AiSensy](https://app.aisensy.com/manage)
+
+<StepScreen console={{"name":"AiSensy","theme":"light","brand":"#1FA548","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Live Chat","icon":"MessageSquare","badge":"4"},{"label":"Contacts","icon":"Users"},{"label":"Campaigns","icon":"Megaphone"},{"label":"Templates","icon":"FileText"},{"label":"Chatbot","icon":"Zap"},{"label":"Ads Manager","icon":"Tag"},{"label":"Analytics","icon":"ChartBar"},{"label":"Manage","icon":"Wrench","section":"Settings"},{"label":"Billing & Usage","icon":"CreditCard","section":"Settings"}],"topbar":{"search":false,"searchPlaceholder":"Search contacts","account":"Northwind Retail","actions":["Wallet","Help","Notifications"]}}} screen={{"url":"app.aisensy.com/manage","sidebarActive":"Manage","breadcrumb":"Manage / API Keys","bodyTitle":"API Keys","bodySubtitle":"Credentials for the Northwind Retail project.","tabs":{"items":["Profile","Agents","API Keys","Webhooks"],"active":"API Keys"},"elements":[{"kind":"kv","title":"Campaign API","rows":[["API Key","eyJhbG****Xq7T"]]},{"kind":"panel","title":"Project API","fields":[{"label":"Project ID","value":"64f1****a20c","placeholder":null,"mono":true},{"label":"App Password","value":"","placeholder":"Set a password to enable the Project API","mono":false}],"checks":[],"buttons":[{"label":"Regenerate","primary":false,"mark":false},{"label":"Copy","primary":true,"mark":true}]},{"kind":"banner","tone":"warn","text":"Regenerating invalidates the old key immediately."},{"kind":"note","text":"Basic plans show only the API Key. Pro plans add the Project ID and App Password, which AiSensy support issues on request."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the values into Awwtomation
+
+Put the key in **API key**. Fill **App Password** and **Project ID** only if your project showed them, and leave Business ID, Direct API token, Partner API key and Partner ID empty.
+
+</Step>
+
+</Steps>
+
+## Add AiSensy to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **AiSensy** to open **Connect AiSensy**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="aisensy" />
+
+**Check and connect.** As you paste, the form checks the credential with AiSensy and shows the account it reached, and whether the key can make changes or is read-only. **Connect AiSensy** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in AiSensy while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows AiSensy as Connected, and a test send through your live API campaign delivers a WhatsApp message to the destination number you supply.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Campaign not found or invalid campaign","cause":"The campaign name does not match, or the API campaign was never set live.","fix":"Open Campaigns and copy the name exactly as listed, confirming its status is Live."},{"problem":"Sends fail after working fine","cause":"Someone regenerated the project's API key, which invalidates the previous one.","fix":"Copy the new key from Manage, API Keys, and reconnect Awwtomation."},{"problem":"No Project ID or App Password on the API Keys screen","cause":"The project is on the Basic plan, which exposes only the campaign API key, or the Pro credentials have not been issued yet.","fix":"Move the project to Pro, then ask AiSensy support over Live Chat to issue the Project ID and App Password."},{"problem":"Project API tools return unauthorized","cause":"App Password or Project ID missing, mismatched, or belonging to a different project.","fix":"Re-copy both from the same project's API Keys screen. They must be supplied as a pair."},{"problem":"Template rejected on send","cause":"The template is not approved by Meta, or the variable count does not match the template body.","fix":"Check the template's status under Templates and pass exactly as many parameters as the body defines."}]} />
+
+## Related links
+
+- [AiSensy API documentation](https://aisensy.stoplight.io/docs/project-api)
+- [AiSensy credentials screen](https://app.aisensy.com/manage)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

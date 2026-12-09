@@ -1,0 +1,198 @@
+{
+  "slug": "survey-monkey",
+  "credentialSummary": "You end up with the Access Token from a Private app registered in the SurveyMonkey developer portal, plus your account's data region (us, eu or ca), pasted into Awwtomation.",
+  "difficulty": "moderate",
+  "timeEstimate": "6 min",
+  "prerequisites": [
+    "A SurveyMonkey account. Anyone can register a draft app, whose access token queries their own account for 90 days",
+    "A paid SurveyMonkey plan offering direct API access, needed to deploy the app as Private before the draft window ends",
+    "All users of a Private app must belong to the same SurveyMonkey team",
+    "A paid plan for unlimited response detail, since Basic plans are capped at 25 responses per survey",
+    "Knowledge of whether the account sits on the US, EU or Canada data region"
+  ],
+  "console": {
+    "name": "SurveyMonkey Developer Portal",
+    "entryUrl": "https://developer.surveymonkey.com/apps/",
+    "theme": "light",
+    "brand": "#00BF6F",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search the docs",
+      "account": "ops@example.com",
+      "actions": ["Support", "Account"]
+    },
+    "nav": [
+      {"label": "Docs", "icon": "FileText"},
+      {"label": "My Apps", "icon": "Boxes", "badge": "2"},
+      {"label": "API Console", "icon": "Code"},
+      {"label": "App Directory", "icon": "LayoutGrid"},
+      {"label": "Support", "icon": "LifeBuoy", "section": "Help"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in to the developer portal",
+      "body": "Go to **developer.surveymonkey.com** and sign in with the SurveyMonkey login that owns the surveys.",
+      "url": "https://developer.surveymonkey.com/apps/",
+      "screen": null
+    },
+    {
+      "title": "Add a new Private app",
+      "body": "Open the **MY APPS** tab and click **Add a New App**. Name it `Awwtomation`, select **Private App**, then click **Create App**.",
+      "url": "https://developer.surveymonkey.com/apps/",
+      "screen": {
+        "url": "developer.surveymonkey.com/apps",
+        "sidebarActive": "My Apps",
+        "breadcrumb": null,
+        "bodyTitle": "My Apps",
+        "bodySubtitle": "Apps registered against your SurveyMonkey account.",
+        "tabs": {"items": ["Docs", "My Apps", "API Console"], "active": "My Apps"},
+        "elements": [
+          {"kind": "toolbar", "buttons": [{"label": "Add a New App", "primary": true, "mark": true}]},
+          {"kind": "table",
+           "head": ["App name", "Type", "Status", "Created"],
+           "rows": [
+             [{"t": "Awwtomation", "sub": "App ID 8891234560"}, "Private App", {"pill": "Draft", "tone": "warn"}, "Mar 4, 2026"],
+             [{"t": "Internal reporting", "sub": "App ID 1234567890"}, "Private App", {"pill": "Deployed", "tone": "success"}, "Jan 12, 2026"]
+           ]},
+          {"kind": "note", "text": "A newly registered app starts as a Draft."}
+        ]
+      }
+    },
+    {
+      "title": "Tick the scopes the connector needs",
+      "body": "Open the app's **Scopes** and mark **View Surveys**, **View Responses** and **View Response Details** as required. Add the create and modify scopes only if the agent should write.",
+      "url": null,
+      "screen": {
+        "url": "developer.surveymonkey.com/apps/8891234560/settings",
+        "sidebarActive": "My Apps",
+        "breadcrumb": "My Apps / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Private App",
+        "tabs": {"items": ["Settings", "Scopes", "Listing", "Deploy"], "active": "Scopes"},
+        "elements": [
+          {"kind": "panel",
+           "title": "Scopes",
+           "fields": [],
+           "checks": [
+             {"label": "View Surveys (surveys_read)", "checked": true, "hint": "No paid plan required"},
+             {"label": "View Responses (responses_read)", "checked": true, "hint": "Response counts and summaries"},
+             {"label": "View Response Details (responses_read_detail)", "checked": true, "hint": "Basic plans see only 25 responses per survey"},
+             {"label": "Create/Modify Surveys (surveys_write)", "checked": true, "hint": "Only if the agent should build surveys"},
+             {"label": "Create/Modify Collectors (collectors_write)", "checked": false, "hint": "Paid plan needed for anything but weblink collectors"},
+             {"label": "View Contacts (contacts_read)", "checked": false, "hint": "Contact lists and recipients"}
+           ],
+           "buttons": [{"label": "Save Settings", "primary": true, "mark": true}]},
+          {"kind": "note", "text": "Widening scopes after deployment requires redeploying the app."}
+        ]
+      }
+    },
+    {
+      "title": "Copy the Access Token",
+      "body": "Open the app's **Settings** and copy the value labelled **Access Token**. Do not copy the **Client ID** or **Secret**.",
+      "url": null,
+      "screen": {
+        "url": "developer.surveymonkey.com/apps/8891234560/settings",
+        "sidebarActive": "My Apps",
+        "breadcrumb": "My Apps / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Private App",
+        "tabs": {"items": ["Settings", "Scopes", "Listing", "Deploy"], "active": "Settings"},
+        "elements": [
+          {"kind": "banner", "tone": "info", "text": "The Access Token field appears only when the app type is set to Private."},
+          {"kind": "kv",
+           "title": "Credentials",
+           "rows": [["Client ID", "1234567890"], ["Secret", "sm_secret_****b71e"], ["Access Token", "cH1kZ****9Qd2"]]},
+          {"kind": "toolbar", "buttons": [{"label": "Copy Access Token", "primary": true, "mark": true}]},
+          {"kind": "note", "text": "Awwtomation asks for the Access Token, not the Client ID or Secret."}
+        ]
+      }
+    },
+    {
+      "title": "Deploy the app as Private",
+      "body": "Open **Deploy** and publish the app as a **Private App** before the 90 day draft window ends.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Paste the token and region into Awwtomation",
+      "body": "In Awwtomation's SurveyMonkey connector paste the value into **Access token**, set **Data region** to `us`, `eu` or `ca`, then save.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "surveys_read (View Surveys)",
+      "why": "List and read surveys, pages and questions. Works on free accounts."
+    },
+    {
+      "scope": "surveys_write (Create/Modify Surveys)",
+      "why": "Needed for the survey building tools that create, copy and edit surveys."
+    },
+    {
+      "scope": "responses_read (View Responses)",
+      "why": "Read response counts and summaries."
+    },
+    {
+      "scope": "responses_read_detail (View Response Details)",
+      "why": "Read individual answers. Basic plans are capped at 25 responses per survey."
+    },
+    {
+      "scope": "collectors_write (Create/Modify Collectors)",
+      "why": "Create and modify collectors. A paid plan is required for anything other than weblink collectors."
+    },
+    {
+      "scope": "contacts_read / contacts_write",
+      "why": "Only needed if the agent should manage contact lists and recipients."
+    },
+    {
+      "scope": "webhooks_write",
+      "why": "Only needed if the connector should register response webhooks."
+    }
+  ],
+  "verify": "Awwtomation shows the SurveyMonkey connector as Connected, and a test call listing your surveys returns their titles and IDs.",
+  "troubleshooting": [
+    {
+      "problem": "401 with \"Client authentication failed\"",
+      "cause": "The Client ID or Secret was pasted instead of the Access Token, or the token belongs to a different account.",
+      "fix": "Copy the value labelled Access Token in the app's Settings and re-paste it."
+    },
+    {
+      "problem": "The Access Token field is not visible in Settings",
+      "cause": "The app type is not set to Private.",
+      "fix": "Change the app type to Private App in the app's Settings, save, then reload the page."
+    },
+    {
+      "problem": "The connection worked for a while, then stopped",
+      "cause": "The app was left as a Draft, and a draft app is disabled 90 days after registration.",
+      "fix": "Deploy the app as a Private app on a plan with direct API access, then re-copy the token into Awwtomation."
+    },
+    {
+      "problem": "Every call 404s or is rejected even with a fresh token",
+      "cause": "Wrong data region. A token only works against api.surveymonkey.com, api.eu.surveymonkey.com or api.surveymonkey.ca respectively.",
+      "fix": "Change the Data region field to eu or ca and reconnect."
+    },
+    {
+      "problem": "\"Client revoked access grant\"",
+      "cause": "Someone removed the app's authorisation from the SurveyMonkey account.",
+      "fix": "Re-authorise the app in the developer portal and copy the token again."
+    },
+    {
+      "problem": "Only 25 responses come back per survey, or calls fail with error 1005",
+      "cause": "The account is on a Basic plan, which caps responses_read_detail at 25 responses per survey.",
+      "fix": "Upgrade the SurveyMonkey plan for unlimited response access. Nothing changes on the Awwtomation side."
+    }
+  ],
+  "apiBaseUrl": "https://api.surveymonkey.com/v3",
+  "rateLimits": "Draft and Private apps start at 120 requests per minute and 500 requests per day. The daily counter resets at 12:00 AM GMT, and higher daily limits can be purchased. SurveyMonkey allows three overages of up to 150 percent in a rolling 30 day window before enforcing.",
+  "sources": [
+    "https://api.surveymonkey.com/v3/docs",
+    "https://developer.surveymonkey.com/api/v3/#getting-started",
+    "https://developer.surveymonkey.com/api/v3/#scopes",
+    "https://developer.surveymonkey.com/api/v3/#request-and-response-limits",
+    "https://developer.surveymonkey.com/api/v3/#access-url",
+    "https://github.com/SurveyMonkey/public_api_docs/blob/main/includes/_overview.md"
+  ]
+}

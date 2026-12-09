@@ -1,0 +1,107 @@
+---
+title: "Lever"
+description: "Connect Lever to find candidates, move them through hiring stages, manage postings, interviews, feedback and offers, and see each pipeline."
+slug: "lever"
+authKind: "credentials"
+category: "People & HR"
+providerDocsUrl: "https://hire.lever.co/developer/documentation"
+tagline: "Connect Lever to find candidates, move them through hiring stages, manage postings, interviews, feedback and offers, and see each pipeline."
+---
+You paste one value into Awwtomation: a Data API key, which a Super Admin makes under Settings, Integrations and API, API Credentials, ticking which endpoints it may use. A key belongs to one Lever account, and Awwtomation finds your data center by itself, so there is nothing to choose afterwards.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.lever.co/v1"},{"label":"Rate limits","value":"Lever limits each key with a token bucket: a steady 10 requests a second, with bursts up to 20, and answers 429 above that. These numbers can vary with load. Awwtomation retries a brief 429 by itself."}]} />
+
+## What you need
+
+- A Lever account
+- A Super Admin login with permission to manage API credentials
+- Nothing to apply for: the key works as soon as it is made
+- Audit log only: Lever sells audit events as a paid add-on
+- Creating or changing requisitions only: a Super Admin must turn on API management in Lever's requisition settings
+
+## Get your Lever credentials
+
+<Steps>
+
+<Step>
+
+### Open API Credentials
+
+Sign in to Lever as a Super Admin. Open **Settings**, then **Integrations and API**, then the **API Credentials** tab. On an EU account, sign in at `hire.eu.lever.co`.
+
+[Go to this page in Lever](https://hire.lever.co/settings/integrations?tab=api)
+
+<StepScreen console={{"name":"Lever","theme":"light","brand":"#47A7A2","sidebarDark":false,"nav":[{"label":"Integrations and API","icon":"Code"},{"label":"Users","icon":"Users"},{"label":"Pipeline and Archive Reasons","icon":"Settings"},{"label":"Job Site","icon":"Globe"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Sam Lee","actions":["Help","Settings"]}}} screen={{"url":"hire.lever.co/settings/integrations","sidebarActive":"Integrations and API","breadcrumb":"Settings / Integrations and API / API Credentials","bodyTitle":"API Credentials","bodySubtitle":"Keys for your account's Data API and Postings API.","elements":[{"kind":"toolbar","buttons":[{"label":"Generate New Key","primary":true,"mark":true}]},{"kind":"empty","text":"Your Data API keys are listed here","hint":"Make a new one just for Awwtomation, so you can change or remove it on its own."}]}} />
+
+</Step>
+
+<Step>
+
+### Generate a Data API key
+
+Under the **Data API**, click **Generate New Key** and name it `Awwtomation`. Do not use a Postings API key: it will not work here. Turn on **access to confidential data** only if the AI should see confidential roles. **That choice cannot be changed later.**
+
+[Go to this page in Lever](https://hire.lever.co/settings/integrations?tab=api)
+
+<StepScreen console={{"name":"Lever","theme":"light","brand":"#47A7A2","sidebarDark":false,"nav":[{"label":"Integrations and API","icon":"Code"},{"label":"Users","icon":"Users"},{"label":"Pipeline and Archive Reasons","icon":"Settings"},{"label":"Job Site","icon":"Globe"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Sam Lee","actions":["Help","Settings"]}}} screen={{"url":"hire.lever.co/settings/integrations","sidebarActive":"Integrations and API","breadcrumb":"Settings / Integrations and API / API Credentials","bodyTitle":"API Credentials","elements":[{"kind":"modal","title":"Generate new key","fields":[{"label":"Key name","value":"Awwtomation","placeholder":"What this key is for"},{"label":"Access to confidential data","value":"Off","hint":"Can only be set now"}],"buttons":[{"label":"Generate key","primary":true,"mark":true},{"label":"Cancel","primary":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Tick what the AI may do, and copy the key
+
+Lever lists every endpoint with a read and a write choice. For reading, start with Opportunities, Contacts, Postings, Stages, Archive Reasons, Users, Notes, Feedback and Interviews, or choose all of them. Add write access only where the AI should make changes. **Copy the key now: Lever shows it only once.** Then click **Done**.
+
+[Go to this page in Lever](https://hire.lever.co/settings/integrations?tab=api)
+
+<StepScreen console={{"name":"Lever","theme":"light","brand":"#47A7A2","sidebarDark":false,"nav":[{"label":"Integrations and API","icon":"Code"},{"label":"Users","icon":"Users"},{"label":"Pipeline and Archive Reasons","icon":"Settings"},{"label":"Job Site","icon":"Globe"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Sam Lee","actions":["Help","Settings"]}}} screen={{"url":"hire.lever.co/settings/integrations","sidebarActive":"Integrations and API","breadcrumb":"Settings / Integrations and API / API Credentials / Awwtomation","bodyTitle":"Awwtomation","elements":[{"kind":"panel","title":"Permissions","note":"Choose which endpoints this key can call.","checks":[{"label":"Opportunities: Read","checked":true},{"label":"Contacts: Read","checked":true},{"label":"Postings: Read","checked":true},{"label":"Stages: Read","checked":true},{"label":"Users: Read","checked":true},{"label":"Notes: Read","checked":true},{"label":"Opportunities: Write","checked":false,"hint":"Only if the AI should move or add candidates"}],"buttons":[{"label":"Done","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+Paste the key into Awwtomation's Lever form and click **Connect**. Awwtomation finds whether your account is on Lever's global or EU data center and shows the account's name. Lever records most changes under a person: under **More options** you can enter the teammate they should go under, usually you. Leave it empty and Awwtomation uses your only Super Admin if there is one, or the AI asks you when it first needs a name.
+
+[Go to this page in Lever](https://hire.lever.co/developer/documentation#authentication)
+
+</Step>
+
+</Steps>
+
+## Add Lever to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Lever** to open **Connect Lever**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="lever" />
+
+**Check and connect.** As you paste, the form checks the credential with Lever and shows the account it reached, and whether the key can make changes or is read-only. **Connect Lever** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Lever while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Lever connector as Connected with your account's name, says whose name changes will go under, and notes if the key may not read Users or Postings.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Lever did not accept this key","cause":"The key was copied with something extra or cut short, it was deleted, or it is a Postings API key.","fix":"Lever cannot show a key again. Generate a new one under the Data API and connect again."},{"problem":"A tool answers 403 and names an endpoint","cause":"That endpoint is not ticked on this key.","fix":"Open the key under API Credentials, tick that endpoint, and try again. You do not need to connect again."},{"problem":"A confidential role or candidate does not appear","cause":"Lever hides confidential records by default, and only a key made with confidential access can read them.","fix":"Ask the AI to include confidential records. If it still cannot, generate a new key with access to confidential data on, then connect again."},{"problem":"The AI asks whose name to use","cause":"Lever needs a person's name on some changes, and Awwtomation does not guess between several Super Admins.","fix":"Tell it which teammate, or connect again with Act as this user set under More options."},{"problem":"Creating a requisition answers 403","cause":"API management of requisitions is off on your account.","fix":"A Super Admin can turn it on in Lever's requisition settings."},{"problem":"Lever has no user with that email","cause":"The address under Act as this user is not on your Lever account.","fix":"Check the address, or leave the field empty."},{"problem":"A webhook never fires","cause":"Lever also needs a Super Admin to turn on that event group.","fix":"Open Settings, Integrations and API, Webhooks in Lever and turn it on."}]} />
+
+## Related links
+
+- [Lever API documentation](https://hire.lever.co/developer/documentation)
+- [Lever credentials screen](https://hire.lever.co/settings/integrations?tab=api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

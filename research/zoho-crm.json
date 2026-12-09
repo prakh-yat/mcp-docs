@@ -1,0 +1,465 @@
+{
+  "slug": "zoho-crm",
+  "credentialSummary": "You paste the Client ID and Client secret of a Server-based Application you register in the Zoho API Console, then sign in with Zoho and pick the CRM organization to connect.",
+  "difficulty": "moderate",
+  "timeEstimate": "6 min",
+  "prerequisites": [
+    "A Zoho CRM organization on any edition. Free includes 5,000 API credits a day.",
+    "A Zoho CRM profile that is allowed to use the API. If the connect stops with a permission error, an administrator can turn it on under Setup, Security Control, Profiles.",
+    "Knowing which Zoho data center your account lives in: the domain you sign in at, such as zoho.com, zoho.eu, zoho.in or zoho.com.au.",
+    "Awwtomation's callback URL from the connect form: https://app.awwtomation.com/api/providers/zoho-crm/callback"
+  ],
+  "console": {
+    "name": "Zoho API Console",
+    "entryUrl": "https://api-console.zoho.com/",
+    "theme": "light",
+    "brand": "#006EB9",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "ops@acme.com",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Applications",
+        "icon": "LayoutGrid",
+        "section": "API Console"
+      },
+      {
+        "label": "Client Details",
+        "icon": "FileText",
+        "section": "Awwtomation"
+      },
+      {
+        "label": "Client Secret",
+        "icon": "KeyRound",
+        "section": "Awwtomation"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings",
+        "section": "Awwtomation"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API Console for your data center",
+      "body": "Sign in at **api-console.zoho.com** as the Zoho user whose CRM access the AI should have. If your Zoho account lives in another data center, use that data center's console instead, for example **api-console.zoho.eu**, **api-console.zoho.in** or **api-console.zoho.com.au**. Click **Get Started** on your first visit, or **Add Client** if you already have clients.",
+      "url": "https://api-console.zoho.com/",
+      "screen": {
+        "url": "api-console.zoho.com",
+        "sidebarActive": "Applications",
+        "breadcrumb": "API Console / Applications",
+        "bodyTitle": "Applications",
+        "bodySubtitle": "Clients registered to call Zoho APIs with OAuth 2.0.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Add Client",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Client name",
+              "Client type",
+              "Client ID"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Reporting script",
+                  "sub": "Created Mar 4, 2026"
+                },
+                {
+                  "pill": "Self Client",
+                  "tone": "neutral"
+                },
+                "1000.7Q2L****WK9T"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The console shows the clients of the data center you signed in to. A client made at api-console.zoho.eu does not appear at api-console.zoho.com."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Choose Server-based Applications",
+      "body": "Pick **Server-based Applications** and click **Create Now**. Awwtomation signs you in through a redirect, so the other client types, Self Client included, cannot complete the connection.",
+      "url": "https://api-console.zoho.com/",
+      "screen": {
+        "url": "api-console.zoho.com/add",
+        "sidebarActive": "Applications",
+        "breadcrumb": "API Console / Applications / Choose a client type",
+        "bodyTitle": "Choose a client type",
+        "bodySubtitle": "The client type decides how users authorize your application.",
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "Client type",
+              "Use it for"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Client-based Applications"
+                },
+                "Apps that run only in the browser"
+              ],
+              [
+                {
+                  "t": "Server-based Applications",
+                  "sub": "Pick this one"
+                },
+                "Web apps with a server that redirect users to Zoho to authorize"
+              ],
+              [
+                {
+                  "t": "Mobile-based Applications"
+                },
+                "Apps on phones and tablets"
+              ],
+              [
+                {
+                  "t": "Non-browser Mobile Applications"
+                },
+                "Devices without a browser, such as smart TVs"
+              ],
+              [
+                {
+                  "t": "Self Client"
+                },
+                "Back-end scripts with no redirect"
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create Now",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Server-based Applications is the only type that accepts Awwtomation's redirect URL."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the client and add Awwtomation's redirect URI",
+      "body": "Enter a **Client Name** such as `Awwtomation` and any **Homepage URL**, for example `https://app.awwtomation.com`. Paste `https://app.awwtomation.com/api/providers/zoho-crm/callback` into **Authorized Redirect URI**, then click **Create**.",
+      "url": "https://api-console.zoho.com/",
+      "screen": {
+        "url": "api-console.zoho.com/add",
+        "sidebarActive": "Applications",
+        "breadcrumb": "API Console / Applications / Server-based Applications",
+        "bodyTitle": "Server-based Applications",
+        "bodySubtitle": "Enter the client's details.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Client details",
+            "fields": [
+              {
+                "label": "Client Name",
+                "value": "Awwtomation",
+                "mono": false
+              },
+              {
+                "label": "Homepage URL",
+                "value": "https://app.awwtomation.com",
+                "mono": true
+              },
+              {
+                "label": "Authorized Redirect URI",
+                "value": "https://app.awwtomation.com/api/providers/zoho-crm/callback",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Zoho matches the redirect URI exactly, so paste it from the Awwtomation connect form rather than typing it."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and Client Secret",
+      "body": "Open the **Client Secret** tab and copy **Client ID** (it starts with `1000.`) and **Client Secret**. You only need the **Settings** tab if people in other data centers will sign in through this client: there you can turn on Multi-DC and tick their data centers.",
+      "url": "https://api-console.zoho.com/",
+      "screen": {
+        "url": "api-console.zoho.com/client/1000.X8RT****MQ2Z",
+        "sidebarActive": "Client Secret",
+        "breadcrumb": "API Console / Awwtomation / Client Secret",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Server-based Applications",
+        "tabs": {
+          "items": [
+            "Client Details",
+            "Client Secret",
+            "Settings"
+          ],
+          "active": "Client Secret"
+        },
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Client Secret",
+            "rows": [
+              [
+                "Client ID",
+                "1000.X8RT****MQ2Z"
+              ],
+              [
+                "Client Secret",
+                "4c1f****b07e"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The Client ID stays the same in every data center; with Multi-DC on, Zoho can give each data center its own secret."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste both values into Awwtomation and sign in with Zoho",
+      "body": "In Awwtomation, paste the values into **Client ID** and **Client secret**. Only if you created the client outside zoho.com, open **More options** and type that data center into **Zoho data center**, for example `EU`, `IN` or `AU`. Click **Sign in with Zoho**, choose the CRM organization if Zoho asks, and accept the permissions.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "ZohoCRM.modules.READ",
+      "why": "Reads records in every module, standard and custom: get_records, get_record, search_records, get_related_records, deleted records and record counts. Without it almost nothing works."
+    },
+    {
+      "scope": "ZohoCRM.modules.emails.READ",
+      "why": "Reads the emails linked to a record (list_record_emails, get_record_email) and their attachments."
+    },
+    {
+      "scope": "ZohoCRM.settings.READ",
+      "why": "Reads the org's setup: modules, fields, layouts, custom views, pipelines, Blueprints, workflow rules and territories. get_modules, get_fields and describe_module need it, and so do the automatic field lists on record reads."
+    },
+    {
+      "scope": "ZohoCRM.users.READ",
+      "why": "Lists users and reads one (list_users, get_user). Awwtomation also reads the signed-in user at connect time to show it on the connection."
+    },
+    {
+      "scope": "ZohoCRM.org.READ",
+      "why": "Reads the organization's details. Awwtomation calls it when you connect to name the connection and record its time zone, currency and data center, so the connect fails without it."
+    },
+    {
+      "scope": "ZohoCRM.coql.READ",
+      "why": "Runs COQL queries: run_coql_query and the structured query tool."
+    },
+    {
+      "scope": "ZohoCRM.bulk.READ",
+      "why": "Bulk read jobs: create_bulk_read_job, get_bulk_read_job and download_bulk_read_result for exports of up to 200,000 records."
+    },
+    {
+      "scope": "ZohoCRM.bulk.backup.READ",
+      "why": "Reads data backup schedules, history and download links."
+    },
+    {
+      "scope": "ZohoCRM.notifications.READ",
+      "why": "Lists the notification channels Zoho pushes record changes to."
+    },
+    {
+      "scope": "ZohoCRM.files.READ",
+      "why": "Downloads a file from Zoho CRM's file system by its id (download_file)."
+    },
+    {
+      "scope": "ZohoFiles.files.READ",
+      "why": "Downloads an exported audit log from Zoho's file server."
+    },
+    {
+      "scope": "ZohoCRM.templates.email.READ",
+      "why": "Lists email templates (list_email_templates)."
+    },
+    {
+      "scope": "ZohoCRM.templates.inventory.READ",
+      "why": "Reads inventory templates for quotes, sales orders, purchase orders and invoices."
+    },
+    {
+      "scope": "ZohoCRM.mass_update.READ",
+      "why": "Checks the status of a mass update job (get_mass_update_status)."
+    },
+    {
+      "scope": "ZohoCRM.mass_delete.READ",
+      "why": "Checks the status of a mass delete job."
+    },
+    {
+      "scope": "ZohoCRM.mass_convert.leads.READ",
+      "why": "Checks the status of a mass lead conversion job."
+    },
+    {
+      "scope": "ZohoCRM.change_owner.READ",
+      "why": "Checks mass owner-change and user transfer jobs."
+    },
+    {
+      "scope": "ZohoCRM.apis.READ",
+      "why": "Lists the APIs available to the org (list_available_apis)."
+    },
+    {
+      "scope": "ZohoCRM.features.READ",
+      "why": "Reads which features and limits the org's edition and user licenses include."
+    },
+    {
+      "scope": "ZohoCRM.zia.enrichment.READ",
+      "why": "Reads Zia data enrichment configurations and field mappings."
+    },
+    {
+      "scope": "ZohoCRM.modules.ALL",
+      "why": "Creates, updates, upserts and deletes records, and covers notes, attachments, tags, lead conversion, related-record links and Blueprint transitions. Without it every record write fails with OAUTH_SCOPE_MISMATCH."
+    },
+    {
+      "scope": "ZohoCRM.settings.ALL",
+      "why": "Changes the org's setup: fields, layouts, custom views, workflow rules, Blueprints, cadences, territories, webforms and kiosks. Only the setup tools beyond the default set use it."
+    },
+    {
+      "scope": "ZohoCRM.users.ALL",
+      "why": "Adds and updates users and assigns them to territories."
+    },
+    {
+      "scope": "ZohoCRM.org.ALL",
+      "why": "Changes organization-level details such as the org photo."
+    },
+    {
+      "scope": "ZohoCRM.bulk.CREATE",
+      "why": "Starts bulk write jobs that insert, update or upsert records from an uploaded file."
+    },
+    {
+      "scope": "ZohoCRM.bulk.backup.ALL",
+      "why": "Schedules and cancels data backups."
+    },
+    {
+      "scope": "ZohoCRM.notifications.ALL",
+      "why": "Turns on, updates and turns off notification channels. Awwtomation's 25 Zoho CRM webhook triggers, such as Lead created and Deal updated, are registered this way."
+    },
+    {
+      "scope": "ZohoCRM.send_mail.all.CREATE",
+      "why": "Sends email from a record (send_email). Each send costs 20 API credits."
+    },
+    {
+      "scope": "ZohoCRM.files.CREATE",
+      "why": "Uploads files to Zoho CRM's file system (upload_files) so they can be attached to file and image fields."
+    },
+    {
+      "scope": "ZohoFiles.files.ALL",
+      "why": "Uploads the file a bulk write job reads, and downloads data backup files."
+    },
+    {
+      "scope": "ZohoCRM.mass_update.UPDATE",
+      "why": "Updates up to 500 records in one call (mass_update_records)."
+    },
+    {
+      "scope": "ZohoCRM.mass_delete.DELETE",
+      "why": "Deletes records in bulk (mass_delete_records), which is kept out of the default tool set."
+    },
+    {
+      "scope": "ZohoCRM.mass_convert.leads.CREATE",
+      "why": "Converts many leads in one job (mass_convert_leads)."
+    },
+    {
+      "scope": "ZohoCRM.change_owner.CREATE",
+      "why": "Changes record owners, one record or many (change_record_owner, mass_change_owner), and transfers a user's records."
+    },
+    {
+      "scope": "ZohoCRM.composite_requests.CUSTOM",
+      "why": "Sends several API calls as one composite request (run_composite_request)."
+    },
+    {
+      "scope": "ZohoCRM.zia.enrichment.CREATE",
+      "why": "Creates Zia data enrichment configurations."
+    },
+    {
+      "scope": "ZohoCRM.zia.enrichment.UPDATE",
+      "why": "Updates Zia data enrichment configurations."
+    },
+    {
+      "scope": "ZohoCRM.zia.enrichment.DELETE",
+      "why": "Deletes a Zia data enrichment configuration."
+    }
+  ],
+  "verify": "Awwtomation shows Zoho CRM as Connected under your organization's company name, and zoho_crm_get_organization returns that org with its time zone and currency while zoho_crm_get_modules lists your modules' API names.",
+  "troubleshooting": [
+    {
+      "problem": "\"Zoho did not accept the Client ID and Client secret for the United States data center\"",
+      "cause": "The client was created in another data center's console, such as api-console.zoho.eu, while **Zoho data center** was left empty, or one of the values was mistyped.",
+      "fix": "Type that data center (EU, IN, AU, JP, CA, SA, UK, AE, SG or CN) into **Zoho data center** under **More options**, or turn on Multi-DC on the client's **Settings** tab. Recopy both values from the **Client Secret** tab."
+    },
+    {
+      "problem": "\"Zoho rejected the redirect URI\"",
+      "cause": "The client's **Authorized Redirect URI** does not exactly match Awwtomation's callback.",
+      "fix": "Open the client in the API Console, correct **Authorized Redirect URI** on the **Client Details** tab to `https://app.awwtomation.com/api/providers/zoho-crm/callback`, save, and connect again."
+    },
+    {
+      "problem": "\"The Zoho sign-in expired before it could be completed\"",
+      "cause": "Zoho's authorization codes last about two minutes, and the consent screen was left open too long.",
+      "fix": "Click **Sign in with Zoho** again and accept the consent screen without waiting."
+    },
+    {
+      "problem": "\"Your Zoho CRM profile is not allowed to use the API\"",
+      "cause": "Zoho answered NO_PERMISSION: the signed-in user's profile does not include API access.",
+      "fix": "Ask a Zoho CRM administrator to turn on Zoho CRM API Access for your profile under Setup, Security Control, Profiles, or connect as a user whose profile has it."
+    },
+    {
+      "problem": "\"Zoho signed you in but did not grant access to your Zoho CRM organization\"",
+      "cause": "Zoho answered OAUTH_SCOPE_MISMATCH: the permissions were not all accepted, or the Zoho account has no CRM organization.",
+      "fix": "Connect again and accept every permission on Zoho's consent screen. Make sure the Zoho user you sign in with belongs to a Zoho CRM organization."
+    },
+    {
+      "problem": "A working connection stops with \"Zoho no longer accepts this connection's authorization\"",
+      "cause": "The refresh token was revoked, the user's password changed, or more than 20 connections were made for the same Zoho user and client, which makes Zoho retire the oldest.",
+      "fix": "Disconnect and reconnect Zoho CRM. Avoid reconnecting the same user many times with one client."
+    },
+    {
+      "problem": "LIMIT_EXCEEDED or TOO_MANY_REQUESTS",
+      "cause": "The organization used up its rolling 24-hour API credits or hit its edition's concurrency limit. Record counts, bulk reads and email sends cost more credits than plain reads.",
+      "fix": "Wait and retry, split large jobs, and use a bulk read job instead of paging through thousands of records."
+    }
+  ],
+  "apiBaseUrl": "https://www.zohoapis.com/crm/v8",
+  "rateLimits": "API credits per organization on a rolling 24-hour window: Free 5,000; Standard 50,000 plus 250 per user license (up to 100,000); Professional 50,000 plus 500 per license (up to 3,000,000); Enterprise 50,000 plus 1,000 per license (up to 5,000,000); Ultimate 50,000 plus 2,000 per license. Concurrent calls are capped at 5 to 25 by edition, and Zoho mints at most 10 access tokens per refresh token every 10 minutes.",
+  "sources": [
+    "https://www.zoho.com/crm/developer/docs/api/v8/register-client.html",
+    "https://www.zoho.com/accounts/protocol/oauth-setup.html",
+    "https://www.zoho.com/crm/developer/docs/api/v8/multi-dc.html",
+    "https://www.zoho.com/crm/developer/docs/api/v8/api-limits.html",
+    "https://www.zoho.com/crm/developer/docs/api/v8/oauth-overview.html",
+    "https://help.zoho.com/portal/en/kb/crm/users-and-control/profile-management/articles/manage-profile-permissions"
+  ]
+}

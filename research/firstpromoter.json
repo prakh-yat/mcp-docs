@@ -1,0 +1,217 @@
+{
+  "slug": "firstpromoter",
+  "credentialSummary": "You paste two values into Awwtomation: an API key and your Account ID, both from Settings, Integrations, Manage API Keys in FirstPromoter. The Account ID names the one account this connection uses, so there is nothing to choose afterwards.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A FirstPromoter account on any plan: its pricing page lists developer APIs and webhooks on Starter, Business and Enterprise",
+    "Access to Settings in your FirstPromoter dashboard",
+    "Nothing to apply for: the key works straight away",
+    "Embedding the promoter dashboard in your own app needs Business or higher and a custom domain"
+  ],
+  "console": {
+    "name": "FirstPromoter",
+    "entryUrl": "https://login.firstpromoter.com/",
+    "theme": "light",
+    "brand": "#409AE6",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Sam Lee",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "LayoutDashboard"
+      },
+      {
+        "label": "Promoters",
+        "icon": "Users"
+      },
+      {
+        "label": "Referrals",
+        "icon": "UserPlus"
+      },
+      {
+        "label": "Commissions",
+        "icon": "Coins"
+      },
+      {
+        "label": "Payouts",
+        "icon": "Wallet"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Manage API Keys",
+      "body": "Log in to FirstPromoter at `login.firstpromoter.com`. Open **Settings**, then **Integrations**, then **Manage API Keys**.",
+      "url": "https://login.firstpromoter.com/",
+      "screen": {
+        "url": "login.firstpromoter.com",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Integrations",
+        "bodyTitle": "Integrations",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Awwtomation needs two values from here: a new API key and your Account ID."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create an API key",
+      "body": "Click **Add new Key**, give it a name such as `Awwtomation`, and click **Create**. Copy the key right away: FirstPromoter asks you to store it as soon as it is made. It gives full access to your FirstPromoter account, so do not share it anywhere else.",
+      "url": "https://docs.firstpromoter.com/api-reference-v2/api-admin/authentication",
+      "screen": {
+        "url": "login.firstpromoter.com",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Integrations / Manage API Keys",
+        "bodyTitle": "Add new Key",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "New API key",
+            "fields": [
+              {
+                "label": "Key name",
+                "value": "Awwtomation",
+                "hint": "Any name you will recognise later"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy your Account ID",
+      "body": "Stay on the same panel and copy your **Account ID**. FirstPromoter needs it with every request, because it says which account the key is for.",
+      "url": "https://docs.firstpromoter.com/api-reference-v2/api-admin/authentication",
+      "screen": {
+        "url": "login.firstpromoter.com",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Integrations",
+        "bodyTitle": "Integrations",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API",
+            "fields": [
+              {
+                "label": "Account ID",
+                "value": "123456",
+                "hint": "Copy this too"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Connect in Awwtomation",
+      "body": "Paste the **API key** and **Account ID** into Awwtomation's FirstPromoter form and click **Connect**. Awwtomation checks them with FirstPromoter. Leave **V1 API key** under More options blank unless you need the older V1 tools and FirstPromoter refuses your main key on them.",
+      "url": "https://docs.firstpromoter.com/api-reference-v2/api-admin/authentication"
+    },
+    {
+      "title": "Check it is connected",
+      "body": "The FirstPromoter card in Awwtomation reads **Connected**, with your Account ID. New connections start read-only, so accepting promoters, approving commissions and marking payouts as paid wait until an owner or admin allows write actions in Awwtomation.",
+      "url": null,
+      "screen": {
+        "url": "app.awwtomation.com",
+        "sidebarActive": null,
+        "breadcrumb": "Connectors / FirstPromoter",
+        "bodyTitle": "FirstPromoter",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Connection",
+            "rows": [
+              [
+                "Status",
+                "Connected"
+              ],
+              [
+                "Account",
+                "FirstPromoter account 123456"
+              ],
+              [
+                "Access",
+                "Read only"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "API key",
+      "why": "FirstPromoter has one kind of API key, with full access to the account and no scopes to choose. To limit the AI, keep write actions off in Awwtomation: every tool that changes something is then hidden and refused."
+    },
+    {
+      "scope": "Account ID",
+      "why": "Sent with every request to say which account the key is for. It is stored with the connection, and the AI cannot change it."
+    }
+  ],
+  "verify": "Awwtomation shows the FirstPromoter connector as Connected, labelled with your Account ID, after one read of your promoters.",
+  "troubleshooting": [
+    {
+      "problem": "FirstPromoter did not accept this API key and Account ID",
+      "cause": "The key or the Account ID was copied only in part, or the key has been deleted.",
+      "fix": "Open Settings, Integrations, Manage API Keys in FirstPromoter. Copy the Account ID again, add a new key if you no longer have the old one, then connect again."
+    },
+    {
+      "problem": "FirstPromoter did not accept the V1 API key",
+      "cause": "The main key and Account ID work, but the optional V1 key does not.",
+      "fix": "Copy the V1 key again from Settings in FirstPromoter, or leave the field blank. Only the older V1 tools use it."
+    },
+    {
+      "problem": "FirstPromoter is limiting requests",
+      "cause": "FirstPromoter allows 400 requests per minute per account, shared by everything using it.",
+      "fix": "Wait a minute and try again. If your own scripts use the same account, space them out."
+    },
+    {
+      "problem": "A bulk action says in_progress",
+      "cause": "FirstPromoter runs bulk actions on more than 5 records in the background.",
+      "fix": "This is normal. The AI can check on it with the wait for batch tool. Do not repeat the action."
+    },
+    {
+      "problem": "Creating a promo code is refused",
+      "cause": "FirstPromoter can create promo codes through its API for Stripe accounts only.",
+      "fix": "Create the code in your billing provider, then add it to the promoter's campaign."
+    },
+    {
+      "problem": "Embedding the promoter dashboard is refused",
+      "cause": "It needs the Business plan or higher and a custom domain on the account.",
+      "fix": "Check your plan and custom domain in FirstPromoter."
+    }
+  ],
+  "apiBaseUrl": "https://api.firstpromoter.com/api/v2/company",
+  "sources": [
+    "https://docs.firstpromoter.com/api-reference-v2/api-admin/authentication",
+    "https://docs.firstpromoter.com/api-reference-v2/api-admin/introduction",
+    "https://docs.firstpromoter.com/api-reference-v2/api-advanced/authentication",
+    "https://docs.firstpromoter.com/api-reference-v1/introduction",
+    "https://docs.firstpromoter.com/advanced/embed-dashboard-login",
+    "https://docs.firstpromoter.com/webhooks-v2/overview",
+    "https://docs.firstpromoter.com/mcp/overview",
+    "https://firstpromoter.com/pricing"
+  ]
+}

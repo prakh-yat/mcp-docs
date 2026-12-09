@@ -1,0 +1,105 @@
+---
+title: "LiveChat"
+description: "Connect LiveChat to manage chats and threads, send messages, handle transfers and tags, and read chat and agent reports."
+slug: "livechat"
+authKind: "credentials"
+category: "Support & Messaging"
+providerDocsUrl: "https://platform.text.com/docs/authorization/personal-access-tokens"
+tagline: "Connect LiveChat to manage chats and threads, send messages, handle transfers and tags, and read chat and agent reports."
+---
+You end up pasting the Account ID and the Personal Access Token that the Text Developer Console shows you once, right after you create the token.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.livechatinc.com/v3.6"}]} />
+
+## What you need
+
+- A LiveChat account on any plan, including the trial
+- An agent seat with the Owner or Administrator role. A Personal Access Token can never exceed the permissions of the agent who created it
+- Every scope picked at creation time. The Console does not let you edit a token's scopes afterwards
+
+## Get your LiveChat credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to the Developer Console
+
+Open **platform.text.com/console** and sign in with the same email you use for the LiveChat agent app.
+
+[Go to this page in LiveChat](https://platform.text.com/console/)
+
+</Step>
+
+<Step>
+
+### Open Personal Access Tokens
+
+In the left sidebar go to **Settings → Authorization → Personal Access Tokens**. On older Console layouts the same screen sits under **Tools → Personal Access Tokens**.
+
+[Go to this page in LiveChat](https://platform.text.com/console/settings/authorization)
+
+<StepScreen console={{"name":"Text Developer Console","theme":"light","brand":"#FF5100","sidebarDark":false,"nav":[{"label":"Apps","icon":"Boxes"},{"label":"Tools","icon":"Wrench"},{"label":"Monetization","icon":"CreditCard"},{"label":"Authorization","icon":"Key","section":"Settings"},{"label":"Team","icon":"Users","section":"Settings"},{"label":"Organization","icon":"Store","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search docs and apps","account":"Northwind Trading","actions":["Docs","Help","Notifications"]}}} screen={{"url":"platform.text.com/console/settings/authorization","sidebarActive":"Authorization","breadcrumb":"Settings / Authorization","bodyTitle":"Personal Access Tokens","bodySubtitle":"Tokens that authorize API calls as your own agent account.","tabs":{"items":["Personal Access Tokens","Token Debugger"],"active":"Personal Access Tokens"},"elements":[{"kind":"banner","tone":"info","text":"A Personal Access Token inherits the permissions of the agent who created it."},{"kind":"toolbar","buttons":[{"label":"Create new token +","primary":true,"mark":true}]},{"kind":"table","head":["Name","Scopes","Created","Status"],"rows":[[{"t":"Reporting script","sub":"created by ops@example.com"},"4 scopes","Mar 4, 2026",{"pill":"Active","tone":"success"}],[{"t":"Old webhook relay","sub":"created by ops@example.com"},"2 scopes","Nov 12, 2025",{"pill":"Revoked","tone":"danger"}]]},{"kind":"note","text":"The token value itself is never shown again after creation."}]}} />
+
+</Step>
+
+<Step>
+
+### Create the token and select every scope
+
+Click **Create new token +**, enter `Awwtomation` as the name, and tick every scope in the list. Click **Create token +**.
+
+[Go to this page in LiveChat](https://platform.text.com/console/settings/authorization)
+
+<StepScreen console={{"name":"Text Developer Console","theme":"light","brand":"#FF5100","sidebarDark":false,"nav":[{"label":"Apps","icon":"Boxes"},{"label":"Tools","icon":"Wrench"},{"label":"Monetization","icon":"CreditCard"},{"label":"Authorization","icon":"Key","section":"Settings"},{"label":"Team","icon":"Users","section":"Settings"},{"label":"Organization","icon":"Store","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search docs and apps","account":"Northwind Trading","actions":["Docs","Help","Notifications"]}}} screen={{"url":"platform.text.com/console/settings/authorization","sidebarActive":"Authorization","breadcrumb":"Settings / Authorization / New token","bodyTitle":"New Personal Access Token","bodySubtitle":"Name the token and choose what it is allowed to reach.","tabs":{"items":["Personal Access Tokens","Token Debugger"],"active":"Personal Access Tokens"},"elements":[{"kind":"banner","tone":"warn","text":"Scopes cannot be changed after the token is created."},{"kind":"panel","title":"Create a Personal Access Token","fields":[{"label":"Token name","value":"Awwtomation","placeholder":"e.g. My integration","mono":false}],"checks":[{"label":"Select all scopes","checked":true,"hint":"Recommended so no Awwtomation tool is blocked"},{"label":"chats--all:rw","checked":true,"hint":"Every chat and thread on the licence"},{"label":"agents--all:rw","checked":true,"hint":"Agent list, routing status, transfers"},{"label":"customers:rw","checked":true,"hint":null},{"label":"tags--all:rw","checked":true,"hint":null},{"label":"properties.license.value--all:rw","checked":true,"hint":"Chat, thread and rating properties"},{"label":"webhooks--all:rw","checked":true,"hint":null}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Create token +","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Account ID and the Personal Access Token
+
+Copy **Account ID** and **Personal Access Token** into the matching Awwtomation fields. If only the **Base64 encoded token** is visible, paste that into the Personal Access Token field and leave Account ID blank.
+
+[Go to this page in LiveChat](https://platform.text.com/console/settings/authorization)
+
+<StepScreen console={{"name":"Text Developer Console","theme":"light","brand":"#FF5100","sidebarDark":false,"nav":[{"label":"Apps","icon":"Boxes"},{"label":"Tools","icon":"Wrench"},{"label":"Monetization","icon":"CreditCard"},{"label":"Authorization","icon":"Key","section":"Settings"},{"label":"Team","icon":"Users","section":"Settings"},{"label":"Organization","icon":"Store","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search docs and apps","account":"Northwind Trading","actions":["Docs","Help","Notifications"]}}} screen={{"url":"platform.text.com/console/settings/authorization","sidebarActive":"Authorization","breadcrumb":"Settings / Authorization / Awwtomation","bodyTitle":"Your new token","bodySubtitle":"Copy these three values before you close the dialog.","elements":[{"kind":"banner","tone":"danger","text":"This is the only time the token is displayed."},{"kind":"modal","title":"Awwtomation","fields":[{"label":"Account ID","value":"b7f0****-11e4-4c2a-9a3e-****d81c","placeholder":null,"mono":true},{"label":"Personal Access Token","value":"dal:A1b2****Xy9Z","placeholder":null,"mono":true},{"label":"Base64 encoded token","value":"YjdmMDk****WFk5Wg==","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Done","primary":false,"mark":false}]},{"kind":"note","text":"Leaving the screen loses the token. You would have to create a new one."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add LiveChat to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **LiveChat** to open **Connect LiveChat**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="livechat" />
+
+**Check and connect.** As you paste, the form checks the credential with LiveChat and shows the account it reached, and whether the key can make changes or is read-only. **Connect LiveChat** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in LiveChat while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the LiveChat connector as Connected and can list your recent chats and the agents on the licence without a 401.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 authentication_error","cause":"The Account ID and token are mismatched, or a stray space was copied along with the token.","fix":"Re-copy both values. LiveChat authenticates with HTTP Basic using account_id:personal_access_token, so if either half is wrong the whole pair fails."},{"problem":"Some tools work but others return 403 with a missing-scope message","cause":"The token was created with a narrow scope set, and scopes are immutable once the token exists.","fix":"Create a new Personal Access Token with all scopes selected, paste it into Awwtomation, then delete the old token in the Console."},{"problem":"You closed the screen before copying the token","cause":"The token value is displayed exactly once.","fix":"Delete the token in the Console and create a replacement. There is no way to reveal an existing one."},{"problem":"Agent-scoped calls fail even though the token is valid","cause":"A Personal Access Token can never exceed the permissions of the agent who created it, so a token made by a normal agent cannot see other agents' chats.","fix":"Recreate the token while signed in as the account Owner or an Administrator."},{"problem":"The Authorization screen is not in the sidebar","cause":"Older Console layouts put Personal Access Tokens under Tools rather than Settings.","fix":"Open Tools → Personal Access Tokens, or go straight to platform.text.com/console/tools/personal-access-tokens."}]} />
+
+## Related links
+
+- [LiveChat API documentation](https://platform.text.com/docs/authorization/personal-access-tokens)
+- [LiveChat credentials screen](https://platform.text.com/console/settings/authorization)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,114 @@
+---
+title: "n8n"
+description: "Connect n8n to build, edit, run and debug workflows, manage executions, credentials, tags and data tables, and publish automations."
+slug: "n8n"
+authKind: "credentials"
+category: "Developer & Infrastructure"
+providerDocsUrl: "https://docs.n8n.io/api/authentication/"
+tagline: "Connect n8n to build, edit, run and debug workflows, manage executions, credentials, tags and data tables, and publish automations."
+---
+You give Awwtomation your n8n URL plus an n8n API key, an instance-level MCP access token, or both. Either token works alone; with both you get the full n8n API and n8n's own MCP builder tools.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://YOUR-INSTANCE.app.n8n.cloud/api/v1"},{"label":"Rate limits","value":"n8n publishes no fixed limit for its public REST API. The instance-level MCP server allows each caller 100 requests per 5 minutes by default; self-hosted instances can change that with N8N_MCP_SERVER_RATE_LIMIT."}]} />
+
+## What you need
+
+- An n8n instance Awwtomation can reach over public https: n8n Cloud, or a self-hosted n8n behind a domain with a certificate. Local and private-network addresses are refused.
+- For the n8n API key: a paid n8n Cloud plan or a self-hosted instance. n8n switches the public API off during the Cloud free trial, and a self-hosted instance must not set N8N_PUBLIC_API_DISABLED=true.
+- An n8n user who is allowed to create API keys. Without that permission n8n disables the Create API key button.
+- For the optional MCP access token: an n8n version with Settings, Instance-level MCP, and the instance owner or an admin to switch on MCP access.
+
+## Get your n8n credentials
+
+<Steps>
+
+<Step>
+
+### Open Settings, n8n API
+
+Sign in to your n8n, open **Settings** and click **n8n API**. On n8n Cloud the address looks like `https://YOUR-INSTANCE.app.n8n.cloud/settings/api`.
+
+Open `https://YOUR-INSTANCE.app.n8n.cloud/settings/api` (replace YOUR-INSTANCE with your n8n instance).
+
+<StepScreen console={{"name":"n8n","theme":"light","brand":"#EA4B71","sidebarDark":false,"nav":[{"label":"Usage and plan","icon":"Gauge"},{"label":"Personal","icon":"UserRound"},{"label":"Users","icon":"Users"},{"label":"n8n API","icon":"Plug"},{"label":"Instance-level MCP","icon":"Bot"},{"label":"External secrets","icon":"KeyRound"},{"label":"Environments","icon":"GitBranch"},{"label":"Log streaming","icon":"Activity"},{"label":"Community nodes","icon":"Blocks"}],"topbar":{"search":false,"actions":["Help"]}}} screen={{"url":"acme.app.n8n.cloud/settings/api","sidebarActive":"n8n API","breadcrumb":"Settings / n8n API","bodyTitle":"n8n API","bodySubtitle":"Control n8n programmatically using the n8n API","elements":[{"kind":"toolbar","buttons":[{"label":"Create API key","primary":true,"mark":true}]},{"kind":"table","head":["Label","Created","Expires"],"rows":[[{"t":"Backup script","sub":"eyJhbGciOi****"},"Mar 4, 2026",{"pill":"Never expires","tone":"neutral"}],[{"t":"CI deploy","sub":"eyJhbGciOi****"},"Aug 19, 2026",{"pill":"Expires on Nov 17, 2026","tone":"warn"}]]},{"kind":"note","text":"On an n8n Cloud trial this page shows Upgrade to use API instead of a key list. Skip to the MCP step, or upgrade first."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a key that never expires
+
+Click **Create API key**. Enter a **Label** such as `Awwtomation` and set **Expiration** to **Never** so the connection does not lapse. If your plan shows **Scopes**, choose **All** for every tool, or **Read only** for a look-only AI. Click **Save**.
+
+Open `https://YOUR-INSTANCE.app.n8n.cloud/settings/api` (replace YOUR-INSTANCE with your n8n instance).
+
+<StepScreen console={{"name":"n8n","theme":"light","brand":"#EA4B71","sidebarDark":false,"nav":[{"label":"Usage and plan","icon":"Gauge"},{"label":"Personal","icon":"UserRound"},{"label":"Users","icon":"Users"},{"label":"n8n API","icon":"Plug"},{"label":"Instance-level MCP","icon":"Bot"},{"label":"External secrets","icon":"KeyRound"},{"label":"Environments","icon":"GitBranch"},{"label":"Log streaming","icon":"Activity"},{"label":"Community nodes","icon":"Blocks"}],"topbar":{"search":false,"actions":["Help"]}}} screen={{"url":"acme.app.n8n.cloud/settings/api","sidebarActive":"n8n API","breadcrumb":"Settings / n8n API","bodyTitle":"n8n API","bodySubtitle":"Control n8n programmatically using the n8n API","elements":[{"kind":"modal","title":"Create API Key","fields":[{"label":"Label","value":"Awwtomation","mono":false},{"label":"Expiration","value":"Never","mono":false,"hint":"The API key will never expire. It will remain active until it is revoked manually."}],"checks":[{"label":"All","checked":true,"hint":"Full access to everything this instance offers."},{"label":"Read only","checked":false,"hint":"View workflows and data without making changes."},{"label":"Custom","checked":false,"hint":null}],"buttons":[{"label":"Save","primary":true,"mark":true}]},{"kind":"note","text":"Older n8n versions may name this option differently. Whatever yours calls it, pick the one that sets no end date."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the API key
+
+n8n shows the full key once, in the **API key created successfully** dialog. Copy it, then click **Done**.
+
+Open `https://YOUR-INSTANCE.app.n8n.cloud/settings/api` (replace YOUR-INSTANCE with your n8n instance).
+
+<StepScreen console={{"name":"n8n","theme":"light","brand":"#EA4B71","sidebarDark":false,"nav":[{"label":"Usage and plan","icon":"Gauge"},{"label":"Personal","icon":"UserRound"},{"label":"Users","icon":"Users"},{"label":"n8n API","icon":"Plug"},{"label":"Instance-level MCP","icon":"Bot"},{"label":"External secrets","icon":"KeyRound"},{"label":"Environments","icon":"GitBranch"},{"label":"Log streaming","icon":"Activity"},{"label":"Community nodes","icon":"Blocks"}],"topbar":{"search":false,"actions":["Help"]}}} screen={{"url":"acme.app.n8n.cloud/settings/api","sidebarActive":"n8n API","breadcrumb":"Settings / n8n API","bodyTitle":"n8n API","bodySubtitle":"Control n8n programmatically using the n8n API","elements":[{"kind":"modal","title":"API key created successfully","fields":[{"label":"API key","value":"eyJhbGciOiJIUzI1NiIs********************","mono":true,"hint":"Make sure to copy your API key now as you will not be able to see this again."}],"buttons":[{"label":"Done","primary":true,"mark":true}]},{"kind":"note","text":"The key is a long JWT beginning eyJ. Older instances issue keys starting n8n_api_, which work too."}]}} />
+
+</Step>
+
+<Step>
+
+### Optional: turn on instance-level MCP and copy its token
+
+Open **Settings**, **Instance-level MCP** and click **Enable MCP access** (owner or admin only). Under **Connection details** click **Connect**, switch to the **API key** tab, and copy the access token, or the whole **Configuration JSON**. Skip this step if you only want the n8n API tools.
+
+<StepScreen console={{"name":"n8n","theme":"light","brand":"#EA4B71","sidebarDark":false,"nav":[{"label":"Usage and plan","icon":"Gauge"},{"label":"Personal","icon":"UserRound"},{"label":"Users","icon":"Users"},{"label":"n8n API","icon":"Plug"},{"label":"Instance-level MCP","icon":"Bot"},{"label":"External secrets","icon":"KeyRound"},{"label":"Environments","icon":"GitBranch"},{"label":"Log streaming","icon":"Activity"},{"label":"Community nodes","icon":"Blocks"}],"topbar":{"search":false,"actions":["Help"]}}} screen={{"url":"acme.app.n8n.cloud/settings","sidebarActive":"Instance-level MCP","breadcrumb":"Settings / Instance-level MCP / Connect a client","bodyTitle":"Connect a client","bodySubtitle":"Pick the client you want to connect, then follow the tailored setup steps.","tabs":{"items":["OAuth (recommended)","API key"],"active":"API key"},"elements":[{"kind":"panel","title":"Configuration JSON","fields":[{"label":"Server URL","value":"https://acme.app.n8n.cloud/mcp-server/http","mono":true},{"label":"Access token","value":"eyJhbGciOiJIUzI1NiIs********************","mono":true,"hint":"Make sure to copy your access token, you won't be able to see it again"}],"buttons":[{"label":"Copy","icon":"Copy","primary":true,"mark":true}]},{"kind":"note","text":"Generating a new token revokes the previous one, so reconnect Awwtomation whenever you rotate it."}]}} />
+
+</Step>
+
+<Step>
+
+### Fill in the three fields in Awwtomation
+
+In Awwtomation, put the address you open n8n at into **n8n URL** (any page of your n8n works). Paste the key into **n8n API key** and, if you made one, the token or Configuration JSON into **MCP access token (optional)**. Click **Connect n8n**. If the two tokens land in the wrong boxes, Awwtomation routes each to the right place.
+
+</Step>
+
+</Steps>
+
+## Add n8n to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **n8n** to open **Connect n8n**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="n8n" />
+
+**Check and connect.** As you paste, the form checks the credential with n8n and shows the account it reached, and whether the key can make changes or is read-only. **Connect n8n** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in n8n while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows n8n as Verified, labelled with your instance host and, when it can read your user, your email, for example `acme.app.n8n.cloud (dana@acme.com)`. Asking the AI to list your workflows returns your real workflow names, and with an MCP token the n8n_mcp_ tools appear too.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The n8n API page says Upgrade to use API","cause":"n8n limits API access during the n8n Cloud free trial. Awwtomation reports this as n8n refusing the API key.","fix":"Connect with only the n8n URL and an MCP access token for now, or upgrade the Cloud plan and then create the API key."},{"problem":"n8n rejected the API key","cause":"n8n answered 401: the key expired, was deleted, or was copied incompletely.","fix":"Create a new key under Settings, n8n API with Expiration set to Never and reconnect."},{"problem":"No n8n API answered at your URL, or the URL is n8n's website","cause":"The n8n URL points at the wrong place (n8n.io, app.n8n.cloud's account portal, or a typo), or a self-hosted instance sets N8N_PUBLIC_API_DISABLED=true.","fix":"Copy the address bar while you are inside your n8n (on Cloud it looks like `https://YOUR-INSTANCE.app.n8n.cloud`), and make sure the public API is not disabled."},{"problem":"Awwtomation can only reach n8n on the public internet over https","cause":"The URL is localhost, a private IP or plain http, which Awwtomation refuses for safety.","fix":"Use n8n Cloud, or publish your self-hosted n8n at a public https address through a reverse proxy or tunnel with a certificate."},{"problem":"MCP access is turned off on this n8n instance","cause":"n8n answered 404 `MCP access is disabled`: nobody has switched on instance-level MCP.","fix":"Ask the instance owner or an admin to open Settings, Instance-level MCP and click Enable MCP access, then reconnect."},{"problem":"n8n rejected the MCP access token","cause":"Someone generated a new token on the API key tab, which revokes the previous one.","fix":"Copy the current token from Settings, Instance-level MCP, Connect, API key and reconnect n8n in Awwtomation."},{"problem":"The AI cannot run or edit a workflow through the n8n_mcp_ tools","cause":"n8n's MCP server only exposes workflows with Available in MCP switched on.","fix":"In the workflow editor open the workflow menu, choose Settings and turn on Available in MCP, or let the AI use the n8n API tools, which reach every workflow."}]} />
+
+## Related links
+
+- [n8n API documentation](https://docs.n8n.io/api/authentication/)
+- n8n credentials screen: `https://YOUR-INSTANCE.app.n8n.cloud/settings/api` (replace YOUR-INSTANCE with your n8n instance)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

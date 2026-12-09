@@ -1,0 +1,444 @@
+{
+  "slug": "google-business-profile",
+  "credentialSummary": "You end up pasting an OAuth Client ID and Client Secret from a Google Cloud project that has been approved for Business Profile API access and has the Business Profile APIs enabled.",
+  "difficulty": "advanced",
+  "timeEstimate": "20 min setup, then days waiting on Google's approval",
+  "prerequisites": [
+    "A Google Business Profile that has been verified and active for 60+ days, with you as owner or manager",
+    "A website representing the business listed on that profile. Google checks for it on the access form",
+    "Approved Business Profile API access. Every new Cloud project sits at 0 QPM until Google reviews the request, which takes days",
+    "A Google Cloud project where you are Owner or Editor",
+    "Willingness to click Publish app on Google Auth Platform. Testing-mode apps get refresh tokens that expire after 7 days"
+  ],
+  "console": {
+    "name": "Google Cloud console",
+    "entryUrl": "https://console.cloud.google.com/auth/clients",
+    "theme": "light",
+    "brand": "#0B57D0",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search (/) for resources, docs, products, and more",
+      "account": "awwtomation-gbp-482910",
+      "actions": [
+        "Cloud Shell",
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Enabled APIs & services",
+        "icon": "Layers",
+        "section": "APIs & Services"
+      },
+      {
+        "label": "Library",
+        "icon": "Boxes",
+        "section": "APIs & Services"
+      },
+      {
+        "label": "Credentials",
+        "icon": "Key",
+        "section": "APIs & Services"
+      },
+      {
+        "label": "Overview",
+        "icon": "House",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Branding",
+        "icon": "Palette",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Audience",
+        "icon": "Users",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Clients",
+        "icon": "Key",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Data access",
+        "icon": "Shield",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Verification center",
+        "icon": "BadgeCheck",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "IAM",
+        "icon": "Users",
+        "section": "IAM & Admin"
+      },
+      {
+        "label": "Quotas & system limits",
+        "icon": "ChartBar",
+        "section": "IAM & Admin"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Request Business Profile API access and wait for approval",
+      "body": "Open the **GBP API contact form** and pick **Application for Basic API Access**, signing in as an owner or manager of the profile. Track the result under **IAM & Admin -> Quotas & system limits**, where 0 QPM means pending and 300 QPM means approved.",
+      "url": "https://support.google.com/business/contact/api_default",
+      "screen": null
+    },
+    {
+      "title": "Enable the Business Profile APIs on the project",
+      "body": "Open **APIs & Services -> Library**, search each API by name, and click **Enable** on it. Enable **Google My Business API**, **My Business Account Management API**, **My Business Business Information API**, **My Business Q&A API**, **My Business Place Actions API**, **My Business Verifications API**, **My Business Notifications API**, **My Business Lodging API** and **Business Profile Performance API**.",
+      "url": "https://console.cloud.google.com/apis/library",
+      "screen": {
+        "url": "console.cloud.google.com/apis/library",
+        "sidebarActive": "Library",
+        "breadcrumb": "APIs & Services / Library",
+        "bodyTitle": "API Library",
+        "bodySubtitle": "Browse and enable APIs for project awwtomation-gbp-482910.",
+        "tabs": {
+          "items": [
+            "All",
+            "Google Workspace",
+            "Maps",
+            "Business"
+          ],
+          "active": "Business"
+        },
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "These are separate APIs with separate quotas. Enabling one does not enable the rest."
+          },
+          {
+            "kind": "table",
+            "head": [
+              "API",
+              "Quota (QPM)",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "My Business Account Management API",
+                  "sub": "mybusinessaccountmanagement.googleapis.com"
+                },
+                "300",
+                {
+                  "pill": "Enabled",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "My Business Business Information API",
+                  "sub": "mybusinessbusinessinformation.googleapis.com"
+                },
+                "300",
+                {
+                  "pill": "Enabled",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "Business Profile Performance API",
+                  "sub": "businessprofileperformance.googleapis.com"
+                },
+                "300",
+                {
+                  "pill": "Not enabled",
+                  "tone": "neutral"
+                }
+              ],
+              [
+                {
+                  "t": "My Business Q&A API",
+                  "sub": "mybusinessqanda.googleapis.com"
+                },
+                "0",
+                {
+                  "pill": "Not enabled",
+                  "tone": "warn"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Business Profile Performance API",
+            "fields": [
+              {
+                "label": "Service name",
+                "value": "businessprofileperformance.googleapis.com",
+                "placeholder": null,
+                "mono": true
+              },
+              {
+                "label": "Project",
+                "value": "awwtomation-gbp-482910",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Enable",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "A quota of 0 means Google has not approved the project for that API yet."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Publish the app on Google Auth Platform -> Audience",
+      "body": "Fill in app name, support email and domain under **Google Auth Platform -> Branding**, then open **Audience**. If Publishing status reads **Testing**, click **Publish app**.",
+      "url": "https://console.cloud.google.com/auth/audience",
+      "screen": {
+        "url": "console.cloud.google.com/auth/audience",
+        "sidebarActive": "Audience",
+        "breadcrumb": "Google Auth Platform / Audience",
+        "bodyTitle": "Audience",
+        "bodySubtitle": "The user groups that can authorize your app to access their account data.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Publishing status",
+            "fields": [
+              {
+                "label": "User type",
+                "value": "External",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Publishing status",
+                "value": "Testing",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Publish app",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Test users",
+              "Added"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "owner@northwind-dental.com",
+                  "sub": "Profile owner"
+                },
+                "Mar 2, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "External plus Testing issues refresh tokens that Google expires after exactly 7 days."
+          },
+          {
+            "kind": "note",
+            "text": "Publishing needs no Google review. It adds a one-time unverified-app screen where you click Advanced and continue."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a Web application OAuth client",
+      "body": "Open **Google Auth Platform -> Clients**, click **Create client**, set Application type to **Web application**, and name it `Awwtomation`. Under **Authorized redirect URIs** paste the exact callback URL shown above the credential fields in Awwtomation.",
+      "url": "https://console.cloud.google.com/auth/clients",
+      "screen": {
+        "url": "console.cloud.google.com/auth/clients/create",
+        "sidebarActive": "Clients",
+        "breadcrumb": "Google Auth Platform / Clients / Create client",
+        "bodyTitle": "Create OAuth client ID",
+        "bodySubtitle": "A client ID identifies your app to Google's OAuth 2.0 endpoint.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Client details",
+            "fields": [
+              {
+                "label": "Application type",
+                "value": "Web application",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Authorized JavaScript origins",
+                "value": "",
+                "placeholder": "https://www.example.com",
+                "mono": true
+              },
+              {
+                "label": "Authorized redirect URIs",
+                "value": "copy the exact callback URL from the Awwtomation connect form",
+                "placeholder": "https://example.com/oauth/callback",
+                "mono": true
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "danger",
+            "text": "A redirect URI that differs by even a trailing slash returns redirect_uri_mismatch at sign-in."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and Client Secret from the dialog",
+      "body": "Copy **Client ID** and **Client secret** out of the **OAuth client created** dialog into Awwtomation's **OAuth Client ID** and **OAuth Client Secret** fields. If the dialog is already closed, open the client and click **Add secret**.",
+      "url": null,
+      "screen": {
+        "url": "console.cloud.google.com/auth/clients",
+        "sidebarActive": "Clients",
+        "breadcrumb": "Google Auth Platform / Clients",
+        "bodyTitle": "Clients",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "OAuth client created",
+            "fields": [
+              {
+                "label": "Client ID",
+                "value": "4829****-a1b2c3d4e5f6.apps.googleusercontent.com",
+                "mono": true
+              },
+              {
+                "label": "Client secret",
+                "value": "GOCSPX-****-****kQ7m",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Download JSON",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "OK",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Type",
+              "Client ID",
+              "Created"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Awwtomation",
+                  "sub": "1 secret"
+                },
+                "Web application",
+                "4829****googleusercontent.com",
+                "Aug 30, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "After this dialog the console shows only the last four characters of the secret."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "https://www.googleapis.com/auth/business.manage",
+      "why": "The single scope behind every Business Profile tool: reading and replying to reviews, editing hours and attributes, uploading photos, publishing posts and offers, and pulling call and direction metrics."
+    }
+  ],
+  "verify": "After you paste the client ID and secret, Awwtomation opens Google's consent screen. Approve it, clicking Advanced then Continue if the unverified-app warning appears, and the connector flips to Connected with your business account listed. Ask the assistant to list your locations. Real names coming back means the APIs are enabled and the quota is live.",
+  "troubleshooting": [
+    {
+      "problem": "403 with \"has not been used in project\" or a 0-quota error",
+      "cause": "The specific Business Profile API for that tool is not enabled, or Google has not approved the project yet.",
+      "fix": "Enable that exact API in APIs & Services -> Library, then confirm IAM & Admin -> Quotas & system limits shows 300 rather than 0 for it."
+    },
+    {
+      "problem": "Connection works for a week and then breaks",
+      "cause": "The OAuth app is still in Testing, so Google expires the refresh token after 7 days.",
+      "fix": "Google Auth Platform -> Audience -> Publish app, then reconnect in Awwtomation to mint a fresh refresh token."
+    },
+    {
+      "problem": "redirect_uri_mismatch on the consent screen",
+      "cause": "The Authorized redirect URI on the client is not byte-for-byte the callback URL Awwtomation uses.",
+      "fix": "Copy the callback URL straight from the Awwtomation connect form into the client's Authorized redirect URIs, with no trailing slash differences."
+    },
+    {
+      "problem": "Google My Business API cannot be found in the API Library",
+      "cause": "That API only becomes visible to projects whose access request Google has approved.",
+      "fix": "Submit the GBP API contact form and wait for the approval email before retrying."
+    },
+    {
+      "problem": "Reviews load but photo or post edits fail with rate errors",
+      "cause": "Business Information edits are capped at 10 per minute per profile and that limit cannot be raised.",
+      "fix": "Batch edits and space them out. The cap is per Business Profile, not per project."
+    }
+  ],
+  "apiBaseUrl": "https://mybusinessaccountmanagement.googleapis.com/v1",
+  "rateLimits": "Most Business Profile APIs default to 300 queries per minute per project (about 5 per second), and Business Information edits are hard-capped at 10 per minute per profile.",
+  "sources": [
+    "https://developers.google.com/my-business/content/prereqs",
+    "https://developers.google.com/my-business/content/basic-setup",
+    "https://developers.google.com/my-business/content/oauth-setup",
+    "https://developers.google.com/my-business/content/limits",
+    "https://support.google.com/cloud/answer/15544987",
+    "https://developers.google.com/identity/protocols/oauth2",
+    "https://support.google.com/cloud/answer/6158849"
+  ]
+}

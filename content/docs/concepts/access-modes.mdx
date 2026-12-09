@@ -1,0 +1,75 @@
+---
+title: Access modes and tool catalogs
+seoTitle: Access modes and tool catalogs in Awwtomation
+description: How access modes work in Awwtomation. Read or Read and write, Curated or Full catalog, and how the plan, the connection switch and each person's access combine.
+---
+
+Two settings decide what a person's AI client gets on a connection: whether it can write, and how many of the provider's tools it sees. Both are worked out per person and per connection on every request, and every new connection starts read only for everyone.
+
+## Read, or read and write
+
+| Access | What the AI client can do |
+| --- | --- |
+| No access | Nothing. The connection does not appear at all. |
+| Read | Look things up. Write tools are hidden and write requests are refused. |
+| Read and write | Look things up, and also create, change and delete. |
+
+Read only is enforced by Awwtomation, not by the client. Write tools are left out of the tool list, and a write attempted another way, for example through a connection's `raw_operation` helper or a GraphQL mutation, is refused before it reaches the provider.
+
+## Curated or full catalog
+
+| Catalog | What is loaded |
+| --- | --- |
+| Curated (the default) | A hand-picked set of everyday tools for that provider. |
+| Full catalog | Every operation Awwtomation maps for that provider, loaded up front. |
+
+Curated works better for most people, because a shorter tool list helps the model choose the right tool. Either way, the connection's `search_tools` and `describe_tool` helpers can still find and explain any operation in the catalog when it is needed. On a paid plan, an Owner or Admin can give a person the full catalog. See [MCP instances](/docs/concepts/mcp-instances/) for the helper tools.
+
+## How the final access is decided
+
+Three layers apply in order. Each can only narrow what the layer before it allows.
+
+<Steps>
+<Step>
+
+### The plan
+
+The organization's plan sets the outer limit. On **Free**, every connection is read only and uses the curated tools. Write actions and the full catalog start on the paid plans.
+
+</Step>
+<Step>
+
+### The connection's write switch
+
+Every connection is created with **Allow write actions** off. An Owner or Admin turns it on from the connection's **Configure** page. While it is off, nobody writes through that connection, Owners included.
+
+Some connections made in one click through Awwtomation's own app only hold read permission at the vendor. For those, the switch offers a **Grant write access at** button that sends you back to the vendor to approve the extra permission first.
+
+</Step>
+<Step>
+
+### The person's own access
+
+For anyone who is not an Owner, an Owner or Admin sets **No access**, **Read** or **Read and write** on each connection, plus **Curated** or **Full catalog**. They can do it from the connection's **Member access** button, from the person's access in **Settings → General**, or from the workspace's members panel.
+
+If nobody has decided yet, including for a connector added after the last change, the person gets **Read** on the curated tools.
+
+Owners always keep every connection. By default they get whatever the connection allows, and they can limit their own AI client to Read if they prefer.
+
+</Step>
+</Steps>
+
+A person set to Read and write keeps that setting while the connection's switch is off, and can write again the moment it is turned back on.
+
+## Seeing why something is read only
+
+Each connection has a `connection_profile` tool. Ask your AI client to call it, for example `klaviyo_connection_profile`, and it reports the account behind the connection, its status, and the access mode and catalog that apply to you.
+
+<Callout type="warn">
+  A write runs as soon as the agent calls it. Switch on **Allow write actions** only on the connections that need it, and keep teammates on Read until you trust what their agents do.
+</Callout>
+
+<Cards>
+  <Card title="Roles and permissions" href="/docs/concepts/members-and-permissions/" description="Who can change these settings." />
+  <Card title="MCP instances" href="/docs/concepts/mcp-instances/" description="The tools each connection exposes." />
+</Cards>

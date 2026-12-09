@@ -1,0 +1,188 @@
+{
+  "slug": "mercado-libre",
+  "credentialSummary": "You sign in with your Mercado Libre account's main user, pick your country on Mercado Libre's page and approve access. Until Awwtomation's own app is switched on, you first create a free app in the Mercado Libre DevCenter, add Awwtomation's redirect URI, and enter its Client ID and Client Secret in Awwtomation.",
+  "difficulty": "moderate",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A Mercado Libre account you sell from, and its main user. A collaborator (operator) user cannot approve apps or create them.",
+    "In Argentina, Brazil, Mexico and Chile, the account's identity details filled in and validated: Mercado Libre asks for them before it lets you create an app.",
+    "Awwtomation's redirect URI from the connect form: https://app.awwtomation.com/api/providers/mercado-libre/callback"
+  ],
+  "console": {
+    "name": "Mercado Libre Developers",
+    "entryUrl": "https://developers.mercadolibre.com.ar/devcenter",
+    "theme": "light",
+    "brand": "#2D3277",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "TIENDA NORTE",
+      "actions": ["Documentation"]
+    },
+    "nav": [
+      { "label": "My applications", "icon": "LayoutGrid", "section": "DevCenter" },
+      { "label": "Configure", "icon": "Settings", "section": "Awwtomation" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the DevCenter",
+      "body": "Go to **developers.mercadolibre.com.ar/devcenter** (use your own country's site if you prefer, such as developers.mercadolivre.com.br) and sign in with the account's main user. Click **Create new application**. The page may show this in Spanish or Portuguese as **Crear nueva aplicación** or **Criar nova aplicação**.",
+      "url": "https://developers.mercadolibre.com.ar/devcenter",
+      "screen": {
+        "url": "developers.mercadolibre.com.ar/devcenter",
+        "sidebarActive": "My applications",
+        "breadcrumb": "DevCenter / My applications",
+        "bodyTitle": "My applications",
+        "bodySubtitle": "Apps created with this account.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [{ "label": "Create new application", "primary": true, "mark": true }]
+          },
+          {
+            "kind": "empty",
+            "text": "You have no applications yet",
+            "hint": "Create one to get a Client ID and Client Secret."
+          },
+          {
+            "kind": "note",
+            "text": "In Argentina, Brazil, Mexico and Chile, Mercado Libre asks for your validated identity details first."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the app and add the redirect URI",
+      "body": "Enter a **Name**, which must be unique on Mercado Libre, such as `Awwtomation Tienda Norte`, a **Description** of up to 150 characters, and a **Logo**. Under **Redirect URIs** paste `https://app.awwtomation.com/api/providers/mercado-libre/callback` exactly. Leave **PKCE** as it is: Awwtomation works with it on or off.",
+      "url": "https://developers.mercadolibre.com.ar/devcenter",
+      "screen": {
+        "url": "developers.mercadolibre.com.ar/devcenter/create-app",
+        "sidebarActive": "My applications",
+        "breadcrumb": "DevCenter / New application",
+        "bodyTitle": "Basic application details",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Application",
+            "fields": [
+              { "label": "Name", "value": "Awwtomation Tienda Norte", "hint": "Must be unique" },
+              { "label": "Description", "value": "Connects my store to my AI tools", "hint": "Up to 150 characters; sellers see it when approving" },
+              { "label": "Redirect URIs", "value": "https://app.awwtomation.com/api/providers/mercado-libre/callback", "mono": true, "hint": "Must match exactly" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Turn on the scopes",
+      "body": "Under **Scopes**, tick **Read**, **Write** and **offline access**. **Read** is enough to look at things, **Write** lets Awwtomation publish and change them when you allow it, and **offline access** keeps the connection working after the first six hours. Leave **Topics** and the notifications **Callback URL** empty: Awwtomation does not need them. Click **Save**.",
+      "url": "https://developers.mercadolibre.com.ar/devcenter",
+      "screen": {
+        "url": "developers.mercadolibre.com.ar/devcenter/create-app",
+        "sidebarActive": "My applications",
+        "breadcrumb": "DevCenter / New application",
+        "bodyTitle": "Authentication and security",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Scopes",
+            "checks": [
+              { "label": "Read", "checked": true, "hint": "GET requests" },
+              { "label": "Write", "checked": true, "hint": "POST, PUT and DELETE requests" },
+              { "label": "Offline access", "checked": true, "hint": "Needed for a connection that lasts" }
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [{ "label": "Save", "primary": true, "mark": true }]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and Client Secret",
+      "body": "Mercado Libre takes you back to **My applications**. Open your app's menu and click **Configure**. Copy the **Client ID**, which is all numbers, and the **Client Secret**. If you ever need a new secret, use **Schedule renewal** so the old one keeps working until you have updated Awwtomation.",
+      "url": "https://developers.mercadolibre.com.ar/devcenter",
+      "screen": {
+        "url": "developers.mercadolibre.com.ar/devcenter",
+        "sidebarActive": "Configure",
+        "breadcrumb": "DevCenter / Awwtomation Tienda Norte / Configure",
+        "bodyTitle": "Application settings",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Credentials",
+            "rows": [
+              ["Client ID", "1234567890123456"],
+              ["Client Secret", "Hidden until you choose Show"]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Keep the Client Secret private. Renew now ends the old secret at once; Schedule renewal keeps both working for a time."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Enter both in Awwtomation and sign in",
+      "body": "Paste the numbers into **Client ID** and the secret into **Client Secret**, then click **Sign in with Mercado Libre**. On Mercado Libre's page, choose your country and click **Confirm**, sign in with the main user, and approve access.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    { "scope": "read", "why": "Reads listings, orders, shipments, questions, messages, claims, promotions, ads, metrics and billing." },
+    { "scope": "write", "why": "Publishes and changes listings, prices and stock, answers questions, sends messages, handles claims and joins promotions. Without it, write tools answer with a refusal from Mercado Libre." },
+    { "scope": "offline_access", "why": "Issues the refresh token that keeps a connection working after the access token's six hours. Without it Awwtomation stops the sign-in and says so." }
+  ],
+  "verify": "Awwtomation shows Mercado Libre as Connected under your nickname and site, such as TIENDA NORTE (MLA), and mercado_libre_get_account_overview returns your reputation, active listings and unanswered questions.",
+  "troubleshooting": [
+    {
+      "problem": "\"Sorry, the application cannot connect to your account\"",
+      "cause": "The redirect URI on the app differs from Awwtomation's by a character, you signed in with a collaborator, or the account has pending details or restrictions.",
+      "fix": "Set **Redirect URIs** to `https://app.awwtomation.com/api/providers/mercado-libre/callback` on the app, sign in with the account's main user, and check the account has no pending identity details in Mercado Libre. Then connect again."
+    },
+    {
+      "problem": "\"That sign-in was a collaborator\"",
+      "cause": "Mercado Libre lets only an account's main user approve apps. Operators and collaborators get invalid_operator_user_id.",
+      "fix": "Sign out of Mercado Libre, sign in with the main user, then connect again."
+    },
+    {
+      "problem": "\"Mercado Libre did not accept the app's Client ID and Client Secret\"",
+      "cause": "One was mistyped, or the secret was renewed after you copied it.",
+      "fix": "Copy both again from your app's **Configure** page in the DevCenter, then connect again."
+    },
+    {
+      "problem": "\"Issued no refresh token\"",
+      "cause": "Offline access is not ticked on the app.",
+      "fix": "Under **Scopes** on your app, tick **Offline access**, save, then connect again."
+    },
+    {
+      "problem": "Reads work but anything that changes something answers 403",
+      "cause": "**Write** is not ticked on your app, or the connection is read-only in Awwtomation.",
+      "fix": "Tick **Write** under **Scopes** and connect again, and allow write actions on the connection in Awwtomation."
+    },
+    {
+      "problem": "A connection stops working after months of no use, or after a password change",
+      "cause": "Mercado Libre ends a sign-in when the seller changes their password, removes the app or renews the secret at once, or after 4 months with no calls.",
+      "fix": "Reconnect Mercado Libre from Awwtomation to sign in again."
+    },
+    {
+      "problem": "Tools that start mercado_libre_gs_ answer 403",
+      "cause": "Those are for Global Selling (cross-border) sellers, and this account sells on one country's site.",
+      "fix": "Use the same tool without gs_, such as mercado_libre_get_item."
+    }
+  ],
+  "apiBaseUrl": "https://api.mercadolibre.com",
+  "rateLimits": "Per app and per endpoint. An app shows 18,000 requests an hour, and some endpoints publish their own limits: 100 a minute per seller on some, 500 a minute on stock and user product resources, and 1,000 a minute on Flex and Turbo. A 429 means wait a moment and try again.",
+  "sources": [
+    "https://developers.mercadolibre.com.ar/en_us/authentication-and-authorization",
+    "https://developers.mercadolibre.com.ar/en_us/register-your-application",
+    "https://developers.mercadolibre.com.ar/en_us/rate-limit-429-error",
+    "https://developers.mercadolibre.com.ar/en_us/products-receive-notifications",
+    "https://developers.mercadolibre.com.ar/en_us/mcp-server",
+    "https://global-selling.mercadolibre.com/devsite/api-docs"
+  ]
+}

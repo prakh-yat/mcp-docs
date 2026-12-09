@@ -1,0 +1,360 @@
+{
+  "slug": "linear",
+  "credentialSummary": "You paste one value into Awwtomation: a Linear personal API key beginning with lin_api_, shown exactly once when you create it.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Linear workspace you are a member of",
+    "Permission to create personal API keys. A workspace admin can switch this off for Members under Settings, Administration, API, Member API keys.",
+    "Membership of the teams whose issues you want the MCP to reach"
+  ],
+  "console": {
+    "name": "Linear",
+    "entryUrl": "https://linear.app/settings/account/security",
+    "theme": "dark",
+    "brand": "#5E6AD2",
+    "sidebarDark": true,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search settings",
+      "account": "Acme Supply",
+      "actions": [
+        "Help",
+        "Back to app"
+      ]
+    },
+    "nav": [
+      {
+        "label": "General",
+        "icon": "Building2",
+        "section": "Workspace"
+      },
+      {
+        "label": "Members",
+        "icon": "Users",
+        "section": "Workspace"
+      },
+      {
+        "label": "Teams",
+        "icon": "Boxes",
+        "section": "Workspace"
+      },
+      {
+        "label": "Integrations",
+        "icon": "Puzzle",
+        "section": "Workspace"
+      },
+      {
+        "label": "Templates",
+        "icon": "FileText",
+        "section": "Workspace"
+      },
+      {
+        "label": "Labels",
+        "icon": "Tag",
+        "section": "Workspace"
+      },
+      {
+        "label": "API",
+        "icon": "Code",
+        "section": "Administration"
+      },
+      {
+        "label": "Security",
+        "icon": "Lock",
+        "section": "Administration"
+      },
+      {
+        "label": "Billing",
+        "icon": "CreditCard",
+        "section": "Administration"
+      },
+      {
+        "label": "Preferences",
+        "icon": "Settings",
+        "section": "Account"
+      },
+      {
+        "label": "Profile",
+        "icon": "User",
+        "section": "Account"
+      },
+      {
+        "label": "Notifications",
+        "icon": "Bell",
+        "section": "Account"
+      },
+      {
+        "label": "Security & access",
+        "icon": "Shield",
+        "section": "Account"
+      },
+      {
+        "label": "Connected accounts",
+        "icon": "Plug",
+        "section": "Account"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Security & access in your account settings",
+      "body": "Press `G` then `S`, or click your workspace name and choose **Settings**. Under **Account**, click **Security & access** and scroll to **Personal API keys**.",
+      "url": "https://linear.app/settings/account/security",
+      "screen": {
+        "url": "linear.app/settings/account/security",
+        "sidebarActive": "Security & access",
+        "breadcrumb": "Settings / Account / Security & access",
+        "bodyTitle": "Security & access",
+        "bodySubtitle": "Sessions, passkeys, API keys and authorized applications for your Linear account.",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Sessions",
+            "rows": [
+              [
+                "Chrome on macOS",
+                "Sydney, AU. Current session"
+              ],
+              [
+                "Linear for iOS",
+                "Sydney, AU. 2 days ago"
+              ]
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Personal API keys",
+            "fields": [],
+            "buttons": [
+              {
+                "label": "New API key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Label",
+              "Permissions",
+              "Teams",
+              "Created",
+              "Last used"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "CI bot",
+                  "sub": "lin_api_****2B77"
+                },
+                {
+                  "pill": "Read",
+                  "tone": "neutral"
+                },
+                "All teams",
+                "Mar 4, 2026",
+                "Mar 9, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Existing keys are listed by label. Linear never re-displays a key's value."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a new API key",
+      "body": "Click **New API key** and enter a label such as `Awwtomation`. Choose **Full access** or tick individual permissions, set team access, then click **Create**.",
+      "url": "https://linear.app/settings/account/security",
+      "screen": {
+        "url": "linear.app/settings/account/security",
+        "sidebarActive": "Security & access",
+        "breadcrumb": "Settings / Account / Security & access",
+        "bodyTitle": "Security & access",
+        "bodySubtitle": "Sessions, passkeys, API keys and authorized applications for your Linear account.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "New API key",
+            "fields": [
+              {
+                "label": "Label",
+                "value": "Awwtomation",
+                "mono": false
+              },
+              {
+                "label": "Team access",
+                "value": "All teams",
+                "mono": false
+              }
+            ],
+            "checks": [
+              {
+                "label": "Full access",
+                "checked": true,
+                "hint": "Everything your Linear user can see and change"
+              },
+              {
+                "label": "Read",
+                "checked": false,
+                "hint": null
+              },
+              {
+                "label": "Write",
+                "checked": false,
+                "hint": null
+              },
+              {
+                "label": "Create issues",
+                "checked": false,
+                "hint": null
+              },
+              {
+                "label": "Create comments",
+                "checked": false,
+                "hint": null
+              },
+              {
+                "label": "Admin",
+                "checked": false,
+                "hint": "Only needed for workspace administration tools"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Leave team access as All teams unless you want a deliberately narrower key."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key while it is on screen",
+      "body": "Click **Copy** in the dialog. The value starts with `lin_api_` and Linear does not show it again.",
+      "url": "https://linear.app/settings/account/security",
+      "screen": {
+        "url": "linear.app/settings/account/security",
+        "sidebarActive": "Security & access",
+        "breadcrumb": "Settings / Account / Security & access",
+        "bodyTitle": "Security & access",
+        "bodySubtitle": "Sessions, passkeys, API keys and authorized applications for your Linear account.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Copy your API key",
+            "fields": [
+              {
+                "label": "Personal API key",
+                "value": "lin_api_****7F3D",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Done",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "This is the only time the full value is displayed."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "In Awwtomation, paste the value into **API key** and click **Save**.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Full access",
+      "why": "The simplest choice. The key can do whatever your Linear user can do. Pick this if you want every Awwtomation Linear tool to work."
+    },
+    {
+      "scope": "Read",
+      "why": "Enough for searching and listing issues, projects, cycles and teams. Every create and update tool will fail."
+    },
+    {
+      "scope": "Write",
+      "why": "Needed to create, assign, move and update issues, projects and cycles."
+    },
+    {
+      "scope": "Create issues / Create comments",
+      "why": "Narrow write grants when you only want the MCP to file issues or leave comments, and nothing else."
+    },
+    {
+      "scope": "Admin",
+      "why": "Only required for workspace administration operations such as managing members or workspace settings."
+    },
+    {
+      "scope": "Team access",
+      "why": "Optionally limits the key to chosen teams. Tools touching other teams then return a permission error."
+    }
+  ],
+  "verify": "Awwtomation marks the Linear connection as Connected and an issue-listing tool returns real issue identifiers such as ENG-142 from the teams the key can reach.",
+  "troubleshooting": [
+    {
+      "problem": "401 `Authentication required, not authenticated`",
+      "cause": "The key was sent with a `Bearer ` prefix, or was pasted incomplete.",
+      "fix": "Paste the raw `lin_api_` value with no prefix and no surrounding whitespace. Linear expects the bare key in the `Authorization` header and Awwtomation sends it that way."
+    },
+    {
+      "problem": "There is no New API key button",
+      "cause": "A workspace admin has restricted personal API key creation under Settings, Administration, API, Member API keys.",
+      "fix": "Ask an admin to allow key creation for Members, or to issue a key on your behalf."
+    },
+    {
+      "problem": "You are on a page that only lists OAuth applications",
+      "cause": "You opened the workspace-wide **API** page under **Administration**, which controls who may create keys.",
+      "fix": "Go to **Account**, **Security & access** instead. Personal keys live there."
+    },
+    {
+      "problem": "Reads work but creating an issue fails with an access error",
+      "cause": "The key was created with Read-only permissions, or scoped to a team that does not contain the target issue.",
+      "fix": "Create a replacement key with Write or Full access and, if needed, All teams."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "You crossed the hourly request or GraphQL complexity budget. Quotas are per user and shared across all of that user's keys.",
+      "fix": "Back off until the rolling hour clears, then request fewer fields or smaller pages per query."
+    },
+    {
+      "problem": "The key was lost before copying",
+      "cause": "Linear displays a key only at creation time.",
+      "fix": "Delete the key from **Security & access** and create a new one."
+    }
+  ],
+  "apiBaseUrl": "https://api.linear.app/graphql",
+  "rateLimits": "Personal API keys get 2,500 requests and 3,000,000 GraphQL complexity points per hour per user, on a rolling one-hour window, with a 10,000-point ceiling on any single query.",
+  "sources": [
+    "https://linear.app/developers/graphql",
+    "https://linear.app/developers/rate-limiting",
+    "https://linear.app/docs/api-and-webhooks",
+    "https://linear.app/docs/security-and-access"
+  ]
+}

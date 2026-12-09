@@ -1,0 +1,122 @@
+{
+  "slug": "birdeye",
+  "credentialSummary": "You paste two values into Awwtomation, both from one Birdeye page: the API key and the Business ID, under Settings, Integrations, API.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Birdeye account with API access. If Birdeye answers that your key is not activated, Birdeye support or your rep can turn it on",
+    "A sign-in that can open Settings in Birdeye, usually an account owner or admin",
+    "If you have several locations, your main account's Business ID: its locations come with it"
+  ],
+  "console": {
+    "name": "Birdeye",
+    "entryUrl": "https://app.birdeye.com/dashboard/",
+    "theme": "light",
+    "brand": "#1976D2",
+    "sidebarDark": false,
+    "topbar": { "search": false, "account": "Acme Dental", "actions": ["Help"] },
+    "nav": [
+      { "label": "Dashboard", "icon": "Home" },
+      { "label": "Reviews", "icon": "Star" },
+      { "label": "Listings", "icon": "MapPin" },
+      { "label": "Surveys", "icon": "FileText" },
+      { "label": "Inbox", "icon": "Send" },
+      { "label": "Reports", "icon": "BarChart" },
+      { "label": "Settings", "icon": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API page in Birdeye",
+      "body": "Sign in to [Birdeye](https://app.birdeye.com/dashboard/), click **Settings** in the left rail, open **Integrations**, then choose **API**. On some older accounts the same details are under **Account**, then **Developers**.",
+      "url": "https://app.birdeye.com/dashboard/",
+      "screen": {
+        "url": "app.birdeye.com",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Integrations / API",
+        "bodyTitle": "API",
+        "elements": [
+          { "kind": "toolbar", "buttons": [{ "label": "Generate API key", "primary": true, "mark": true }] },
+          { "kind": "empty", "text": "No API key yet", "hint": "Generate a key to use the Birdeye API." }
+        ]
+      }
+    },
+    {
+      "title": "Copy the API key and the Business ID",
+      "body": "If a key is already there, use it. If not, click **Generate API key**. Copy the **API key**, then the **Business ID**, the long number shown with it. If you have several locations, use the number from your main account, not one location.",
+      "url": "https://app.birdeye.com/dashboard/",
+      "screen": {
+        "url": "app.birdeye.com",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Integrations / API",
+        "bodyTitle": "API",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API key",
+            "fields": [
+              { "label": "API key", "value": "••••••••••••••••••••••••a7c4", "mono": true, "mark": true },
+              { "label": "Business ID", "value": "169744180007807", "mono": true, "mark": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste both into Awwtomation",
+      "body": "In Awwtomation, paste them into **API key** and **Business ID** and connect. Awwtomation checks them with Birdeye and shows your business name. Under **More options** you can add the email you sign in to Birdeye with: some insight reports and ticket comments ask who is asking.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "API key",
+      "why": "Birdeye keys have no permission settings: the key can do what the account can. Turn off write actions in Awwtomation to keep the AI read-only."
+    },
+    {
+      "scope": "This business and its locations",
+      "why": "Awwtomation fills in your Business ID on every call. A location under your account can be named; any other number is looked up and refused, so a reseller's key cannot wander into another client."
+    },
+    {
+      "scope": "Public and customer-facing actions",
+      "why": "Review replies, social posts and listings are public, and a check-in can send a real customer a review request. The tools tell the AI to confirm with you first."
+    },
+    {
+      "scope": "What your account includes",
+      "why": "Tools for a Birdeye product your account does not have answer with an error from Birdeye. Reseller tools work only with a reseller's key."
+    }
+  ],
+  "verify": "Awwtomation marks the Birdeye connection Verified with your business's name. Asking the AI how your reviews are doing returns your ratings and reviews per site.",
+  "troubleshooting": [
+    {
+      "problem": "Birdeye says this API key is not activated",
+      "fix": "API access is not switched on for this key. Ask Birdeye support or your rep to turn it on, then connect again."
+    },
+    {
+      "problem": "Birdeye refused this API key",
+      "fix": "The key was changed or not copied whole. Copy it again from Settings, Integrations, API."
+    },
+    {
+      "problem": "Birdeye does not know the Business ID",
+      "fix": "Copy the Business ID from the same page as the key. It is a long number, and a key from one account cannot open another account's number."
+    },
+    {
+      "problem": "Birdeye's rate limit was reached",
+      "fix": "Birdeye sets a limit per key and does not publish it. Wait a minute and try again, or ask Birdeye support what your limit is."
+    },
+    {
+      "problem": "The AI sees fewer reviews than Birdeye shows",
+      "fix": "Birdeye returns only featured reviews unless asked for all. Ask the AI for all reviews, which it sends as statuses all."
+    }
+  ],
+  "apiBaseUrl": "https://api.birdeye.com/resources",
+  "rateLimits": "Set per API key and not published. Ask Birdeye support for your limit. Above it Birdeye answers 429.",
+  "sources": [
+    "https://docs.birdeye.com/api/introduction",
+    "https://docs.birdeye.com/api/authentication",
+    "https://docs.birdeye.com/api/openapi.yaml",
+    "https://birdeye.helpjuice.com/integrate-social-pages/1205398-where-can-i-find-the-api-key-for-my-account",
+    "https://help.agencyanalytics.com/integrations/how-to/connect-birdeye"
+  ]
+}

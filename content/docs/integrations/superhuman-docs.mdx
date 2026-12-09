@@ -1,0 +1,113 @@
+---
+title: "Superhuman Docs"
+description: "Connect Superhuman Docs, formerly Coda, to read and edit docs, pages and tables, update rows, run buttons and automations, and manage sharing."
+slug: "superhuman-docs"
+authKind: "credentials"
+category: "Productivity & Docs"
+providerDocsUrl: "https://docs.superhuman.com/developers/apis/v1"
+tagline: "Connect Superhuman Docs, formerly Coda, to read and edit docs, pages and tables, update rows, run buttons and automations, and manage sharing."
+---
+You paste one value into Awwtomation: a Superhuman Docs API token, generated under Account settings, API settings in Superhuman Docs (formerly Coda).
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://docs.superhuman.com/apis/v1"},{"label":"Rate limits","value":"Per user: reading data 100 requests per 6 seconds, writing data (POST, PUT, PATCH) 10 per 6 seconds, writing doc content 5 per 10 seconds, listing docs 4 per 6 seconds, reading analytics 100 per 6 seconds. Over a limit Superhuman Docs answers 429."}]} />
+
+## What you need
+
+- A Superhuman Docs account on any plan, free included. Coda was renamed Superhuman Docs in July 2026 and existing accounts carried over
+- Access to the docs you want the AI to work with: the token reaches only what you can open
+- To create docs or pages: the Doc Maker role in the workspace
+
+## Get your Superhuman Docs credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to Superhuman Docs (formerly Coda)
+
+Sign in at docs.superhuman.com with the account whose docs the AI should reach. Old coda.io addresses still work and open the same account.
+
+[Go to this page in Superhuman Docs](https://docs.superhuman.com)
+
+</Step>
+
+<Step>
+
+### Open Account settings, then API settings
+
+Click your profile picture at the top right and choose **Account settings**. Scroll down to the **API settings** section, which lists the tokens you already have.
+
+[Go to this page in Superhuman Docs](https://docs.superhuman.com/account)
+
+<StepScreen console={{"name":"Superhuman Docs","theme":"light","brand":"#421D24","sidebarDark":false,"nav":[{"label":"Docs","icon":"FileText"},{"label":"Account settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"docs.superhuman.com/account","sidebarActive":"Account settings","breadcrumb":"Account settings / API settings","bodyTitle":"API settings","bodySubtitle":"Tokens let other apps use your docs through the API.","elements":[{"kind":"table","head":["Name","Created","Restrictions"],"rows":[[{"t":"Zapier","sub":"Read and write"},"Mar 4, 2026",{"pill":"None","tone":"neutral"}]]},{"kind":"toolbar","buttons":[{"label":"Generate API token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Generate a token, restricted if you like
+
+Choose **Generate API token** and give it a name such as Awwtomation. Leave it unrestricted so the AI can reach every doc you can open, or use **Add restrictions** to limit it to the docs or tables you choose, with read only, write only, or read and write access. Then generate it.
+
+[Go to this page in Superhuman Docs](https://docs.superhuman.com/account)
+
+<StepScreen console={{"name":"Superhuman Docs","theme":"light","brand":"#421D24","sidebarDark":false,"nav":[{"label":"Docs","icon":"FileText"},{"label":"Account settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"docs.superhuman.com/account","sidebarActive":"Account settings","breadcrumb":"Account settings / API settings","bodyTitle":"API settings","bodySubtitle":"Tokens let other apps use your docs through the API.","elements":[{"kind":"modal","title":"Generate API token","fields":[{"label":"Name","value":"Awwtomation","placeholder":"Name your token","mono":false}],"checks":[{"label":"Add restrictions","checked":false,"hint":"Optional. Limit the token to chosen docs or tables, and to read, write or both."}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Generate API token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Copy the token straight away: it is shown only once. If you lose it, delete it from the list and generate a new one.
+
+[Go to this page in Superhuman Docs](https://docs.superhuman.com/account)
+
+<StepScreen console={{"name":"Superhuman Docs","theme":"light","brand":"#421D24","sidebarDark":false,"nav":[{"label":"Docs","icon":"FileText"},{"label":"Account settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"docs.superhuman.com/account","sidebarActive":"Account settings","breadcrumb":"Account settings / API settings","bodyTitle":"API settings","bodySubtitle":"Tokens let other apps use your docs through the API.","elements":[{"kind":"banner","tone":"warn","text":"Copy this token now. You will not be able to see it again once you leave the page."},{"kind":"panel","title":"Awwtomation","fields":[{"label":"API token","value":"1a2b3c4d-****-****-****-0e1f2a3b4c5d","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+In Awwtomation, paste the token into **API token** and connect. Awwtomation checks it by asking Superhuman Docs who it belongs to, then stores it encrypted.
+
+</Step>
+
+</Steps>
+
+## Add Superhuman Docs to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Superhuman Docs** to open **Connect Superhuman Docs**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="superhuman-docs" />
+
+**Check and connect.** As you paste, the form checks the credential with Superhuman Docs and shows the account it reached, and whether the key can make changes or is read-only. **Connect Superhuman Docs** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Superhuman Docs while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Superhuman Docs connection Verified with your name and email, and notes when the token is restricted. Asking the AI to list your docs returns the docs you have opened recently.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Superhuman Docs did not accept this API token. In Superhuman Docs (formerly Coda) open Account settings, find API settings, generate a new token and paste the whole token.\"","cause":"The token was copied in part, pasted with extra text around it, or deleted.","fix":"Generate a new token under **Account settings**, **API settings** and paste only the token itself."},{"problem":"A doc is missing from the list of docs","cause":"Superhuman Docs lists only docs you have opened at least once, and a restricted token lists only the docs it covers.","fix":"Open the doc once in Superhuman Docs, or give the AI the doc's link; Awwtomation takes the doc id out of it. Check the token's restrictions if it still cannot reach the doc."},{"problem":"Tools fail with 403 on one doc","cause":"The token is restricted away from that doc, or your own account cannot open it.","fix":"Generate a token that covers the doc, or ask the doc's owner to share it with you."},{"problem":"A row or page the AI just added does not show up yet","cause":"Superhuman Docs queues every change and applies it a few seconds later, and reads can lag recent edits by a few seconds.","fix":"Wait a few seconds. The AI can check with get_mutation_status, using the request id the change returned."},{"problem":"Writing a row fails with 400","cause":"The column is calculated by a formula, the column name does not exist, or the table named is a view rather than the table itself.","fix":"Write to the base table and to columns without a formula. get_doc_overview lists each table's columns and marks calculated ones."},{"problem":"Tools fail with 429","cause":"Superhuman Docs limits each user: about 10 writes and 100 reads every 6 seconds, and 4 doc listings every 6 seconds.","fix":"Awwtomation retries automatically. For large jobs, ask the AI to batch rows into one call instead of one call per row."}]} />
+
+## Related links
+
+- [Superhuman Docs API documentation](https://docs.superhuman.com/developers/apis/v1)
+- [Superhuman Docs credentials screen](https://docs.superhuman.com/account)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

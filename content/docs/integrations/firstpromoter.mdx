@@ -1,0 +1,116 @@
+---
+title: "FirstPromoter"
+description: "Connect FirstPromoter to rank your promoters, review commissions and referrals, manage campaigns and promo codes, and see who is due a payout."
+slug: "firstpromoter"
+authKind: "credentials"
+category: "Ads & Social"
+providerDocsUrl: "https://docs.firstpromoter.com/api-reference-v2/api-admin/authentication"
+tagline: "Connect FirstPromoter to rank your promoters, review commissions and referrals, manage campaigns and promo codes, and see who is due a payout."
+---
+You paste two values into Awwtomation: an API key and your Account ID, both from Settings, Integrations, Manage API Keys in FirstPromoter. The Account ID names the one account this connection uses, so there is nothing to choose afterwards.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.firstpromoter.com/api/v2/company"}]} />
+
+## What you need
+
+- A FirstPromoter account on any plan: its pricing page lists developer APIs and webhooks on Starter, Business and Enterprise
+- Access to Settings in your FirstPromoter dashboard
+- Nothing to apply for: the key works straight away
+- Embedding the promoter dashboard in your own app needs Business or higher and a custom domain
+
+## Get your FirstPromoter credentials
+
+<Steps>
+
+<Step>
+
+### Open Manage API Keys
+
+Log in to FirstPromoter at `login.firstpromoter.com`. Open **Settings**, then **Integrations**, then **Manage API Keys**.
+
+[Go to this page in FirstPromoter](https://login.firstpromoter.com/)
+
+<StepScreen console={{"name":"FirstPromoter","theme":"light","brand":"#409AE6","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Promoters","icon":"Users"},{"label":"Referrals","icon":"UserPlus"},{"label":"Commissions","icon":"Coins"},{"label":"Payouts","icon":"Wallet"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"login.firstpromoter.com","sidebarActive":"Settings","breadcrumb":"Settings / Integrations","bodyTitle":"Integrations","elements":[{"kind":"banner","tone":"info","text":"Awwtomation needs two values from here: a new API key and your Account ID."}]}} />
+
+</Step>
+
+<Step>
+
+### Create an API key
+
+Click **Add new Key**, give it a name such as `Awwtomation`, and click **Create**. Copy the key right away: FirstPromoter asks you to store it as soon as it is made. It gives full access to your FirstPromoter account, so do not share it anywhere else.
+
+[Go to this page in FirstPromoter](https://docs.firstpromoter.com/api-reference-v2/api-admin/authentication)
+
+<StepScreen console={{"name":"FirstPromoter","theme":"light","brand":"#409AE6","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Promoters","icon":"Users"},{"label":"Referrals","icon":"UserPlus"},{"label":"Commissions","icon":"Coins"},{"label":"Payouts","icon":"Wallet"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"login.firstpromoter.com","sidebarActive":"Settings","breadcrumb":"Settings / Integrations / Manage API Keys","bodyTitle":"Add new Key","elements":[{"kind":"panel","title":"New API key","fields":[{"label":"Key name","value":"Awwtomation","hint":"Any name you will recognise later"}],"buttons":[{"label":"Create","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy your Account ID
+
+Stay on the same panel and copy your **Account ID**. FirstPromoter needs it with every request, because it says which account the key is for.
+
+[Go to this page in FirstPromoter](https://docs.firstpromoter.com/api-reference-v2/api-admin/authentication)
+
+<StepScreen console={{"name":"FirstPromoter","theme":"light","brand":"#409AE6","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Promoters","icon":"Users"},{"label":"Referrals","icon":"UserPlus"},{"label":"Commissions","icon":"Coins"},{"label":"Payouts","icon":"Wallet"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"login.firstpromoter.com","sidebarActive":"Settings","breadcrumb":"Settings / Integrations","bodyTitle":"Integrations","elements":[{"kind":"panel","title":"API","fields":[{"label":"Account ID","value":"123456","hint":"Copy this too"}]}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+Paste the **API key** and **Account ID** into Awwtomation's FirstPromoter form and click **Connect**. Awwtomation checks them with FirstPromoter. Leave **V1 API key** under More options blank unless you need the older V1 tools and FirstPromoter refuses your main key on them.
+
+[Go to this page in FirstPromoter](https://docs.firstpromoter.com/api-reference-v2/api-admin/authentication)
+
+</Step>
+
+<Step>
+
+### Check it is connected
+
+The FirstPromoter card in Awwtomation reads **Connected**, with your Account ID. New connections start read-only, so accepting promoters, approving commissions and marking payouts as paid wait until an owner or admin allows write actions in Awwtomation.
+
+<StepScreen console={{"name":"FirstPromoter","theme":"light","brand":"#409AE6","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Promoters","icon":"Users"},{"label":"Referrals","icon":"UserPlus"},{"label":"Commissions","icon":"Coins"},{"label":"Payouts","icon":"Wallet"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.awwtomation.com","sidebarActive":null,"breadcrumb":"Connectors / FirstPromoter","bodyTitle":"FirstPromoter","elements":[{"kind":"kv","title":"Connection","rows":[["Status","Connected"],["Account","FirstPromoter account 123456"],["Access","Read only"]]}]}} />
+
+</Step>
+
+</Steps>
+
+## Add FirstPromoter to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **FirstPromoter** to open **Connect FirstPromoter**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="firstpromoter" />
+
+**Check and connect.** As you paste, the form checks the credential with FirstPromoter and shows the account it reached, and whether the key can make changes or is read-only. **Connect FirstPromoter** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in FirstPromoter while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the FirstPromoter connector as Connected, labelled with your Account ID, after one read of your promoters.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"FirstPromoter did not accept this API key and Account ID","cause":"The key or the Account ID was copied only in part, or the key has been deleted.","fix":"Open Settings, Integrations, Manage API Keys in FirstPromoter. Copy the Account ID again, add a new key if you no longer have the old one, then connect again."},{"problem":"FirstPromoter did not accept the V1 API key","cause":"The main key and Account ID work, but the optional V1 key does not.","fix":"Copy the V1 key again from Settings in FirstPromoter, or leave the field blank. Only the older V1 tools use it."},{"problem":"FirstPromoter is limiting requests","cause":"FirstPromoter allows 400 requests per minute per account, shared by everything using it.","fix":"Wait a minute and try again. If your own scripts use the same account, space them out."},{"problem":"A bulk action says in_progress","cause":"FirstPromoter runs bulk actions on more than 5 records in the background.","fix":"This is normal. The AI can check on it with the wait for batch tool. Do not repeat the action."},{"problem":"Creating a promo code is refused","cause":"FirstPromoter can create promo codes through its API for Stripe accounts only.","fix":"Create the code in your billing provider, then add it to the promoter's campaign."},{"problem":"Embedding the promoter dashboard is refused","cause":"It needs the Business plan or higher and a custom domain on the account.","fix":"Check your plan and custom domain in FirstPromoter."}]} />
+
+## Related links
+
+- [FirstPromoter API documentation](https://docs.firstpromoter.com/api-reference-v2/api-admin/authentication)
+- [FirstPromoter credentials screen](https://login.firstpromoter.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

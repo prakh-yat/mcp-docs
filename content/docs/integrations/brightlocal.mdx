@@ -1,0 +1,91 @@
+---
+title: "BrightLocal"
+description: "Connect BrightLocal to track local rankings and search grids, monitor reviews and citations, and manage client locations and listings."
+slug: "brightlocal"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://developer.brightlocal.com"
+tagline: "Connect BrightLocal to track local rankings and search grids, monitor reviews and citations, and manage client locations and listings."
+---
+You paste one value into Awwtomation: the API key from the API page in your BrightLocal account menu.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.brightlocal.com"},{"label":"Rate limits","value":"Management APIs: 300 GET and 100 POST, PUT or DELETE requests a minute. Data APIs: 600 GET and 500 POST requests a minute."}]} />
+
+## What you need
+
+- An active BrightLocal plan. BrightLocal's help center says the key needs a Track, Manage or Grow plan
+- A BrightLocal sign-in that can open the API page
+- Only for the paid rankings, search volume, listing and review lookups: a trial key has 250 free test requests, and after that BrightLocal asks for a custom agreement
+
+## Get your BrightLocal credentials
+
+<Steps>
+
+<Step>
+
+### Open the API page in BrightLocal
+
+Sign in to [BrightLocal](https://tools.brightlocal.com/seo-tools/admin/api), open your account menu at the top right, and choose **API**.
+
+[Go to this page in BrightLocal](https://tools.brightlocal.com/seo-tools/admin/api)
+
+<StepScreen console={{"name":"BrightLocal","theme":"light","brand":"#0FD03B","sidebarDark":false,"nav":[{"label":"Locations","icon":"MapPin"},{"label":"Reports","icon":"BarChart"},{"label":"Citations","icon":"FileText"},{"label":"API","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Dental","actions":["Help"]}}} screen={{"url":"tools.brightlocal.com/seo-tools/admin/api","sidebarActive":"API","breadcrumb":"Account / API","bodyTitle":"API","elements":[{"kind":"toolbar","buttons":[{"label":"Create API Key","primary":true,"mark":true}]},{"kind":"empty","text":"No API key yet","hint":"Create a key to use the BrightLocal API."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy your API key
+
+If a key is already there, copy it. If not, click **Create API Key**. Do not click **Generate New API Key** if another tool uses your key: the old key stops working straight away.
+
+[Go to this page in BrightLocal](https://tools.brightlocal.com/seo-tools/admin/api)
+
+<StepScreen console={{"name":"BrightLocal","theme":"light","brand":"#0FD03B","sidebarDark":false,"nav":[{"label":"Locations","icon":"MapPin"},{"label":"Reports","icon":"BarChart"},{"label":"Citations","icon":"FileText"},{"label":"API","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Dental","actions":["Help"]}}} screen={{"url":"tools.brightlocal.com/seo-tools/admin/api","sidebarActive":"API","breadcrumb":"Account / API","bodyTitle":"API","elements":[{"kind":"panel","title":"API key","fields":[{"label":"API key","value":"••••••••••••••••••••••••a7c4","mono":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it with BrightLocal and shows how many locations it found.
+
+</Step>
+
+</Steps>
+
+## Add BrightLocal to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **BrightLocal** to open **Connect BrightLocal**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="brightlocal" />
+
+**Check and connect.** As you paste, the form checks the credential with BrightLocal and shows the account it reached, and whether the key can make changes or is read-only. **Connect BrightLocal** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in BrightLocal while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the BrightLocal connection Verified and shows how many locations it found. Asking the AI to list your locations returns them with their ids.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"BrightLocal did not accept this API key","cause":"","fix":"Copy the current key from the API page of your account. Generating a new key stops the old one working, and the account needs an active plan."},{"problem":"The key only works with BrightLocal's older API","cause":"","fix":"Awwtomation says so when it connects. Batches, review jobs and Citation Tracker work, but locations and reports do not. Make a new key on the API page and reconnect."},{"problem":"Rankings, listing or review lookups are refused and everything else works","cause":"","fix":"These use BrightLocal's paid Data APIs. Once a trial key's 250 test requests are used, contact BrightLocal's API team about an agreement."},{"problem":"Not enough credits","cause":"","fix":"Credits are bought in your BrightLocal account. Ask the AI to read your balances before it runs a search grid or confirms a citation campaign."},{"problem":"A report has no results yet","cause":"","fix":"BrightLocal runs reports in the background. Ask again later, or ask the AI to read the latest run."},{"problem":"BrightLocal says there are too many requests","cause":"","fix":"BrightLocal allows 300 reads and 100 changes a minute, and 600 reads and 500 POST requests on the Data APIs. Wait a minute and try again."}]} />
+
+## Related links
+
+- [BrightLocal API documentation](https://developer.brightlocal.com)
+- [BrightLocal credentials screen](https://tools.brightlocal.com/seo-tools/admin/api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,113 @@
+---
+title: "Printify"
+description: "Connect Printify to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "printify"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developers.printify.com/#authentication"
+tagline: "Connect Printify to browse the print-on-demand catalog, upload artwork, build, price, and publish products, and place, price, approve, cancel, and track orders across your shops."
+---
+One Printify Personal Access Token, generated from My profile then Connections and shown only once at creation.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.printify.com/v1"},{"label":"Rate limits","value":"600 requests per minute globally, 100 requests per minute per integration against the catalog, and 200 product publishes per 30 minutes. Error responses must stay under 5 percent of your total requests."}]} />
+
+## What you need
+
+- A Printify account on any plan, including the free one
+- Access to My profile then Connections, because tokens belong to the signed-in user rather than to a store
+- At least one store connected to the account, otherwise the shops, products and orders tools return nothing
+
+## Get your Printify credentials
+
+<Steps>
+
+<Step>
+
+### Open Connections
+
+Sign in at **printify.com/app** and open **My profile**, then **Connections**. You can also go straight to `printify.com/app/account/api`.
+
+[Go to this page in Printify](https://printify.com/app/account/api)
+
+<StepScreen console={{"name":"Printify","theme":"light","brand":"#AEFF6E","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Catalog","icon":"Store"},{"label":"My products","icon":"Boxes"},{"label":"Orders","icon":"ShoppingBag","badge":"3"},{"label":"Insights","icon":"ChartBar"},{"label":"Wallet","icon":"Wallet"},{"label":"Store settings","icon":"Settings"},{"label":"My profile","icon":"CircleUserRound","section":"Account"}],"topbar":{"search":false,"searchPlaceholder":"Search","account":"Acme Prints","actions":["Notifications","Help"]}}} screen={{"url":"printify.com/app/account/api","sidebarActive":"My profile","breadcrumb":"My profile / Connections","bodyTitle":"Connections","bodySubtitle":"Personal access tokens for the Printify API.","elements":[{"kind":"toolbar","buttons":[{"label":"Generate","primary":true,"mark":true}]},{"kind":"table","head":["Name","Scopes","Created","Status"],"rows":[[{"t":"Zapier sync","sub":"Personal access token"},"All scopes","Mar 4, 2026",{"pill":"Active","tone":"success"}],[{"t":"Old storefront job","sub":"Personal access token"},"4 scopes","Aug 12, 2025",{"pill":"Expired","tone":"danger"}]]},{"kind":"note","text":"Connections also carries a developer contact email field. Fill it in so Printify can reach you about the integration."}]}} />
+
+</Step>
+
+<Step>
+
+### Generate a new token
+
+Click **Generate** on the Connections page. Type a name you will recognise later, such as `Awwtomation`.
+
+[Go to this page in Printify](https://printify.com/app/account/api)
+
+<StepScreen console={{"name":"Printify","theme":"light","brand":"#AEFF6E","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Catalog","icon":"Store"},{"label":"My products","icon":"Boxes"},{"label":"Orders","icon":"ShoppingBag","badge":"3"},{"label":"Insights","icon":"ChartBar"},{"label":"Wallet","icon":"Wallet"},{"label":"Store settings","icon":"Settings"},{"label":"My profile","icon":"CircleUserRound","section":"Account"}],"topbar":{"search":false,"searchPlaceholder":"Search","account":"Acme Prints","actions":["Notifications","Help"]}}} screen={{"url":"printify.com/app/account/api","sidebarActive":"My profile","breadcrumb":"My profile / Connections","bodyTitle":"Connections","elements":[{"kind":"modal","title":"Generate token","fields":[{"label":"Token name","value":"Awwtomation","placeholder":"e.g. My integration","mono":false}],"checks":[{"label":"shops.read","checked":true,"hint":"Access shops in a Merchant's account"},{"label":"catalog.read","checked":true,"hint":"See Products and Print Providers from the Printify Product Catalog"},{"label":"products.write","checked":true,"hint":"Create products in a Merchant's shop"},{"label":"orders.write","checked":true,"hint":"Create orders in a Merchant's shop"},{"label":"uploads.write","checked":true,"hint":"Upload image files and archive them"},{"label":"webhooks.write","checked":true,"hint":"Install, update and delete Webhooks"}],"buttons":[{"label":"Generate token","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"Scopes are fixed when the token is created. A token cannot gain a scope later."}]}} />
+
+</Step>
+
+<Step>
+
+### Tick every access scope
+
+Tick all eleven access scopes so every Awwtomation tool works, then click **Generate token**.
+
+</Step>
+
+<Step>
+
+### Copy the token before you close the dialog
+
+Click **Copy to clipboard** in the dialog that opens and paste the token somewhere safe. Click **Close** only once you have it.
+
+<StepScreen console={{"name":"Printify","theme":"light","brand":"#AEFF6E","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Catalog","icon":"Store"},{"label":"My products","icon":"Boxes"},{"label":"Orders","icon":"ShoppingBag","badge":"3"},{"label":"Insights","icon":"ChartBar"},{"label":"Wallet","icon":"Wallet"},{"label":"Store settings","icon":"Settings"},{"label":"My profile","icon":"CircleUserRound","section":"Account"}],"topbar":{"search":false,"searchPlaceholder":"Search","account":"Acme Prints","actions":["Notifications","Help"]}}} screen={{"url":"printify.com/app/account/api","sidebarActive":"My profile","breadcrumb":null,"bodyTitle":"Connections","elements":[{"kind":"modal","title":"Awwtomation","fields":[{"label":"Token","value":"eyJ0eXAiOiJKV1Q****7c19","mono":true}],"buttons":[{"label":"Copy to clipboard","primary":true,"mark":true},{"label":"Close","primary":false}]},{"kind":"kv","title":"Scopes","rows":[["shops.read","Access shops in a Merchant's account"],["catalog.read","See Products and Print Providers from the Printify Product Catalog"],["products.write","Create products in a Merchant's shop"],["orders.write","Create orders in a Merchant's shop"]]},{"kind":"note","text":"The token string is shown in this dialog once and never again."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+Open the Printify connector in Awwtomation and paste the value into **Personal Access Token**, then click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Printify to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Printify** to open **Connect Printify**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="printify" />
+
+**Accounts.** The form has no workspace step: you choose the shops to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Printify and shows the account it reached, and whether the key can make changes or is read-only. **Connect Printify** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the shops to connect
+
+After you sign in, Awwtomation lists the shops this login can reach under **Select shops to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each shop becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Printify while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Printify connector Connected and the shop picker fills with the stores on your Printify account. Asking for your Printify shops returns real store names and ids.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized on every call","cause":"The token was truncated on paste, or it has passed its one-year expiry.","fix":"Generate a fresh token under My profile then Connections and paste the whole string with no leading or trailing spaces."},{"problem":"403 Forbidden on one group of tools only","cause":"The token was created without the matching access scope ticked.","fix":"Scopes are fixed at creation. Generate a replacement token with every scope ticked and swap it into Awwtomation."},{"problem":"The token dialog was closed before copying","cause":"Printify shows the token string once, in the dialog that appears straight after generation.","fix":"Revoke the token on the Connections list and generate a new one."},{"problem":"429 Too Many Requests","cause":"You went past 600 requests per minute globally, 100 per minute against the catalog, or 200 product publishes per 30 minutes.","fix":"Wait for the window to reset and space out bulk operations."}]} />
+
+## Related links
+
+- [Printify API documentation](https://developers.printify.com/#authentication)
+- [Printify credentials screen](https://printify.com/app/account/api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

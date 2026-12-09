@@ -1,0 +1,123 @@
+---
+title: "Metricool"
+description: "Connect Metricool to read your social analytics, schedule and check posts across networks, and find the best times to publish."
+slug: "metricool"
+authKind: "oauth"
+category: "Ads & Social"
+providerDocsUrl: "https://help.metricool.com/how-to-connect-metricools-mcp-eqp9h"
+tagline: "Connect Metricool to read your social analytics, schedule and check posts across networks, and find the best times to publish."
+---
+Nothing has to be typed into Awwtomation. You click Sign in with Metricool, sign in, allow access and choose your brand. There is no developer app or callback URL to set up. Under More options you can use an API token and your user ID instead of signing in, which adds the inbox, SmartLinks, autolists, reports and team tools. The token comes with the Advanced and Custom plans.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://app.metricool.com/api"}]} />
+
+## What you need
+
+- A Metricool account. Metricool says signing in works on every plan, including Free
+- At least one brand in Metricool, with the social networks you care about connected to it
+- Pop-up blockers must allow the Metricool sign-in window to open
+- Only if the AI should schedule or change anything: an owner or admin in Awwtomation to allow write actions
+- Only for an API token: the Advanced or Custom plan
+
+## Get your Metricool credentials
+
+<Steps>
+
+<Step>
+
+### Start the connection from Awwtomation
+
+Open the **Metricool** connector in Awwtomation and click **Sign in with Metricool**. There are no fields to fill in: no API token, no developer app and nothing to register.
+
+</Step>
+
+<Step>
+
+### Sign in and allow access
+
+If you are not signed in to Metricool in this browser, Metricool shows its normal login page first. Then it asks you to allow **Awwtomation** to reach your account. Allow it to carry on.
+
+</Step>
+
+<Step>
+
+### Choose your brand
+
+Back in Awwtomation, pick the brand this connection is for and the workspace it belongs in. If you manage several brands, each one you pick becomes its own connection, and each connection refuses requests for any other brand.
+
+</Step>
+
+<Step>
+
+### Back in Awwtomation
+
+New connections are read-only: your AI can read analytics, posts and best times, and nothing can be scheduled or changed. An owner or admin in Awwtomation can allow write actions when you want it to schedule posts. A scheduled post publishes to your real accounts at its date.
+
+</Step>
+
+<Step>
+
+### Or copy your API token
+
+Optional, instead of signing in, for the inbox, SmartLinks, autolists, reports and team tools. On the Advanced or Custom plan, open **Settings** in Metricool and go to the **API** tab. Copy the token from the **REST API Accesstoken** section. In Awwtomation open **More options** and paste it into **API token**. To have both ways, add a second connection.
+
+[Go to this page in Metricool](https://help.metricool.com/basic-guide-for-api-integration-r97af)
+
+<StepScreen console={{"name":"Metricool","theme":"light","brand":"#2D1A29","sidebarDark":false,"nav":[{"icon":"CalendarDays","label":"Planning"},{"icon":"Settings","label":"Settings"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"bodySubtitle":null,"bodyTitle":"API","breadcrumb":["Settings","API"],"elements":[{"kind":"panel","title":"REST API Accesstoken","fields":[{"label":"Token","value":"Your token","placeholder":null,"mono":true}],"buttons":[],"checks":[]}],"sidebarActive":"Settings","url":"app.metricool.com"}} />
+
+</Step>
+
+<Step>
+
+### Add your user ID
+
+A token also needs your user ID. Open any brand in Metricool and look at the address in your browser: it looks like **app.metricool.com/evolution/web?blogId=...&userId=...**. Copy the number after **userId=** into **User ID** under **More options**, or paste the whole address and Awwtomation reads the number from it. Then pick your brand, as above.
+
+</Step>
+
+</Steps>
+
+## Add Metricool to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Metricool** to open **Connect Metricool**.
+
+**Details.** Fill in the form:
+
+<ConnectFields slug="metricool" />
+
+**Accounts.** The form has no workspace step: you choose the Metricool brands to connect, and the workspace each one goes in, after you sign in.
+
+**Connect.** Click **Sign in with Metricool**, sign in to Metricool and approve the request. Metricool signs in with OAuth, so an Owner or Admin has to connect it.
+
+### Choose the Metricool brands to connect
+
+After you sign in, Awwtomation lists the Metricool brands this login can reach under **Select Metricool brands to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each Metricool brand becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Metricool while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Metricool shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="metricool" notes={[{"scope":"mcp:read","why":"Lets your AI read your brands, analytics, posts and best times."},{"scope":"mcp:write","why":"Lets your AI schedule and change posts, once write actions are allowed in Awwtomation. Without that, Awwtomation refuses those tools even though the permission was granted."}]} />
+
+## Check the connection
+
+The Metricool card in Awwtomation shows Connected with your brand's name. Asking the AI for the connection profile (`metricool_connection_profile`) shows the brand, the tools available and which of them change data.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The sign-in window never opens","cause":"A pop-up blocker is stopping the Metricool sign-in window.","fix":"Allow pop-ups for Awwtomation in your browser and click Sign in with Metricool again."},{"problem":"Awwtomation lists Your Metricool account and no brands","cause":"Awwtomation could not read your brand list at that moment. The connection still works, and your AI names the brand on each call.","fix":"Pick it to carry on, or connect again a little later to choose one brand."},{"problem":"Awwtomation says Metricool did not accept the API token and user ID","cause":"The token was copied in part, it was regenerated, or the user ID is not the number from your own address.","fix":"Copy the token again from Settings, on the API tab, and paste your Metricool address into User ID."},{"problem":"Awwtomation says the token is real but Metricool refused it","cause":"API access comes with the Advanced and Custom plans.","fix":"Connect by signing in, which works on every plan, or move to one of those plans."},{"problem":"The connection stopped working after someone regenerated the token","cause":"Regenerating a token in Metricool ends the old one at once, everywhere it is used.","fix":"Copy the new token and connect again."},{"problem":"The AI says a post was not scheduled because of its length or missing media","cause":"X allows 280 characters and Bluesky 300. Instagram, TikTok, Pinterest and YouTube posts need media, a Pinterest post needs a board and a YouTube post needs a title.","fix":"Change the post and try again. The AI is told not to change your text by itself."},{"problem":"A post went out with no image or video","cause":"The media link was private or temporary, so Metricool could not read it.","fix":"Use a public link that does not expire. Metricool's guide explains this."},{"problem":"The AI says this connection is bound to another brand","cause":"Each connection works on one brand.","fix":"Connect the other brand too, then ask your AI to use that connection."},{"problem":"Numbers look lower than expected on the Free plan","cause":"Metricool's Free plan keeps a limited analytics history, and your plan's limits apply here too.","fix":"Check your plan in Metricool."}]} />
+
+## Related links
+
+- [Metricool API documentation](https://help.metricool.com/how-to-connect-metricools-mcp-eqp9h)
+- [Metricool credentials screen](https://app.metricool.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,227 @@
+{
+  "slug": "firecrawl",
+  "credentialSummary": "You paste one value into Awwtomation: a Firecrawl API key starting with fc-, copied from the API Keys page of your Firecrawl dashboard.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Firecrawl account. The free plan includes 1,000 credits a month and needs no card",
+    "Enough credits for what you plan to run: every fetch, crawl, search and watch check spends credits from your own plan",
+    "Pages you want to read must be public. Awwtomation refuses cookies, logins and custom headers for this connector"
+  ],
+  "console": {
+    "name": "Firecrawl",
+    "entryUrl": "https://www.firecrawl.dev/app/api-keys",
+    "theme": "light",
+    "brand": "#FA5D19",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Supply",
+      "actions": [
+        "Docs",
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Playground",
+        "icon": "FlaskConical"
+      },
+      {
+        "label": "Browser",
+        "icon": "Globe"
+      },
+      {
+        "label": "Agent",
+        "icon": "Bot"
+      },
+      {
+        "label": "Activity Logs",
+        "icon": "Activity"
+      },
+      {
+        "label": "Usage",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "API Keys",
+        "icon": "Key"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign up or sign in at firecrawl.dev",
+      "body": "Create a Firecrawl account or sign in. A new account starts on the free plan with 1,000 credits a month; you can upgrade later under **Settings**, **Billing**.",
+      "url": "https://www.firecrawl.dev/app",
+      "screen": null
+    },
+    {
+      "title": "Open API Keys and copy your key",
+      "body": "In the dashboard, open **API Keys**. Copy the key that is there, or create a new one so Awwtomation has a key of its own that you can revoke separately. Keys start with `fc-`, belong to your Firecrawl team, and have no access levels to choose.",
+      "url": "https://www.firecrawl.dev/app/api-keys",
+      "screen": {
+        "url": "firecrawl.dev/app/api-keys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Dashboard / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Create, view and revoke the API keys for your team.",
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Key",
+              "Created",
+              ""
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Default",
+                  "sub": "Team key"
+                },
+                "fc-****************************3e9a",
+                "Mar 4, 2026",
+                {
+                  "pill": "Copy",
+                  "tone": "brand"
+                }
+              ],
+              [
+                {
+                  "t": "Awwtomation",
+                  "sub": "Team key"
+                },
+                "fc-****************************71bd",
+                "Oct 19, 2026",
+                {
+                  "pill": "Copy",
+                  "tone": "brand"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Your team must always keep one active key, so create a replacement before you revoke the last one."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Check your credit balance",
+      "body": "Open **Usage** to see how many credits are left in the current billing cycle. Awwtomation reads the same balance when you connect. As a guide: one page fetched, screenshotted or mapped is 1 credit, extracting fields is 5 credits a page, a search is 2 credits per 10 results, and each watch check is 1 credit per watched page.",
+      "url": "https://www.firecrawl.dev/app",
+      "screen": {
+        "url": "firecrawl.dev/app",
+        "sidebarActive": "Usage",
+        "breadcrumb": "Dashboard / Usage",
+        "bodyTitle": "Usage",
+        "bodySubtitle": "Credit consumption over time and totals for the current billing cycle.",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Current billing cycle",
+            "rows": [
+              [
+                "Plan",
+                "Free"
+              ],
+              [
+                "Credits included",
+                "1,000"
+              ],
+              [
+                "Credits used",
+                "212"
+              ],
+              [
+                "Credits remaining",
+                "788"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Free plan credits do not roll over. Paid plans can turn on pay-as-you-go top-ups with a monthly limit under Settings, Billing."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it by reading your remaining credits from Firecrawl.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Team API key",
+      "why": "Firecrawl keys have no permission levels: any key on the team can call every endpoint and spends the team's credits. Create a separate key for Awwtomation if you want to revoke it on its own."
+    },
+    {
+      "scope": "Free plan (1,000 credits a month)",
+      "why": "Enough to read pages and watch a handful of them daily. Rate limits are low: 10 scrapes, 10 maps, 10 searches and 2 crawls a minute, with 2 concurrent browsers."
+    },
+    {
+      "scope": "Paid plans",
+      "why": "More credits and higher rate limits, plus optional pay-as-you-go top-ups. Needed for large crawls or frequent watches."
+    },
+    {
+      "scope": "Stealth mode",
+      "why": "Opt-in per request for heavily protected sites. It costs 5 credits a page instead of 1, so Awwtomation only uses it when asked."
+    }
+  ],
+  "verify": "Awwtomation marks the Firecrawl connection Verified as your Firecrawl account and records the credits remaining. Asking the AI to read a public page, such as your own homepage, returns its content as markdown.",
+  "troubleshooting": [
+    {
+      "problem": "\"Firecrawl rejected this API key. Copy it again from firecrawl.dev (API Keys) and paste only the key, which starts with fc-.\"",
+      "cause": "The key was copied incompletely, pasted with extra text around it, or revoked.",
+      "fix": "Copy the key again from **API Keys** and paste only the key itself. If it was revoked, create a new one."
+    },
+    {
+      "problem": "Tools fail with 402",
+      "cause": "Your Firecrawl team has run out of credits for the billing cycle.",
+      "fix": "Wait for the next cycle, upgrade the plan, or on a paid plan turn on pay-as-you-go under **Settings**, **Billing**. get_credit_usage shows the balance."
+    },
+    {
+      "problem": "Tools fail with 429",
+      "cause": "You went past your plan's per-minute rate limit or its concurrent browser limit. The free plan allows 2 crawls a minute and 2 concurrent browsers.",
+      "fix": "Wait a minute and retry, run fewer pages at once, or move to a plan with higher limits."
+    },
+    {
+      "problem": "\"Firecrawl tools fetch public pages only, so cookies cannot be sent\"",
+      "cause": "The request asked for something Awwtomation does not allow on this connector: custom headers, cookies, an Authorization value, a saved browser profile, a robots.txt override, or browser actions that type, press keys or run scripts.",
+      "fix": "Remove those options. Pages behind a login are out of scope; wait, click, scroll and screenshot actions are allowed."
+    },
+    {
+      "problem": "\"This schedule checks more often than once an hour.\"",
+      "cause": "A watch was set to check more often than hourly. Each check spends credits on every watched page, so this can use a free plan's monthly credits in a day.",
+      "fix": "Pick hourly or daily, or confirm the faster schedule so the AI resends it with allowSubHourly set to true."
+    },
+    {
+      "problem": "A crawl stops at 50 pages",
+      "cause": "crawl_site fetches 50 pages unless told otherwise, and Awwtomation caps a crawl at 500 pages.",
+      "fix": "Ask for a larger limit, up to 500, or use map_site first and crawl only the section you need."
+    },
+    {
+      "problem": "You cannot revoke the old key",
+      "cause": "Firecrawl requires every team to keep at least one active key.",
+      "fix": "Create the new key first, update Awwtomation with it, then revoke the old one."
+    }
+  ],
+  "apiBaseUrl": "https://api.firecrawl.dev/v2",
+  "rateLimits": "Per minute, by plan: Free allows 10 scrape, 10 map, 10 search and 2 crawl requests; Hobby 100, 100, 100 and 20; Standard 500, 500, 500 and 100. Concurrent browsers run from 2 on Free to 5 on Hobby and 25 on Standard. Over a limit Firecrawl answers 429; out of credits it answers 402.",
+  "sources": [
+    "https://docs.firecrawl.dev/introduction",
+    "https://docs.firecrawl.dev/dashboard",
+    "https://docs.firecrawl.dev/rate-limits",
+    "https://www.firecrawl.dev/pricing"
+  ]
+}

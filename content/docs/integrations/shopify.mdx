@@ -1,0 +1,126 @@
+---
+title: "Shopify"
+description: "Connect Shopify to manage orders, products, customers, inventory, fulfillment and themes across your store. Step-by-step MCP setup for Claude and ChatGPT."
+slug: "shopify"
+authKind: "oauth"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant"
+tagline: "Connect Shopify to manage orders, products, customers, inventory, fulfillment and themes across your store."
+---
+You end up with three things to paste into Awwtomation: your *.myshopify.com store domain, plus the Client ID and Client secret of an app you create in the Shopify Dev Dashboard. You then tick the permissions and let Awwtomation run the OAuth install.
+
+<FactRow items={[{"label":"Setup time","value":"10 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://{shop}.myshopify.com/admin/api"},{"label":"Rate limits","value":"The GraphQL Admin API uses a leaky-bucket cost model, roughly a 1,000-point bucket refilling at 100 points per second on standard plans and ten times that on Shopify Plus. The REST Admin API allows about 2 requests per second per store."}]} />
+
+## What you need
+
+- A Shopify store you can install apps on, plus the store's *.myshopify.com domain
+- A Shopify account with access to a Dev Dashboard organization at dev.shopify.com
+- Store owner, or a staff account with the 'Manage and install apps' permission, to approve the install
+- Awwtomation's callback URL, copied from the Shopify connect form. It has to be pasted into the app before you connect
+
+## Get your Shopify credentials
+
+<Steps>
+
+<Step>
+
+### Create an app in the Dev Dashboard
+
+Open **Apps** in the left navigation and click **Create app** in the top right. Choose **Start from Dev Dashboard**, name the app `Awwtomation`, and click **Create**.
+
+[Go to this page in Shopify](https://dev.shopify.com/dashboard)
+
+<StepScreen console={{"name":"Shopify Dev Dashboard","theme":"light","brand":"#008060","sidebarDark":false,"nav":[{"label":"Apps","icon":"Puzzle"},{"label":"Stores","icon":"Store"},{"label":"Catalogs","icon":"Boxes"},{"label":"Settings","icon":"Settings","section":"Organization"},{"label":"Members","icon":"Users","section":"Organization"}],"topbar":{"search":true,"searchPlaceholder":"Search apps and stores","account":"Acme Partners","actions":["Help","Notifications"]}}} screen={{"url":"dev.shopify.com/dashboard/apps","sidebarActive":"Apps","breadcrumb":null,"bodyTitle":"Apps","bodySubtitle":"Build and manage the apps in this organization.","elements":[{"kind":"banner","tone":"info","text":"Custom apps are no longer created in the Shopify admin under Settings, Apps and sales channels. New apps are created here."},{"kind":"toolbar","buttons":[{"label":"Create app","primary":true,"mark":true}]},{"kind":"table","head":["App","Distribution","Status","Created"],"rows":[[{"t":"Warehouse sync","sub":"Custom distribution"},"1 store",{"pill":"Installed","tone":"success"},"Mar 4, 2026"],[{"t":"Returns portal","sub":"Custom distribution"},"Not distributed",{"pill":"Draft","tone":"neutral"},"Feb 2, 2026"]]},{"kind":"note","text":"Legacy custom apps made in the Shopify admin keep working."}]}} />
+
+</Step>
+
+<Step>
+
+### Add Awwtomation's redirect URL and the access scopes, then release
+
+Open the app's **Versions** tab. Paste Awwtomation's callback URL into **Redirect URLs**, set the **App URL** to the same host, tick the scopes the tools need, and click **Release**.
+
+[Go to this page in Shopify](https://dev.shopify.com/dashboard)
+
+<StepScreen console={{"name":"Shopify Dev Dashboard","theme":"light","brand":"#008060","sidebarDark":false,"nav":[{"label":"Apps","icon":"Puzzle"},{"label":"Stores","icon":"Store"},{"label":"Catalogs","icon":"Boxes"},{"label":"Settings","icon":"Settings","section":"Organization"},{"label":"Members","icon":"Users","section":"Organization"}],"topbar":{"search":true,"searchPlaceholder":"Search apps and stores","account":"Acme Partners","actions":["Help","Notifications"]}}} screen={{"url":"dev.shopify.com/dashboard/apps/awwtomation/versions","sidebarActive":"Apps","breadcrumb":"Apps / Awwtomation","bodyTitle":"Versions","bodySubtitle":"Configuration takes effect only once a version is released.","tabs":{"items":["Home","Versions","Settings","Monitoring","Distribution"],"active":"Versions"},"elements":[{"kind":"banner","tone":"warn","text":"You have unreleased configuration changes."},{"kind":"panel","title":"App configuration","fields":[{"label":"App URL","value":"https://app.awwtomation.com","placeholder":null,"mono":true},{"label":"Redirect URLs","value":"https://app.awwtomation.com/api/providers/shopify/callback","placeholder":null,"mono":true},{"label":"Webhooks API version","value":"2026-07","placeholder":null,"mono":false}],"checks":[{"label":"read_products, write_products","checked":true,"hint":"Product and variant tools"},{"label":"read_orders, write_orders","checked":true,"hint":"Order and fulfillment tools"},{"label":"read_customers, write_customers","checked":true,"hint":"Customer tools"},{"label":"read_inventory, write_inventory","checked":true,"hint":"Stock level tools"}],"buttons":[{"label":"Release","primary":true,"mark":true},{"label":"Save draft","primary":false}]},{"kind":"note","text":"Redirect URLs must match byte for byte, trailing slash included."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Client secret
+
+Open the app's **Settings** tab and find the **Credentials** section. Copy the **Client ID** and the **Client secret**.
+
+[Go to this page in Shopify](https://dev.shopify.com/dashboard)
+
+<StepScreen console={{"name":"Shopify Dev Dashboard","theme":"light","brand":"#008060","sidebarDark":false,"nav":[{"label":"Apps","icon":"Puzzle"},{"label":"Stores","icon":"Store"},{"label":"Catalogs","icon":"Boxes"},{"label":"Settings","icon":"Settings","section":"Organization"},{"label":"Members","icon":"Users","section":"Organization"}],"topbar":{"search":true,"searchPlaceholder":"Search apps and stores","account":"Acme Partners","actions":["Help","Notifications"]}}} screen={{"url":"dev.shopify.com/dashboard/apps/awwtomation/settings","sidebarActive":"Apps","breadcrumb":"Apps / Awwtomation","bodyTitle":"Settings","tabs":{"items":["Home","Versions","Settings","Monitoring","Distribution"],"active":"Settings"},"elements":[{"kind":"kv","title":"Credentials","rows":[["Client ID","7f3c****************b91a"],["Client secret","••••••••••••••••••••c40e"],["App handle","awwtomation"]]},{"kind":"toolbar","buttons":[{"label":"Copy client secret","primary":true,"mark":true},{"label":"Rotate","primary":false}]},{"kind":"note","text":"Access tokens do not appear anywhere in this UI. The client credentials are what you hand to Awwtomation."}]}} />
+
+</Step>
+
+<Step>
+
+### Find your store domain
+
+In the Shopify admin, open **Settings**, then **Domains**, and copy the `*.myshopify.com` row. The same handle appears in the admin URL as `admin.shopify.com/store/<handle>`.
+
+[Go to this page in Shopify](https://admin.shopify.com/)
+
+</Step>
+
+<Step>
+
+### Connect from Awwtomation and approve the install
+
+Paste the store domain, Client ID and Client secret into Awwtomation, leave the default permissions ticked, and click connect. On Shopify's install screen, review the scopes and click **Install**.
+
+</Step>
+
+</Steps>
+
+## Add Shopify to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Shopify through its own Shopify app. When the form says **One click, no setup**, click **Connect Shopify**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Shopify** to open **Connect Shopify**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="shopify" />
+
+<CallbackUrl slug="shopify" />
+
+**Connect.** Click **Authorize with Shopify**, sign in to Shopify and approve the request. Shopify signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Shopify; the switch then shows **Grant write access at Shopify**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Shopify while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Choose the permissions
+
+The connect form lists Shopify's permissions as checkboxes, and Awwtomation asks for exactly the ones you tick. A tool whose permission is left out stays listed but fails when called, so keep the defaults unless you mean to narrow access.
+
+<ScopePicker slug="shopify" />
+
+## Check the connection
+
+After the Shopify install screen, Awwtomation shows the connector as Connected with your store handle. Asking for recent orders or a product count returns real data from that store.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"The redirect_uri is not whitelisted\" during install","cause":"Awwtomation's callback URL is not in the app's Redirect URLs, or the released version does not include it.","fix":"Paste the callback URL exactly as Awwtomation shows it into Versions, Redirect URLs, then click Release. Unreleased edits are not live."},{"problem":"\"redirect_uri and application URL must have matching hosts\"","cause":"The App URL and the redirect URL point at different hosts.","fix":"Set the App URL to the same origin as Awwtomation's callback URL, then release again."},{"problem":"401 or \"Invalid API key or access token\" on every call","cause":"The client secret was rotated in the Dev Dashboard, or a legacy custom-app admin token was pasted into the Client secret box.","fix":"Copy the current Client ID and Client secret from the app's Settings, Credentials section and reconnect."},{"problem":"Some tools return 403 with an access-scope error","cause":"That scope was not ticked when you authorised. Shopify grants only what was requested, so unticked permissions leave those tools listed but failing.","fix":"Tick the missing scope on the app version, click Release, then reconnect in Awwtomation so the merchant re-approves the wider list."},{"problem":"Orders older than 60 days come back empty","cause":"Standard read_orders only covers the last 60 days.","fix":"Request the read_all_orders scope from Shopify for the app, then reconnect."},{"problem":"Merchants lose access after you rotate the secret","cause":"The old secret was revoked before stored tokens were updated.","fix":"Keep both secrets valid until Awwtomation has reconnected, then revoke the old one."}]} />
+
+## Related links
+
+- [Shopify API documentation](https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant)
+- [Shopify credentials screen](https://dev.shopify.com/dashboard)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

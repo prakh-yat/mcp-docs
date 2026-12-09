@@ -1,0 +1,178 @@
+{
+  "slug": "cj-affiliate",
+  "credentialSummary": "You paste two values into Awwtomation: a personal access token from the CJ Developer Portal, and your company id (CID) from CJ Account Manager. Awwtomation works out whether the company is a publisher or an advertiser.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A CJ login for the publisher or advertiser company you want to connect",
+    "Nothing to apply for: anyone with a CJ login can register a token",
+    "Only for advertisers sending orders: an enterprise id, which your CJ account manager can give you"
+  ],
+  "console": {
+    "name": "CJ Developer Portal",
+    "entryUrl": "https://developers.cj.com/account/personal-access-tokens",
+    "theme": "light",
+    "brand": "#025450",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Logged In",
+      "actions": []
+    },
+    "nav": [
+      {
+        "label": "Personal Access Tokens",
+        "icon": "KeyRound"
+      },
+      {
+        "label": "Authentication Overview",
+        "icon": "BookOpen"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Register a personal access token",
+      "body": "Go to the CJ Developer Portal and sign in with your CJ login. Open **Personal Access Tokens**. Type any name you will recognise into **Token Name**, such as Awwtomation, and select **Register**.",
+      "url": "https://developers.cj.com/account/personal-access-tokens",
+      "screen": {
+        "url": "developers.cj.com/account/personal-access-tokens",
+        "sidebarActive": "Personal Access Tokens",
+        "breadcrumb": "My Personal Access Tokens",
+        "bodyTitle": "My Personal Access Tokens",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Personal Access Tokens",
+            "fields": [
+              {
+                "label": "Token Name",
+                "value": "Awwtomation",
+                "hint": "Any name you will recognise"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Register",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "CJ shows the new token once. Copy all of it before you leave the page. It works like a password and reaches every CJ company your login belongs to, so keep it out of chats and shared files.",
+      "url": "https://developers.cj.com/authentication/overview",
+      "screen": {
+        "url": "developers.cj.com/account/personal-access-tokens",
+        "sidebarActive": "Personal Access Tokens",
+        "breadcrumb": "My Personal Access Tokens",
+        "bodyTitle": "My Personal Access Tokens",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "You will not see this token again. If you lose it, register a new one."
+          },
+          {
+            "kind": "panel",
+            "title": "Your new token",
+            "fields": [
+              {
+                "label": "Awwtomation",
+                "value": "eyJhbGciOi****************************",
+                "hint": "Copy all of it"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Find your company id",
+      "body": "Sign in to CJ Account Manager at members.cj.com. Select your company name at the top right. The number shown as **CID** is your company id. If you belong to several companies, switch to the one you want first: each Awwtomation connection is for one company.",
+      "url": "https://members.cj.com",
+      "screen": null
+    },
+    {
+      "title": "Paste both into Awwtomation",
+      "body": "In Awwtomation, paste the token into **Personal access token** and the number into **Company id (CID)**, then connect. Awwtomation checks them with CJ and works out whether the company is a publisher or an advertiser. The connection is then locked to that company.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Optional: add an enterprise id",
+      "body": "Only for advertisers who will send orders through the AI. CJ issues this number, so ask your CJ account manager for it. In Awwtomation, open **More options** and enter it into **Enterprise id**. Without it, the AI asks for the number with each order.",
+      "url": "https://developers.cj.com/docs/advertiser-api-tracking/api-overview",
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Personal access token",
+      "why": "CJ tokens have no scopes: a token can do whatever you can do, in every company you belong to. Turn off write actions in Awwtomation to keep the AI read-only."
+    },
+    {
+      "scope": "One company per connection",
+      "why": "Awwtomation fills in the company id on every call and refuses another before anything is sent, so an AI working for one company cannot read or change another. To work on another company, connect it too."
+    },
+    {
+      "scope": "Publisher or advertiser",
+      "why": "CJ keeps separate APIs for each. A connection loads the tools for its own side, and a tool for the other side is refused with a sentence saying why."
+    },
+    {
+      "scope": "Orders",
+      "why": "Order tools can change real commission. Each has a test version that uses CJ's Test Mode, which never reaches your reports. CJ can take over an hour to process an order, so a successful answer means CJ received it."
+    }
+  ],
+  "verify": "Awwtomation marks the CJ connection Verified with the company id, and records whether it is a publisher or an advertiser. A publisher connection also shows the name of its primary promotional property. Asking the AI for commission in the last 30 days returns totals by advertiser or publisher.",
+  "troubleshooting": [
+    {
+      "problem": "CJ did not accept this token",
+      "fix": "The token was removed or not copied whole. CJ shows a token only once, so register a new one on the Personal Access Tokens page and paste that."
+    },
+    {
+      "problem": "This token cannot open CJ company",
+      "fix": "Check the number shown as CID when you select your company name in CJ Account Manager, and that you registered the token while signed in as someone in that company."
+    },
+    {
+      "problem": "We cannot tell whether the company is a publisher or an advertiser",
+      "fix": "If your token and company id are right, open More options and enter publisher or advertiser into Account type."
+    },
+    {
+      "problem": "Commission comes back empty",
+      "fix": "CJ answers with no rows, not an error, when nothing matches. Check the date range, and remember that with no dates the commission list only covers the last 24 hours. Ask for the last 30 days instead."
+    },
+    {
+      "problem": "Link code is blank",
+      "fix": "CJ leaves link code blank for advertisers you have not joined. Apply to the advertiser's program in CJ first."
+    },
+    {
+      "problem": "An order was accepted but never shows up",
+      "fix": "CJ can take over an hour to process an order, and drops one it cannot match to a publisher. Check commissions later. If it is still missing, your CJ contact can look it up."
+    },
+    {
+      "problem": "A call is refused for too many requests",
+      "fix": "CJ allows 25 calls a minute on its lookup and link tools, 200 in 5 minutes on commissions, and 500 in 5 minutes on products. Wait a minute and try again."
+    }
+  ],
+  "apiBaseUrl": "https://commissions.api.cj.com/query",
+  "rateLimits": "25 calls a minute on advertiser lookup, publisher lookup and link search. 200 calls in 5 minutes on commissions, each covering at most 31 days. 500 calls in 5 minutes on products.",
+  "sources": [
+    "https://developers.cj.com/authentication/overview",
+    "https://developers.cj.com/account/personal-access-tokens",
+    "https://developers.cj.com/docs/rest-apis/overview",
+    "https://developers.cj.com/graphql/reference/Commission%20Detail",
+    "https://developers.cj.com/docs/advertiser-api-tracking/api-overview"
+  ]
+}

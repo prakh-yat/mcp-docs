@@ -1,0 +1,100 @@
+---
+title: "Kit"
+description: "Connect Kit to manage subscribers, tags, and forms, and build sequences, broadcasts, and segments for your audience. MCP setup for Claude and ChatGPT."
+slug: "kit"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://developers.kit.com/api-reference/authentication"
+tagline: "Connect Kit to manage subscribers, tags, and forms, and build sequences, broadcasts, and segments for your audience."
+---
+You paste one Kit V4 API key, minted under Settings, Developer in the V4 Keys section.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.kit.com/v4"},{"label":"Rate limits","value":"API-key requests are capped at 120 per rolling 60 seconds. OAuth apps get 600 in the same window."}]} />
+
+## What you need
+
+- A Kit account, formerly ConvertKit. V4 keys are not plan-restricted
+- Access to the account's own settings. Keys are per-user, not per-team-member
+
+## Get your Kit credentials
+
+<Steps>
+
+<Step>
+
+### Open your Developer settings
+
+Click **Settings** at the bottom left of the vertical nav and open **Developer**. You can also go straight to app.kit.com/account_settings/developer_settings.
+
+[Go to this page in Kit](https://app.kit.com/account_settings/developer_settings)
+
+<StepScreen console={{"name":"Kit","theme":"light","brand":"#1E1E1E","sidebarDark":false,"nav":[{"label":"Subscribers","icon":"Users"},{"label":"Broadcasts","icon":"Mail"},{"label":"Audience growth","icon":"ChartBar"},{"label":"Automate","icon":"Zap"},{"label":"Monetization","icon":"CreditCard"},{"label":"Creator Network","icon":"Waypoints"},{"label":"Kit App Store","icon":"Puzzle"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Field Notes","actions":["Insights","Start writing"]}}} screen={{"url":"app.kit.com/account_settings/developer_settings","sidebarActive":"Settings","breadcrumb":"Settings / Developer","bodyTitle":"Developer settings","bodySubtitle":"Manage the keys and apps that connect to your Kit account.","tabs":{"items":["V4 Keys","OAuth Apps","Webhooks"],"active":"V4 Keys"},"elements":[{"kind":"banner","tone":"info","text":"V4 keys are capped at 120 requests over a rolling 60 second period."},{"kind":"toolbar","buttons":[{"label":"Add a new key","primary":true,"mark":true}]},{"kind":"table","head":["Name","API key","Created","Status"],"rows":[[{"t":"Reporting script","sub":"Created by you"},"********************e195","Jan 12, 2026",{"pill":"Active","tone":"success"}]]},{"kind":"kv","title":"V3 API (legacy)","rows":[["API Key","Show"],["API Secret","Show"]]},{"kind":"note","text":"The V3 API Key and API Secret further down the page are the legacy credential and will not authenticate against v4."}]}} />
+
+</Step>
+
+<Step>
+
+### Add a new V4 key
+
+In the **V4 Keys** section click **Add a new key** and name it `Awwtomation`. Click **Create**.
+
+[Go to this page in Kit](https://app.kit.com/account_settings/developer_settings)
+
+<StepScreen console={{"name":"Kit","theme":"light","brand":"#1E1E1E","sidebarDark":false,"nav":[{"label":"Subscribers","icon":"Users"},{"label":"Broadcasts","icon":"Mail"},{"label":"Audience growth","icon":"ChartBar"},{"label":"Automate","icon":"Zap"},{"label":"Monetization","icon":"CreditCard"},{"label":"Creator Network","icon":"Waypoints"},{"label":"Kit App Store","icon":"Puzzle"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Field Notes","actions":["Insights","Start writing"]}}} screen={{"url":"app.kit.com/account_settings/developer_settings","sidebarActive":"Settings","breadcrumb":"Settings / Developer","bodyTitle":"Developer settings","elements":[{"kind":"modal","title":"Add a new key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"Internal name for this key","mono":false}],"checks":[],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Create","primary":true,"mark":true}]},{"kind":"note","text":"The name is for your own reference and is never sent to the API."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key before you close the dialog
+
+Click **Copy** in the confirmation dialog and paste the value somewhere safe, then click **Done**.
+
+<StepScreen console={{"name":"Kit","theme":"light","brand":"#1E1E1E","sidebarDark":false,"nav":[{"label":"Subscribers","icon":"Users"},{"label":"Broadcasts","icon":"Mail"},{"label":"Audience growth","icon":"ChartBar"},{"label":"Automate","icon":"Zap"},{"label":"Monetization","icon":"CreditCard"},{"label":"Creator Network","icon":"Waypoints"},{"label":"Kit App Store","icon":"Puzzle"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Field Notes","actions":["Insights","Start writing"]}}} screen={{"url":"app.kit.com/account_settings/developer_settings","sidebarActive":"Settings","breadcrumb":"Settings / Developer","bodyTitle":"Developer settings","elements":[{"kind":"modal","title":"Awwtomation has been created","fields":[{"label":"API Key","value":"kit_****************e195","placeholder":null,"mono":true}],"checks":[],"buttons":[{"label":"Copy","primary":false,"mark":true},{"label":"Done","primary":true,"mark":false}]},{"kind":"banner","tone":"warn","text":"Save this API Key. You will not be able to access it again after you close this window."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+Drop the value into **API key** and click connect.
+
+</Step>
+
+</Steps>
+
+## Add Kit to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Kit** to open **Connect Kit**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="kit" />
+
+**Check and connect.** As you paste, the form checks the credential with Kit and shows the account it reached, and whether the key can make changes or is read-only. **Connect Kit** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Kit while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks Kit as Connected and the subscriber tools return your list. The first call it makes is GET `https://api.kit.com/v4/account`.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized on every call","cause":"A V3 API key or V3 API secret was pasted instead of a V4 key, or the V4 key was reset after you copied it.","fix":"Go back to Settings, Developer, look under V4 Keys rather than the V3 section, and add a new key."},{"problem":"You closed the dialog without copying the key","cause":"Kit reveals the key once, at creation.","fix":"Edit the key and click Reset to issue a new value, then paste that into Awwtomation. Resetting invalidates the old value immediately."},{"problem":"429 Too Many Requests","cause":"API-key auth is capped at 120 requests per rolling 60 seconds.","fix":"Space out bulk runs, or build a Kit OAuth app if you need the 600 per 60 seconds ceiling."},{"problem":"403 on bulk or purchase endpoints","cause":"Those routes require OAuth, not an API key.","fix":"Use the individual endpoints, or register a Kit app for OAuth access."},{"problem":"You cannot find Settings in the nav","cause":"Kit's vertical navigation moved Settings and the account menu to the bottom left of the screen.","fix":"Look at the bottom left, or press the search field at the top of the nav and type Developer."}]} />
+
+## Related links
+
+- [Kit API documentation](https://developers.kit.com/api-reference/authentication)
+- [Kit credentials screen](https://app.kit.com/account_settings/developer_settings)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,86 @@
+---
+title: "Re:amaze"
+description: "Connect Re:amaze to work your shared inbox, reply to customers, manage contacts and help articles, and post status page updates."
+slug: "re-amaze"
+authKind: "credentials"
+category: "Support & Messaging"
+providerDocsUrl: "https://www.reamaze.com/api"
+tagline: "Connect Re:amaze to work your shared inbox, reply to customers, manage contacts and help articles, and post status page updates."
+---
+You paste three things: your Re:amaze brand address, the email you sign in with, and your API token from Settings, Developer, API Token. The token acts as you, so your Re:amaze role decides what it can do. One connection covers one brand.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://YOUR-BRAND.reamaze.io/api/v1"},{"label":"Rate limits","value":"Re:amaze limits each API token to a number of requests a minute and doesn't publish the number. Over the limit, it answers HTTP 429."}]} />
+
+## What you need
+
+- A Re:amaze account you can sign in to. Re:amaze says API access comes with every account.
+- To see API Token under Developer in Settings. If it isn't there for you, ask an admin on your account.
+
+## Get your Re:amaze credentials
+
+<Steps>
+
+<Step>
+
+### Find your brand address
+
+Sign in to Re:amaze and look at the address in your browser: it starts with your brand, as in `acme.reamaze.io`. You can also find it under **Brand Settings**. If your account has several brands, use the one you want to connect. Each brand needs its own connection, and a custom domain won't work here.
+
+<StepScreen console={{"name":"Re:amaze","theme":"light","brand":"#459cb2","sidebarDark":false,"nav":[{"label":"Brand Settings","icon":"Store","section":"Settings"},{"label":"API Token","icon":"Key","section":"Developer"}],"topbar":{"search":false,"account":"Acme","actions":["Help"]}}} screen={{"url":"acme.reamaze.io/admin","sidebarActive":"Brand Settings","breadcrumb":"Settings / Brand Settings","bodyTitle":"Brand Settings","elements":[{"kind":"panel","title":"Your brand","fields":[{"label":"Brand address","value":"acme","placeholder":null,"mono":true,"suffix":".reamaze.io"}]},{"kind":"note","text":"Awwtomation accepts acme, acme.reamaze.io or the whole address from your browser."}]}} />
+
+</Step>
+
+<Step>
+
+### Open API Token
+
+Open **Settings**, then under **Developer** select **API Token**. Select **Generate New Token** if you don't have one yet, then copy the token shown. Every user has their own token, and it acts on behalf of that person, so use the account of whoever should appear as the author of replies and notes.
+
+<StepScreen console={{"name":"Re:amaze","theme":"light","brand":"#459cb2","sidebarDark":false,"nav":[{"label":"Brand Settings","icon":"Store","section":"Settings"},{"label":"API Token","icon":"Key","section":"Developer"}],"topbar":{"search":false,"account":"Acme","actions":["Help"]}}} screen={{"url":"acme.reamaze.io/admin","sidebarActive":"API Token","breadcrumb":"Settings / Developer / API Token","bodyTitle":"API Token","elements":[{"kind":"panel","title":"Your Token","fields":[{"label":"API token","value":"••••••••••••••••3f9c","placeholder":null,"mono":true}],"buttons":[{"label":"Generate New Token","primary":true,"mark":true}]},{"kind":"banner","tone":"info","text":"This token belongs to you. Requests made with it act on your behalf."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste them into Awwtomation
+
+Enter your address in **Brand address**, the email you sign in with in **Login email**, and the token in **API token**. Awwtomation checks all three with one small read of your channels. The email and token must belong to the same person. If you generate a new token later, reconnect with the new one.
+
+</Step>
+
+</Steps>
+
+## Add Re:amaze to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Re:amaze** to open **Connect Re:amaze**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="re-amaze" />
+
+**Check and connect.** As you paste, the form checks the credential with Re:amaze and shows the account it reached, and whether the key can make changes or is read-only. **Connect Re:amaze** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Re:amaze while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Re:amaze as Verified, labelled with your brand's name. Ask for your channels: reamaze_list_channels answers with their names and slugs, or reamaze_get_brand_overview adds staff and status page details.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Re:amaze refused this email and API token\"","cause":"The email is not the one you sign in with, the token belongs to someone else, or a newer token has been generated.","fix":"Check the email, then copy the current token from Settings, Developer, API Token and connect again."},{"problem":"\"No Re:amaze brand answered at\" your address","cause":"The brand address has a typo, or it isn't the one Re:amaze gave the brand.","fix":"Copy the address from your browser while signed in to Re:amaze, or from Brand Settings."},{"problem":"\"That doesn't look like a Re:amaze brand address\"","cause":"You entered a custom domain or another site's address. API requests only work on the address ending in .reamaze.io.","fix":"Use the one ending in .reamaze.io, such as acme.reamaze.io."},{"problem":"A report or satisfaction ratings tool is refused","cause":"The person behind the token doesn't have the access_reports permission.","fix":"Ask an admin to change their role, or reconnect with a token from someone who has it."},{"problem":"A tool answers that this connection is bound to a brand","cause":"The request asked for another brand. Each connection stays on one brand.","fix":"Connect that brand separately, with its own address."},{"problem":"A tool answers that Re:amaze is limiting requests","cause":"Re:amaze limits each token to a number of requests a minute, and answers HTTP 429 above it.","fix":"Wait a minute and try again."}]} />
+
+## Related links
+
+- [Re:amaze API documentation](https://www.reamaze.com/api)
+- [Re:amaze credentials screen](https://reamaze.reamaze.io/kb/advanced-settings/does-re-amaze-have-an-api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

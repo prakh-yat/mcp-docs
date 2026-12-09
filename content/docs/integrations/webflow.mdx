@@ -1,0 +1,113 @@
+---
+title: "Webflow"
+description: "Connect Webflow to manage sites and pages, publish CMS collections and items, handle ecommerce orders, and upload assets."
+slug: "webflow"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developers.webflow.com/data/reference/token/authorized-by/list-authorized"
+tagline: "Connect Webflow to manage sites and pages, publish CMS collections and items, handle ecommerce orders, and upload assets."
+---
+One Webflow site API token, generated under Site settings, Apps & integrations, API access, pasted into Awwtomation's API token field.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.webflow.com/v2"},{"label":"Rate limits","value":"60 requests per minute on Starter and Basic site plans, 120 per minute on CMS, Business and Ecommerce plans, applied per API key. Site publish is limited to one successful publish per minute."}]} />
+
+## What you need
+
+- A Webflow account with admin access to the site you are connecting, because only site admins can generate API tokens
+- Fewer than 5 existing API tokens on the site, which is the per-site maximum
+- An Ecommerce site plan if you want the product and order tools
+
+## Get your Webflow credentials
+
+<Steps>
+
+<Step>
+
+### Open Site settings for the site you want to connect
+
+Sign in at **webflow.com/dashboard** and open the workspace that owns the site. Click the **gear icon** on the site's card to open **Site settings**.
+
+[Go to this page in Webflow](https://webflow.com/dashboard)
+
+<StepScreen console={{"name":"Webflow site settings","theme":"light","brand":"#146EF5","sidebarDark":false,"nav":[{"label":"General","icon":"Settings"},{"label":"Plans","icon":"Tag"},{"label":"Billing","icon":"CreditCard"},{"label":"Publishing","icon":"Rocket"},{"label":"Fonts","icon":"Type"},{"label":"SEO","icon":"Search"},{"label":"Forms","icon":"FileText"},{"label":"Backups","icon":"Database"},{"label":"Apps & integrations","icon":"Plug"},{"label":"Users","icon":"Users"},{"label":"Custom code","icon":"Code"},{"label":"Localization","icon":"Languages"}],"topbar":{"search":true,"searchPlaceholder":"Search sites","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"webflow.com/dashboard","sidebarActive":null,"breadcrumb":"Workspaces / Acme Supply","bodyTitle":"Sites","bodySubtitle":"Sites in the Acme Supply workspace.","tabs":{"items":["Sites","Members","Apps","Settings"],"active":"Sites"},"elements":[{"kind":"toolbar","buttons":[{"label":"New site","primary":true},{"label":"Invite members","primary":false}]},{"kind":"table","head":["Site","Plan","Status","Last published"],"rows":[[{"t":"acme-store","sub":"acme-store.webflow.io"},"Ecommerce",{"pill":"Published","tone":"success"},"Mar 4, 2026"],[{"t":"acme-marketing","sub":"acme-marketing.webflow.io"},"Basic",{"pill":"Draft","tone":"warn"},"Feb 18, 2026"]]},{"kind":"note","text":"Tokens belong to one site, so open the settings for the site you actually want Awwtomation to reach."}]}} />
+
+</Step>
+
+<Step>
+
+### Open Apps & integrations and scroll to API access
+
+In the **Site settings** sidebar click **Apps & integrations**. Scroll to the **API access** section at the bottom of the page.
+
+<StepScreen console={{"name":"Webflow site settings","theme":"light","brand":"#146EF5","sidebarDark":false,"nav":[{"label":"General","icon":"Settings"},{"label":"Plans","icon":"Tag"},{"label":"Billing","icon":"CreditCard"},{"label":"Publishing","icon":"Rocket"},{"label":"Fonts","icon":"Type"},{"label":"SEO","icon":"Search"},{"label":"Forms","icon":"FileText"},{"label":"Backups","icon":"Database"},{"label":"Apps & integrations","icon":"Plug"},{"label":"Users","icon":"Users"},{"label":"Custom code","icon":"Code"},{"label":"Localization","icon":"Languages"}],"topbar":{"search":true,"searchPlaceholder":"Search sites","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"webflow.com/dashboard/sites/acme-store/integrations","sidebarActive":"Apps & integrations","breadcrumb":"acme-store / Site settings / Apps & integrations","bodyTitle":"Apps & integrations","bodySubtitle":"Connected apps, integrations and API access for this site.","tabs":{"items":["Apps","Integrations","API access"],"active":"API access"},"elements":[{"kind":"banner","tone":"info","text":"Each site can hold up to 5 API tokens."},{"kind":"toolbar","buttons":[{"label":"Generate API token","primary":true,"mark":true}]},{"kind":"table","head":["Token name","Permissions","Created","Last used","Status"],"rows":[[{"t":"Zapier sync","sub":"****3ac1"},"5 APIs","Jan 9, 2026","Mar 2, 2026",{"pill":"Active","tone":"success"}],[{"t":"Old import script","sub":"****81de"},"2 APIs","Jun 3, 2025","Never",{"pill":"Revoked","tone":"danger"}]]},{"kind":"note","text":"API access sits below the connected apps list, at the very bottom of this page."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the token and set a permission for each API
+
+Click **Generate API token**, type `Awwtomation` as the name, then set a permission level for every Webflow API. Set **CMS**, **Sites**, **Pages** and **Assets** to **Read and write**, set **Forms** to **Read-only**, set **Ecommerce** to **Read and write** if the site sells, and click **Generate token**.
+
+<StepScreen console={{"name":"Webflow site settings","theme":"light","brand":"#146EF5","sidebarDark":false,"nav":[{"label":"General","icon":"Settings"},{"label":"Plans","icon":"Tag"},{"label":"Billing","icon":"CreditCard"},{"label":"Publishing","icon":"Rocket"},{"label":"Fonts","icon":"Type"},{"label":"SEO","icon":"Search"},{"label":"Forms","icon":"FileText"},{"label":"Backups","icon":"Database"},{"label":"Apps & integrations","icon":"Plug"},{"label":"Users","icon":"Users"},{"label":"Custom code","icon":"Code"},{"label":"Localization","icon":"Languages"}],"topbar":{"search":true,"searchPlaceholder":"Search sites","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"webflow.com/dashboard/sites/acme-store/integrations","sidebarActive":"Apps & integrations","breadcrumb":"acme-store / Site settings / Apps & integrations","bodyTitle":"Generate API token","bodySubtitle":"Choose what this token may read and write on acme-store.","elements":[{"kind":"panel","title":"Token details","fields":[{"label":"Token name","value":"Awwtomation","placeholder":"e.g. My integration","mono":false}],"checks":[],"buttons":[]},{"kind":"table","head":["API","Scopes","Permission"],"rows":[["CMS","cms:read, cms:write",{"pill":"Read and write","tone":"success"}],["Sites","sites:read, sites:write",{"pill":"Read and write","tone":"success"}],["Pages","pages:read, pages:write",{"pill":"Read and write","tone":"success"}],["Assets","assets:read, assets:write",{"pill":"Read and write","tone":"success"}],["Forms","forms:read",{"pill":"Read-only","tone":"neutral"}],["Ecommerce","ecommerce:read, ecommerce:write",{"pill":"Read and write","tone":"success"}],["Users","users:read, users:write",{"pill":"No access","tone":"neutral"}],["Custom code","custom_code:read, custom_code:write",{"pill":"No access","tone":"neutral"}]]},{"kind":"toolbar","buttons":[{"label":"Generate token","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"Ecommerce only appears on sites running an Ecommerce site plan."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token out of the dialog
+
+Click **Copy** and paste the token somewhere safe, then click **Done**.
+
+<StepScreen console={{"name":"Webflow site settings","theme":"light","brand":"#146EF5","sidebarDark":false,"nav":[{"label":"General","icon":"Settings"},{"label":"Plans","icon":"Tag"},{"label":"Billing","icon":"CreditCard"},{"label":"Publishing","icon":"Rocket"},{"label":"Fonts","icon":"Type"},{"label":"SEO","icon":"Search"},{"label":"Forms","icon":"FileText"},{"label":"Backups","icon":"Database"},{"label":"Apps & integrations","icon":"Plug"},{"label":"Users","icon":"Users"},{"label":"Custom code","icon":"Code"},{"label":"Localization","icon":"Languages"}],"topbar":{"search":true,"searchPlaceholder":"Search sites","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"webflow.com/dashboard/sites/acme-store/integrations","sidebarActive":"Apps & integrations","breadcrumb":null,"bodyTitle":"Your API token","elements":[{"kind":"modal","title":"Your API token","fields":[{"label":"API token","value":"6f2b****************************9c41","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Done","primary":false}]},{"kind":"note","text":"Webflow reveals the token once. Close this dialog without copying and you have to generate a new one."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+Open the Webflow connector in Awwtomation, paste the value into **API token**, and save.
+
+</Step>
+
+</Steps>
+
+## Add Webflow to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Webflow** to open **Connect Webflow**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="webflow" />
+
+**Accounts.** The form has no workspace step: you choose the sites to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Webflow and shows the account it reached, and whether the key can make changes or is read-only. **Connect Webflow** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the sites to connect
+
+After you sign in, Awwtomation lists the sites this login can reach under **Select sites to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each site becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Webflow while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Webflow as Connected and can list the site's CMS collections. The token's Last used value under Site settings, Apps & integrations, API access updates to today.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The token was mistyped, truncated when copied, or revoked.","fix":"Generate a fresh token under Site settings, Apps & integrations, API access, then paste the whole string with no leading or trailing spaces."},{"problem":"403 Forbidden on one tool only","cause":"That API was left on No access when the token was created.","fix":"Webflow tokens cannot be re-scoped after creation. Revoke the token, generate a new one, and set the missing API to Read and write."},{"problem":"Generate API token is unavailable","cause":"The site already holds 5 API tokens, which is the per-site maximum.","fix":"Revoke a token you no longer use in the API access list, then generate a new one."},{"problem":"Ecommerce permissions are not offered","cause":"The site is not on an Ecommerce site plan.","fix":"Upgrade the site plan, or connect without the ecommerce tools."},{"problem":"429 Too Many Requests","cause":"You passed the per-minute limit for the site's plan.","fix":"Slow the request rate. Starter and Basic sites allow 60 requests per minute, and CMS, Business and Ecommerce sites allow 120. Site publish is capped at one successful publish per minute."},{"problem":"A token that worked before now fails","cause":"Site API tokens expire after 365 consecutive days of inactivity.","fix":"Generate a replacement token and update it in Awwtomation."}]} />
+
+## Related links
+
+- [Webflow API documentation](https://developers.webflow.com/data/reference/token/authorized-by/list-authorized)
+- [Webflow credentials screen](https://webflow.com/dashboard)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

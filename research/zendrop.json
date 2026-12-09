@@ -1,0 +1,376 @@
+{
+  "slug": "zendrop",
+  "credentialSummary": "Nothing is typed into Awwtomation. You click Connect, sign in to Zendrop, and press Authorize on Zendrop's consent screen. Awwtomation stores the resulting OAuth token for you.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Zendrop account you can sign in to at account.zendrop.com",
+    "At least one store connected in Zendrop (Shopify, Wix, TikTok Shop or ClickFunnels). Without one, the product and order tools have nothing to read",
+    "Pop-up blockers must allow the Zendrop authorization window to open"
+  ],
+  "console": {
+    "name": "Zendrop",
+    "entryUrl": "https://account.zendrop.com/login",
+    "theme": "light",
+    "brand": "#5952E1",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search products",
+      "account": "Demo Shop",
+      "actions": [
+        "Upgrade",
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Home",
+        "icon": "House"
+      },
+      {
+        "label": "Find Products",
+        "icon": "Search"
+      },
+      {
+        "label": "Import List",
+        "icon": "Boxes",
+        "badge": "3"
+      },
+      {
+        "label": "My Products",
+        "icon": "Tag"
+      },
+      {
+        "label": "Orders",
+        "icon": "ShoppingBag",
+        "badge": "12"
+      },
+      {
+        "label": "Print on Demand",
+        "icon": "Shirt"
+      },
+      {
+        "label": "Extras",
+        "icon": "Puzzle"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in and confirm a store is connected",
+      "body": "Sign in at **account.zendrop.com**. If **Connect Store** is still showing in the top left, connect your Shopify, Wix, TikTok Shop or ClickFunnels store first.",
+      "url": "https://account.zendrop.com/login",
+      "screen": {
+        "url": "account.zendrop.com",
+        "sidebarActive": "Home",
+        "breadcrumb": null,
+        "bodyTitle": "Home",
+        "bodySubtitle": "Your connected stores and today's fulfilment activity.",
+        "tabs": {
+          "items": [
+            "Overview",
+            "Stores",
+            "Billing"
+          ],
+          "active": "Stores"
+        },
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Connect Store",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Choose Another Platform",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Store",
+              "Platform",
+              "Status",
+              "Connected"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "demo-shop.myshopify.com",
+                  "sub": "Primary store"
+                },
+                "Shopify",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                },
+                "Mar 4, 2026"
+              ],
+              [
+                {
+                  "t": "demo-shop.wixsite.com",
+                  "sub": "Awaiting app install"
+                },
+                "Wix",
+                {
+                  "pill": "Pending",
+                  "tone": "warn"
+                },
+                "Mar 6, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "One store listed as Active is enough to continue."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Start the connection from Awwtomation",
+      "body": "Open the **Zendrop** connector in Awwtomation and click **Connect**. There are no fields to fill in.",
+      "url": null
+    },
+    {
+      "title": "Sign in with Zendrop in the popup",
+      "body": "In the authorization window click **Sign in with Zendrop**. Use the account that owns the store.",
+      "url": null,
+      "screen": {
+        "url": "app.zendrop.com/oauth/authorize",
+        "sidebarActive": null,
+        "breadcrumb": null,
+        "bodyTitle": "Sign in with Zendrop",
+        "bodySubtitle": "Awwtomation is requesting access to your Zendrop account.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Sign in",
+            "fields": [
+              {
+                "label": "Email",
+                "value": "you@example.com",
+                "placeholder": "you@example.com",
+                "mono": false
+              },
+              {
+                "label": "Password",
+                "value": "********",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Sign in with Zendrop",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The token is bound to this merchant account."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Review the scopes and click Authorize",
+      "body": "Read the permission list on Zendrop's consent screen, then click **Authorize**. The window closes and hands the token back to Awwtomation.",
+      "url": null,
+      "screen": {
+        "url": "app.zendrop.com/oauth/authorize",
+        "sidebarActive": null,
+        "breadcrumb": null,
+        "bodyTitle": "Authorize Awwtomation",
+        "bodySubtitle": "Awwtomation would like access to Demo Shop.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Zendrop checks every scope on each request."
+          },
+          {
+            "kind": "panel",
+            "title": "Awwtomation would like to",
+            "fields": [],
+            "checks": [
+              {
+                "label": "Search and retrieve products (catalog:read)",
+                "checked": true,
+                "hint": null
+              },
+              {
+                "label": "Import and manage your products (my_products:write)",
+                "checked": true,
+                "hint": null
+              },
+              {
+                "label": "Read and manage your orders (orders:read, orders:write)",
+                "checked": true,
+                "hint": null
+              },
+              {
+                "label": "Read and update store settings (stores:read, stores:write)",
+                "checked": true,
+                "hint": null
+              },
+              {
+                "label": "Read billing information (billing:read)",
+                "checked": true,
+                "hint": "Used for the store revenue tools."
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Authorize",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Check the connection in Awwtomation",
+      "body": "Confirm the Zendrop card in Awwtomation reads **Connected**. Ask for your imported products or your trending products to check the token and the store link.",
+      "url": null,
+      "screen": {
+        "url": "app.awwtomation.com/connectors/zendrop",
+        "sidebarActive": null,
+        "breadcrumb": "Connectors / Zendrop",
+        "bodyTitle": "Zendrop",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Connection",
+            "rows": [
+              [
+                "Status",
+                "Connected"
+              ],
+              [
+                "Account",
+                "Demo Shop"
+              ],
+              [
+                "Store",
+                "demo-shop.myshopify.com"
+              ],
+              [
+                "Scopes",
+                "12 granted"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Use Disconnect if you need to switch merchant accounts."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "catalog:read",
+      "why": "Searching and retrieving products from the Zendrop dropshipping catalog."
+    },
+    {
+      "scope": "my_products:read",
+      "why": "Listing the products you have already imported into your store."
+    },
+    {
+      "scope": "my_products:write",
+      "why": "Importing catalog products and editing your imported product list."
+    },
+    {
+      "scope": "orders:read",
+      "why": "Order statuses, tracking and order analytics."
+    },
+    {
+      "scope": "orders:write",
+      "why": "Placing, paying for and cancelling Zendrop orders."
+    },
+    {
+      "scope": "order_issues:read",
+      "why": "Reading open fulfilment issues raised against an order."
+    },
+    {
+      "scope": "order_issues:write",
+      "why": "Responding to or resolving those fulfilment issues."
+    },
+    {
+      "scope": "stores:read",
+      "why": "Identifying which connected store an action applies to."
+    },
+    {
+      "scope": "stores:write",
+      "why": "Updating store settings such as the fulfilment defaults."
+    },
+    {
+      "scope": "billing:read",
+      "why": "Reading plan and billing information behind the revenue tools."
+    },
+    {
+      "scope": "users:read",
+      "why": "Identifying the merchant account the token belongs to."
+    },
+    {
+      "scope": "reporting:read",
+      "why": "Store revenue and performance reporting."
+    }
+  ],
+  "verify": "The Zendrop card in Awwtomation shows Connected with your Zendrop account name, and a request like \"show my imported products\" returns real catalog rows rather than an authorization error.",
+  "troubleshooting": [
+    {
+      "problem": "The authorization window never opens",
+      "cause": "A pop-up blocker is stopping Zendrop's authorize page.",
+      "fix": "Allow pop-ups for Awwtomation in your browser and click Connect again."
+    },
+    {
+      "problem": "401 Unauthorized on every tool",
+      "cause": "The access token was revoked in Zendrop, or you authorized a different Zendrop account than the one that owns the store.",
+      "fix": "Disconnect the connector in Awwtomation and reconnect, signing in with the account that owns the store."
+    },
+    {
+      "problem": "Product and order tools return empty lists",
+      "cause": "No store is connected on the Zendrop side, so nothing is scoped to the token.",
+      "fix": "In Zendrop click Connect Store, link your Shopify, Wix or TikTok Shop store, then retry. There is no need to reconnect Awwtomation."
+    },
+    {
+      "problem": "429 Too Many Requests during a bulk import",
+      "cause": "Zendrop caps writes at 30 per minute and fulfilment actions at 10 per minute.",
+      "fix": "Batch the work into smaller chunks or pause between requests. Reads have a much higher 120 per minute ceiling."
+    }
+  ],
+  "apiBaseUrl": "https://app.zendrop.com/mcp/v1",
+  "rateLimits": "120 read requests per minute, 30 write requests per minute, and 10 fulfilment actions per minute.",
+  "sources": [
+    "https://support.zendrop.com/en/articles/14461568-zendrop-mcp-developer-documentation",
+    "https://support.zendrop.com/en/articles/15349416-connect-zendrop-mcp-to-your-ai-assistant",
+    "https://support.zendrop.com/en/articles/14089235-how-to-connect-zendrop-to-wix-from-the-zendrop-dashboard",
+    "https://support.zendrop.com/en/articles/12037434-how-can-i-get-started-with-dropshipping-using-zendrop",
+    "https://support.zendrop.com/en/",
+    "https://zendrop.com/"
+  ]
+}

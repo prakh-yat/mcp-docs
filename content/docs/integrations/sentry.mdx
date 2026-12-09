@@ -1,0 +1,111 @@
+---
+title: "Sentry"
+description: "Connect Sentry to look into errors and issues, search events and traces, manage releases, and check replays, crons and alerts."
+slug: "sentry"
+authKind: "credentials"
+category: "Developer & Infrastructure"
+providerDocsUrl: "https://docs.sentry.io/api/auth/"
+tagline: "Connect Sentry to look into errors and issues, search events and traces, manage releases, and check replays, crons and alerts."
+---
+You paste one value into Awwtomation: a Sentry personal token, made under Settings, Account, Personal Tokens. If you belong to several organizations, you then choose which one the connection is for.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://us.sentry.io/api/0 and https://de.sentry.io/api/0, chosen by your organization's data region. Some integration routes are on https://sentry.io/api/0."},{"label":"Rate limits","value":"Per caller and per endpoint, in fixed windows of a few seconds, plus a limit on requests in progress at once. Sentry reports them in the X-Sentry-Rate-Limit headers and says extra tokens do not get around them."}]} />
+
+## What you need
+
+- A Sentry account on any plan, the free Developer plan included
+- To change settings or delete things, a role in the organization that allows it: a token can only do what the person who made it can
+- For a self-hosted Sentry, its address, reachable from the internet over https
+
+## Get your Sentry credentials
+
+<Steps>
+
+<Step>
+
+### Open Personal Tokens
+
+Sign in to [Sentry](https://sentry.io), click your **name** at the top of the sidebar and choose **User settings**, then **Personal Tokens** under API. The link above opens the page directly. Click **Create New Token**.
+
+[Go to this page in Sentry](https://sentry.io/settings/account/api/auth-tokens/)
+
+<StepScreen console={{"name":"Sentry","theme":"light","brand":"#362D59","sidebarDark":true,"nav":[{"label":"Issues","icon":"Bug"},{"label":"Explore","icon":"Search"},{"label":"Dashboards","icon":"LayoutDashboard"},{"label":"Insights","icon":"Gauge"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"sentry.io/settings/account/api/auth-tokens","sidebarActive":"Settings","breadcrumb":"User settings / Personal Tokens","bodyTitle":"Personal Tokens","elements":[{"kind":"toolbar","buttons":[{"label":"Create New Token","primary":true,"mark":true}]},{"kind":"empty","text":"You haven't created any authentication tokens yet.","hint":"Personal tokens let you use the Sentry API as yourself."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the token and choose its permissions
+
+Enter a name such as **Awwtomation**. For reading only, set **Project**, **Team**, **Issue & Event**, **Organization**, **Member** and **Alerts** to **Read**. So the AI can also resolve issues and make releases, set them to **Admin**, **Release** to **Admin** and **Alerts** to **Read & Write**. Sentry does not let you edit a personal token later. Click **Create Token**.
+
+[Go to this page in Sentry](https://sentry.io/settings/account/api/auth-tokens/new-token/)
+
+<StepScreen console={{"name":"Sentry","theme":"light","brand":"#362D59","sidebarDark":true,"nav":[{"label":"Issues","icon":"Bug"},{"label":"Explore","icon":"Search"},{"label":"Dashboards","icon":"LayoutDashboard"},{"label":"Insights","icon":"Gauge"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"sentry.io/settings/account/api/auth-tokens/new-token","sidebarActive":"Settings","breadcrumb":"User settings / Personal Tokens / New","bodyTitle":"Create New Personal Token","elements":[{"kind":"panel","title":"General","fields":[{"label":"Name","value":"Awwtomation"}]},{"kind":"panel","title":"Permissions","fields":[{"label":"Project","value":"Admin"},{"label":"Team","value":"Admin"},{"label":"Release","value":"Admin"},{"label":"Issue & Event","value":"Admin"},{"label":"Organization","value":"Admin"},{"label":"Member","value":"Admin"},{"label":"Alerts","value":"Read & Write"}],"buttons":[{"label":"Create Token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Copy the token now. It starts with **sntryu_**, and Sentry shows it only once.
+
+[Go to this page in Sentry](https://sentry.io/settings/account/api/auth-tokens/)
+
+<StepScreen console={{"name":"Sentry","theme":"light","brand":"#362D59","sidebarDark":true,"nav":[{"label":"Issues","icon":"Bug"},{"label":"Explore","icon":"Search"},{"label":"Dashboards","icon":"LayoutDashboard"},{"label":"Insights","icon":"Gauge"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"sentry.io/settings/account/api/auth-tokens","sidebarActive":"Settings","breadcrumb":"User settings / Personal Tokens","bodyTitle":"Your new Personal Token","elements":[{"kind":"banner","tone":"warn","text":"For security, this token is only shown once. Copy it now."},{"kind":"panel","title":"Generated token","fields":[{"label":"Token","value":"sntryu_••••••••••••••••••••••••••••••••a7c4","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation and choose the organization
+
+In Awwtomation, paste the token into **Personal token** and connect. Awwtomation checks it and lists your organizations from Sentry's US and EU regions. Choose the organization this connection is for (each one goes into its own Awwtomation workspace). The connection is then locked to it. For a self-hosted Sentry, make the token there and enter the address under **More options** first.
+
+</Step>
+
+</Steps>
+
+## Add Sentry to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Sentry through its own Sentry app. When the form says **One click, no setup**, click **Connect Sentry**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Sentry** to open **Connect Sentry**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="sentry" />
+
+**Accounts.** The form has no workspace step: you choose the organizations to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Sentry and shows the account it reached, and whether the key can make changes or is read-only. **Connect Sentry** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the organizations to connect
+
+After you sign in, Awwtomation lists the organizations this login can reach under **Select organizations to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each organization becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Sentry; the switch then shows **Grant write access at Sentry**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Sentry while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Sentry connection Verified with your organization's name and records its region, your name, and the permissions the token holds. Asking the AI what is going wrong in Sentry today returns your most frequent unresolved issues.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Sentry did not accept this token","cause":"","fix":"The token was revoked, or was not copied whole. Sentry shows a token only once, so make a new one under Personal Tokens and paste that."},{"problem":"That is a DSN","cause":"","fix":"A DSN looks like a link and only sends errors to Sentry. Make a personal token under Personal Tokens instead."},{"problem":"That is an organization token","cause":"","fix":"Tokens starting with sntrys_ only work for uploading releases and source maps. Make a personal token instead. Tokens from an internal integration also work, and last when the person who made them leaves."},{"problem":"This token cannot read organizations","cause":"","fix":"Make a new token with Organization set to Read or higher: personal tokens cannot be edited."},{"problem":"A call answers that it needs a permission","cause":"","fix":"The answer names the permission. Make a new token with it, then reconnect in Awwtomation. If the token already has it, your role, your plan or single sign-on is the reason."},{"problem":"Your own Sentry cannot be reached","cause":"","fix":"Awwtomation connects from the internet over https, so a self-hosted Sentry must be reachable from outside with a valid certificate. Addresses on a private network are refused."}]} />
+
+## Related links
+
+- [Sentry API documentation](https://docs.sentry.io/api/auth/)
+- [Sentry credentials screen](https://sentry.io/settings/account/api/auth-tokens/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

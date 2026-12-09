@@ -1,0 +1,101 @@
+---
+title: "monday.com"
+description: "Connect monday.com to manage boards, groups, items, and columns, post updates, and run automations for your team. MCP setup guide for Claude and ChatGPT."
+slug: "monday"
+authKind: "credentials"
+category: "Productivity & Docs"
+providerDocsUrl: "https://developer.monday.com/api-reference/reference/about-the-api-reference"
+tagline: "Connect monday.com to manage boards, groups, items, and columns, post updates, and run automations for your team."
+---
+You paste one value into Awwtomation: your monday.com personal API token, a long JWT-style string copied from the Developer Center. The API version box is optional and can stay blank.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.monday.com/v2"},{"label":"Rate limits","value":"1,000 requests per minute on most plans, 2,500 on Pro and 5,000 on Enterprise. Free, Basic and Standard also carry a daily cap of 1,000 calls. Personal tokens get a complexity budget of 10M points per minute, or 1M on free and trial accounts."}]} />
+
+## What you need
+
+- A monday.com account on any plan, including Free
+- The token mirrors your own UI permissions. You must already be able to see the boards you want the MCP to read or write.
+- Account admins can read the same token from Administration, Connections, Personal API token
+
+## Get your monday.com credentials
+
+<Steps>
+
+<Step>
+
+### Open the Developer Center
+
+Click your **profile avatar** in the top-right corner and choose **Developers**. The Developer Center opens in a new tab at `https://<your-account>.monday.com/apps/manage/`.
+
+Open `https://YOUR-ACCOUNT.monday.com/apps/manage/tokens` (replace YOUR-ACCOUNT with your monday.com account).
+
+</Step>
+
+<Step>
+
+### Open the API token tab
+
+In the Developer Center left menu, click **API token** under **API**.
+
+Open `https://YOUR-ACCOUNT.monday.com/apps/manage/tokens` (replace YOUR-ACCOUNT with your monday.com account).
+
+<StepScreen console={{"name":"monday.com Developer Center","theme":"light","brand":"#0073EA","sidebarDark":false,"nav":[{"label":"My apps","icon":"Boxes","section":"Build"},{"label":"Monetization","icon":"CreditCard","section":"Build"},{"label":"API playground","icon":"Code","section":"API"},{"label":"API token","icon":"Key","section":"API"},{"label":"API analytics","icon":"ChartBar","section":"API"},{"label":"Documentation","icon":"FileText","section":"Resources"},{"label":"Support","icon":"LifeBuoy","section":"Resources"}],"topbar":{"search":false,"account":"Acme Supply","actions":["Docs","Support","Notifications"]}}} screen={{"url":"YOUR-ACCOUNT.monday.com/apps/manage/tokens","sidebarActive":"API token","breadcrumb":"Developer Center / API / API token","bodyTitle":"API token","bodySubtitle":"Your personal token for the monday.com API.","elements":[{"kind":"panel","title":"Personal API token (V2)","fields":[{"label":"API token","value":"••••••••••••••••••••••••","placeholder":null,"mono":true}],"buttons":[{"label":"Show","primary":true,"mark":true},{"label":"Regenerate","primary":false}]},{"kind":"kv","title":"Token details","rows":[["Account","Acme Supply"],["User","ops@acmesupply.com"],["Default API version","2026-07 (current)"],["Expires","Never"]]},{"kind":"note","text":"This is the personal V2 token. App OAuth credentials live under My apps."}]}} />
+
+</Step>
+
+<Step>
+
+### Reveal and copy the token
+
+Click **Show**, then select and copy the entire string. It is a long JWT value with two dots in it.
+
+Open `https://YOUR-ACCOUNT.monday.com/apps/manage/tokens` (replace YOUR-ACCOUNT with your monday.com account).
+
+<StepScreen console={{"name":"monday.com Developer Center","theme":"light","brand":"#0073EA","sidebarDark":false,"nav":[{"label":"My apps","icon":"Boxes","section":"Build"},{"label":"Monetization","icon":"CreditCard","section":"Build"},{"label":"API playground","icon":"Code","section":"API"},{"label":"API token","icon":"Key","section":"API"},{"label":"API analytics","icon":"ChartBar","section":"API"},{"label":"Documentation","icon":"FileText","section":"Resources"},{"label":"Support","icon":"LifeBuoy","section":"Resources"}],"topbar":{"search":false,"account":"Acme Supply","actions":["Docs","Support","Notifications"]}}} screen={{"url":"YOUR-ACCOUNT.monday.com/apps/manage/tokens","sidebarActive":"API token","breadcrumb":"Developer Center / API / API token","bodyTitle":"API token","bodySubtitle":"Your personal token for the monday.com API.","elements":[{"kind":"panel","title":"Personal API token (V2)","fields":[{"label":"API token","value":"eyJhbGciOiJIUzI1NiJ9.****.Qk9w","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Regenerate","primary":false}]},{"kind":"table","head":["Plan limit","Value","Status"],"rows":[["Requests per minute","1,000",{"pill":"OK","tone":"success"}],["Daily calls","1,000",{"pill":"38% used","tone":"warn"}],["Complexity per minute","10,000,000",{"pill":"OK","tone":"success"}]]},{"kind":"note","text":"Clicking Regenerate invalidates the current token immediately."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+Paste the value into **API token** in Awwtomation and click **Save**. Leave **API version** blank.
+
+</Step>
+
+</Steps>
+
+## Add monday.com to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **monday.com** to open **Connect monday.com**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="monday" />
+
+**Check and connect.** As you paste, the form checks the credential with monday.com and shows the account it reached, and whether the key can make changes or is read-only. **Connect monday.com** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in monday.com while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation reports the monday.com connection as Connected and a board listing tool returns your real board names. The underlying `me { id name }` query resolves to your monday user.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"There is no Developers option in the avatar menu","cause":"Your role does not expose the Developer Center on this account.","fix":"Ask an account admin to read the value from **Administration**, **Connections**, **Personal API token**."},{"problem":"401 with `Not Authenticated` or `ApiKey is invalid`","cause":"A partially copied token, or a stale one after somebody clicked **Regenerate**.","fix":"Reveal the token again in the Developer Center, copy the entire string, and re-save it in Awwtomation."},{"problem":"`ComplexityException` or complexity budget exhausted","cause":"GraphQL queries burned through the per-minute complexity points for your plan.","fix":"Wait the number of seconds in `retry_in_seconds`, then ask for fewer columns or fewer items per page."},{"problem":"Daily call limit reached","cause":"Free, Basic and Standard accounts are capped at 1,000 API calls per day, resetting at midnight UTC.","fix":"Wait for the reset or upgrade the monday plan. Pro and Enterprise get much larger soft limits."},{"problem":"A field or argument suddenly errors","cause":"The default API version rolled forward to a newer quarterly release with a breaking change.","fix":"Set the optional **API version** field in Awwtomation to the dated version your workflow was built against."}]} />
+
+## Related links
+
+- [monday.com API documentation](https://developer.monday.com/api-reference/reference/about-the-api-reference)
+- monday.com credentials screen: `https://YOUR-ACCOUNT.monday.com/apps/manage/tokens` (replace YOUR-ACCOUNT with your monday.com account)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

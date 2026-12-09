@@ -1,0 +1,69 @@
+---
+title: Introduction
+seoTitle: What is Awwtomation? A hosted MCP gateway
+description: Awwtomation is a hosted MCP gateway that connects 320+ business apps to Claude, ChatGPT and other AI clients through one OAuth-protected URL.
+---
+
+Awwtomation is a hosted [Model Context Protocol](https://modelcontextprotocol.io) gateway that connects your business apps to AI. You connect tools such as Klaviyo, Shopify or Stripe once, then give any MCP client one URL, and it can read from and act in those tools under the access you allow.
+
+<FactRow
+  items={[
+    { label: "MCP URL", value: "https://app.awwtomation.com/mcp" },
+    { label: "Connectors", value: "320+" },
+    { label: "Client sign-in", value: "OAuth 2.1 with PKCE" },
+    { label: "Transport", value: "Streamable HTTP" }
+  ]}
+/>
+
+## Why a gateway
+
+An AI client can already talk to remote MCP servers. Doing that tool by tool means one server per app, an API key for each sitting in every teammate's client config, and no clean way to take access away. Rotating a key means touching every laptop.
+
+Awwtomation puts all of that behind one URL. Keys stay on the server, people sign in with their own account, and an owner can change or remove anyone's access in one place.
+
+## How it works
+
+<Steps>
+<Step>
+
+### Connect your tools
+
+Open the **Marketplace** and connect a tool. Some take one click, some take a pasted API key, and a few need your own developer app. Awwtomation checks the credential with the provider, then stores it encrypted with AES-256-GCM.
+
+</Step>
+<Step>
+
+### Each connection gets its own tools
+
+A verified connection becomes a set of MCP tools with that provider's prefix: a curated set of everyday tools, plus helpers that search and call the rest of the provider's API. [MCP instances](/docs/concepts/mcp-instances/) lists them.
+
+</Step>
+<Step>
+
+### Your AI client signs in once
+
+You add the URL to Claude, ChatGPT, Codex or another client. It registers itself, signs in with OAuth, and shows you a consent screen where you tick the workspaces and connectors it may reach. After that it sees every tool it was granted through that one URL.
+
+</Step>
+</Steps>
+
+## What sets it apart
+
+**One URL for everything.** The same address serves every team, workspace and connection. The gateway works out who is calling on each request and shows only what that person and client were granted.
+
+**Your AI client never sees the keys.** The client holds an Awwtomation token, nothing more. Provider keys and tokens stay encrypted on the server.
+
+**Access is checked on every call.** Each request confirms the connection is still active and verified, that you are still a member, that the workspace and connector are still allowed for you, that billing is in order and, if your organization uses one, that you are calling from an allowed IP address. Removing access takes effect on the very next call.
+
+**Read is the default.** A new connection starts read only. Writes only become possible once an Owner or Admin switches on **Allow write actions** for that connection, on a paid plan, and, for anyone who is not an owner, sets their access to Read and write. Until then, write tools are hidden and write requests are refused. See [access modes](/docs/concepts/access-modes/).
+
+**Built for teams.** One organization can hold many workspaces, for example one per client or brand, and on paid plans each person can be limited to the workspaces and connectors they need.
+
+## Works with your AI client
+
+Claude, ChatGPT, Claude Code, Codex, Grok Build (formerly Cursor), VS Code, Gemini CLI and more each have a setup guide. Any client that supports remote MCP servers over Streamable HTTP with OAuth can connect too. See [choosing an AI client](/docs/get-started/choosing-a-client/).
+
+<Cards>
+  <Card title="Quickstart" href="/docs/get-started/quickstart/" description="Sign up, connect a tool and call it from your AI client." />
+  <Card title="Organizations and workspaces" href="/docs/concepts/organizations-and-workspaces/" description="How your team, workspaces and connections fit together." />
+</Cards>

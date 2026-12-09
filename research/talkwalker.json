@@ -1,0 +1,105 @@
+{
+  "slug": "talkwalker",
+  "credentialSummary": "You paste one value into Awwtomation: the API access token your Talkwalker customer success manager gives you.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min once you have the token",
+  "prerequisites": [
+    "A Talkwalker account with API access. Talkwalker issues API tokens on request, so if you have none yet, ask your customer success manager",
+    "A read_write token if the AI should change topics, documents, streams or panels. A read_only token is enough for search and numbers"
+  ],
+  "console": {
+    "name": "Talkwalker",
+    "entryUrl": "https://app.talkwalker.com",
+    "theme": "light",
+    "brand": "#1A3B7B",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Inc",
+      "actions": ["Help"]
+    },
+    "nav": [
+      { "label": "Projects", "icon": "FileText" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Ask for an API access token",
+      "body": "Talkwalker's [developer documentation](https://developer.talkwalker.com/docs/getting-started/access-token) says to request tokens from your customer success manager, and it names no page in the app where you make one yourself. Ask for a **read_write** token if the AI should be able to change things, or a **read_only** token if it should only read. Also tell them which projects the token should reach.",
+      "url": "https://developer.talkwalker.com/docs/getting-started/access-token",
+      "screen": null
+    },
+    {
+      "title": "Paste it into Awwtomation and choose the project",
+      "body": "In Awwtomation, paste the token into **Access token** and connect. Awwtomation checks it with Talkwalker and lists the projects it reaches. Choose the project and the workspace it belongs in. A token linked to no project shows **Global search only**.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "read_only or read_write",
+      "why": "A read_only token can search. A read_write token can also update and delete documents in a project, create and delete streams, and set panels and rules. New Awwtomation connections start read-only either way."
+    },
+    {
+      "scope": "Projects",
+      "why": "One token can reach several projects. Each Awwtomation connection is held to the project you choose, and asking for another is refused. Streams, collectors and the global index belong to your API subscription rather than a project, so they stay reachable."
+    },
+    {
+      "scope": "Credits",
+      "why": "API calls spend your account's credits. Talkwalker's documentation lists 1 credit per search result and at least 10 per search call, 10 per histogram, 100 per AI summary and 1 per new stream or exported result. Project lists, resources and document changes are free. The AI can read your balance first."
+    },
+    {
+      "scope": "Data Talkwalker cannot export",
+      "why": "Talkwalker does not export Facebook, Instagram or LinkedIn posts, or raw Reddit and TikTok posts, and news articles come shortened. X posts carry only ids and sentiment unless your account has the X add-on. Histograms still give numbers for Facebook, Instagram, Reddit and TikTok."
+    }
+  ],
+  "verify": "Awwtomation marks the Talkwalker connection Verified with your project's name and notes your monthly credits left. Asking the AI for a project overview returns your topics, filters, panels and credits.",
+  "troubleshooting": [
+    {
+      "problem": "Talkwalker did not accept this access token",
+      "fix": "Check that you copied all of it. If it still fails, the token may be inactive, so ask your customer success manager for a current one."
+    },
+    {
+      "problem": "The picker shows Global search only",
+      "fix": "This token is linked to no project. Ask your customer success manager to link your projects to it, then connect again."
+    },
+    {
+      "problem": "A change is refused with insufficient access rights",
+      "fix": "This is a read_only token. Ask your customer success manager for a read_write token, then connect again with it. Awwtomation's own write setting must also allow changes."
+    },
+    {
+      "problem": "Calls stop with no credits left",
+      "fix": "The account has spent its credits. They reset each month on your subscription day. Ask the AI for your credits, or ask your customer success manager for more."
+    },
+    {
+      "problem": "Call limit exceeded",
+      "fix": "Talkwalker limits each endpoint per minute. Reading a stream or collector is limited to 5 calls a minute. Wait a minute and try again."
+    },
+    {
+      "problem": "Global search is disabled for this account",
+      "fix": "Talkwalker has turned off the global index for your account. Search inside your project instead."
+    },
+    {
+      "problem": "Listening to a stream returns nothing",
+      "fix": "A stream only delivers what arrives while connected, so an empty answer is normal. To gather results over time, ask the AI to create a collector and read it later. An active collector spends a credit per new result, so pause it when you are done."
+    },
+    {
+      "problem": "Facebook, Instagram or TikTok posts are missing from results",
+      "fix": "Talkwalker does not export those posts through its API. Ask for a histogram instead, which gives the numbers."
+    },
+    {
+      "problem": "An export ended with result_limit_reached",
+      "fix": "There were more results than the limit. Awwtomation sets the limit to 1,000 unless you ask for more, and exporting the same period again spends credits again, so ask for a larger limit on a smaller period."
+    }
+  ],
+  "apiBaseUrl": "https://api.talkwalker.com",
+  "rateLimits": "Per minute: global search 240, project search 60, global histogram 60, project histogram 30, documents 120, stream and collector reads 5, credits 10, resources 20, topics 30.",
+  "sources": [
+    "https://developer.talkwalker.com/docs/getting-started/access-token",
+    "https://developer.talkwalker.com/docs/getting-started/credits-pricing",
+    "https://developer.talkwalker.com/docs/getting-started/api-restrictions",
+    "https://developer.talkwalker.com/docs/troubleshooting/error-codes",
+    "https://developer.talkwalker.com/api/endpoints"
+  ]
+}

@@ -1,0 +1,116 @@
+---
+title: "Front"
+description: "Connect Front to find and read customer conversations, reply or draft, assign and tag, leave comments, and look up contacts and team stats."
+slug: "front"
+authKind: "credentials"
+category: "Support & Messaging"
+providerDocsUrl: "https://dev.frontapp.com/docs/create-and-revoke-api-tokens"
+tagline: "Connect Front to find and read customer conversations, reply or draft, assign and tag, leave comments, and look up contacts and team stats."
+---
+You paste one value into Awwtomation: a Front API token, which a company admin makes in Front under Settings, Company, Developers, API Tokens.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api2.frontapp.com"},{"label":"Rate limits","value":"Per company: 50 requests a minute on Starter, 100 on Professional, 200 on Enterprise. On top of that: analytics one request every 3 seconds, 5 requests a second on one resource such as a conversation, search 40% of the company's limit. Over a limit Front answers 429 with retry-after."}]} />
+
+## What you need
+
+- A Front company admin to make the token (only admins can make API tokens)
+- Front on the web (app.frontapp.com)
+
+## Get your Front credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to Front as a company admin
+
+Open [app.frontapp.com](https://app.frontapp.com) and sign in. You must be an admin to make an API token. If you are not, ask an admin to do these steps and send you the token privately.
+
+[Go to this page in Front](https://app.frontapp.com)
+
+</Step>
+
+<Step>
+
+### Open Settings, Company, Developers, API Tokens
+
+Open **Settings**, choose **Company** from the dropdown, then click **Developers** and open the **API Tokens** tab. Click **Create API token**.
+
+[Go to this page in Front](https://app.frontapp.com/settings)
+
+<StepScreen console={{"name":"Front","theme":"light","brand":"#A857F1","sidebarDark":false,"nav":[{"label":"Developers","icon":"Code"}],"topbar":{"search":false,"account":"Sam Lee","actions":[]}}} screen={{"url":"app.frontapp.com/settings","sidebarActive":"Developers","breadcrumb":"Settings / Company / Developers","bodyTitle":"Developers","tabs":{"items":["API Tokens"],"active":"API Tokens"},"elements":[{"kind":"toolbar","buttons":[{"label":"Create API token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Name the token and choose what it reaches
+
+Give it a name you will recognise, such as **Awwtomation**. Under features choose **Access resources**. Under namespaces choose **Global resources** and **Shared resources** with **All shared workspaces**, which covers most teams. Add **Private resources** only if the AI should reach teammates' personal inboxes: each teammate then turns on API access in their own settings. Under permissions choose **Read**, **Write**, **Delete** and **Send**, or only **Read** if the AI should never change anything. **Send** is what lets it send messages. Click **Create**.
+
+[Go to this page in Front](https://app.frontapp.com/settings)
+
+<StepScreen console={{"name":"Front","theme":"light","brand":"#A857F1","sidebarDark":false,"nav":[{"label":"Developers","icon":"Code"}],"topbar":{"search":false,"account":"Sam Lee","actions":[]}}} screen={{"url":"app.frontapp.com/settings","sidebarActive":"Developers","breadcrumb":"Settings / Company / Developers","bodyTitle":"Developers","tabs":{"items":["API Tokens"],"active":"API Tokens"},"elements":[{"kind":"modal","title":"Create API token","fields":[{"label":"API token name","value":"Awwtomation","placeholder":"","mono":false},{"label":"Features","value":"Access resources","placeholder":"","mono":false},{"label":"Namespaces","value":"Global resources, All shared workspaces","placeholder":"","mono":false},{"label":"Permissions","value":"Read, Write, Delete, Send","placeholder":"","mono":false}],"buttons":[{"label":"Create","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token straight away
+
+Copy the token as soon as it appears. Front shows it once: if you lose it, make a new one. It is one long line that starts with **eyJ**. Keep it private. It belongs to the company, so other admins can see that it exists, and any admin can delete it.
+
+[Go to this page in Front](https://app.frontapp.com/settings)
+
+<StepScreen console={{"name":"Front","theme":"light","brand":"#A857F1","sidebarDark":false,"nav":[{"label":"Developers","icon":"Code"}],"topbar":{"search":false,"account":"Sam Lee","actions":[]}}} screen={{"url":"app.frontapp.com/settings","sidebarActive":"Developers","breadcrumb":"Settings / Company / Developers","bodyTitle":"Developers","tabs":{"items":["API Tokens"],"active":"API Tokens"},"elements":[{"kind":"banner","tone":"warn","text":"Copy this token now. You will not be able to see it again."},{"kind":"panel","title":"Awwtomation","fields":[{"label":"API token","value":"eyJhbGciOi••••••••••••••••","mono":true}],"buttons":[]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+In Awwtomation, paste the token into **API token** and connect. Awwtomation asks Front which company it belongs to, stores it encrypted and locks the connection to that company. New connections start read-only until an owner or admin allows write actions.
+
+</Step>
+
+</Steps>
+
+## Add Front to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Front through its own Front app. When the form says **One click, no setup**, click **Connect Front**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Front** to open **Connect Front**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="front" />
+
+**Check and connect.** As you paste, the form checks the credential with Front and shows the account it reached, and whether the key can make changes or is read-only. **Connect Front** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Front; the switch then shows **Grant write access at Front**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Front while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Front connection Verified under your company's name. Asking the AI to list your inboxes and tags returns them with their ids.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Front did not accept this API token. A company admin can make one in Front under Settings, Company, Developers, API Tokens. Copy the whole token when it is created and paste it here.\"","cause":"The token was copied incompletely, has extra text around it, or was deleted in Front.","fix":"Front shows a token only once, so make a new one under **Settings**, **Company**, **Developers**, **API Tokens** and paste it into Awwtomation."},{"problem":"\"That does not look like a Front API token.\"","cause":"Something other than the token was pasted, such as a link or a password.","fix":"Paste only the token, the long line that starts with **eyJ**. Awwtomation never needs your Front password."},{"problem":"A tool answers 403 and names a permission such as messages:send","cause":"The token does not have that permission or namespace. A token's permissions are fixed when it is made.","fix":"Make a new token with the permission turned on (**Send** to send messages, **Delete** to delete) and the namespace that holds the data, and paste it in Awwtomation."},{"problem":"A teammate's private inbox does not show up","cause":"Private resources need the Private namespace on the token, and that teammate must turn on API access in their own Front settings.","fix":"Make a token that includes **Private resources** and ask the teammate to turn on API access."},{"problem":"A tool answers 429","cause":"Front limits API requests per company by plan, and has tighter limits for analytics, search and repeated changes to one conversation. Other tools your company uses share the limit.","fix":"Wait a minute and try again. The message says which limit was reached."}]} />
+
+## Related links
+
+- [Front API documentation](https://dev.frontapp.com/docs/create-and-revoke-api-tokens)
+- [Front credentials screen](https://app.frontapp.com/settings)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

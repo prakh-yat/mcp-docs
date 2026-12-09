@@ -1,0 +1,116 @@
+{
+  "slug": "creatoriq",
+  "credentialSummary": "You paste one value into Awwtomation: the API key CreatorIQ's team issues for your account.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min once you have the key",
+  "prerequisites": [
+    "A CreatorIQ account. The API works on your account's own data, so it is for existing customers, or for teams CreatorIQ's sales team has given a sandbox",
+    "An API key from CreatorIQ. There is no page to make one yourself: your account manager issues it, or you can ask at support@creatoriq.com"
+  ],
+  "console": {
+    "name": "CreatorIQ",
+    "entryUrl": "https://apidocs.creatoriq.com/docs/ciq-api-documentation/05lf89tv60rvy-introduction-to-api-keys",
+    "theme": "light",
+    "brand": "#4AA8DE",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Marketing",
+      "actions": []
+    },
+    "nav": [
+      {
+        "label": "API documentation",
+        "icon": "Key"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Ask CreatorIQ for an API key",
+      "body": "CreatorIQ issues API keys through its team, so this step is a message rather than a settings page. Ask your CreatorIQ account manager, or email **support@creatoriq.com**. If you are new to CreatorIQ, write to **sales@creatoriq.com**, who can also set up a sandbox. Say whether you want a partner level key, which reaches the whole account, or a division level key, which reaches one division. If someone on your team already has a key for this purpose, you can use that one.",
+      "url": "https://apidocs.creatoriq.com/docs/ciq-api-documentation/05lf89tv60rvy-introduction-to-api-keys",
+      "screen": null
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "In Awwtomation, paste the key into **CreatorIQ API key** and connect. CreatorIQ does not share account names with its API, so you can type one under **More options** to tell connections apart. Awwtomation checks the key by reading your list of creator statuses, which changes nothing.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Decide what the AI may change",
+      "body": "New connections start read-only. CreatorIQ keys have no read-only setting of their own, so this is what keeps an AI to reading. Leave writes off unless you want it to change records, because the message tools email real creators and the payment settings tools change what a creator is paid.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Partner level API key",
+      "why": "Reaches the whole CreatorIQ account. It can only view division webhook subscriptions, not add or remove them."
+    },
+    {
+      "scope": "Division level API key",
+      "why": "Reaches one division, including managing that division's webhook subscriptions. The list of divisions may show only that one, or none."
+    },
+    {
+      "scope": "Read-only connection in Awwtomation",
+      "why": "Hides everything that creates, changes or deletes records, sends messages or changes payment settings. Reports, lists and the brand safety check keep working."
+    }
+  ],
+  "verify": "Awwtomation marks the CreatorIQ connection Verified. If the key sees one division, its name appears as the connection's name, and if it sees several, Awwtomation says how many. Asking the AI to list your campaigns is a good first test.",
+  "troubleshooting": [
+    {
+      "problem": "\"CreatorIQ did not accept this API key...\"",
+      "cause": "The key was copied incompletely, has been replaced, or is not valid for this environment.",
+      "fix": "Copy the key again and paste only the key. If it still fails, ask your CreatorIQ account manager or support@creatoriq.com for a current one."
+    },
+    {
+      "problem": "One area is refused with a 403 while others work",
+      "cause": "A division level key only reaches its own division, and some areas can need turning on for your account.",
+      "fix": "Ask your CreatorIQ account team what the key can reach, or ask for a partner level key."
+    },
+    {
+      "problem": "A creator is not found, though you can see them in CreatorIQ",
+      "cause": "A creator has two ids, Id and PublisherId, and the tool was told the wrong kind. CreatorIQ answers this with a 400.",
+      "fix": "Ask the AI to use the Id from the creator list. If you have a PublisherId, tell the AI so, and it will send key=PublisherId."
+    },
+    {
+      "problem": "A report says still_processing",
+      "cause": "CreatorIQ builds reports in the background, and a large one can take longer than a tool will wait.",
+      "fix": "Ask the AI to run it again with the same inputs. It picks up the same task rather than starting over."
+    },
+    {
+      "problem": "Campaign numbers look out of date",
+      "cause": "CreatorIQ refreshes campaign posts every 8 to 9 hours, and about every 56 hours on campaigns that are large or have run for a long time.",
+      "fix": "Ask the AI to refresh the campaign's activity. That fetches the latest posts now."
+    },
+    {
+      "problem": "The Brand Safety check is refused",
+      "cause": "This one tool uses a different sign-in header in CreatorIQ's reference, and it needs Brand Safety on your account.",
+      "fix": "Ask the AI to list brand safety posts instead, which uses the normal key. If you need the check itself, ask your CreatorIQ account team to confirm your key can use it."
+    },
+    {
+      "problem": "A link is refused with a message about social networks",
+      "cause": "These tools make CreatorIQ open the link, so Awwtomation only sends links on social networks such as Instagram, TikTok and YouTube.",
+      "fix": "Use the link to the creator's profile or post on the social network itself."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "CreatorIQ allows 5 requests a second and 100,000 a day for each key. Anything else using the same key counts too.",
+      "fix": "Wait a few seconds and try again. If that does not help, the daily limit is used up."
+    }
+  ],
+  "apiBaseUrl": "https://apis.creatoriq.com",
+  "rateLimits": "5 requests a second and 100,000 requests a day, per API key. Over the limit it answers 429.",
+  "sources": [
+    "https://apidocs.creatoriq.com",
+    "https://apidocs.creatoriq.com/docs/ciq-api-documentation/o5yqwvpp1lbnb-overview",
+    "https://apidocs.creatoriq.com/docs/ciq-api-documentation/05lf89tv60rvy-introduction-to-api-keys",
+    "https://apidocs.creatoriq.com/docs/ciq-api-documentation/bdsnkqszbhdx9-general-fa-qs",
+    "https://apidocs.creatoriq.com/docs/ciq-api-documentation/hgzeuq1b1qhkd-common-errors",
+    "https://apidocs.creatoriq.com/docs/ciq-api-documentation/052262c05afe6-overview",
+    "https://apidocs.creatoriq.com/docs/ciq-api-documentation/6b7999d265a29-changelog"
+  ]
+}

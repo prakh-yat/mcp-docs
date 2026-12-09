@@ -1,0 +1,222 @@
+{
+ "slug": "netlify",
+ "credentialSummary": "You paste one value into Awwtomation: a personal access token from your Netlify user settings (Applications, Personal access tokens). If your login belongs to several teams, you then choose which team the connection is for.",
+ "difficulty": "easy",
+ "timeEstimate": "1 min",
+ "prerequisites": [
+  "A Netlify login. Personal access tokens are free on every Netlify plan, including the free one",
+  "To change sites, deploys, environment variables or DNS, a team role that allows it (an Owner or Developer can do almost everything)",
+  "If your team requires SAML single sign-on, be logged in to the team with SSO when you create the token"
+ ],
+ "console": {
+  "name": "Netlify",
+  "entryUrl": "https://app.netlify.com/user/applications#personal-access-tokens",
+  "theme": "light",
+  "brand": "#05BDBA",
+  "sidebarDark": false,
+  "topbar": {
+   "search": false,
+   "account": "Ada Dev",
+   "actions": [
+    "Docs"
+   ]
+  },
+  "nav": [
+   {
+    "label": "General",
+    "icon": "User",
+    "section": "User settings"
+   },
+   {
+    "label": "Applications",
+    "icon": "Key",
+    "section": "User settings"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": "Open Applications in your user settings",
+   "body": "Sign in at app.netlify.com. Click your avatar, choose **User settings**, then **Applications**. The page opens on **Personal access tokens**.",
+   "url": "https://app.netlify.com/user/applications#personal-access-tokens",
+   "screen": {
+    "url": "app.netlify.com/user/applications",
+    "sidebarActive": "Applications",
+    "breadcrumb": "User settings / Applications",
+    "bodyTitle": "Personal access tokens",
+    "bodySubtitle": "Tokens let scripts and tools use the Netlify API as you.",
+    "elements": [
+     {
+      "kind": "empty",
+      "text": "No personal access tokens yet",
+      "hint": "Create one to use the Netlify API."
+     },
+     {
+      "kind": "toolbar",
+      "buttons": [
+       {
+        "label": "New access token",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Name the token and choose when it expires",
+   "body": "Click **New access token**. Enter a name that tells you what it is for, such as Awwtomation. If your team uses SAML single sign-on, tick **Allow access to my SAML-based Netlify team**. Pick an **Expiration** date, then click **Generate token**. When the token expires, you connect again with a new one.",
+   "url": "https://app.netlify.com/user/applications#personal-access-tokens",
+   "screen": {
+    "url": "app.netlify.com/user/applications",
+    "sidebarActive": "Applications",
+    "breadcrumb": "User settings / Applications",
+    "bodyTitle": "Personal access tokens",
+    "bodySubtitle": "Tokens let scripts and tools use the Netlify API as you.",
+    "elements": [
+     {
+      "kind": "modal",
+      "title": "New access token",
+      "fields": [
+       {
+        "label": "Description",
+        "value": "Awwtomation",
+        "placeholder": "What's this token for?",
+        "mono": false
+       },
+       {
+        "label": "Expiration",
+        "value": "In 90 days",
+        "placeholder": null,
+        "mono": false
+       }
+      ],
+      "checks": [
+       {
+        "label": "Allow access to my SAML-based Netlify team",
+        "checked": false
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Cancel",
+        "primary": false,
+        "mark": false
+       },
+       {
+        "label": "Generate token",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Copy the token",
+   "body": "Netlify shows the token once, usually starting with **nfp_**. Copy it now: once you leave the page you cannot see it again. Then click **Done**.",
+   "url": "https://app.netlify.com/user/applications#personal-access-tokens",
+   "screen": {
+    "url": "app.netlify.com/user/applications",
+    "sidebarActive": "Applications",
+    "breadcrumb": "User settings / Applications",
+    "bodyTitle": "Personal access tokens",
+    "bodySubtitle": "Tokens let scripts and tools use the Netlify API as you.",
+    "elements": [
+     {
+      "kind": "banner",
+      "tone": "warn",
+      "text": "Copy your token now. Once you navigate away from this page, you won't be able to see it again."
+     },
+     {
+      "kind": "panel",
+      "title": "Awwtomation",
+      "fields": [
+       {
+        "label": "Token",
+        "value": "nfp_8f31****************************c7a9",
+        "placeholder": null,
+        "mono": true
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Copy",
+        "primary": true,
+        "mark": true
+       },
+       {
+        "label": "Done",
+        "primary": false,
+        "mark": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Paste the token into Awwtomation and choose the team",
+   "body": "In Awwtomation, paste the token into **Personal access token** and connect. Awwtomation checks it and lists the Netlify teams your login belongs to; choose the team this connection is for (each team goes into its own workspace). The connection is then locked to that team.",
+   "url": null,
+   "screen": null
+  }
+ ],
+ "scopeNotes": [
+  {
+   "scope": "Personal access token",
+   "why": "Netlify tokens have no scopes: the token can do whatever your login can in every team you belong to. Turn off write actions in Awwtomation to keep the AI read-only."
+  },
+  {
+   "scope": "One team per connection",
+   "why": "Awwtomation fills in the team on every call, and refuses a site, deploy, form or DNS zone of another team before anything is sent, so an AI working for one client cannot touch another."
+  },
+  {
+   "scope": "Environment variable values",
+   "why": "Answers show variable names, contexts and scopes but hide the values, along with database connection strings and AI Gateway tokens. reveal_secret shows one value on request, only on a connection allowed to make changes."
+  },
+  {
+   "scope": "Your team role",
+   "why": "Calls run as your login, so a role that cannot change sites, deploys or billing gets a permission error from Netlify for those calls. Team-wide (shared) environment variables are visible to team Owners only."
+  }
+ ],
+ "verify": "Awwtomation marks the Netlify connection Verified with your team's name and records your login's name, email and the team's plan. Asking the AI to list your sites returns them with their URLs and latest deploy.",
+ "troubleshooting": [
+  {
+   "problem": "\"Netlify did not accept this token...\"",
+   "cause": "The token expired on the date chosen when it was made, it was copied incompletely, it was deleted, or your Netlify password was reset (that cancels every token).",
+   "fix": "Create a new token under **User settings**, **Applications**, **Personal access tokens** and connect again."
+  },
+  {
+   "problem": "\"Netlify refused this token. If your team uses SAML single sign-on...\"",
+   "cause": "The team requires SAML SSO and the token was made without access to it.",
+   "fix": "Log in to the team with SSO, create a new token with **Allow access to my SAML-based Netlify team** ticked, and connect with it."
+  },
+  {
+   "problem": "\"This Netlify login can no longer open the team...\"",
+   "cause": "You were removed from the team the connection was made for, or the team was deleted.",
+   "fix": "Ask a team Owner to add you back, or reconnect Netlify and choose another team."
+  },
+  {
+   "problem": "A tool answers that the site belongs to a different Netlify team",
+   "cause": "The site, deploy or DNS zone is in another team than the one this connection is locked to.",
+   "fix": "Connect that team too (it goes into its own workspace) and ask there, or pick a site of the connected team."
+  },
+  {
+   "problem": "Tools fail with 429",
+   "cause": "Netlify allows about 500 API requests a minute, and only 3 deploys a minute and 100 a day.",
+   "fix": "Wait a minute and retry. For many files, deploy once with deploy_files instead of one deploy per file."
+  }
+ ],
+ "apiBaseUrl": "https://api.netlify.com/api/v1",
+ "rateLimits": "About 500 requests a minute for most calls; deploys 3 a minute and 100 a day (Netlify API get started guide). Responses carry X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset; over a limit Netlify answers 429.",
+ "sources": [
+  "https://docs.netlify.com/api/get-started/",
+  "https://open-api.netlify.com",
+  "https://github.com/netlify/open-api",
+  "https://docs.netlify.com/deploy/deploy-notifications",
+  "https://www.netlify.com/press/"
+ ]
+}

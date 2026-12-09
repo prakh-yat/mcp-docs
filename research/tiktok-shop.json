@@ -1,0 +1,541 @@
+{
+  "slug": "tiktok-shop",
+  "credentialSummary": "You end up pasting three values from one TikTok Shop Partner Center app: the App Key, the App Secret, and the whole Copy authorization link URL that carries your service id and market domain.",
+  "difficulty": "advanced",
+  "timeEstimate": "30 min in Partner Center, plus developer onboarding and any app review",
+  "prerequisites": [
+    "A TikTok Shop Partner Center developer account with onboarding complete. Sign in to the Partner Center that matches your market, partner.us.tiktokshop.com for US and partner.tiktokshop.com for the rest of the world",
+    "Market and Seller type decided before you create the app, because they may not be editable afterwards",
+    "A backend-controlled Redirect URL to receive the authorization code",
+    "A webhook URL, if the app needs order, product, fulfillment or authorization event notifications",
+    "App review if the app is a Connector app, reaches 25 or more seller authorizations, or Partner Center flags it. US and UK compliance review can take three or more weeks"
+  ],
+  "console": {
+    "name": "TikTok Shop Partner Center",
+    "entryUrl": "https://partner.tiktokshop.com/",
+    "theme": "light",
+    "brand": "#009995",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search content",
+      "account": "Acme Supply",
+      "actions": [
+        "Documentation",
+        "Contact Us"
+      ]
+    },
+    "nav": [
+      {
+        "label": "App & Service",
+        "icon": "Puzzle",
+        "badge": "1"
+      },
+      {
+        "label": "Development Shops",
+        "icon": "Store"
+      },
+      {
+        "label": "Developer Dashboard",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "API Testing Tool",
+        "icon": "Wrench"
+      },
+      {
+        "label": "Documentation",
+        "icon": "FileText",
+        "section": "Resources"
+      },
+      {
+        "label": "Partner Assistant",
+        "icon": "MessageSquare",
+        "section": "Resources"
+      },
+      {
+        "label": "Support tickets",
+        "icon": "LifeBuoy",
+        "section": "Resources"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in to the Partner Center for your market",
+      "body": "Open the Partner Center that matches your market, **partner.us.tiktokshop.com** for US shops and **partner.tiktokshop.com** everywhere else. Click **Log in**, or **Join now** to start developer onboarding.",
+      "url": "https://partner.tiktokshop.com/",
+      "screen": {
+        "url": "partner.tiktokshop.com",
+        "sidebarActive": null,
+        "breadcrumb": null,
+        "bodyTitle": "Grow with TikTok Shop",
+        "bodySubtitle": "Build apps and services for TikTok Shop sellers.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "The market you register in decides which authorization domain your sellers use."
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Log in",
+                "primary": false,
+                "mark": true
+              },
+              {
+                "label": "Join now",
+                "primary": true,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Domains that are not interchangeable",
+            "rows": [
+              [
+                "Partner Center (US)",
+                "partner.us.tiktokshop.com"
+              ],
+              [
+                "Partner Center (ROW)",
+                "partner.tiktokshop.com"
+              ],
+              [
+                "Seller authorization (US)",
+                "services.us.tiktokshop.com/open/authorize"
+              ],
+              [
+                "Seller authorization (ROW)",
+                "services.tiktokshop.com/open/authorize"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "partner.us.tiktokshop.com may bounce you to partner.tiktokshop.com. That does not change your app's market."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create the app under App & Service",
+      "body": "Open **App & Service** from the navigation panel and click **Create app & service**. Select **Custom**, set **Service category**, **Default name**, **Market** and **Seller type**, turn on **Enable API**, add your **Redirect URL**, then click **Create**.",
+      "url": "https://partner.tiktokshop.com/docv2/page/create-your-app",
+      "screen": {
+        "url": "partner.tiktokshop.com/app/create",
+        "sidebarActive": "App & Service",
+        "breadcrumb": "App & Service / Create app & service",
+        "bodyTitle": "Create app & service",
+        "bodySubtitle": "Market and Seller type are creation-time choices.",
+        "tabs": {
+          "items": [
+            "Public app",
+            "Custom app"
+          ],
+          "active": "Custom app"
+        },
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Custom apps are distributed privately by authorization link. Public apps are listed in the App and Service Store after review."
+          },
+          {
+            "kind": "panel",
+            "title": "App configuration",
+            "fields": [
+              {
+                "label": "Default name",
+                "value": "Awwtomation Shop Connector",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Service category",
+                "value": "Connector",
+                "placeholder": "Select a category",
+                "mono": false
+              },
+              {
+                "label": "Market",
+                "value": "United States",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Seller type",
+                "value": "Local",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Redirect URL",
+                "value": "https://app.awwtomation.com/api/providers/tiktok-shop/callback",
+                "placeholder": "https://",
+                "mono": true
+              },
+              {
+                "label": "Webhook URL",
+                "value": "",
+                "placeholder": "Optional",
+                "mono": true
+              }
+            ],
+            "checks": [
+              {
+                "label": "Enable API",
+                "checked": true,
+                "hint": "Required for scopes, seller authorization and webhooks"
+              },
+              {
+                "label": "Upload logo",
+                "checked": false,
+                "hint": "Optional at creation"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Connector apps prepare for app review even when distributed privately."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Enable the API scopes the connector needs",
+      "body": "Open **App & Service > your app > Manage > Manage API** and tick only the access scopes you need. Click **Save**.",
+      "url": "https://partner.tiktokshop.com/docv2/page/access-scope",
+      "screen": {
+        "url": "partner.tiktokshop.com/app/detail",
+        "sidebarActive": "App & Service",
+        "breadcrumb": "App & Service / Awwtomation Shop Connector / Manage",
+        "bodyTitle": "Manage API",
+        "bodySubtitle": "Scopes decide which endpoints a seller's token can reach.",
+        "tabs": {
+          "items": [
+            "Basic information",
+            "Manage API",
+            "Webhooks",
+            "Reviews"
+          ],
+          "active": "Manage API"
+        },
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Access scopes",
+            "fields": [],
+            "checks": [
+              {
+                "label": "Shop Authorized Information",
+                "checked": true,
+                "hint": "The seller's shop id(s)"
+              },
+              {
+                "label": "Product Basic",
+                "checked": true,
+                "hint": "Sync product information"
+              },
+              {
+                "label": "Product Modify",
+                "checked": true,
+                "hint": "Edit products, status and inventory"
+              },
+              {
+                "label": "Order Information",
+                "checked": true,
+                "hint": "Orders and order detail"
+              },
+              {
+                "label": "Fulfillment Basic",
+                "checked": true,
+                "hint": "Packages, shipping and tracking"
+              },
+              {
+                "label": "Return & Refund Basic",
+                "checked": true,
+                "hint": "Return and refund requests"
+              },
+              {
+                "label": "Finance Information",
+                "checked": true,
+                "hint": "Transactions and settlements"
+              },
+              {
+                "label": "Promotion Basic",
+                "checked": false,
+                "hint": "Discounts and activities"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Save",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Apply for custom scope",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Add a scope later and the seller must reauthorize before their token carries it."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the App Key and App Secret",
+      "body": "Open **App credentials / Basic information** on the app detail page. Copy **App Key** into Awwtomation's **App key** field and **App Secret** into **App secret**.",
+      "url": null,
+      "screen": {
+        "url": "partner.tiktokshop.com/app/detail",
+        "sidebarActive": "App & Service",
+        "breadcrumb": "App & Service / Awwtomation Shop Connector",
+        "bodyTitle": "Basic information",
+        "bodySubtitle": "Credentials for token exchange and request signing.",
+        "tabs": {
+          "items": [
+            "Basic information",
+            "Manage API",
+            "Webhooks",
+            "Reviews"
+          ],
+          "active": "Basic information"
+        },
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "danger",
+            "text": "Never put the App Secret in browser code, logs, screenshots or support tickets."
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Credential",
+              "Value",
+              "Handling"
+            ],
+            "rows": [
+              [
+                "App Key",
+                "6h****k9q2",
+                {
+                  "pill": "Public",
+                  "tone": "neutral"
+                }
+              ],
+              [
+                "App Secret",
+                "8f2c****d51a",
+                {
+                  "pill": "Server-side only",
+                  "tone": "danger"
+                }
+              ],
+              [
+                "Service ID",
+                "77****3406",
+                {
+                  "pill": "Public",
+                  "tone": "neutral"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Reset secret",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "All three values sit on the same App credentials panel."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the authorization link into Awwtomation",
+      "body": "Click **Copy authorization link** on the app page and paste the whole URL into Awwtomation's **Authorization link** field. Do not hand-edit the host.",
+      "url": "https://partner.tiktokshop.com/docv2/page/seller-authorization-guide",
+      "screen": {
+        "url": "partner.tiktokshop.com/app/detail",
+        "sidebarActive": "App & Service",
+        "breadcrumb": "App & Service / Awwtomation Shop Connector",
+        "bodyTitle": "Seller authorization",
+        "bodySubtitle": "Share this link with every seller who needs to authorize.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Authorization link",
+            "fields": [
+              {
+                "label": "URL",
+                "value": "https://services.us.tiktokshop.com/open/authorize?service_id=77****3406",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Copy authorization link",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Preview consent page",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Seller",
+              "Shop",
+              "Status",
+              "Expires"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Acme Supply US",
+                  "sub": "Local seller"
+                },
+                "acme-supply-us",
+                {
+                  "pill": "Authorized",
+                  "tone": "success"
+                },
+                "Sep 4, 2026"
+              ],
+              [
+                {
+                  "t": "Acme Supply UK",
+                  "sub": "Local seller"
+                },
+                "acme-supply-uk",
+                {
+                  "pill": "Pending",
+                  "tone": "warn"
+                },
+                "Not yet"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The auth_code the link returns is single-use and short-lived."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Shop Authorized Information",
+      "why": "Returns the shop id(s) the seller authorized. Awwtomation needs it to target every other call."
+    },
+    {
+      "scope": "Product Basic / Product Modify",
+      "why": "Listing, creating and updating products and stock levels."
+    },
+    {
+      "scope": "Order Information",
+      "why": "Reading orders and order detail so the order tools work."
+    },
+    {
+      "scope": "Fulfillment Basic",
+      "why": "Creating packages and pushing shipping and tracking updates."
+    },
+    {
+      "scope": "Return & Refund Basic",
+      "why": "Reading and acting on return and refund requests."
+    },
+    {
+      "scope": "Finance Information",
+      "why": "Reading transaction and settlement amounts by order."
+    }
+  ],
+  "verify": "Awwtomation shows TikTok Shop as Connected. Behind the scenes it exchanges the seller's auth_code at `https://auth.tiktok-shops.com/api/v2/token/get` and then calls Get Authorized Shops. When that returns your shop, the product, order and fulfilment tools appear.",
+  "troubleshooting": [
+    {
+      "problem": "The token exchange fails with an invalid grant type",
+      "cause": "TikTok Shop expects grant_type=authorized_code, not the standard OAuth authorization_code.",
+      "fix": "Awwtomation handles this. If you are testing by hand, use exactly authorized_code."
+    },
+    {
+      "problem": "The seller lands on the consent page but sees the wrong region or a domain error",
+      "cause": "The authorization link belongs to a different market than the seller's shop.",
+      "fix": "Re-copy the authorization link from the Partner Center that matches your market. US apps use services.us.tiktokshop.com and everywhere else uses services.tiktokshop.com."
+    },
+    {
+      "problem": "The pasted authorization link redirects to an unfamiliar host",
+      "cause": "TikTok currently 301-redirects the US entry to services.tiktokshops.us, and the redirect keeps the query string intact.",
+      "fix": "Paste the link exactly as Partner Center gives it. A bare service id also works and is treated as non-US."
+    },
+    {
+      "problem": "auth_code is rejected as expired or already used",
+      "cause": "The code is valid for 30 minutes and can only be redeemed once.",
+      "fix": "Have the seller reopen the authorization link and finish the Awwtomation connect step immediately."
+    },
+    {
+      "problem": "An endpoint returns a permission error after the seller authorized",
+      "cause": "The scope was added to the app after the seller granted access, so their token does not include it.",
+      "fix": "Enable the scope in Partner Center, then ask the seller to open the authorization link again. Check granted_scopes in the new token."
+    },
+    {
+      "problem": "No online seller can authorize the app",
+      "cause": "The app is still in the development stage.",
+      "fix": "Test with a Seller Center test account created under Development Shops in Partner Center, then follow the launch or review path for your app type."
+    },
+    {
+      "problem": "The connection stops working after about a week",
+      "cause": "The access token has a default validity of 7 days.",
+      "fix": "Awwtomation refreshes it automatically against https://auth.tiktok-shops.com/api/v2/token/refresh. If it still drops, the seller may have cancelled authorization under Seller Center > App Store > My apps and incidents, so ask them to reauthorize."
+    }
+  ],
+  "apiBaseUrl": "https://open-api.tiktokglobalshop.com",
+  "rateLimits": "TikTok Shop allocates QPS dynamically rather than publishing a fixed per-app quota. Capacity depends on how many shops have authorized you, the endpoint's weight and live platform load, so back off with jitter and use batch endpoints.",
+  "sources": [
+    "https://partner.tiktokshop.com/docv2/page/authorization-overview-202407",
+    "https://partner.tiktokshop.com/docv2/page/create-your-app",
+    "https://partner.tiktokshop.com/docv2/page/seller-authorization-guide",
+    "https://partner.tiktokshop.com/docv2/page/app-development-overview",
+    "https://partner.tiktokshop.com/docv2/page/access-scope",
+    "https://partner.tiktokshop.com/docv2/page/rate-limits",
+    "https://partner.tiktokshop.com/"
+  ]
+}

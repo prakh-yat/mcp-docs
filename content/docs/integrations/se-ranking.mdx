@@ -1,0 +1,91 @@
+---
+title: "SE Ranking"
+description: "Connect SE Ranking to research keywords, domains and backlinks, track rankings, run site audits, and check your visibility in AI search."
+slug: "se-ranking"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://seranking.com/api/how-to-get-api/"
+tagline: "Connect SE Ranking to research keywords, domains and backlinks, track rankings, run site audits, and check your visibility in AI search."
+---
+You paste one SE Ranking API key, from API, Dashboard in your account. The same key opens keyword, domain and backlink data, your projects, Local Marketing and SE Visible, as far as your plan includes them.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.seranking.com"},{"label":"Rate limits","value":"Per key, over a rolling second: 10 requests a second on the Data API, and 5 on the Project API. Data API trial accounts get 1 a second. Over the limit, SE Ranking answers HTTP 429, and repeated overruns on the Project API lock the key for 10 minutes or longer. Awwtomation spaces out its calls on each key."}]} />
+
+## What you need
+
+- An SE Ranking account on a current plan: Essential, Pro, Business, Core, Growth or Enterprise. All of them include the API. Trial accounts work too, limited to 1 data request a second.
+- The main account login. API access lives with the main account, so on a sub-account ask your account administrator for the key.
+- API credits for data tools. Every plan includes a monthly allowance, from 10,000 on Essential to 100,000 on Business, Growth and Enterprise.
+
+## Get your SE Ranking credentials
+
+<Steps>
+
+<Step>
+
+### Open the API dashboard
+
+Sign in at `online.seranking.com`. In the left-hand menu, click the **API** icon, then **Dashboard**. The **API Keys** table lists your keys, and most accounts already have one there.
+
+[Go to this page in SE Ranking](https://online.seranking.com/admin.api.dashboard.html)
+
+<StepScreen console={{"name":"SE Ranking","theme":"light","brand":"#123AF8","sidebarDark":false,"nav":[{"label":"Projects","icon":"LayoutDashboard","section":"SEO"},{"label":"Keyword Research","icon":"Search","section":"SEO"},{"label":"Backlink Checker","icon":"Link","section":"SEO"},{"label":"Dashboard","icon":"Key","section":"API"}],"topbar":{"search":false,"account":"Acme Marketing","actions":["Help"]}}} screen={{"url":"online.seranking.com/admin.api.dashboard.html","sidebarActive":"Dashboard","breadcrumb":"API / Dashboard","bodyTitle":"API Dashboard","elements":[{"kind":"toolbar","buttons":[{"label":"+ CREATE API KEY","primary":true,"mark":false}]},{"kind":"table","head":["API key name","API key"],"rows":[[{"t":"Default","sub":"Works for every SE Ranking API"},"3f2b8c1a-••••-••••-••••-••••••••5a69"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy a key, or create one for Awwtomation
+
+Copy a key from the **API Keys** table. To keep Awwtomation on its own key, click **+ CREATE API KEY** at the top right, enter a name like `Awwtomation` under **API key name**, then click **CREATE KEY**. The new key appears in the table, ready to copy. There is no separate key per product, so one is enough.
+
+[Go to this page in SE Ranking](https://online.seranking.com/admin.api.dashboard.html)
+
+<StepScreen console={{"name":"SE Ranking","theme":"light","brand":"#123AF8","sidebarDark":false,"nav":[{"label":"Projects","icon":"LayoutDashboard","section":"SEO"},{"label":"Keyword Research","icon":"Search","section":"SEO"},{"label":"Backlink Checker","icon":"Link","section":"SEO"},{"label":"Dashboard","icon":"Key","section":"API"}],"topbar":{"search":false,"account":"Acme Marketing","actions":["Help"]}}} screen={{"url":"online.seranking.com/admin.api.dashboard.html","sidebarActive":"Dashboard","breadcrumb":"API / Dashboard","bodyTitle":"API Dashboard","elements":[{"kind":"modal","title":"Create API key","fields":[{"label":"API key name","value":"Awwtomation","placeholder":"Demo","mono":false}],"buttons":[{"label":"CREATE KEY","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+Paste it into **SE Ranking API key**. Awwtomation checks it with three free calls, which spend no credits, and tells you what the key reaches and how many credits are left.
+
+</Step>
+
+</Steps>
+
+## Add SE Ranking to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **SE Ranking** to open **Connect SE Ranking**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="se-ranking" />
+
+**Check and connect.** As you paste, the form checks the credential with SE Ranking and shows the account it reached, and whether the key can make changes or is read-only. **Connect SE Ranking** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in SE Ranking while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows SE Ranking as Verified, labelled with your name and email, and lists what the key reaches. Ask for your projects: seranking_list_projects answers with each project's id and name. Ask about any domain to try the data side: seranking_check_domain spends about 215 credits.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"SE Ranking didn't accept this key\"","cause":"The key was copied incompletely or has been deleted, or it belongs to a sub-account.","fix":"Copy it again from API, Dashboard, or create a new one there. On a sub-account, ask your account administrator for the key."},{"problem":"\"SE Ranking knows this key, but the subscription behind it has ended\"","cause":"The plan has lapsed.","fix":"Check Profile & Preferences, Billing in SE Ranking, then connect again."},{"problem":"A tool answers Insufficient funds","cause":"The account is out of API credits. Project, Local Marketing and SE Visible tools keep working.","fix":"Add credits on the Subscription page in SE Ranking, or wait for the monthly allowance."},{"problem":"A tool answers 429 Too Many Requests","cause":"Something else is sharing this key, as limits count per key. Awwtomation spaces out its own calls.","fix":"Wait a moment and try again. Repeated overruns can lock a key for 10 minutes or longer, so give busy scripts their own key."},{"problem":"A domain returns nothing","cause":"SE Ranking has no data for it, or it is one of the very large sites the API doesn't serve, such as google.com.","fix":"Try a smaller domain, or a different country with source."},{"problem":"A tool answers that this key can't use that","cause":"Your plan may not include that product, or the project belongs to another account.","fix":"seranking_connection_profile shows what the key reaches. Check the plan under Billing in SE Ranking."}]} />
+
+## Related links
+
+- [SE Ranking API documentation](https://seranking.com/api/how-to-get-api/)
+- [SE Ranking credentials screen](https://online.seranking.com/admin.api.dashboard.html)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

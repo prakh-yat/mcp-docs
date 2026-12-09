@@ -1,0 +1,297 @@
+{
+  "slug": "yotpo",
+  "credentialSummary": "You paste your Yotpo Store ID, which older docs call the app key, and the API secret revealed from General Settings. If you run Yotpo Loyalty & Referrals you also paste its own API key and GUID from a separate admin.",
+  "difficulty": "moderate",
+  "timeEstimate": "6 min",
+  "prerequisites": [
+    "A Yotpo account with the Owner or Admin role. The API secret is hidden from Staff and Customer Service teammates",
+    "Access to the inbox of the email address on the Yotpo account. Revealing the secret requires an emailed verification code",
+    "A Yotpo Loyalty & Referrals subscription, only if you want the loyalty, points and referral tools. It is a separate product with its own credentials"
+  ],
+  "console": {
+    "name": "Yotpo Account Settings",
+    "entryUrl": "https://settings.yotpo.com/#/general_settings",
+    "theme": "light",
+    "brand": "#0042E4",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "searchPlaceholder": "Search settings",
+      "account": "Northwind Supply",
+      "actions": [
+        "Product switcher",
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "General Settings",
+        "icon": "Settings",
+        "section": "Account"
+      },
+      {
+        "label": "Teammates",
+        "icon": "Users",
+        "section": "Account"
+      },
+      {
+        "label": "Billing",
+        "icon": "CreditCard",
+        "section": "Account"
+      },
+      {
+        "label": "Payments",
+        "icon": "Wallet",
+        "section": "Account"
+      },
+      {
+        "label": "Security",
+        "icon": "Shield",
+        "section": "Account"
+      },
+      {
+        "label": "Product Catalog",
+        "icon": "Boxes",
+        "section": "Store"
+      },
+      {
+        "label": "eCommerce Platform",
+        "icon": "Store",
+        "section": "Store"
+      },
+      {
+        "label": "Social Accounts",
+        "icon": "Megaphone",
+        "section": "Store"
+      },
+      {
+        "label": "Agencies",
+        "icon": "Globe",
+        "section": "Store"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Account Settings",
+      "body": "Sign in to Yotpo Reviews, Loyalty or Visual UGC. Click the account menu in the **bottom-left corner** and choose **Account Settings**.",
+      "url": "https://settings.yotpo.com/#/general_settings"
+    },
+    {
+      "title": "Copy the app key from General Settings",
+      "body": "Click **General Settings** and scroll to the bottom. Copy the value labelled **App key**, which is the same thing Yotpo now calls the Store ID.",
+      "url": "https://settings.yotpo.com/#/general_settings",
+      "screen": {
+        "url": "settings.yotpo.com/#/general_settings",
+        "sidebarActive": "General Settings",
+        "breadcrumb": "Account Settings / General Settings",
+        "bodyTitle": "General Settings",
+        "bodySubtitle": "Account details, store identity and API credentials sit on this one screen.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Only the account owner and admins can reveal the secret key."
+          },
+          {
+            "kind": "kv",
+            "title": "Store details",
+            "rows": [
+              [
+                "Account name",
+                "Northwind Supply"
+              ],
+              [
+                "Store domain",
+                "northwind-supply.myshopify.com"
+              ],
+              [
+                "App key (Store ID)",
+                "gT7q****Zk21"
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Copy app key",
+                "primary": false,
+                "mark": true
+              },
+              {
+                "label": "Get secret key",
+                "primary": true,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Every Core API v3 path is scoped to this app key."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Reveal the API secret",
+      "body": "Click **Get secret key** on the same screen. Paste the code Yotpo emails you into **Verification code**, click **Submit**, and copy the secret from the next screen.",
+      "url": "https://settings.yotpo.com/#/general_settings",
+      "screen": {
+        "url": "settings.yotpo.com/#/general_settings",
+        "sidebarActive": "General Settings",
+        "breadcrumb": "Account Settings / General Settings",
+        "bodyTitle": "General Settings",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Get secret key",
+            "fields": [
+              {
+                "label": "Verification code",
+                "value": "41****",
+                "placeholder": "6-digit code",
+                "mono": true
+              },
+              {
+                "label": "API secret",
+                "value": "sk_****************c4f9",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Submit",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Awwtomation exchanges this secret for short-lived access tokens itself, so you never paste a token."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Optional: copy the Loyalty API key and GUID",
+      "body": "Skip this unless you use Loyalty & Referrals. Open the Loyalty admin, go to **Settings**, then **General Settings**, and copy the **API Key** and the **GUID**.",
+      "url": "https://loyalty-app.yotpo.com/settings",
+      "screen": {
+        "url": "loyalty-app.yotpo.com/settings",
+        "sidebarActive": "General Settings",
+        "breadcrumb": "Loyalty & Referrals / Settings / General Settings",
+        "bodyTitle": "General Settings",
+        "bodySubtitle": "Loyalty & Referrals uses its own credential pair, separate from the Core API.",
+        "tabs": {
+          "items": [
+            "General",
+            "Points",
+            "Emails",
+            "Advanced"
+          ],
+          "active": "General"
+        },
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "API keys",
+            "rows": [
+              [
+                "GUID",
+                "a1b2c3d4-****-****-****-9f0e1d2c3b4a"
+              ],
+              [
+                "API Key",
+                "lk_****************7e3d"
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Copy GUID",
+                "primary": false,
+                "mark": true
+              },
+              {
+                "label": "Copy API Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The Loyalty API sends both as the X-GUID and X-API-KEY headers and rejects one without the other."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the values into Awwtomation",
+      "body": "Enter the **Store ID (app key)** and **API secret**. Add **Loyalty API key** and **Loyalty GUID** only if you completed the previous step, then click connect.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Store ID + API secret",
+      "why": "Covers the Core API v3 surface: reviews, ratings, Q&A, products, orders and customers for that one store."
+    },
+    {
+      "scope": "Loyalty API key + GUID",
+      "why": "A separate credential pair for the Loyalty & Referrals API: points, redemptions, referrals, VIP tiers and campaigns."
+    }
+  ],
+  "verify": "Awwtomation marks Yotpo as Connected and names your store. Asking for your most recent product reviews returns real review text and star ratings, and with the loyalty pair added a customer's points balance resolves too.",
+  "troubleshooting": [
+    {
+      "problem": "401 with 'The Store ID or Secret you have provided is invalid'",
+      "cause": "The secret was regenerated, or the Store ID belongs to a different store on a multi-store Yotpo account.",
+      "fix": "Reopen Account Settings, General Settings, confirm the App key matches what you pasted, click Get secret key again and reconnect with the fresh pair."
+    },
+    {
+      "problem": "The Get secret key button is missing",
+      "cause": "You are signed in as Staff, Customer Service or Insights Only. The secret is visible only to the account Owner or an Admin.",
+      "fix": "Ask the Yotpo account owner to run these steps, or have them promote you under Account Settings, Teammates."
+    },
+    {
+      "problem": "Loyalty tools return 401 while reviews work fine",
+      "cause": "The Loyalty API key and GUID were left blank, or only one of the two was filled in.",
+      "fix": "Copy both values from Settings, General Settings in the Loyalty admin. The Loyalty API rejects one without the other."
+    },
+    {
+      "problem": "429 Too Many Requests on loyalty calls",
+      "cause": "The Loyalty API caps each merchant account at roughly 10 requests per second.",
+      "fix": "Space the requests out. The ratelimit-remaining and ratelimit-reset response headers tell you when the window clears."
+    },
+    {
+      "problem": "The verification code email never arrives",
+      "cause": "Yotpo sends the code to the address on the Yotpo account, which may differ from the address you signed in with through SSO.",
+      "fix": "Check the address shown under Account Settings, Teammates for your user, and look in spam before requesting a second code."
+    }
+  ],
+  "apiBaseUrl": "https://api.yotpo.com/core/v3",
+  "rateLimits": "The Loyalty & Referrals API allows about 10 requests per second per merchant account and returns 429 beyond that. Yotpo does not publish a hard limit for the Core API.",
+  "sources": [
+    "https://core-api.yotpo.com/reference/welcome",
+    "https://core-api.yotpo.com/docs/store-id-app-key",
+    "https://core-api.yotpo.com/reference/yotpo-authentication",
+    "https://support.yotpo.com/docs/finding-your-yotpo-app-key-and-secret-key",
+    "https://support.yotpo.com/docs/finding-your-loyalty-referrals-api-key-and-guid",
+    "https://support.yotpo.com/docs/account-settings-1",
+    "https://support.yotpo.com/docs/adding-teammates",
+    "https://loyaltyapi.yotpo.com/reference/authentication",
+    "https://loyaltyapi.yotpo.com/reference/guidelines-and-conventions"
+  ]
+}

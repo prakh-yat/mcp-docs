@@ -1,0 +1,82 @@
+---
+title: Choosing an AI client
+seoTitle: Choose an AI client for Awwtomation MCP
+description: Compare the AI clients that connect to Awwtomation, from Claude and ChatGPT to Codex, Grok Build, VS Code and Zed, and open the setup guide for each one.
+---
+
+Every AI client reaches Awwtomation through the same URL and the same OAuth sign-in, so the best client is usually the one your team already uses. What changes from client to client is where you paste the URL and whether there is a one-click link or a command to do it for you.
+
+<FactRow
+  items={[
+    { label: "MCP URL", value: "https://app.awwtomation.com/mcp" },
+    { label: "Transport", value: "Streamable HTTP" },
+    { label: "Sign-in", value: "OAuth, nothing to paste" },
+    { label: "Server name", value: "awwtomation" }
+  ]}
+/>
+
+## Supported AI clients at a glance
+
+| Client | Where it runs | How you add Awwtomation |
+| --- | --- | --- |
+| [Claude Desktop](/docs/clients/claude-desktop/) | Desktop app | Custom connector |
+| [Claude on the web](/docs/clients/claude-web/) | claude.ai | One-click link or custom connector |
+| [ChatGPT](/docs/clients/chatgpt/) | chatgpt.com | Plugins, then Add custom MCP server |
+| [Claude Code](/docs/clients/claude-code/) | Terminal | `claude mcp add` command |
+| [Codex](/docs/clients/codex/) | CLI, IDE extension, ChatGPT desktop app | `codex mcp add` or `config.toml` |
+| [Grok Build (formerly Cursor)](/docs/clients/cursor/) | Desktop app | Install link or `mcp.json` |
+| [VS Code](/docs/clients/vscode/) | Editor with GitHub Copilot | Install link or Add Server |
+| [Gemini CLI](/docs/clients/gemini-cli/) | Terminal | `gemini mcp add` or `settings.json` |
+| [OpenCode](/docs/clients/opencode/) | Terminal | `opencode.json` |
+| [ZCode](/docs/clients/zcode/) | Z.ai desktop app | Settings, then MCP Servers |
+| [Devin Desktop (formerly Windsurf)](/docs/clients/windsurf/) | Desktop app | `mcp_config.json` |
+| [Zed](/docs/clients/zed/) | Editor | `settings.json` or Add Remote Server |
+| [Cline](/docs/clients/cline/) | Extension and CLI | Remote Servers tab |
+| [Goose](/docs/clients/goose/) | Desktop app and CLI | Install link or session command |
+| [LM Studio](/docs/clients/lm-studio/) | Desktop app | Install link or `mcp.json` |
+| [Any other client](/docs/clients/other-clients/) | Anything with remote MCP | URL, Streamable HTTP and OAuth |
+
+## Setup guides
+
+<Cards>
+  <Card title="Claude Desktop" href="/docs/clients/claude-desktop/" icon={<img src="/ai-clients/claude.svg" alt="" width={16} height={16} />} description="Add a custom connector in the desktop app." />
+  <Card title="Claude on the web" href="/docs/clients/claude-web/" icon={<img src="/ai-clients/claude.svg" alt="" width={16} height={16} />} description="One-click link or custom connector on claude.ai." />
+  <Card title="ChatGPT" href="/docs/clients/chatgpt/" icon={<img src="/ai-clients/chatgpt.svg" alt="" width={16} height={16} />} description="Create Awwtomation as a plugin from Plugins." />
+  <Card title="Claude Code" href="/docs/clients/claude-code/" icon={<img src="/ai-clients/claude.svg" alt="" width={16} height={16} />} description="One command, then sign in from /mcp." />
+  <Card title="Codex" href="/docs/clients/codex/" icon={<img src="/ai-clients/codex.svg" alt="" width={16} height={16} />} description="CLI, IDE extension and ChatGPT desktop app." />
+  <Card title="Grok Build (formerly Cursor)" href="/docs/clients/cursor/" icon={<img src="/ai-clients/cursor.svg" alt="" width={16} height={16} />} description="Install link or mcp.json, then Customize and MCPs." />
+  <Card title="VS Code" href="/docs/clients/vscode/" icon={<img src="/ai-clients/vscode.svg" alt="" width={16} height={16} />} description="An HTTP server for GitHub Copilot." />
+  <Card title="Gemini CLI" href="/docs/clients/gemini-cli/" icon={<img src="/ai-clients/gemini.svg" alt="" width={16} height={16} />} description="One command or an httpUrl entry." />
+  <Card title="OpenCode" href="/docs/clients/opencode/" icon={<img src="/ai-clients/opencode.svg" alt="" width={16} height={16} />} description="A remote server in opencode.json." />
+  <Card title="ZCode" href="/docs/clients/zcode/" icon={<img src="/ai-clients/zcode.svg" alt="" width={16} height={16} />} description="An HTTP server in Z.ai's desktop app." />
+  <Card title="Devin Desktop (formerly Windsurf)" href="/docs/clients/windsurf/" icon={<img src="/ai-clients/windsurf.svg" alt="" width={16} height={16} />} description="mcp_config.json for the Devin Local agent." />
+  <Card title="Zed" href="/docs/clients/zed/" icon={<img src="/ai-clients/zed.svg" alt="" width={16} height={16} />} description="A remote context server in settings.json." />
+  <Card title="Cline" href="/docs/clients/cline/" icon={<img src="/ai-clients/cline.svg" alt="" width={16} height={16} />} description="Streamable HTTP from the Remote Servers tab." />
+  <Card title="Goose" href="/docs/clients/goose/" icon={<img src="/ai-clients/goose.svg" alt="" width={16} height={16} />} description="An extension from a link, or one session from the CLI." />
+  <Card title="LM Studio" href="/docs/clients/lm-studio/" icon={<img src="/ai-clients/lmstudio.svg" alt="" width={16} height={16} />} description="Install link or mcp.json in the Program tab." />
+  <Card title="Any other client" href="/docs/clients/other-clients/" icon={<img src="/ai-clients/other.svg" alt="" width={16} height={16} />} description="The three facts any remote MCP client needs." />
+</Cards>
+
+## How to decide
+
+- **You already use one.** Stay with it. The gateway, the tools and the permissions are identical in every client.
+- **You want the fewest steps.** Claude on the web, Grok Build, VS Code, Goose and LM Studio each have an install link that fills in the details for you.
+- **You live in a terminal.** Claude Code, Codex, Gemini CLI and OpenCode each add Awwtomation with one command or a few lines of config.
+- **Your client is not listed.** It works if it supports remote MCP servers over Streamable HTTP with OAuth sign-in. See [any other client](/docs/clients/other-clients/).
+
+### Plan limits worth knowing
+
+- **ChatGPT** supports custom MCP servers on the web only. OpenAI lists full read and write for Business, Enterprise and Edu, and read and fetch only for Pro.
+- **Claude** allows one custom connector on Free. On Team and Enterprise, only an owner can add it.
+- **VS Code** on Copilot Business or Enterprise needs an admin to enable the MCP servers in Copilot policy.
+- **Gemini CLI** stopped serving Google AI Pro, Ultra and free accounts on 18 June 2026. It still works with a paid Gemini API key or a Gemini Code Assist Standard or Enterprise licence.
+
+## One URL for every client
+
+You never need a separate URL per workspace or per client. Each client signs in on its own and keeps its own grant, so you can give Claude a different set of connectors than Codex. On the consent screen, a fully ticked team also covers connectors added to it later.
+
+<Callout type="warn">
+  Awwtomation does not hand out API keys or personal access tokens for AI clients. If a client asks for one, it is looking for a different kind of server. Choose OAuth, or leave the field empty.
+</Callout>
+
+What a client is allowed to do once connected is set inside Awwtomation, per person and per connection, not per client. [Access modes](/docs/concepts/access-modes/) explains how read and write access is decided.

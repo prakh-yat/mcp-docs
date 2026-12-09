@@ -1,0 +1,516 @@
+{
+  "slug": "zoho-books",
+  "credentialSummary": "You paste the Client ID and Client secret of a Server-based Application you register in the Zoho API Console, then sign in with Zoho and pick the Zoho Books organization to connect.",
+  "difficulty": "moderate",
+  "timeEstimate": "6 min",
+  "prerequisites": [
+    "A Zoho Books organization on any plan.",
+    "A Zoho Books user role that can see what the AI should work with. An admin reaches everything.",
+    "Knowing which Zoho data center your account lives in: the domain you sign in at, such as zoho.com, zoho.eu, zoho.in or zoho.com.au.",
+    "Awwtomation's callback URL from the connect form: https://app.awwtomation.com/api/providers/zoho-books/callback"
+  ],
+  "console": {
+    "name": "Zoho API Console",
+    "entryUrl": "https://api-console.zoho.com/",
+    "theme": "light",
+    "brand": "#006EB9",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "ops@acme.com",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Applications",
+        "icon": "LayoutGrid",
+        "section": "API Console"
+      },
+      {
+        "label": "Client Details",
+        "icon": "FileText",
+        "section": "Awwtomation"
+      },
+      {
+        "label": "Client Secret",
+        "icon": "KeyRound",
+        "section": "Awwtomation"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings",
+        "section": "Awwtomation"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API Console for your data center",
+      "body": "Sign in at **api-console.zoho.com** as the Zoho user whose Zoho Books access the AI should have. If your Zoho account lives in another data center, use that data center's console instead, for example **api-console.zoho.eu**, **api-console.zoho.in** or **api-console.zoho.com.au**. Click **Get Started** on your first visit, or **Add Client** if you already have clients.",
+      "url": "https://api-console.zoho.com/",
+      "screen": {
+        "url": "api-console.zoho.com",
+        "sidebarActive": "Applications",
+        "breadcrumb": "API Console / Applications",
+        "bodyTitle": "Applications",
+        "bodySubtitle": "Clients registered to call Zoho APIs with OAuth 2.0.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Add Client",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Client name",
+              "Client type",
+              "Client ID"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Reporting script",
+                  "sub": "Created Mar 4, 2026"
+                },
+                {
+                  "pill": "Self Client",
+                  "tone": "neutral"
+                },
+                "1000.7Q2L****WK9T"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The console shows the clients of the data center you signed in to. A client made at api-console.zoho.eu does not appear at api-console.zoho.com."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Choose Server-based Applications",
+      "body": "Pick **Server-based Applications** and click **Create Now**. Awwtomation signs you in through a redirect, so the other client types, Self Client included, cannot complete the connection.",
+      "url": "https://api-console.zoho.com/",
+      "screen": {
+        "url": "api-console.zoho.com/add",
+        "sidebarActive": "Applications",
+        "breadcrumb": "API Console / Applications / Choose a client type",
+        "bodyTitle": "Choose a client type",
+        "bodySubtitle": "The client type decides how users authorize your application.",
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "Client type",
+              "Use it for"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Client-based Applications"
+                },
+                "Apps that run only in the browser"
+              ],
+              [
+                {
+                  "t": "Server-based Applications",
+                  "sub": "Pick this one"
+                },
+                "Web apps with a server that redirect users to Zoho to authorize"
+              ],
+              [
+                {
+                  "t": "Mobile-based Applications"
+                },
+                "Apps on phones and tablets"
+              ],
+              [
+                {
+                  "t": "Non-browser Mobile Applications"
+                },
+                "Devices without a browser, such as smart TVs"
+              ],
+              [
+                {
+                  "t": "Self Client"
+                },
+                "Back-end scripts with no redirect"
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create Now",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Server-based Applications is the only type that accepts Awwtomation's redirect URL."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the client and add Awwtomation's redirect URI",
+      "body": "Enter a **Client Name** such as `Awwtomation` and any **Homepage URL**, for example `https://app.awwtomation.com`. Paste `https://app.awwtomation.com/api/providers/zoho-books/callback` into **Authorized Redirect URI**, then click **Create**.",
+      "url": "https://api-console.zoho.com/",
+      "screen": {
+        "url": "api-console.zoho.com/add",
+        "sidebarActive": "Applications",
+        "breadcrumb": "API Console / Applications / Server-based Applications",
+        "bodyTitle": "Server-based Applications",
+        "bodySubtitle": "Enter the client's details.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Client details",
+            "fields": [
+              {
+                "label": "Client Name",
+                "value": "Awwtomation",
+                "mono": false
+              },
+              {
+                "label": "Homepage URL",
+                "value": "https://app.awwtomation.com",
+                "mono": true
+              },
+              {
+                "label": "Authorized Redirect URI",
+                "value": "https://app.awwtomation.com/api/providers/zoho-books/callback",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Zoho matches the redirect URI exactly, so paste it from the Awwtomation connect form rather than typing it."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and Client Secret",
+      "body": "Open the **Client Secret** tab and copy **Client ID** (it starts with `1000.`) and **Client Secret**. You only need the **Settings** tab if people in other data centers will sign in through this client: there you can turn on Multi-DC and tick their data centers.",
+      "url": "https://api-console.zoho.com/",
+      "screen": {
+        "url": "api-console.zoho.com/client/1000.X8RT****MQ2Z",
+        "sidebarActive": "Client Secret",
+        "breadcrumb": "API Console / Awwtomation / Client Secret",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Server-based Applications",
+        "tabs": {
+          "items": [
+            "Client Details",
+            "Client Secret",
+            "Settings"
+          ],
+          "active": "Client Secret"
+        },
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Client Secret",
+            "rows": [
+              [
+                "Client ID",
+                "1000.X8RT****MQ2Z"
+              ],
+              [
+                "Client Secret",
+                "4c1f****b07e"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The Client ID stays the same in every data center; with Multi-DC on, Zoho can give each data center its own secret."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste both values into Awwtomation, sign in and pick the organization",
+      "body": "In Awwtomation, paste the values into **Client ID** and **Client secret**. Only if you created the client outside zoho.com, open **More options** and type that data center into **Zoho data center**, for example `EU`, `IN` or `AU`. Click **Sign in with Zoho** and accept the permissions. Awwtomation then lists your Zoho Books organizations: pick the one to connect and the workspace it belongs in.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "ZohoBooks.accountants.READ",
+      "why": "Reads journals, the chart of accounts, base currency adjustments, registers and transaction locks."
+    },
+    {
+      "scope": "ZohoBooks.banking.READ",
+      "why": "Reads bank accounts, bank transactions, rules and reconciliations."
+    },
+    {
+      "scope": "ZohoBooks.bills.READ",
+      "why": "Reads bills, recurring bills and self-billed invoices."
+    },
+    {
+      "scope": "ZohoBooks.categories.READ",
+      "why": "Reads item categories."
+    },
+    {
+      "scope": "ZohoBooks.contacts.READ",
+      "why": "Reads customers, vendors, contact persons and statements."
+    },
+    {
+      "scope": "ZohoBooks.creditnotes.READ",
+      "why": "Reads credit notes and their refunds."
+    },
+    {
+      "scope": "ZohoBooks.customerpayments.READ",
+      "why": "Reads payments received and their refunds."
+    },
+    {
+      "scope": "ZohoBooks.debitnotes.READ",
+      "why": "Reads vendor credits."
+    },
+    {
+      "scope": "ZohoBooks.deliverychallans.READ",
+      "why": "Reads delivery challans."
+    },
+    {
+      "scope": "ZohoBooks.estimates.READ",
+      "why": "Reads estimates and quotes."
+    },
+    {
+      "scope": "ZohoBooks.expenses.READ",
+      "why": "Reads expenses, recurring expenses and employees."
+    },
+    {
+      "scope": "ZohoBooks.fixedasset.READ",
+      "why": "Reads fixed assets."
+    },
+    {
+      "scope": "ZohoBooks.invoices.READ",
+      "why": "Reads invoices, recurring and retainer invoices, debit notes and sales receipts."
+    },
+    {
+      "scope": "ZohoBooks.items.READ",
+      "why": "Reads items, item variants and item masters."
+    },
+    {
+      "scope": "ZohoBooks.projects.READ",
+      "why": "Reads projects, project users, tasks and time entries."
+    },
+    {
+      "scope": "ZohoBooks.purchaseorders.READ",
+      "why": "Reads purchase orders."
+    },
+    {
+      "scope": "ZohoBooks.purchasereturns.READ",
+      "why": "Reads purchase returns."
+    },
+    {
+      "scope": "ZohoBooks.salesorders.READ",
+      "why": "Reads sales orders."
+    },
+    {
+      "scope": "ZohoBooks.settings.READ",
+      "why": "Reads organizations, users, taxes, currencies, items, locations, price lists and reporting tags. Awwtomation lists your organizations with it when you connect, so the connect fails without it."
+    },
+    {
+      "scope": "ZohoBooks.vendorpayments.READ",
+      "why": "Reads payments made and their refunds."
+    },
+    {
+      "scope": "ZohoBooks.accountants.ALL",
+      "why": "Creates and changes journals, accounts and transaction locks."
+    },
+    {
+      "scope": "ZohoBooks.banking.ALL",
+      "why": "Adds bank accounts and transactions, categorizes and matches them, and imports statements."
+    },
+    {
+      "scope": "ZohoBooks.bills.ALL",
+      "why": "Creates, changes and deletes bills and recurring bills."
+    },
+    {
+      "scope": "ZohoBooks.categories.CREATE",
+      "why": "Creates item categories."
+    },
+    {
+      "scope": "ZohoBooks.categories.UPDATE",
+      "why": "Changes item categories."
+    },
+    {
+      "scope": "ZohoBooks.categories.DELETE",
+      "why": "Deletes item categories."
+    },
+    {
+      "scope": "ZohoBooks.contacts.ALL",
+      "why": "Creates and changes contacts, and sends statements and portal invites."
+    },
+    {
+      "scope": "ZohoBooks.creditnotes.ALL",
+      "why": "Creates credit notes and refunds, applies them to invoices and emails them."
+    },
+    {
+      "scope": "ZohoBooks.customerpayments.ALL",
+      "why": "Records, changes and deletes payments received."
+    },
+    {
+      "scope": "ZohoBooks.custommodules.ALL",
+      "why": "Reads and changes custom modules and their records. Zoho documents only an all-access scope for these, so it comes with write actions."
+    },
+    {
+      "scope": "ZohoBooks.debitnotes.ALL",
+      "why": "Creates vendor credits and applies or refunds them."
+    },
+    {
+      "scope": "ZohoBooks.deliverychallans.CREATE",
+      "why": "Creates delivery challans."
+    },
+    {
+      "scope": "ZohoBooks.deliverychallans.UPDATE",
+      "why": "Changes delivery challans."
+    },
+    {
+      "scope": "ZohoBooks.deliverychallans.DELETE",
+      "why": "Deletes delivery challans."
+    },
+    {
+      "scope": "ZohoBooks.estimates.ALL",
+      "why": "Creates, changes, emails and deletes estimates."
+    },
+    {
+      "scope": "ZohoBooks.expenses.ALL",
+      "why": "Records and changes expenses, recurring expenses and receipts."
+    },
+    {
+      "scope": "ZohoBooks.fixedasset.CREATE",
+      "why": "Creates fixed assets."
+    },
+    {
+      "scope": "ZohoBooks.fixedasset.UPDATE",
+      "why": "Changes fixed assets."
+    },
+    {
+      "scope": "ZohoBooks.fixedasset.DELETE",
+      "why": "Deletes fixed assets."
+    },
+    {
+      "scope": "ZohoBooks.invoices.ALL",
+      "why": "Creates, changes, voids and emails invoices, and sends payment reminders."
+    },
+    {
+      "scope": "ZohoBooks.items.CREATE",
+      "why": "Creates items, item variants and item masters."
+    },
+    {
+      "scope": "ZohoBooks.items.UPDATE",
+      "why": "Changes items, item variants and item masters."
+    },
+    {
+      "scope": "ZohoBooks.items.DELETE",
+      "why": "Deletes items, item variants and item masters."
+    },
+    {
+      "scope": "ZohoBooks.projects.ALL",
+      "why": "Creates and changes projects, tasks and time entries."
+    },
+    {
+      "scope": "ZohoBooks.purchaseorders.ALL",
+      "why": "Creates, changes, emails and deletes purchase orders."
+    },
+    {
+      "scope": "ZohoBooks.purchasereturns.CREATE",
+      "why": "Creates purchase returns."
+    },
+    {
+      "scope": "ZohoBooks.purchasereturns.UPDATE",
+      "why": "Changes purchase returns."
+    },
+    {
+      "scope": "ZohoBooks.purchasereturns.DELETE",
+      "why": "Deletes purchase returns."
+    },
+    {
+      "scope": "ZohoBooks.salesorders.ALL",
+      "why": "Creates, changes, emails and deletes sales orders."
+    },
+    {
+      "scope": "ZohoBooks.settings.ALL",
+      "why": "Changes organization settings, users, taxes, currencies, locations and reporting tags."
+    },
+    {
+      "scope": "ZohoBooks.vendorpayments.ALL",
+      "why": "Records, changes and deletes payments made."
+    }
+  ],
+  "verify": "Awwtomation shows Zoho Books as Connected under your organization's name, and zoho_books_get_organization returns that organization with its currency and time zone while zoho_books_list_contacts lists its customers and vendors.",
+  "troubleshooting": [
+    {
+      "problem": "\"Zoho did not accept the Client ID and Client secret for the United States data center\"",
+      "cause": "The client was created in another data center's console, such as api-console.zoho.eu, while **Zoho data center** was left empty, or one of the values was mistyped.",
+      "fix": "Type that data center (EU, IN, AU, JP, CA, SA, UK, AE, SG or CN) into **Zoho data center** under **More options**, or turn on Multi-DC on the client's **Settings** tab. Recopy both values from the **Client Secret** tab."
+    },
+    {
+      "problem": "\"Zoho rejected the redirect URI\"",
+      "cause": "The client's **Authorized Redirect URI** does not exactly match Awwtomation's callback.",
+      "fix": "Open the client in the API Console, correct **Authorized Redirect URI** on the **Client Details** tab to `https://app.awwtomation.com/api/providers/zoho-books/callback`, save, and connect again."
+    },
+    {
+      "problem": "\"The Zoho sign-in expired before it could be completed\"",
+      "cause": "Zoho's authorization codes last two minutes, and the consent screen was left open too long.",
+      "fix": "Click **Sign in with Zoho** again and accept the consent screen without waiting."
+    },
+    {
+      "problem": "\"This Zoho account has no Zoho Books organization\"",
+      "cause": "You signed in with a Zoho account that has no Zoho Books organization in that data center.",
+      "fix": "Sign in with the Zoho account you use for Zoho Books, or start a Zoho Books organization first."
+    },
+    {
+      "problem": "\"Zoho Books refused to list your organizations\"",
+      "cause": "The permissions were not all accepted, or your Zoho Books role cannot see settings.",
+      "fix": "Connect again and accept every permission on the consent screen, or ask an admin to connect."
+    },
+    {
+      "problem": "A working connection stops with \"Zoho no longer accepts this connection's authorization\"",
+      "cause": "The refresh token was revoked, the password changed, or more than 20 connections were made for the same Zoho user, which makes Zoho retire the oldest.",
+      "fix": "Disconnect and reconnect Zoho Books."
+    },
+    {
+      "problem": "A tool answers that it exceeded a call limit",
+      "cause": "Zoho Books counts calls per organization: 100 a minute, a daily limit that depends on the plan, and a limit on calls at the same time.",
+      "fix": "Wait a minute for the per-minute limit, or until tomorrow for the daily one. Filter lists and use larger pages to spend fewer calls."
+    }
+  ],
+  "apiBaseUrl": "https://www.zohoapis.com/books/v3",
+  "rateLimits": "Per organization: 100 requests a minute; a day, Free 1,000, Standard 2,000, Professional 5,000, Premium, Elite and Ultimate 10,000; at the same time, 5 on Free and 10 on paid plans. Zoho mints at most 10 access tokens per refresh token every 10 minutes.",
+  "sources": [
+    "https://www.zoho.com/books/api/v3/introduction/",
+    "https://www.zoho.com/books/api/v3/oauth/",
+    "https://www.zoho.com/books/api/v3/pagination/",
+    "https://www.zoho.com/books/api/v3/errors/",
+    "https://www.zoho.com/accounts/protocol/oauth-setup.html"
+  ]
+}

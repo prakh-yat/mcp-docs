@@ -1,0 +1,101 @@
+---
+title: "Fish Audio"
+description: "Connect Fish Audio to synthesize speech, clone and manage voices, and transcribe audio from your voice model library. MCP setup for Claude and ChatGPT."
+slug: "fish-audio"
+authKind: "credentials"
+category: "AI, Voice & Media"
+providerDocsUrl: "https://docs.fish.audio/api-reference/introduction"
+tagline: "Connect Fish Audio to synthesize speech, clone and manage voices, and transcribe audio from your voice model library."
+---
+You end up pasting one Fish Audio secret key, created on the API Keys page and shown only once, into Awwtomation, plus an optional TTS model id such as s2.1-pro.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.fish.audio"},{"label":"Rate limits","value":"Fish Audio limits by concurrent requests rather than requests per minute. The default is 5 concurrent, rising to 15 once you have paid $100 or more and 50 at $1,000 or more, shared across every key on the account."}]} />
+
+## What you need
+
+- A Fish Audio account signed in at fish.audio
+- API credit topped up if you plan to use a paid model. The s2.1-pro-free tier costs nothing but carries no latency guarantee.
+- API credit is separate from the playground quota included with a Premium plan
+
+## Get your Fish Audio credentials
+
+<Steps>
+
+<Step>
+
+### Open the API Keys page
+
+Sign in at **fish.audio** and click **API Keys** under **Developer** in the left sidebar. You can also go straight to `fish.audio/app/api-keys/`.
+
+[Go to this page in Fish Audio](https://fish.audio/app/api-keys/)
+
+<StepScreen console={{"name":"Fish Audio","theme":"light","brand":"#0F0E0D","sidebarDark":false,"nav":[{"label":"Discovery","icon":"Compass"},{"label":"Playground","icon":"Wand"},{"label":"My Voices","icon":"Mic"},{"label":"Generation History","icon":"History"},{"label":"Agents","icon":"Bot"},{"label":"Dashboard","icon":"LayoutDashboard","section":"Developer"},{"label":"API Keys","icon":"Key","section":"Developer"},{"label":"API Billing","icon":"CreditCard","section":"Developer"},{"label":"Developer Docs","icon":"FileText","section":"Developer"}],"topbar":{"search":true,"searchPlaceholder":"Search voices","account":"Acme Supply Co.","actions":["Credits","Notifications","Help"]}}} screen={{"url":"fish.audio/app/api-keys/","sidebarActive":"API Keys","breadcrumb":"Developer / API Keys","bodyTitle":"API Keys","bodySubtitle":"Secret keys that authenticate requests to api.fish.audio.","tabs":{"items":["All","Active","Expired"],"active":"All"},"elements":[{"kind":"banner","tone":"info","text":"All keys share a concurrency limit of 5. Top up $100+ to unlock 15 concurrent requests, or top up $1000+ to unlock 50."},{"kind":"toolbar","buttons":[{"label":"Create API Key","primary":true,"mark":true}]},{"kind":"table","head":["Name","Secret Key","Expiration Date","Status","Actions"],"rows":[[{"t":"Awwtomation","sub":"Created by you"},"d41c8f****9b7c","Never",{"pill":"Active","tone":"success"},"Delete"],[{"t":"Playground test","sub":"Created by you"},"aa71b2****40e8","Feb 1, 2026",{"pill":"Expired","tone":"danger"},"Delete"]]},{"kind":"note","text":"Keys are listed masked. Fish Audio never re-displays a full secret."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a key
+
+Click **Create API Key** and type `Awwtomation` into **Key name**. Choose **Never Expire** under **Expiration**, then click **Create**.
+
+[Go to this page in Fish Audio](https://fish.audio/app/api-keys/)
+
+<StepScreen console={{"name":"Fish Audio","theme":"light","brand":"#0F0E0D","sidebarDark":false,"nav":[{"label":"Discovery","icon":"Compass"},{"label":"Playground","icon":"Wand"},{"label":"My Voices","icon":"Mic"},{"label":"Generation History","icon":"History"},{"label":"Agents","icon":"Bot"},{"label":"Dashboard","icon":"LayoutDashboard","section":"Developer"},{"label":"API Keys","icon":"Key","section":"Developer"},{"label":"API Billing","icon":"CreditCard","section":"Developer"},{"label":"Developer Docs","icon":"FileText","section":"Developer"}],"topbar":{"search":true,"searchPlaceholder":"Search voices","account":"Acme Supply Co.","actions":["Credits","Notifications","Help"]}}} screen={{"url":"fish.audio/app/api-keys/","sidebarActive":"API Keys","breadcrumb":"Developer / API Keys","bodyTitle":"API Keys","elements":[{"kind":"modal","title":"Create API Key","fields":[{"label":"Key name","value":"Awwtomation","placeholder":"Name your API Key","mono":false}],"checks":[{"label":"Never Expire","checked":true,"hint":"Other options: 7 days, 30 days, 90 days"},{"label":"Expiration Notification","checked":false,"hint":"Emails you before the key lapses"}],"buttons":[{"label":"Cancel","primary":false},{"label":"Create","primary":true,"mark":true}]},{"kind":"note","text":"A dated expiry stops the Awwtomation connection the moment it lapses."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key before you close the dialog
+
+Click **Copy API key** in the **Save your API key** dialog and paste it into your password manager. Click **I've saved my key** to close.
+
+<StepScreen console={{"name":"Fish Audio","theme":"light","brand":"#0F0E0D","sidebarDark":false,"nav":[{"label":"Discovery","icon":"Compass"},{"label":"Playground","icon":"Wand"},{"label":"My Voices","icon":"Mic"},{"label":"Generation History","icon":"History"},{"label":"Agents","icon":"Bot"},{"label":"Dashboard","icon":"LayoutDashboard","section":"Developer"},{"label":"API Keys","icon":"Key","section":"Developer"},{"label":"API Billing","icon":"CreditCard","section":"Developer"},{"label":"Developer Docs","icon":"FileText","section":"Developer"}],"topbar":{"search":true,"searchPlaceholder":"Search voices","account":"Acme Supply Co.","actions":["Credits","Notifications","Help"]}}} screen={{"url":"fish.audio/app/api-keys/","sidebarActive":"API Keys","breadcrumb":"Developer / API Keys","bodyTitle":"API Keys","elements":[{"kind":"modal","title":"Save your API key","fields":[{"label":"Secret Key","value":"d41c8f••••••••••••9b7c","mono":true}],"buttons":[{"label":"Copy API key","primary":true,"mark":true},{"label":"I've saved my key","primary":false}]},{"kind":"note","text":"This is the only time the full key is visible. Losing it means deleting the key and creating another."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation and pick a model
+
+Paste the secret into **API key** on Awwtomation's Fish Audio form. Leave **TTS model (optional)** blank to use `s2.1-pro-free`, or enter `s2.1-pro`, `s2-pro` or `s1` to bill against your API credit.
+
+</Step>
+
+</Steps>
+
+## Add Fish Audio to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Fish Audio** to open **Connect Fish Audio**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="fish-audio" />
+
+**Check and connect.** As you paste, the form checks the credential with Fish Audio and shows the account it reached, and whether the key can make changes or is read-only. **Connect Fish Audio** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Fish Audio while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+The Fish Audio connector in Awwtomation shows Connected, and a text-to-speech tool returns playable audio. The call also appears under API Billing in the Fish Audio dashboard.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The key was pasted with surrounding whitespace, or it has since been deleted or has expired.","fix":"Check the key's row on the API Keys page reads Active, and create a fresh key if it reads Expired."},{"problem":"The connection worked and then stopped after a month","cause":"The key was created with a 7, 30 or 90 day expiry.","fix":"Create a replacement key with Never Expire and update it in Awwtomation."},{"problem":"Payment or insufficient-credit error on a paid model","cause":"The s2.1-pro, s2-pro and s1 models consume API credit, which is separate from any Premium playground quota.","fix":"Top up API credit under API Billing, or clear the TTS model field so the connection falls back to s2.1-pro-free."},{"problem":"Requests queue or fail under load","cause":"Every key on the account shares one concurrency allowance, which starts at 5 concurrent requests.","fix":"Shorten requests, or top up $100 or more to move to 15 concurrent requests. Topping up $1,000 or more unlocks 50."},{"problem":"API access suddenly suspended across all keys","cause":"The Fish Audio account was scheduled for closure, which suspends every key immediately.","fix":"Contact Fish Audio support to reinstate the account before reconnecting."}]} />
+
+## Related links
+
+- [Fish Audio API documentation](https://docs.fish.audio/api-reference/introduction)
+- [Fish Audio credentials screen](https://fish.audio/app/api-keys/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

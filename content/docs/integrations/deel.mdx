@@ -1,0 +1,131 @@
+---
+title: "Deel"
+description: "Connect Deel to see your global team, contracts, time off and invoices, and approve timesheets and pay people from one place."
+slug: "deel"
+authKind: "credentials"
+category: "People & HR"
+providerDocsUrl: "https://developer.deel.com/api/authentication"
+tagline: "Connect Deel to see your global team, contracts, time off and invoices, and approve timesheets and pay people from one place."
+---
+You paste one value into Awwtomation: a token you generate in Deel under Developer, Access Tokens. One token belongs to one Deel organization, and Awwtomation works out by itself whether it is a live or a sandbox token, so there is nothing to choose afterwards.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.letsdeel.com/rest"}]} />
+
+## What you need
+
+- A Deel account where you can open More, then Developer, in the menu
+- Nothing to apply for: the token works straight away
+- To test first, a Deel sandbox: Developer Center, API Sandbox, Create Sandbox. It has its own tokens
+
+## Get your Deel credentials
+
+<Steps>
+
+<Step>
+
+### Open Access Tokens
+
+Sign in to Deel, open **More**, then **Developer**, and choose the **Access Tokens** tab. The direct link is `app.deel.com/settings/developer/tokens`.
+
+[Go to this page in Deel](https://app.deel.com/settings/developer/tokens)
+
+<StepScreen console={{"name":"Deel","theme":"light","brand":"#111111","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"People","icon":"Users"},{"label":"Contracts","icon":"FileText"},{"label":"Time off","icon":"Calendar"},{"label":"Payments","icon":"Wallet"},{"label":"Developer","icon":"Code"}],"topbar":{"search":true,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.deel.com/settings/developer/tokens","sidebarActive":"Developer","breadcrumb":"Developer / Access Tokens","bodyTitle":"Access Tokens","elements":[{"kind":"panel","title":"Access Tokens","fields":[],"buttons":[{"label":"Generate new token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Choose the kind of token
+
+Choose **Generate new token**, then **Organization token**. It reaches your whole organization and suits most people. Choose **Personal token** only if it should reach what one person can reach, or if your AI will create contracts, which Deel recommends a personal token for.
+
+[Go to this page in Deel](https://developer.deel.com/api/authentication)
+
+<StepScreen console={{"name":"Deel","theme":"light","brand":"#111111","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"People","icon":"Users"},{"label":"Contracts","icon":"FileText"},{"label":"Time off","icon":"Calendar"},{"label":"Payments","icon":"Wallet"},{"label":"Developer","icon":"Code"}],"topbar":{"search":true,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.deel.com/settings/developer/tokens","sidebarActive":"Developer","breadcrumb":"Developer / Access Tokens","bodyTitle":"Generate new token","elements":[{"kind":"panel","title":"Token type","fields":[{"label":"Organization token","value":"Selected","hint":"All organization resources, within the scopes you pick"},{"label":"Personal token","value":"","hint":"What your own user can reach"}],"buttons":[]}]}} />
+
+</Step>
+
+<Step>
+
+### Pick the scopes
+
+Tick the scopes for what your AI should reach. Each area has a read scope and a write scope, such as `contracts:read` and `contracts:write`. For read-only use, tick only the read ones. Deel also lets you choose what sensitive data the token can see.
+
+[Go to this page in Deel](https://developer.deel.com/api/authentication)
+
+<StepScreen console={{"name":"Deel","theme":"light","brand":"#111111","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"People","icon":"Users"},{"label":"Contracts","icon":"FileText"},{"label":"Time off","icon":"Calendar"},{"label":"Payments","icon":"Wallet"},{"label":"Developer","icon":"Code"}],"topbar":{"search":true,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.deel.com/settings/developer/tokens","sidebarActive":"Developer","breadcrumb":"Developer / Access Tokens","bodyTitle":"Generate new token","elements":[{"kind":"banner","tone":"info","text":"Scopes cannot be added to a token later. A missing one means generating a new token."},{"kind":"panel","title":"Scopes","fields":[{"label":"contracts:read","value":"On","hint":"Contracts and amendments"},{"label":"people:read","value":"On","hint":"People and their details"},{"label":"time-off:read","value":"On","hint":"Time off and balances"},{"label":"timesheets:read","value":"On","hint":"Timesheets"},{"label":"accounting:read","value":"On","hint":"Invoices and payments"}],"buttons":[{"label":"Generate","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Choose **Generate**, then copy the token. Deel shows it once. If you lose it, delete it and generate another.
+
+[Go to this page in Deel](https://app.deel.com/settings/developer/tokens)
+
+<StepScreen console={{"name":"Deel","theme":"light","brand":"#111111","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"People","icon":"Users"},{"label":"Contracts","icon":"FileText"},{"label":"Time off","icon":"Calendar"},{"label":"Payments","icon":"Wallet"},{"label":"Developer","icon":"Code"}],"topbar":{"search":true,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.deel.com/settings/developer/tokens","sidebarActive":"Developer","breadcrumb":"Developer / Access Tokens","bodyTitle":"Access Tokens","elements":[{"kind":"banner","tone":"warn","text":"Copy this token now. You will not be able to see it again."},{"kind":"panel","title":"Your new token","fields":[{"label":"Token","value":"****************","hint":"Copy the whole value"}],"buttons":[{"label":"Copy","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+Paste the token into Awwtomation's Deel form and click **Connect**. Awwtomation tries it on Deel's live service and then its sandbox, and keeps the connection on the one that accepts it.
+
+[Go to this page in Deel](https://developer.deel.com/api/authentication)
+
+</Step>
+
+<Step>
+
+### Check it is connected
+
+The Deel card in Awwtomation reads **Connected**, with your organization's name. A sandbox connection says **(Deel sandbox)** after the name. New connections start read-only, so approving, paying, signing and terminating wait until an owner or admin allows write actions in Awwtomation.
+
+<StepScreen console={{"name":"Deel","theme":"light","brand":"#111111","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"People","icon":"Users"},{"label":"Contracts","icon":"FileText"},{"label":"Time off","icon":"Calendar"},{"label":"Payments","icon":"Wallet"},{"label":"Developer","icon":"Code"}],"topbar":{"search":true,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.awwtomation.com","sidebarActive":null,"breadcrumb":"Connectors / Deel","bodyTitle":"Deel","elements":[{"kind":"kv","title":"Connection","rows":[["Status","Connected"],["Account","Acme Corp"],["Access","Read only"]]}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Deel to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Deel through its own Deel app. When the form says **One click, no setup**, click **Connect Deel**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Deel** to open **Connect Deel**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="deel" />
+
+**Check and connect.** As you paste, the form checks the credential with Deel and shows the account it reached, and whether the key can make changes or is read-only. **Connect Deel** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Deel; the switch then shows **Grant write access at Deel**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Deel while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Deel connector as Connected, labelled with your organization's name, after one read of your organization. If the token cannot read the organization, Awwtomation tries your own profile and then a simple list, and connects with what it can see.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Deel did not accept this token","cause":"The token was copied only in part, was deleted in Deel, or belongs to a sandbox that was reset.","fix":"Generate a new token under More, Developer, Access Tokens, and copy all of it."},{"problem":"A tool says a scope is missing","cause":"The token was generated without that scope, and scopes cannot be added afterwards.","fix":"Generate a new token with that scope ticked, then reconnect Deel in Awwtomation."},{"problem":"Creating a contract is refused","cause":"Deel recommends a Personal token for creating contracts, and an Organization token may be refused.","fix":"Generate a Personal token with contracts:read and contracts:write, then reconnect Deel in Awwtomation."},{"problem":"A tool says it needs a worker's own token","cause":"It acts for one worker, such as their payouts or their resignation, and an organization token is refused.","fix":"The worker can connect their own Personal token. Otherwise do it in Deel."},{"problem":"Deel is limiting requests","cause":"Deel allows 5 requests a second per organization, shared by every token and every script using it.","fix":"Wait a moment and try again. If your own scripts call Deel, space them out."},{"problem":"I expected live data and see test data","cause":"The token came from a Deel sandbox. The connection says (Deel sandbox) after the name.","fix":"Generate a token in your live Deel account, disconnect the sandbox connection and connect again."}]} />
+
+## Related links
+
+- [Deel API documentation](https://developer.deel.com/api/authentication)
+- [Deel credentials screen](https://app.deel.com/settings/developer/tokens)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,115 @@
+---
+title: "Hotjar"
+description: "Connect Hotjar to read and summarize your survey responses, track NPS, and look up or delete a visitor's data. MCP setup guide for Claude and ChatGPT."
+slug: "hotjar"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://help.hotjar.com/hc/en-us/articles/36819965653009-How-to-Set-Up-the-Hotjar-API"
+tagline: "Connect Hotjar to read and summarize your survey responses, track NPS, and look up or delete a visitor's data."
+---
+You paste two values into Awwtomation: the client ID and client secret of a Hotjar API key, which an organization admin makes under Settings, then API. You can also add your site ID and organization ID, because Hotjar's API cannot look them up. A key belongs to one organization and stops working after one year.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.hotjar.io/v1"},{"label":"Rate limits","value":"Hotjar allows 3000 requests per minute per source address and answers 429 when that is passed. Awwtomation reuses each token for about an hour and reads pages of a survey one at a time."}]} />
+
+## What you need
+
+- A Hotjar Scale plan: Ask Scale for surveys and user lookup, or Observe Scale for user lookup only
+- An Admin role in the Hotjar organization, because only admins can make API keys
+- Nothing to apply for: the key works as soon as it is made
+
+## Get your Hotjar credentials
+
+<Steps>
+
+<Step>
+
+### Open the API page
+
+Sign in to Hotjar as an organization admin. Open **Settings**, then click **API**. The API page lists any keys made before.
+
+[Go to this page in Hotjar](https://insights.hotjar.com/settings/api)
+
+</Step>
+
+<Step>
+
+### Generate a key
+
+Select the **Organization** for the key and enter a **Credential name** such as `Awwtomation`. Under **Scope**, select everything offered so surveys and user lookup both work, or only what you want your AI to reach. Click **Generate credentials**.
+
+[Go to this page in Hotjar](https://insights.hotjar.com/settings/api)
+
+<StepScreen console={{"name":"Hotjar","theme":"light","brand":"#FF3C00","sidebarDark":false,"nav":[{"label":"Sites & Organizations","icon":"Building2"},{"label":"API","icon":"KeyRound"},{"label":"User Lookup","icon":"Users"},{"label":"Integrations","icon":"Plug"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"insights.hotjar.com/settings/api","sidebarActive":"API","breadcrumb":"Settings / API","bodyTitle":"API","bodySubtitle":"Credentials for your organization.","elements":[{"kind":"panel","title":"Generate API credentials","fields":[{"label":"Organization","value":"Acme Inc","placeholder":null},{"label":"Credential name","value":"Awwtomation","placeholder":"A name for this key"},{"label":"Scope","value":"Select every scope offered","placeholder":null}],"buttons":[{"label":"Generate credentials","primary":true,"mark":true}]},{"kind":"note","text":"This view is a simplified sketch: the labels on your page may differ slightly."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the client ID and client secret
+
+Copy the **client ID** and the **client secret** of the new key. Keep them somewhere safe until you have pasted them into Awwtomation. Hotjar keys **stop working one year after they are made** and cannot be extended.
+
+[Go to this page in Hotjar](https://insights.hotjar.com/settings/api)
+
+<StepScreen console={{"name":"Hotjar","theme":"light","brand":"#FF3C00","sidebarDark":false,"nav":[{"label":"Sites & Organizations","icon":"Building2"},{"label":"API","icon":"KeyRound"},{"label":"User Lookup","icon":"Users"},{"label":"Integrations","icon":"Plug"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"insights.hotjar.com/settings/api","sidebarActive":"API","breadcrumb":"Settings / API","bodyTitle":"API","elements":[{"kind":"panel","title":"Awwtomation","fields":[{"label":"Client ID","value":"a1b2****e5f6","placeholder":null,"mono":true},{"label":"Client secret","value":"****************","placeholder":null,"mono":true}],"buttons":[{"label":"Delete credentials","primary":false}]},{"kind":"banner","tone":"warn","text":"API keys expire after one year."}]}} />
+
+</Step>
+
+<Step>
+
+### Find your site ID
+
+Open **Sites & Organizations**. Each site shows its **site ID**, a number, and the **organization ID** is next to the organization. Note the site ID for surveys. You need the organization ID only for looking up or deleting a visitor's data. Hotjar's API cannot list these, so this is the one place to read them.
+
+[Go to this page in Hotjar](https://insights.hotjar.com/site/list)
+
+<StepScreen console={{"name":"Hotjar","theme":"light","brand":"#FF3C00","sidebarDark":false,"nav":[{"label":"Sites & Organizations","icon":"Building2"},{"label":"API","icon":"KeyRound"},{"label":"User Lookup","icon":"Users"},{"label":"Integrations","icon":"Plug"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"insights.hotjar.com/site/list","sidebarActive":"Sites & Organizations","breadcrumb":"Settings / Sites & Organizations","bodyTitle":"Sites & Organizations","elements":[{"kind":"kv","rows":[["Organization","Acme Inc (123456)"],["Site","shop.example.com (1234567)"]]},{"kind":"note","text":"This view is a simplified sketch: the labels on your page may differ slightly."}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+Paste the **Client ID** and **Client secret** into Awwtomation's Hotjar form, add the **Site ID** if you have it, and click **Connect**. Add several site IDs with commas. Your AI then works with those sites only. Leave it empty and your AI will ask you for a site ID when it needs one. The **Organization ID** is under **More options**.
+
+[Go to this page in Hotjar](https://help.hotjar.com/hc/en-us/articles/36819965653009-How-to-Set-Up-the-Hotjar-API)
+
+</Step>
+
+</Steps>
+
+## Add Hotjar to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Hotjar** to open **Connect Hotjar**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="hotjar" />
+
+**Check and connect.** As you paste, the form checks the credential with Hotjar and shows the account it reached, and whether the key can make changes or is read-only. **Connect Hotjar** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Hotjar while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Hotjar connector as Connected, named after your site. It gets a token from Hotjar and reads one survey from each site you gave. If this key cannot read surveys on a site, a note says so and the connection stays, because user lookup may still work.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Hotjar did not accept this client ID and secret","cause":"A value was copied with something extra or cut short, the key was deleted, it is more than a year old, or the account is not on a Scale plan.","fix":"Copy both values again from Settings, then API, or make a new key and connect again."},{"problem":"This key could not read surveys on a site","cause":"The plan is Observe Scale, the key's scope leaves out survey responses, or the site belongs to another organization.","fix":"Check the plan and the site's organization, then make a new key that includes survey responses. User lookup can still work on Observe Scale."},{"problem":"Hotjar cannot find a site","cause":"The site ID is mistyped. The organization ID is a different number and will not work here.","fix":"Copy the site's number from the Sites & Organizations page, or leave the field empty."},{"problem":"The connection worked and now every tool is refused","cause":"Hotjar keys expire one year after they are made and cannot be extended.","fix":"Make a new key under Settings, then API, and connect Hotjar again."},{"problem":"My AI says it cannot see recordings or heatmaps","cause":"Hotjar's API has no endpoint for them, on any plan.","fix":"Open them in Hotjar. A survey response can carry a link to its recording."},{"problem":"A survey id is not found","cause":"The number in a Hotjar page address is not the id the API uses. API ids look like survey_f5937a53-674a-43d1-b4b7-ada420568ebf.","fix":"Ask your AI to find the survey by name. It will look up the right id."}]} />
+
+## Related links
+
+- [Hotjar API documentation](https://help.hotjar.com/hc/en-us/articles/36819965653009-How-to-Set-Up-the-Hotjar-API)
+- [Hotjar credentials screen](https://insights.hotjar.com/settings/api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

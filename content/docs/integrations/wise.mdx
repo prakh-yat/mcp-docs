@@ -1,0 +1,112 @@
+---
+title: "Wise"
+description: "Connect Wise to check balances and exchange rates, get quotes, manage recipients, prepare and track transfers, and read statements."
+slug: "wise"
+authKind: "credentials"
+category: "Finance & Billing"
+providerDocsUrl: "https://docs.wise.com/guides/developer/auth-and-security/personal-api-token"
+tagline: "Connect Wise to check balances and exchange rates, get quotes, manage recipients, prepare and track transfers, and read statements."
+---
+You paste one value into Awwtomation: a Wise API token, made under Your Account, Connect and manage apps, API tokens. Awwtomation works out whether it is live or sandbox, and you then choose which profile the connection uses.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.wise.com"},{"label":"Rate limits","value":"Personal API tokens: 100 requests a second and 900 a minute per user, then 429 with a Retry-After header. Some services, such as quotes, have limits of their own."}]} />
+
+## What you need
+
+- A Wise account you can sign in to. Wise writes its token guide for business accounts, so use one if you have it
+- Two-step verification on that account, which Wise asks for when you make the token
+- No app or review is needed
+- To try it safely first, a free test account at wise-sandbox.com. The two-step code there is always 111111
+
+## Get your Wise credentials
+
+<Steps>
+
+<Step>
+
+### Open API tokens on Wise
+
+Sign in to [Wise](https://wise.com/your-account/integrations-and-tools/api-tokens) and go to **Your Account**, **Connect and manage apps**, **API tokens**. If you have a business account, switch to it first. To connect a test account instead, do the same at [wise-sandbox.com](https://wise-sandbox.com).
+
+Open `https://wise.com/your-account/integrations-and-tools/api-tokens` (replace your-account with your Wise account).
+
+<StepScreen console={{"name":"Wise","theme":"light","brand":"#9FE870","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Cards","icon":"CreditCard"},{"label":"Transactions","icon":"Repeat"},{"label":"Payments","icon":"Send"},{"label":"Recipients","icon":"Users"},{"label":"Your account","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Ltd","actions":["Help"]}}} screen={{"url":"wise.com/your-account/integrations-and-tools/api-tokens","sidebarActive":"Your account","breadcrumb":"Your account / Connect and manage apps / API tokens","bodyTitle":"API tokens","elements":[{"kind":"toolbar","buttons":[{"label":"Add new token","primary":true,"mark":true}]},{"kind":"empty","text":"No API tokens yet","hint":"Make a token to connect an app to your Wise account."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the token and set its access level
+
+Click **Add new token** and finish Wise's two-step verification. Name it something like **Awwtomation** and choose the access level: **Full access** to create recipients and transfers, or **Read only** to look at balances, rates and transfers without changing anything.
+
+Open `https://wise.com/your-account/integrations-and-tools/api-tokens` (replace your-account with your Wise account).
+
+<StepScreen console={{"name":"Wise","theme":"light","brand":"#9FE870","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Cards","icon":"CreditCard"},{"label":"Transactions","icon":"Repeat"},{"label":"Payments","icon":"Send"},{"label":"Recipients","icon":"Users"},{"label":"Your account","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Ltd","actions":["Help"]}}} screen={{"url":"wise.com/your-account/integrations-and-tools/api-tokens","sidebarActive":"Your account","breadcrumb":"Your account / Connect and manage apps / API tokens","bodyTitle":"Add new token","elements":[{"kind":"panel","title":"New API token","fields":[{"label":"Name","value":"Awwtomation","mono":false},{"label":"Access level","value":"Full access","mono":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Copy the token straight away. Wise shows it only once, so if you lose it, revoke it and make another.
+
+Open `https://wise.com/your-account/integrations-and-tools/api-tokens` (replace your-account with your Wise account).
+
+<StepScreen console={{"name":"Wise","theme":"light","brand":"#9FE870","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Cards","icon":"CreditCard"},{"label":"Transactions","icon":"Repeat"},{"label":"Payments","icon":"Send"},{"label":"Recipients","icon":"Users"},{"label":"Your account","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Ltd","actions":["Help"]}}} screen={{"url":"wise.com/your-account/integrations-and-tools/api-tokens","sidebarActive":"Your account","breadcrumb":"Your account / Connect and manage apps / API tokens","bodyTitle":"API tokens","elements":[{"kind":"banner","tone":"warn","text":"Copy your token now. You will not be able to see it again."},{"kind":"panel","title":"Awwtomation","fields":[{"label":"Token","value":"12345678-abcd-4ef0-9876-1234567890ab","mono":true,"mark":true},{"label":"Access level","value":"Full access","mono":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation and choose a profile
+
+In Awwtomation, paste the token into **API token** and connect. Awwtomation checks it, works out whether it is a live or sandbox token, and lists your profiles. Choose the personal or business profile this connection should use. Every call uses that profile, and asking for another is refused.
+
+</Step>
+
+</Steps>
+
+## Add Wise to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Wise through its own Wise app. When the form says **One click, no setup**, click **Connect Wise**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Wise** to open **Connect Wise**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="wise" />
+
+**Accounts.** The form has no workspace step: you choose the profiles to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Wise and shows the account it reached, and whether the key can make changes or is read-only. **Connect Wise** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the profiles to connect
+
+After you sign in, Awwtomation lists the profiles this login can reach under **Select profiles to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each profile becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Wise; the switch then shows **Grant write access at Wise**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Wise while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Wise connection Verified with your profile's name and type, adds sandbox for a test token, and notes whether real money can move. Asking the AI what you hold in each currency returns every balance, and wise_connection_profile always says whether the connection is live or sandbox.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Wise did not accept this API token","cause":"","fix":"The token was revoked or not copied whole. Wise shows a token once, so make a new one under API tokens and paste that."},{"problem":"Wise accepted the token but would not list its profiles","cause":"","fix":"Switch to your business account on wise.com, make the token there, and connect again."},{"problem":"A tool says Wise needs strong customer authentication","cause":"","fix":"Nothing went wrong and nothing was changed. On UK and EEA profiles Wise wants you to approve this yourself: pay the transfer or download the statement on wise.com or in the Wise app."},{"problem":"A tool says Wise keeps this call to partner sign-ins","cause":"","fix":"Wise reserves that part of its API for partners. Personal tokens cover quotes, recipients, transfers, batch payments, balances and tracking."},{"problem":"Wise refused a change, with no mention of approval","cause":"","fix":"The token may be read only: check its access level under API tokens, and make a Full access one if needed. Wise also says business accounts with payment approvals on cannot create transfers through the API."},{"problem":"A record cannot be found","cause":"","fix":"Sandbox and live are separate. An id from one does not exist on the other, so check which one this connection uses with wise_connection_profile."},{"problem":"A simulate tool is refused","cause":"","fix":"These only run on a sandbox connection. Make a token at wise-sandbox.com and connect it."}]} />
+
+## Related links
+
+- [Wise API documentation](https://docs.wise.com/guides/developer/auth-and-security/personal-api-token)
+- Wise credentials screen: `https://wise.com/your-account/integrations-and-tools/api-tokens` (replace your-account with your Wise account)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

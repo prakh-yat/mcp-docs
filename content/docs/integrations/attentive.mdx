@@ -1,0 +1,101 @@
+---
+title: "Attentive"
+description: "Connect Attentive to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "attentive"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://docs.attentive.com/docs/authentication"
+tagline: "Connect Attentive to subscribe and unsubscribe users, track custom and ecommerce events, set and read attributes, manage coupons, product catalogs, and webhooks."
+---
+You end up with one Attentive API key, minted by a custom app you create, that you paste into Awwtomation's API Key field.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.attentivemobile.com/v1"}]} />
+
+## What you need
+
+- Attentive account with access to ui.attentivemobile.com
+- Permission to create custom apps for your Attentive company
+- A contact email Attentive can reach you on, which the app form requires
+
+## Get your Attentive credentials
+
+<Steps>
+
+<Step>
+
+### Open the custom app manager
+
+Sign in to Attentive and go to **Integrations**, then open the **Built by you** tab on the App Marketplace. You can also jump straight to ui.attentivemobile.com/integrations/custom-app/management.
+
+[Go to this page in Attentive](https://ui.attentivemobile.com/integrations/custom-app/management)
+
+<StepScreen console={{"name":"Attentive","theme":"light","brand":"#1E1C1C","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Journeys","icon":"Workflow"},{"label":"Campaigns","icon":"Megaphone"},{"label":"Concierge","icon":"MessageSquare"},{"label":"Segments","icon":"Users"},{"label":"Sign-Up Units","icon":"Smartphone"},{"label":"Offers","icon":"Tag"},{"label":"Reporting","icon":"ChartBar"},{"label":"Integrations","icon":"Plug","badge":"1"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"ui.attentivemobile.com/integrations/custom-app/management","sidebarActive":"Integrations","breadcrumb":"Integrations / App Marketplace","bodyTitle":"App Marketplace","bodySubtitle":"Install partner apps, or build your own against the Attentive API.","tabs":{"items":["All apps","Installed","Built by you"],"active":"Built by you"},"elements":[{"kind":"toolbar","buttons":[{"label":"+ Create App","primary":true,"mark":true}]},{"kind":"table","head":["App","Visibility","Created","Status"],"rows":[[{"t":"Warehouse sync","sub":"Custom app"},{"pill":"Private","tone":"neutral"},"Mar 4, 2026",{"pill":"Active","tone":"success"}]]},{"kind":"note","text":"The + Create App button sits in the top-right corner of this page."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the app and add a contact email
+
+Enter a unique **App name** such as `Awwtomation` and a **Contact email** Attentive can write to about the integration.
+
+<StepScreen console={{"name":"Attentive","theme":"light","brand":"#1E1C1C","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Journeys","icon":"Workflow"},{"label":"Campaigns","icon":"Megaphone"},{"label":"Concierge","icon":"MessageSquare"},{"label":"Segments","icon":"Users"},{"label":"Sign-Up Units","icon":"Smartphone"},{"label":"Offers","icon":"Tag"},{"label":"Reporting","icon":"ChartBar"},{"label":"Integrations","icon":"Plug","badge":"1"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"ui.attentivemobile.com/integrations/custom-app/management","sidebarActive":"Integrations","breadcrumb":"Integrations / App Marketplace / Create App","bodyTitle":"Create App","bodySubtitle":"Private apps authenticate with an API key sent as a Bearer token.","elements":[{"kind":"panel","title":"App details","fields":[{"label":"App name","value":"Awwtomation","placeholder":"Must be unique","mono":false},{"label":"Contact email","value":"ops@example.com","placeholder":"you@company.com","mono":false}],"checks":[],"buttons":[{"label":"Create","primary":true,"mark":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Set each API to Write, then click Create
+
+Every API starts at **No Access**. Switch the ones Awwtomation needs to **Write**, then click **Create**.
+
+<StepScreen console={{"name":"Attentive","theme":"light","brand":"#1E1C1C","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Journeys","icon":"Workflow"},{"label":"Campaigns","icon":"Megaphone"},{"label":"Concierge","icon":"MessageSquare"},{"label":"Segments","icon":"Users"},{"label":"Sign-Up Units","icon":"Smartphone"},{"label":"Offers","icon":"Tag"},{"label":"Reporting","icon":"ChartBar"},{"label":"Integrations","icon":"Plug","badge":"1"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"ui.attentivemobile.com/integrations/custom-app/management","sidebarActive":"Integrations","breadcrumb":"Integrations / App Marketplace / Create App","bodyTitle":"Create App","elements":[{"kind":"banner","tone":"info","text":"All six APIs default to No Access."},{"kind":"panel","title":"Permissions","fields":[],"checks":[{"label":"Custom Attributes API: Write","checked":true,"hint":"Set and read subscriber attributes."},{"label":"Custom Events API: Write","checked":true,"hint":null},{"label":"eCommerce API: Write","checked":true,"hint":"Product view, add to cart, purchase."},{"label":"Privacy Request API: No Access","checked":false,"hint":"Only needed for the data-deletion tools."},{"label":"Product Catalog API: Write","checked":true,"hint":null},{"label":"Subscribers API: Write","checked":true,"hint":"Subscribe and unsubscribe users."}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Create","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the API key from the modal
+
+Click **Copy** in the **Copy API key** modal, then close it with **X**. Paste the value into Awwtomation's **API Key** field.
+
+<StepScreen console={{"name":"Attentive","theme":"light","brand":"#1E1C1C","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Journeys","icon":"Workflow"},{"label":"Campaigns","icon":"Megaphone"},{"label":"Concierge","icon":"MessageSquare"},{"label":"Segments","icon":"Users"},{"label":"Sign-Up Units","icon":"Smartphone"},{"label":"Offers","icon":"Tag"},{"label":"Reporting","icon":"ChartBar"},{"label":"Integrations","icon":"Plug","badge":"1"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"ui.attentivemobile.com/integrations/custom-app/management","sidebarActive":"Integrations","breadcrumb":null,"bodyTitle":"App Marketplace","tabs":{"items":["All apps","Installed","Built by you"],"active":"Built by you"},"elements":[{"kind":"banner","tone":"danger","text":"Important! This is the only time you will be able to copy this API key."},{"kind":"modal","title":"Copy API key","fields":[{"label":"API key","value":"****************7f3b","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]},{"kind":"note","text":"The finished app appears on the App Marketplace page under Built by you."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Attentive to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Attentive** to open **Connect Attentive**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="attentive" />
+
+**Check and connect.** As you paste, the form checks the credential with Attentive and shows the account it reached, and whether the key can make changes or is read-only. **Connect Attentive** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Attentive while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Attentive connection as Connected and a first call returns your own company's subscriber or catalog data rather than a 401.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The key is wrong or truncated, or the custom app was deleted.","fix":"Create a fresh custom app and copy the new key from the modal. Old keys cannot be re-displayed."},{"problem":"403 on some tools but not others","cause":"That API was left at No Access when the app was created.","fix":"Open the app under Integrations, Built by you, set the missing API to Write, and reconnect."},{"problem":"I closed the modal without copying the key","cause":"Attentive shows the key exactly once and never again.","fix":"Delete the half-finished app, create a new one, and copy the key straight away."},{"problem":"Calls hit the wrong company's data","cause":"The key is bound to the Attentive company that created the app.","fix":"Sign in to the correct company at ui.attentivemobile.com and create the app there."},{"problem":"No Integrations entry in the sidebar","cause":"Your Attentive role does not include custom app management.","fix":"Ask an Attentive admin to create the app, or email api-tokens@attentivemobile.com."}]} />
+
+## Related links
+
+- [Attentive API documentation](https://docs.attentive.com/docs/authentication)
+- [Attentive credentials screen](https://ui.attentivemobile.com/integrations/custom-app/management)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

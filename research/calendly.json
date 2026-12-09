@@ -1,0 +1,358 @@
+{
+  "slug": "calendly",
+  "credentialSummary": "You end up pasting one Calendly personal access token, generated under Automations → Integrations & apps → API and webhooks and shown only once.",
+  "difficulty": "easy",
+  "timeEstimate": "4 min",
+  "prerequisites": [
+    "A Calendly account you can sign in to",
+    "Access to the email inbox on that account, because Calendly sends a verification code before it issues the token",
+    "A paid plan for the scheduling and webhook endpoints. Standard, Teams, Enterprise or legacy Professional all work",
+    "An account that can already see the event types and scheduled events you want Awwtomation to reach, because the token inherits your own user's permissions"
+  ],
+  "console": {
+    "name": "Calendly",
+    "entryUrl": "https://calendly.com/integrations/api_webhooks",
+    "theme": "light",
+    "brand": "#006BFF",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme Ops",
+      "actions": [
+        "Create",
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Scheduling",
+        "icon": "CalendarDays"
+      },
+      {
+        "label": "Calendar",
+        "icon": "Calendar"
+      },
+      {
+        "label": "Notetaker",
+        "icon": "FileText"
+      },
+      {
+        "label": "Contacts",
+        "icon": "Users"
+      },
+      {
+        "label": "Payments",
+        "icon": "CreditCard"
+      },
+      {
+        "label": "Automations",
+        "icon": "Zap"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API and webhooks integration",
+      "body": "Click **Automations** in the left sidebar, then select the **Integrations & apps** tab. Find the **API and webhooks** tile and open it.",
+      "url": "https://calendly.com/integrations/api_webhooks",
+      "screen": {
+        "url": "calendly.com/integrations",
+        "sidebarActive": "Automations",
+        "breadcrumb": "Automations / Integrations & apps",
+        "bodyTitle": "Integrations & apps",
+        "bodySubtitle": "Connect Calendly to the tools your team already uses.",
+        "tabs": {
+          "items": [
+            "Workflows",
+            "Integrations & apps"
+          ],
+          "active": "Integrations & apps"
+        },
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "App",
+              "Category",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Google Calendar",
+                  "sub": "Two-way sync"
+                },
+                "Calendar",
+                {
+                  "pill": "Connected",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "Zoom",
+                  "sub": "Auto-created meeting links"
+                },
+                "Video conferencing",
+                {
+                  "pill": "Connected",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "API and webhooks",
+                  "sub": "Personal access tokens and webhook subscriptions"
+                },
+                "Developer tools",
+                {
+                  "pill": "Available",
+                  "tone": "neutral"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The tile sits under Developer tools in the integrations grid. Integrations & apps used to be its own sidebar item before Calendly moved it into Automations."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Start a new personal access token",
+      "body": "On the **API and webhooks** page, click **Get a token now**. If you already have tokens listed, click **Generate new token** instead.",
+      "url": "https://calendly.com/integrations/api_webhooks",
+      "screen": {
+        "url": "calendly.com/integrations/api_webhooks",
+        "sidebarActive": "Automations",
+        "breadcrumb": "Automations / Integrations & apps / API and webhooks",
+        "bodyTitle": "API and webhooks",
+        "bodySubtitle": "Build on the Calendly API with personal access tokens and webhook subscriptions.",
+        "tabs": {
+          "items": [
+            "Personal access tokens",
+            "Webhook subscriptions"
+          ],
+          "active": "Personal access tokens"
+        },
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Created",
+              "Last used",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "zapier-prod",
+                  "sub": "Created by you"
+                },
+                "Mar 4, 2026",
+                "Mar 9, 2026",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Generate new token",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Read the API docs",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "First-time users see a Get a token now button where the table would be."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the token and create it",
+      "body": "Under **Choose a name for this token**, type a name you will recognise later, such as `awwtomation`. Click **Create token**.",
+      "url": null,
+      "screen": {
+        "url": "calendly.com/integrations/api_webhooks",
+        "sidebarActive": "Automations",
+        "breadcrumb": "Automations / Integrations & apps / API and webhooks",
+        "bodyTitle": "API and webhooks",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create your personal access token",
+            "fields": [
+              {
+                "label": "Choose a name for this token",
+                "value": "awwtomation",
+                "placeholder": "e.g. My integration",
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create token",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "There are no scope checkboxes. The token carries your own account permissions."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Enter the emailed authentication code",
+      "body": "Calendly emails you an authentication code. Open the email, then type the code into the verification prompt to continue.",
+      "url": null,
+      "screen": {
+        "url": "calendly.com/integrations/api_webhooks",
+        "sidebarActive": "Automations",
+        "breadcrumb": "Automations / Integrations & apps / API and webhooks",
+        "bodyTitle": "API and webhooks",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "We sent a code to you@example.com. Enter it to finish creating this token."
+          },
+          {
+            "kind": "modal",
+            "title": "Verify it's you",
+            "fields": [
+              {
+                "label": "Authentication code",
+                "value": "••••••",
+                "placeholder": "6-digit code",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Verify",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Resend code",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "This step is new. Older walkthroughs go straight from Create token to the token value."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token into Awwtomation",
+      "body": "Click **Copy token** and paste the value into Awwtomation's **Personal Access Token** field.",
+      "url": null,
+      "screen": {
+        "url": "calendly.com/integrations/api_webhooks",
+        "sidebarActive": "Automations",
+        "breadcrumb": "Automations / Integrations & apps / API and webhooks",
+        "bodyTitle": "API and webhooks",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Your personal access token",
+            "fields": [
+              {
+                "label": "Token",
+                "value": "eyJraWQ****Qk9hZ",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy token",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Done",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Close this dialog and the value is gone. Calendly never redisplays it."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [],
+  "verify": "Awwtomation shows the connector as Connected with your Calendly name and organization URI. A test call listing event types returns your booking pages.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized on every call",
+      "cause": "The token was truncated on copy, or a stale token from a deleted Calendly user is being reused.",
+      "fix": "Generate a fresh token from Automations → Integrations & apps → API and webhooks and paste the whole string with no leading or trailing spaces."
+    },
+    {
+      "problem": "You closed the token dialog before copying",
+      "cause": "Calendly does not store or redisplay the token value anywhere.",
+      "fix": "Delete the token from the Personal access tokens list and generate a new one."
+    },
+    {
+      "problem": "The verification code never arrives",
+      "cause": "Calendly sends the code to the account email, which may be filtered or delayed.",
+      "fix": "Check spam and any shared-inbox rules, then click Resend code. The code is tied to the sign-in email on the Calendly account, not to your Awwtomation login."
+    },
+    {
+      "problem": "403 Forbidden on webhook or scheduling endpoints",
+      "cause": "The Calendly account is on a free plan, or your user role is not an admin or owner of the organization.",
+      "fix": "Upgrade to Standard or Teams and above, or create the token from an account with organization admin rights."
+    },
+    {
+      "problem": "403 on the activity log or invitee-deletion tools",
+      "cause": "Those endpoints are Enterprise only regardless of token.",
+      "fix": "Skip those tools, or connect a token from an Enterprise organization."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Too many calls in a short window from the same token.",
+      "fix": "Wait out the Retry-After header. Awwtomation retries automatically, so space out large sync jobs."
+    }
+  ],
+  "apiBaseUrl": "https://api.calendly.com",
+  "rateLimits": "Calendly throttles per token but does not publish a fixed public figure. When you exceed it the API returns HTTP 429 with a Retry-After header, so back off for that many seconds and retry.",
+  "sources": [
+    "https://developer.calendly.com/how-to-authenticate-with-personal-access-tokens",
+    "https://developer.calendly.com/getting-started",
+    "https://calendly.com/help/calendly-api-overview",
+    "https://calendly.com/help/meet-the-new-calendly",
+    "https://calendly.com/blog/redesigned-nav-event-types"
+  ]
+}

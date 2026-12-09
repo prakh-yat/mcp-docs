@@ -1,0 +1,132 @@
+{
+  "slug": "storyblok",
+  "credentialSummary": "You paste one value into Awwtomation: a Storyblok personal access token, made under My account, Account settings, Personal access tokens. You then choose which space the connection is for.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Storyblok account with at least one space, on any plan, the free Starter plan included",
+    "A role in that space that allows what you want the AI to do: the token can never do more than you can"
+  ],
+  "console": {
+    "name": "Storyblok",
+    "entryUrl": "https://app.storyblok.com/#/me/account?tab=token",
+    "theme": "light",
+    "brand": "#1F1F1F",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Sam Lee",
+      "actions": ["Help"]
+    },
+    "nav": [
+      { "label": "Spaces", "icon": "FileText" },
+      { "label": "My account", "icon": "CircleUser" },
+      { "label": "Account settings", "icon": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open your personal access tokens",
+      "body": "Sign in to [Storyblok](https://app.storyblok.com/#/me/account?tab=token), open **My account**, then **Account settings**, then **Personal access tokens**. The link above opens that page directly. This is your account's page, not the **Access Tokens** page inside a space's settings, whose tokens only read content.",
+      "url": "https://app.storyblok.com/#/me/account?tab=token",
+      "screen": {
+        "url": "app.storyblok.com/#/me/account?tab=token",
+        "sidebarActive": "Account settings",
+        "breadcrumb": "My account / Account settings",
+        "bodyTitle": "Personal access tokens",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [{ "label": "+ Generate New Token", "primary": true, "mark": true }]
+          },
+          {
+            "kind": "empty",
+            "text": "No personal access tokens yet",
+            "hint": "Generate a token to use the Management API."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the token and choose what it can reach",
+      "body": "Click **+ Generate New Token** and enter a name such as **Awwtomation**. For every tool to work, choose **Full user permission**, or **All spaces** with every scope ticked. To limit it, choose **Only selected spaces** and just the scopes you want, and keep **Spaces**, because Awwtomation uses it to list your spaces and read published content. An expiration date is optional: when it passes, you connect again with a new token.",
+      "url": "https://app.storyblok.com/#/me/account?tab=token",
+      "screen": {
+        "url": "app.storyblok.com/#/me/account?tab=token",
+        "sidebarActive": "Account settings",
+        "breadcrumb": "My account / Account settings",
+        "bodyTitle": "Generate new token",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Scopes cannot be changed after the token is made. Keep the Spaces scope so Awwtomation can list your spaces."
+          },
+          {
+            "kind": "panel",
+            "title": "New token",
+            "fields": [
+              { "label": "Name", "value": "Awwtomation" },
+              { "label": "Access", "value": "Full user permission" }
+            ],
+            "buttons": [{ "label": "Generate Token", "primary": true, "mark": true }]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "Click **Generate Token**, then copy the token. Do this now: Storyblok shows it only once. After that you can rename it, and every other setting is read-only.",
+      "url": "https://app.storyblok.com/#/me/account?tab=token",
+      "screen": {
+        "url": "app.storyblok.com/#/me/account?tab=token",
+        "sidebarActive": "Account settings",
+        "breadcrumb": "My account / Account settings",
+        "bodyTitle": "Personal access tokens",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Copy your token now. You will not be able to view it again."
+          },
+          {
+            "kind": "panel",
+            "title": "Awwtomation",
+            "fields": [
+              { "label": "Token", "value": "••••••••••••••••••••••••a7c4", "mono": true }
+            ],
+            "buttons": [{ "label": "Copy", "primary": true, "mark": true }]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation and choose the space",
+      "body": "In Awwtomation, paste the token into **Personal access token** and connect. Awwtomation checks it, lists the spaces it reaches across Storyblok's regions, and you choose the space this connection is for (each one goes into its own Awwtomation workspace). The connection is then locked to it. You never need to pick a region.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    { "scope": "Full user permission", "why": "Every tool works, in every space you own. This is the simplest choice, and Awwtomation still locks each connection to one space." },
+    { "scope": "Spaces", "why": "Keep this on a limited token. Awwtomation uses it to list your spaces, confirm the connection, and find the space's own token for reading published content." },
+    { "scope": "Stories, Assets, Asset folders, Components, Datasources, Datasource entries, Tags, Releases, Workflows, Comments, Collaborators, Webhooks, Statistics, Taxonomies, Users", "why": "Each one opens that part of Storyblok. A tool whose scope is missing is refused, and the AI is told which scope it needs. Since scopes cannot be edited, adding one means generating a new token." },
+    { "scope": "One space per connection", "why": "Awwtomation fills in the space on every call and refuses another one before anything is sent, so an AI working for one client cannot read or change another." },
+    { "scope": "Your role and plan", "why": "Calls run as you. Storyblok refuses what your role in the space does not allow, and features that need an app or a plan, such as Releases or Pipelines, answer only where they are available." }
+  ],
+  "verify": "Awwtomation marks the Storyblok connection Verified with your space's name and records its plan and data region. Asking the AI for an overview of the space returns its languages, how many stories and assets it holds, and its content types.",
+  "troubleshooting": [
+    { "problem": "Storyblok did not accept this token", "fix": "It expired, was revoked, or was not copied whole. Tokens cannot be viewed twice, so generate a new one and paste that. Make sure it is a personal access token from your account, not a token from a space's Access Tokens page." },
+    { "problem": "This token reaches no spaces", "fix": "The token was limited to no space or left out the Spaces scope, or your account has no space yet. Generate a new token with the Spaces scope and at least one space." },
+    { "problem": "A tool says it needs a scope", "fix": "Scopes cannot be changed on an existing token. Generate a new one that includes that scope and connect again." },
+    { "problem": "Reading published content says the token may not look it up", "fix": "Awwtomation finds the space's own read-only token using your personal token, which needs the Spaces scope. Generate a new token with that scope. If the space has no Preview token, create one under Settings, Access Tokens." },
+    { "problem": "Storyblok is limiting requests", "fix": "The Management API allows 3 requests a second on the Starter plan and 6 on paid plans. Wait a few seconds and try again." }
+  ],
+  "apiBaseUrl": "https://mapi.storyblok.com/v1",
+  "rateLimits": "Management API: 3 requests a second on Starter, 6 on Growth, Growth Plus, Premium and Elite. Content Delivery API: 50 a second uncached for single items and small lists, less for larger pages, 1000 a second when cached.",
+  "sources": [
+    "https://www.storyblok.com/docs/api/management",
+    "https://www.storyblok.com/docs/concepts/access-tokens",
+    "https://www.storyblok.com/docs/api/content-delivery/v2"
+  ]
+}

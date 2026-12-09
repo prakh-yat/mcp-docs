@@ -1,0 +1,115 @@
+---
+title: "Help Scout"
+description: "Connect Help Scout to manage conversations, customers, mailboxes, users, workflows, reports, and the docs knowledge base."
+slug: "help-scout"
+authKind: "credentials"
+category: "Support & Messaging"
+providerDocsUrl: "https://developer.helpscout.com/mailbox-api/overview/authentication/"
+tagline: "Connect Help Scout to manage conversations, customers, mailboxes, users, workflows, reports, and the docs knowledge base."
+---
+You paste the App ID and App Secret of a Help Scout My App (the OAuth2 client_id and client_secret) into Awwtomation, plus an optional Docs API key if you want the knowledge-base tools.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.helpscout.net/v2"},{"label":"Rate limits","value":"Per minute across the whole account and set by plan. Standard 200 calls with no reporting endpoints, Plus 400, Pro 800. POST, PUT, PATCH and DELETE each count as two calls. The Docs API is separate at 2,000 to 4,000 requests per 10 minutes depending on site count."}]} />
+
+## What you need
+
+- A Help Scout account on a paid plan. The free plan has no API access. Standard allows 200 calls per minute, Plus 400, Pro 800.
+- An active, invited Help Scout user. Credentials must belong to one or the token endpoint returns 401.
+- For the optional Docs key only, access to the Docs API Keys tab on your Authentication page.
+
+## Get your Help Scout credentials
+
+<Steps>
+
+<Step>
+
+### Open Your Profile, then My Apps
+
+Sign in at **secure.helpscout.net**, click your avatar in the top right and choose **Your Profile**. Click **My Apps** in the left menu.
+
+[Go to this page in Help Scout](https://secure.helpscout.net/apps/)
+
+<StepScreen console={{"name":"Help Scout","theme":"light","brand":"#1033DC","sidebarDark":false,"nav":[{"label":"Profile","icon":"User","section":"Your Profile"},{"label":"Preferences","icon":"SlidersHorizontal","section":"Your Profile"},{"label":"Authentication","icon":"Shield","section":"Your Profile"},{"label":"Notifications","icon":"Bell","section":"Your Profile"},{"label":"Auto Bcc","icon":"Mail","section":"Your Profile"},{"label":"My Apps","icon":"Puzzle","section":"Your Profile"}],"topbar":{"search":true,"searchPlaceholder":"Search conversations and customers","account":"Acme Supply","actions":["Inbox","Docs","Reports","Manage"]}}} screen={{"url":"secure.helpscout.net/apps","sidebarActive":"My Apps","breadcrumb":"Your Profile / My Apps","bodyTitle":"My Apps","bodySubtitle":"OAuth2 applications you have created on this account.","elements":[{"kind":"toolbar","buttons":[{"label":"Create My App","primary":true,"mark":true}]},{"kind":"table","head":["App Name","App ID","Status","Created"],"rows":[[{"t":"Reporting export","sub":"Client Credentials"},"8f31****c0a4",{"pill":"Active","tone":"success"},"Mar 4, 2026"]]},{"kind":"note","text":"An empty list is normal. Most accounts have never created a My App."}]}} />
+
+</Step>
+
+<Step>
+
+### Create the app
+
+Click **Create My App**, name it **Awwtomation**, and put any URL into **Redirection URL**. Click **Create**.
+
+[Go to this page in Help Scout](https://secure.helpscout.net/apps/)
+
+<StepScreen console={{"name":"Help Scout","theme":"light","brand":"#1033DC","sidebarDark":false,"nav":[{"label":"Profile","icon":"User","section":"Your Profile"},{"label":"Preferences","icon":"SlidersHorizontal","section":"Your Profile"},{"label":"Authentication","icon":"Shield","section":"Your Profile"},{"label":"Notifications","icon":"Bell","section":"Your Profile"},{"label":"Auto Bcc","icon":"Mail","section":"Your Profile"},{"label":"My Apps","icon":"Puzzle","section":"Your Profile"}],"topbar":{"search":true,"searchPlaceholder":"Search conversations and customers","account":"Acme Supply","actions":["Inbox","Docs","Reports","Manage"]}}} screen={{"url":"secure.helpscout.net/apps/new","sidebarActive":"My Apps","breadcrumb":"Your Profile / My Apps / Create My App","bodyTitle":"Create My App","bodySubtitle":"Help Scout issues an App ID and App Secret once the app is created.","elements":[{"kind":"modal","title":"Create My App","fields":[{"label":"App Name","value":"Awwtomation","placeholder":"My integration","mono":false},{"label":"Redirection URL","value":"https://www.google.com","placeholder":"https://","mono":true}],"buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"The redirection URL is only used by the Authorization Code flow, which Awwtomation does not use."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the App ID and App Secret
+
+Open the new app and copy the **App ID** and the **App Secret**. These are the OAuth2 `client_id` and `client_secret`.
+
+[Go to this page in Help Scout](https://secure.helpscout.net/apps/)
+
+<StepScreen console={{"name":"Help Scout","theme":"light","brand":"#1033DC","sidebarDark":false,"nav":[{"label":"Profile","icon":"User","section":"Your Profile"},{"label":"Preferences","icon":"SlidersHorizontal","section":"Your Profile"},{"label":"Authentication","icon":"Shield","section":"Your Profile"},{"label":"Notifications","icon":"Bell","section":"Your Profile"},{"label":"Auto Bcc","icon":"Mail","section":"Your Profile"},{"label":"My Apps","icon":"Puzzle","section":"Your Profile"}],"topbar":{"search":true,"searchPlaceholder":"Search conversations and customers","account":"Acme Supply","actions":["Inbox","Docs","Reports","Manage"]}}} screen={{"url":"secure.helpscout.net/apps/awwtomation","sidebarActive":"My Apps","breadcrumb":"Your Profile / My Apps / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Client credentials for the Inbox API.","elements":[{"kind":"kv","title":"App credentials","rows":[["App ID","8f31a27d****c0a4"],["App Secret","hsSec_****9b12"],["Token endpoint","https://api.helpscout.net/v2/oauth2/token"],["Token lifetime","172800 seconds"]]},{"kind":"toolbar","buttons":[{"label":"Copy App Secret","primary":true,"mark":true},{"label":"Regenerate","primary":false},{"label":"Delete","primary":false}]},{"kind":"note","text":"Treat the App Secret like a password. It reaches every inbox on the account."}]}} />
+
+</Step>
+
+<Step>
+
+### Optional: copy a Docs API key
+
+Only needed for the knowledge-base tools. Open **Your Profile**, click **Authentication** in the left menu, select the **Docs API Keys** tab and copy a key.
+
+[Go to this page in Help Scout](https://secure.helpscout.net/users/)
+
+<StepScreen console={{"name":"Help Scout","theme":"light","brand":"#1033DC","sidebarDark":false,"nav":[{"label":"Profile","icon":"User","section":"Your Profile"},{"label":"Preferences","icon":"SlidersHorizontal","section":"Your Profile"},{"label":"Authentication","icon":"Shield","section":"Your Profile"},{"label":"Notifications","icon":"Bell","section":"Your Profile"},{"label":"Auto Bcc","icon":"Mail","section":"Your Profile"},{"label":"My Apps","icon":"Puzzle","section":"Your Profile"}],"topbar":{"search":true,"searchPlaceholder":"Search conversations and customers","account":"Acme Supply","actions":["Inbox","Docs","Reports","Manage"]}}} screen={{"url":"secure.helpscout.net/users/authentication","sidebarActive":"Authentication","breadcrumb":"Your Profile / Authentication","bodyTitle":"Authentication","bodySubtitle":"Two-factor authentication, API keys, authorized apps and active sessions.","tabs":{"items":["Security","Docs API Keys","Authorized Apps","Active Sessions"],"active":"Docs API Keys"},"elements":[{"kind":"table","head":["Key","Site","Status","Created"],"rows":[["d0c5****71ae",{"t":"Acme Help","sub":"docs.acme-supply.com"},{"pill":"Active","tone":"success"},"Mar 4, 2026"]]},{"kind":"toolbar","buttons":[{"label":"Create API Key","primary":true,"mark":true}]},{"kind":"note","text":"Leave the Awwtomation field blank if you do not use Help Scout Docs."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the values into Awwtomation
+
+Enter the **App ID**, the **App Secret** and, if you have one, the **Docs API Key** in Awwtomation's Help Scout form, then save.
+
+</Step>
+
+</Steps>
+
+## Add Help Scout to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Help Scout** to open **Connect Help Scout**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="help-scout" />
+
+**Check and connect.** As you paste, the form checks the credential with Help Scout and shows the account it reached, and whether the key can make changes or is read-only. **Connect Help Scout** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Help Scout while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Help Scout as Connected and a first tool call returns your inboxes. If you supplied a Docs key, the knowledge-base tools list your Docs collections too.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized on every call","cause":"App ID and App Secret do not match, the app was deleted, or the user who owns it is no longer active on the account.","fix":"Re-open Your Profile, My Apps, confirm the app still exists, and re-copy both values into Awwtomation."},{"problem":"invalid_client from the token endpoint","cause":"A space or newline was pasted with the App Secret.","fix":"Re-copy the secret with the copy button instead of selecting the text by hand."},{"problem":"403 on Inbox API endpoints","cause":"The account is on the free plan, which has no API access.","fix":"Move to Standard or above, or connect a different Help Scout account."},{"problem":"Reporting endpoints return 403 while everything else works","cause":"Reporting endpoints are excluded on the Standard plan.","fix":"Upgrade to Plus or Pro."},{"problem":"Docs tools fail while everything else works","cause":"Missing or wrong Docs API key. It is a different credential from the App ID and App Secret.","fix":"Copy a key from Your Profile, Authentication, Docs API Keys and paste it into the optional field."},{"problem":"429 Too Many Requests","cause":"The plan rate limit was reached. Write requests count as two calls.","fix":"Wait the number of seconds in X-RateLimit-Retry-After, or move to a higher Help Scout plan."}]} />
+
+## Related links
+
+- [Help Scout API documentation](https://developer.helpscout.com/mailbox-api/overview/authentication/)
+- [Help Scout credentials screen](https://secure.helpscout.net/apps/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

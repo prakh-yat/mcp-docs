@@ -1,0 +1,300 @@
+{
+  "slug": "jotform",
+  "credentialSummary": "A Jotform API key created on the Account API page, plus the data region your account is hosted in, us, eu or hipaa, both pasted into Awwtomation.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Jotform account on any plan, Starter and Free included",
+    "Set the key to Full Access if Awwtomation should create or edit forms, submissions and folders. Read Access limits it to reads",
+    "EU hosted accounts must enter region eu. HIPAA hosting requires an Enterprise HIPAA account and region hipaa"
+  ],
+  "console": {
+    "name": "Jotform",
+    "entryUrl": "https://www.jotform.com/myaccount/api",
+    "theme": "light",
+    "brand": "#FF6100",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search forms",
+      "account": "Acme Supply",
+      "actions": [
+        "Support",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Account",
+        "icon": "Users",
+        "section": "My Account"
+      },
+      {
+        "label": "Security",
+        "icon": "Shield",
+        "section": "My Account"
+      },
+      {
+        "label": "Data",
+        "icon": "Database",
+        "section": "My Account"
+      },
+      {
+        "label": "API",
+        "icon": "Code",
+        "section": "My Account"
+      },
+      {
+        "label": "History",
+        "icon": "FileText",
+        "section": "My Account"
+      },
+      {
+        "label": "Billing",
+        "icon": "CreditCard",
+        "section": "My Account"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API section of My Account",
+      "body": "Sign in and go to **jotform.com/myaccount/api**, or click your avatar, then **Settings**, then **API**. Click **Create New Key** on the right of the page.",
+      "url": "https://www.jotform.com/myaccount/api",
+      "screen": {
+        "url": "www.jotform.com/myaccount/api",
+        "sidebarActive": "API",
+        "breadcrumb": "My Account / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Keys that let other apps read and write this account's forms and submissions.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create New Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Label",
+              "API Key",
+              "Permissions",
+              "IP Restriction",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Zapier",
+                  "sub": "Created Nov 12, 2025"
+                },
+                "8f21****b74c",
+                "Read Access",
+                "Any",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Daily call caps run from 1,000 on Starter to unlimited on Enterprise."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Label the key and set it to Full Access",
+      "body": "Select the new key and give it a label such as `Awwtomation`. Open the dropdown in the **Permissions** column and choose **Full Access**.",
+      "url": "https://www.jotform.com/myaccount/api",
+      "screen": {
+        "url": "www.jotform.com/myaccount/api",
+        "sidebarActive": "API",
+        "breadcrumb": "My Account / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Keys that let other apps read and write this account's forms and submissions.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Read Access is view only. Awwtomation's write tools will return 403."
+          },
+          {
+            "kind": "panel",
+            "title": "New API Key",
+            "fields": [
+              {
+                "label": "Label",
+                "value": "Awwtomation",
+                "placeholder": "Name this key",
+                "mono": false
+              },
+              {
+                "label": "IP Restriction",
+                "value": "",
+                "placeholder": "Any",
+                "mono": true
+              }
+            ],
+            "checks": [
+              {
+                "label": "Read Access",
+                "checked": false,
+                "hint": "View forms and submissions only"
+              },
+              {
+                "label": "Full Access",
+                "checked": true,
+                "hint": "Add, edit and delete"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Save",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Leave IP Restriction empty unless you know Awwtomation's egress addresses."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the API key",
+      "body": "Copy the value from the **API Key** column for the `Awwtomation` row.",
+      "url": "https://www.jotform.com/myaccount/api",
+      "screen": {
+        "url": "www.jotform.com/myaccount/api",
+        "sidebarActive": "API",
+        "breadcrumb": "My Account / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Keys that let other apps read and write this account's forms and submissions.",
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "Label",
+              "API Key",
+              "Permissions",
+              "IP Restriction",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Awwtomation",
+                  "sub": "Created today"
+                },
+                "4d0a****e17b",
+                "Full Access",
+                "Any",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "Zapier",
+                  "sub": "Created Nov 12, 2025"
+                },
+                "8f21****b74c",
+                "Read Access",
+                "Any",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Jotform keeps the key visible on this page, so you can come back for it."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Work out your data region",
+      "body": "Check the host you sign in on. **www.jotform.com** is region `us`, **eu.jotform.com** is `eu`, and **hipaa.jotform.com** is `hipaa`.",
+      "url": null
+    },
+    {
+      "title": "Paste both values into Awwtomation",
+      "body": "In Awwtomation, open the Jotform connector, paste the key into **API key**, then type `us`, `eu` or `hipaa` into **Data region**. Leave **Data region** blank to default to `us`.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Read Access",
+      "why": "View only. Enough for listing forms, questions, submissions and reports, but Awwtomation cannot create submissions, edit form properties or delete anything."
+    },
+    {
+      "scope": "Full Access",
+      "why": "Needed for the write tools, meaning creating and updating forms, adding or deleting submissions, and managing folders and reports."
+    },
+    {
+      "scope": "IP Restriction",
+      "why": "Optional per key allow list. Leave it unset for Awwtomation, whose calls come from its own servers rather than your machine."
+    }
+  ],
+  "verify": "Awwtomation marks the Jotform connector Connected and a test call lists the forms on your account under the correct regional host.",
+  "troubleshooting": [
+    {
+      "problem": "401 or \"Invalid API Key\"",
+      "cause": "The key is correct but you are hitting the wrong regional host. An EU key sent to api.jotform.com will not authenticate.",
+      "fix": "Set the Data region field to eu, or hipaa, to match where the account is hosted, then reconnect."
+    },
+    {
+      "problem": "403 on any create or update",
+      "cause": "The key's Permissions column is still Read Access.",
+      "fix": "Go back to jotform.com/myaccount/api, open the Permissions dropdown for that key and switch it to Full Access."
+    },
+    {
+      "problem": "Requests start failing partway through the day",
+      "cause": "You hit the plan's daily API call cap, 1,000 calls on Starter and 10,000 on Bronze.",
+      "fix": "Wait for the counter to reset at midnight EST, or move to a higher plan."
+    },
+    {
+      "problem": "Forms are missing from the results",
+      "cause": "The key belongs to a personal account rather than the team or Enterprise account that owns the forms.",
+      "fix": "Create the key while signed in as the account that owns the forms, or ask the owner to issue one."
+    },
+    {
+      "problem": "Calls fail from Awwtomation but work from your own machine",
+      "cause": "The key has an IP Restriction set to your address.",
+      "fix": "Clear the IP Restriction column for that key."
+    }
+  ],
+  "apiBaseUrl": "https://api.jotform.com",
+  "rateLimits": "Daily call caps by plan: 1,000 on Starter and Free, 10,000 on Bronze, 50,000 on Silver, 100,000 on Gold, unlimited on Enterprise. The counter resets at midnight EST.",
+  "sources": [
+    "https://api.jotform.com/docs/",
+    "https://www.jotform.com/help/253-how-to-create-a-jotform-api-key/",
+    "https://www.jotform.com/myaccount/api",
+    "https://www.jotform.com/"
+  ]
+}

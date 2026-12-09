@@ -1,0 +1,135 @@
+---
+title: "Gmail"
+description: "Connect Gmail to search and read email, send replies and forwards, draft messages, manage labels and filters, and keep the inbox triaged."
+slug: "gmail"
+authKind: "oauth"
+category: "Productivity & Docs"
+providerDocsUrl: "https://developers.google.com/workspace/gmail/api/guides"
+tagline: "Connect Gmail to search and read email, send replies and forwards, draft messages, manage labels and filters, and keep the inbox triaged."
+---
+You end up pasting a Google OAuth Client ID and Client Secret from a Web application client you register in the Google Cloud console, with the three Gmail scopes added on its Data access page.
+
+<FactRow items={[{"label":"Setup time","value":"12 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://gmail.googleapis.com/gmail/v1"},{"label":"Rate limits","value":"Gmail API allows 1,200,000 quota units per minute per project and 6,000 quota units per minute per user per project, against a threshold of 80,000,000 quota units per day per project. Methods cost different amounts, with messages.list at 5 units and messages.send at 100."}]} />
+
+## What you need
+
+- A Google account, plus a Google Cloud project you own (free, no billing card needed)
+- Owner or Editor role on that Cloud project. Viewer cannot create OAuth clients
+- The Awwtomation callback URL from the Gmail connect form. Copy it before you start
+- Willingness to publish the app. An External app left in Testing gets a refresh token Google expires after 7 days, and all three Gmail scopes here are restricted
+- Personal Gmail accounts can only use the External audience. Internal requires a Google Workspace organisation
+
+## Get your Gmail credentials
+
+<Steps>
+
+<Step>
+
+### Create a Cloud project and enable the Gmail API
+
+Pick or create a project in the Cloud console, then go to **APIs & Services → Library** and search for **Gmail API**. Open its card and click **Enable**.
+
+[Go to this page in Gmail](https://console.cloud.google.com/flows/enableapi?apiid=gmail.googleapis.com)
+
+</Step>
+
+<Step>
+
+### Fill in the consent screen under Google Auth Platform
+
+Open **Google Auth Platform → Branding** and enter **App name**, **User support email** and a developer contact address, then click **Save**. Choose **External** as the user type unless everyone using this connector sits inside your Workspace organisation.
+
+[Go to this page in Gmail](https://console.cloud.google.com/auth/branding)
+
+</Step>
+
+<Step>
+
+### Add the three Gmail scopes on Data access
+
+Go to **Data access** and click **Add or remove scopes**. Paste `https://mail.google.com/`, `https://www.googleapis.com/auth/gmail.settings.basic` and `https://www.googleapis.com/auth/gmail.settings.sharing` into the **Manually add scopes** box, click **Add to table**, then **Update** and **Save**.
+
+[Go to this page in Gmail](https://console.cloud.google.com/auth/scopes)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Key","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"},{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Lock","section":"APIs & Services"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"awwtomation-mail-3907","actions":["Gemini","Cloud Shell","Notifications","Help","Account"]}}} screen={{"url":"console.cloud.google.com/auth/scopes","sidebarActive":"Data access","breadcrumb":"Google Auth Platform / Data access","bodyTitle":"Data access","bodySubtitle":"Scopes define the permissions your app requests from users.","tabs":{"items":["Your non-sensitive scopes","Your sensitive scopes","Your restricted scopes"],"active":"Your restricted scopes"},"elements":[{"kind":"banner","tone":"warn","text":"Restricted scopes require verification before the app can serve unlimited users."},{"kind":"toolbar","buttons":[{"label":"Add or remove scopes","primary":true,"mark":true},{"label":"Save","primary":false}]},{"kind":"table","head":["API","Scope","User-facing description","Type"],"rows":[["Gmail API","https://mail.google.com/","Read, compose, send, and permanently delete all your email from Gmail",{"pill":"Restricted","tone":"danger"}],["Gmail API",".../auth/gmail.settings.basic","See, edit, create, or change your email settings and filters in Gmail",{"pill":"Restricted","tone":"danger"}],["Gmail API",".../auth/gmail.settings.sharing","Manage your sensitive mail settings, including who can manage your mail",{"pill":"Restricted","tone":"danger"}]]},{"kind":"note","text":"All three must appear under Your restricted scopes before you save."}]}} />
+
+</Step>
+
+<Step>
+
+### Publish the app on the Audience page
+
+Open **Audience** and check **Publishing status**. If it reads **Testing**, click **Publish app** and confirm.
+
+[Go to this page in Gmail](https://console.cloud.google.com/auth/audience)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Key","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"},{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Lock","section":"APIs & Services"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"awwtomation-mail-3907","actions":["Gemini","Cloud Shell","Notifications","Help","Account"]}}} screen={{"url":"console.cloud.google.com/auth/audience","sidebarActive":"Audience","breadcrumb":"Google Auth Platform / Audience","bodyTitle":"Audience","bodySubtitle":"Choose who can authorize your app to access their Google Account data.","elements":[{"kind":"banner","tone":"warn","text":"Authorizations by a test user expire seven days from the time of consent."},{"kind":"kv","title":"User type","rows":[["User type","External"],["Publishing status","Testing"]]},{"kind":"panel","title":"Publishing status","fields":[{"label":"Status","value":"Testing","placeholder":null,"mono":false},{"label":"OAuth user cap","value":"1 / 100 test users","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Publish app","primary":true,"mark":true}]},{"kind":"note","text":"Publishing needs no Google review. It adds a one-time unverified-app screen at consent."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a Web application OAuth client
+
+Click **Clients → Create client** and set **Application type** to **Web application**. Under **Authorized redirect URIs** click **Add URI**, paste the callback URL from Awwtomation's Gmail connect form exactly as shown, then click **Create**.
+
+[Go to this page in Gmail](https://console.cloud.google.com/auth/clients/create)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Key","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"},{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Lock","section":"APIs & Services"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"awwtomation-mail-3907","actions":["Gemini","Cloud Shell","Notifications","Help","Account"]}}} screen={{"url":"console.cloud.google.com/auth/clients/create","sidebarActive":"Clients","breadcrumb":"Google Auth Platform / Clients / Create OAuth client","bodyTitle":"Create OAuth client ID","bodySubtitle":"A client ID identifies your app to Google's OAuth servers.","elements":[{"kind":"panel","title":"Client details","fields":[{"label":"Application type","value":"Web application","placeholder":null,"mono":false},{"label":"Name","value":"Awwtomation Gmail","placeholder":"Web client 1","mono":false}],"checks":[],"buttons":[]},{"kind":"panel","title":"Authorized redirect URIs","fields":[{"label":"URIs 1","value":"paste the callback URL from the Awwtomation connect form","placeholder":"https://","mono":true}],"checks":[],"buttons":[{"label":"Add URI","primary":false},{"label":"Create","primary":true,"mark":true}]},{"kind":"note","text":"Leave Authorized JavaScript origins empty. The code exchange happens server-side."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the client ID and secret into Awwtomation
+
+Copy **Client ID** and **Client secret** from the **OAuth client created** dialog into Awwtomation's **OAuth Client ID** and **OAuth Client Secret** fields. If the dialog is already gone, open the client and click **Add secret**.
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Key","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"},{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Lock","section":"APIs & Services"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"awwtomation-mail-3907","actions":["Gemini","Cloud Shell","Notifications","Help","Account"]}}} screen={{"url":"console.cloud.google.com/auth/clients","sidebarActive":"Clients","breadcrumb":"Google Auth Platform / Clients","bodyTitle":"Clients","elements":[{"kind":"modal","title":"OAuth client created","fields":[{"label":"Client ID","value":"5590****-b3e8.apps.googleusercontent.com","mono":true},{"label":"Client secret","value":"GOCSPX-****2d47","mono":true}],"buttons":[{"label":"Download JSON","primary":false},{"label":"OK","primary":true,"mark":true}]},{"kind":"note","text":"Google hashes the secret. After this dialog only the last four characters are shown."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Gmail to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Gmail** to open **Connect Gmail**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="gmail" />
+
+<CallbackUrl slug="gmail" />
+
+**Connect.** Click **Authorize with Google**, sign in to Gmail and approve the request. Gmail signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Gmail while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Gmail shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="gmail" notes={[{"scope":"https://mail.google.com/","why":"Full mailbox access for reading threads, sending, replying, forwarding and managing drafts and labels. Google classes it as restricted, which is what triggers the unverified-app warning."},{"scope":"https://www.googleapis.com/auth/gmail.settings.basic","why":"Needed for the filter, label and vacation-settings tools. Also a restricted scope, despite only touching settings."},{"scope":"https://www.googleapis.com/auth/gmail.settings.sharing","why":"Needed for send-as aliases and forwarding addresses. It is restricted, so it must be listed on Data access before consent will offer it."}]} />
+
+## Check the connection
+
+In Awwtomation, click Connect, choose the Google account, pass the "Google hasn't verified this app" screen via Advanced → Go to (app), and tick all requested Gmail permissions. The connector shows Connected and a message-search tool returns real threads from the inbox.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Error 400: redirect_uri_mismatch","cause":"The Authorized redirect URI does not byte-for-byte match the callback URL Awwtomation uses.","fix":"Re-copy the callback URL from the Awwtomation connect form into Clients → your client → Authorized redirect URIs and save. Allow a couple of minutes to propagate."},{"problem":"invalid_grant after about a week","cause":"The app is still in Testing, so Google expires the refresh token seven days after consent.","fix":"Go to Google Auth Platform → Audience → Publish app, then reconnect in Awwtomation."},{"problem":"The consent screen never asks for the settings permissions","cause":"gmail.settings.basic and gmail.settings.sharing were not added on the Data access page.","fix":"Add both scopes under Data access → Add or remove scopes → Manually add scopes, click Update and Save, then disconnect and reconnect so consent is re-requested."},{"problem":"Scopes do not appear in the picker on Data access","cause":"Only scopes belonging to enabled APIs are listed, and the Gmail API is off on this project.","fix":"Enable Gmail API under APIs & Services → Library, then reopen Data access."},{"problem":"429 or 403 rateLimitExceeded during a large sync","cause":"The ceiling of 6,000 quota units per minute per user per project was hit. A single messages.send costs 100 units, so bulk work burns through it quickly.","fix":"Let the connector back off and retry. Spread bulk operations out rather than requesting a full mailbox scan at once."}]} />
+
+## Related links
+
+- [Gmail API documentation](https://developers.google.com/workspace/gmail/api/guides)
+- [Gmail credentials screen](https://console.cloud.google.com/auth/clients)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,133 @@
+---
+title: "Sage"
+description: "Connect Sage to raise invoices and quotes, enter bills, record payments, manage contacts, products and journals, and see who owes what."
+slug: "sage"
+authKind: "oauth"
+category: "Finance & Billing"
+providerDocsUrl: "https://developer.sage.com/accounting/docs/v1.0.0/guides/learning/getting-started/client_app_registration"
+tagline: "Connect Sage to raise invoices and quotes, enter bills, record payments, manage contacts, products and journals, and see who owes what."
+---
+If Awwtomation shows Sign in with Sage with no fields, click it and sign in with your Sage Accounting login. If it asks for a Client ID and Client Secret, create a free app in Sage's developer portal with Awwtomation's callback URL, enter its details, then sign in the same way. This is Sage Accounting only: Sage 50, Sage 200 and Sage Intacct are separate products and are not covered.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.accounting.sage.com/v3.1"},{"label":"Rate limits","value":"1,296,000 requests a day and 150 at once, counted per app. Going over answers 429, which Sage says can last up to 24 hours when an app is well over its limit."}]} />
+
+## What you need
+
+- A Sage Accounting login with an active trial or subscription on the business you want to connect. Sage's documents list its API mainly for the UK, Ireland and Canada.
+- To use your own app: a free Sage developer account at developerselfservice.sageone.com, and Awwtomation's callback URL from the connect form: https://app.awwtomation.com/api/providers/sage/callback
+- Your developer login and your Sage Accounting login are separate. The developer login makes the app. The Sage Accounting login approves access, and it is the one that can open a business.
+
+## Get your Sage credentials
+
+<Steps>
+
+<Step>
+
+### Check whether you need an app at all
+
+Open Sage in Awwtomation. If you see **Sign in with Sage** and no fields, click it, skip to the last two steps, and sign in with your Sage Accounting login. If the form asks for a **Client ID** and **Client Secret**, carry on.
+
+</Step>
+
+<Step>
+
+### Sign in to Sage's developer portal
+
+Go to **developerselfservice.sageone.com** and sign in, or sign up with GitHub or an email address. It is free. If you use an email address, Sage sends a link to confirm it.
+
+[Go to this page in Sage](https://developerselfservice.sageone.com)
+
+</Step>
+
+<Step>
+
+### Create an app with Awwtomation's callback URL
+
+Click **Create App**. Enter a name such as `Awwtomation` under **App Name** and your address under **Email Address**. Under **Callback URLs** paste `https://app.awwtomation.com/api/providers/sage/callback` exactly: Sage treats capital letters as different. **Homepage URL** is optional. Click **Save**.
+
+[Go to this page in Sage](https://developerselfservice.sageone.com)
+
+<StepScreen console={{"name":"Sage developer portal","theme":"light","brand":"#00D639","sidebarDark":false,"nav":[{"label":"Apps","icon":"LayoutGrid","section":"Developer account"}],"topbar":{"search":false,"account":"Northwind Studio","actions":[]}}} screen={{"url":"developerselfservice.sageone.com","sidebarActive":"Apps","breadcrumb":"Apps","bodyTitle":"Create App","elements":[{"kind":"modal","title":"Create App","fields":[{"label":"App Name","value":"Awwtomation"},{"label":"Email Address","value":"team@northwind.example"},{"label":"Homepage URL","value":""},{"label":"Callback URLs","value":"https://app.awwtomation.com/api/providers/sage/callback","mono":true}],"buttons":[{"label":"Save","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Client Secret
+
+Click the app's name to open it. Click **Show** next to **Client ID** and **Client Secret**, and copy both.
+
+[Go to this page in Sage](https://developerselfservice.sageone.com)
+
+<StepScreen console={{"name":"Sage developer portal","theme":"light","brand":"#00D639","sidebarDark":false,"nav":[{"label":"Apps","icon":"LayoutGrid","section":"Developer account"}],"topbar":{"search":false,"account":"Northwind Studio","actions":[]}}} screen={{"url":"developerselfservice.sageone.com","sidebarActive":"Apps","breadcrumb":"Apps / Awwtomation","bodyTitle":"Awwtomation","elements":[{"kind":"kv","title":"App Details","rows":[["Client ID","4b6xxxxxxx710"],["Client Secret","iNuxxxxxxxxxxtm9"]]},{"kind":"note","text":"Click Show to reveal each value, or the clipboard icon to copy it."}]}} />
+
+</Step>
+
+<Step>
+
+### Sign in with your Sage Accounting login
+
+Enter the **Client ID** and **Client Secret** in Awwtomation and click **Sign in with Sage**. On Sage's page choose your business's country, sign in with the login you use for Sage Accounting, not your developer login, and allow access.
+
+</Step>
+
+<Step>
+
+### Choose your businesses
+
+Awwtomation lists every business that login can open. Tick the ones to connect and choose a workspace for each. Each becomes its own connection, so you can have an AI client work in one business without touching the others.
+
+</Step>
+
+</Steps>
+
+## Add Sage to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Sage through its own Sage app. When the form says **One click, no setup**, click **Connect Sage**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Sage** to open **Connect Sage**.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="sage" />
+
+<CallbackUrl slug="sage" />
+
+**Accounts.** The form has no workspace step: you choose the businesses to connect, and the workspace each one goes in, after you sign in.
+
+**Connect.** Click **Sign in with Sage**, sign in to Sage and approve the request. Sage signs in with OAuth, so an Owner or Admin has to connect it.
+
+### Choose the businesses to connect
+
+After you sign in, Awwtomation lists the businesses this login can reach under **Select businesses to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each business becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Sage; the switch then shows **Grant write access at Sage**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Sage while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Sage shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="sage" notes={[{"scope":"full_access","why":"Also creates, changes and deletes records, always within the roles that user has in Sage. Asked for when write actions are allowed, and by your own app. Sage takes one of the two."}]} />
+
+## Check the connection
+
+Awwtomation shows Sage as Connected under your business's name, and sage_business_overview returns the business with its ledger accounts, tax rates and bank accounts.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Sage shows an error page instead of asking for access","cause":"Awwtomation's callback URL is not on your app, or differs by a character. Sage treats capital letters as different.","fix":"On your app's page set **Callback URLs** to include `https://app.awwtomation.com/api/providers/sage/callback` and connect again."},{"problem":"\"This Sage sign-in has no Sage Accounting business\", or an error saying the email is already in use","cause":"You signed in with your Sage developer login, which is not linked to a business, or chose a country that does not match your business.","fix":"Connect again with the login you use for Sage Accounting. If Sage does not offer the country page, visit `https://www.sageone.com/?clear` to clear Sage's country choice, then try again."},{"problem":"\"Sage did not accept the app's Client ID and Client Secret\"","cause":"A value was mistyped or copied partly.","fix":"Click **Show** on your app's page, copy both values again, and connect again."},{"problem":"\"Sage's sign-in code expired or was already used\"","cause":"Sage's code lasts 60 seconds and works once.","fix":"Connect again from the start."},{"problem":"\"This business has no active Sage subscription\"","cause":"The business's trial ended or its subscription was cancelled.","fix":"Reactivate it in Sage Accounting, or choose another business, then connect again."},{"problem":"\"Sage no longer accepts this sign-in\"","cause":"Sage ends a sign-in after 31 days without use, or when access is removed in Sage. A new sign-in to the same app by the same user can also replace the old one.","fix":"Connect Sage again. Your connections from one sign-in renew together."},{"problem":"A tool answers that the Sage user does not have the role","cause":"Calls run as the Sage user who connected, with that user's roles. A restricted user cannot delete, and a read-only user cannot write.","fix":"A business owner can change the role in Sage under Settings, Manage Users. Or connect as a user who has it."},{"problem":"A tool answers that Sage does not offer it on your plan","cause":"Some of Sage's API is not on every plan. Creating purchase invoices, products, services and quotes is not on Sage Accounting Start, and stock needs Plus.","fix":"Do it another way, or move to a plan that includes it. sage_describe_tool lists the plans for each tool."},{"problem":"My Sage 50, Sage 200 or Sage Intacct data does not appear","cause":"Those are separate products with their own APIs. This connector is for Sage Accounting.","fix":"Use this connector with a Sage Accounting business only."}]} />
+
+## Related links
+
+- [Sage API documentation](https://developer.sage.com/accounting/docs/v1.0.0/guides/learning/getting-started/client_app_registration)
+- [Sage credentials screen](https://developerselfservice.sageone.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

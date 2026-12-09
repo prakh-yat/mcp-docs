@@ -1,0 +1,68 @@
+---
+title: Connectors that need approval
+seoTitle: Connectors that need vendor approval
+description: See which Awwtomation connectors need vendor approval or a paid vendor plan before they work, the usual wait and cost, and what still works while you wait.
+---
+
+Most connectors work as soon as you finish the form. Some do not, because the vendor must first approve your developer account or app, or the API sits behind a paid plan on the vendor's side. The table below lists every one of them with the usual wait and cost, so you can start the paperwork early.
+
+<ApprovalTable />
+
+## How this shows up in the app
+
+In the **Marketplace**, these connectors carry a **Needs vendor approval** or **Needs paid plan** badge. When you open one, the form starts with a **Before you start** note that repeats the typical wait and cost. You can read the guide or press **Continue anyway**.
+
+A one-click connector never needs vendor approval from you. It signs in through Awwtomation's own app, so there is nothing for you to apply for. A paid plan is different: it is about your account with the vendor, so it applies however you connect.
+
+## The kinds of approval
+
+<Accordions>
+<Accordion title="Developer token approval">
+
+The vendor gives you a token straight away, but it only reaches test data until they approve production access. Google Ads works this way.
+
+</Accordion>
+<Accordion title="App review">
+
+Your app goes through a human review before it may ask for the permissions it needs. This is common on social and advertising platforms.
+
+</Accordion>
+<Accordion title="Developer account approval">
+
+You have to be accepted into the vendor's developer programme before any credential exists.
+
+</Accordion>
+<Accordion title="OAuth scope verification">
+
+The credential works, but sensitive scopes stay locked until your app passes the vendor's verification. Some restricted scopes also need a paid third-party security assessment.
+
+</Accordion>
+<Accordion title="Seller or marketplace approval">
+
+Access is tied to your selling account on the marketplace rather than to an app.
+
+</Accordion>
+<Accordion title="Partner application">
+
+You apply to the vendor's partner programme and wait for them to accept you before the API opens up.
+
+</Accordion>
+<Accordion title="Paid plan required">
+
+There is no review at all, but the vendor only offers the API on higher tiers of its own product.
+
+</Accordion>
+</Accordions>
+
+## What you can do while you wait
+
+Each gated connector's integration page has an approval card in the right-hand column. It spells out what is **Blocked until approved**, what **Works meanwhile**, such as test or sandbox data, and **Where to apply**.
+
+<Callout type="info">
+  Send the application before anything else, then do the rest of your setup while it sits in the vendor's queue. The approval is nearly always the slowest step.
+</Callout>
+
+## Related
+
+- [Connect your first integration](/docs/get-started/first-integration/) covers the three kinds of setup.
+- [Integrations directory](/docs/integrations/) has a page for every connector.

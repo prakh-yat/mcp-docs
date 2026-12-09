@@ -1,0 +1,554 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+
+@source "../node_modules/fumadocs-ui/dist/**/*.js";
+@source "../components/**/*.{ts,tsx}";
+@source "../content/**/*.mdx";
+
+/* ---------------------------------------------------------------------------
+   Awwtomation docs theme: "quiet ink".
+
+   The palette is the Awwtomation product's own (mcp-app DESIGN.md and the
+   awwtomation.com stylesheet), value for value: ink on paper, a fog grey for
+   recessed surfaces, and flat accents spent on meaning. Surfaces are told
+   apart by tone rather than outlines; a hairline only divides rows inside one
+   surface. Yellow is the highlight (selection, the active page, a hovered
+   link), purple marks links and data, magenta is the focus ring.
+
+   Light only: :root and .dark resolve to the same palette so a Fumadocs
+   internal reading a token inside a .dark subtree cannot paint a dark patch.
+   --------------------------------------------------------------------------- */
+
+@theme {
+  --color-ink: #0f0f0f;
+  --color-ink-2: #1b1b1f;
+  --color-paper: #ffffff;
+  --color-fog: #f5f5f4;
+  --color-mute: #5f5f5f;
+  --color-yellow: #fff200;
+  --color-magenta: #fb0df7;
+  --color-purple: #7b34ce;
+  --color-purple-ink: #6526b0;
+  --color-purple-soft: #f1e9fb;
+  --color-indigo: #3c42c4;
+  --color-blue: #2b60f8;
+  --color-blue-ink: #1f4fd6;
+  --color-green: #007257;
+  --color-green-soft: #e3f3ee;
+  --color-orange: #ff4c00;
+  --color-lavender: #d8bee3;
+  --color-sky: #96dae3;
+  --color-sky-soft: #e8f6f8;
+  --color-sage: #edf2ee;
+  --color-warn: #a4410c;
+  --color-warn-soft: #fff0e6;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+
+  /* Old component classes keep working, now in the brand's colours. */
+  --color-brand-violet: #6526b0;
+  --color-brand-violet-light: #d8bee3;
+  --color-brand-violet-deep: #4b1c86;
+  --color-brand-emerald: #007257;
+
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-archivo), "Arial Black", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-low: 0 1px 2px 0 rgb(15 15 15 / 0.05), 0 6px 16px -8px rgb(15 15 15 / 0.12);
+  --shadow-pop: 0 24px 48px -24px rgb(15 15 15 / 0.35), 0 4px 12px -6px rgb(15 15 15 / 0.12);
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root,
+.dark {
+  --color-fd-background: #ffffff;
+  --color-fd-foreground: #0f0f0f;
+  --color-fd-muted: #f5f5f4;
+  --color-fd-muted-foreground: #5f5f5f;
+  --color-fd-popover: #ffffff;
+  --color-fd-popover-foreground: #0f0f0f;
+  --color-fd-card: #ffffff;
+  --color-fd-card-foreground: #0f0f0f;
+  --color-fd-border: #ebebea;
+  --color-fd-primary: #0f0f0f;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #f5f5f4;
+  --color-fd-secondary-foreground: #0f0f0f;
+  --color-fd-accent: #f0f0ef;
+  --color-fd-accent-foreground: #0f0f0f;
+  --color-fd-ring: #fb0df7;
+}
+
+html {
+  color-scheme: light;
+  background-color: #ffffff;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-yellow);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-color: #d4d4d2 transparent;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Light-only site: the theme switcher has nothing to switch to. */
+button[aria-label="Toggle Theme"],
+[data-theme-toggle] {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Chrome: top bar, sidebar, table of contents.
+   --------------------------------------------------------------------------- */
+
+#nd-subnav,
+#nd-nav {
+  background-color: rgb(255 255 255 / 0.9);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid var(--color-fd-border);
+}
+
+/* Top-bar links read like awwtomation.com's menu: mono caps, a yellow chip on hover. */
+#nd-subnav a[href^="/docs"]:not(:has([data-brand])) {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  padding: 6px 8px;
+  transition: background-color 150ms var(--ease-standard), color 150ms var(--ease-standard);
+}
+
+#nd-subnav a[href^="/docs"]:not(:has([data-brand])):hover {
+  background-color: var(--color-yellow);
+  color: var(--color-ink);
+}
+
+#nd-subnav a[href^="/docs"][data-active="true"]:not(:has([data-brand])) {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+
+/* The search trigger is a recessed pill, not an outlined box. */
+#nd-subnav button[data-search],
+#nd-subnav button[data-search-full],
+#nd-sidebar button[data-search-full] {
+  background-color: rgb(15 15 15 / 0.05);
+  border-color: transparent;
+  border-radius: 999px;
+}
+
+/* The mobile TOC popover ships transparent; content scrolls visibly through it. */
+[class*="[grid-area:toc-popover]"] {
+  background-color: rgb(255 255 255 / 0.95);
+  backdrop-filter: blur(14px);
+}
+
+/* Navigation sits on fog; the page it leads to is paper. Tone, not a rule. */
+#nd-sidebar {
+  background-color: var(--color-fog);
+}
+
+#nd-sidebar a,
+#nd-sidebar button,
+#nd-sidebar p {
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+#nd-sidebar a {
+  padding-top: 0.32rem;
+  padding-bottom: 0.32rem;
+  border-radius: 8px;
+  color: rgb(15 15 15 / 0.74);
+  transition: background-color 150ms var(--ease-standard), color 150ms var(--ease-standard);
+}
+
+#nd-sidebar a:hover {
+  background-color: rgb(15 15 15 / 0.05);
+  color: var(--color-ink);
+}
+
+/* The page you are on: the brand's yellow, as the active item in awwtomation.com's menus. */
+#nd-sidebar a[data-active="true"] {
+  background-color: var(--color-yellow);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+/* Section headers ("Get Started", category groups) in the mono caps of the brand. */
+#nd-sidebar p:not(:has(a)),
+#nd-sidebar [data-separator] {
+  font-family: var(--font-mono);
+  font-size: 11px !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(15 15 15 / 0.55);
+}
+
+#nd-sidebar [data-radix-collection-item] > span,
+#nd-sidebar h3 {
+  font-size: 14.5px;
+}
+
+/* In `nav.mode: "top"` Fumadocs renders its own collapse trigger far right;
+   ours sits next to the logo (nav.children) and carries the marker. */
+#nd-subnav button[aria-label="Collapse Sidebar"]:not([data-sidebar-toggle]) {
+  display: none !important;
+}
+
+/* The right rail: wider than the default so notices fit beside the page, and
+   scrollable as one column when a notice and a long contents list share it. */
+@media (min-width: 1280px) {
+  #nd-notebook-layout:has(#nd-toc) {
+    --fd-toc-width: 312px !important;
+  }
+
+  #nd-toc {
+    width: var(--fd-toc-width);
+    padding-inline-end: 24px;
+    padding-top: 2.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  /* The contents list stops being its own scroller; the rail scrolls instead,
+     so a notice above it never squeezes the list to a few lines. */
+  #nd-toc > #toc-title + div {
+    flex: none;
+    min-height: auto;
+    overflow: visible;
+    mask-image: none;
+  }
+}
+
+#nd-toc #toc-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(15 15 15 / 0.55);
+}
+
+#nd-toc a {
+  font-size: 13.5px;
+}
+
+#nd-toc a[data-active="true"] {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------------
+   Layout width.
+
+   Fumadocs caps the layout at --fd-layout-width and centres it. 100% keeps the
+   sidebar flush left; past 1600px the layout is capped so the page, its rail
+   and the notices in it stay together instead of drifting apart.
+   --------------------------------------------------------------------------- */
+:root {
+  --fd-layout-width: 100%;
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --fd-layout-width: 1600px;
+  }
+
+  #nd-notebook-layout:has(#nd-toc) {
+    --fd-toc-width: 340px !important;
+  }
+
+  #nd-notebook-layout {
+    grid-template-columns:
+      0px
+      var(--fd-sidebar-col)
+      minmax(0, calc(var(--fd-layout-width) - var(--fd-sidebar-col) - var(--fd-toc-width)))
+      var(--fd-toc-width)
+      minmax(0, 1fr) !important;
+  }
+
+  #nd-subnav {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  #nd-sidebar {
+    box-shadow: 0 0 0 100vmax var(--color-fog);
+    clip-path: inset(0 0 0 -100vmax);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Page type.
+
+   Figtree for reading, Archivo for page and section titles (as on
+   awwtomation.com), Geist Mono for anything typed or pasted. Asymmetric heading
+   spacing binds a heading to the text it introduces.
+   --------------------------------------------------------------------------- */
+
+#nd-page {
+  font-size: 16px;
+}
+
+#nd-page h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+
+#nd-page .prose {
+  --tw-prose-body: #2a2a2d;
+  --tw-prose-headings: #0f0f0f;
+  --tw-prose-links: #0f0f0f;
+  --tw-prose-bold: #0f0f0f;
+  --tw-prose-counters: #5f5f5f;
+  --tw-prose-bullets: #9a9a98;
+  --tw-prose-code: #0f0f0f;
+  --tw-prose-th-borders: #ebebea;
+  --tw-prose-td-borders: #f0f0ef;
+  line-height: 1.72;
+}
+
+#nd-page .prose h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  margin-top: 3.25rem;
+  margin-bottom: 0.85rem;
+  font-size: 1.6rem;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  scroll-margin-top: 6rem;
+}
+
+#nd-page .prose h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  scroll-margin-top: 6rem;
+}
+
+#nd-page .prose h2 + p,
+#nd-page .prose h3 + p {
+  margin-top: 0;
+}
+
+/* Links: ink text with a purple underline that thickens into a yellow chip. */
+#nd-page .prose a:not([data-card]):not(.not-prose a) {
+  color: var(--color-ink);
+  font-weight: 500;
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-purple);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  border-radius: 3px;
+  transition: background-color 150ms var(--ease-standard), text-decoration-color 150ms var(--ease-standard);
+}
+
+#nd-page .prose a:not([data-card]):not(.not-prose a):hover {
+  background-color: var(--color-yellow);
+  text-decoration-color: var(--color-ink);
+}
+
+/* Inline code: a recessed chip, no outline. */
+#nd-page .prose :not(pre) > code {
+  background-color: rgb(15 15 15 / 0.06);
+  border: 0;
+  border-radius: 6px;
+  padding: 0.12em 0.4em;
+  color: var(--color-ink);
+  font-size: 0.86em;
+  font-weight: 500;
+}
+
+/* Code blocks sit on fog with no frame. */
+#nd-page figure.shiki,
+#nd-page .prose figure[data-rehype-pretty-code-figure],
+#nd-page .prose pre {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#nd-page figure.shiki {
+  background-color: var(--color-fog) !important;
+  border-radius: 14px;
+}
+
+#nd-page figure.shiki > div:first-child:has(figcaption),
+#nd-page figure.shiki figcaption {
+  border-color: rgb(15 15 15 / 0.06);
+}
+
+/* Tables: a fog header, faint row rules, no outer box. */
+#nd-page .prose table {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+#nd-page .prose thead th {
+  background-color: var(--color-fog);
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--color-mute);
+}
+
+#nd-page .prose thead th:first-child {
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+#nd-page .prose thead th:last-child {
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+#nd-page .prose thead {
+  border-bottom: 0;
+}
+
+#nd-page table,
+#nd-page dl,
+#nd-page time {
+  font-variant-numeric: tabular-nums;
+}
+
+#nd-page .prose ul,
+#nd-page .prose ol {
+  padding-left: 1.2rem;
+}
+
+#nd-page .prose li::marker {
+  color: #9a9a98;
+}
+
+#nd-page .prose ol > li::marker {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--color-mute);
+}
+
+#nd-page .prose hr {
+  border-color: var(--color-fd-border);
+}
+
+/* Steps: an ink counter on a hairline rail. */
+#nd-page .fd-steps {
+  border-left-color: #e4e4e2;
+}
+
+#nd-page .fd-step::before {
+  background-color: var(--color-ink) !important;
+  color: #ffffff !important;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  border: 0 !important;
+}
+
+/* Fumadocs' own Card and Accordion: tone instead of outline. */
+#nd-page .prose [data-card] {
+  background-color: var(--color-fog);
+  border-color: transparent;
+  border-radius: 16px;
+  box-shadow: none;
+  transition: transform 180ms var(--ease-standard), box-shadow 180ms var(--ease-standard), background-color 180ms;
+}
+
+#nd-page .prose [data-card]:hover {
+  background-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-low);
+}
+
+#nd-page [data-accordions] {
+  border: 0;
+  background-color: var(--color-fog);
+  border-radius: 16px;
+}
+
+/* Deep-linking to a step: a short yellow flash says which one. */
+#nd-page :target {
+  animation: aww-target 1.6s ease-out 1;
+  border-radius: 6px;
+}
+
+@keyframes aww-target {
+  0%,
+  40% {
+    background-color: rgb(255 242 0 / 0.55);
+    box-shadow: 0 0 0 6px rgb(255 242 0 / 0.55);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+/* A shell prompt that never reaches the clipboard. */
+#nd-page pre[data-language="bash"] .line::before,
+#nd-page pre[data-language="sh"] .line::before,
+#nd-page pre[data-language="shell"] .line::before {
+  content: "$ ";
+  color: var(--color-fd-muted-foreground);
+  user-select: none;
+}
+
+/* Breadcrumb above the title, in the brand's mono caps. */
+#nd-page > nav:first-child,
+#nd-page [aria-label="Breadcrumb"] {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  #nd-page :target {
+    animation: none;
+  }
+}

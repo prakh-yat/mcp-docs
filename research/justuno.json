@@ -1,0 +1,143 @@
+{
+  "slug": "justuno",
+  "credentialSummary": "You paste one value into Awwtomation: a private API key you create in the Justuno portal. Every Justuno tool only reads analytics, so nothing on your site can change through this connection.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Justuno account you can sign in to",
+    "Permission to open Account Settings and create a private API key",
+    "Nothing to apply for and no app to register"
+  ],
+  "console": {
+    "name": "Justuno",
+    "entryUrl": "https://portal.justuno.com/app/account/apps",
+    "theme": "light",
+    "brand": "#00AA45",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Sam Lee",
+      "actions": ["Help"]
+    },
+    "nav": [
+      { "label": "Home", "icon": "Home" },
+      { "label": "Workflows", "icon": "Workflow" },
+      { "label": "Designs", "icon": "Palette" },
+      { "label": "Analytics", "icon": "BarChart3" },
+      { "label": "Account Settings", "icon": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Account Settings, then Apps",
+      "body": "Sign in to the Justuno portal and open **Account Settings**, then **Apps**. The direct link is `portal.justuno.com/app/account/apps`.",
+      "url": "https://portal.justuno.com/app/account/apps",
+      "screen": {
+        "url": "portal.justuno.com/app/account/apps",
+        "sidebarActive": "Account Settings",
+        "breadcrumb": "Account Settings / Apps",
+        "bodyTitle": "Apps",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "The API Key section is on this page, with your connected apps."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a private API key",
+      "body": "In the **API Key** section click **Create Private API Key**, then copy the key. Justuno says this key has access to all of the data in your account, so treat it like a password and do not share it anywhere else.",
+      "url": "https://portal.justuno.com/app/account/apps",
+      "screen": {
+        "url": "portal.justuno.com/app/account/apps",
+        "sidebarActive": "Account Settings",
+        "breadcrumb": "Account Settings / Apps",
+        "bodyTitle": "Apps",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API Key",
+            "fields": [
+              {
+                "label": "Private API key",
+                "value": "****************",
+                "hint": "Copy this"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create Private API Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Connect in Awwtomation",
+      "body": "Paste the key into Awwtomation's Justuno form and click **Connect**. Awwtomation checks it with Justuno by reading your analytics once.",
+      "url": "https://hub.justuno.com/article/1060-accessing-analytics-via-api"
+    },
+    {
+      "title": "Check it is connected",
+      "body": "The Justuno card in Awwtomation reads **Connected**. Justuno has no call that returns your account's name, so the connection is labelled Justuno. Every tool only reads, so there are no write actions to allow.",
+      "url": null,
+      "screen": {
+        "url": "app.awwtomation.com",
+        "sidebarActive": null,
+        "breadcrumb": "Connectors / Justuno",
+        "bodyTitle": "Justuno",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Connection",
+            "rows": [
+              ["Status", "Connected"],
+              ["Account", "Justuno"],
+              ["Access", "Read only"]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Private API key",
+      "why": "Justuno has one kind of private key, with no scopes to choose, and says it has access to all the data in your account. Awwtomation only uses it to read analytics."
+    }
+  ],
+  "verify": "Awwtomation shows the Justuno connector as Connected after one read of your analytics.",
+  "troubleshooting": [
+    {
+      "problem": "Justuno did not accept this key",
+      "cause": "The key was copied only in part, it was revoked, or the placeholder from an API request example was pasted.",
+      "fix": "Open Account Settings, then Apps, in the Justuno portal, copy the private API key in full or create a new one, then connect again."
+    },
+    {
+      "problem": "Justuno knows this key but refused analytics",
+      "cause": "The team member who made the key may not be able to see Analytics, or a report may not be on your plan. Justuno's help center limits custom dashboards to Flex and Enterprise plans.",
+      "fix": "Create the key as an admin. If one report is still refused, check your plan with Justuno."
+    },
+    {
+      "problem": "Daily numbers do not match the portal",
+      "cause": "Days are split by timezone, and the default here is UTC.",
+      "fix": "Ask your AI to use your store's timezone, such as America/New_York."
+    },
+    {
+      "problem": "A report comes back empty",
+      "cause": "No data in those dates, or a metric name is not spelt as Justuno spells it.",
+      "fix": "Check the dates. In the portal, hover over the card, click the code icon and read the values in its API request example."
+    }
+  ],
+  "apiBaseUrl": "https://api.justuno.com/v1",
+  "sources": [
+    "https://hub.justuno.com/article/1060-accessing-analytics-via-api",
+    "https://hub.justuno.com/article/509-analytics-dashboards-overview",
+    "https://portal.justuno.com/app/account/apps"
+  ]
+}

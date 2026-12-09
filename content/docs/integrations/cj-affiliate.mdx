@@ -1,0 +1,111 @@
+---
+title: "CJ Affiliate"
+description: "Connect CJ Affiliate to track commissions, find advertisers and publishers, get tracking links, search product feeds and send orders."
+slug: "cj-affiliate"
+authKind: "credentials"
+category: "Ads & Social"
+providerDocsUrl: "https://developers.cj.com/authentication/overview"
+tagline: "Connect CJ Affiliate to track commissions, find advertisers and publishers, get tracking links, search product feeds and send orders."
+---
+You paste two values into Awwtomation: a personal access token from the CJ Developer Portal, and your company id (CID) from CJ Account Manager. Awwtomation works out whether the company is a publisher or an advertiser.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://commissions.api.cj.com/query"},{"label":"Rate limits","value":"25 calls a minute on advertiser lookup, publisher lookup and link search. 200 calls in 5 minutes on commissions, each covering at most 31 days. 500 calls in 5 minutes on products."}]} />
+
+## What you need
+
+- A CJ login for the publisher or advertiser company you want to connect
+- Nothing to apply for: anyone with a CJ login can register a token
+- Only for advertisers sending orders: an enterprise id, which your CJ account manager can give you
+
+## Get your CJ Affiliate credentials
+
+<Steps>
+
+<Step>
+
+### Register a personal access token
+
+Go to the CJ Developer Portal and sign in with your CJ login. Open **Personal Access Tokens**. Type any name you will recognise into **Token Name**, such as Awwtomation, and select **Register**.
+
+[Go to this page in CJ Affiliate](https://developers.cj.com/account/personal-access-tokens)
+
+<StepScreen console={{"name":"CJ Developer Portal","theme":"light","brand":"#025450","sidebarDark":false,"nav":[{"label":"Personal Access Tokens","icon":"KeyRound"},{"label":"Authentication Overview","icon":"BookOpen"}],"topbar":{"search":false,"account":"Logged In","actions":[]}}} screen={{"url":"developers.cj.com/account/personal-access-tokens","sidebarActive":"Personal Access Tokens","breadcrumb":"My Personal Access Tokens","bodyTitle":"My Personal Access Tokens","elements":[{"kind":"panel","title":"Personal Access Tokens","fields":[{"label":"Token Name","value":"Awwtomation","hint":"Any name you will recognise"}],"buttons":[{"label":"Register","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+CJ shows the new token once. Copy all of it before you leave the page. It works like a password and reaches every CJ company your login belongs to, so keep it out of chats and shared files.
+
+[Go to this page in CJ Affiliate](https://developers.cj.com/authentication/overview)
+
+<StepScreen console={{"name":"CJ Developer Portal","theme":"light","brand":"#025450","sidebarDark":false,"nav":[{"label":"Personal Access Tokens","icon":"KeyRound"},{"label":"Authentication Overview","icon":"BookOpen"}],"topbar":{"search":false,"account":"Logged In","actions":[]}}} screen={{"url":"developers.cj.com/account/personal-access-tokens","sidebarActive":"Personal Access Tokens","breadcrumb":"My Personal Access Tokens","bodyTitle":"My Personal Access Tokens","elements":[{"kind":"banner","tone":"warn","text":"You will not see this token again. If you lose it, register a new one."},{"kind":"panel","title":"Your new token","fields":[{"label":"Awwtomation","value":"eyJhbGciOi****************************","hint":"Copy all of it"}],"buttons":[{"label":"Copy","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Find your company id
+
+Sign in to CJ Account Manager at members.cj.com. Select your company name at the top right. The number shown as **CID** is your company id. If you belong to several companies, switch to the one you want first: each Awwtomation connection is for one company.
+
+[Go to this page in CJ Affiliate](https://members.cj.com)
+
+</Step>
+
+<Step>
+
+### Paste both into Awwtomation
+
+In Awwtomation, paste the token into **Personal access token** and the number into **Company id (CID)**, then connect. Awwtomation checks them with CJ and works out whether the company is a publisher or an advertiser. The connection is then locked to that company.
+
+</Step>
+
+<Step>
+
+### Optional: add an enterprise id
+
+Only for advertisers who will send orders through the AI. CJ issues this number, so ask your CJ account manager for it. In Awwtomation, open **More options** and enter it into **Enterprise id**. Without it, the AI asks for the number with each order.
+
+[Go to this page in CJ Affiliate](https://developers.cj.com/docs/advertiser-api-tracking/api-overview)
+
+</Step>
+
+</Steps>
+
+## Add CJ Affiliate to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **CJ Affiliate** to open **Connect CJ Affiliate**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="cj-affiliate" />
+
+**Check and connect.** As you paste, the form checks the credential with CJ Affiliate and shows the account it reached, and whether the key can make changes or is read-only. **Connect CJ Affiliate** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in CJ Affiliate while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the CJ connection Verified with the company id, and records whether it is a publisher or an advertiser. A publisher connection also shows the name of its primary promotional property. Asking the AI for commission in the last 30 days returns totals by advertiser or publisher.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"CJ did not accept this token","cause":"","fix":"The token was removed or not copied whole. CJ shows a token only once, so register a new one on the Personal Access Tokens page and paste that."},{"problem":"This token cannot open CJ company","cause":"","fix":"Check the number shown as CID when you select your company name in CJ Account Manager, and that you registered the token while signed in as someone in that company."},{"problem":"We cannot tell whether the company is a publisher or an advertiser","cause":"","fix":"If your token and company id are right, open More options and enter publisher or advertiser into Account type."},{"problem":"Commission comes back empty","cause":"","fix":"CJ answers with no rows, not an error, when nothing matches. Check the date range, and remember that with no dates the commission list only covers the last 24 hours. Ask for the last 30 days instead."},{"problem":"Link code is blank","cause":"","fix":"CJ leaves link code blank for advertisers you have not joined. Apply to the advertiser's program in CJ first."},{"problem":"An order was accepted but never shows up","cause":"","fix":"CJ can take over an hour to process an order, and drops one it cannot match to a publisher. Check commissions later. If it is still missing, your CJ contact can look it up."},{"problem":"A call is refused for too many requests","cause":"","fix":"CJ allows 25 calls a minute on its lookup and link tools, 200 in 5 minutes on commissions, and 500 in 5 minutes on products. Wait a minute and try again."}]} />
+
+## Related links
+
+- [CJ Affiliate API documentation](https://developers.cj.com/authentication/overview)
+- [CJ Affiliate credentials screen](https://developers.cj.com/account/personal-access-tokens)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

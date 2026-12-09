@@ -1,0 +1,222 @@
+{
+  "slug": "apify",
+  "credentialSummary": "You end up with one Apify API token that starts with `apify_api_`. Paste it into Awwtomation's API token field.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "An Apify account. The free plan is enough to mint a token.",
+    "If your Actors belong to an Apify organisation, switch to that account in the Console first. Tokens are per account, so a personal token cannot see organisation Actors.",
+    "Owner access, or the Manage access tokens permission, on an organisation account."
+  ],
+  "console": {
+    "name": "Apify Console",
+    "entryUrl": "https://console.apify.com/settings/integrations",
+    "theme": "light",
+    "brand": "#246DFF",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search Actors, tasks and runs",
+      "account": "acme-supply",
+      "actions": ["Help", "Notifications", "Upgrade"]
+    },
+    "nav": [
+      {"label": "Apify Store", "icon": "Store"},
+      {"label": "Dashboard", "icon": "House"},
+      {"label": "Actors", "icon": "Boxes"},
+      {"label": "Runs", "icon": "Zap"},
+      {"label": "Saved tasks", "icon": "Layers"},
+      {"label": "Integrations", "icon": "Plug"},
+      {"label": "Schedules", "icon": "Calendar"},
+      {"label": "Development", "icon": "Code"},
+      {"label": "Proxy", "icon": "Globe"},
+      {"label": "Storage", "icon": "Database"},
+      {"label": "Billing", "icon": "CreditCard"},
+      {"label": "Settings", "icon": "Settings"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Settings, then API & Integrations",
+      "body": "Sign in at console.apify.com and click **Settings** at the foot of the left sidebar. Open the **API & Integrations** tab.",
+      "url": "https://console.apify.com/settings/integrations",
+      "screen": {
+        "url": "console.apify.com/settings/integrations",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API & Integrations",
+        "bodyTitle": "API & Integrations",
+        "bodySubtitle": "Manage the API tokens and third-party connections on this account.",
+        "tabs": {
+          "items": ["Account", "Login & Privacy", "API & Integrations", "Organizations", "Notifications", "Referrals"],
+          "active": "API & Integrations"
+        },
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {"label": "Create new token", "primary": true, "mark": true}
+            ]
+          },
+          {
+            "kind": "table",
+            "head": ["Name", "Token", "Permissions", "Created", "Expires"],
+            "rows": [
+              [
+                {"t": "Personal API token", "sub": "Default token"},
+                "apify_api_****7q3d",
+                {"pill": "Full access", "tone": "neutral"},
+                "Jan 9, 2026",
+                "Never"
+              ],
+              [
+                {"t": "CI runner", "sub": "Scoped to 2 Actors"},
+                "apify_api_****b18f",
+                {"pill": "Limited", "tone": "warn"},
+                "Mar 4, 2026",
+                "Sep 1, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The default Personal API token is already listed. Create a separate one for Awwtomation rather than reusing it."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a token for Awwtomation",
+      "body": "Click **Create new token** and name it `Awwtomation`. Leave **Limit token permissions** switched off and click **Save**.",
+      "url": "https://console.apify.com/settings/integrations",
+      "screen": {
+        "url": "console.apify.com/settings/integrations",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API & Integrations",
+        "bodyTitle": "API & Integrations",
+        "tabs": {
+          "items": ["Account", "Login & Privacy", "API & Integrations", "Organizations", "Notifications", "Referrals"],
+          "active": "API & Integrations"
+        },
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create new token",
+            "fields": [
+              {"label": "Token name", "value": "Awwtomation", "placeholder": "e.g. My integration", "mono": false},
+              {"label": "Expiration", "value": "Never", "placeholder": null, "mono": false}
+            ],
+            "checks": [
+              {
+                "label": "Limit token permissions",
+                "checked": false,
+                "hint": "Switch on to pick individual Actors, tasks and storages"
+              }
+            ],
+            "buttons": [
+              {"label": "Save", "primary": true, "mark": true},
+              {"label": "Cancel", "primary": false}
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Turning on Limit token permissions reveals Actors, Tasks and Storages pickers plus an Allow this token to access default run storages toggle."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token value",
+      "body": "Click the copy icon next to the new token to copy the full `apify_api_…` string.",
+      "url": null,
+      "screen": {
+        "url": "console.apify.com/settings/integrations",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API & Integrations",
+        "bodyTitle": "Token created",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Awwtomation",
+            "rows": [
+              ["API token", "apify_api_****7q3d"],
+              ["Permissions", "Full access"],
+              ["Expires", "Never"]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {"label": "Copy", "primary": true, "mark": true},
+              {"label": "Done", "primary": false}
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "A full-access token can do everything your Apify user can do. Store it the way you would store a password."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, paste the value into **API token** and save.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Full access (Limit token permissions off)",
+      "why": "The token can run any Actor or task on the account and read or write every dataset, key-value store and request queue. This is what Awwtomation's Apify tools expect."
+    },
+    {
+      "scope": "Actors: Run",
+      "why": "The minimum for a scoped token. Required by the run-actor and run-task tools."
+    },
+    {
+      "scope": "Storage: Read on datasets, key-value stores and request queues",
+      "why": "Needed to pull results back after a run finishes. Add Write if Awwtomation should push items or set store records."
+    },
+    {
+      "scope": "Allow this token to access default run storages",
+      "why": "Switch this on inside a scoped token, otherwise a run starts but its output dataset stays unreadable."
+    }
+  ],
+  "verify": "Awwtomation's Apify connector shows Connected with your account username, and listing your Actors returns the same ones you see in the Console.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized on every call",
+      "cause": "The token was truncated on paste, or it was rotated or expired in the Console.",
+      "fix": "Open Settings, then API & Integrations, create a fresh token, and paste the whole apify_api_ string with no surrounding spaces."
+    },
+    {
+      "problem": "You cannot find the token value again",
+      "cause": "Apify shows the complete value at creation and masks it in the list afterwards.",
+      "fix": "Delete the token and create a replacement rather than guessing at a partial value."
+    },
+    {
+      "problem": "403 Forbidden on one Actor or dataset",
+      "cause": "Limit token permissions is on and the scope does not cover that resource.",
+      "fix": "Edit the token to include the Actor and its default dataset, or replace it with a full-access token."
+    },
+    {
+      "problem": "The connector works but sees none of your team's Actors",
+      "cause": "The token belongs to your personal account rather than the organisation.",
+      "fix": "Switch to the organisation in the Console account switcher, then mint the token from that account's API & Integrations tab."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "More than 60 requests per second against a single resource, or many parallel runs.",
+      "fix": "Retry with exponential backoff. The limit applies per resource, not per token."
+    }
+  ],
+  "apiBaseUrl": "https://api.apify.com/v2",
+  "rateLimits": "Most endpoints allow 60 requests per second per resource. Actor runs, dataset pushes and request-queue operations allow 400 per second, key-value store CRUD allows 200 per second, and the account-wide cap is 250,000 requests per minute.",
+  "sources": [
+    "https://docs.apify.com/platform/integrations/api",
+    "https://docs.apify.com/platform/console/settings",
+    "https://docs.apify.com/platform/console",
+    "https://docs.apify.com/api/v2",
+    "https://blog.apify.com/scoped-api-tokens/",
+    "https://apify.com/resources/brand"
+  ]
+}

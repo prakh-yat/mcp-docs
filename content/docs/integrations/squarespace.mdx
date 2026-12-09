@@ -1,0 +1,107 @@
+---
+title: "Squarespace"
+description: "Connect Squarespace to manage orders, products and variants, inventory, transactions, and profiles for your site. MCP setup guide for Claude and ChatGPT."
+slug: "squarespace"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developers.squarespace.com/commerce-apis/authentication-and-permissions"
+tagline: "Connect Squarespace to manage orders, products and variants, inventory, transactions, and profiles for your site."
+---
+You end up with one Squarespace Developer API Key, generated under Settings → Advanced → Developer API Keys, pasted into Awwtomation's API Key field.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.squarespace.com/1.0/commerce"},{"label":"Rate limits","value":"300 requests per minute per key, about five per second, returning 429 with a one-minute cooldown. Create Order is further limited to 100 requests per hour per site when using an API key."}]} />
+
+## What you need
+
+- A site on the Commerce Advanced plan, which the Commerce APIs require for Orders, Inventory and Transactions permissions
+- Owner or Administrator permissions on the site, since keys are generated inside the site rather than the account dashboard
+- Commerce enabled on the site if you want Orders, Products, Inventory or Transactions access
+
+## Get your Squarespace credentials
+
+<Steps>
+
+<Step>
+
+### Open the site you want to connect
+
+Sign in at **account.squarespace.com** and click into the site whose store data Awwtomation should read.
+
+[Go to this page in Squarespace](https://account.squarespace.com/websites)
+
+</Step>
+
+<Step>
+
+### Go to Settings, Advanced, Developer API Keys
+
+In the site's left panel click **Settings**, scroll down to **Advanced**, then click **Developer API Keys**.
+
+<StepScreen console={{"name":"Squarespace","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"Website","icon":"Globe"},{"label":"Products & Services","icon":"ShoppingBag"},{"label":"Content and Memberships","icon":"FileText"},{"label":"Scheduling","icon":"Calendar"},{"label":"Donations","icon":"Heart"},{"label":"Invoicing","icon":"Receipt"},{"label":"Email Campaigns","icon":"Mail"},{"label":"Contacts","icon":"Users"},{"label":"Analytics","icon":"ChartBar"},{"label":"Finance","icon":"CreditCard"},{"label":"Settings","icon":"Settings","section":"Manage"},{"label":"Help","icon":"CircleHelp","section":"Manage"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"acme-supply.squarespace.com/config/settings/developer-api-keys","sidebarActive":"Settings","breadcrumb":"Settings / Advanced / Developer API Keys","bodyTitle":"Developer API Keys","bodySubtitle":"Create keys for custom applications built on the Squarespace Commerce APIs.","elements":[{"kind":"banner","tone":"warn","text":"Orders, Inventory and Transactions permissions require the Commerce Advanced plan."},{"kind":"toolbar","buttons":[{"label":"GENERATE KEY","primary":true,"mark":true}]},{"kind":"table","head":["Key name","Permissions","Created"],"rows":[[{"t":"Warehouse sync","sub":"Created by ops@example.com"},"Orders (Read), Inventory (Read and Write)","Mar 4, 2026"]]},{"kind":"note","text":"Listed keys show the name and permissions only. A trash icon beside each row revokes it."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the key and set the permissions
+
+Click **GENERATE KEY**, type `Awwtomation` under **KEY NAME**, then set a level for each API under **PERMISSIONS**. Choose **Read and Write** for Orders, Products and Inventory if the agent should act, or **Read Only** for a reporting connection.
+
+<StepScreen console={{"name":"Squarespace","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"Website","icon":"Globe"},{"label":"Products & Services","icon":"ShoppingBag"},{"label":"Content and Memberships","icon":"FileText"},{"label":"Scheduling","icon":"Calendar"},{"label":"Donations","icon":"Heart"},{"label":"Invoicing","icon":"Receipt"},{"label":"Email Campaigns","icon":"Mail"},{"label":"Contacts","icon":"Users"},{"label":"Analytics","icon":"ChartBar"},{"label":"Finance","icon":"CreditCard"},{"label":"Settings","icon":"Settings","section":"Manage"},{"label":"Help","icon":"CircleHelp","section":"Manage"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"acme-supply.squarespace.com/config/settings/developer-api-keys","sidebarActive":"Settings","breadcrumb":"Settings / Advanced / Developer API Keys","bodyTitle":"Generate Key","bodySubtitle":"Permissions cannot be changed after the key is created.","elements":[{"kind":"panel","title":"Generate Key","fields":[{"label":"KEY NAME","value":"Awwtomation","placeholder":"e.g. Inventory sync","mono":false}],"checks":[{"label":"Orders (Read and Write)","checked":true,"hint":"List, filter and fulfil orders"},{"label":"Products (Read and Write)","checked":true,"hint":"Products, images and variants"},{"label":"Inventory (Read and Write)","checked":true,"hint":"Stock levels"},{"label":"Transactions (Read Only)","checked":true,"hint":"Read Only is the only level offered"},{"label":"Contacts (Read and Write)","checked":false,"hint":"Contact records and address books"},{"label":"Discounts (Read and Write)","checked":false,"hint":"Discount codes"},{"label":"Profiles (Read Only)","checked":false,"hint":"In maintenance mode, use Contacts instead"},{"label":"Forms (Read Only)","checked":false,"hint":"Documented for the Zapier integration"}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Next","primary":true,"mark":true}]},{"kind":"note","text":"Webhook Subscriptions is OAuth only and cannot be granted to a Developer API key."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key before closing the window
+
+Copy the key from the confirmation window. Squarespace will not show it again.
+
+<StepScreen console={{"name":"Squarespace","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"Website","icon":"Globe"},{"label":"Products & Services","icon":"ShoppingBag"},{"label":"Content and Memberships","icon":"FileText"},{"label":"Scheduling","icon":"Calendar"},{"label":"Donations","icon":"Heart"},{"label":"Invoicing","icon":"Receipt"},{"label":"Email Campaigns","icon":"Mail"},{"label":"Contacts","icon":"Users"},{"label":"Analytics","icon":"ChartBar"},{"label":"Finance","icon":"CreditCard"},{"label":"Settings","icon":"Settings","section":"Manage"},{"label":"Help","icon":"CircleHelp","section":"Manage"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"acme-supply.squarespace.com/config/settings/developer-api-keys","sidebarActive":"Settings","breadcrumb":"Settings / Advanced / Developer API Keys","bodyTitle":"Developer API Keys","bodySubtitle":"Your new key","elements":[{"kind":"modal","title":"Your API key","fields":[{"label":"API key","value":"6f3b****-****-****-****-********4a2f","mono":true}],"buttons":[{"label":"COPY","primary":true,"mark":true}]},{"kind":"banner","tone":"warn","text":"For security, we don't store your API key. There's no way to retrieve it after you close the window."},{"kind":"note","text":"Keys stay valid for as long as the site is active."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+Open the Squarespace connector in Awwtomation, paste the value into **API Key**, and save.
+
+</Step>
+
+</Steps>
+
+## Add Squarespace to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Squarespace** to open **Connect Squarespace**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="squarespace" />
+
+**Check and connect.** As you paste, the form checks the credential with Squarespace and shows the account it reached, and whether the key can make changes or is read-only. **Connect Squarespace** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Squarespace while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Squarespace connector as Connected, and a test order listing returns your recent orders rather than a 401.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized on every call","cause":"The key was copied incompletely, was revoked in Squarespace, or belongs to a different site. Keys are scoped to one site.","fix":"Generate a fresh key on the correct site under Settings → Advanced → Developer API Keys and re-paste it."},{"problem":"403 Forbidden on one tool only","cause":"That API was left unticked, or was granted Read Only when the tool needs write.","fix":"Keys cannot be re-scoped. Delete the key, generate a new one with the right permission levels, and update Awwtomation."},{"problem":"Orders or Inventory permissions are not offered","cause":"The site is not on the Commerce Advanced plan, or commerce has never been enabled.","fix":"Upgrade the site to Commerce Advanced, then re-open Settings → Advanced → Developer API Keys."},{"problem":"429 Too Many Requests","cause":"More than 300 calls in a minute, or more than 100 Create Order calls in an hour on one key.","fix":"Wait out the one-minute cooldown and pace the agent. Bulk order creation needs OAuth rather than an API key."},{"problem":"Requests are rejected before any permission check","cause":"Squarespace rejects Commerce API requests that arrive without a User-Agent header, and requests sent over plain HTTP.","fix":"Nothing to change in the console. If you are testing with curl, add a User-Agent header and use HTTPS."}]} />
+
+## Related links
+
+- [Squarespace API documentation](https://developers.squarespace.com/commerce-apis/authentication-and-permissions)
+- [Squarespace credentials screen](https://account.squarespace.com/websites)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

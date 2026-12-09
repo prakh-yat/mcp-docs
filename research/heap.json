@@ -1,0 +1,169 @@
+{
+  "slug": "heap",
+  "credentialSummary": "Nothing has to be typed into Awwtomation to ask questions. You click Sign in with Heap, sign in and approve. There is no developer app or callback URL to set up. To send events and properties or delete users, you use an App ID and API key under More options instead, which a Heap admin finds under Account, Manage, Privacy & Security.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Heap account with access to Heap MCP. If you cannot find it, look under Integrations, then MCP, in Heap, or ask your Heap admin",
+    "Pop-up blockers must allow the Heap sign-in window to open",
+    "Only to send data or delete users: a Heap admin, who can make the API key, and an owner or admin in Awwtomation to allow write actions"
+  ],
+  "console": {
+    "brand": "#31D891",
+    "entryUrl": "https://heapanalytics.com/app/manage/privacy-and-security",
+    "name": "Heap",
+    "nav": [
+      {
+        "icon": "Shield",
+        "label": "Privacy & Security"
+      },
+      {
+        "icon": "Folder",
+        "label": "Projects"
+      }
+    ],
+    "sidebarDark": false,
+    "theme": "light",
+    "topbar": {
+      "account": "you@example.com",
+      "actions": [
+        "Help"
+      ],
+      "search": false
+    }
+  },
+  "steps": [
+    {
+      "body": "Open the **Heap** connector in Awwtomation and click **Sign in with Heap**. There are no fields to fill in. If you sign in to Heap at **eu.heapanalytics.com**, open **More options** first and type **EU** under **Data region**.",
+      "screen": null,
+      "title": "Start the connection from Awwtomation",
+      "url": null
+    },
+    {
+      "body": "If you are not signed in to Heap in this browser, Heap shows its normal login page first. Then approve the access Awwtomation asks for. One sign-in reaches the Heap projects your own account can see.",
+      "screen": null,
+      "title": "Sign in to Heap and approve",
+      "url": null
+    },
+    {
+      "body": "You return to Awwtomation, connected, with the tools Heap offers your account. If you have several Heap environments, your AI asks which one to use, and Heap remembers the choice. This connection only reads aggregated numbers.",
+      "screen": null,
+      "title": "Back in Awwtomation",
+      "url": null
+    },
+    {
+      "body": "Optional, instead of signing in, to send events and properties or delete users. A Heap admin opens **Account**, **Manage**, **Privacy & Security**. The **App ID** is on this page. Under **Delete End User Data**, choose to use the API and generate a key if there is none yet. Copy both, open **More options** in Awwtomation and paste them. Use the App ID of your Main Production environment, because the key works with no other. This connection cannot read Heap: to have both, add a second connection.",
+      "screen": {
+        "bodySubtitle": null,
+        "bodyTitle": "Privacy & Security",
+        "breadcrumb": [
+          "Account",
+          "Manage",
+          "Privacy & Security"
+        ],
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Delete End User Data",
+            "fields": [
+              {
+                "label": "App ID",
+                "value": "1234567890",
+                "placeholder": null,
+                "mono": true
+              },
+              {
+                "label": "API key",
+                "value": "Your Heap API key",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Generate new Key",
+                "mark": true,
+                "primary": true
+              }
+            ],
+            "checks": []
+          }
+        ],
+        "sidebarActive": "Privacy & Security",
+        "url": "heapanalytics.com/app/manage/privacy-and-security"
+      },
+      "title": "Or connect with an App ID and API key",
+      "url": "https://heapanalytics.com/app/manage/privacy-and-security"
+    },
+    {
+      "body": "Optional, to test what you send before it reaches production. Find the ID of a development environment under **Account**, **Manage**, **Projects** in Heap, and put it in **Send events to another environment**. The App ID and API key stay the ones from Main Production. Heap cannot confirm the ID is yours, so check it first.",
+      "screen": null,
+      "title": "Send to a development environment",
+      "url": "https://heapanalytics.com/app/manage/projects"
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "heap.mcp",
+      "why": "The only permission Heap's sign-in has. It reads aggregated numbers and metadata from the projects your account can see, and cannot create, change or delete anything."
+    }
+  ],
+  "verify": "The Heap card in Awwtomation shows Connected. A signed-in connection shows how many tools Heap offers, and asking the AI for the connection profile (`heap_connection_profile`) lists them. A connection made with an App ID and API key is checked by asking Heap for a token, and the profile says where events are sent.",
+  "troubleshooting": [
+    {
+      "problem": "The sign-in window never opens",
+      "cause": "A pop-up blocker is stopping the Heap sign-in window.",
+      "fix": "Allow pop-ups for Awwtomation in your browser and click Sign in with Heap again."
+    },
+    {
+      "problem": "Heap will not sign you in, or says it does not know your account",
+      "cause": "Your Heap data is in the EU data center, and the connection went to the US.",
+      "fix": "Open More options, type EU under Data region and sign in again. You are on the EU data center if you normally sign in at eu.heapanalytics.com."
+    },
+    {
+      "problem": "Heap signed me in, but Awwtomation says it offered no tools",
+      "cause": "Your Heap account does not have access to Heap MCP yet.",
+      "fix": "Look under Integrations, then MCP, in Heap, or ask your Heap admin to turn it on. Then connect again."
+    },
+    {
+      "problem": "Heap did not accept this App ID and API key",
+      "cause": "The App ID is not the one for Main Production, the key was replaced, or part of it was not copied.",
+      "fix": "Copy both again from Account, Manage, Privacy & Security in Heap. The App ID on that page is the right one. Only an admin can see the key."
+    },
+    {
+      "problem": "The AI says it cannot read events or reports",
+      "cause": "This connection was made with an App ID and API key, which only send data.",
+      "fix": "Add a second Heap connection by clicking Sign in with Heap. To ask questions you need the signed-in one."
+    },
+    {
+      "problem": "The AI says it cannot send an event",
+      "cause": "This connection was made by signing in, which only reads, or it is a key connection still set to read-only.",
+      "fix": "Add a connection with an App ID and API key, and have an owner or admin in Awwtomation allow write actions on it."
+    },
+    {
+      "problem": "Events I sent do not appear in Heap",
+      "cause": "They may still be processing, they went to another data region or environment, or the identity is spelled differently. Identities are case-sensitive.",
+      "fix": "Wait a little and check again. Ask the AI for the connection profile to see the data region and where events are sent, and reconnect with the right region if it is wrong."
+    },
+    {
+      "problem": "Heap will not take a new identity for a user",
+      "cause": "Heap maps a user_id to one identity only, and drops later attempts without an error. An identity also takes at most 10 user_ids a month.",
+      "fix": "Check the spelling before you identify someone. A mapping cannot be changed through the API."
+    }
+  ],
+  "apiBaseUrl": "https://mcp.heapanalytics.com/mcp",
+  "sources": [
+    "https://www.heap.io/blog/introducing-heap-mcp",
+    "https://help.heap.io/hc/en-us/articles/50560292050321-Heap-MCP-overview",
+    "https://mcp.heapanalytics.com/.well-known/oauth-authorization-server",
+    "https://developers.heap.io/reference/server-side-apis-overview",
+    "https://developers.heap.io/reference/track-1",
+    "https://developers.heap.io/reference/bulk-track",
+    "https://developers.heap.io/reference/identify-1",
+    "https://developers.heap.io/reference/add-user-properties",
+    "https://developers.heap.io/reference/bulk-add-user-properties",
+    "https://developers.heap.io/reference/add-account-properties",
+    "https://developers.heap.io/reference/bulk-add-account-properties",
+    "https://developers.heap.io/reference/user-deletion"
+  ]
+}

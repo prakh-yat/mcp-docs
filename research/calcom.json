@@ -1,0 +1,321 @@
+{
+  "slug": "calcom",
+  "credentialSummary": "One Cal.com API key, starting with cal_ or cal_live_, that you paste into Awwtomation's API Key field.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Cal.com cloud account at app.cal.com. The free plan is enough",
+    "The key inherits your own permissions, so create it as a user who can see every event type, booking and team you want Awwtomation to reach",
+    "Self-hosted Cal.com works too, but the key must come from your own instance and the API host will differ"
+  ],
+  "console": {
+    "name": "Cal.com",
+    "entryUrl": "https://app.cal.com/settings/developer/api-keys",
+    "theme": "light",
+    "brand": "#292929",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Vikas Sharma",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Event Types",
+        "icon": "Link"
+      },
+      {
+        "label": "Bookings",
+        "icon": "Calendar",
+        "badge": "3"
+      },
+      {
+        "label": "Availability",
+        "icon": "Clock"
+      },
+      {
+        "label": "Teams",
+        "icon": "Users"
+      },
+      {
+        "label": "Apps",
+        "icon": "Grid3x3"
+      },
+      {
+        "label": "Routing",
+        "icon": "Split"
+      },
+      {
+        "label": "Workflows",
+        "icon": "Zap"
+      },
+      {
+        "label": "Insights",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "View public page",
+        "icon": "ExternalLink",
+        "section": "Account"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings",
+        "section": "Account"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Settings, then Developer",
+      "body": "Click the dropdown beside your name and choose **My Settings**. Scroll the settings sidebar to the **Developer** section and click **API keys**.",
+      "url": "https://app.cal.com/settings/developer/api-keys",
+      "screen": {
+        "url": "app.cal.com/settings/my-account/profile",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Developer",
+        "bodyTitle": "Developer",
+        "bodySubtitle": "Webhooks, API keys and OAuth clients for this account.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Developer",
+            "fields": [],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Webhooks",
+                "primary": false
+              },
+              {
+                "label": "API keys",
+                "primary": false,
+                "mark": true
+              },
+              {
+                "label": "OAuth clients",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Developer sits below My account, Security and Billing in the settings sidebar."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Add a key",
+      "body": "Click **+ Add** in the upper-right corner of the **API keys** page.",
+      "url": "https://app.cal.com/settings/developer/api-keys",
+      "screen": {
+        "url": "app.cal.com/settings/developer/api-keys",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Developer",
+        "bodyTitle": "API keys",
+        "bodySubtitle": "API keys allow other apps to communicate with Cal.com.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "+ Add",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "API key",
+              "Status",
+              "Expires"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Zapier",
+                  "sub": "Created Mar 4, 2026"
+                },
+                "cal_live_****91be",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                },
+                "Never"
+              ],
+              [
+                {
+                  "t": "Booking widget",
+                  "sub": "Created Nov 18, 2025"
+                },
+                "cal_live_****0c14",
+                {
+                  "pill": "Expired",
+                  "tone": "danger"
+                },
+                "Jun 1, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "There is no limit on the number of active API keys."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name it and turn on Never expires",
+      "body": "Enter `Awwtomation` as the **Personal note** and switch on **Never expires**. Click **Save**.",
+      "url": "https://app.cal.com/settings/developer/api-keys",
+      "screen": {
+        "url": "app.cal.com/settings/developer/api-keys",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Developer",
+        "bodyTitle": "API keys",
+        "bodySubtitle": "API keys allow other apps to communicate with Cal.com.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Add an API key",
+            "fields": [
+              {
+                "label": "Personal note",
+                "value": "Awwtomation",
+                "placeholder": "Zapier",
+                "mono": false
+              },
+              {
+                "label": "Expire date",
+                "value": "Disabled",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [
+              {
+                "label": "Never expires",
+                "checked": true,
+                "hint": "Keeps the connection alive without manual rotation."
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false
+              },
+              {
+                "label": "Save",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "With Never expires off, the key stops working on the chosen date."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key into Awwtomation",
+      "body": "Copy the key from the dialog before you close it. Paste it into Awwtomation's **API Key** field with the `cal_live_` prefix intact, then save.",
+      "url": null,
+      "screen": {
+        "url": "app.cal.com/settings/developer/api-keys",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Developer",
+        "bodyTitle": "API keys",
+        "bodySubtitle": "API keys allow other apps to communicate with Cal.com.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Copy the key now. You will not be able to see this code again later."
+          },
+          {
+            "kind": "modal",
+            "title": "Your API key",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "cal_live_****4a2f",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": false
+              },
+              {
+                "label": "Done",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Lost it? Delete the key and add a new one."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Full personal access",
+      "why": "Cal.com personal API keys have no scope picker. The key can do anything your own user can do across bookings, event types, availability and connected calendars."
+    },
+    {
+      "scope": "Never expires",
+      "why": "The only durability setting on the key. Leave it on unless you intend to rotate the credential manually."
+    },
+    {
+      "scope": "Team and organization data",
+      "why": "Team bookings and event types are only reachable if the user who minted the key is a member with rights to them."
+    }
+  ],
+  "verify": "The Cal.com connector in Awwtomation shows Connected. Asking for your event types returns the same list you see under Event Types in app.cal.com.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key was deleted, has expired, or the cal_live_ prefix was trimmed when pasting.",
+      "fix": "Add a fresh key with Never expires on and paste the whole string, prefix included."
+    },
+    {
+      "problem": "403 Forbidden on team endpoints",
+      "cause": "The key inherits the creator's permissions and that user is not on the team.",
+      "fix": "Mint the key from an account that is a member of the team, or grant that user access in Cal.com."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "You exceeded 120 requests per minute on this key.",
+      "fix": "Space the calls out, or ask Cal.com to raise the limit for your key."
+    },
+    {
+      "problem": "Calls hit the v1 API instead of v2",
+      "cause": "Older Cal.com integrations pass the key as an ?apiKey= query parameter against api.cal.com/v1.",
+      "fix": "Awwtomation uses v2 with an Authorization: Bearer header. Make sure you pasted a key rather than a v1 URL."
+    }
+  ],
+  "apiBaseUrl": "https://api.cal.com/v2",
+  "rateLimits": "120 requests per minute per API key. Cal.com will raise it to 200 on request, and higher with a paid arrangement.",
+  "sources": [
+    "https://cal.com/blog/where-is-my-api-key-and-what-can-it-do",
+    "https://cal.com/docs/api-reference/v2/introduction",
+    "https://app.cal.com/settings/developer/api-keys",
+    "https://github.com/calcom/cal.com/blob/main/apps/web/modules/shell/navigation/Navigation.tsx",
+    "https://github.com/calcom/cal.com/blob/main/apps/web/modules/shell/useBottomNavItems.ts",
+    "https://raw.githubusercontent.com/calcom/cal.com/main/packages/lib/constants.ts"
+  ]
+}

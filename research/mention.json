@@ -1,0 +1,145 @@
+{
+  "slug": "mention",
+  "credentialSummary": "You paste one value into Awwtomation: the access token at the bottom of an app's page in Mention's developer portal. Creating the app takes about a minute.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Mention account with API access. On the Company plan, Mention lists API access as a paid add-on",
+    "A browser where you can sign in to Mention's developer portal at dev.mention.com"
+  ],
+  "console": {
+    "name": "Mention for developers",
+    "entryUrl": "https://dev.mention.com/apps",
+    "theme": "light",
+    "brand": "#1799DD",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Sam Lee",
+      "actions": ["API reference"]
+    },
+    "nav": [
+      { "label": "Apps", "icon": "Boxes" },
+      { "label": "API reference", "icon": "BookOpen" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in to Mention's developer portal",
+      "body": "Open [dev.mention.com/apps](https://dev.mention.com/apps) and sign in with the Mention account the AI should work with. The connection will only ever reach this account, so use the one that holds your alerts.",
+      "url": "https://dev.mention.com/apps",
+      "screen": null
+    },
+    {
+      "title": "Create an app, or open one you already have",
+      "body": "If an app is already listed, open it and go to the next step. If not, use [the create page](https://dev.mention.com/apps/create) and fill in what it asks for. A name such as **Awwtomation** is all that matters here: you are only creating the app to get its token, and nobody else will see it.",
+      "url": "https://dev.mention.com/apps/create",
+      "screen": {
+        "url": "dev.mention.com/apps/create",
+        "sidebarActive": "Apps",
+        "breadcrumb": "Apps / Create",
+        "bodyTitle": "Create an app",
+        "elements": [
+          {
+            "kind": "note",
+            "text": "Fill in the fields the page asks for. Awwtomation does not use the callback URL when you connect with a token."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the access token",
+      "body": "On the app's page, scroll to the bottom and copy the **access token**. Mention keeps the client ID and client secret on the same page: those are not what Awwtomation needs. Keep the token private, because it gives full access to your Mention account.",
+      "url": "https://dev.mention.com/apps",
+      "screen": {
+        "url": "dev.mention.com/apps",
+        "sidebarActive": "Apps",
+        "breadcrumb": "Apps / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Access token",
+            "note": "At the bottom of the app's page. It gives full access to your Mention account.",
+            "fields": [
+              { "label": "Access token", "value": "••••••••••••••••••••••••••••58a6", "mono": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation",
+      "body": "In Awwtomation, paste the token into **Access token** and connect. Awwtomation asks Mention whose account it is, stores the token encrypted and locks the connection to that account, so there is nothing else to choose. New connections start read-only until an owner or admin allows write actions.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "App access token",
+      "why": "One token is one Mention account, with full access to its alerts, mentions, tags, tasks and shares. Mention has no read-only token, so to keep the AI from changing anything, keep the connection on read-only access in Awwtomation."
+    },
+    {
+      "scope": "API access on your plan",
+      "why": "Mention's pricing page lists API access as a paid add-on on the Company plan. Without it, Mention refuses the token however it was created."
+    },
+    {
+      "scope": "Search access",
+      "why": "Searching mentions with q, and filtering or sorting by source or reach, need a plan with search access. The rest of the catalog does not."
+    }
+  ],
+  "verify": "Awwtomation marks the Mention connection Verified under your Mention account name. Asking the AI to list your alerts returns each alert with its unread and inbox counts.",
+  "troubleshooting": [
+    {
+      "problem": "\"Mention did not accept this access token. Copy it again from the bottom of your app's page at dev.mention.com/apps. If it still fails, check that your Mention plan includes API access.\"",
+      "cause": "The token was copied incompletely or has extra text around it, or the account does not have API access.",
+      "fix": "Copy the token again from the bottom of the app's page. If it still fails, ask your Mention admin whether the plan includes API access."
+    },
+    {
+      "problem": "\"Mention says this account does not have API access.\"",
+      "cause": "Mention answered 402: the plan does not include API access.",
+      "fix": "On the Company plan API access is a paid add-on. Ask your Mention admin or Mention's team to turn it on, then connect again."
+    },
+    {
+      "problem": "\"That looks like the app's client ID or an account id.\"",
+      "cause": "The client ID was copied instead of the token. It is on the same page.",
+      "fix": "Scroll to the bottom of the app's page and copy the access token."
+    },
+    {
+      "problem": "A mention has a link but no title or text",
+      "cause": "Twitter, Facebook, Instagram and other networks do not allow Mention to pass their posts through its API.",
+      "fix": "Open the mention's original_url to read it. The full text is shown in the Mention app and in its exports."
+    },
+    {
+      "problem": "A tool answers 402 on a search or a filter",
+      "cause": "The q parameter, the source filter and sorting need a plan with search access.",
+      "fix": "Drop the filter, or ask your Mention admin about search access."
+    },
+    {
+      "problem": "A tool answers 403 when marking a favorite or moving a mention to trash",
+      "cause": "Those changes need the admin role on the alert, and removing someone else's access needs a team admin.",
+      "fix": "Ask the alert's owner to give you the role, or to make the change."
+    },
+    {
+      "problem": "Tools fail with 429",
+      "cause": "Mention limits requests by type of resource and does not publish the numbers.",
+      "fix": "Wait a minute and try again. Asking for larger pages uses fewer requests than many small ones."
+    },
+    {
+      "problem": "The AI says a change was not sent because the connection is read-only",
+      "cause": "New connections start read-only, so alerts, tags and mentions cannot be changed yet.",
+      "fix": "An owner or admin can allow write actions for the Mention connection in Awwtomation."
+    }
+  ],
+  "apiBaseUrl": "https://api.mention.net/api",
+  "rateLimits": "Mention limits requests by type of resource and method and publishes no numbers. Over a limit it answers 429 with an X-Rate-Limit-Reset header holding the time the limit resets. One open stream per account.",
+  "sources": [
+    "https://dev.mention.com/current/",
+    "https://dev.mention.com/current/src/guidelines/Clients.html",
+    "https://dev.mention.com/current/src/appendix/OAuth2.html",
+    "https://dev.mention.com/current/src/appendix/Errors.html",
+    "https://mention.com/en/pricing/",
+    "https://mention.com/en/press/"
+  ]
+}

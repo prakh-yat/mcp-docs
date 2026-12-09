@@ -1,0 +1,133 @@
+---
+title: "Outreach"
+description: "Connect Outreach to find prospects and accounts, enroll people in sequences, handle tasks and calls, and see how each sequence performs."
+slug: "outreach"
+authKind: "oauth"
+category: "CRM & Sales"
+providerDocsUrl: "https://developers.outreach.io/api/oauth"
+tagline: "Connect Outreach to find prospects and accounts, enroll people in sequences, handle tasks and calls, and see how each sequence performs."
+---
+If Awwtomation shows only a Sign in with Outreach button, click it and approve. If it asks for a Client ID and secret, an Outreach org admin creates an app in the Outreach Developer Portal, adds Awwtomation's redirect URI and the scopes under API access, and enters the app's Development credentials in Awwtomation.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.outreach.io/api/v2"},{"label":"Rate limits","value":"10,000 requests an hour for each person. Kaia recordings and transcripts: 3 calls a second and 6,000 a day across the organization. Going over answers 429 with the time the limit resets."}]} />
+
+## What you need
+
+- An Outreach login. The connection acts as the person who signs in, so their Outreach profile decides what it can do.
+- To create the app: an Outreach org admin, signed in at developers.outreach.io/apps. It needs no approval from Outreach.
+- Awwtomation's redirect URI from the connect form: https://app.awwtomation.com/api/providers/outreach/callback
+
+## Get your Outreach credentials
+
+<Steps>
+
+<Step>
+
+### Check whether you need an app at all
+
+Open Outreach in Awwtomation. If you see only **Sign in with Outreach**, click it, sign in and approve. You are done, so skip the rest of these steps. If the form asks for a **Client ID** and **Client secret**, carry on.
+
+</Step>
+
+<Step>
+
+### Create an app
+
+As an Outreach org admin, open the **Developer Portal** at **developers.outreach.io/apps** and create an app. Enter `Awwtomation` under **App name**. The **App identifier** fills in for you and must be longer than 6 characters. Click **Create app**.
+
+[Go to this page in Outreach](https://developers.outreach.io/apps/)
+
+<StepScreen console={{"name":"Outreach Developer Portal","theme":"light","brand":"#5951FF","sidebarDark":false,"nav":[{"label":"Apps","icon":"LayoutGrid","section":"Developer Portal"},{"label":"API access","icon":"KeyRound","section":"Awwtomation"}],"topbar":{"search":false,"account":"Northwind Studio","actions":[]}}} screen={{"url":"developers.outreach.io/apps","sidebarActive":"Apps","breadcrumb":"Apps","bodyTitle":"Apps","elements":[{"kind":"modal","title":"Create app","fields":[{"label":"App name","value":"Awwtomation","placeholder":null,"mono":false},{"label":"App identifier","value":"awwtomation-connector","placeholder":null,"mono":true}],"buttons":[{"label":"Create app","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Add Awwtomation's redirect URI and the scopes
+
+Open the app's **API access** tab. Add `https://app.awwtomation.com/api/providers/outreach/callback` as a redirect URI, exactly as written. Tick every scope the page offers, then click **Save**. Scopes must include everything Awwtomation asks for, or Outreach refuses the sign-in. Changes to Development credentials apply as soon as you save.
+
+[Go to this page in Outreach](https://developers.outreach.io/apps/)
+
+<StepScreen console={{"name":"Outreach Developer Portal","theme":"light","brand":"#5951FF","sidebarDark":false,"nav":[{"label":"Apps","icon":"LayoutGrid","section":"Developer Portal"},{"label":"API access","icon":"KeyRound","section":"Awwtomation"}],"topbar":{"search":false,"account":"Northwind Studio","actions":[]}}} screen={{"url":"developers.outreach.io/apps","sidebarActive":"API access","breadcrumb":"Awwtomation / API access","bodyTitle":"API access","elements":[{"kind":"panel","title":"OAuth","fields":[{"label":"Redirect URI","value":"https://app.awwtomation.com/api/providers/outreach/callback","placeholder":null,"mono":true},{"label":"Scopes","value":"accounts.all, prospects.all, sequences.all, tasks.all, users.all ...","placeholder":null,"mono":true}],"buttons":[{"label":"Save","primary":true,"mark":true}]},{"kind":"note","text":"Prospects, accounts, sequences and the rest each have their own scope. Reading alone needs .read, and .all covers reading, writing and deleting."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Development credentials
+
+On the same page, copy the **Development** client ID and secret. A secret is shown only once: if you lose it, click **Regenerate**. They work right away with no approval from Outreach, for up to 10 people in your organization.
+
+[Go to this page in Outreach](https://developers.outreach.io/apps/)
+
+<StepScreen console={{"name":"Outreach Developer Portal","theme":"light","brand":"#5951FF","sidebarDark":false,"nav":[{"label":"Apps","icon":"LayoutGrid","section":"Developer Portal"},{"label":"API access","icon":"KeyRound","section":"Awwtomation"}],"topbar":{"search":false,"account":"Northwind Studio","actions":[]}}} screen={{"url":"developers.outreach.io/apps","sidebarActive":"API access","breadcrumb":"Awwtomation / API access","bodyTitle":"API access","elements":[{"kind":"kv","title":"Development credentials","rows":[["Client ID","ifamislm1dBb****"],["Client secret","3aQS-HRB3596****"]]},{"kind":"toolbar","buttons":[{"label":"Regenerate","primary":false,"mark":false}]},{"kind":"banner","tone":"warn","text":"The secret is shown once, when it is generated."}]}} />
+
+</Step>
+
+<Step>
+
+### Enter them in Awwtomation and sign in
+
+Enter the **Client ID** and **Client secret** in Awwtomation and click **Sign in with Outreach**. Sign in if asked and approve. Outreach warns that the app is not production ready: that is normal for Development credentials, and it is your own app. If you did not tick every scope on the app, open **More options** first and leave ticked only what you ticked there.
+
+</Step>
+
+<Step>
+
+### If more than 10 people will connect, publish the app for your organization
+
+Open the app in the Developer Portal and click **New release**, choose **Internal**, then publish. Internal apps need no review from Outreach. Then use the app's production credentials in Awwtomation. Skip this if 10 people or fewer will connect.
+
+[Go to this page in Outreach](https://developers.outreach.io/apps/)
+
+</Step>
+
+</Steps>
+
+## Add Outreach to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Outreach through its own Outreach app. When the form says **One click, no setup**, click **Connect Outreach**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Outreach** to open **Connect Outreach**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="outreach" />
+
+<CallbackUrl slug="outreach" />
+
+**Connect.** Click **Sign in with Outreach**, sign in to Outreach and approve the request. Outreach signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Outreach; the switch then shows **Grant write access at Outreach**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Outreach while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Outreach shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="outreach" notes={[{"scope":"prospects.all","why":"Reads, creates, changes and deletes prospects. prospects.read only reads."},{"scope":"accounts.all","why":"Reads, creates, changes and deletes accounts."},{"scope":"sequences.all","why":"Reads sequences, and turns them on and off."},{"scope":"sequenceStates.all","why":"Adds prospects to sequences, and pauses, resumes or finishes them."},{"scope":"tasks.all","why":"Lists tasks, creates them, completes them and snoozes them."},{"scope":"calls.all","why":"Lists calls and logs new ones."},{"scope":"mailings.read","why":"Reads emails and whether each was delivered, opened or replied to. Scheduling an email needs mailings.all if your app's page lists it."},{"scope":"opportunities.all","why":"Reads and changes opportunities. Needs the Opportunities add-on on your Outreach plan."},{"scope":"users.all","why":"Lists users, whose ids are the owners of everything else, and invites new ones."},{"scope":"batches.write","why":"Runs bulk actions. Each also needs the write scope of what it changes, such as accounts.write."},{"scope":"webhooks.all","why":"Manages webhooks."}]} />
+
+## Check the connection
+
+Awwtomation shows Outreach as Connected, and outreach_connection_profile names the person who signed in. outreach_list_prospects returns prospects.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Outreach says the requested scope is invalid","cause":"Awwtomation asked for a scope your app does not hold, and Outreach then refuses the whole sign-in.","fix":"On the app's API access page tick every scope and save. Or, in Awwtomation under More options, leave ticked only the scopes your app holds, then connect again."},{"problem":"Outreach shows an error about the redirect URI","cause":"Awwtomation's redirect URI is not on your app, or differs by a character.","fix":"On the app's API access page add `https://app.awwtomation.com/api/providers/outreach/callback` and save, then connect again."},{"problem":"\"Outreach did not accept the app's Client ID and Client secret\"","cause":"A value was mistyped, or the secret was regenerated. Secrets are shown only once.","fix":"Click Regenerate on the app's API access page, and enter the new secret in Awwtomation. Check that both values come from the Development credentials."},{"problem":"A tool answers 403 and names a scope","cause":"The connection was not granted that scope.","fix":"Tick it on the app's API access page and save, then reconnect Outreach with it ticked under More options."},{"problem":"A tool answers 403 with \"You are not authorized to perform that request\"","cause":"The connection holds the scope, but the Outreach profile of the person who signed in does not allow this.","fix":"An Outreach admin can change that person's profile, or someone with access can connect instead."},{"problem":"\"Outreach no longer accepts this connection's sign-in\"","cause":"Nobody used the connection for 14 days, the person's access was removed, or the app's secret changed.","fix":"Reconnect Outreach and sign in again."},{"problem":"People must sign in again every week","cause":"Development credentials used by more than 10 people in the organization, or by people in another organization.","fix":"Publish the app as Internal for your organization, which has no review, and use its production credentials."}]} />
+
+## Related links
+
+- [Outreach API documentation](https://developers.outreach.io/api/oauth)
+- [Outreach credentials screen](https://developers.outreach.io/apps/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

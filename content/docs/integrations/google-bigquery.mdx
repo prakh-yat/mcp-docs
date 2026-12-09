@@ -1,0 +1,188 @@
+---
+title: "Google BigQuery"
+description: "Connect Google BigQuery to explore datasets and tables, run SQL and check its cost first, load and change data, and manage scheduled queries."
+slug: "google-bigquery"
+authKind: "oauth"
+category: "Analytics & SEO"
+providerDocsUrl: "https://cloud.google.com/bigquery/docs/reference/rest"
+tagline: "Connect Google BigQuery to explore datasets and tables, run SQL and check its cost first, load and change data, and manage scheduled queries."
+---
+You end up pasting a service account's JSON key file, then picking the Google Cloud project where BigQuery queries run and are billed. If your organization blocks service account keys, you paste the OAuth Client ID and Client Secret of a Web application client you create instead.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://bigquery.googleapis.com/bigquery/v2"},{"label":"Rate limits","value":"Each user can make up to 100 requests per second to any one BigQuery API method and up to 300 concurrent requests, and 10 projects.list calls per second. On-demand projects can process up to 200 TiB of queries a day, and a jobs.query response is capped at 20 MB."}]} />
+
+## What you need
+
+- A Google Cloud project with BigQuery, and a role that can create service accounts and grant roles there, such as Owner or Editor
+- Billing on the project queries run in, or the BigQuery sandbox. The sandbox gives 1 TiB of queries a month and 10 GiB of storage, but no DML, no streaming inserts and no Data Transfer Service, so scheduled queries need billing
+- An organization created on or after May 3, 2024 blocks service account keys by default. If yours does, ask an admin to allow them, or use the OAuth client steps at the end of this guide, which need the Awwtomation callback URL from the connect form
+- Personal gmail.com accounts have no organization, so keys are not blocked. For the OAuth client steps they can only use the External audience
+
+## Get your Google BigQuery credentials
+
+<Steps>
+
+<Step>
+
+### Create a service account
+
+Open **IAM & Admin → Service Accounts**, pick your project in the top bar and click **Create service account**. Enter a **Service account name** such as Awwtomation. Google fills in the ID from it. Click **Create and continue**.
+
+[Go to this page in Google BigQuery](https://console.cloud.google.com/iam-admin/serviceaccounts/create)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"IAM","icon":"Users","section":"IAM & Admin"},{"label":"Service Accounts","icon":"KeyRound","section":"IAM & Admin"},{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-analytics","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/iam-admin/serviceaccounts/create","sidebarActive":"Service Accounts","breadcrumb":"IAM & Admin / Service Accounts / Create service account","bodyTitle":"Create service account","elements":[{"kind":"panel","title":"Service account details","fields":[{"label":"Service account name","value":"Awwtomation","placeholder":null,"mono":false},{"label":"Service account ID","value":"awwtomation","placeholder":null,"mono":true},{"label":"Service account description","value":"","placeholder":"Optional","mono":false}],"checks":[],"buttons":[{"label":"Create and continue","primary":true,"mark":true},{"label":"Done","primary":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Give it BigQuery roles
+
+Under **Permissions**, add **BigQuery Job User** so it can run queries, then add **BigQuery Data Viewer** so it can read data. Use **BigQuery Data Editor** in place of Data Viewer if the AI should change data too. Click **Continue**, then **Done**. To limit it to some data, leave the data role off here and share just those datasets with the account's email address.
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"IAM","icon":"Users","section":"IAM & Admin"},{"label":"Service Accounts","icon":"KeyRound","section":"IAM & Admin"},{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-analytics","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/iam-admin/serviceaccounts/create","sidebarActive":"Service Accounts","breadcrumb":"IAM & Admin / Service Accounts / Create service account","bodyTitle":"Create service account","elements":[{"kind":"panel","title":"Permissions (optional)","fields":[{"label":"Role","value":"BigQuery Job User","placeholder":null,"mono":false},{"label":"Role","value":"BigQuery Data Viewer","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Continue","primary":true,"mark":true}]},{"kind":"note","text":"The next step, Principals with access, is optional. Click Done."}]}} />
+
+</Step>
+
+<Step>
+
+### Download a JSON key
+
+Click the new account's email address in the list. Open the **Keys** tab, click **Add key**, then **Create new key**. Choose **JSON** and click **Create**. Your browser downloads the file. Anyone with it can use this account, so keep it safe and delete it once it is connected. If Google says key creation is blocked by an organization policy, go to the steps below that start with "If keys are blocked".
+
+[Go to this page in Google BigQuery](https://console.cloud.google.com/iam-admin/serviceaccounts)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"IAM","icon":"Users","section":"IAM & Admin"},{"label":"Service Accounts","icon":"KeyRound","section":"IAM & Admin"},{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-analytics","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/iam-admin/serviceaccounts","sidebarActive":"Service Accounts","breadcrumb":"IAM & Admin / Service Accounts / awwtomation / Keys","bodyTitle":"Keys","bodySubtitle":"awwtomation@acme-analytics.iam.gserviceaccount.com","elements":[{"kind":"toolbar","buttons":[{"label":"Add key","primary":true,"mark":true}]},{"kind":"panel","title":"Create private key","fields":[{"label":"Key type","value":"JSON","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel","primary":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation and pick the project
+
+Open the downloaded file in any text editor and copy everything in it. On Awwtomation's Google BigQuery connect form, paste it into **Service account key** and click **Continue**. No consent screen follows. Choose the project to run queries in, which is where they are billed. To manage scheduled queries, also turn on the **BigQuery Data Transfer API** under **APIs & Services → Library**.
+
+</Step>
+
+<Step>
+
+### If keys are blocked: check the BigQuery APIs are enabled
+
+Pick the project in the top bar and open **APIs & Services → Library**. Search for **BigQuery API**: Google turns it on automatically in new projects, so click **Enable** only if an older project shows it off. If the AI should work with scheduled queries and transfers, open **BigQuery Data Transfer API** and click **Enable** as well.
+
+[Go to this page in Google BigQuery](https://console.cloud.google.com/apis/library/bigquerydatatransfer.googleapis.com)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"IAM","icon":"Users","section":"IAM & Admin"},{"label":"Service Accounts","icon":"KeyRound","section":"IAM & Admin"},{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-analytics","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/apis/library/bigquerydatatransfer.googleapis.com","sidebarActive":"Library","breadcrumb":"APIs & Services / Library / BigQuery Data Transfer API","bodyTitle":"BigQuery Data Transfer API","bodySubtitle":"Schedule queries or transfer external data from SaaS applications to Google BigQuery on a regular basis.","elements":[{"kind":"toolbar","buttons":[{"label":"Enable","primary":true,"mark":true},{"label":"Try this API","primary":false}]},{"kind":"kv","title":"Details","rows":[["Service name","bigquerydatatransfer.googleapis.com"],["Project","acme-analytics"],["Status","Not enabled"]]},{"kind":"note","text":"The BigQuery API itself (bigquery.googleapis.com) is enabled automatically in new projects."}]}} />
+
+</Step>
+
+<Step>
+
+### If keys are blocked: fill in the Google Auth Platform branding
+
+Open **Google Auth Platform → Branding**. If it says **Google Auth platform not configured yet**, click **Get Started**. Enter an **App name** and a **User support email**, choose **External** under **Audience** unless every user sits in your Workspace organisation, add an **Email address** under **Contact Information**, agree to the user data policy, then click **Continue** and **Create**.
+
+[Go to this page in Google BigQuery](https://console.cloud.google.com/auth/branding)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"IAM","icon":"Users","section":"IAM & Admin"},{"label":"Service Accounts","icon":"KeyRound","section":"IAM & Admin"},{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-analytics","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/branding","sidebarActive":"Branding","breadcrumb":"Google Auth Platform / Branding","bodyTitle":"Branding","elements":[{"kind":"banner","tone":"neutral","text":"Google Auth platform not configured yet"},{"kind":"panel","title":"App Information","fields":[{"label":"App name","value":"Awwtomation BigQuery","placeholder":null,"mono":false},{"label":"User support email","value":"you@example.com","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Next","primary":true,"mark":true}]},{"kind":"note","text":"The wizard then asks for Audience, Contact Information and the user data policy before Create."}]}} />
+
+</Step>
+
+<Step>
+
+### If keys are blocked: publish the app
+
+Open **Google Auth Platform → Audience**. If **Publishing status** reads **Testing**, click **Publish app** and confirm. Publishing needs no review from Google; it only means the consent screen will show a one-time unverified-app warning.
+
+[Go to this page in Google BigQuery](https://console.cloud.google.com/auth/audience)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"IAM","icon":"Users","section":"IAM & Admin"},{"label":"Service Accounts","icon":"KeyRound","section":"IAM & Admin"},{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-analytics","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/audience","sidebarActive":"Audience","breadcrumb":"Google Auth Platform / Audience","bodyTitle":"Audience","bodySubtitle":"Choose who can authorize this app to access their account data.","elements":[{"kind":"banner","tone":"warn","text":"While publishing status is Testing, refresh tokens for test users expire 7 days after consent."},{"kind":"panel","title":"Publishing status","fields":[{"label":"User type","value":"External","placeholder":null,"mono":false},{"label":"Publishing status","value":"Testing","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Publish app","primary":true,"mark":true}]},{"kind":"table","head":["Test users","Added"],"rows":[["ops@acme.com","Mar 4, 2026"]]},{"kind":"note","text":"Once published this reads In production and the test-user list no longer applies."}]}} />
+
+</Step>
+
+<Step>
+
+### If keys are blocked: create a Web application OAuth client
+
+Open **Google Auth Platform → Clients** and click **Create client**. Set **Application type** to **Web application**, name it `Awwtomation BigQuery`, click **Add URI** under **Authorized redirect URIs**, paste the callback URL from the Awwtomation connect form exactly as shown, and click **Create**. If you already made a client here for another Awwtomation Google connector, the same one works.
+
+[Go to this page in Google BigQuery](https://console.cloud.google.com/auth/clients/create)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"IAM","icon":"Users","section":"IAM & Admin"},{"label":"Service Accounts","icon":"KeyRound","section":"IAM & Admin"},{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-analytics","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/clients/create","sidebarActive":"Clients","breadcrumb":"Google Auth Platform / Clients / Create client","bodyTitle":"Create OAuth client ID","bodySubtitle":"A client ID identifies a single app to Google's OAuth servers.","elements":[{"kind":"panel","title":"Create OAuth client ID","fields":[{"label":"Application type","value":"Web application","placeholder":null,"mono":false},{"label":"Name","value":"Awwtomation BigQuery","placeholder":null,"mono":false},{"label":"Authorized JavaScript origins","value":"","placeholder":"https://www.example.com","mono":true},{"label":"Authorized redirect URIs","value":"https://app.awwtomation.com/api/providers/google/callback","placeholder":null,"mono":true}],"checks":[],"buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"Leave Authorized JavaScript origins empty. Google matches the redirect URI character for character."}]}} />
+
+</Step>
+
+<Step>
+
+### If keys are blocked: copy the Client ID and Client Secret
+
+Copy the **Client ID** and **Client secret** from the **OAuth client created** dialog before you close it. If the dialog is already gone, open the client from **Clients** and click **Add secret** to mint a new one.
+
+[Go to this page in Google BigQuery](https://console.cloud.google.com/auth/clients)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"IAM","icon":"Users","section":"IAM & Admin"},{"label":"Service Accounts","icon":"KeyRound","section":"IAM & Admin"},{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-analytics","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/clients","sidebarActive":"Clients","breadcrumb":"Google Auth Platform / Clients","bodyTitle":"Clients","elements":[{"kind":"modal","title":"OAuth client created","fields":[{"label":"Client ID","value":"8836****-q2w5.apps.googleusercontent.com","mono":true},{"label":"Client secret","value":"GOCSPX-****e81c","mono":true}],"buttons":[{"label":"Download JSON","primary":false},{"label":"OK","primary":true,"mark":true}]},{"kind":"table","head":["Name","Type","Client ID","Creation date"],"rows":[[{"t":"Awwtomation BigQuery","sub":"Web application"},"Web","8836****-q2w5","Mar 4, 2026"]]},{"kind":"note","text":"After this dialog closes the console shows only the last four characters of the secret."}]}} />
+
+</Step>
+
+<Step>
+
+### If keys are blocked: paste the values into Awwtomation, authorize, and pick the project
+
+On Awwtomation's Google BigQuery connect form, open **More options** and paste the values into **OAuth Client ID** and **OAuth Client Secret**. Under **Extra permissions**, tick **Query Google Sheets and Drive tables** only if a table reads from a Sheet or Drive file, and **Use the BigQuery Migration API** only if the AI should translate SQL from another warehouse. Click **Continue**, click **Advanced** on the **Google hasn't verified this app** screen and continue, leave every box ticked, then choose the project to run queries in.
+
+</Step>
+
+</Steps>
+
+## Add Google BigQuery to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Google BigQuery through its own Google app. When the form says **One click, no setup**, click **Connect Google**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+One Google sign-in can cover several Google connectors: tick the others under **Also connect with this sign-in** and each one becomes its own connection.
+
+In the Awwtomation app, open **Marketplace** and pick **Google BigQuery** to open **Connect Google BigQuery**.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="google-bigquery" />
+
+<CallbackUrl slug="google-bigquery" />
+
+**Accounts.** The form has no workspace step: you choose the projects to connect, and the workspace each one goes in, after you sign in.
+
+**Connect.** Click **Continue**, sign in to Google BigQuery and approve the request. Google BigQuery signs in with OAuth, so an Owner or Admin has to connect it.
+
+### Choose the projects to connect
+
+After you sign in, Awwtomation lists the projects this login can reach under **Select projects to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each project becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Google BigQuery; the switch then shows **Grant write access at Google BigQuery**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Google BigQuery while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Choose the permissions
+
+The connect form lists Google BigQuery's permissions as checkboxes, and Awwtomation asks for exactly the ones you tick. A tool whose permission is left out stays listed but fails when called, so keep the defaults unless you mean to narrow access.
+
+<ScopePicker slug="google-bigquery" />
+
+## Check the connection
+
+After you paste the key or finish the consent, Awwtomation lists the projects the account holds a role on. Pick one and the connector shows Connected with the project's name and id. Awwtomation checks it by listing the project's datasets and dry-running SELECT 1, so nothing is billed. Ask the AI to list your datasets and their names come back.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Key creation is not allowed on this service account, or an organization policy blocks it","cause":"Google enforces iam.disableServiceAccountKeyCreation by default on organizations created on or after May 3, 2024.","fix":"Ask an organization admin to lift that policy for the project, or follow the steps in this guide that start with \"If keys are blocked\"."},{"problem":"Awwtomation says Google refused the service account key","cause":"The key or the service account was deleted or disabled in the Google Cloud console.","fix":"Create a new JSON key under the account's Keys tab and reconnect Google BigQuery."},{"problem":"Awwtomation says the service account has no BigQuery access in the project","cause":"It has no role in the project you picked.","fix":"In IAM & Admin → IAM, give the account's email address BigQuery Job User and BigQuery Data Viewer, or pick another project."},{"problem":"Error 400: redirect_uri_mismatch","cause":"The Authorized redirect URI on the client does not exactly match the callback URL Awwtomation sends, usually a trailing slash or http instead of https.","fix":"Open the client under Google Auth Platform → Clients and paste the callback URL straight from the Awwtomation connect form. Changes can take a few minutes to take effect."},{"problem":"The connection works for about a week, then stops with invalid_grant","cause":"The app is still in Testing on the Audience page, so Google expired the refresh token 7 days after consent. Awwtomation reports it as Google's 7 day Testing-mode expiry.","fix":"Go to Google Auth Platform → Audience, click Publish app, then reconnect Google BigQuery in Awwtomation."},{"problem":"Access Denied: Project PROJECT_ID: User does not have bigquery.jobs.create permission in project PROJECT_ID","cause":"The Google account can see data but has no role that runs jobs in the project you picked, so every query fails.","fix":"Grant the account BigQuery Job User (or BigQuery User) on that project in IAM & Admin → IAM, or reconnect and pick a project where it can run jobs. Tables elsewhere stay readable by their full project.dataset.table name."},{"problem":"The project you want is missing from the picker","cause":"The picker only lists projects where the account holds a project-level role, plus a service account's own project. A dataset shared with you directly does not make its project appear.","fix":"Pick a project you can run jobs in, then query the shared tables by their full project.dataset.table name."},{"problem":"Access Denied: BigQuery BigQuery: Permission denied while getting Drive credentials","cause":"The table reads from a Google Sheet or Drive file, and the connection was made without the Drive permission, or the Google account cannot open that file.","fix":"On an OAuth client connection, disconnect, then connect again with Query Google Sheets and Drive tables ticked and both boxes left ticked on the consent screen, and make sure the file is shared with that Google account. On a service account key, share the file with the service account's email address."},{"problem":"Query exceeded limit for bytes billed: 107374182400","cause":"Awwtomation sends a 100 GiB maximumBytesBilled with every query by default, and BigQuery refused this one before running it, at no charge.","fix":"Run dry_run_query to see the size, select fewer columns or filter on a partition, or pass a higher maximumBytesBilled when you really mean to scan that much."}]} />
+
+## Related links
+
+- [Google BigQuery API documentation](https://cloud.google.com/bigquery/docs/reference/rest)
+- [Google BigQuery credentials screen](https://console.cloud.google.com/iam-admin/serviceaccounts)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

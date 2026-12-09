@@ -1,0 +1,202 @@
+{
+  "slug": "vimeo",
+  "credentialSummary": "You paste one value into Awwtomation: an access token from a small app you make in Vimeo's developer site. Making the app and the token takes about two minutes, costs nothing and needs no review.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Vimeo account you can sign in to",
+    "Nothing to install. The app you make is only a place for the token to live, so any name will do",
+    "A minute to copy the token when it is generated"
+  ],
+  "console": {
+    "name": "Vimeo Developer",
+    "entryUrl": "https://developer.vimeo.com/apps",
+    "theme": "light",
+    "brand": "#11A2C1",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Jordan Lee",
+      "actions": ["Help"]
+    },
+    "nav": [
+      { "label": "My Apps", "icon": "LayoutGrid", "section": "Developer" },
+      { "label": "API Reference", "icon": "BookOpen", "section": "Developer" },
+      { "label": "Help", "icon": "CircleHelp", "section": "Developer" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open My Apps and start a new app",
+      "body": "Sign in to Vimeo and go to **developer.vimeo.com/apps**. This is the **My Apps** page. Click **Create an app**. In Vimeo's terms an app can be as small as a script, so you are not building anything: it only gives the token somewhere to live.",
+      "url": "https://developer.vimeo.com/apps",
+      "screen": {
+        "url": "developer.vimeo.com/apps",
+        "sidebarActive": "My Apps",
+        "breadcrumb": "Developer",
+        "bodyTitle": "My Apps",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [{ "label": "Create an app", "primary": true, "mark": true }]
+          },
+          { "kind": "empty", "text": "Your apps appear here." }
+        ]
+      }
+    },
+    {
+      "title": "Name the app and create it",
+      "body": "Give the app any **App name**, such as **Awwtomation**, and a short **Brief description**. For **Will people besides you be able to access your app?** choose **No**. Tick the box to agree to the **Vimeo Developer Addendum** and the **Vimeo Terms of Service**, then click **Create App**.",
+      "url": "https://developer.vimeo.com/apps/new",
+      "screen": {
+        "url": "developer.vimeo.com/apps/new",
+        "sidebarActive": "My Apps",
+        "breadcrumb": "My Apps",
+        "bodyTitle": "Create a new app",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "App details",
+            "fields": [
+              { "label": "App name", "value": "Awwtomation", "placeholder": "Add a name for your app", "mono": false },
+              { "label": "Brief description", "value": "Connects my Vimeo account to Awwtomation", "placeholder": "", "mono": false }
+            ],
+            "buttons": [{ "label": "Create App", "primary": true, "mark": true }]
+          },
+          {
+            "kind": "kv",
+            "rows": [["Will people besides you be able to access your app?", "No"]]
+          },
+          {
+            "kind": "note",
+            "text": "The confirmation box above the button must be ticked before Vimeo creates the app."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Generate an access token",
+      "body": "Vimeo opens your app's page. Scroll to **Generate an access token**. Pick **Authenticated (you)**, because an **Unauthenticated** token only sees public data and Awwtomation will refuse it. Tick the scopes: **Public**, **Private**, **Create**, **Edit**, **Delete**, **Interact**, **Upload** and **Stats** for everything, or **Public**, **Private** and **Stats** for read-only use. Click **Generate**.",
+      "url": "https://developer.vimeo.com/apps",
+      "screen": {
+        "url": "developer.vimeo.com/apps/123456",
+        "sidebarActive": "My Apps",
+        "breadcrumb": "My Apps",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Generate an access token",
+        "elements": [
+          {
+            "kind": "kv",
+            "rows": [["Token type", "Authenticated (you)"]]
+          },
+          {
+            "kind": "table",
+            "head": ["Scope", "Ticked"],
+            "rows": [
+              ["Public (required)", "Yes"],
+              ["Private", "Yes"],
+              ["Create", "Yes"],
+              ["Edit", "Yes"],
+              ["Delete", "Yes"],
+              ["Interact", "Yes"],
+              ["Upload", "Yes"],
+              ["Stats", "Yes"]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [{ "label": "Generate", "primary": true, "mark": true }]
+          },
+          {
+            "kind": "note",
+            "text": "Vimeo asks for Private before it lets you tick most other scopes."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "The new token appears under **Personal Access Tokens** on the same page. Copy it right away and keep it private, because anyone who has it can use your account within its scopes. The **Client identifier** and **Client secrets** on this page are not tokens, so leave those alone.",
+      "url": "https://developer.vimeo.com/apps",
+      "screen": {
+        "url": "developer.vimeo.com/apps/123456",
+        "sidebarActive": "My Apps",
+        "breadcrumb": "My Apps",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Personal Access Tokens",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Copy your token now and keep it somewhere safe."
+          },
+          {
+            "kind": "panel",
+            "title": "New token",
+            "fields": [
+              { "label": "Token", "value": "3f7a9c1e5b2d4f6a8c0e...", "placeholder": "", "mono": true }
+            ],
+            "buttons": [{ "label": "Copy", "primary": true, "mark": true }]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation",
+      "body": "In Awwtomation open **Marketplace**, find **Vimeo**, click **Connect** and paste the token into **Access token**. Awwtomation checks it against your account, names the connection after your Vimeo user and stores the token encrypted."
+    }
+  ],
+  "scopeNotes": [
+    { "scope": "Public and Private", "why": "Reading your videos, folders, showcases, captions and comments. Vimeo needs Private before most other scopes can be ticked." },
+    { "scope": "Stats", "why": "Analytics: views, finishes and time watched. What you can see also depends on your Vimeo plan." },
+    { "scope": "Edit", "why": "Changing titles, privacy, tags, chapters and captions on what you already have." },
+    { "scope": "Create", "why": "Making folders, showcases and live events." },
+    { "scope": "Upload", "why": "Adding new videos, thumbnails and caption files." },
+    { "scope": "Delete", "why": "Deleting videos, folders and showcases. Leave it unticked if the AI should never delete anything. Changes still wait until an owner or admin allows write actions in Awwtomation." },
+    { "scope": "Interact", "why": "Commenting, liking, following and adding videos to your watch later queue." },
+    { "scope": "Purchased, Promo codes and Video files", "why": "Optional. On Demand purchases, On Demand promotions, and links to your own video files. Tick them only if you use those." }
+  ],
+  "verify": "Awwtomation reads the token's own details, shows the connection under your Vimeo name and notes the scopes it has, including when it is read-only. Asking the AI to list your five newest videos confirms it works.",
+  "troubleshooting": [
+    {
+      "problem": "\"Vimeo did not accept this access token. On your app's page at developer.vimeo.com/apps, generate a new one under Generate an access token and paste that. The Client identifier and Client secret on the same page are not tokens.\"",
+      "cause": "Part of the token was missed when copying, the token was deleted, or the client identifier or a client secret was pasted instead.",
+      "fix": "Generate a new token on your app's page, copy the whole value and paste it into Awwtomation."
+    },
+    {
+      "problem": "\"This token is Unauthenticated, so it is not tied to your Vimeo account.\"",
+      "cause": "Unauthenticated was picked when the token was generated. That kind only sees public data.",
+      "fix": "Generate a new token with Authenticated (you) selected and connect with that."
+    },
+    {
+      "problem": "A tool answers that it needs a scope",
+      "cause": "The token was generated without that scope, and a token cannot gain scopes later.",
+      "fix": "Generate a new token with the scope ticked, then reconnect Vimeo in Awwtomation with it."
+    },
+    {
+      "problem": "Vimeo refuses an upload",
+      "cause": "Your app may need upload access. Vimeo's guide asks for it before uploading, and a Vimeo Free account has to ask through support.",
+      "fix": "On your app's page find Upload Access under Permissions and choose Request Upload Access. On a Free account, open a ticket with Vimeo support instead."
+    },
+    {
+      "problem": "A connection that used to work now fails",
+      "cause": "Vimeo automatically deletes tokens that look inactive, or the token was deleted under Personal Access Tokens.",
+      "fix": "Generate a new token and reconnect Vimeo in Awwtomation."
+    },
+    {
+      "problem": "A team's videos do not show up",
+      "cause": "A token belongs to one Vimeo user and works on that user's library by default.",
+      "fix": "Ask the AI to use the team owner's user id. Your Vimeo user must be on the team, and Vimeo applies your role there."
+    }
+  ],
+  "apiBaseUrl": "https://api.vimeo.com (Accept: application/vnd.vimeo.*+json;version=3.4)",
+  "rateLimits": "Vimeo limits each person per minute according to their Vimeo membership, and doubles the quota for requests that ask for specific fields, which Awwtomation does by default when reading videos. Above the limit it answers 429 until the next minute.",
+  "sources": [
+    "https://developer.vimeo.com/api/guides/start",
+    "https://developer.vimeo.com/api/authentication",
+    "https://developer.vimeo.com/api/reference",
+    "https://developer.vimeo.com/guidelines/rate-limiting",
+    "https://developer.vimeo.com/api/upload/videos",
+    "https://developer.vimeo.com/api/guides/folders"
+  ]
+}

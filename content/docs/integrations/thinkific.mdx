@@ -1,0 +1,97 @@
+---
+title: "Thinkific"
+description: "Connect Thinkific to enroll students, track course progress and quiz results, look up orders and coupons, and manage courses and communities."
+slug: "thinkific"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developers.thinkific.com/api/api-documentation"
+tagline: "Connect Thinkific to enroll students, track course progress and quiz results, look up orders and coupons, and manage courses and communities."
+---
+You paste one value into Awwtomation: a Thinkific API Access Token, made under Settings, Code & Analytics, API Access Tokens. No subdomain, no app to install.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.thinkific.com/api/public/v1"},{"label":"Rate limits","value":"REST: 120 requests a minute per site and 10 at a time, with a 429 and a RateLimit-Reset header past that; Plus sites can ask for more. GraphQL: 2000 cost points a minute, 1000 in one query, depth 15, 100 rows a page."}]} />
+
+## What you need
+
+- A Thinkific site on the Grow plan or above (Pro + Growth on some older plans). The Start plan does not include the API
+- A site owner or admin login, to reach Settings
+- A few features are limited further: multi-item checkout and subscription changes need Plus with Thinkific Payments
+
+## Get your Thinkific credentials
+
+<Steps>
+
+<Step>
+
+### Open Code & Analytics in your site's settings
+
+Sign in to your Thinkific site's admin, click **Settings**, then open the **Code & Analytics** tab and scroll to the **API Access Tokens** section. If you see only an **API** section with a key, keep scrolling: Awwtomation needs an API Access Token, not that older API key.
+
+<StepScreen console={{"name":"Thinkific","theme":"light","brand":"#271526","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"ChartBar"},{"label":"Manage learning content","icon":"FileText"},{"label":"Market & sell","icon":"Tag"},{"label":"Manage students","icon":"Users"},{"label":"Design your site","icon":"Table"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"your-site.thinkific.com/manage/settings","sidebarActive":"Settings","breadcrumb":"Settings / Code & Analytics","bodyTitle":"Settings","tabs":{"items":["General","Code & Analytics"],"active":"Code & Analytics"},"elements":[{"kind":"toolbar","buttons":[{"label":"Add API access token","primary":true,"mark":true}]},{"kind":"empty","text":"API Access Tokens","hint":"Tokens you add show here with their name and expiry date."}]}} />
+
+</Step>
+
+<Step>
+
+### Add a token and choose its expiry
+
+Click **Add API access token**, enter a name such as **Awwtomation**, choose an expiry date and click **Save**. The token stops working on that date, so pick one that suits you and note it somewhere: you will make a new one then.
+
+<StepScreen console={{"name":"Thinkific","theme":"light","brand":"#271526","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"ChartBar"},{"label":"Manage learning content","icon":"FileText"},{"label":"Market & sell","icon":"Tag"},{"label":"Manage students","icon":"Users"},{"label":"Design your site","icon":"Table"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"your-site.thinkific.com/manage/settings","sidebarActive":"Settings","breadcrumb":"Settings / Code & Analytics / API Access Tokens","bodyTitle":"Add API access token","elements":[{"kind":"panel","title":"New token","fields":[{"label":"Name","value":"Awwtomation"},{"label":"Expiry date","value":"Choose a date"}],"buttons":[{"label":"Save","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Copy the value under **API Access Token** now. Thinkific shows it only once; afterwards only the name and expiry date are listed.
+
+<StepScreen console={{"name":"Thinkific","theme":"light","brand":"#271526","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"ChartBar"},{"label":"Manage learning content","icon":"FileText"},{"label":"Market & sell","icon":"Tag"},{"label":"Manage students","icon":"Users"},{"label":"Design your site","icon":"Table"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"your-site.thinkific.com/manage/settings","sidebarActive":"Settings","breadcrumb":"Settings / Code & Analytics / API Access Tokens","bodyTitle":"API Access Tokens","elements":[{"kind":"banner","tone":"warn","text":"Copy this now. These values are only shown once."},{"kind":"panel","title":"Awwtomation","fields":[{"label":"API Access Token","value":"••••••••••••••••••••••••••••••••a7c4","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+In Awwtomation, paste the token into **API Access Token** and connect. Awwtomation checks it and shows your site's name. The token reaches only that one site, so there is nothing more to choose.
+
+</Step>
+
+</Steps>
+
+## Add Thinkific to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Thinkific** to open **Connect Thinkific**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="thinkific" />
+
+**Check and connect.** As you paste, the form checks the credential with Thinkific and shows the account it reached, and whether the key can make changes or is read-only. **Connect Thinkific** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Thinkific while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Thinkific connection Verified with your site's name and records its web address and currency. Asking the AI to list your courses returns them.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Thinkific did not accept this token","cause":"","fix":"The token was removed, has passed its expiry date, or was not copied whole; or you copied the older API key rather than an API Access Token. A site below the Grow plan gets the same answer. Check the plan, make a new token under Code & Analytics and paste that."},{"problem":"A course is missing, or a course id says not found","cause":"","fix":"Courses made with the new course builder are not in Thinkific's REST API. Ask the AI to use list_courses_graphql and get_course_graphql, which reach them."},{"problem":"A student only has the free preview","cause":"","fix":"Thinkific treats an enrollment with no activation date as a preview. Awwtomation's tools give full access unless asked otherwise; for an existing enrollment, ask the AI to activate it with update_enrollment."},{"problem":"A call says the API rate limit was exceeded","cause":"","fix":"Thinkific allows 120 REST requests a minute per site, 10 at a time, and 2000 GraphQL points a minute. Wait a minute, and ask for fewer rows at a time."},{"problem":"A feature is refused as forbidden","cause":"","fix":"Thinkific limits some features by plan, and enrollment changes need Grow or above. Check which plan the site is on."},{"problem":"A beta tool stopped working or changed","cause":"","fix":"Tools marked Beta use Thinkific's beta GraphQL API, which it may change without notice. Tell Awwtomation support which tool it was."}]} />
+
+## Related links
+
+- [Thinkific API documentation](https://developers.thinkific.com/api/api-documentation)
+- [Thinkific credentials screen](https://www.thinkific.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

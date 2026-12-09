@@ -1,0 +1,88 @@
+---
+title: "Descript"
+description: "Connect Descript to import media, edit projects with its Underlord AI, publish videos and read transcripts. Step-by-step MCP setup for Claude and ChatGPT."
+slug: "descript"
+authKind: "credentials"
+category: "AI, Voice & Media"
+providerDocsUrl: "https://help.descript.com/api-and-mcp/api"
+tagline: "Connect Descript to import media, edit projects with its Underlord AI, publish videos and read transcripts."
+---
+You paste one value into Awwtomation: a Descript API token.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://descriptapi.com/v1"},{"label":"Rate limits","value":"Descript answers 429 with a Retry-After header in seconds when you go over a limit, and does not publish one number for the whole API. It states 1000 requests an hour per user for reading published pages."}]} />
+
+## What you need
+
+- A Descript account on a paid plan. Descript says API access is available for all paying users
+- Access to the Drive your AI should use. A token has your permissions on that Drive and no others
+
+## Get your Descript credentials
+
+<Steps>
+
+<Step>
+
+### Open API tokens in Descript
+
+Sign in at **web.descript.com** and open **Settings**. Select **API tokens** from the sidebar, then click **Create token**.
+
+[Go to this page in Descript](https://web.descript.com/)
+
+</Step>
+
+<Step>
+
+### Name the token, choose a Drive and copy it
+
+Give the token a name like **Awwtomation**, and select the Drive your AI should use. A token reaches only that Drive. Click **Create token** and copy it right away, because Descript will not show it again. If you lose it, create a new one.
+
+[Go to this page in Descript](https://web.descript.com/)
+
+<StepScreen console={{"name":"Descript","theme":"light","brand":"#651a39","sidebarDark":false,"nav":[{"label":"Account","icon":"User"},{"label":"API tokens","icon":"Key"}],"topbar":{"search":false,"account":"Acme Drive","actions":[]}}} screen={{"url":"web.descript.com","sidebarActive":"API tokens","breadcrumb":"Settings / API tokens","bodyTitle":"API tokens","bodySubtitle":"A token lets an app use the Descript API on one Drive.","elements":[{"kind":"panel","title":"Create token","fields":[{"label":"Name","value":"Awwtomation","placeholder":null,"mono":false},{"label":"Drive","value":"Acme Drive","placeholder":null,"mono":false}],"buttons":[{"label":"Create token","primary":true,"mark":true}]},{"kind":"note","text":"This view is a simplified sketch: the labels on your page may differ slightly. The token is shown only once."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+In Awwtomation, paste the token into **API token** and connect. Awwtomation checks it with Descript and names the connection after your Drive. New connections start read-only, so your AI can search your Drive, open projects, check jobs and read transcripts, but cannot import, edit or publish anything until an owner or admin allows write actions.
+
+</Step>
+
+</Steps>
+
+## Add Descript to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Descript** to open **Connect Descript**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="descript" />
+
+**Check and connect.** As you paste, the form checks the credential with Descript and shows the account it reached, and whether the key can make changes or is read-only. **Connect Descript** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Descript while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Descript connection Verified and labels it with your Drive's name. Asking the AI to list your latest projects returns real results and uses no media minutes or AI credits.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Descript did not accept this API token...\"","cause":"The token was copied incompletely or has been removed. API access also needs a paid Descript plan.","fix":"Check that your plan is a paid one. Then, in Descript, open Settings, go to API tokens, create a new token and copy it right away."},{"problem":"\"This Descript token is not tied to a Drive...\"","cause":"Descript reports no Drive for this token, so it cannot reach any projects.","fix":"Create a new token in Descript under Settings, API tokens, and choose a Drive for it."},{"problem":"A project you know exists is missing, or answers 403 or 404","cause":"A token reaches one Drive only, and that project is on another one or is not shared with you.","fix":"Ask your AI which Drive the connection is tied to. To work on another Drive, create a token for it and connect it too."},{"problem":"An import or edit answers 402","cause":"The Drive has run out of media minutes for imports, or AI credits for edits. Nothing started.","fix":"Add more in Descript, then ask again."},{"problem":"An import fails, or a link is refused","cause":"YouTube links do not work, and a link must open the file directly, be readable from the internet and support Range requests.","fix":"Use a direct link to the file, signed for 12 to 48 hours if it is private, or have your AI send the file itself."},{"problem":"Your AI says it cannot import, edit or publish","cause":"New connections are read-only in Awwtomation.","fix":"An owner or admin can allow write actions for this connection in Awwtomation."}]} />
+
+## Related links
+
+- [Descript API documentation](https://help.descript.com/api-and-mcp/api)
+- [Descript credentials screen](https://web.descript.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,114 @@
+---
+title: Gemini CLI
+seoTitle: Connect Gemini CLI to Awwtomation MCP
+description: Connect Gemini CLI to Awwtomation with gemini mcp add or settings.json using httpUrl, then sign in through your browser and check the server status with /mcp.
+---
+
+Gemini CLI adds Awwtomation with one `gemini mcp add` command, or an `httpUrl` entry in `~/.gemini/settings.json`. The first time it uses the server, it opens your browser so you can sign in and approve your connectors.
+
+<FactRow
+  items={[
+    { label: "Server name", value: "awwtomation" },
+    { label: "URL", value: "https://app.awwtomation.com/mcp" },
+    { label: "Config key", value: "httpUrl" },
+    { label: "Config file", value: "~/.gemini/settings.json" }
+  ]}
+/>
+
+<Callout type="warn">
+  Gemini CLI stopped serving Google AI Pro, Ultra and free accounts on 18 June 2026. It still works with a paid Gemini API key or a Gemini Code Assist Standard or Enterprise licence.
+</Callout>
+
+## Connect Gemini CLI to Awwtomation
+
+<Steps>
+<Step>
+
+### Add the server
+
+<Tabs items={["Command", "settings.json"]}>
+<Tab value="Command">
+
+```bash
+gemini mcp add --transport http --scope user awwtomation https://app.awwtomation.com/mcp
+```
+
+`--scope user` makes Awwtomation available in every project. Leave it out to add the server to the current project only.
+
+</Tab>
+<Tab value="settings.json">
+
+Add the entry to `~/.gemini/settings.json`. The key must be `httpUrl`:
+
+```json
+{
+  "mcpServers": {
+    "awwtomation": {
+      "httpUrl": "https://app.awwtomation.com/mcp"
+    }
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
+</Step>
+<Step>
+
+### Sign in
+
+Start Gemini CLI. It notices that Awwtomation needs a sign-in and opens your browser. If nothing opens, start the sign-in yourself:
+
+```text
+/mcp auth awwtomation
+```
+
+</Step>
+<Step>
+
+### Approve the connectors
+
+On Awwtomation's consent screen, sign in if needed, tick the connections Gemini CLI may reach, and press **Authorize**.
+
+</Step>
+<Step>
+
+### Confirm the tools loaded
+
+Run `/mcp`. Under **MCP Servers Status**, awwtomation shows as connected with its tools. Ask Gemini to `list_connections` to see exactly what it can reach.
+
+</Step>
+</Steps>
+
+## Troubleshooting
+
+<Troubleshooting
+  items={[
+    {
+      problem: "Awwtomation is in settings.json but will not connect",
+      cause: "Gemini CLI reads a url key as the older SSE transport, which Awwtomation does not use.",
+      fix: "Rename the key to httpUrl and restart Gemini CLI."
+    },
+    {
+      problem: "Awwtomation only shows in one project",
+      cause: "The add command was run without --scope user.",
+      fix: "Run it again with --scope user."
+    },
+    {
+      problem: "A connector says it needs reconnecting",
+      cause: "The tool's own sign-in expired inside Awwtomation. Gemini CLI is still connected.",
+      fix: "Reconnect the connector in Awwtomation. Gemini CLI picks it up again on its next request."
+    },
+    {
+      problem: "Connected, but no tools show",
+      cause: "Gemini CLI only gets the connections ticked on the consent screen.",
+      fix: "Connect a tool in Awwtomation, then remove the server, add it again and approve once more."
+    }
+  ]}
+/>
+
+## Related
+
+- [Claude Code](/docs/clients/claude-code/) and [Codex](/docs/clients/codex/) are other terminal agents.
+- [Gemini CLI MCP server documentation](https://geminicli.com/docs/tools/mcp-server/)

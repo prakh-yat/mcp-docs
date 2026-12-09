@@ -1,0 +1,77 @@
+---
+title: Quickstart
+seoTitle: "Awwtomation quickstart: sign up to first tool call"
+description: Get started with Awwtomation. Create an account, connect your first tool from the Marketplace, add the MCP URL to your AI client and run your first tool call.
+---
+
+Getting started takes four moves: create an account, connect one tool, add the Awwtomation URL to your AI client, and ask it something. Your first workspace is created for you during sign-up, so there is nothing to set up in between.
+
+<Steps>
+<Step>
+
+### Create your account
+
+Go to [app.awwtomation.com/signup](https://app.awwtomation.com/signup). Choose **Sign up with Google**, or use your email and a password and then enter the code we email you.
+
+The first person to sign up with a company email domain creates the organization for that domain and becomes its Owner. Colleagues on the same domain need an invitation to join. Personal addresses, such as Gmail or Outlook, each get an organization of their own.
+
+</Step>
+<Step>
+
+### Answer a few questions and pick a plan
+
+A short setup asks how you will use Awwtomation and which AI client you use. Your answer only decides whose setup steps the app shows you; the same URL works in all of them.
+
+Then choose a plan. **Free** needs no card and takes you straight into the app. A paid plan starts a 14-day free trial once you add a card at checkout, and you are not charged if you cancel before it ends.
+
+Awwtomation then creates your first workspace, named after you. You can rename it or add more later under **Settings → General**.
+
+</Step>
+<Step>
+
+### Connect a tool
+
+Open **Marketplace**, pick a connector and follow its form. The badge on each card tells you whether it is one click, a pasted key or your own developer app. Every connector also has a page in these docs with the exact values to enter.
+
+<ConnectorStrip slugs={["klaviyo", "shopify", "stripe", "notion"]} />
+
+Awwtomation checks the credential with the provider straight away. When it passes, the connection shows **Verified** and its tools are ready. [Connect your first integration](/docs/get-started/first-integration/) goes into more detail.
+
+</Step>
+<Step>
+
+### Add the URL to your AI client
+
+Open **Connect to your AI** in the app for the steps that match your client, or copy **Your MCP URL** from the sidebar:
+
+```text
+https://app.awwtomation.com/mcp
+```
+
+Add it as a remote MCP server or custom connector. Your client registers itself, sends you to a consent screen, and you tick the workspaces and connectors it may reach before pressing **Authorize**. [Choosing an AI client](/docs/get-started/choosing-a-client/) links to a guide for each client.
+
+</Step>
+<Step>
+
+### Ask it something
+
+Ask a question that needs the tool. With Klaviyo connected, for example:
+
+> List my Klaviyo segments and tell me which one has the most profiles.
+
+The client first calls `list_connections` to see what it can reach, then uses the Klaviyo tools to answer.
+
+</Step>
+</Steps>
+
+<Callout type="warn">
+  Every new connection starts read only. To let your AI client change anything, an Owner or Admin switches on **Allow write actions** on the connection's **Configure** page, which needs a paid plan. Once that is on, writes run as soon as the agent calls them, so grant each client only the connectors it needs. See [access modes](/docs/concepts/access-modes/).
+</Callout>
+
+## Next steps
+
+<Cards>
+  <Card title="Invite your team" href="/docs/concepts/members-and-permissions/" description="Roles, invitations and per-person access." />
+  <Card title="Workspaces" href="/docs/concepts/organizations-and-workspaces/" description="Split connections by client or brand." />
+  <Card title="Connectors that need approval" href="/docs/get-started/approval-required/" description="Plan ahead for vendor reviews and paid tiers." />
+</Cards>

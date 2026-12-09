@@ -1,0 +1,288 @@
+{
+  "slug": "judgeme",
+  "credentialSummary": "Your Judge.me shop domain in myshopify.com form plus the Private API token, both read off the View API tokens panel in Settings, Integrations.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Judge.me account installed on a Shopify store. Judge.me is sunsetting WooCommerce, BigCommerce, Squarespace, Square, Duda and PrestaShop",
+    "Access to the Judge.me admin's Settings area, as store owner or a user granted admin permissions",
+    "Use the PRIVATE token. The public token is read only and works for widget GET calls"
+  ],
+  "console": {
+    "name": "Judge.me",
+    "entryUrl": "https://app.judge.me/settings/integrations",
+    "theme": "light",
+    "brand": "#339999",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search reviews",
+      "account": "Northwind Supply",
+      "actions": [
+        "Help",
+        "See latest updates",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Home",
+        "icon": "House"
+      },
+      {
+        "label": "Reviews",
+        "icon": "Star",
+        "badge": "24"
+      },
+      {
+        "label": "Import Reviews",
+        "icon": "Download",
+        "section": "Settings"
+      },
+      {
+        "label": "Request Reviews",
+        "icon": "Mail",
+        "section": "Settings"
+      },
+      {
+        "label": "Request Scheduling",
+        "icon": "Clock",
+        "section": "Settings"
+      },
+      {
+        "label": "Email Templates",
+        "icon": "FileText",
+        "section": "Settings"
+      },
+      {
+        "label": "Widgets",
+        "icon": "Layers",
+        "section": "Settings"
+      },
+      {
+        "label": "Social Sharing",
+        "icon": "Share2",
+        "section": "Settings"
+      },
+      {
+        "label": "Google, SEO and AI",
+        "icon": "Globe",
+        "section": "Settings"
+      },
+      {
+        "label": "Coupons",
+        "icon": "Tag",
+        "section": "Settings"
+      },
+      {
+        "label": "Referrals",
+        "icon": "Megaphone",
+        "section": "Settings"
+      },
+      {
+        "label": "Integrations",
+        "icon": "Plug",
+        "section": "Settings"
+      },
+      {
+        "label": "Advanced",
+        "icon": "Wrench",
+        "section": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Settings, then Integrations",
+      "body": "From the Judge.me admin, open **Settings** and then **Integrations**. Click **View API tokens** in the top right corner.",
+      "url": "https://app.judge.me/settings/integrations",
+      "screen": {
+        "url": "app.judge.me/settings/integrations",
+        "sidebarActive": "Integrations",
+        "breadcrumb": "Settings / Integrations",
+        "bodyTitle": "Integrations",
+        "bodySubtitle": "Connect Judge.me to the other apps running on your store.",
+        "tabs": {
+          "items": [
+            "All",
+            "Email marketing",
+            "Helpdesk",
+            "Automation"
+          ],
+          "active": "All"
+        },
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "View API tokens",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Integration",
+              "Category",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Klaviyo",
+                  "sub": "Sync review events"
+                },
+                "Email marketing",
+                {
+                  "pill": "Not connected",
+                  "tone": "neutral"
+                }
+              ],
+              [
+                {
+                  "t": "Gorgias",
+                  "sub": "Reviews in tickets"
+                },
+                "Helpdesk",
+                {
+                  "pill": "Connected",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "Shopify Flow",
+                  "sub": "Trigger on new review"
+                },
+                "Automation",
+                {
+                  "pill": "Not connected",
+                  "tone": "neutral"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Every configuration area sits under Settings in the current Judge.me admin."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Private API token",
+      "body": "Copy the value labelled **Your Private API Token**. Do not copy **Your Public API Token**.",
+      "url": "https://app.judge.me/settings/integrations",
+      "screen": {
+        "url": "app.judge.me/settings/integrations",
+        "sidebarActive": "Integrations",
+        "breadcrumb": "Settings / Integrations",
+        "bodyTitle": "Integrations",
+        "bodySubtitle": "Connect Judge.me to the other apps running on your store.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "API tokens",
+            "fields": [
+              {
+                "label": "Your Public API Token",
+                "value": "7c31****9a02",
+                "placeholder": null,
+                "mono": true
+              },
+              {
+                "label": "Your Private API Token",
+                "value": "b48e****15dd",
+                "placeholder": null,
+                "mono": true
+              },
+              {
+                "label": "Your Shop domain",
+                "value": "northwind-supply.myshopify.com",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Copy private token",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Close",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Private token is read and write. Keep it server side only."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the shop domain from the same panel",
+      "body": "Copy **Your Shop domain**, shown in `something.myshopify.com` form.",
+      "url": "https://app.judge.me/settings/integrations"
+    },
+    {
+      "title": "Paste both values into Awwtomation",
+      "body": "In Awwtomation, open the Judge.me connector, put the domain in **Shop domain** and the private token in **Private API token**. Click **Connect**.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Private API token",
+      "why": "Read and write. Required for reading and moderating reviews, replying to customers, sending review requests and creating reviews via POST."
+    },
+    {
+      "scope": "Public API token",
+      "why": "Read only and widget scoped. It authenticates widget GET calls but fails on everything else, so Awwtomation asks for the private token instead."
+    },
+    {
+      "scope": "shop_domain",
+      "why": "Judge.me scopes every request to a single store, so this parameter travels alongside the token on every call."
+    }
+  ],
+  "verify": "Awwtomation marks the Judge.me connector Connected and a test review listing returns your store's recent reviews with the right product names.",
+  "troubleshooting": [
+    {
+      "problem": "401 or an empty review list",
+      "cause": "You pasted the public token instead of the private one.",
+      "fix": "Reopen Settings, Integrations, View API tokens and copy the value labelled Your Private API Token."
+    },
+    {
+      "problem": "Requests return reviews for the wrong store, or none at all",
+      "cause": "The shop domain is your custom storefront domain rather than the myshopify.com one Judge.me keys on.",
+      "fix": "Use the exact Shop domain string shown on the API tokens panel, for example northwind-supply.myshopify.com. Pasting the full URL is fine, Awwtomation trims it to the bare host."
+    },
+    {
+      "problem": "Duplicate reviews appear after one create call",
+      "cause": "A known Judge.me issue when the cf_answers array is sent with non-empty values.",
+      "fix": "Omit custom form answers when creating reviews through the API, or leave the array empty."
+    },
+    {
+      "problem": "Cannot find Settings, Integrations",
+      "cause": "The store is on a platform Judge.me is sunsetting, or your user has no admin permission.",
+      "fix": "Ask the store owner to open the page and share the private token, or check Judge.me access and user permissions."
+    }
+  ],
+  "apiBaseUrl": "https://judge.me/api/v1",
+  "rateLimits": null,
+  "sources": [
+    "https://judge.me/help/en/articles/8409180-using-judge-me-api",
+    "https://judge.me/help/en/articles/11632753-getting-started-with-judge-me-new-app-design-2025",
+    "https://judge.me/help/en/",
+    "https://judge.me/help/en/collections/5598576-getting-started",
+    "https://apps.shopify.com/judgeme",
+    "https://app.judge.me/login"
+  ]
+}

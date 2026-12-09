@@ -1,0 +1,138 @@
+{
+  "slug": "shopify",
+  "credentialSummary": "You end up with three things to paste into Awwtomation: your *.myshopify.com store domain, plus the Client ID and Client secret of an app you create in the Shopify Dev Dashboard. You then tick the permissions and let Awwtomation run the OAuth install.",
+  "difficulty": "moderate",
+  "timeEstimate": "10 min",
+  "prerequisites": [
+    "A Shopify store you can install apps on, plus the store's *.myshopify.com domain",
+    "A Shopify account with access to a Dev Dashboard organization at dev.shopify.com",
+    "Store owner, or a staff account with the 'Manage and install apps' permission, to approve the install",
+    "Awwtomation's callback URL, copied from the Shopify connect form. It has to be pasted into the app before you connect"
+  ],
+  "console": {
+    "name": "Shopify Dev Dashboard",
+    "entryUrl": "https://dev.shopify.com/dashboard",
+    "theme": "light",
+    "brand": "#008060",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search apps and stores",
+      "account": "Acme Partners",
+      "actions": ["Help", "Notifications"]
+    },
+    "nav": [
+      {"label": "Apps", "icon": "Puzzle"},
+      {"label": "Stores", "icon": "Store"},
+      {"label": "Catalogs", "icon": "Boxes"},
+      {"label": "Settings", "icon": "Settings", "section": "Organization"},
+      {"label": "Members", "icon": "Users", "section": "Organization"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Create an app in the Dev Dashboard",
+      "body": "Open **Apps** in the left navigation and click **Create app** in the top right. Choose **Start from Dev Dashboard**, name the app `Awwtomation`, and click **Create**.",
+      "url": "https://dev.shopify.com/dashboard",
+      "screen": {
+        "url": "dev.shopify.com/dashboard/apps",
+        "sidebarActive": "Apps",
+        "breadcrumb": null,
+        "bodyTitle": "Apps",
+        "bodySubtitle": "Build and manage the apps in this organization.",
+        "elements": [
+          {"kind": "banner", "tone": "info", "text": "Custom apps are no longer created in the Shopify admin under Settings, Apps and sales channels. New apps are created here."},
+          {"kind": "toolbar", "buttons": [{"label": "Create app", "primary": true, "mark": true}]},
+          {"kind": "table", "head": ["App", "Distribution", "Status", "Created"],
+           "rows": [
+             [{"t": "Warehouse sync", "sub": "Custom distribution"}, "1 store", {"pill": "Installed", "tone": "success"}, "Mar 4, 2026"],
+             [{"t": "Returns portal", "sub": "Custom distribution"}, "Not distributed", {"pill": "Draft", "tone": "neutral"}, "Feb 2, 2026"]
+           ]},
+          {"kind": "note", "text": "Legacy custom apps made in the Shopify admin keep working."}
+        ]
+      }
+    },
+    {
+      "title": "Add Awwtomation's redirect URL and the access scopes, then release",
+      "body": "Open the app's **Versions** tab. Paste Awwtomation's callback URL into **Redirect URLs**, set the **App URL** to the same host, tick the scopes the tools need, and click **Release**.",
+      "url": "https://dev.shopify.com/dashboard",
+      "screen": {
+        "url": "dev.shopify.com/dashboard/apps/awwtomation/versions",
+        "sidebarActive": "Apps",
+        "breadcrumb": "Apps / Awwtomation",
+        "bodyTitle": "Versions",
+        "bodySubtitle": "Configuration takes effect only once a version is released.",
+        "tabs": {"items": ["Home", "Versions", "Settings", "Monitoring", "Distribution"], "active": "Versions"},
+        "elements": [
+          {"kind": "banner", "tone": "warn", "text": "You have unreleased configuration changes."},
+          {"kind": "panel", "title": "App configuration",
+           "fields": [
+             {"label": "App URL", "value": "https://app.awwtomation.com", "placeholder": null, "mono": true},
+             {"label": "Redirect URLs", "value": "https://app.awwtomation.com/api/providers/shopify/callback", "placeholder": null, "mono": true},
+             {"label": "Webhooks API version", "value": "2026-07", "placeholder": null, "mono": false}
+           ],
+           "checks": [
+             {"label": "read_products, write_products", "checked": true, "hint": "Product and variant tools"},
+             {"label": "read_orders, write_orders", "checked": true, "hint": "Order and fulfillment tools"},
+             {"label": "read_customers, write_customers", "checked": true, "hint": "Customer tools"},
+             {"label": "read_inventory, write_inventory", "checked": true, "hint": "Stock level tools"}
+           ],
+           "buttons": [{"label": "Release", "primary": true, "mark": true}, {"label": "Save draft", "primary": false}]},
+          {"kind": "note", "text": "Redirect URLs must match byte for byte, trailing slash included."}
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and Client secret",
+      "body": "Open the app's **Settings** tab and find the **Credentials** section. Copy the **Client ID** and the **Client secret**.",
+      "url": "https://dev.shopify.com/dashboard",
+      "screen": {
+        "url": "dev.shopify.com/dashboard/apps/awwtomation/settings",
+        "sidebarActive": "Apps",
+        "breadcrumb": "Apps / Awwtomation",
+        "bodyTitle": "Settings",
+        "tabs": {"items": ["Home", "Versions", "Settings", "Monitoring", "Distribution"], "active": "Settings"},
+        "elements": [
+          {"kind": "kv", "title": "Credentials", "rows": [["Client ID", "7f3c****************b91a"], ["Client secret", "••••••••••••••••••••c40e"], ["App handle", "awwtomation"]]},
+          {"kind": "toolbar", "buttons": [{"label": "Copy client secret", "primary": true, "mark": true}, {"label": "Rotate", "primary": false}]},
+          {"kind": "note", "text": "Access tokens do not appear anywhere in this UI. The client credentials are what you hand to Awwtomation."}
+        ]
+      }
+    },
+    {
+      "title": "Find your store domain",
+      "body": "In the Shopify admin, open **Settings**, then **Domains**, and copy the `*.myshopify.com` row. The same handle appears in the admin URL as `admin.shopify.com/store/<handle>`.",
+      "url": "https://admin.shopify.com/"
+    },
+    {
+      "title": "Connect from Awwtomation and approve the install",
+      "body": "Paste the store domain, Client ID and Client secret into Awwtomation, leave the default permissions ticked, and click connect. On Shopify's install screen, review the scopes and click **Install**.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {"scope": "read_orders / write_orders", "why": "Needed for the order, refund and fulfillment tools. Orders older than 60 days need the read_all_orders scope, which Shopify approves separately."},
+    {"scope": "read_products / write_products", "why": "Needed to list, create and edit products, variants and collections."},
+    {"scope": "read_customers / write_customers", "why": "Needed for customer lookup and customer record edits."},
+    {"scope": "read_inventory / write_inventory", "why": "Needed to read and adjust stock levels per location."},
+    {"scope": "read_fulfillments / write_fulfillments", "why": "Needed to create fulfillments and attach tracking numbers."}
+  ],
+  "verify": "After the Shopify install screen, Awwtomation shows the connector as Connected with your store handle. Asking for recent orders or a product count returns real data from that store.",
+  "troubleshooting": [
+    {"problem": "\"The redirect_uri is not whitelisted\" during install", "cause": "Awwtomation's callback URL is not in the app's Redirect URLs, or the released version does not include it.", "fix": "Paste the callback URL exactly as Awwtomation shows it into Versions, Redirect URLs, then click Release. Unreleased edits are not live."},
+    {"problem": "\"redirect_uri and application URL must have matching hosts\"", "cause": "The App URL and the redirect URL point at different hosts.", "fix": "Set the App URL to the same origin as Awwtomation's callback URL, then release again."},
+    {"problem": "401 or \"Invalid API key or access token\" on every call", "cause": "The client secret was rotated in the Dev Dashboard, or a legacy custom-app admin token was pasted into the Client secret box.", "fix": "Copy the current Client ID and Client secret from the app's Settings, Credentials section and reconnect."},
+    {"problem": "Some tools return 403 with an access-scope error", "cause": "That scope was not ticked when you authorised. Shopify grants only what was requested, so unticked permissions leave those tools listed but failing.", "fix": "Tick the missing scope on the app version, click Release, then reconnect in Awwtomation so the merchant re-approves the wider list."},
+    {"problem": "Orders older than 60 days come back empty", "cause": "Standard read_orders only covers the last 60 days.", "fix": "Request the read_all_orders scope from Shopify for the app, then reconnect."},
+    {"problem": "Merchants lose access after you rotate the secret", "cause": "The old secret was revoked before stored tokens were updated.", "fix": "Keep both secrets valid until Awwtomation has reconnected, then revoke the old one."}
+  ],
+  "apiBaseUrl": "https://{shop}.myshopify.com/admin/api",
+  "rateLimits": "The GraphQL Admin API uses a leaky-bucket cost model, roughly a 1,000-point bucket refilling at 100 points per second on standard plans and ten times that on Shopify Plus. The REST Admin API allows about 2 requests per second per store.",
+  "sources": [
+    "https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard",
+    "https://shopify.dev/docs/apps/build/authentication-authorization/manage-credentials",
+    "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+    "https://shopify.dev/docs/apps/build/dev-dashboard",
+    "https://shopify.dev/docs/apps/build/dev-dashboard/stores"
+  ]
+}

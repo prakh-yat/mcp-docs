@@ -1,0 +1,127 @@
+---
+title: "Mercado Libre"
+description: "Connect Mercado Libre to manage listings, stock, prices, orders, shipments, buyer questions, claims, promotions and ads, in every country you sell."
+slug: "mercado-libre"
+authKind: "oauth"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developers.mercadolibre.com.ar/en_us/authentication-and-authorization"
+tagline: "Connect Mercado Libre to manage listings, stock, prices, orders, shipments, buyer questions, claims, promotions and ads, in every country you sell."
+---
+You sign in with your Mercado Libre account's main user, pick your country on Mercado Libre's page and approve access. Until Awwtomation's own app is switched on, you first create a free app in the Mercado Libre DevCenter, add Awwtomation's redirect URI, and enter its Client ID and Client Secret in Awwtomation.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.mercadolibre.com"},{"label":"Rate limits","value":"Per app and per endpoint. An app shows 18,000 requests an hour, and some endpoints publish their own limits: 100 a minute per seller on some, 500 a minute on stock and user product resources, and 1,000 a minute on Flex and Turbo. A 429 means wait a moment and try again."}]} />
+
+## What you need
+
+- A Mercado Libre account you sell from, and its main user. A collaborator (operator) user cannot approve apps or create them.
+- In Argentina, Brazil, Mexico and Chile, the account's identity details filled in and validated: Mercado Libre asks for them before it lets you create an app.
+- Awwtomation's redirect URI from the connect form: https://app.awwtomation.com/api/providers/mercado-libre/callback
+
+## Get your Mercado Libre credentials
+
+<Steps>
+
+<Step>
+
+### Open the DevCenter
+
+Go to **developers.mercadolibre.com.ar/devcenter** (use your own country's site if you prefer, such as developers.mercadolivre.com.br) and sign in with the account's main user. Click **Create new application**. The page may show this in Spanish or Portuguese as **Crear nueva aplicación** or **Criar nova aplicação**.
+
+[Go to this page in Mercado Libre](https://developers.mercadolibre.com.ar/devcenter)
+
+<StepScreen console={{"name":"Mercado Libre Developers","theme":"light","brand":"#2D3277","sidebarDark":false,"nav":[{"label":"My applications","icon":"LayoutGrid","section":"DevCenter"},{"label":"Configure","icon":"Settings","section":"Awwtomation"}],"topbar":{"search":false,"account":"TIENDA NORTE","actions":["Documentation"]}}} screen={{"url":"developers.mercadolibre.com.ar/devcenter","sidebarActive":"My applications","breadcrumb":"DevCenter / My applications","bodyTitle":"My applications","bodySubtitle":"Apps created with this account.","elements":[{"kind":"toolbar","buttons":[{"label":"Create new application","primary":true,"mark":true}]},{"kind":"empty","text":"You have no applications yet","hint":"Create one to get a Client ID and Client Secret."},{"kind":"note","text":"In Argentina, Brazil, Mexico and Chile, Mercado Libre asks for your validated identity details first."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the app and add the redirect URI
+
+Enter a **Name**, which must be unique on Mercado Libre, such as `Awwtomation Tienda Norte`, a **Description** of up to 150 characters, and a **Logo**. Under **Redirect URIs** paste `https://app.awwtomation.com/api/providers/mercado-libre/callback` exactly. Leave **PKCE** as it is: Awwtomation works with it on or off.
+
+[Go to this page in Mercado Libre](https://developers.mercadolibre.com.ar/devcenter)
+
+<StepScreen console={{"name":"Mercado Libre Developers","theme":"light","brand":"#2D3277","sidebarDark":false,"nav":[{"label":"My applications","icon":"LayoutGrid","section":"DevCenter"},{"label":"Configure","icon":"Settings","section":"Awwtomation"}],"topbar":{"search":false,"account":"TIENDA NORTE","actions":["Documentation"]}}} screen={{"url":"developers.mercadolibre.com.ar/devcenter/create-app","sidebarActive":"My applications","breadcrumb":"DevCenter / New application","bodyTitle":"Basic application details","elements":[{"kind":"panel","title":"Application","fields":[{"label":"Name","value":"Awwtomation Tienda Norte","hint":"Must be unique"},{"label":"Description","value":"Connects my store to my AI tools","hint":"Up to 150 characters; sellers see it when approving"},{"label":"Redirect URIs","value":"https://app.awwtomation.com/api/providers/mercado-libre/callback","mono":true,"hint":"Must match exactly"}]}]}} />
+
+</Step>
+
+<Step>
+
+### Turn on the scopes
+
+Under **Scopes**, tick **Read**, **Write** and **offline access**. **Read** is enough to look at things, **Write** lets Awwtomation publish and change them when you allow it, and **offline access** keeps the connection working after the first six hours. Leave **Topics** and the notifications **Callback URL** empty: Awwtomation does not need them. Click **Save**.
+
+[Go to this page in Mercado Libre](https://developers.mercadolibre.com.ar/devcenter)
+
+<StepScreen console={{"name":"Mercado Libre Developers","theme":"light","brand":"#2D3277","sidebarDark":false,"nav":[{"label":"My applications","icon":"LayoutGrid","section":"DevCenter"},{"label":"Configure","icon":"Settings","section":"Awwtomation"}],"topbar":{"search":false,"account":"TIENDA NORTE","actions":["Documentation"]}}} screen={{"url":"developers.mercadolibre.com.ar/devcenter/create-app","sidebarActive":"My applications","breadcrumb":"DevCenter / New application","bodyTitle":"Authentication and security","elements":[{"kind":"panel","title":"Scopes","checks":[{"label":"Read","checked":true,"hint":"GET requests"},{"label":"Write","checked":true,"hint":"POST, PUT and DELETE requests"},{"label":"Offline access","checked":true,"hint":"Needed for a connection that lasts"}]},{"kind":"toolbar","buttons":[{"label":"Save","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Client Secret
+
+Mercado Libre takes you back to **My applications**. Open your app's menu and click **Configure**. Copy the **Client ID**, which is all numbers, and the **Client Secret**. If you ever need a new secret, use **Schedule renewal** so the old one keeps working until you have updated Awwtomation.
+
+[Go to this page in Mercado Libre](https://developers.mercadolibre.com.ar/devcenter)
+
+<StepScreen console={{"name":"Mercado Libre Developers","theme":"light","brand":"#2D3277","sidebarDark":false,"nav":[{"label":"My applications","icon":"LayoutGrid","section":"DevCenter"},{"label":"Configure","icon":"Settings","section":"Awwtomation"}],"topbar":{"search":false,"account":"TIENDA NORTE","actions":["Documentation"]}}} screen={{"url":"developers.mercadolibre.com.ar/devcenter","sidebarActive":"Configure","breadcrumb":"DevCenter / Awwtomation Tienda Norte / Configure","bodyTitle":"Application settings","elements":[{"kind":"kv","title":"Credentials","rows":[["Client ID","1234567890123456"],["Client Secret","Hidden until you choose Show"]]},{"kind":"note","text":"Keep the Client Secret private. Renew now ends the old secret at once; Schedule renewal keeps both working for a time."}]}} />
+
+</Step>
+
+<Step>
+
+### Enter both in Awwtomation and sign in
+
+Paste the numbers into **Client ID** and the secret into **Client Secret**, then click **Sign in with Mercado Libre**. On Mercado Libre's page, choose your country and click **Confirm**, sign in with the main user, and approve access.
+
+</Step>
+
+</Steps>
+
+## Add Mercado Libre to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Mercado Libre through its own Mercado Libre app. When the form says **One click, no setup**, click **Connect Mercado Libre**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Mercado Libre** to open **Connect Mercado Libre**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="mercado-libre" />
+
+<CallbackUrl slug="mercado-libre" />
+
+**Connect.** Click **Sign in with Mercado Libre**, sign in to Mercado Libre and approve the request. Mercado Libre signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Mercado Libre; the switch then shows **Grant write access at Mercado Libre**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Mercado Libre while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Mercado Libre shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="mercado-libre" notes={[{"scope":"read","why":"Reads listings, orders, shipments, questions, messages, claims, promotions, ads, metrics and billing."},{"scope":"write","why":"Publishes and changes listings, prices and stock, answers questions, sends messages, handles claims and joins promotions. Without it, write tools answer with a refusal from Mercado Libre."},{"scope":"offline_access","why":"Issues the refresh token that keeps a connection working after the access token's six hours. Without it Awwtomation stops the sign-in and says so."}]} />
+
+## Check the connection
+
+Awwtomation shows Mercado Libre as Connected under your nickname and site, such as TIENDA NORTE (MLA), and mercado_libre_get_account_overview returns your reputation, active listings and unanswered questions.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Sorry, the application cannot connect to your account\"","cause":"The redirect URI on the app differs from Awwtomation's by a character, you signed in with a collaborator, or the account has pending details or restrictions.","fix":"Set **Redirect URIs** to `https://app.awwtomation.com/api/providers/mercado-libre/callback` on the app, sign in with the account's main user, and check the account has no pending identity details in Mercado Libre. Then connect again."},{"problem":"\"That sign-in was a collaborator\"","cause":"Mercado Libre lets only an account's main user approve apps. Operators and collaborators get invalid_operator_user_id.","fix":"Sign out of Mercado Libre, sign in with the main user, then connect again."},{"problem":"\"Mercado Libre did not accept the app's Client ID and Client Secret\"","cause":"One was mistyped, or the secret was renewed after you copied it.","fix":"Copy both again from your app's **Configure** page in the DevCenter, then connect again."},{"problem":"\"Issued no refresh token\"","cause":"Offline access is not ticked on the app.","fix":"Under **Scopes** on your app, tick **Offline access**, save, then connect again."},{"problem":"Reads work but anything that changes something answers 403","cause":"**Write** is not ticked on your app, or the connection is read-only in Awwtomation.","fix":"Tick **Write** under **Scopes** and connect again, and allow write actions on the connection in Awwtomation."},{"problem":"A connection stops working after months of no use, or after a password change","cause":"Mercado Libre ends a sign-in when the seller changes their password, removes the app or renews the secret at once, or after 4 months with no calls.","fix":"Reconnect Mercado Libre from Awwtomation to sign in again."},{"problem":"Tools that start mercado_libre_gs_ answer 403","cause":"Those are for Global Selling (cross-border) sellers, and this account sells on one country's site.","fix":"Use the same tool without gs_, such as mercado_libre_get_item."}]} />
+
+## Related links
+
+- [Mercado Libre API documentation](https://developers.mercadolibre.com.ar/en_us/authentication-and-authorization)
+- [Mercado Libre credentials screen](https://developers.mercadolibre.com.ar/devcenter)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

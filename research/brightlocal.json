@@ -1,0 +1,157 @@
+{
+  "slug": "brightlocal",
+  "credentialSummary": "You paste one value into Awwtomation: the API key from the API page in your BrightLocal account menu.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "An active BrightLocal plan. BrightLocal's help center says the key needs a Track, Manage or Grow plan",
+    "A BrightLocal sign-in that can open the API page",
+    "Only for the paid rankings, search volume, listing and review lookups: a trial key has 250 free test requests, and after that BrightLocal asks for a custom agreement"
+  ],
+  "console": {
+    "name": "BrightLocal",
+    "entryUrl": "https://tools.brightlocal.com/seo-tools/admin/api",
+    "theme": "light",
+    "brand": "#0FD03B",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Dental",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Locations",
+        "icon": "MapPin"
+      },
+      {
+        "label": "Reports",
+        "icon": "BarChart"
+      },
+      {
+        "label": "Citations",
+        "icon": "FileText"
+      },
+      {
+        "label": "API",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API page in BrightLocal",
+      "body": "Sign in to [BrightLocal](https://tools.brightlocal.com/seo-tools/admin/api), open your account menu at the top right, and choose **API**.",
+      "url": "https://tools.brightlocal.com/seo-tools/admin/api",
+      "screen": {
+        "url": "tools.brightlocal.com/seo-tools/admin/api",
+        "sidebarActive": "API",
+        "breadcrumb": "Account / API",
+        "bodyTitle": "API",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create API Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "empty",
+            "text": "No API key yet",
+            "hint": "Create a key to use the BrightLocal API."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy your API key",
+      "body": "If a key is already there, copy it. If not, click **Create API Key**. Do not click **Generate New API Key** if another tool uses your key: the old key stops working straight away.",
+      "url": "https://tools.brightlocal.com/seo-tools/admin/api",
+      "screen": {
+        "url": "tools.brightlocal.com/seo-tools/admin/api",
+        "sidebarActive": "API",
+        "breadcrumb": "Account / API",
+        "bodyTitle": "API",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API key",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "••••••••••••••••••••••••a7c4",
+                "mono": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it with BrightLocal and shows how many locations it found.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "API key",
+      "why": "BrightLocal keys have no permission settings, and one key reaches every client and location in the account. To keep the AI from changing anything, leave the connection read-only in Awwtomation."
+    },
+    {
+      "scope": "Calls that spend",
+      "why": "Data API lookups are charged per request by BrightLocal. Running a search grid, preparing AI recommendations and confirming a citation campaign spend credits. Awwtomation counts all of these as changes, so a read-only connection cannot make them."
+    },
+    {
+      "scope": "Citation campaign passwords",
+      "why": "BrightLocal includes directory and email passwords with campaign details. Awwtomation hides them before anything reaches the AI."
+    },
+    {
+      "scope": "What your account includes",
+      "why": "Tools for a BrightLocal product your account does not have, such as Local AI Visibility, answer with an error from BrightLocal and say so."
+    }
+  ],
+  "verify": "Awwtomation marks the BrightLocal connection Verified and shows how many locations it found. Asking the AI to list your locations returns them with their ids.",
+  "troubleshooting": [
+    {
+      "problem": "BrightLocal did not accept this API key",
+      "fix": "Copy the current key from the API page of your account. Generating a new key stops the old one working, and the account needs an active plan."
+    },
+    {
+      "problem": "The key only works with BrightLocal's older API",
+      "fix": "Awwtomation says so when it connects. Batches, review jobs and Citation Tracker work, but locations and reports do not. Make a new key on the API page and reconnect."
+    },
+    {
+      "problem": "Rankings, listing or review lookups are refused and everything else works",
+      "fix": "These use BrightLocal's paid Data APIs. Once a trial key's 250 test requests are used, contact BrightLocal's API team about an agreement."
+    },
+    {
+      "problem": "Not enough credits",
+      "fix": "Credits are bought in your BrightLocal account. Ask the AI to read your balances before it runs a search grid or confirms a citation campaign."
+    },
+    {
+      "problem": "A report has no results yet",
+      "fix": "BrightLocal runs reports in the background. Ask again later, or ask the AI to read the latest run."
+    },
+    {
+      "problem": "BrightLocal says there are too many requests",
+      "fix": "BrightLocal allows 300 reads and 100 changes a minute, and 600 reads and 500 POST requests on the Data APIs. Wait a minute and try again."
+    }
+  ],
+  "apiBaseUrl": "https://api.brightlocal.com",
+  "rateLimits": "Management APIs: 300 GET and 100 POST, PUT or DELETE requests a minute. Data APIs: 600 GET and 500 POST requests a minute.",
+  "sources": [
+    "https://developer.brightlocal.com",
+    "https://help.brightlocal.com/hc/en-us/articles/26400605205522-How-do-I-find-my-BrightLocal-API-key",
+    "https://help.brightlocal.com/hc/en-us/articles/360035091473-I-m-interested-in-getting-API-access-How-do-I-set-it-up",
+    "https://www.brightlocal.com/platform/api-solutions/"
+  ]
+}

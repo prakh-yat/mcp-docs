@@ -1,0 +1,383 @@
+{
+  "slug": "wati",
+  "credentialSummary": "You end up pasting a Wati Bearer API token, and optionally the API endpoint URL that carries your numeric tenant id.",
+  "difficulty": "easy",
+  "timeEstimate": "4 min",
+  "prerequisites": [
+    "A Wati account on the Growth, Pro or Business plan, since API access is not available on the trial-only tiers",
+    "Admin access to the Wati dashboard so you can create tokens",
+    "Some endpoints are plan-gated. /assignTeam, /updateChatStatus, /chatbots and /createCustomSegment need Pro, and /updateContactAttributesForMultiContacts needs Business"
+  ],
+  "console": {
+    "name": "Wati",
+    "entryUrl": "https://live.wati.io/",
+    "theme": "light",
+    "brand": "#00E785",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search contacts",
+      "account": "Acme Supply Co.",
+      "actions": [
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "LayoutDashboard"
+      },
+      {
+        "label": "Broadcast",
+        "icon": "Megaphone"
+      },
+      {
+        "label": "Contacts",
+        "icon": "Users"
+      },
+      {
+        "label": "Team Inbox",
+        "icon": "Inbox",
+        "badge": "7"
+      },
+      {
+        "label": "Automation",
+        "icon": "Zap"
+      },
+      {
+        "label": "Chatbots",
+        "icon": "Bot"
+      },
+      {
+        "label": "Catalog",
+        "icon": "ShoppingBag"
+      },
+      {
+        "label": "Analytics",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "Connector",
+        "icon": "Plug",
+        "section": "Developer"
+      },
+      {
+        "label": "API Docs",
+        "icon": "Code",
+        "section": "Developer"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings",
+        "section": "Account"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Connector → API in the Wati dashboard",
+      "body": "Sign in at `live.wati.io` and open **Connector → API**. Existing tokens are listed on the **API Tokens** page.",
+      "url": "https://live.wati.io/",
+      "screen": {
+        "url": "live.wati.io/connector/api",
+        "sidebarActive": "Connector",
+        "breadcrumb": "Connector / API",
+        "bodyTitle": "API Tokens",
+        "bodySubtitle": "Tokens that authenticate calls to the Wati API on behalf of this workspace.",
+        "tabs": {
+          "items": [
+            "API Tokens",
+            "Webhooks",
+            "Apps"
+          ],
+          "active": "API Tokens"
+        },
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Generate new token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Scopes",
+              "Expires",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Zapier",
+                  "sub": "Created Mar 4, 2026"
+                },
+                "contacts:read",
+                "Sep 1, 2026",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "Old CRM sync",
+                  "sub": "Created Jan 12, 2025"
+                },
+                "contacts:read, contacts:write",
+                "Jan 12, 2026",
+                {
+                  "pill": "Expired",
+                  "tone": "danger"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Tokens are listed by name only. The value itself is never shown again after creation."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Generate a token with the scopes you need",
+      "body": "Click **Generate new token** and name it `Awwtomation`. Tick `contacts:read`, `contacts:write` and `messagetemplate:read`, plus the send scopes if Awwtomation should send templates and run broadcasts.",
+      "url": "https://docs.wati.io/reference/authentication",
+      "screen": {
+        "url": "live.wati.io/connector/api",
+        "sidebarActive": "Connector",
+        "breadcrumb": "Connector / API",
+        "bodyTitle": "Generate new token",
+        "bodySubtitle": "Name the token, pick its scopes, and set an optional expiry.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Generate new token",
+            "fields": [
+              {
+                "label": "Token name",
+                "value": "Awwtomation",
+                "placeholder": "e.g. CRM sync",
+                "mono": false
+              },
+              {
+                "label": "Expires on",
+                "value": "Mar 4, 2027",
+                "placeholder": "Optional",
+                "mono": false
+              }
+            ],
+            "checks": [
+              {
+                "label": "contacts:read",
+                "checked": true,
+                "hint": "List and look up contacts"
+              },
+              {
+                "label": "contacts:write",
+                "checked": true,
+                "hint": "Create and update contacts"
+              },
+              {
+                "label": "messagetemplate:read",
+                "checked": true,
+                "hint": "List message templates"
+              },
+              {
+                "label": "message:send",
+                "checked": false,
+                "hint": "Send session and template messages"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Generate",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Wati recommends rotating tokens every 6 months."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token into Awwtomation",
+      "body": "Copy the token from the dialog and paste it into Awwtomation's **Access token** field. Copy it before closing the dialog, because Wati shows the value once.",
+      "url": "https://docs.wati.io/reference/authentication",
+      "screen": {
+        "url": "live.wati.io/connector/api",
+        "sidebarActive": "Connector",
+        "breadcrumb": "Connector / API",
+        "bodyTitle": "API Tokens",
+        "tabs": {
+          "items": [
+            "API Tokens",
+            "Webhooks",
+            "Apps"
+          ],
+          "active": "API Tokens"
+        },
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "This value is not recoverable later. Store it before closing the dialog."
+          },
+          {
+            "kind": "modal",
+            "title": "Copy your API token",
+            "fields": [
+              {
+                "label": "API token",
+                "value": "eyJhbG****Zk3Q",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy token",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Done",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Awwtomation sends the value as Authorization: Bearer <token>. Paste the token without the word Bearer."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy your API endpoint URL (optional)",
+      "body": "Click **API Docs** in the navigation menu and copy the **API Endpoint URL**. Paste it into Awwtomation's **API endpoint URL** field.",
+      "url": "https://docs.wati.io/docs",
+      "screen": {
+        "url": "live.wati.io/api-docs",
+        "sidebarActive": "API Docs",
+        "breadcrumb": "API Docs",
+        "bodyTitle": "API Docs",
+        "bodySubtitle": "The endpoint and bearer token required to authenticate and make API calls.",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Your API details",
+            "rows": [
+              [
+                "API Endpoint URL",
+                "https://live-mt-server.wati.io/123456/"
+              ],
+              [
+                "Access Token",
+                "Bearer eyJhbG****Zk3Q"
+              ],
+              [
+                "Tenant id",
+                "123456"
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Copy endpoint",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Open Swagger",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The /123456/ segment is your tenant id and differs per Wati workspace."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "contacts:read",
+      "why": "Needed to list contacts and look them up before messaging (getContacts)."
+    },
+    {
+      "scope": "contacts:write",
+      "why": "Needed for addContact and contact-attribute updates."
+    },
+    {
+      "scope": "messagetemplate:read",
+      "why": "Needed to list message templates before sending them. Wati documents it as one of the example scopes on the token screen, and send operations need the matching message scopes shown in the same dialog."
+    },
+    {
+      "scope": "Pro plan endpoints",
+      "why": "/assignTeam, /updateChatStatus, /chatbots and /createCustomSegment are Pro-only regardless of token scopes."
+    },
+    {
+      "scope": "API endpoint URL",
+      "why": "Only the legacy v1 and v2 operations need the tenant-scoped host. Template authoring, WABA and phone management and webhooks all sit there, while modern v3 operations work from the token alone."
+    }
+  ],
+  "verify": "Awwtomation shows the WATI connector as Connected and can list your WhatsApp contacts. A successful call returns HTTP 200, which means Wati accepted the message rather than delivered it, since delivery arrives by webhook.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Wati documents 401 as \"No valid API key provided.\" Usually a truncated paste, or a token that has expired or been rotated.",
+      "fix": "Generate a fresh token under Connector → API and paste the whole value, without the word Bearer."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "Wati documents 403 as \"The API key doesn't have permissions to perform the request.\"",
+      "fix": "Re-create the token with the missing scope ticked, or upgrade the plan if the endpoint is Pro or Business only."
+    },
+    {
+      "problem": "The token was lost before it was copied",
+      "cause": "Wati displays a token value once, at creation.",
+      "fix": "Generate a replacement token under Connector → API, or call POST /api/v1/rotateToken, then delete the old token."
+    },
+    {
+      "problem": "404 Not Found on legacy v1 calls",
+      "cause": "The API endpoint URL is missing or carries the wrong tenant id segment.",
+      "fix": "Copy the API Endpoint URL exactly as shown on the API Docs screen, including the /123456/ tenant segment."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Wati rate-limits per 10-second window and per plan.",
+      "fix": "Slow the calls down, since contact and message reads are capped at 10 requests per 10 seconds on every plan. Wati invites customers to \"reach out to us about your use case\" for higher limits."
+    }
+  ],
+  "apiBaseUrl": "https://live-mt-server.wati.io/{tenantId}/api/v1",
+  "rateLimits": "About 10 requests per 10 seconds for contact and message reads on every plan. Template and bulk-template sends allow 30, 60 or 100 requests per 10 seconds on Growth, Pro and Business respectively.",
+  "sources": [
+    "https://docs.wati.io/reference/introduction",
+    "https://docs.wati.io/reference/authentication",
+    "https://docs.wati.io/reference/errors.md",
+    "https://docs.wati.io/reference/endpoint-availability-by-plan.md",
+    "https://docs.wati.io/reference/post_api-v1-rotatetoken.md",
+    "https://docs.wati.io/docs",
+    "https://docs.wati.io/llms.txt",
+    "https://support.wati.io/en/"
+  ]
+}

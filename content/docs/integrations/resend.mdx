@@ -1,0 +1,113 @@
+---
+title: "Resend"
+description: "Connect Resend to send transactional and batch email, and manage domains, broadcasts, contacts, and templates. MCP setup guide for Claude and ChatGPT."
+slug: "resend"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://resend.com/docs/api-reference/introduction"
+tagline: "Connect Resend to send transactional and batch email, and manage domains, broadcasts, contacts, and templates."
+---
+You end up pasting a single Resend API key that starts with `re_` and is shown once, at creation time.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.resend.com"},{"label":"Rate limits","value":"Default maximum of 10 requests per second per team. Exceeding it returns 429."}]} />
+
+## What you need
+
+- Resend account. The free tier is enough.
+- Membership of the Resend team with permission to create API keys
+- A verified sending domain if you want to send from your own domain instead of onboarding@resend.dev
+
+## Get your Resend credentials
+
+<Steps>
+
+<Step>
+
+### Open the API Keys page
+
+Sign in at **resend.com** and click **API Keys** in the left sidebar, or go straight to `resend.com/api-keys`.
+
+[Go to this page in Resend](https://resend.com/api-keys)
+
+<StepScreen console={{"name":"Resend","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"Overview","icon":"House"},{"label":"Emails","icon":"Mail"},{"label":"Receiving","icon":"Inbox"},{"label":"Broadcasts","icon":"Megaphone"},{"label":"Automations","icon":"Zap"},{"label":"Templates","icon":"FileText"},{"label":"Audiences","icon":"Users"},{"label":"Domains","icon":"Globe"},{"label":"Logs","icon":"ScrollText"},{"label":"Webhooks","icon":"Webhook"},{"label":"API Keys","icon":"Key","section":"Settings"},{"label":"Team","icon":"UserPlus","section":"Settings"},{"label":"Billing","icon":"CreditCard","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search or jump to...","account":"Acme Inc.","actions":["Docs","Feedback","Help"]}}} screen={{"url":"resend.com/api-keys","sidebarActive":"API Keys","breadcrumb":"Settings / API Keys","bodyTitle":"API Keys","bodySubtitle":"Keys used to authenticate requests to the Resend API.","elements":[{"kind":"toolbar","buttons":[{"label":"Export","primary":false,"mark":false},{"label":"Create API Key","primary":true,"mark":true}]},{"kind":"table","head":["Name","Token","Permission","Last used","Created"],"rows":[[{"t":"Production","sub":"All domains"},"re_9ax****4f2c",{"pill":"Full access","tone":"success"},"2 hours ago","Mar 4, 2026"],[{"t":"Marketing site","sub":"acme.com"},"re_2kd****81be",{"pill":"Sending access","tone":"neutral"},"6 days ago","Feb 11, 2026"],[{"t":"Old staging key","sub":"All domains"},"re_4mp****d073",{"pill":"Full access","tone":"success"},{"pill":"Never used","tone":"warn"},"Nov 2, 2025"]]},{"kind":"note","text":"Existing keys only ever show a masked prefix. A key value cannot be read again after creation."}]}} />
+
+</Step>
+
+<Step>
+
+### Click Create API Key
+
+Press **Create API Key** at the top right of the page. A dialog opens with a name, a permission and a domain.
+
+[Go to this page in Resend](https://resend.com/api-keys)
+
+</Step>
+
+<Step>
+
+### Name the key and pick a permission
+
+Type `Awwtomation` in **Name**, choose **Full access** for every Resend tool or **Sending access** for a send-only connection, then click **Add**. Sending access also lets you lock the key to one domain.
+
+[Go to this page in Resend](https://resend.com/api-keys)
+
+<StepScreen console={{"name":"Resend","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"Overview","icon":"House"},{"label":"Emails","icon":"Mail"},{"label":"Receiving","icon":"Inbox"},{"label":"Broadcasts","icon":"Megaphone"},{"label":"Automations","icon":"Zap"},{"label":"Templates","icon":"FileText"},{"label":"Audiences","icon":"Users"},{"label":"Domains","icon":"Globe"},{"label":"Logs","icon":"ScrollText"},{"label":"Webhooks","icon":"Webhook"},{"label":"API Keys","icon":"Key","section":"Settings"},{"label":"Team","icon":"UserPlus","section":"Settings"},{"label":"Billing","icon":"CreditCard","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search or jump to...","account":"Acme Inc.","actions":["Docs","Feedback","Help"]}}} screen={{"url":"resend.com/api-keys","sidebarActive":"API Keys","breadcrumb":"Settings / API Keys","bodyTitle":"API Keys","bodySubtitle":"Keys used to authenticate requests to the Resend API.","elements":[{"kind":"modal","title":"Add API Key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"e.g. Production","mono":false},{"label":"Permission","value":"Full access","placeholder":null,"mono":false},{"label":"Domain","value":"All domains","placeholder":null,"mono":false}],"checks":[{"label":"Full access","checked":true,"hint":"Can create, delete, get, and update any resource."},{"label":"Sending access","checked":false,"hint":"Can only send emails. Can be restricted to one domain."}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Add","primary":true,"mark":true}]},{"kind":"note","text":"Name is limited to 50 characters."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key straight away
+
+Resend reveals the full `re_` key once. Click **Copy** before you close the dialog.
+
+[Go to this page in Resend](https://resend.com/api-keys)
+
+<StepScreen console={{"name":"Resend","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"Overview","icon":"House"},{"label":"Emails","icon":"Mail"},{"label":"Receiving","icon":"Inbox"},{"label":"Broadcasts","icon":"Megaphone"},{"label":"Automations","icon":"Zap"},{"label":"Templates","icon":"FileText"},{"label":"Audiences","icon":"Users"},{"label":"Domains","icon":"Globe"},{"label":"Logs","icon":"ScrollText"},{"label":"Webhooks","icon":"Webhook"},{"label":"API Keys","icon":"Key","section":"Settings"},{"label":"Team","icon":"UserPlus","section":"Settings"},{"label":"Billing","icon":"CreditCard","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search or jump to...","account":"Acme Inc.","actions":["Docs","Feedback","Help"]}}} screen={{"url":"resend.com/api-keys","sidebarActive":"API Keys","breadcrumb":"Settings / API Keys","bodyTitle":"API Keys","bodySubtitle":"Keys used to authenticate requests to the Resend API.","elements":[{"kind":"modal","title":"API key created","fields":[{"label":"API key","value":"re_9ax****4f2c","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Done","primary":false,"mark":false}]},{"kind":"banner","tone":"warn","text":"This is the only time the full key is shown. You cannot view or edit an API key value after it has been created."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+Paste the value into the Awwtomation **API key** field and save.
+
+</Step>
+
+</Steps>
+
+## Add Resend to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Resend** to open **Connect Resend**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="resend" />
+
+**Check and connect.** As you paste, the form checks the credential with Resend and shows the account it reached, and whether the key can make changes or is read-only. **Connect Resend** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Resend while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Resend connector as Connected. Listing your domains returns the domains in that Resend team. A sending-only key returns a permission error on that tool instead, which still confirms the key is valid.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized, \"API key is invalid\"","cause":"The key was truncated on paste, or it was deleted from the Resend dashboard.","fix":"Create a fresh key on resend.com/api-keys and paste the whole `re_` string with no surrounding spaces."},{"problem":"403 restricted_api_key","cause":"A Sending access key was used for a tool that reads or writes domains, contacts or broadcasts.","fix":"Create a new key with Full access and reconnect."},{"problem":"403 validation_error, domain is not verified","cause":"You are sending from a domain that has not completed DNS verification.","fix":"Verify the domain under **Domains** in the Resend dashboard, or send from onboarding@resend.dev while testing."},{"problem":"429 rate_limit_exceeded","cause":"More than the default 10 requests per second per team.","fix":"Batch your sends or slow the calls down. Ask Resend support to raise the limit for high-volume accounts."},{"problem":"You lost the key value","cause":"Resend never displays a key again after the creation dialog closes.","fix":"Remove the old key from the row menu under **More options**, then create a replacement."}]} />
+
+## Related links
+
+- [Resend API documentation](https://resend.com/docs/api-reference/introduction)
+- [Resend credentials screen](https://resend.com/api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

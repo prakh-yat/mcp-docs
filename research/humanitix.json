@@ -1,0 +1,157 @@
+{
+  "slug": "humanitix",
+  "credentialSummary": "You paste one value into Awwtomation: a Humanitix API key, found under Account, Advanced, Public API key. One key belongs to one host account, so there is nothing else to choose.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Humanitix host account, the login you use to run your events at console.humanitix.com",
+    "A verified email address on that account: Humanitix refuses the key until it is verified",
+    "If you already use a key in another tool, copy that same key instead of generating a new one: generating a new key stops the old one working"
+  ],
+  "console": {
+    "name": "Humanitix",
+    "entryUrl": "https://console.humanitix.com/console/account/advanced/integrations",
+    "theme": "light",
+    "brand": "#FFB18F",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Account",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Integrations",
+        "icon": "Plug"
+      },
+      {
+        "label": "Templates",
+        "icon": "FileText"
+      },
+      {
+        "label": "Public API key",
+        "icon": "KeyRound"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Advanced in your Humanitix account",
+      "body": "Sign in to the [Humanitix console](https://console.humanitix.com), click **Account** in the top menu bar and choose **Advanced**. The link above goes straight there.",
+      "url": "https://console.humanitix.com/console/account/advanced/integrations",
+      "screen": {
+        "url": "console.humanitix.com/console/account/advanced",
+        "sidebarActive": "Public API key",
+        "breadcrumb": "Account / Advanced",
+        "bodyTitle": "Advanced",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Public API key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy your key, or generate one",
+      "body": "Open **Public API key** (some accounts show it as **API key**). If a key is already there, copy it. If there is none, generate one and copy it. Generating a new key stops any older key working, so if another tool uses the old one, copy that key instead, or update that tool afterwards.",
+      "url": "https://console.humanitix.com/console/account/advanced/integrations",
+      "screen": {
+        "url": "console.humanitix.com/console/account/advanced",
+        "sidebarActive": "Public API key",
+        "breadcrumb": "Account / Advanced / Public API key",
+        "bodyTitle": "Public API key",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Generating a new API key will stop any existing key working."
+          },
+          {
+            "kind": "panel",
+            "title": "API key",
+            "fields": [
+              {
+                "label": "Key",
+                "value": "hx_live_••••••••••••••••••••••••••••a7c4",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it against Humanitix and stores it encrypted. The key never reaches your AI client.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "API key",
+      "why": "Humanitix keys have no permission settings. A key can read your events, orders, tickets and tags, including buyers' contact details, and check tickets in and out. Leave write actions off in Awwtomation to keep the AI read-only."
+    },
+    {
+      "scope": "Check-in and check-out",
+      "why": "The only changes Humanitix's API allows. It cannot create or change events, orders or tickets, or issue refunds; those stay in the Humanitix console."
+    },
+    {
+      "scope": "Personal data",
+      "why": "Orders and tickets hold names, emails, phone numbers and checkout answers. Lists leave out phone numbers, tax ids, order notes and checkout answers, which only appear when one order or ticket is opened, or when an attendee list is asked to include answers."
+    },
+    {
+      "scope": "Events from every host",
+      "why": "The two listings of events across all of Humanitix need a feature that Humanitix switches on for an account on request. Without it they are refused, and they are not loaded by default."
+    }
+  ],
+  "verify": "Awwtomation marks the Humanitix connection Verified, labels it with your account's market, and notes how many events the account has. Asking the AI to list your upcoming events returns them.",
+  "troubleshooting": [
+    {
+      "problem": "Humanitix does not recognise that as an API key",
+      "fix": "The key was not copied whole. Copy it again from Account, Advanced, Public API key, on its own, with nothing before or after it."
+    },
+    {
+      "problem": "Humanitix did not accept this API key",
+      "fix": "A newer key has probably replaced it, because generating a key stops the old one. Copy the current key from Account, Advanced, Public API key."
+    },
+    {
+      "problem": "This Humanitix account has not verified its email address",
+      "fix": "Verify the address in Humanitix, then connect again."
+    },
+    {
+      "problem": "The AI cannot find an event you can see in the console",
+      "fix": "The event may be in another Humanitix market than your account. Tell the AI which one, such as NZ, US, GB, or DE for the EU. A newer key also reaches only its own account's events, not events another host shares with you."
+    },
+    {
+      "problem": "A ticket cannot be checked in",
+      "fix": "Humanitix refuses a cancelled ticket. Ask the AI to open the ticket and show its status."
+    },
+    {
+      "problem": "Humanitix is limiting requests",
+      "fix": "Humanitix allows 200 API requests a minute. Wait a minute and ask again."
+    }
+  ],
+  "apiBaseUrl": "https://api.humanitix.com/v1",
+  "rateLimits": "200 requests a minute. Humanitix says the first request after a quiet spell can take a few seconds longer.",
+  "sources": [
+    "https://api.humanitix.com/v1/documentation",
+    "https://help.humanitix.com/en/articles/8888275-public-api-documentation"
+  ]
+}

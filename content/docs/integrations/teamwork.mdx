@@ -1,0 +1,102 @@
+---
+title: "Teamwork"
+description: "Connect Teamwork to manage projects, tasks and milestones, log time, track budgets, and report on client work. MCP setup guide for Claude and ChatGPT."
+slug: "teamwork"
+authKind: "credentials"
+category: "Productivity & Docs"
+providerDocsUrl: "https://support.teamwork.com/projects/your-profile/locating-your-api-key"
+tagline: "Connect Teamwork to manage projects, tasks and milestones, log time, track budgets, and report on client work."
+---
+You paste one value into Awwtomation: your Teamwork API key, copied from your avatar, Edit my details, API & Mobile. Awwtomation finds your site from the key.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://{site}.teamwork.com (US) or https://{site}.eu.teamwork.com (EU)"},{"label":"Rate limits","value":"Per site: 150 requests a minute up to the Grow plan, 300 on Scale, shared by everyone using the API. Above that, 429 for 60 seconds."}]} />
+
+## What you need
+
+- A Teamwork.com account with an active seat on the site you want to connect. Any user with a seat can use the API, including client users and collaborators
+- To manage webhooks or change the site owner, the matching administrator rights on the site
+
+## Get your Teamwork credentials
+
+<Steps>
+
+<Step>
+
+### Open Edit my details
+
+Sign in to [Teamwork](https://www.teamwork.com/launchpad/login), click your **avatar** (your profile picture) and choose **Edit my details**.
+
+[Go to this page in Teamwork](https://www.teamwork.com/launchpad/login)
+
+<StepScreen console={{"name":"Teamwork.com","theme":"light","brand":"#FF22B1","sidebarDark":true,"nav":[{"label":"Home","icon":"Home"},{"label":"My Work","icon":"Clock"},{"label":"Projects","icon":"FileText"},{"label":"Time","icon":"Calendar"},{"label":"Reports","icon":"ChartBar"},{"label":"People","icon":"Users"}],"topbar":{"search":true,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"acme.teamwork.com/app/home","sidebarActive":"Home","breadcrumb":"Home","bodyTitle":"Home","elements":[{"kind":"panel","title":"Sam Lee","fields":[{"label":"Signed in as","value":"sam@example.com"}],"buttons":[{"label":"Edit my details","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Show your API key
+
+In the window that opens, go to the **API & Mobile** tab and click **Show your token**.
+
+<StepScreen console={{"name":"Teamwork.com","theme":"light","brand":"#FF22B1","sidebarDark":true,"nav":[{"label":"Home","icon":"Home"},{"label":"My Work","icon":"Clock"},{"label":"Projects","icon":"FileText"},{"label":"Time","icon":"Calendar"},{"label":"Reports","icon":"ChartBar"},{"label":"People","icon":"Users"}],"topbar":{"search":true,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"acme.teamwork.com/app/home","sidebarActive":"Home","breadcrumb":"Edit my details","bodyTitle":"Edit my details","tabs":{"items":["API & Mobile"],"active":"API & Mobile"},"elements":[{"kind":"toolbar","buttons":[{"label":"Show your token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Key
+
+Copy the **Key** that appears. It acts as you, so treat it like a password.
+
+<StepScreen console={{"name":"Teamwork.com","theme":"light","brand":"#FF22B1","sidebarDark":true,"nav":[{"label":"Home","icon":"Home"},{"label":"My Work","icon":"Clock"},{"label":"Projects","icon":"FileText"},{"label":"Time","icon":"Calendar"},{"label":"Reports","icon":"ChartBar"},{"label":"People","icon":"Users"}],"topbar":{"search":true,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"acme.teamwork.com/app/home","sidebarActive":"Home","breadcrumb":"Edit my details","bodyTitle":"Edit my details","tabs":{"items":["API & Mobile"],"active":"API & Mobile"},"elements":[{"kind":"panel","title":"API token","fields":[{"label":"Key","value":"••••••••••••••••••••••••••••a7c4","mono":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+In Awwtomation, paste it into **API key** and connect. Awwtomation checks it, finds your site on Teamwork's US and EU services and locks the connection to that site. Only if it cannot find the site, open **More options** and enter the address from your browser, such as `acme.teamwork.com` or `acme.eu.teamwork.com`.
+
+</Step>
+
+</Steps>
+
+## Add Teamwork to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Teamwork through its own Teamwork app. When the form says **One click, no setup**, click **Connect Teamwork**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Teamwork** to open **Connect Teamwork**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="teamwork" />
+
+**Check and connect.** As you paste, the form checks the credential with Teamwork and shows the account it reached, and whether the key can make changes or is read-only. **Connect Teamwork** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Teamwork; the switch then shows **Grant write access at Teamwork**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Teamwork while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Teamwork connection Verified with your site's name and your name, and records your site's address and region. Asking the AI what is overdue on your plate returns your late tasks with their projects.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Teamwork did not accept that API key","cause":"","fix":"It was reset, or was not copied whole. Copy it again from your avatar, Edit my details, API & Mobile, Show your token. If it is right, add your site address under More options."},{"problem":"Teamwork did not accept that API key on this site","cause":"","fix":"The key belongs to another site, or the address is wrong. Check the address in your browser: an EU site is on acme.eu.teamwork.com."},{"problem":"Enter your Teamwork address","cause":"","fix":"The Site address field takes a name on teamwork.com, like acme.teamwork.com. On a custom domain, leave it empty and Awwtomation finds the site from the key."},{"problem":"Teamwork asked us to slow down","cause":"","fix":"Your site allows 150 requests a minute (300 on the Scale plan), shared with everyone using the API there. Wait a minute and try again."},{"problem":"A call is refused with 403","cause":"","fix":"Your role on that project does not allow it, or your plan does not include the feature. Ask a site administrator."}]} />
+
+## Related links
+
+- [Teamwork API documentation](https://support.teamwork.com/projects/your-profile/locating-your-api-key)
+- [Teamwork credentials screen](https://www.teamwork.com/launchpad/login)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

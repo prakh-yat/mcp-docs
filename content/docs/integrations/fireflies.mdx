@@ -1,0 +1,103 @@
+---
+title: "Fireflies"
+description: "Connect Fireflies to search meetings, read summaries and action items, pull transcripts, share recordings, and send the notetaker into live calls."
+slug: "fireflies"
+authKind: "credentials"
+category: "Productivity & Docs"
+providerDocsUrl: "https://docs.fireflies.ai/getting-started/quickstart"
+tagline: "Connect Fireflies to search meetings, read summaries and action items, pull transcripts, share recordings, and send the notetaker into live calls."
+---
+You end up pasting the single API key shown on the Developer Settings page in Fireflies into Awwtomation.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.fireflies.ai/graphql"},{"label":"Rate limits","value":"Free allows 50 requests a day and Pro 500 a day. Business and Enterprise allow up to 60 requests a minute. Add to Live is capped at 3 requests per 20 minutes and Share Meeting at 10 an hour."}]} />
+
+## What you need
+
+- A Fireflies account you can sign in to at app.fireflies.ai
+- A Business or Enterprise plan for real workloads. Free is capped at 50 API requests a day and Pro at 500.
+- Your workspace admin must not have disabled Integrations for the team
+
+## Get your Fireflies credentials
+
+<Steps>
+
+<Step>
+
+### Open Integrations and find the Fireflies API card
+
+Sign in at **app.fireflies.ai** and click **Integrations** in the left sidebar. Type `Fireflies API` into the search field and open that card.
+
+[Go to this page in Fireflies](https://app.fireflies.ai/integrations)
+
+<StepScreen console={{"name":"Fireflies","theme":"light","brand":"#6938EF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"AskFred","icon":"Sparkles"},{"label":"Meetings","icon":"Calendar","badge":"24"},{"label":"Meeting Status","icon":"Activity"},{"label":"Uploads","icon":"Upload"},{"label":"Integrations","icon":"Plug"},{"label":"Analytics","icon":"ChartBar"},{"label":"Voice Agents","icon":"Bot"},{"label":"AI Skills","icon":"Zap"},{"label":"Team","icon":"Users","section":"Workspace & Account"},{"label":"Settings","icon":"Settings","section":"Workspace & Account"},{"label":"More","icon":"Ellipsis","section":"Workspace & Account"}],"topbar":{"search":true,"searchPlaceholder":"Search by title, keyword, host or participant","account":"Acme Supply Co.","actions":["AskFred","Notifications","Help"]}}} screen={{"url":"app.fireflies.ai/integrations","sidebarActive":"Integrations","breadcrumb":null,"bodyTitle":"Integrations","bodySubtitle":"Connect Fireflies to the tools your team already uses.","tabs":{"items":["All","Installed","CRM","Collaboration","Developer"],"active":"Developer"},"elements":[{"kind":"toolbar","buttons":[{"label":"Search integrations","primary":false}]},{"kind":"table","head":["Integration","Category","Status","Action"],"rows":[[{"t":"Fireflies API","sub":"GraphQL access to meetings and transcripts"},"Developer",{"pill":"Available","tone":"neutral"},"Open"],[{"t":"Slack","sub":"Post summaries to a channel"},"Collaboration",{"pill":"Connected","tone":"success"},"Manage"],[{"t":"Zapier","sub":"Trigger workflows on new meetings"},"Automation",{"pill":"Available","tone":"neutral"},"Open"]]},{"kind":"note","text":"Fireflies lists its own API as a card next to the third-party integrations."}]}} />
+
+</Step>
+
+<Step>
+
+### Click Get API Key
+
+Click **Get API Key** on the Fireflies API page. Fireflies redirects you to **Developer Settings**.
+
+[Go to this page in Fireflies](https://app.fireflies.ai/integrations/custom/fireflies)
+
+<StepScreen console={{"name":"Fireflies","theme":"light","brand":"#6938EF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"AskFred","icon":"Sparkles"},{"label":"Meetings","icon":"Calendar","badge":"24"},{"label":"Meeting Status","icon":"Activity"},{"label":"Uploads","icon":"Upload"},{"label":"Integrations","icon":"Plug"},{"label":"Analytics","icon":"ChartBar"},{"label":"Voice Agents","icon":"Bot"},{"label":"AI Skills","icon":"Zap"},{"label":"Team","icon":"Users","section":"Workspace & Account"},{"label":"Settings","icon":"Settings","section":"Workspace & Account"},{"label":"More","icon":"Ellipsis","section":"Workspace & Account"}],"topbar":{"search":true,"searchPlaceholder":"Search by title, keyword, host or participant","account":"Acme Supply Co.","actions":["AskFred","Notifications","Help"]}}} screen={{"url":"app.fireflies.ai/integrations/custom/fireflies","sidebarActive":"Integrations","breadcrumb":"Integrations / Fireflies API","bodyTitle":"Fireflies API","bodySubtitle":"Query meetings, transcripts, summaries and action items over GraphQL.","elements":[{"kind":"banner","tone":"info","text":"Your API key carries your own Fireflies permissions and is tied to your user."},{"kind":"kv","title":"Endpoint","rows":[["GraphQL URL","https://api.fireflies.ai/graphql"],["Auth header","Authorization: Bearer <key>"]]},{"kind":"toolbar","buttons":[{"label":"Get API Key","primary":true,"mark":true},{"label":"View docs","primary":false}]},{"kind":"note","text":"The button hands you off to Settings rather than showing the key here."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key from Developer Settings
+
+Copy the value shown under **API Key**. You can come back to it any time through **Settings**, the **Personal** tab, then **MCP & Dev Tools** and **Developer Settings**.
+
+[Go to this page in Fireflies](https://app.fireflies.ai/settings)
+
+<StepScreen console={{"name":"Fireflies","theme":"light","brand":"#6938EF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"AskFred","icon":"Sparkles"},{"label":"Meetings","icon":"Calendar","badge":"24"},{"label":"Meeting Status","icon":"Activity"},{"label":"Uploads","icon":"Upload"},{"label":"Integrations","icon":"Plug"},{"label":"Analytics","icon":"ChartBar"},{"label":"Voice Agents","icon":"Bot"},{"label":"AI Skills","icon":"Zap"},{"label":"Team","icon":"Users","section":"Workspace & Account"},{"label":"Settings","icon":"Settings","section":"Workspace & Account"},{"label":"More","icon":"Ellipsis","section":"Workspace & Account"}],"topbar":{"search":true,"searchPlaceholder":"Search by title, keyword, host or participant","account":"Acme Supply Co.","actions":["AskFred","Notifications","Help"]}}} screen={{"url":"app.fireflies.ai/settings","sidebarActive":"Settings","breadcrumb":"Settings / MCP & Dev Tools / Developer Settings","bodyTitle":"Developer Settings","bodySubtitle":"Your personal API key for the Fireflies GraphQL API.","tabs":{"items":["Personal","Team"],"active":"Personal"},"elements":[{"kind":"panel","title":"API Key","fields":[{"label":"API Key","value":"3f8a****************c19d","placeholder":null,"mono":true}],"checks":[],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Regenerate","primary":false}]},{"kind":"kv","title":"Plan limits","rows":[["Current plan","Business"],["Rate limit","60 requests per minute"]]},{"kind":"note","text":"Regenerating the key immediately invalidates the old one."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+Open the Fireflies connector in Awwtomation, paste the key into **API key**, and save.
+
+</Step>
+
+</Steps>
+
+## Add Fireflies to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Fireflies** to open **Connect Fireflies**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="fireflies" />
+
+**Check and connect.** As you paste, the form checks the credential with Fireflies and shows the account it reached, and whether the key can make changes or is read-only. **Connect Fireflies** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Fireflies while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+The Fireflies connector in Awwtomation shows Connected, and a meetings-search tool returns your recent Fireflies transcripts with their titles and dates.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The key was truncated when copied, or it was regenerated in Fireflies after you saved it.","fix":"Re-copy the key from Settings, Personal, MCP & Dev Tools, Developer Settings, and paste it into Awwtomation again."},{"problem":"The Integrations card shows no key","cause":"Fireflies moved the key out of the integration card and into Developer Settings.","fix":"Click Get API Key on the card, or go straight to Settings and open Developer Settings under MCP & Dev Tools."},{"problem":"Rate limit errors after a handful of calls","cause":"The account is on Free at 50 requests a day, or Pro at 500 a day.","fix":"Upgrade to Business or Enterprise, which allow up to 60 requests a minute."},{"problem":"Sending the notetaker into a live call fails repeatedly","cause":"The Add to Live endpoint is limited to 3 requests per 20 minutes.","fix":"Wait out the window rather than retrying. Each retry consumes one of the three."},{"problem":"Sharing a recording returns an error","cause":"The Share Meeting endpoint allows 10 requests an hour, with up to 50 email addresses per request.","fix":"Batch recipients into one request instead of sending one request per person."},{"problem":"Tools return no meetings even though the connection works","cause":"The key carries only your own Fireflies permissions, and the meetings belong to teammates.","fix":"Have the meetings shared with your user, or connect with an account that can see them."}]} />
+
+## Related links
+
+- [Fireflies API documentation](https://docs.fireflies.ai/getting-started/quickstart)
+- [Fireflies credentials screen](https://app.fireflies.ai/integrations/custom/fireflies)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,333 @@
+{
+  "slug": "recharge",
+  "credentialSummary": "You paste one Recharge Admin API token from the merchant portal into Awwtomation. The token belongs to one store, so the connection is locked to that store.",
+  "difficulty": "easy",
+  "timeEstimate": "4 min",
+  "prerequisites": [
+    "The Recharge store owner's login, or a staff account the owner has given access to the API Tokens page. By default only store owners can see API tokens.",
+    "Any Recharge plan for the core subscription, customer, charge and order tools. Recharge reserves some permissions for specific plans, such as Pro or Pro + Retain, and the Checkouts endpoint needs a Pro or Custom license.",
+    "A decision on what the AI may change: Read access for a look-only connection, Read and Write access for the resources it should edit"
+  ],
+  "console": {
+    "name": "Recharge",
+    "entryUrl": "https://admin.rechargeapps.com/admin/login",
+    "theme": "light",
+    "brand": "#0129F1",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search customers",
+      "account": "Acme Coffee Co.",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Customers",
+        "icon": "Users"
+      },
+      {
+        "label": "Orders",
+        "icon": "Receipt"
+      },
+      {
+        "label": "Discounts",
+        "icon": "Percent"
+      },
+      {
+        "label": "Analytics",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "Tools & apps",
+        "icon": "Puzzle"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open API tokens",
+      "body": "Sign in to the Recharge merchant portal, open **Tools & apps** and click **API tokens**.",
+      "url": "https://admin.rechargeapps.com/admin/login",
+      "screen": {
+        "url": "admin.rechargeapps.com",
+        "sidebarActive": "Tools & apps",
+        "breadcrumb": "Tools & apps / API tokens",
+        "bodyTitle": "API tokens",
+        "bodySubtitle": "Admin API tokens for this store, plus Storefront tokens for customer-facing code.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create an API Token",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Create a Storefront API token",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Type",
+              "Contact"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Klaviyo sync",
+                  "sub": "Admin API"
+                },
+                {
+                  "pill": "Read",
+                  "tone": "neutral"
+                },
+                "ops@acmecoffee.com"
+              ],
+              [
+                {
+                  "t": "Theme portal",
+                  "sub": "Storefront"
+                },
+                {
+                  "pill": "Storefront",
+                  "tone": "brand"
+                },
+                "dev@acmecoffee.com"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Choose Create an API Token. Storefront tokens start with strfnt_ and cannot call the Admin API."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the token",
+      "body": "Click **Create an API Token**. In the **Details** fields, enter a name such as `Awwtomation` and a contact email. Recharge uses the email to reach you if there is a problem with the token.",
+      "url": "https://admin.rechargeapps.com/admin/login",
+      "screen": {
+        "url": "admin.rechargeapps.com",
+        "sidebarActive": "Tools & apps",
+        "breadcrumb": "Tools & apps / API tokens / Create an API Token",
+        "bodyTitle": "Create an API Token",
+        "bodySubtitle": "Name the token, then set its permissions.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Details",
+            "fields": [
+              {
+                "label": "Token name",
+                "value": "Awwtomation",
+                "mono": false
+              },
+              {
+                "label": "Contact email",
+                "value": "ops@acmecoffee.com",
+                "mono": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Give Awwtomation its own token so you can revoke it without breaking other integrations."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Set permissions per resource, then save",
+      "body": "For each resource choose **No access**, **Read access** or **Read and Write access**. Give Read and Write access to what the AI should change (for example subscriptions, customers and orders), Read access to the rest, and include Read access to the store so Awwtomation can show its name. The only permission Awwtomation never needs is External Tokens. Click **Save**.",
+      "url": "https://admin.rechargeapps.com/admin/login",
+      "screen": {
+        "url": "admin.rechargeapps.com",
+        "sidebarActive": "Tools & apps",
+        "breadcrumb": "Tools & apps / API tokens / Create an API Token",
+        "bodyTitle": "Create an API Token",
+        "bodySubtitle": "Name the token, then set its permissions.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Permissions",
+            "fields": [
+              {
+                "label": "Store",
+                "value": "Read access",
+                "mono": false
+              },
+              {
+                "label": "Subscriptions",
+                "value": "Read and Write access",
+                "mono": false
+              },
+              {
+                "label": "Customers",
+                "value": "Read and Write access",
+                "mono": false
+              },
+              {
+                "label": "Orders",
+                "value": "Read and Write access",
+                "mono": false,
+                "hint": "Also covers charges"
+              },
+              {
+                "label": "Discounts",
+                "value": "Read access",
+                "mono": false
+              },
+              {
+                "label": "External tokens",
+                "value": "No access",
+                "mono": false,
+                "hint": "Not needed"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Save",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "For a look-only connection, set everything to Read access. Write tools then fail with a permission error instead of changing data."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "Copy the token value Recharge shows for the saved token.",
+      "url": "https://admin.rechargeapps.com/admin/login",
+      "screen": {
+        "url": "admin.rechargeapps.com",
+        "sidebarActive": "Tools & apps",
+        "breadcrumb": "Tools & apps / API tokens / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Admin API token",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Token",
+            "rows": [
+              [
+                "API token",
+                "********************************7c1e"
+              ],
+              [
+                "Contact email",
+                "ops@acmecoffee.com"
+              ],
+              [
+                "Permissions",
+                "Store read · Subscriptions, Customers, Orders read and write"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Recharge sends it in the X-Recharge-Access-Token header. Treat it like a password."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation",
+      "body": "In Awwtomation, paste the token into **Admin API token** and click **Connect Recharge**. Awwtomation reads the token's permissions and your store's name, currency, time zone and checkout platform.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "read_store",
+      "why": "Lets Awwtomation label the connection with your store name and record its currency, time zone and checkout platform. Without it the connection still works under the token's own name."
+    },
+    {
+      "scope": "read_subscriptions / write_subscriptions",
+      "why": "Read lists and counts subscriptions. Write is needed to cancel, reactivate, swap products, change intervals or move next charge dates."
+    },
+    {
+      "scope": "read_orders / write_orders",
+      "why": "Covers both orders and charges. Write is needed to skip or unskip a charge or apply a discount to one. Billing a charge now (process_charge) needs write_payments instead."
+    },
+    {
+      "scope": "write_payment_methods",
+      "why": "Also required, with write_orders, by refund_charge. Refunds and payment method writes are not available on Shopify Checkout Integration stores."
+    },
+    {
+      "scope": "read_customers / write_customers",
+      "why": "Read finds customers by email or Shopify customer id. Write edits customers and their addresses."
+    },
+    {
+      "scope": "read_discounts / write_discounts",
+      "why": "Read lists discount codes. Write creates and edits them."
+    },
+    {
+      "scope": "External Tokens",
+      "why": "The one permission Awwtomation never uses. Leave it at No access."
+    }
+  ],
+  "verify": "Awwtomation shows Recharge as Verified under your store name (or `Recharge (<token name>)` when the token lacks store read access). Asking the AI how many active subscribers you have returns a real count.",
+  "troubleshooting": [
+    {
+      "problem": "That's a Storefront API token (it starts with strfnt_)",
+      "cause": "The token came from Create a Storefront API token. Storefront tokens are customer-scoped and cannot call the Admin API.",
+      "fix": "Go back to Tools & apps, API tokens and use Create an API Token instead."
+    },
+    {
+      "problem": "Recharge didn't accept this API token",
+      "cause": "Recharge answered 401 `bad authentication`: the token was copied incompletely or has been deleted.",
+      "fix": "Copy the token again from Tools & apps, API tokens, or create a new Admin API token, and reconnect."
+    },
+    {
+      "problem": "Recharge refused this API token",
+      "cause": "Recharge answered 403: the token was deleted, or Recharge is no longer installed on the store.",
+      "fix": "Check Recharge is installed, then create a new Admin API token and reconnect."
+    },
+    {
+      "problem": "A tool fails with a permission error while others work",
+      "cause": "The token lacks that resource's permission, for example write_orders for skip_charge or write_payment_methods for refund_charge.",
+      "fix": "Raise that resource to Read and Write access on the token in Tools & apps, API tokens. The connection profile lists the token's scopes."
+    },
+    {
+      "problem": "You cannot see API tokens under Tools & apps",
+      "cause": "By default only the store owner can view and access API tokens.",
+      "fix": "Sign in as the store owner, or ask the owner to give your staff account access to the API Tokens page."
+    },
+    {
+      "problem": "Charges older than 90 days are missing",
+      "cause": "Since March 19, 2025, Recharge no longer returns processed charges older than 90 days from its charge endpoints.",
+      "fix": "Ask the AI to use orders for billing history. Older charge data is still in the merchant portal and its exports."
+    },
+    {
+      "problem": "Error 429 - Too many requests",
+      "cause": "The token's request bucket (40 calls, draining at 2 a second) is full.",
+      "fix": "Wait a few seconds and retry. Awwtomation retries 429s automatically; for bulk changes, use Recharge's async batch tools."
+    }
+  ],
+  "apiBaseUrl": "https://api.rechargeapps.com",
+  "rateLimits": "A leaky bucket per API token: up to 40 calls at once, draining at 2 calls a second, so a steady 2 calls a second (120 a minute) never trips it. A full bucket answers 429.",
+  "sources": [
+    "https://docs.getrecharge.com/docs/recharge-api-key",
+    "https://docs.getrecharge.com/docs/authentication",
+    "https://docs.getrecharge.com/docs/api-rate-limits",
+    "https://developer.rechargepayments.com/"
+  ]
+}

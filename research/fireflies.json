@@ -1,0 +1,197 @@
+{
+  "slug": "fireflies",
+  "credentialSummary": "You end up pasting the single API key shown on the Developer Settings page in Fireflies into Awwtomation.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Fireflies account you can sign in to at app.fireflies.ai",
+    "A Business or Enterprise plan for real workloads. Free is capped at 50 API requests a day and Pro at 500.",
+    "Your workspace admin must not have disabled Integrations for the team"
+  ],
+  "console": {
+    "name": "Fireflies",
+    "entryUrl": "https://app.fireflies.ai/integrations/custom/fireflies",
+    "theme": "light",
+    "brand": "#6938EF",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search by title, keyword, host or participant",
+      "account": "Acme Supply Co.",
+      "actions": ["AskFred", "Notifications", "Help"]
+    },
+    "nav": [
+      {"label": "Home", "icon": "House"},
+      {"label": "AskFred", "icon": "Sparkles"},
+      {"label": "Meetings", "icon": "Calendar", "badge": "24"},
+      {"label": "Meeting Status", "icon": "Activity"},
+      {"label": "Uploads", "icon": "Upload"},
+      {"label": "Integrations", "icon": "Plug"},
+      {"label": "Analytics", "icon": "ChartBar"},
+      {"label": "Voice Agents", "icon": "Bot"},
+      {"label": "AI Skills", "icon": "Zap"},
+      {"label": "Team", "icon": "Users", "section": "Workspace & Account"},
+      {"label": "Settings", "icon": "Settings", "section": "Workspace & Account"},
+      {"label": "More", "icon": "Ellipsis", "section": "Workspace & Account"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Integrations and find the Fireflies API card",
+      "body": "Sign in at **app.fireflies.ai** and click **Integrations** in the left sidebar. Type `Fireflies API` into the search field and open that card.",
+      "url": "https://app.fireflies.ai/integrations",
+      "screen": {
+        "url": "app.fireflies.ai/integrations",
+        "sidebarActive": "Integrations",
+        "breadcrumb": null,
+        "bodyTitle": "Integrations",
+        "bodySubtitle": "Connect Fireflies to the tools your team already uses.",
+        "tabs": {"items": ["All", "Installed", "CRM", "Collaboration", "Developer"], "active": "Developer"},
+        "elements": [
+          {"kind": "toolbar", "buttons": [{"label": "Search integrations", "primary": false}]},
+          {
+            "kind": "table",
+            "head": ["Integration", "Category", "Status", "Action"],
+            "rows": [
+              [
+                {"t": "Fireflies API", "sub": "GraphQL access to meetings and transcripts"},
+                "Developer",
+                {"pill": "Available", "tone": "neutral"},
+                "Open"
+              ],
+              [
+                {"t": "Slack", "sub": "Post summaries to a channel"},
+                "Collaboration",
+                {"pill": "Connected", "tone": "success"},
+                "Manage"
+              ],
+              [
+                {"t": "Zapier", "sub": "Trigger workflows on new meetings"},
+                "Automation",
+                {"pill": "Available", "tone": "neutral"},
+                "Open"
+              ]
+            ]
+          },
+          {"kind": "note", "text": "Fireflies lists its own API as a card next to the third-party integrations."}
+        ]
+      }
+    },
+    {
+      "title": "Click Get API Key",
+      "body": "Click **Get API Key** on the Fireflies API page. Fireflies redirects you to **Developer Settings**.",
+      "url": "https://app.fireflies.ai/integrations/custom/fireflies",
+      "screen": {
+        "url": "app.fireflies.ai/integrations/custom/fireflies",
+        "sidebarActive": "Integrations",
+        "breadcrumb": "Integrations / Fireflies API",
+        "bodyTitle": "Fireflies API",
+        "bodySubtitle": "Query meetings, transcripts, summaries and action items over GraphQL.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Your API key carries your own Fireflies permissions and is tied to your user."
+          },
+          {
+            "kind": "kv",
+            "title": "Endpoint",
+            "rows": [
+              ["GraphQL URL", "https://api.fireflies.ai/graphql"],
+              ["Auth header", "Authorization: Bearer <key>"]
+            ]
+          },
+          {"kind": "toolbar", "buttons": [{"label": "Get API Key", "primary": true, "mark": true}, {"label": "View docs", "primary": false}]},
+          {"kind": "note", "text": "The button hands you off to Settings rather than showing the key here."}
+        ]
+      }
+    },
+    {
+      "title": "Copy the key from Developer Settings",
+      "body": "Copy the value shown under **API Key**. You can come back to it any time through **Settings**, the **Personal** tab, then **MCP & Dev Tools** and **Developer Settings**.",
+      "url": "https://app.fireflies.ai/settings",
+      "screen": {
+        "url": "app.fireflies.ai/settings",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / MCP & Dev Tools / Developer Settings",
+        "bodyTitle": "Developer Settings",
+        "bodySubtitle": "Your personal API key for the Fireflies GraphQL API.",
+        "tabs": {"items": ["Personal", "Team"], "active": "Personal"},
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API Key",
+            "fields": [
+              {"label": "API Key", "value": "3f8a****************c19d", "placeholder": null, "mono": true}
+            ],
+            "checks": [],
+            "buttons": [
+              {"label": "Copy", "primary": true, "mark": true},
+              {"label": "Regenerate", "primary": false}
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Plan limits",
+            "rows": [
+              ["Current plan", "Business"],
+              ["Rate limit", "60 requests per minute"]
+            ]
+          },
+          {"kind": "note", "text": "Regenerating the key immediately invalidates the old one."}
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "Open the Fireflies connector in Awwtomation, paste the key into **API key**, and save.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [],
+  "verify": "The Fireflies connector in Awwtomation shows Connected, and a meetings-search tool returns your recent Fireflies transcripts with their titles and dates.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key was truncated when copied, or it was regenerated in Fireflies after you saved it.",
+      "fix": "Re-copy the key from Settings, Personal, MCP & Dev Tools, Developer Settings, and paste it into Awwtomation again."
+    },
+    {
+      "problem": "The Integrations card shows no key",
+      "cause": "Fireflies moved the key out of the integration card and into Developer Settings.",
+      "fix": "Click Get API Key on the card, or go straight to Settings and open Developer Settings under MCP & Dev Tools."
+    },
+    {
+      "problem": "Rate limit errors after a handful of calls",
+      "cause": "The account is on Free at 50 requests a day, or Pro at 500 a day.",
+      "fix": "Upgrade to Business or Enterprise, which allow up to 60 requests a minute."
+    },
+    {
+      "problem": "Sending the notetaker into a live call fails repeatedly",
+      "cause": "The Add to Live endpoint is limited to 3 requests per 20 minutes.",
+      "fix": "Wait out the window rather than retrying. Each retry consumes one of the three."
+    },
+    {
+      "problem": "Sharing a recording returns an error",
+      "cause": "The Share Meeting endpoint allows 10 requests an hour, with up to 50 email addresses per request.",
+      "fix": "Batch recipients into one request instead of sending one request per person."
+    },
+    {
+      "problem": "Tools return no meetings even though the connection works",
+      "cause": "The key carries only your own Fireflies permissions, and the meetings belong to teammates.",
+      "fix": "Have the meetings shared with your user, or connect with an account that can see them."
+    }
+  ],
+  "apiBaseUrl": "https://api.fireflies.ai/graphql",
+  "rateLimits": "Free allows 50 requests a day and Pro 500 a day. Business and Enterprise allow up to 60 requests a minute. Add to Live is capped at 3 requests per 20 minutes and Share Meeting at 10 an hour.",
+  "sources": [
+    "https://docs.fireflies.ai/getting-started/quickstart",
+    "https://docs.fireflies.ai/fundamentals/authorization.md",
+    "https://docs.fireflies.ai/fundamentals/limits.md",
+    "https://guide.fireflies.ai/articles/3737786777-fireflies-api-overview-get-api-key",
+    "https://guide.fireflies.ai/articles/3135274098-how-to-access-the-fireflies-api-key",
+    "https://guide.fireflies.ai/articles/7665784907-fireflies-settings-complete-overview-configuration-guide",
+    "https://guide.fireflies.ai/articles/8020055559-Fireflies+Welcome+Screen:+A+Guide+to+Your+New+Home+Screen"
+  ]
+}

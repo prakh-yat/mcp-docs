@@ -1,0 +1,266 @@
+{
+ "slug": "wistia",
+ "credentialSummary": "You paste one value into Awwtomation: an API token the Wistia account owner creates in Account Settings, on the API tab. It takes a minute, costs nothing and needs no approval from Wistia.",
+ "difficulty": "easy",
+ "timeEstimate": "2 min",
+ "prerequisites": [
+  "A Wistia account. The API comes with the account; no add-on is needed",
+  "The Account Owner's login: only the owner sees the API tab and can create tokens. Anyone else asks the owner to make one",
+  "A minute to copy the token when it is created. Wistia shows a token only once"
+ ],
+ "console": {
+  "name": "Wistia",
+  "entryUrl": "https://account.wistia.com/account/api",
+  "theme": "light",
+  "brand": "#2949E5",
+  "sidebarDark": false,
+  "topbar": {
+   "search": false,
+   "account": "Jordan Lee",
+   "actions": [
+    "Help"
+   ]
+  },
+  "nav": [
+   {
+    "label": "Account",
+    "icon": "Building2",
+    "section": "Account Settings"
+   },
+   {
+    "label": "Team",
+    "icon": "Users",
+    "section": "Account Settings"
+   },
+   {
+    "label": "Billing",
+    "icon": "CreditCard",
+    "section": "Account Settings"
+   },
+   {
+    "label": "API",
+    "icon": "KeyRound",
+    "section": "Account Settings"
+   },
+   {
+    "label": "Webhooks",
+    "icon": "Webhook",
+    "section": "Account Settings"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": "Open the API tab in Account Settings",
+   "body": "Sign in to Wistia as the **Account Owner**, open **Account Settings** from the account menu and choose the **API** tab, or go straight to **account.wistia.com/account/api**. The page lists the tokens the account already has, with a **New token** button at the top.",
+   "url": "https://account.wistia.com/account/api",
+   "screen": {
+    "url": "account.wistia.com/account/api",
+    "sidebarActive": "API",
+    "breadcrumb": "Account Settings",
+    "bodyTitle": "API",
+    "bodySubtitle": "Tokens let other apps use your Wistia account.",
+    "elements": [
+     {
+      "kind": "banner",
+      "tone": "info",
+      "text": "Only the Account Owner can see this page. If it is missing for you, ask the owner to create the token."
+     },
+     {
+      "kind": "toolbar",
+      "buttons": [
+       {
+        "label": "New token",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     },
+     {
+      "kind": "table",
+      "head": [
+       "Nickname",
+       "Permissions",
+       "Created"
+      ],
+      "rows": [
+       [
+        "Master token",
+        "Read, update & delete anything",
+        "Jan 12, 2026"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Create a token for Awwtomation",
+   "body": "Click **New token**, give it a nickname such as **Awwtomation**, and tick its permissions. **Read, update & delete anything** lets the AI manage your videos, folders, captions, channels and webinars as well as read stats. For read-only use, tick **Read all data** instead. Then click **Create token**.",
+   "url": "https://account.wistia.com/account/api",
+   "screen": {
+    "url": "account.wistia.com/account/api",
+    "sidebarActive": "API",
+    "breadcrumb": "Account Settings",
+    "bodyTitle": "API",
+    "bodySubtitle": "Tokens let other apps use your Wistia account.",
+    "elements": [
+     {
+      "kind": "modal",
+      "title": "New token",
+      "fields": [
+       {
+        "label": "Nickname",
+        "value": "Awwtomation",
+        "placeholder": "Name this token",
+        "mono": false
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Create token",
+        "primary": true,
+        "mark": true
+       },
+       {
+        "label": "Cancel",
+        "primary": false
+       }
+      ]
+     },
+     {
+      "kind": "table",
+      "head": [
+       "Permission",
+       "Ticked"
+      ],
+      "rows": [
+       [
+        "Read, update & delete anything",
+        "Yes"
+       ],
+       [
+        "Read all data",
+        "No"
+       ],
+       [
+        "Read all folder and media data",
+        "No"
+       ],
+       [
+        "Read detailed stats",
+        "No"
+       ],
+       [
+        "Upload media",
+        "No"
+       ]
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "Permissions can be changed later from the ... menu beside the token, without making a new one."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Copy the token",
+   "body": "Wistia shows the new token once. Copy it now: after you leave or refresh the page it can no longer be copied, and you would need to make another one. Keep it private, because anyone who has it can use your account within its permissions.",
+   "url": "https://account.wistia.com/account/api",
+   "screen": {
+    "url": "account.wistia.com/account/api",
+    "sidebarActive": "API",
+    "breadcrumb": "Account Settings",
+    "bodyTitle": "API",
+    "bodySubtitle": "Tokens let other apps use your Wistia account.",
+    "elements": [
+     {
+      "kind": "banner",
+      "tone": "warn",
+      "text": "Copy this token now. You will not be able to copy it again after you leave this page."
+     },
+     {
+      "kind": "panel",
+      "title": "Awwtomation",
+      "fields": [
+       {
+        "label": "Token",
+        "value": "3f7a9c1e5b2d4f6a8c0e1b3d5f7a9c1e...",
+        "placeholder": "",
+        "mono": true
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Copy",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Paste the token into Awwtomation",
+   "body": "In Awwtomation open **Marketplace**, find **Wistia**, click **Connect** and paste the token into **API token**. Awwtomation checks it against your account, names the connection after your Wistia account and stores the token encrypted."
+  }
+ ],
+ "scopeNotes": [
+  {
+   "scope": "Read, update & delete anything",
+   "why": "Everything the connector offers: managing media, folders, tags, captions, customizations, channels, webinars and bulk actions, plus every read. Changes still wait until an owner or admin allows write actions in Awwtomation."
+  },
+  {
+   "scope": "Read all data",
+   "why": "Every read, stats and analytics included, with no changes. Enough for reporting and for finding videos."
+  },
+  {
+   "scope": "Read all folder and media data / Read detailed stats",
+   "why": "Narrower reads: media and folders only, or stats only. Tools outside the ticked area answer with the permission they need."
+  },
+  {
+   "scope": "Upload media",
+   "why": "Lets the token import new media from a link. Ticked alone it can also read a single media by its hashed id."
+  }
+ ],
+ "verify": "Awwtomation reads your account and the token's own permissions, shows the connection under your Wistia account name, and notes when the token is read-only. Asking the AI to list your five newest videos confirms it works.",
+ "troubleshooting": [
+  {
+   "problem": "\"Wistia did not accept this API token. Copy it again from Account Settings, API (account.wistia.com/account/api). A token is shown only once, so create a new one if you no longer have it.\"",
+   "cause": "Part of the token was missed when copying, or the token was deleted in Wistia.",
+   "fix": "Create a new token on the API tab, copy the whole value straight away and paste it into Awwtomation."
+  },
+  {
+   "problem": "\"This token cannot read the Wistia account. Give it the Read all data permission (or Read, update & delete anything) in Account Settings, API, then connect again.\"",
+   "cause": "The token was created with only the Upload media permission.",
+   "fix": "Open the ... menu beside the token, choose to edit it, tick Read all data or Read, update & delete anything, save, then connect again."
+  },
+  {
+   "problem": "There is no API tab in Account Settings",
+   "cause": "You are not the Account Owner. Wistia shows that tab to the owner only.",
+   "fix": "Ask the Account Owner to create the token and share it with you, or to connect Wistia in Awwtomation themselves."
+  },
+  {
+   "problem": "A tool answers that the token lacks a permission",
+   "cause": "The token is read-only or covers only part of the account (media or stats).",
+   "fix": "Edit the token's permissions on the API tab (no new token needed). The answer names the permission the tool needs."
+  },
+  {
+   "problem": "\"Wistia is limiting requests for this account right now\"",
+   "cause": "More than 600 API requests in a minute across everything that uses the account's tokens.",
+   "fix": "Wait a minute and try again. Other apps using the same Wistia account share the limit."
+  }
+ ],
+ "apiBaseUrl": "https://api.wistia.com/modern (X-Wistia-Api-Version 2026-09)",
+ "rateLimits": "Wistia allows 600 requests a minute per account across api.wistia.com and upload.wistia.com; above that it answers 429 with a Retry-After header saying how many seconds to wait. Playing or downloading media files does not count toward the limit.",
+ "sources": [
+  "https://docs.wistia.com/docs/making-api-requests",
+  "https://docs.wistia.com/docs/migration-from-v1-guide",
+  "https://docs.wistia.com/reference/getting-started-with-the-data-api",
+  "https://docs.wistia.com/docs/authenticating-with-oauth2",
+  "https://api.wistia.com/auth.md",
+  "https://docs.wistia.com/docs/webhooks"
+ ]
+}

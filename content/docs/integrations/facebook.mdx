@@ -1,0 +1,129 @@
+---
+title: "Facebook"
+description: "Connect Facebook to publish and schedule posts, photos, videos and Reels, reply to comments and reviews, answer Messenger, and track performance."
+slug: "facebook"
+authKind: "oauth"
+category: "Ads & Social"
+providerDocsUrl: "https://developers.facebook.com/docs/pages-api/getting-started"
+tagline: "Connect Facebook to publish and schedule posts, photos, videos and Reels, reply to comments and reviews, answer Messenger, and track performance."
+---
+You end up pasting the App ID and App Secret of a Meta app that has Facebook Login for Business added and Awwtomation's callback URL whitelisted.
+
+<FactRow items={[{"label":"Setup time","value":"20 min (plus App Review if non-admins will connect)"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://graph.facebook.com"},{"label":"Rate limits","value":"Pages calls fall under Meta's business use case rate limits, roughly 4800 calls per engaged user per rolling 24 hours, counted per Page rather than per app."}]} />
+
+## What you need
+
+- A Facebook account registered as a developer at developers.facebook.com
+- Admin (or full task access) on the Facebook Page you want Awwtomation to manage
+- A Meta Business portfolio to attach the app to
+- Business verification plus App Review approval before anyone who is not an app admin, developer or tester can connect
+- A public Privacy Policy URL, because App settings / Basic will not save without one
+
+## Get your Facebook credentials
+
+<Steps>
+
+<Step>
+
+### Create a Meta app for your Page
+
+Go to **My Apps** and click **Create app**, enter an app name and contact email, then click **Next**. On the use case screen select **Manage everything on your Page**, attach a **business portfolio**, and finish the wizard.
+
+[Go to this page in Facebook](https://developers.facebook.com/apps/create/)
+
+<StepScreen console={{"name":"Meta App Dashboard","theme":"light","brand":"#0866FF","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Use cases","icon":"Puzzle","section":"Build your app"},{"label":"Facebook Login for Business","icon":"Key","section":"Build your app"},{"label":"App settings","icon":"Settings","section":"Build your app"},{"label":"App roles","icon":"Users","section":"Build your app"},{"label":"Testing","icon":"Wrench","section":"Build your app"},{"label":"Verification","icon":"Shield","section":"Submit for review"},{"label":"Data handling questions","icon":"FileText","section":"Submit for review"},{"label":"App review","icon":"Search","section":"Submit for review"},{"label":"Go live","icon":"Zap","section":"Publish"},{"label":"Alerts","icon":"Bell","badge":"2"}],"topbar":{"search":true,"searchPlaceholder":"Search developer docs","account":"Awwtomation Pages","actions":["Docs","Support","Alerts"]}}} screen={{"url":"developers.facebook.com/apps/create/","sidebarActive":null,"breadcrumb":"My Apps / Create an app","bodyTitle":"Add use cases","bodySubtitle":"Your use case decides which products, permissions and settings are added to the app.","tabs":{"items":["App details","Use cases","Business portfolio","Review"],"active":"Use cases"},"elements":[{"kind":"banner","tone":"info","text":"The old app-type picker has been replaced by use cases. Incompatible use cases are greyed out once you pick one."},{"kind":"panel","title":"Select one or more use cases for your app","fields":[],"checks":[{"label":"Manage everything on your Page","checked":true,"hint":"Publish posts, read insights and reply to comments on Pages you manage."},{"label":"Manage messaging and content on Instagram","checked":false,"hint":"Instagram API with Instagram Login."},{"label":"Authenticate and request data from users with Facebook Login","checked":false,"hint":null},{"label":"Other","checked":false,"hint":"Pick your own products manually."}],"buttons":[{"label":"Next","primary":true,"mark":true},{"label":"Back","primary":false}]},{"kind":"note","text":"The Page use case adds Facebook Login for Business to the app for you."}]}} />
+
+</Step>
+
+<Step>
+
+### Whitelist Awwtomation's callback URL
+
+In the left nav open **Facebook Login for Business** and click **Settings**. Paste the callback URL from Awwtomation's connect screen into **Valid OAuth Redirect URIs** under **Client OAuth settings**, then click **Save changes**.
+
+[Go to this page in Facebook](https://developers.facebook.com/apps)
+
+<StepScreen console={{"name":"Meta App Dashboard","theme":"light","brand":"#0866FF","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Use cases","icon":"Puzzle","section":"Build your app"},{"label":"Facebook Login for Business","icon":"Key","section":"Build your app"},{"label":"App settings","icon":"Settings","section":"Build your app"},{"label":"App roles","icon":"Users","section":"Build your app"},{"label":"Testing","icon":"Wrench","section":"Build your app"},{"label":"Verification","icon":"Shield","section":"Submit for review"},{"label":"Data handling questions","icon":"FileText","section":"Submit for review"},{"label":"App review","icon":"Search","section":"Submit for review"},{"label":"Go live","icon":"Zap","section":"Publish"},{"label":"Alerts","icon":"Bell","badge":"2"}],"topbar":{"search":true,"searchPlaceholder":"Search developer docs","account":"Awwtomation Pages","actions":["Docs","Support","Alerts"]}}} screen={{"url":"developers.facebook.com/apps/1029384756102938/fb-login/settings/","sidebarActive":"Facebook Login for Business","breadcrumb":"Build your app / Facebook Login for Business / Settings","bodyTitle":"Facebook Login for Business settings","bodySubtitle":"Control how people log in and which redirect URIs this app accepts.","tabs":{"items":["Quickstart","Settings","Configurations"],"active":"Settings"},"elements":[{"kind":"banner","tone":"warn","text":"Redirect URIs are matched exactly, including the trailing slash and the scheme."},{"kind":"panel","title":"Client OAuth settings","fields":[{"label":"Valid OAuth Redirect URIs","value":"https://app.awwtomation.com/api/providers/facebook/callback","placeholder":"https://www.example.com/callback","mono":true},{"label":"Deauthorize callback URL","value":"https://app.awwtomation.com/oauth/facebook/deauthorize","placeholder":null,"mono":true}],"checks":[{"label":"Client OAuth login","checked":true,"hint":null},{"label":"Web OAuth login","checked":true,"hint":null},{"label":"Enforce HTTPS","checked":true,"hint":"Required for all redirect URIs."},{"label":"Use Strict Mode for redirect URIs","checked":true,"hint":null}],"buttons":[{"label":"Check URI","primary":false},{"label":"Save changes","primary":true,"mark":true}]},{"kind":"note","text":"Newer use-case apps show a single Redirect URI box with a Check URI button beside it."}]}} />
+
+</Step>
+
+<Step>
+
+### Add the Page permissions your tools need
+
+Open **App review** and then **Permissions and features**. Add `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `pages_manage_engagement`, `pages_manage_metadata`, `pages_messaging` and `read_insights`.
+
+[Go to this page in Facebook](https://developers.facebook.com/apps)
+
+</Step>
+
+<Step>
+
+### Copy the App ID and App Secret
+
+Open **App settings** and then **Basic**. Copy the **App ID**, click **Show** next to **App secret** and re-enter your Facebook password, then paste both values into Awwtomation.
+
+[Go to this page in Facebook](https://developers.facebook.com/apps)
+
+<StepScreen console={{"name":"Meta App Dashboard","theme":"light","brand":"#0866FF","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Use cases","icon":"Puzzle","section":"Build your app"},{"label":"Facebook Login for Business","icon":"Key","section":"Build your app"},{"label":"App settings","icon":"Settings","section":"Build your app"},{"label":"App roles","icon":"Users","section":"Build your app"},{"label":"Testing","icon":"Wrench","section":"Build your app"},{"label":"Verification","icon":"Shield","section":"Submit for review"},{"label":"Data handling questions","icon":"FileText","section":"Submit for review"},{"label":"App review","icon":"Search","section":"Submit for review"},{"label":"Go live","icon":"Zap","section":"Publish"},{"label":"Alerts","icon":"Bell","badge":"2"}],"topbar":{"search":true,"searchPlaceholder":"Search developer docs","account":"Awwtomation Pages","actions":["Docs","Support","Alerts"]}}} screen={{"url":"developers.facebook.com/apps/1029384756102938/settings/basic/","sidebarActive":"App settings","breadcrumb":"Build your app / App settings / Basic","bodyTitle":"Basic","bodySubtitle":"App details shown to people who connect, plus the credentials your server uses.","tabs":{"items":["Basic","Advanced"],"active":"Basic"},"elements":[{"kind":"banner","tone":"warn","text":"This app is in Development mode. Only admins, developers and testers can connect a Page."},{"kind":"kv","title":"App credentials","rows":[["App ID","1029384756102938"],["App secret","a1b2****9f3c"],["App mode","Development"]]},{"kind":"panel","title":"App details","fields":[{"label":"Display name","value":"Awwtomation Pages","placeholder":null,"mono":false},{"label":"App domains","value":"app.awwtomation.com","placeholder":null,"mono":true},{"label":"Privacy Policy URL","value":"https://example.com/privacy","placeholder":"https://www.example.com/privacy","mono":false},{"label":"User data deletion","value":"https://example.com/data-deletion","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Show","primary":false,"mark":true},{"label":"Save changes","primary":true}]},{"kind":"table","head":["App role","Person","Status"],"rows":[[{"t":"Administrator","sub":"Full access"},"Dana Reyes",{"pill":"Active","tone":"success"}],[{"t":"Tester","sub":"Can use unapproved permissions"},"Sam Okafor",{"pill":"Pending","tone":"warn"}]]},{"kind":"note","text":"The secret is revealed only after a password prompt. Awwtomation stores it encrypted and uses it server-side."}]}} />
+
+</Step>
+
+<Step>
+
+### Submit for review and switch the app Live
+
+Complete **Verification** and **Data handling questions**, then submit the Page permissions under **App review**. Once approved, open **Go live** and switch the app to Live.
+
+[Go to this page in Facebook](https://developers.facebook.com/apps)
+
+</Step>
+
+</Steps>
+
+## Add Facebook to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Facebook** to open **Connect Facebook**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="facebook" />
+
+<CallbackUrl slug="facebook" />
+
+**Accounts.** The form has no workspace step: you choose the Pages to connect, and the workspace each one goes in, after you sign in.
+
+**Connect.** Click **Authorize with Facebook**, sign in to Facebook and approve the request. Facebook signs in with OAuth, so an Owner or Admin has to connect it.
+
+### Choose the Pages to connect
+
+After you sign in, Awwtomation lists the Pages this login can reach under **Select Pages to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each Page becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Facebook while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Facebook shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="facebook" notes={[{"scope":"pages_show_list","why":"Lets Awwtomation list the Pages you manage so you can pick one."},{"scope":"pages_read_engagement","why":"Reads Page content, comments and reactions behind the read tools."},{"scope":"pages_manage_posts","why":"Required to create, schedule, edit and delete Page posts, photos, videos and Reels."},{"scope":"pages_manage_engagement","why":"Needed to reply to, hide or delete comments on your Page."},{"scope":"pages_manage_metadata","why":"Needed to subscribe the Page to webhooks and update Page settings."},{"scope":"pages_messaging","why":"Powers reading and answering Messenger conversations for the Page."},{"scope":"read_insights","why":"Backs the Page and post performance tools."},{"scope":"leads_retrieval","why":"Only needed if you want Awwtomation to pull lead-ad submissions."},{"scope":"business_management","why":"Lets the app resolve Pages owned through a Business portfolio rather than a personal account."}]} />
+
+## Check the connection
+
+Saving the App ID and App Secret opens the Facebook OAuth window. After you approve and pick a Page, the connector shows the Page name with a green Connected badge and the Page tools appear in your tool list.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"URL Blocked: This redirect failed because the redirect URI is not whitelisted\"","cause":"The callback URL is missing from Valid OAuth Redirect URIs, or differs by a trailing slash or http versus https.","fix":"Copy the callback URL straight out of Awwtomation into Facebook Login for Business, Settings, and save again. Meta matches the URI character for character."},{"problem":"Facebook Login for Business is not in the left nav","cause":"Use-case apps expose the settings through the use case instead of as a top-level product.","fix":"Open Use cases, click Customize on Manage everything on your Page, then open Settings. Apps created years ago list it as plain Facebook Login."},{"problem":"Error 200: \"Requires pages_manage_posts permission\"","cause":"The permission was never added to the app, or it is added but unapproved and the connecting user is not an app admin, developer or tester.","fix":"Add the permission under App review, and while it is unapproved add the person under App roles as an admin, developer or tester."},{"problem":"\"Error validating application. Invalid application ID\" or error 101","cause":"The App ID or App Secret was mistyped, or the secret was rotated after you pasted it.","fix":"Re-copy both values from App settings, Basic, and re-save the Awwtomation connection."},{"problem":"Only your own Page appears and nobody else can connect","cause":"The app is still in Development mode.","fix":"Finish business verification and App Review, then switch the app to Live from Go live."}]} />
+
+## Related links
+
+- [Facebook API documentation](https://developers.facebook.com/docs/pages-api/getting-started)
+- [Facebook credentials screen](https://developers.facebook.com/apps)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

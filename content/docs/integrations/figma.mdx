@@ -1,0 +1,129 @@
+---
+title: "Figma"
+description: "Connect Figma to read files and frames, export assets, pull design tokens and copy, reply to comments, browse team libraries, and watch for changes."
+slug: "figma"
+authKind: "credentials"
+category: "AI, Voice & Media"
+providerDocsUrl: "https://developers.figma.com/docs/rest-api/personal-access-tokens/"
+tagline: "Connect Figma to read files and frames, export assets, pull design tokens and copy, reply to comments, browse team libraries, and watch for changes."
+---
+You paste one value into Awwtomation: a Figma personal access token (it starts with figd_), generated in Figma under Settings, Security. Organization and Enterprise admins can paste a plan access token instead.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.figma.com"},{"label":"Rate limits","value":"Per user, by seat, plan and endpoint tier (since November 17, 2025). Tier 1 (file JSON, nodes, image exports): up to 20 a month for View and Collab seats; 10, 15 or 20 a minute for Dev and Full seats on Professional, Organization and Enterprise. Tier 2: 25 to 100 a minute. Tier 3: 50 to 150 a minute. Over a limit Figma answers 429 with Retry-After."}]} />
+
+## What you need
+
+- A Figma account on any plan, the free Starter plan included
+- Access in Figma to the files and teams you want the AI to work with: the token reaches exactly what your account can open
+- A Dev or Full seat if the AI will read files often: Figma gives View and Collab seats only a few file reads and image exports a month through its API
+
+## Get your Figma credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to Figma and open Settings
+
+Sign in at figma.com. In the file browser click your account menu (your name, top left) and choose **Settings**.
+
+[Go to this page in Figma](https://www.figma.com/settings)
+
+</Step>
+
+<Step>
+
+### Open Security and click Generate new token
+
+In Settings open the **Security** tab. Under **Personal access tokens**, click **Generate new token**. Tokens you made before are listed here too, with when each was last used.
+
+[Go to this page in Figma](https://www.figma.com/settings)
+
+<StepScreen console={{"name":"Figma","theme":"light","brand":"#0D99FF","sidebarDark":false,"nav":[{"label":"Recents","icon":"Clock"},{"label":"Drafts","icon":"FileText"},{"label":"All projects","icon":"FolderOpen"},{"label":"Design","icon":"Users","section":"Teams"},{"label":"Community","icon":"Globe"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Ada Lovelace","actions":["Notifications","Create"]}}} screen={{"url":"figma.com/settings","sidebarActive":"Recents","breadcrumb":"Settings / Security","bodyTitle":"Settings","bodySubtitle":"Account, Notifications and Security for your Figma account.","elements":[{"kind":"modal","title":"Settings","fields":[{"label":"Tab","value":"Security","mono":false},{"label":"Personal access tokens","value":"Scripts (last used 3 days ago)","hint":"Hover a token to see its scopes; revoking is instant","mono":false}],"buttons":[{"label":"Generate new token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Name the token, set 90 days and every permission
+
+Name it **Awwtomation**. Set **Expiration** to **90 days**, the longest Figma allows (tokens that never expire were removed in 2025). Figma shows one dropdown per permission: give each its highest option, **Read-only** or **Write** where offered, so every Awwtomation tool works. Then click **Generate token**.
+
+[Go to this page in Figma](https://www.figma.com/settings)
+
+<StepScreen console={{"name":"Figma","theme":"light","brand":"#0D99FF","sidebarDark":false,"nav":[{"label":"Recents","icon":"Clock"},{"label":"Drafts","icon":"FileText"},{"label":"All projects","icon":"FolderOpen"},{"label":"Design","icon":"Users","section":"Teams"},{"label":"Community","icon":"Globe"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Ada Lovelace","actions":["Notifications","Create"]}}} screen={{"url":"figma.com/settings","sidebarActive":"Recents","breadcrumb":"Settings / Security / Generate new token","bodyTitle":"Generate new token","bodySubtitle":"Set the expiration and scopes for the token.","elements":[{"kind":"modal","title":"Generate new token","fields":[{"label":"Token name","value":"Awwtomation","mono":false},{"label":"Expiration","value":"90 days","hint":"1, 7, 30 or 90 days","mono":false},{"label":"File content","value":"Read-only","mono":false},{"label":"Comments","value":"Write","mono":false},{"label":"Dev resources","value":"Write","mono":false},{"label":"Webhooks","value":"Write","mono":false},{"label":"Every other permission","value":"Read-only","hint":"Current user, file metadata and versions, library assets and content, team library content, folders or projects","mono":false}],"buttons":[{"label":"Generate token","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"On Enterprise plans Variables and Library analytics appear too: set them to Write and Read-only to use variables and library analytics."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Figma shows the token once, right after you generate it. Copy it now: if you close the dialog first, generate a new one.
+
+[Go to this page in Figma](https://www.figma.com/settings)
+
+<StepScreen console={{"name":"Figma","theme":"light","brand":"#0D99FF","sidebarDark":false,"nav":[{"label":"Recents","icon":"Clock"},{"label":"Drafts","icon":"FileText"},{"label":"All projects","icon":"FolderOpen"},{"label":"Design","icon":"Users","section":"Teams"},{"label":"Community","icon":"Globe"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Ada Lovelace","actions":["Notifications","Create"]}}} screen={{"url":"figma.com/settings","sidebarActive":"Recents","breadcrumb":"Settings / Security / Generate new token","bodyTitle":"Generate new token","bodySubtitle":"This is your only chance to copy the token.","elements":[{"kind":"banner","tone":"warn","text":"Copy this token now. You will not be able to see it again."},{"kind":"panel","title":"Awwtomation","fields":[{"label":"Token","value":"figd_••••••••••••••••••••••••••••••••","mono":true},{"label":"Expires","value":"In 90 days","mono":false}]},{"kind":"toolbar","buttons":[{"label":"Copy this token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Optional: copy your team's link
+
+Figma has no way for an app to look up your teams, so Awwtomation can take your team's link. Open the team in the file browser's sidebar and copy the address from the browser bar: the number after **/team/** is the team id. With it, the AI can list your team's folders, files and library without asking.
+
+[Go to this page in Figma](https://www.figma.com/files/team)
+
+<StepScreen console={{"name":"Figma","theme":"light","brand":"#0D99FF","sidebarDark":false,"nav":[{"label":"Recents","icon":"Clock"},{"label":"Drafts","icon":"FileText"},{"label":"All projects","icon":"FolderOpen"},{"label":"Design","icon":"Users","section":"Teams"},{"label":"Community","icon":"Globe"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Ada Lovelace","actions":["Notifications","Create"]}}} screen={{"url":"figma.com/files/team/1234567890123456789/Design","sidebarActive":"Design","breadcrumb":"Teams / Design","bodyTitle":"Design","bodySubtitle":"Folders and files in this team.","elements":[{"kind":"table","head":["Folder","Files","Last edited"],"rows":[[{"t":"Website","sub":"Team folder"},"12","2 hours ago"],[{"t":"Design system","sub":"Team folder"},"4","Yesterday"]]},{"kind":"note","text":"Copy the whole address from the browser bar. Awwtomation reads the team id (the long number after /team/) from it."}]}} />
+
+</Step>
+
+<Step>
+
+### Add the token in Awwtomation
+
+In Awwtomation, paste the token into **Personal access token**. If you copied a team link, open **More options** and paste it into **Team link**. Then connect: Awwtomation checks the token by reading your Figma profile.
+
+</Step>
+
+</Steps>
+
+## Add Figma to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Figma through its own Figma app. When the form says **One click, no setup**, click **Connect Figma**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Figma** to open **Connect Figma**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="figma" />
+
+**Check and connect.** As you paste, the form checks the credential with Figma and shows the account it reached, and whether the key can make changes or is read-only. **Connect Figma** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Figma; the switch then shows **Grant write access at Figma**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Figma while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Figma connection Verified with your Figma handle and email (a plan access token shows as Figma plan access token). Asking the AI to outline a file from its link returns the file's pages and top-level frames.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Figma did not accept this token. It may have expired (personal access tokens last 90 days at most), been revoked, or been copied only in part.\"","cause":"The token expired, was revoked in Settings, Security, or was copied incompletely.","fix":"Generate a new token under **Settings**, **Security**, **Personal access tokens** and paste the whole value."},{"problem":"\"That is a Figma link, not a token.\"","cause":"A file or team address was pasted into the token field.","fix":"Paste the token (it starts with figd_) into **Personal access token**, and a team link only into **Team link** under **More options**."},{"problem":"A tool fails with \"Invalid scope(s)\"","cause":"The token was generated without the permission that tool needs (for example Comments left at Read-only, or File metadata at No access).","fix":"Generate a new token with that permission at Read-only or Write, keep the others, and reconnect Figma in Awwtomation with it."},{"problem":"File reads or image exports fail with 429 after a few calls","cause":"Figma limits file JSON, node reads and image exports (Tier 1) by seat: View and Collab seats get only a few a month, Dev and Full seats 10 to 20 a minute.","fix":"Ask for single frames or the file outline instead of whole files, export several frames in one request, wait the time Figma's answer gives, or use an account with a Dev or Full seat."},{"problem":"The AI asks which team","cause":"Figma has no API that lists your teams, and no team link was saved on the connection.","fix":"Give the team page's link in the chat, or reconnect and paste it into **Team link** under **More options**."},{"problem":"Variables tools answer 403","cause":"Figma's Variables API is available only to members of Enterprise organizations.","fix":"Use extract_design_tokens for published styles on any plan, or connect with an account in an Enterprise organization."}]} />
+
+## Related links
+
+- [Figma API documentation](https://developers.figma.com/docs/rest-api/personal-access-tokens/)
+- [Figma credentials screen](https://www.figma.com/settings)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,124 @@
+---
+title: "ZoomInfo"
+description: "Connect ZoomInfo to find and enrich contacts and companies, read intent and Scoops, build audiences, and run its agents."
+slug: "zoominfo"
+authKind: "credentials"
+category: "CRM & Sales"
+providerDocsUrl: "https://docs.zoominfo.com/docs/standard-app"
+tagline: "Connect ZoomInfo to find and enrich contacts and companies, read intent and Scoops, build audiences, and run its agents."
+---
+You paste two values into Awwtomation: the Client ID and Client secret of an app you create in your own ZoomInfo account. Awwtomation turns them into short-lived access tokens itself. An app belongs to one ZoomInfo account, so there is nothing to choose afterwards.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.zoominfo.com/gtm"},{"label":"Rate limits","value":"Per account: 25 requests a second, 54,000 an hour and 648,000 a day on the Standard package, 5 a second on Builder and 35 on Scaling, shared with every other integration. Above that ZoomInfo answers 429 with a Retry-After header. Your account team can raise the limits."}]} />
+
+## What you need
+
+- A ZoomInfo license (GTM.ai self-serve or Enterprise) that includes API access
+- Enterprise accounts: access to the ZoomInfo Developer Portal, which your ZoomInfo admin can give you
+- GTM.ai self-serve accounts: nothing extra, since the app is made in GTM Studio's Developer tab
+- A user to name as the app's integration user, which requests are attributed to
+- Nothing to apply for: ZoomInfo creates the app immediately and reviews nothing
+- Enrichment only: data credits on your account. Search and lookup are free
+
+## Get your ZoomInfo credentials
+
+<Steps>
+
+<Step>
+
+### Open your apps
+
+Sign in to the [ZoomInfo Developer Portal](https://developer.zoominfo.com/) and select **Create App**. If you are a GTM.ai self-serve customer, sign in to GTM.ai instead, open the [Developer](https://gtm-studio.zoominfo.com/#/builder/apps) tab and select **Create**. If you cannot open the portal, ask your ZoomInfo admin for access.
+
+[Go to this page in ZoomInfo](https://developer.zoominfo.com/)
+
+<StepScreen console={{"name":"ZoomInfo Developer Portal","theme":"light","brand":"#EA1B15","sidebarDark":false,"nav":[{"label":"API Apps","icon":"Code"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"developer.zoominfo.com","sidebarActive":"API Apps","bodyTitle":"API Apps","bodySubtitle":"The applications in your ZoomInfo account.","elements":[{"kind":"toolbar","buttons":[{"label":"Create App","primary":true,"mark":true}]},{"kind":"empty","text":"Your apps are listed here","hint":"Make a new one just for Awwtomation, so you can change or remove it on its own."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the app and choose Client Credentials
+
+Enter `Awwtomation` as the **Application name** and add a short **Application description**. The logo is optional. Under authentication choose **Client Credentials Flow**, then select an **integration user**: requests are attributed to this person. Do not choose Authorization Code Flow here, because this connection does not use a sign-in.
+
+[Go to this page in ZoomInfo](https://docs.zoominfo.com/docs/standard-app)
+
+<StepScreen console={{"name":"ZoomInfo Developer Portal","theme":"light","brand":"#EA1B15","sidebarDark":false,"nav":[{"label":"API Apps","icon":"Code"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"developer.zoominfo.com","sidebarActive":"API Apps","breadcrumb":"API Apps / Create App","bodyTitle":"Create App","elements":[{"kind":"modal","title":"Application details","fields":[{"label":"Application name","value":"Awwtomation"},{"label":"Application description","value":"Lets our AI assistants use ZoomInfo through Awwtomation"},{"label":"Integration user","value":"Sam Lee","hint":"Requests are attributed to this user"}],"checks":[{"label":"Authorization Code Flow (PKCE)","checked":false,"hint":"Users sign in"},{"label":"Client Credentials Flow","checked":true,"hint":"Server to server, no sign-in"}]}]}} />
+
+</Step>
+
+<Step>
+
+### Tick the scopes
+
+Scopes decide which parts of ZoomInfo the app can reach. Tick what the AI should do; the table below says what each one covers. To keep the AI from changing anything at ZoomInfo's end, leave out every **Manage** scope. Then select **Create App**. You can change scopes later, and the next call picks them up.
+
+[Go to this page in ZoomInfo](https://docs.zoominfo.com/docs/zoominfo-oauth-scopes)
+
+<StepScreen console={{"name":"ZoomInfo Developer Portal","theme":"light","brand":"#EA1B15","sidebarDark":false,"nav":[{"label":"API Apps","icon":"Code"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"developer.zoominfo.com","sidebarActive":"API Apps","breadcrumb":"API Apps / Create App","bodyTitle":"Create App","elements":[{"kind":"modal","title":"API scopes","checks":[{"label":"Company","checked":true,"hint":"api:data:company"},{"label":"Contact","checked":true,"hint":"api:data:contact"},{"label":"Intent","checked":true,"hint":"api:data:intent"},{"label":"News","checked":true,"hint":"api:data:news"},{"label":"Scoops","checked":true,"hint":"api:data:scoops"},{"label":"Read Audiences","checked":true,"hint":"api:audience:read"},{"label":"Manage Audiences","checked":false,"hint":"api:audience:manage"}],"buttons":[{"label":"Create App","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Client secret
+
+ZoomInfo creates the app immediately and shows its **Client ID** and **Client secret**. Copy both. Keep the secret out of chat and email: anyone holding it can use your credits.
+
+[Go to this page in ZoomInfo](https://docs.zoominfo.com/docs/standard-app)
+
+<StepScreen console={{"name":"ZoomInfo Developer Portal","theme":"light","brand":"#EA1B15","sidebarDark":false,"nav":[{"label":"API Apps","icon":"Code"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"developer.zoominfo.com","sidebarActive":"API Apps","breadcrumb":"API Apps / Awwtomation","bodyTitle":"Awwtomation","elements":[{"kind":"kv","title":"Credentials","rows":[["Client ID","0oaf6t3o****vy4E1d7"],["Client secret","••••••••••••"]]},{"kind":"note","text":"The Bearer Token column on the apps list makes a token for trying the API by hand. Awwtomation does not use it: it gets its own tokens from the pair above."}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+Paste the **Client ID** and **Client secret** into Awwtomation's ZoomInfo form and click **Connect**. Awwtomation gets a token, reads your usage, which spends no credits, and tells you which parts the app can reach.
+
+[Go to this page in ZoomInfo](https://docs.zoominfo.com/docs/client-credentials-flow)
+
+</Step>
+
+</Steps>
+
+## Add ZoomInfo to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect ZoomInfo through its own ZoomInfo app. When the form says **One click, no setup**, click **Connect ZoomInfo**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **ZoomInfo** to open **Connect ZoomInfo**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="zoominfo" />
+
+**Check and connect.** As you paste, the form checks the credential with ZoomInfo and shows the account it reached, and whether the key can make changes or is read-only. **Connect ZoomInfo** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at ZoomInfo; the switch then shows **Grant write access at ZoomInfo**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in ZoomInfo while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the ZoomInfo connector as Connected with your app's name ending in the last characters of its Client ID, along with what credits are left and which parts the app can reach.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"ZoomInfo did not accept this Client ID and Client secret, or the app has no API scopes yet","cause":"A value was copied with something extra or cut short, the app has no scopes ticked, or the app uses Authorization Code Flow rather than Client Credentials.","fix":"Open the app in the Developer Portal, check it uses Client Credentials and has at least one scope, then copy both values again."},{"problem":"ZoomInfo issued a token but did not accept it","cause":"Your license does not include API access.","fix":"Ask your ZoomInfo admin or account manager to turn on API access, then connect again."},{"problem":"Awwtomation connects but says the app has no search or enrich scope","cause":"The app has only audience or configuration scopes, or your package leaves the data scopes out.","fix":"Tick Company and Contact on the app. The next call picks them up, with no need to reconnect."},{"problem":"A tool answers 403 and names a scope","cause":"The app does not hold the scope that tool needs.","fix":"Add the named scope to the app in the Developer Portal. The next call picks it up."},{"problem":"A tool answers that your account does not have access","cause":"Your ZoomInfo package does not include that product or field. Intent is the common one.","fix":"Your ZoomInfo account manager can add it. Everything else keeps working."},{"problem":"Enrichment returns LIMIT_EXCEEDED, or a credit limit error","cause":"The account or the user has run out of data credits.","fix":"Your ZoomInfo admin can raise the limit or add credits. Search and lookup keep working, since they are free."},{"problem":"A tool answers 429","cause":"ZoomInfo counts requests per second, hour and day across your whole account, including every other integration.","fix":"Wait and try again. If an hourly or daily limit ran out the wait can be long. Your account team can raise the limits."}]} />
+
+## Related links
+
+- [ZoomInfo API documentation](https://docs.zoominfo.com/docs/standard-app)
+- [ZoomInfo credentials screen](https://developer.zoominfo.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

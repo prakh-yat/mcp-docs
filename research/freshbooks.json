@@ -1,0 +1,181 @@
+{
+  "slug": "freshbooks",
+  "credentialSummary": "You end up pasting the Client ID and Client Secret of a Private App you register in the FreshBooks Developer Portal.",
+  "difficulty": "moderate",
+  "timeEstimate": "6 min",
+  "prerequisites": [
+    "A FreshBooks account on any plan, including a trial",
+    "Signed in as the account owner or an admin who can open the Developer Portal",
+    "The Awwtomation callback URL from the connect screen, because FreshBooks only accepts HTTPS redirect URIs with no query string"
+  ],
+  "console": {
+    "name": "FreshBooks",
+    "entryUrl": "https://my.freshbooks.com/#/developer",
+    "theme": "light",
+    "brand": "#0075DD",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme Studio",
+      "actions": ["Help", "Notifications"]
+    },
+    "nav": [
+      {"label": "Dashboard", "icon": "LayoutDashboard"},
+      {"label": "Clients", "icon": "Users"},
+      {"label": "Invoices", "icon": "FileText", "badge": "3"},
+      {"label": "Expenses", "icon": "Receipt"},
+      {"label": "Estimates", "icon": "ClipboardList"},
+      {"label": "Payments", "icon": "CreditCard"},
+      {"label": "Projects", "icon": "FolderKanban"},
+      {"label": "Time Tracking", "icon": "Clock"},
+      {"label": "Accounting", "icon": "Calculator"},
+      {"label": "Reports", "icon": "ChartBar"},
+      {"label": "My Team", "icon": "UsersRound"},
+      {"label": "Settings", "icon": "Settings", "section": "Account"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Copy the Awwtomation callback URL",
+      "body": "On the Awwtomation FreshBooks connect screen, copy the **Callback URL** printed above the credential fields. Paste it later exactly as Awwtomation prints it.",
+      "url": null
+    },
+    {
+      "title": "Open the Developer Portal",
+      "body": "Sign in at **my.freshbooks.com**, click the **cog icon** at the bottom of the left sidebar, and choose **Developer Portal**.",
+      "url": "https://my.freshbooks.com/#/developer",
+      "screen": {
+        "url": "my.freshbooks.com/#/developer",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Developer Portal",
+        "bodyTitle": "Developer Portal",
+        "bodySubtitle": "OAuth applications registered on this FreshBooks account.",
+        "tabs": {"items": ["All Apps", "Authorized Apps"], "active": "All Apps"},
+        "elements": [
+          {"kind": "toolbar", "buttons": [{"label": "Create New App", "primary": true, "mark": true}]},
+          {
+            "kind": "table",
+            "head": ["Application", "Type", "Client ID", "Created"],
+            "rows": [
+              [{"t": "Internal reporting", "sub": "Owned by you"}, {"pill": "Private App", "tone": "neutral"}, "a1b2****9f3c", "Mar 4, 2026"]
+            ]
+          },
+          {"kind": "note", "text": "The portal also opens directly at my.freshbooks.com/#/developer."}
+        ]
+      }
+    },
+    {
+      "title": "Create a Private App",
+      "body": "Click **Create New App**, type a name into **Application Name**, and set **Application Type** to **Private App**.",
+      "url": "https://my.freshbooks.com/#/developer"
+    },
+    {
+      "title": "Add the redirect URI and the scopes",
+      "body": "Paste the Awwtomation callback URL into **Redirect URIs** and click the checkmark to add it. Tick the boxes you need in the **Read Scopes** and **Write Scopes** columns, then click **Save**.",
+      "url": "https://my.freshbooks.com/#/developer",
+      "screen": {
+        "url": "my.freshbooks.com/#/developer/new",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Developer Portal / Create New App",
+        "bodyTitle": "Create New App",
+        "bodySubtitle": "The name you enter here appears on the FreshBooks authorization screen.",
+        "elements": [
+          {"kind": "banner", "tone": "info", "text": "Redirect URIs must use HTTPS and cannot contain a query string. Put multiple URIs on separate lines."},
+          {
+            "kind": "panel",
+            "title": "Application details",
+            "fields": [
+              {"label": "Application Name", "value": "Awwtomation", "placeholder": null, "mono": false},
+              {"label": "Application Type", "value": "Private App", "placeholder": null, "mono": false},
+              {"label": "Redirect URIs", "value": "https://app.awwtomation.com/api/providers/freshbooks/callback", "placeholder": "https://", "mono": true}
+            ],
+            "buttons": [{"label": "Save", "primary": true, "mark": true}]
+          },
+          {
+            "kind": "panel",
+            "title": "Scopes",
+            "checks": [
+              {"label": "user:profile:read", "checked": true, "hint": "Resolves your account and business ID."},
+              {"label": "user:clients:read", "checked": true, "hint": "Client lookup and listing tools."},
+              {"label": "user:invoices:write", "checked": true, "hint": "Create, send and update invoices."},
+              {"label": "user:expenses:write", "checked": true, "hint": "Record and categorise expenses."},
+              {"label": "user:time_entries:write", "checked": true, "hint": "Log and edit tracked time."}
+            ]
+          },
+          {"kind": "note", "text": "Read Scopes and Write Scopes sit in two columns on this form."}
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and Client Secret into Awwtomation",
+      "body": "Open the app from the **All Apps** list and scroll to the bottom of the page. Copy the **Client ID** and **Client Secret** into Awwtomation, click **Connect**, and approve the FreshBooks authorization screen.",
+      "url": "https://my.freshbooks.com/#/developer",
+      "screen": {
+        "url": "my.freshbooks.com/#/developer/app/awwtomation",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Developer Portal / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Private App",
+        "tabs": {"items": ["All Apps", "Authorized Apps"], "active": "All Apps"},
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Client ID & Secret",
+            "rows": [
+              ["Client ID", "b7f2****41ac"],
+              ["Client Secret", "0f9c****d5e8"],
+              ["Application Type", "Private App"],
+              ["Status", "Active"]
+            ]
+          },
+          {"kind": "toolbar", "buttons": [{"label": "Copy", "primary": true, "mark": true}, {"label": "Delete App", "primary": false}]},
+          {"kind": "note", "text": "Expand the arrow next to the app name if the credential block is collapsed."}
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {"scope": "user:profile:read", "why": "Added to every new app by default. Awwtomation uses it to resolve your account and business IDs."},
+    {"scope": "user:clients:read", "why": "Needed for the client lookup and listing tools."},
+    {"scope": "user:invoices:write", "why": "Needed to create, send and update invoices."},
+    {"scope": "user:expenses:write", "why": "Needed to record and categorise expenses."},
+    {"scope": "user:projects:read", "why": "Needed for the project tools and for resolving project names on time entries."},
+    {"scope": "user:time_entries:write", "why": "Needed to log and edit tracked time."},
+    {"scope": "user:payments:read", "why": "Needed to read payments recorded against invoices."},
+    {"scope": "user:reports:read", "why": "Needed for the profit and loss, expense and revenue report tools."}
+  ],
+  "verify": "Awwtomation shows the FreshBooks connection as Connected with your business name, and asking it to list your most recent clients or invoices returns real rows from your account.",
+  "troubleshooting": [
+    {
+      "problem": "invalid_redirect_uri when you click Connect",
+      "cause": "The redirect URI on the FreshBooks app does not match the Awwtomation callback URL exactly, or it uses http:// or carries a query string.",
+      "fix": "Re-copy the callback URL from the Awwtomation connect screen into Redirect URIs, one per line, HTTPS only, then save."
+    },
+    {
+      "problem": "403 on some tools but not others",
+      "cause": "The token was issued without the matching scope. FreshBooks cannot add scopes to an already-issued access token.",
+      "fix": "Tick the missing scope on the app, disconnect in Awwtomation, then reconnect so a fresh token is issued."
+    },
+    {
+      "problem": "401 Unauthorized on every tool call",
+      "cause": "The refresh token was revoked, which happens when the app is deleted or a new secret is generated.",
+      "fix": "Re-copy the Client Secret from the bottom of the app page into Awwtomation and reconnect to run the OAuth flow again."
+    },
+    {
+      "problem": "The Developer Portal link is missing from the cog menu",
+      "cause": "You are signed in as a team member rather than the account owner or an admin.",
+      "fix": "Sign in as the account owner, or open my.freshbooks.com/#/developer directly with an admin login."
+    }
+  ],
+  "apiBaseUrl": "https://api.freshbooks.com",
+  "rateLimits": "FreshBooks does not publish a numeric rate limit on its authentication docs. Access tokens are short-lived and Awwtomation refreshes them at https://api.freshbooks.com/auth/oauth/token.",
+  "sources": [
+    "https://www.freshbooks.com/api/authentication",
+    "https://www.freshbooks.com/api/start",
+    "https://www.freshbooks.com/api/scopes",
+    "https://docs.codat.io/integrations/accounting/freshbooks/accounting-freshbooks",
+    "https://docs.railz.ai/docs/integrations-accounting-freshbooks-setup",
+    "https://support.freshbooks.com/hc/en-us/articles/115011801007-How-do-I-get-started-in-FreshBooks"
+  ]
+}

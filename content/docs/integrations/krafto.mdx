@@ -1,0 +1,107 @@
+---
+title: "Krafto"
+description: "Connect Krafto to search fonts, motion graphics, templates, presets and 3D assets, check formats and licences, and download what you own."
+slug: "krafto"
+authKind: "credentials"
+category: "AI, Voice & Media"
+providerDocsUrl: "https://www.trykrafto.xyz/docs/auth-scopes"
+tagline: "Connect Krafto to search fonts, motion graphics, templates, presets and 3D assets, check formats and licences, and download what you own."
+---
+One value: a Krafto MCP access token. You create it in Krafto's MCP Dashboard, tick what it may do (search the catalog, read your library, download your assets, and anything more you want the AI to do) and paste it into Awwtomation. No developer app, OAuth client or callback URL is involved, and a free Krafto account works.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://mcp.trykrafto.xyz/mcp"}]} />
+
+## What you need
+
+- A Krafto account. The free plan works; paid plans (Krafto Go, Pro and Ultra, from US$5 a month) add more of the catalog to your plan
+- Access to Krafto's MCP Dashboard at trykrafto.xyz/mcp/dashboard while signed in
+- Only if the AI should claim free assets, change your wishlist, post reviews, create bundles or buy with your Krafto Wallet: an owner or admin in Awwtomation to allow write actions
+
+## Get your Krafto credentials
+
+<Steps>
+
+<Step>
+
+### Open Krafto's MCP Dashboard
+
+Sign in to Krafto and open the **MCP Dashboard** (trykrafto.xyz/mcp/dashboard). This is where Krafto keeps the tokens AI clients use, and where you can revoke one later.
+
+[Go to this page in Krafto](https://www.trykrafto.xyz/mcp/dashboard)
+
+</Step>
+
+<Step>
+
+### Create a token with the permissions the AI needs
+
+Create a new access token and name it `Awwtomation`. Under permissions, tick **Search catalog**, **Read your library** and **Download owned assets**; add **Account** so the AI can see your plan and quota. Only tick claiming free assets, wishlist, reviews, bundles or **Wallet spend** if you want the AI to do those. Wallet spend lets it buy assets with your Krafto Wallet.
+
+<StepScreen console={{"name":"Krafto","theme":"light","brand":"#0a0a0a","sidebarDark":false,"nav":[{"icon":"Store","label":"Store"},{"icon":"Library","label":"Library"},{"icon":"Heart","label":"Wishlist"},{"icon":"Wallet","label":"Wallet"},{"icon":"Bot","label":"MCP Dashboard"},{"icon":"Settings","label":"Settings"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":true,"searchPlaceholder":"Search assets"}}} screen={{"bodySubtitle":"Tokens let AI clients use your Krafto library.","bodyTitle":"Create an access token","breadcrumb":"MCP Dashboard / Tokens","elements":[{"kind":"modal","title":"New access token","fields":[{"label":"Name","mono":false,"placeholder":"My AI client","value":"Awwtomation"}],"checks":[{"checked":true,"label":"Search catalog","hint":"catalog:read"},{"checked":true,"label":"Read your library","hint":"library:read"},{"checked":true,"label":"Download owned assets","hint":"library:download"},{"checked":true,"label":"Account and plan","hint":"account:read"},{"checked":false,"label":"Wallet spend","hint":"Lets the AI buy assets"}],"buttons":[{"label":"Create token","mark":true,"primary":true}]}],"sidebarActive":"MCP Dashboard","url":"trykrafto.xyz/mcp/dashboard"}} />
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Krafto shows the token once. Copy all of it (it starts with `mcp_live_`) and keep the page open until it is pasted into Awwtomation.
+
+<StepScreen console={{"name":"Krafto","theme":"light","brand":"#0a0a0a","sidebarDark":false,"nav":[{"icon":"Store","label":"Store"},{"icon":"Library","label":"Library"},{"icon":"Heart","label":"Wishlist"},{"icon":"Wallet","label":"Wallet"},{"icon":"Bot","label":"MCP Dashboard"},{"icon":"Settings","label":"Settings"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":true,"searchPlaceholder":"Search assets"}}} screen={{"bodySubtitle":"Copy it now: it is shown only once.","bodyTitle":"Token created","breadcrumb":"MCP Dashboard / Tokens","elements":[{"kind":"panel","title":"Awwtomation","fields":[{"label":"Access token","mono":true,"placeholder":null,"value":"mcp_live_981a7cf0b2d4..."}],"buttons":[{"label":"Copy","mark":true,"primary":true,"icon":"Copy"}]},{"kind":"note","text":"Revoke the token here at any time; Awwtomation then stops reaching your library."}],"sidebarActive":"MCP Dashboard","url":"trykrafto.xyz/mcp/dashboard"}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+Open the **Krafto** connector in Awwtomation, paste the token into **Krafto MCP access token** and click **Connect Krafto**. Awwtomation checks the token with Krafto's MCP server and loads the tools it may use.
+
+</Step>
+
+<Step>
+
+### Check the connection in Awwtomation
+
+The Krafto card in Awwtomation reads **Connected**, with your Krafto name and plan when the token may read the account. Every tool on Krafto's own MCP server is mirrored as a `krafto_` tool, and a tool Krafto adds later is reachable at once through `krafto_call_tool`. Claims, wishlist, reviews, bundles and wallet purchases wait until an owner or admin allows write actions in Awwtomation.
+
+<StepScreen console={{"name":"Krafto","theme":"light","brand":"#0a0a0a","sidebarDark":false,"nav":[{"icon":"Store","label":"Store"},{"icon":"Library","label":"Library"},{"icon":"Heart","label":"Wishlist"},{"icon":"Wallet","label":"Wallet"},{"icon":"Bot","label":"MCP Dashboard"},{"icon":"Settings","label":"Settings"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":true,"searchPlaceholder":"Search assets"}}} screen={{"bodyTitle":"Krafto","breadcrumb":"Connectors / Krafto","elements":[{"kind":"kv","title":"Connection","rows":[["Status","Connected"],["Account","Maya"],["Plan","Krafto Pro"],["Tools","Mirrored live from Krafto"]]},{"kind":"table","head":["Area","Example tool","Access"],"rows":[[{"t":"Catalog","sub":"Fonts, motion, templates, 3D"},"krafto_search_assets",{"pill":"Read","tone":"neutral"}],[{"t":"Library","sub":"What you own"},"krafto_list_library",{"pill":"Read","tone":"neutral"}],[{"t":"Downloads","sub":"Signed 15-minute links"},"krafto_get_download_url",{"pill":"Read","tone":"neutral"}],[{"t":"Purchases","sub":"Krafto Wallet"},"krafto_purchase_asset_with_wallet",{"pill":"Write","tone":"warn"}]]},{"kind":"note","text":"Write tools wait until an owner or admin allows write actions in Awwtomation."}],"sidebarActive":null,"url":"app.awwtomation.com/connectors/krafto"}} />
+
+</Step>
+
+</Steps>
+
+## Add Krafto to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Krafto** to open **Connect Krafto**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="krafto" />
+
+**Check and connect.** As you paste, the form checks the credential with Krafto and shows the account it reached, and whether the key can make changes or is read-only. **Connect Krafto** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Krafto while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+The Krafto card in Awwtomation shows Connected. Asking the AI for the connection profile (`krafto_connection_profile`) lists the tools by area with the permission each needs, and asking it to find an asset (`krafto_search_assets`) returns matching assets with prices and formats rather than an authorization error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Krafto did not accept this connection's MCP access token\"","cause":"The token was revoked, expired, or only part of it was copied.","fix":"Create a new token in Krafto's MCP Dashboard, copy all of it (it starts with mcp_live_) and reconnect Krafto in Awwtomation."},{"problem":"\"Krafto accepted the token but offers it no tools\"","cause":"The token was created with no permissions ticked.","fix":"Give it at least Search catalog, Read your library and Download owned assets in the MCP Dashboard, or create a new token with them, and connect again."},{"problem":"A tool answers that the token is not allowed to use it","cause":"The token lacks the permission that tool needs (Krafto answers SCOPE_UNAUTHORIZED).","fix":"Tick that permission for the token in the MCP Dashboard. krafto_connection_profile lists the permission each tool needs."},{"problem":"A download link is refused","cause":"You do not own the asset, and it is neither free nor included in your plan.","fix":"Check krafto_check_entitlement. A free or plan-included asset can be added with krafto_claim_free_asset once write actions are allowed; anything else has to be bought first."},{"problem":"A download link stopped working","cause":"Krafto signs download links for 15 minutes only.","fix":"Ask the AI for a fresh link and download it straight away."}]} />
+
+## Related links
+
+- [Krafto API documentation](https://www.trykrafto.xyz/docs/auth-scopes)
+- [Krafto credentials screen](https://www.trykrafto.xyz/mcp/dashboard)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

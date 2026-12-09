@@ -1,0 +1,104 @@
+---
+title: "Walmart Marketplace"
+description: "Connect Walmart Marketplace to manage orders, items, inventory, prices, promotions, returns, feeds, reports, and repricer rules for your seller account."
+slug: "walmart"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developer.walmart.com/us-marketplace/docs/authentication-authorization"
+tagline: "Connect Walmart Marketplace to manage orders, items, inventory, prices, promotions, returns, feeds, reports, and repricer rules for your seller account."
+---
+You end up pasting the Client ID and Client Secret of your own seller key pair from the Walmart Developer Portal, plus the word production or sandbox for the Environment field.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://marketplace.walmartapis.com/v3"}]} />
+
+## What you need
+
+- A live US Walmart Marketplace seller account with Seller Center access
+- Seller Center sign-in credentials, which are what the Developer Portal asks for when you click API Key Management
+- Admin-level access in Seller Center so you can open the API Integration page
+- Production keys exist only for a launched seller account. A Dynamic sandbox key pair is separate and cannot be used against production
+
+## Get your Walmart Marketplace credentials
+
+<Steps>
+
+<Step>
+
+### Open API Key Management from Seller Center
+
+Sign in to Seller Center, open the **API Integration** page at `seller.walmart.com/api-key`, and select **API Key Management**. Sign in to the Developer Portal with your Seller Center credentials when prompted.
+
+[Go to this page in Walmart Marketplace](https://seller.walmart.com/api-key)
+
+</Step>
+
+<Step>
+
+### Find your own key pair on My Account → API Keys
+
+On **My Account → API Keys**, locate your personal key pair, which has a lock icon next to it. Ignore rows without a lock, which belong to solution providers you have authorized.
+
+[Go to this page in Walmart Marketplace](https://developer.walmart.com/account/api-keys)
+
+<StepScreen console={{"name":"Walmart Developer Portal","theme":"light","brand":"#0071DC","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Guides","icon":"FileText"},{"label":"API Reference","icon":"Code"},{"label":"Changelog","icon":"Bell"},{"label":"What's New","icon":"Sparkles"},{"label":"Recipes","icon":"Boxes"},{"label":"Help","icon":"LifeBuoy"},{"label":"Deprecation Guide","icon":"Wrench"},{"label":"My Account","icon":"Users","section":"Account"},{"label":"API Keys","icon":"Key","section":"Account"},{"label":"Solution Providers","icon":"Plug","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search documentation","account":"Acme Supply Co.","actions":["US Marketplace","Support"]}}} screen={{"url":"developer.walmart.com/account/api-keys","sidebarActive":"API Keys","breadcrumb":"My Account / API Keys","bodyTitle":"API Keys","bodySubtitle":"Keys issued to your seller account and to solution providers you have authorized.","tabs":{"items":["Production","Sandbox"],"active":"Production"},"elements":[{"kind":"banner","tone":"warn","text":"Do not share Client ID and Client Secret information via email or other unsecure methods."},{"kind":"table","head":["Key pair","Client ID","Type","Status"],"rows":[[{"t":"My key pair","sub":"Locked to this seller account"},"b7e4****2f9a",{"pill":"Seller","tone":"neutral"},{"pill":"Active","tone":"success"}],[{"t":"Feed Partner App","sub":"Solution provider"},"a11c****8d30",{"pill":"Delegated","tone":"neutral"},{"pill":"Active","tone":"success"}]]},{"kind":"note","text":"Only the locked row carries the full Marketplace permissions for your seller account."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Client Secret
+
+Click **Show** beside the secret on the locked row. Copy the **Client ID** and the **Client Secret** into Awwtomation.
+
+[Go to this page in Walmart Marketplace](https://developer.walmart.com/us-marketplace/docs/authentication-authorization)
+
+<StepScreen console={{"name":"Walmart Developer Portal","theme":"light","brand":"#0071DC","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Guides","icon":"FileText"},{"label":"API Reference","icon":"Code"},{"label":"Changelog","icon":"Bell"},{"label":"What's New","icon":"Sparkles"},{"label":"Recipes","icon":"Boxes"},{"label":"Help","icon":"LifeBuoy"},{"label":"Deprecation Guide","icon":"Wrench"},{"label":"My Account","icon":"Users","section":"Account"},{"label":"API Keys","icon":"Key","section":"Account"},{"label":"Solution Providers","icon":"Plug","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search documentation","account":"Acme Supply Co.","actions":["US Marketplace","Support"]}}} screen={{"url":"developer.walmart.com/account/api-keys","sidebarActive":"API Keys","breadcrumb":"My Account / API Keys","bodyTitle":"API Keys","tabs":{"items":["Production","Sandbox"],"active":"Production"},"elements":[{"kind":"modal","title":"My key pair","fields":[{"label":"Client ID","value":"b7e4****2f9a","mono":true},{"label":"Client Secret","value":"SW1s****Qk9v","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Close","primary":false}]},{"kind":"kv","title":"Token endpoint used by Awwtomation","rows":[["Production","https://marketplace.walmartapis.com/v3/token"],["Dynamic sandbox","https://sandbox.walmartapis.com/v3/token"],["Access token lifetime","15 minutes (900 seconds)"]]},{"kind":"note","text":"Awwtomation stores the pair encrypted and mints short-lived tokens server-side."}]}} />
+
+</Step>
+
+<Step>
+
+### Set the Environment field to match the key
+
+Leave **Environment** as `production` for a live seller key. Enter `sandbox` only if the pair you copied is a Dynamic sandbox key.
+
+[Go to this page in Walmart Marketplace](https://developer.walmart.com/us-marketplace/docs/dynamic-sandbox)
+
+</Step>
+
+</Steps>
+
+## Add Walmart Marketplace to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Walmart Marketplace** to open **Connect Walmart Marketplace**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="walmart" />
+
+**Check and connect.** As you paste, the form checks the credential with Walmart Marketplace and shows the account it reached, and whether the key can make changes or is read-only. **Connect Walmart Marketplace** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Walmart Marketplace while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Walmart Marketplace connector as Connected and lists your seller id together with a recent orders count, confirming a token was minted from the token endpoint.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized on every call","cause":"The Client ID and Client Secret belong to a different environment than the one selected, or were copied from an unlocked solution-provider row.","fix":"Recopy from the row with the lock icon on My Account → API Keys and match Environment to the key, production with production and sandbox with sandbox."},{"problem":"Token works, then stops after a few minutes","cause":"Walmart access tokens are valid for 15 minutes (900 seconds).","fix":"Nothing to do, Awwtomation refreshes tokens server-side. If it persists, reconnect so a fresh token is minted."},{"problem":"Sandbox calls return production-shaped errors","cause":"The request was not routed to the Dynamic sandbox.","fix":"Set Environment to sandbox so Awwtomation sends the WM_SANDBOX: v2 header and targets https://sandbox.walmartapis.com."},{"problem":"No key pair is listed at all","cause":"The seller account has not been launched, or you signed in with a user that is not attached to the seller account.","fix":"Start from seller.walmart.com/api-key with the Seller Center account that owns the marketplace listing, then select API Key Management again."}]} />
+
+## Related links
+
+- [Walmart Marketplace API documentation](https://developer.walmart.com/us-marketplace/docs/authentication-authorization)
+- [Walmart Marketplace credentials screen](https://developer.walmart.com/account/api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

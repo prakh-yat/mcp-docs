@@ -1,0 +1,140 @@
+{
+  "slug": "eleven-labs",
+  "credentialSummary": "You end up pasting a single ElevenLabs API key, the `sk_...` string sent as the `xi-api-key` header, into Awwtomation. That is the only field.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "An ElevenLabs account on any plan, including Free",
+    "A Full Seat on the workspace, which is what personal API key creation requires",
+    "For a key that survives people leaving the team, a multi-seat plan plus workspace admin rights so you can create a service account key instead"
+  ],
+  "console": {
+    "name": "ElevenLabs",
+    "entryUrl": "https://elevenlabs.io/app/settings/api-keys",
+    "theme": "light",
+    "brand": "#000000",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme Supply Co",
+      "actions": ["Docs", "Help"]
+    },
+    "nav": [
+      {"label": "Home", "icon": "House"},
+      {"label": "Playground", "icon": "Zap", "section": "Create"},
+      {"label": "Agents", "icon": "Bot", "section": "Create"},
+      {"label": "Studio", "icon": "Film", "section": "Create"},
+      {"label": "Voices", "icon": "Mic", "section": "Library"},
+      {"label": "Voice Library", "icon": "Library", "section": "Library"},
+      {"label": "Audio Tools", "icon": "AudioLines", "section": "Library"},
+      {"label": "Usage", "icon": "ChartBar", "section": "Workspace"},
+      {"label": "Settings", "icon": "Settings", "section": "Workspace"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open your API keys settings",
+      "body": "Sign in at **elevenlabs.io**, click your profile icon in the top right and choose **Settings**, then open **API Keys**. The direct link is elevenlabs.io/app/settings/api-keys.",
+      "url": "https://elevenlabs.io/app/settings/api-keys",
+      "screen": {
+        "url": "elevenlabs.io/app/settings/api-keys",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Keys that authenticate requests against this workspace's quota.",
+        "tabs": {"items": ["General", "API Keys", "Webhooks"], "active": "API Keys"},
+        "elements": [
+          {"kind": "table", "head": ["Name", "Key", "Scopes", "Expires", "Created"],
+           "rows": [
+             [{"t": "Local scripts", "sub": "Personal key"}, "sk_****9f13", {"pill": "All", "tone": "neutral"}, "Never", "Mar 4, 2026"],
+             [{"t": "Old integration", "sub": "Personal key"}, "sk_****21c7", {"pill": "Restricted", "tone": "warn"}, "Apr 1, 2026", "Jan 9, 2026"]
+           ]},
+          {"kind": "toolbar", "buttons": [{"label": "Create API Key", "primary": true, "mark": true}]},
+          {"kind": "note", "text": "The Expires column shows when each key lapses."}
+        ]
+      }
+    },
+    {
+      "title": "Create a key for Awwtomation",
+      "body": "Click **Create API Key**, name it `Awwtomation`, and leave **Expire After** on **Never**. Leave the scope and IP restrictions switched off.",
+      "url": "https://elevenlabs.io/app/settings/api-keys",
+      "screen": {
+        "url": "elevenlabs.io/app/settings/api-keys",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Keys that authenticate requests against this workspace's quota.",
+        "tabs": {"items": ["General", "API Keys", "Webhooks"], "active": "API Keys"},
+        "elements": [
+          {"kind": "modal", "title": "Create API Key",
+           "fields": [
+             {"label": "Name", "value": "Awwtomation", "placeholder": "My key", "mono": false},
+             {"label": "Credit quota", "value": "Unlimited", "placeholder": null, "mono": false},
+             {"label": "Expire After", "value": "Never", "placeholder": null, "mono": false}
+           ],
+           "checks": [
+             {"label": "Restrict key to specific endpoints", "checked": false, "hint": "Leave off so every Awwtomation tool works."},
+             {"label": "Restrict by IP address", "checked": false, "hint": "Accepts IPv4, IPv6 and CIDR ranges."}
+           ],
+           "buttons": [{"label": "Cancel", "primary": false, "mark": false}, {"label": "Create", "primary": true, "mark": true}]},
+          {"kind": "note", "text": "Scope restrictions set here are what produce missing_permissions errors later."}
+        ]
+      }
+    },
+    {
+      "title": "Copy the key before closing the dialog",
+      "body": "Copy the `sk_` string straight away, ElevenLabs shows the full key only once.",
+      "url": null,
+      "screen": {
+        "url": "elevenlabs.io/app/settings/api-keys",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Keys that authenticate requests against this workspace's quota.",
+        "tabs": {"items": ["General", "API Keys", "Webhooks"], "active": "API Keys"},
+        "elements": [
+          {"kind": "modal", "title": "Your API key",
+           "fields": [{"label": "API key", "value": "sk_****4a2f", "placeholder": null, "mono": true}],
+           "checks": [],
+           "buttons": [{"label": "Copy and close", "primary": true, "mark": true}]},
+          {"kind": "note", "text": "The list shows only a masked value afterwards."}
+        ]
+      }
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation paste the key into **API key** and click **Connect**.",
+      "url": null
+    },
+    {
+      "title": "Optional: use a service account key instead",
+      "body": "For a key that outlives one person, click your profile icon, choose **Workspace settings** and open the **Service Accounts** tab. Create a key there and paste that one into Awwtomation.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {"scope": "text_to_speech", "why": "Needed for the speech synthesis tools."},
+    {"scope": "voices_read / voices_write", "why": "Listing, designing and cloning voices."},
+    {"scope": "speech_to_text", "why": "Transcription and dubbing tools."},
+    {"scope": "user_read", "why": "Lets Awwtomation show your remaining character quota."}
+  ],
+  "verify": "The ElevenLabs card in Awwtomation shows Connected with your workspace name, and a test 'list voices' call returns your voice library.",
+  "troubleshooting": [
+    {"problem": "401 Unauthorized", "cause": "The key was truncated on copy, it was revoked, or it passed its Expire After date.", "fix": "Create a fresh key under Settings → API Keys with Expire After set to Never, then paste the complete sk_ string."},
+    {"problem": "missing_permissions on some tools only", "cause": "The key was created with endpoint scope restrictions.", "fix": "Create a new key with restrictions turned off, or add the specific scopes the failing tools need."},
+    {"problem": "403 on every call from your server", "cause": "The key has an IP allowlist that does not cover the calling host.", "fix": "Edit the key and add the caller's public IP or CIDR range, or remove the allowlist."},
+    {"problem": "quota_exceeded", "cause": "The key hit its credit quota, or the workspace ran out of characters for the month.", "fix": "Raise or clear the key's credit quota on the API Keys page, or top up the plan."},
+    {"problem": "The key was disabled without you doing anything", "cause": "GitHub secret scanning found the key in a public repository and ElevenLabs disabled it, reporting disable_reason exposed_publicly.", "fix": "Create a replacement key, update Awwtomation, and remove the leaked key from the repository history."},
+    {"problem": "401 detected_unusual_activity", "cause": "ElevenLabs blocks Free-tier API traffic it flags as abusive, commonly from VPN, proxy or datacentre IPs.", "fix": "Upgrade the workspace to any paid plan, then reconnect."}
+  ],
+  "apiBaseUrl": "https://api.elevenlabs.io/v1",
+  "rateLimits": "ElevenLabs throttles by concurrent requests rather than a fixed calls-per-minute quota. The concurrency ceiling rises with your subscription tier.",
+  "sources": [
+    "https://elevenlabs.io/docs/api-reference/authentication",
+    "https://elevenlabs.io/docs/overview/administration/workspaces/api-keys",
+    "https://elevenlabs.io/docs/overview/administration/workspaces/service-accounts",
+    "https://elevenlabs.io/docs/eleven-api/quickstart",
+    "https://elevenlabs.io/docs/eleven-creative/quickstart"
+  ]
+}

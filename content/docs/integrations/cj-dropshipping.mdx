@@ -1,0 +1,111 @@
+---
+title: "CJ Dropshipping"
+description: "Connect CJ Dropshipping to search products, check warehouse stock, quote shipping, create and pay orders, track shipments, and handle disputes."
+slug: "cj-dropshipping"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developers.cjdropshipping.com/en/api/api2/api/auth.html"
+tagline: "Connect CJ Dropshipping to search products, check warehouse stock, quote shipping, create and pay orders, track shipments, and handle disputes."
+---
+You paste one value into Awwtomation: a CJ Dropshipping API Key. It has the shape `CJUserNum@api@<40-character token>` and My CJ only ever shows it masked, as `CJ4******38`, beside an eye icon and a copy icon.
+
+<FactRow items={[{"label":"Setup time","value":"6 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://developers.cjdropshipping.com/api2.0/v1"},{"label":"Rate limits","value":"The access-token endpoint allows one call per second. An issued access token lasts 15 days by default, the same token is returned from cache for 24 hours per account, and its refresh token lasts 180 days."}]} />
+
+## What you need
+
+- A CJ Dropshipping account, free to register at cjdropshipping.com
+- The API app installed from Apps → Install App, in the Others category of the App Store. Until it is installed there is no API entry in the left menu
+- Access to the CJ account itself. API keys are minted per CJ account, not per staff seat
+
+## Get your CJ Dropshipping credentials
+
+<Steps>
+
+<Step>
+
+### Install the API app from the App Store
+
+Sign in at cjdropshipping.com and open **My CJ**, then click **Apps** in the left menu and choose **Install App**. In the **App Store** overlay open the **Others** category, find **API**, and click the download icon on its card.
+
+[Go to this page in CJ Dropshipping](https://www.cjdropshipping.com/my.html)
+
+<StepScreen console={{"name":"My CJ","theme":"light","brand":"#FF7700","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Sourcing","icon":"Search"},{"label":"My Products","icon":"Boxes"},{"label":"Orders","icon":"ShoppingBag","badge":"3"},{"label":"Shipping","icon":"Truck"},{"label":"Balance","icon":"CreditCard"},{"label":"Install App","icon":"Puzzle","section":"Apps"},{"label":"API","icon":"Code","section":"Apps"},{"label":"Shopify","icon":"Store","section":"Apps"},{"label":"Ticket","icon":"FileText","section":"Support"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search products","account":"Acme Supply","actions":["Balance $0.00","Messages","Help"]}}} screen={{"url":"www.cjdropshipping.com/my.html#/app/store","sidebarActive":"Install App","breadcrumb":"Apps / Install App","bodyTitle":"App Store","bodySubtitle":"Install the CJ apps your workflow needs.","tabs":{"items":["All","Installed","Not installed"],"active":"All"},"elements":[{"kind":"table","head":["App","Category","Status","Action"],"rows":[[{"t":"MiaoshouERP","sub":"Order and stock sync"},"ERP Platform",{"pill":"Not installed","tone":"neutral"},"Install"],[{"t":"API","sub":"Developer access to CJ endpoints"},"Others",{"pill":"Installed","tone":"success"},"Open"],[{"t":"Shopify","sub":"Connect a Shopify store"},"Store",{"pill":"Not installed","tone":"neutral"},"Install"]]},{"kind":"note","text":"A toast reading Installed Successfully appears and the download icon becomes a green check."}]}} />
+
+</Step>
+
+<Step>
+
+### Open the API page under Apps
+
+Click the new **API** entry under **Apps** in the left menu, or go straight to `my.html#/authorize/API`. Select the **API** tab rather than **API Stores**.
+
+[Go to this page in CJ Dropshipping](https://www.cjdropshipping.com/my.html#/authorize/API)
+
+<StepScreen console={{"name":"My CJ","theme":"light","brand":"#FF7700","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Sourcing","icon":"Search"},{"label":"My Products","icon":"Boxes"},{"label":"Orders","icon":"ShoppingBag","badge":"3"},{"label":"Shipping","icon":"Truck"},{"label":"Balance","icon":"CreditCard"},{"label":"Install App","icon":"Puzzle","section":"Apps"},{"label":"API","icon":"Code","section":"Apps"},{"label":"Shopify","icon":"Store","section":"Apps"},{"label":"Ticket","icon":"FileText","section":"Support"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search products","account":"Acme Supply","actions":["Balance $0.00","Messages","Help"]}}} screen={{"url":"www.cjdropshipping.com/my.html#/authorize/API","sidebarActive":"API","breadcrumb":"Apps / API","bodyTitle":"API","bodySubtitle":"Authorize API keys for this CJ account.","tabs":{"items":["API Stores","API"],"active":"API"},"elements":[{"kind":"toolbar","buttons":[{"label":"Add API","primary":true,"mark":true}]},{"kind":"empty","text":"You haven't authorized any API yet.","hint":"Click Add API to create your first key."}]}} />
+
+</Step>
+
+<Step>
+
+### Create an API Key
+
+Click **Add API** and type a name you will recognise later, such as `Awwtomation`, into **API Key Name**. Leave **Same As API Key Name** ticked for **API Store Name**, set **Type** to **API Key**, then click **Confirm**.
+
+<StepScreen console={{"name":"My CJ","theme":"light","brand":"#FF7700","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Sourcing","icon":"Search"},{"label":"My Products","icon":"Boxes"},{"label":"Orders","icon":"ShoppingBag","badge":"3"},{"label":"Shipping","icon":"Truck"},{"label":"Balance","icon":"CreditCard"},{"label":"Install App","icon":"Puzzle","section":"Apps"},{"label":"API","icon":"Code","section":"Apps"},{"label":"Shopify","icon":"Store","section":"Apps"},{"label":"Ticket","icon":"FileText","section":"Support"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search products","account":"Acme Supply","actions":["Balance $0.00","Messages","Help"]}}} screen={{"url":"www.cjdropshipping.com/my.html#/authorize/API","sidebarActive":"API","breadcrumb":"Apps / API","bodyTitle":"API","tabs":{"items":["API Stores","API"],"active":"API"},"elements":[{"kind":"modal","title":"Add API","fields":[{"label":"API Key Name","value":"Awwtomation","mono":false},{"label":"API Store Name","value":"Awwtomation","mono":false},{"label":"Type","value":"API Key","mono":false}],"checks":[{"label":"Same As API Key Name","checked":true}],"buttons":[{"label":"Cancel","primary":false},{"label":"Confirm","primary":true,"mark":true}]},{"kind":"banner","tone":"info","text":"First Time Setup Notice: a default primary API store will be created for this account."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key from the API Key & MCP Token column
+
+Find the row whose **Type** is **API Key** and whose **Status** reads **Activated**. Click the copy icon in the **API Key & MCP Token** column instead of revealing the value and retyping it.
+
+<StepScreen console={{"name":"My CJ","theme":"light","brand":"#FF7700","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Sourcing","icon":"Search"},{"label":"My Products","icon":"Boxes"},{"label":"Orders","icon":"ShoppingBag","badge":"3"},{"label":"Shipping","icon":"Truck"},{"label":"Balance","icon":"CreditCard"},{"label":"Install App","icon":"Puzzle","section":"Apps"},{"label":"API","icon":"Code","section":"Apps"},{"label":"Shopify","icon":"Store","section":"Apps"},{"label":"Ticket","icon":"FileText","section":"Support"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search products","account":"Acme Supply","actions":["Balance $0.00","Messages","Help"]}}} screen={{"url":"www.cjdropshipping.com/my.html#/authorize/API","sidebarActive":"API","breadcrumb":"Apps / API","bodyTitle":"API (1)","tabs":{"items":["API Stores","API"],"active":"API"},"elements":[{"kind":"toolbar","buttons":[{"label":"Add API","primary":true,"mark":false}]},{"kind":"table","head":["Name","Type","API Key & MCP Token","Status","Updated Date","Action"],"rows":[[{"t":"Awwtomation","sub":"Primary API store"},"API Key","CJ4******38",{"pill":"Activated","tone":"success"},"2026-07-01 21:44","Delete"]]},{"kind":"note","text":"The eye icon reveals the key and the copy icon puts the full value on the clipboard."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+Paste the value into the **API Key** field in Awwtomation and click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add CJ Dropshipping to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **CJ Dropshipping** to open **Connect CJ Dropshipping**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="cj-dropshipping" />
+
+**Check and connect.** As you paste, the form checks the credential with CJ Dropshipping and shows the account it reached, and whether the key can make changes or is read-only. **Connect CJ Dropshipping** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in CJ Dropshipping while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation flips CJ Dropshipping to Connected and a first tool call, such as listing product categories, returns CJ data instead of an auth error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Authentication fails right after connecting","cause":"The key was retyped or truncated, so the `CJUserNum@api@` prefix is missing or a character was dropped.","fix":"Return to Apps → API and use the copy icon in the API Key & MCP Token column, then reconnect in Awwtomation."},{"problem":"There is no API entry under Apps in the left menu","cause":"The API app has not been installed from Apps → Install App, in the Others category of the App Store.","fix":"Install the API app first, then reload my.html#/authorize/API."},{"problem":"Too-many-requests errors during the first minutes","cause":"CJ limits the token endpoint to one call per second and returns the same cached access token for 24 hours. Repeated reconnects trip the limit.","fix":"Wait a minute and reconnect once. Do not re-save the connector repeatedly."},{"problem":"Connector worked, then started returning auth errors","cause":"The key was deleted or regenerated in CJ, or the 180-day refresh token lapsed after a long idle period.","fix":"Create a fresh key with Add API and reconnect Awwtomation with the new value."},{"problem":"Not sure whether the key you pasted is complete","cause":"CJ keys carry an account prefix. A value without `@api@` in the middle is a partial copy.","fix":"Reveal the key with the eye icon and check it reads `CJUserNum@api@` followed by a long token."}]} />
+
+## Related links
+
+- [CJ Dropshipping API documentation](https://developers.cjdropshipping.com/en/api/api2/api/auth.html)
+- [CJ Dropshipping credentials screen](https://www.cjdropshipping.com/my.html#/authorize/API)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

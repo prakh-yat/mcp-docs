@@ -1,0 +1,240 @@
+{
+  "slug": "aliexpress",
+  "credentialSummary": "You end up with two values from an approved AliExpress Open Platform app. The App Key, a short numeric ID, and the App Secret. Paste both into Awwtomation before running the OAuth handshake.",
+  "difficulty": "advanced",
+  "timeEstimate": "20 min, plus 1 to 2 business days waiting for AliExpress to approve the app",
+  "prerequisites": [
+    "An AliExpress account you can sign into the Open Platform with. A seller or store account is expected for the dropshipping solution.",
+    "Company details, a contact phone number and an email you can receive a verification code on. Developer registration asks for all of these.",
+    "Approval of the dropshipping API permission group on the app. AliExpress reviews new apps and usually replies within 1 to 2 business days.",
+    "Awwtomation's callback URL, copied from the connect screen before you start. It has to be saved on the app before authorization works."
+  ],
+  "console": {
+    "name": "AliExpress Open Platform",
+    "entryUrl": "https://open.aliexpress.com/app/index.htm",
+    "theme": "light",
+    "brand": "#E43225",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search API or document",
+      "account": "Acme Supply Store",
+      "actions": ["Document Center", "Support", "Notifications"]
+    },
+    "nav": [
+      {"label": "Console", "icon": "House"},
+      {"label": "App Management", "icon": "Boxes"},
+      {"label": "API Permission", "icon": "Shield"},
+      {"label": "Authorization Management", "icon": "Key"},
+      {"label": "Data Dashboard", "icon": "ChartBar"},
+      {"label": "Document Center", "icon": "FileText", "section": "Resources"},
+      {"label": "Support Center", "icon": "Wrench", "section": "Resources"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Register as an Open Platform developer",
+      "body": "Go to open.aliexpress.com and sign in with your AliExpress account. Accept the **Open Platform Developer Agreement**, complete **Registration certification** with your dialling code, phone number and email, then click **Get Check Code** and enter the code.",
+      "url": "https://open.aliexpress.com/"
+    },
+    {
+      "title": "Create an app in App Management",
+      "body": "Open the **App Management** tab and click **Create App**, then pick **Self Developer** as the app type and click **Click to Apply**. Fill in **Contact name**, **Contact mobile number**, **E-mail**, your AliExpress store address, **Software name** and **Software function**, then submit.",
+      "url": "https://open.aliexpress.com/app/index.htm",
+      "screen": {
+        "url": "open.aliexpress.com/app/index.htm",
+        "sidebarActive": "App Management",
+        "breadcrumb": "Console / App Management",
+        "bodyTitle": "App Management",
+        "bodySubtitle": "Apps registered to this developer account.",
+        "tabs": {"items": ["All apps", "Under review", "Online"], "active": "All apps"},
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {"label": "Create App", "primary": true, "mark": true}
+            ]
+          },
+          {
+            "kind": "empty",
+            "text": "No apps yet",
+            "hint": "Create one to receive an App Key and App Secret."
+          },
+          {
+            "kind": "note",
+            "text": "App type choices are Self Developer, Commercial Developer and Affiliate API. Self Developer is the one for your own store."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Apply for the dropshipping API permission",
+      "body": "Open **API Permission** on your app and apply for the group covering the `aliexpress.ds.*` APIs. Attach a document describing your business need if the form asks for one.",
+      "url": "https://open.aliexpress.com/app/index.htm",
+      "screen": {
+        "url": "open.aliexpress.com/app/index.htm",
+        "sidebarActive": "API Permission",
+        "breadcrumb": "Console / App Management / Awwtomation",
+        "bodyTitle": "API Permission",
+        "bodySubtitle": "A new app has no product or order permissions until a group is approved.",
+        "elements": [
+          {
+            "kind": "table",
+            "head": ["Permission group", "API family", "Status", "Action"],
+            "rows": [
+              [
+                {"t": "Dropshipping", "sub": "Products, freight, orders, tracking"},
+                "aliexpress.ds.*",
+                {"pill": "Not applied", "tone": "neutral"},
+                "Apply"
+              ],
+              [
+                {"t": "Affiliate", "sub": "Promotion and link generation"},
+                "aliexpress.affiliate.*",
+                {"pill": "Not applied", "tone": "neutral"},
+                "Apply"
+              ],
+              [
+                {"t": "Logistics", "sub": "Shipping quotes and tracking"},
+                "aliexpress.logistics.*",
+                {"pill": "Included", "tone": "success"},
+                "-"
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {"label": "Apply", "primary": true, "mark": true}
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Review is manual. Expect 1 to 2 business days before Status turns to Approved."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Save Awwtomation's callback URL on the app",
+      "body": "Open **Authorization Management** on the app and paste the callback URL from Awwtomation's AliExpress connect screen into **Callback URL**. Click **Save**.",
+      "url": "https://open.aliexpress.com/app/index.htm",
+      "screen": {
+        "url": "open.aliexpress.com/app/index.htm",
+        "sidebarActive": "Authorization Management",
+        "breadcrumb": "Console / App Management / Awwtomation",
+        "bodyTitle": "Authorization Management",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Authorization settings",
+            "fields": [
+              {
+                "label": "Callback URL",
+                "value": "https://app.awwtomation.com/api/providers/aliexpress/callback",
+                "placeholder": "https://",
+                "mono": true
+              },
+              {"label": "Authorization type", "value": "Web application", "placeholder": null, "mono": false}
+            ],
+            "checks": [],
+            "buttons": [
+              {"label": "Save", "primary": true, "mark": true}
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Paste rather than type. A trailing slash or an http/https mismatch breaks the redirect."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the App Key and App Secret",
+      "body": "Once the app shows **Approved** in **App Management**, click **Management** on its row. Copy **App Key** into Awwtomation, click **View** to reveal **App Secret**, and paste that in too.",
+      "url": "https://open.aliexpress.com/app/index.htm",
+      "screen": {
+        "url": "open.aliexpress.com/app/index.htm",
+        "sidebarActive": "App Management",
+        "breadcrumb": "Console / App Management / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "tabs": {"items": ["App Overview", "API Permission", "Authorization Management"], "active": "App Overview"},
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "App credentials",
+            "rows": [
+              ["App Key", "5****102"],
+              ["App Secret", "************"],
+              ["App Status", "Online"],
+              ["Call quota", "5,000 / day"]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {"label": "View", "primary": true, "mark": true},
+              {"label": "App Secret Reset", "primary": false}
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "App Secret stays masked until you click View. Some accounts have to click Apply Unmask first."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Dropshipping API permission group, aliexpress.ds.*",
+      "why": "The core grant. Covers product detail and search, freight quotes, order placement and payment, and order tracking."
+    },
+    {
+      "scope": "Affiliate API permission group, aliexpress.affiliate.*",
+      "why": "Only needed if Awwtomation should generate affiliate or promotion links. Apply for it as a second group on the same app."
+    },
+    {
+      "scope": "Logistics APIs",
+      "why": "Ships with the dropshipping group and backs the shipping-quote and tracking tools."
+    }
+  ],
+  "verify": "Awwtomation's AliExpress connector shows Connected after the authorization redirect returns, and a product search comes back with live listings, prices and stock.",
+  "troubleshooting": [
+    {
+      "problem": "Invalid redirect_uri, or the authorization page refuses to redirect back",
+      "cause": "The callback URL saved on the app does not exactly match the one Awwtomation sends.",
+      "fix": "Re-copy the callback URL from Awwtomation's connect screen into Authorization Management. No trailing slash, no http against https."
+    },
+    {
+      "problem": "IncompleteSignature or invalid signature errors",
+      "cause": "The App Secret was pasted with a leading or trailing space, or the key and secret came from two different apps.",
+      "fix": "Re-copy both values from the same app's credentials panel and reconnect."
+    },
+    {
+      "problem": "App has no permission for this API",
+      "cause": "The dropshipping permission group is still pending, or was never applied for.",
+      "fix": "Open the app's API Permission tab and confirm the dropshipping group shows Approved before connecting."
+    },
+    {
+      "problem": "Credentials never appear after creating the app",
+      "cause": "The app is still under review. App Key and App Secret are issued on approval, not on submission.",
+      "fix": "Wait the 1 to 2 business days AliExpress quotes, then reopen the app from App Management."
+    },
+    {
+      "problem": "Calls start failing after a few days",
+      "cause": "The access token from the OAuth exchange expired.",
+      "fix": "Reconnect the connector in Awwtomation to run authorization again. The App Key and App Secret do not change."
+    }
+  ],
+  "apiBaseUrl": "https://api-sg.aliexpress.com/sync",
+  "rateLimits": "Each approved app gets a call-volume quota set at approval, commonly 5,000 calls to start. Per-API limits appear in the console, where you can also request an increase.",
+  "sources": [
+    "https://openservice.aliexpress.com/doc/doc.htm",
+    "https://openservice.aliexpress.com/doc/api.htm",
+    "https://open.aliexpress.com/doc/api.htm",
+    "https://elfsight.com/blog/how-to-get-and-use-aliexpress-api-key/",
+    "https://wasabitheme.com/blog/aliexpress-affiliate-api/",
+    "https://www.brandcolorcode.com/aliexpress"
+  ]
+}

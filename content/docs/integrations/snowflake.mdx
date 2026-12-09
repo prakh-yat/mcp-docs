@@ -1,0 +1,123 @@
+---
+title: "Snowflake"
+description: "Connect Snowflake to explore databases and tables, run SQL, manage warehouses and tasks, and use Cortex AI on your data."
+slug: "snowflake"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://docs.snowflake.com/en/user-guide/programmatic-access-tokens"
+tagline: "Connect Snowflake to explore databases and tables, run SQL, manage warehouses and tasks, and use Cortex AI on your data."
+---
+You paste two values into Awwtomation: your account identifier and a programmatic access token. A token belongs to one account, so there is nothing else to pick.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://{orgname}-{account_name}.snowflakecomputing.com"},{"label":"Rate limits","value":"Snowflake does not publish request-rate numbers. Over a limit it answers 429, and Awwtomation retries briefly. What limits you in practice is warehouse size and concurrency, and your credits."}]} />
+
+## What you need
+
+- A Snowflake login. Tokens work on every edition, and you do not need an admin to make one for yourself
+- A role that can do what the AI should do. A token restricted to a read-only role is the safest start
+- A warehouse that role can use, because SQL runs on a warehouse and uses credits while it runs
+- If your user is not covered by a network policy, an admin to run one short block of SQL, or a private key instead (see step 4)
+
+## Get your Snowflake credentials
+
+<Steps>
+
+<Step>
+
+### Copy your account identifier
+
+Sign in to Snowsight at app.snowflake.com. Open the account selector at the bottom of the left menu and choose **View account details**. Copy the **Account identifier**, which looks like MYORG-MYACCOUNT. The address of your Snowsight page works too.
+
+[Go to this page in Snowflake](https://app.snowflake.com)
+
+<StepScreen console={{"name":"Snowsight","theme":"light","brand":"#29B5E8","sidebarDark":false,"nav":[{"label":"Home","icon":"Home","section":null},{"label":"Users & roles","icon":"Users","section":"Governance & security"}],"topbar":{"search":true,"account":"Anna","actions":[]}}} screen={{"url":"app.snowflake.com","sidebarActive":"Home","breadcrumb":"Account details","bodyTitle":"Home","bodySubtitle":null,"elements":[{"kind":"modal","title":"Account Details","fields":[{"label":"Account identifier","value":"MYORG-MYACCOUNT","placeholder":null,"mono":true},{"label":"Account/Server URL","value":"myorg-myaccount.snowflakecomputing.com","placeholder":null,"mono":true}],"buttons":[{"label":"Close","primary":false,"mark":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Open your user and start a new token
+
+In the left menu choose **Governance & security**, then **Users & roles**, then select your user. Under **Programmatic access tokens** choose **Generate new token**. You need no special privilege to make a token for yourself.
+
+[Go to this page in Snowflake](https://app.snowflake.com)
+
+<StepScreen console={{"name":"Snowsight","theme":"light","brand":"#29B5E8","sidebarDark":false,"nav":[{"label":"Home","icon":"Home","section":null},{"label":"Users & roles","icon":"Users","section":"Governance & security"}],"topbar":{"search":true,"account":"Anna","actions":[]}}} screen={{"url":"app.snowflake.com","sidebarActive":"Users & roles","breadcrumb":"Governance & security / Users & roles / ANNA","bodyTitle":"ANNA","bodySubtitle":"Programmatic access tokens","elements":[{"kind":"toolbar","buttons":[{"label":"Generate new token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Name the token, set how long it lasts, and pick a role
+
+Give it a name such as AWWTOMATION: letters, numbers and underscores only. Set **Expires in** to more than the 15 day default, up to 365 days, because the connection stops when the token expires. Choose **One specific role (recommended)** and pick the role the AI should use: it can never go beyond that role. Choose **Generate**.
+
+[Go to this page in Snowflake](https://app.snowflake.com)
+
+<StepScreen console={{"name":"Snowsight","theme":"light","brand":"#29B5E8","sidebarDark":false,"nav":[{"label":"Home","icon":"Home","section":null},{"label":"Users & roles","icon":"Users","section":"Governance & security"}],"topbar":{"search":true,"account":"Anna","actions":[]}}} screen={{"url":"app.snowflake.com","sidebarActive":"Users & roles","breadcrumb":"Governance & security / Users & roles / ANNA","bodyTitle":"ANNA","bodySubtitle":"Programmatic access tokens","elements":[{"kind":"modal","title":"New programmatic access token","fields":[{"label":"Name","value":"AWWTOMATION","placeholder":null,"mono":false},{"label":"Expires in","value":"90 days","placeholder":null,"mono":false},{"label":"One specific role (recommended)","value":"ANALYST","placeholder":null,"mono":false}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Generate","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token, and allow it if your user has no network policy
+
+Copy the token now: Snowflake shows it once. By default Snowflake only accepts a person's token from a user covered by a network policy. If Awwtomation says a network policy is required in the next step, ask an admin to run this in a SQL worksheet, with your username in the last line. It lets your token work without a network policy, and any policy you do have still applies. The **Bypass requirement for network policy** option in Snowsight's **More options** menu is temporary, so it is not enough for a lasting connection.
+
+USE ROLE ACCOUNTADMIN;
+CREATE DATABASE IF NOT EXISTS AWWTOMATION_ADMIN;
+CREATE AUTHENTICATION POLICY IF NOT EXISTS AWWTOMATION_ADMIN.PUBLIC.TOKEN_POLICY PAT_POLICY = (NETWORK_POLICY_EVALUATION = ENFORCED_NOT_REQUIRED);
+ALTER USER ANNA SET AUTHENTICATION POLICY AWWTOMATION_ADMIN.PUBLIC.TOKEN_POLICY;
+
+A user who already has an authentication policy keeps only one, so an admin should add the same setting to that policy instead.
+
+[Go to this page in Snowflake](https://docs.snowflake.com/en/user-guide/programmatic-access-tokens)
+
+<StepScreen console={{"name":"Snowsight","theme":"light","brand":"#29B5E8","sidebarDark":false,"nav":[{"label":"Home","icon":"Home","section":null},{"label":"Users & roles","icon":"Users","section":"Governance & security"}],"topbar":{"search":true,"account":"Anna","actions":[]}}} screen={{"url":"app.snowflake.com","sidebarActive":"Users & roles","breadcrumb":"Governance & security / Users & roles / ANNA","bodyTitle":"ANNA","bodySubtitle":"Programmatic access tokens","elements":[{"kind":"banner","tone":"warn","text":"After you close this message box, you will not be able to copy or download this token."},{"kind":"panel","title":"AWWTOMATION","fields":[{"label":"Token","value":"••••••••••••••••••••••••••••","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both into Awwtomation
+
+In Awwtomation, paste the identifier into **Account identifier** and the token into **Access token**, then connect. Awwtomation checks them with one small query that uses no warehouse. Under **More options** you can fix a warehouse, a role, a default database and a default schema. If you leave the warehouse empty and your user has no default, Awwtomation uses the smallest one your role can see and tells you which.
+
+</Step>
+
+</Steps>
+
+## Add Snowflake to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Snowflake** to open **Connect Snowflake**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="snowflake" />
+
+**Check and connect.** As you paste, the form checks the credential with Snowflake and shows the account it reached, and whether the key can make changes or is read-only. **Connect Snowflake** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Snowflake while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Snowflake connection Verified with your account and user, such as MYORG-MYACCOUNT (ANNA), and records your role, warehouse and region. Asking the AI which databases you can see returns them without using a warehouse.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Snowflake only accepts this token from a user covered by a network policy...\"","cause":"Your user is not covered by a network policy, and Snowflake requires one for a person's token by default.","fix":"Ask an admin to run the SQL in step 4, or connect with a private key, which does not need one."},{"problem":"\"Your Snowflake network policy blocks Awwtomation...\"","cause":"A network policy on the account or user does not allow Awwtomation's address. The message shows the address when Snowflake names it.","fix":"Ask an admin to add that address to an allowed network rule, then connect again."},{"problem":"\"Snowflake did not accept this token...\"","cause":"It expired, was revoked, was copied incompletely, or belongs to another account. Tokens last 15 days unless set longer, and are turned off automatically if found in a public GitHub repository.","fix":"Generate a new one under **Programmatic access tokens** with a longer **Expires in**, and connect again."},{"problem":"\"Awwtomation could not find the Snowflake account...\"","cause":"The account identifier is wrong, or it is a private link address.","fix":"Copy the **Account identifier** from **View account details** in Snowsight."},{"problem":"\"Snowflake refused the role...\"","cause":"The role under More options is not one your user holds, or the token is restricted to a different role.","fix":"Leave **Role** empty to use the token's role, or make a new token for that role."},{"problem":"Queries say no warehouse is selected","cause":"Your role cannot use any warehouse, or none is set.","fix":"Ask an admin to GRANT USAGE on a warehouse to the role, or set one under More options."},{"problem":"\"Object does not exist or not authorized\"","cause":"The name is wrong, or the role has no access to it. Snowflake says the same for both.","fix":"Check the role in the connection, and grant it USAGE on the database and schema and SELECT on the table."}]} />
+
+## Related links
+
+- [Snowflake API documentation](https://docs.snowflake.com/en/user-guide/programmatic-access-tokens)
+- [Snowflake credentials screen](https://app.snowflake.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,111 @@
+---
+title: "Netlify"
+description: "Connect Netlify to publish and roll back sites, trigger builds, manage environment variables, forms, domains and DNS, and check deploys."
+slug: "netlify"
+authKind: "credentials"
+category: "Developer & Infrastructure"
+providerDocsUrl: "https://docs.netlify.com/api/get-started/#authentication"
+tagline: "Connect Netlify to publish and roll back sites, trigger builds, manage environment variables, forms, domains and DNS, and check deploys."
+---
+You paste one value into Awwtomation: a personal access token from your Netlify user settings (Applications, Personal access tokens). If your login belongs to several teams, you then choose which team the connection is for.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.netlify.com/api/v1"},{"label":"Rate limits","value":"About 500 requests a minute for most calls; deploys 3 a minute and 100 a day (Netlify API get started guide). Responses carry X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset; over a limit Netlify answers 429."}]} />
+
+## What you need
+
+- A Netlify login. Personal access tokens are free on every Netlify plan, including the free one
+- To change sites, deploys, environment variables or DNS, a team role that allows it (an Owner or Developer can do almost everything)
+- If your team requires SAML single sign-on, be logged in to the team with SSO when you create the token
+
+## Get your Netlify credentials
+
+<Steps>
+
+<Step>
+
+### Open Applications in your user settings
+
+Sign in at app.netlify.com. Click your avatar, choose **User settings**, then **Applications**. The page opens on **Personal access tokens**.
+
+[Go to this page in Netlify](https://app.netlify.com/user/applications#personal-access-tokens)
+
+<StepScreen console={{"name":"Netlify","theme":"light","brand":"#05BDBA","sidebarDark":false,"nav":[{"label":"General","icon":"User","section":"User settings"},{"label":"Applications","icon":"Key","section":"User settings"}],"topbar":{"search":false,"account":"Ada Dev","actions":["Docs"]}}} screen={{"url":"app.netlify.com/user/applications","sidebarActive":"Applications","breadcrumb":"User settings / Applications","bodyTitle":"Personal access tokens","bodySubtitle":"Tokens let scripts and tools use the Netlify API as you.","elements":[{"kind":"empty","text":"No personal access tokens yet","hint":"Create one to use the Netlify API."},{"kind":"toolbar","buttons":[{"label":"New access token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Name the token and choose when it expires
+
+Click **New access token**. Enter a name that tells you what it is for, such as Awwtomation. If your team uses SAML single sign-on, tick **Allow access to my SAML-based Netlify team**. Pick an **Expiration** date, then click **Generate token**. When the token expires, you connect again with a new one.
+
+[Go to this page in Netlify](https://app.netlify.com/user/applications#personal-access-tokens)
+
+<StepScreen console={{"name":"Netlify","theme":"light","brand":"#05BDBA","sidebarDark":false,"nav":[{"label":"General","icon":"User","section":"User settings"},{"label":"Applications","icon":"Key","section":"User settings"}],"topbar":{"search":false,"account":"Ada Dev","actions":["Docs"]}}} screen={{"url":"app.netlify.com/user/applications","sidebarActive":"Applications","breadcrumb":"User settings / Applications","bodyTitle":"Personal access tokens","bodySubtitle":"Tokens let scripts and tools use the Netlify API as you.","elements":[{"kind":"modal","title":"New access token","fields":[{"label":"Description","value":"Awwtomation","placeholder":"What's this token for?","mono":false},{"label":"Expiration","value":"In 90 days","placeholder":null,"mono":false}],"checks":[{"label":"Allow access to my SAML-based Netlify team","checked":false}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Generate token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Netlify shows the token once, usually starting with **nfp_**. Copy it now: once you leave the page you cannot see it again. Then click **Done**.
+
+[Go to this page in Netlify](https://app.netlify.com/user/applications#personal-access-tokens)
+
+<StepScreen console={{"name":"Netlify","theme":"light","brand":"#05BDBA","sidebarDark":false,"nav":[{"label":"General","icon":"User","section":"User settings"},{"label":"Applications","icon":"Key","section":"User settings"}],"topbar":{"search":false,"account":"Ada Dev","actions":["Docs"]}}} screen={{"url":"app.netlify.com/user/applications","sidebarActive":"Applications","breadcrumb":"User settings / Applications","bodyTitle":"Personal access tokens","bodySubtitle":"Tokens let scripts and tools use the Netlify API as you.","elements":[{"kind":"banner","tone":"warn","text":"Copy your token now. Once you navigate away from this page, you won't be able to see it again."},{"kind":"panel","title":"Awwtomation","fields":[{"label":"Token","value":"nfp_8f31****************************c7a9","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Done","primary":false,"mark":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation and choose the team
+
+In Awwtomation, paste the token into **Personal access token** and connect. Awwtomation checks it and lists the Netlify teams your login belongs to; choose the team this connection is for (each team goes into its own workspace). The connection is then locked to that team.
+
+</Step>
+
+</Steps>
+
+## Add Netlify to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Netlify through its own Netlify app. When the form says **One click, no setup**, click **Connect Netlify**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Netlify** to open **Connect Netlify**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="netlify" />
+
+**Accounts.** The form has no workspace step: you choose the teams to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Netlify and shows the account it reached, and whether the key can make changes or is read-only. **Connect Netlify** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the teams to connect
+
+After you sign in, Awwtomation lists the teams this login can reach under **Select teams to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each team becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Netlify; the switch then shows **Grant write access at Netlify**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Netlify while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Netlify connection Verified with your team's name and records your login's name, email and the team's plan. Asking the AI to list your sites returns them with their URLs and latest deploy.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Netlify did not accept this token...\"","cause":"The token expired on the date chosen when it was made, it was copied incompletely, it was deleted, or your Netlify password was reset (that cancels every token).","fix":"Create a new token under **User settings**, **Applications**, **Personal access tokens** and connect again."},{"problem":"\"Netlify refused this token. If your team uses SAML single sign-on...\"","cause":"The team requires SAML SSO and the token was made without access to it.","fix":"Log in to the team with SSO, create a new token with **Allow access to my SAML-based Netlify team** ticked, and connect with it."},{"problem":"\"This Netlify login can no longer open the team...\"","cause":"You were removed from the team the connection was made for, or the team was deleted.","fix":"Ask a team Owner to add you back, or reconnect Netlify and choose another team."},{"problem":"A tool answers that the site belongs to a different Netlify team","cause":"The site, deploy or DNS zone is in another team than the one this connection is locked to.","fix":"Connect that team too (it goes into its own workspace) and ask there, or pick a site of the connected team."},{"problem":"Tools fail with 429","cause":"Netlify allows about 500 API requests a minute, and only 3 deploys a minute and 100 a day.","fix":"Wait a minute and retry. For many files, deploy once with deploy_files instead of one deploy per file."}]} />
+
+## Related links
+
+- [Netlify API documentation](https://docs.netlify.com/api/get-started/#authentication)
+- [Netlify credentials screen](https://app.netlify.com/user/applications#personal-access-tokens)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

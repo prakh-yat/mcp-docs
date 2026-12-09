@@ -1,0 +1,395 @@
+{
+  "slug": "airtable",
+  "credentialSummary": "One Airtable personal access token, scoped to the bases you pick and shown exactly once, pasted into Awwtomation's Personal access token field.",
+  "difficulty": "easy",
+  "timeEstimate": "4 min",
+  "prerequisites": [
+    "Airtable account on any plan, including Free",
+    "Collaborator access to the bases you want Awwtomation to reach, because a token can never exceed the permissions of the person who made it",
+    "Enterprise Scale plan only if you need the enterprise.* admin scopes"
+  ],
+  "console": {
+    "name": "Airtable Builder hub",
+    "entryUrl": "https://airtable.com/create/tokens",
+    "theme": "light",
+    "brand": "#2D7FF9",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search...",
+      "account": "Acme Supply",
+      "actions": [
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Managed apps",
+        "icon": "Boxes",
+        "section": "Library"
+      },
+      {
+        "label": "Components",
+        "icon": "Puzzle",
+        "section": "Library"
+      },
+      {
+        "label": "Personal access tokens",
+        "icon": "Key",
+        "section": "Development"
+      },
+      {
+        "label": "OAuth integrations",
+        "icon": "Plug",
+        "section": "Development"
+      },
+      {
+        "label": "Secrets",
+        "icon": "Shield",
+        "section": "Development"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Personal access tokens in Builder hub",
+      "body": "Click your **profile icon** at the top right of the Airtable home screen and choose **Builder hub**, then open **Development** and **Personal access tokens**. The direct link is **airtable.com/create/tokens**.",
+      "url": "https://airtable.com/create/tokens",
+      "screen": {
+        "url": "airtable.com/create/tokens",
+        "sidebarActive": "Personal access tokens",
+        "breadcrumb": "Development / Personal access tokens",
+        "bodyTitle": "Personal access tokens",
+        "bodySubtitle": "Tokens you own, scoped to the bases and workspaces you grant them.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create new token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Scopes",
+              "Access",
+              "Status",
+              "Created"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Ops sync",
+                  "sub": "pat9K****"
+                },
+                "4 scopes",
+                "2 bases",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                },
+                "Mar 4, 2026"
+              ],
+              [
+                {
+                  "t": "Legacy import",
+                  "sub": "patQ2****"
+                },
+                "2 scopes",
+                "1 base",
+                {
+                  "pill": "Revoked",
+                  "tone": "danger"
+                },
+                "Aug 9, 2025"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "This page replaced the old API keys screen. Legacy API keys were retired in 2024."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the token and add scopes",
+      "body": "Click **Create new token** and type a name such as `Awwtomation`. Click **+ Add a scope** for each permission you need, at minimum `data.records:read`, `data.records:write` and `schema.bases:read`.",
+      "url": null,
+      "screen": {
+        "url": "airtable.com/create/tokens/new",
+        "sidebarActive": "Personal access tokens",
+        "breadcrumb": "Personal access tokens / Create token",
+        "bodyTitle": "Create personal access token",
+        "bodySubtitle": "The token inherits your own permissions and never exceeds them.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Name",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": "e.g. My integration",
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": []
+          },
+          {
+            "kind": "panel",
+            "title": "Scopes",
+            "fields": [],
+            "checks": [
+              {
+                "label": "data.records:read",
+                "checked": true,
+                "hint": "See the data in records"
+              },
+              {
+                "label": "data.records:write",
+                "checked": true,
+                "hint": "Create, edit and delete records"
+              },
+              {
+                "label": "data.recordComments:read",
+                "checked": true,
+                "hint": "Read comments on records"
+              },
+              {
+                "label": "schema.bases:read",
+                "checked": true,
+                "hint": "See table names and field types"
+              },
+              {
+                "label": "schema.bases:write",
+                "checked": false,
+                "hint": "Only for creating tables or fields"
+              },
+              {
+                "label": "webhook:manage",
+                "checked": false,
+                "hint": "View, create and delete base webhooks"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "+ Add a scope",
+                "primary": false,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The token name appears in record revision history, so make it recognisable."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Grant the token access to your bases",
+      "body": "Under **Access**, click **+ Add a base** to pick individual bases, or **+ Add all resources** to include every base in a workspace you own. Then click **Create token**.",
+      "url": null,
+      "screen": {
+        "url": "airtable.com/create/tokens/new",
+        "sidebarActive": "Personal access tokens",
+        "breadcrumb": "Personal access tokens / Create token",
+        "bodyTitle": "Access",
+        "bodySubtitle": "Pick the bases and workspaces this token may reach.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "A token with scopes but no base access returns 404 on every call."
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Resource",
+              "Type",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Product Roadmap",
+                  "sub": "app8Xk****"
+                },
+                "Base",
+                {
+                  "pill": "Granted",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "Ops workspace",
+                  "sub": "All current and future bases"
+                },
+                "Workspace",
+                {
+                  "pill": "Granted",
+                  "tone": "success"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Access",
+            "fields": [],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "+ Add a base",
+                "primary": false,
+                "mark": true
+              },
+              {
+                "label": "+ Add all resources",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Create token",
+                "primary": true,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Adding a whole workspace saves editing the token every time someone makes a new base."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token immediately",
+      "body": "Airtable shows the `pat` string in a one-time dialog. Click **Copy** and paste it straight into Awwtomation.",
+      "url": null,
+      "screen": {
+        "url": "airtable.com/create/tokens",
+        "sidebarActive": "Personal access tokens",
+        "breadcrumb": "Development / Personal access tokens",
+        "bodyTitle": "Personal access tokens",
+        "bodySubtitle": "Tokens you own, scoped to the bases and workspaces you grant them.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Token created",
+            "fields": [
+              {
+                "label": "Personal access token",
+                "value": "pat9Kd****************9f3a",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Done",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Shown once. Close this dialog without copying and you have to regenerate the token from the ... menu."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "data.records:read",
+      "why": "Required for every record list, get and search tool."
+    },
+    {
+      "scope": "data.records:write",
+      "why": "Create, update and delete records."
+    },
+    {
+      "scope": "schema.bases:read",
+      "why": "List bases, tables, fields and views. Awwtomation needs it to resolve table names."
+    },
+    {
+      "scope": "schema.bases:write",
+      "why": "Only needed if you want to create or alter tables, fields or views."
+    },
+    {
+      "scope": "data.recordComments:read",
+      "why": "Read comments attached to records."
+    },
+    {
+      "scope": "data.recordComments:write",
+      "why": "Post, edit and delete record comments."
+    },
+    {
+      "scope": "webhook:manage",
+      "why": "View, create and delete base webhooks."
+    },
+    {
+      "scope": "user.email:read",
+      "why": "Return the connected user's email address on whoami-style calls."
+    }
+  ],
+  "verify": "Awwtomation shows Airtable as Connected, and a list-bases tool call returns exactly the bases you granted the token and nothing more.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Token mistyped, truncated, deleted or regenerated in Builder hub.",
+      "fix": "Create or regenerate the token at airtable.com/create/tokens and paste the fresh pat string into Awwtomation."
+    },
+    {
+      "problem": "404 NOT_FOUND on a base ID you know exists",
+      "cause": "Airtable returns 404 rather than 403 for bases outside the token's access list.",
+      "fix": "Edit the token, click + Add a base, add that base, and click Save changes. No new token is needed."
+    },
+    {
+      "problem": "403 NOT_AUTHORIZED or INVALID_PERMISSIONS",
+      "cause": "The base is granted but the matching scope is missing, for example writing records with only data.records:read.",
+      "fix": "Edit the token, click + Add a scope for the missing permission, and save."
+    },
+    {
+      "problem": "You closed the dialog before copying the token",
+      "cause": "Airtable displays the pat string exactly once.",
+      "fix": "Open the ... menu next to the token and choose Regenerate token, then copy the new value."
+    },
+    {
+      "problem": "429 with a required 30-second wait",
+      "cause": "More than 5 requests per second against one base, or 50 per second across the whole token.",
+      "fix": "Let Awwtomation back off for 30 seconds and use page sizes of 100 instead of many small calls."
+    },
+    {
+      "problem": "enterprise.* scopes are greyed out",
+      "cause": "Those scopes are limited to Enterprise Scale plans.",
+      "fix": "Use the standard data and schema scopes. Enterprise admin endpoints are not available on other plans."
+    }
+  ],
+  "apiBaseUrl": "https://api.airtable.com/v0",
+  "rateLimits": "5 requests per second per base and 50 requests per second across all bases for a single personal access token. Exceeding either returns 429 and requires a 30-second cool-down.",
+  "sources": [
+    "https://airtable.com/developers/web/guides/personal-access-tokens",
+    "https://airtable.com/developers/web/api/scopes",
+    "https://airtable.com/developers/web/api/rate-limits",
+    "https://support.airtable.com/docs/creating-personal-access-tokens",
+    "https://support.airtable.com/docs/using-builder-hub-in-airtable"
+  ]
+}

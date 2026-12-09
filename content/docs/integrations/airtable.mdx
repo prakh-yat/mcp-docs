@@ -1,0 +1,101 @@
+---
+title: "Airtable"
+description: "Connect Airtable to manage bases, tables, records, fields, views, comments, and attachments for your team. Step-by-step MCP setup for Claude and ChatGPT."
+slug: "airtable"
+authKind: "credentials"
+category: "Productivity & Docs"
+providerDocsUrl: "https://airtable.com/developers/web/api/authentication"
+tagline: "Connect Airtable to manage bases, tables, records, fields, views, comments, and attachments for your team."
+---
+One Airtable personal access token, scoped to the bases you pick and shown exactly once, pasted into Awwtomation's Personal access token field.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.airtable.com/v0"},{"label":"Rate limits","value":"5 requests per second per base and 50 requests per second across all bases for a single personal access token. Exceeding either returns 429 and requires a 30-second cool-down."}]} />
+
+## What you need
+
+- Airtable account on any plan, including Free
+- Collaborator access to the bases you want Awwtomation to reach, because a token can never exceed the permissions of the person who made it
+- Enterprise Scale plan only if you need the enterprise.* admin scopes
+
+## Get your Airtable credentials
+
+<Steps>
+
+<Step>
+
+### Open Personal access tokens in Builder hub
+
+Click your **profile icon** at the top right of the Airtable home screen and choose **Builder hub**, then open **Development** and **Personal access tokens**. The direct link is **airtable.com/create/tokens**.
+
+[Go to this page in Airtable](https://airtable.com/create/tokens)
+
+<StepScreen console={{"name":"Airtable Builder hub","theme":"light","brand":"#2D7FF9","sidebarDark":false,"nav":[{"label":"Managed apps","icon":"Boxes","section":"Library"},{"label":"Components","icon":"Puzzle","section":"Library"},{"label":"Personal access tokens","icon":"Key","section":"Development"},{"label":"OAuth integrations","icon":"Plug","section":"Development"},{"label":"Secrets","icon":"Shield","section":"Development"}],"topbar":{"search":true,"searchPlaceholder":"Search...","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"airtable.com/create/tokens","sidebarActive":"Personal access tokens","breadcrumb":"Development / Personal access tokens","bodyTitle":"Personal access tokens","bodySubtitle":"Tokens you own, scoped to the bases and workspaces you grant them.","elements":[{"kind":"toolbar","buttons":[{"label":"Create new token","primary":true,"mark":true}]},{"kind":"table","head":["Name","Scopes","Access","Status","Created"],"rows":[[{"t":"Ops sync","sub":"pat9K****"},"4 scopes","2 bases",{"pill":"Active","tone":"success"},"Mar 4, 2026"],[{"t":"Legacy import","sub":"patQ2****"},"2 scopes","1 base",{"pill":"Revoked","tone":"danger"},"Aug 9, 2025"]]},{"kind":"note","text":"This page replaced the old API keys screen. Legacy API keys were retired in 2024."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the token and add scopes
+
+Click **Create new token** and type a name such as `Awwtomation`. Click **+ Add a scope** for each permission you need, at minimum `data.records:read`, `data.records:write` and `schema.bases:read`.
+
+<StepScreen console={{"name":"Airtable Builder hub","theme":"light","brand":"#2D7FF9","sidebarDark":false,"nav":[{"label":"Managed apps","icon":"Boxes","section":"Library"},{"label":"Components","icon":"Puzzle","section":"Library"},{"label":"Personal access tokens","icon":"Key","section":"Development"},{"label":"OAuth integrations","icon":"Plug","section":"Development"},{"label":"Secrets","icon":"Shield","section":"Development"}],"topbar":{"search":true,"searchPlaceholder":"Search...","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"airtable.com/create/tokens/new","sidebarActive":"Personal access tokens","breadcrumb":"Personal access tokens / Create token","bodyTitle":"Create personal access token","bodySubtitle":"The token inherits your own permissions and never exceeds them.","elements":[{"kind":"panel","title":"Name","fields":[{"label":"Name","value":"Awwtomation","placeholder":"e.g. My integration","mono":false}],"checks":[],"buttons":[]},{"kind":"panel","title":"Scopes","fields":[],"checks":[{"label":"data.records:read","checked":true,"hint":"See the data in records"},{"label":"data.records:write","checked":true,"hint":"Create, edit and delete records"},{"label":"data.recordComments:read","checked":true,"hint":"Read comments on records"},{"label":"schema.bases:read","checked":true,"hint":"See table names and field types"},{"label":"schema.bases:write","checked":false,"hint":"Only for creating tables or fields"},{"label":"webhook:manage","checked":false,"hint":"View, create and delete base webhooks"}],"buttons":[{"label":"+ Add a scope","primary":false,"mark":true}]},{"kind":"note","text":"The token name appears in record revision history, so make it recognisable."}]}} />
+
+</Step>
+
+<Step>
+
+### Grant the token access to your bases
+
+Under **Access**, click **+ Add a base** to pick individual bases, or **+ Add all resources** to include every base in a workspace you own. Then click **Create token**.
+
+<StepScreen console={{"name":"Airtable Builder hub","theme":"light","brand":"#2D7FF9","sidebarDark":false,"nav":[{"label":"Managed apps","icon":"Boxes","section":"Library"},{"label":"Components","icon":"Puzzle","section":"Library"},{"label":"Personal access tokens","icon":"Key","section":"Development"},{"label":"OAuth integrations","icon":"Plug","section":"Development"},{"label":"Secrets","icon":"Shield","section":"Development"}],"topbar":{"search":true,"searchPlaceholder":"Search...","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"airtable.com/create/tokens/new","sidebarActive":"Personal access tokens","breadcrumb":"Personal access tokens / Create token","bodyTitle":"Access","bodySubtitle":"Pick the bases and workspaces this token may reach.","elements":[{"kind":"banner","tone":"warn","text":"A token with scopes but no base access returns 404 on every call."},{"kind":"table","head":["Resource","Type","Status"],"rows":[[{"t":"Product Roadmap","sub":"app8Xk****"},"Base",{"pill":"Granted","tone":"success"}],[{"t":"Ops workspace","sub":"All current and future bases"},"Workspace",{"pill":"Granted","tone":"success"}]]},{"kind":"panel","title":"Access","fields":[],"checks":[],"buttons":[{"label":"+ Add a base","primary":false,"mark":true},{"label":"+ Add all resources","primary":false,"mark":false},{"label":"Create token","primary":true,"mark":false}]},{"kind":"note","text":"Adding a whole workspace saves editing the token every time someone makes a new base."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token immediately
+
+Airtable shows the `pat` string in a one-time dialog. Click **Copy** and paste it straight into Awwtomation.
+
+<StepScreen console={{"name":"Airtable Builder hub","theme":"light","brand":"#2D7FF9","sidebarDark":false,"nav":[{"label":"Managed apps","icon":"Boxes","section":"Library"},{"label":"Components","icon":"Puzzle","section":"Library"},{"label":"Personal access tokens","icon":"Key","section":"Development"},{"label":"OAuth integrations","icon":"Plug","section":"Development"},{"label":"Secrets","icon":"Shield","section":"Development"}],"topbar":{"search":true,"searchPlaceholder":"Search...","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"airtable.com/create/tokens","sidebarActive":"Personal access tokens","breadcrumb":"Development / Personal access tokens","bodyTitle":"Personal access tokens","bodySubtitle":"Tokens you own, scoped to the bases and workspaces you grant them.","elements":[{"kind":"modal","title":"Token created","fields":[{"label":"Personal access token","value":"pat9Kd****************9f3a","placeholder":null,"mono":true}],"checks":[],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Done","primary":false,"mark":false}]},{"kind":"note","text":"Shown once. Close this dialog without copying and you have to regenerate the token from the ... menu."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Airtable to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Airtable** to open **Connect Airtable**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="airtable" />
+
+**Check and connect.** As you paste, the form checks the credential with Airtable and shows the account it reached, and whether the key can make changes or is read-only. **Connect Airtable** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Airtable while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Airtable as Connected, and a list-bases tool call returns exactly the bases you granted the token and nothing more.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Token mistyped, truncated, deleted or regenerated in Builder hub.","fix":"Create or regenerate the token at airtable.com/create/tokens and paste the fresh pat string into Awwtomation."},{"problem":"404 NOT_FOUND on a base ID you know exists","cause":"Airtable returns 404 rather than 403 for bases outside the token's access list.","fix":"Edit the token, click + Add a base, add that base, and click Save changes. No new token is needed."},{"problem":"403 NOT_AUTHORIZED or INVALID_PERMISSIONS","cause":"The base is granted but the matching scope is missing, for example writing records with only data.records:read.","fix":"Edit the token, click + Add a scope for the missing permission, and save."},{"problem":"You closed the dialog before copying the token","cause":"Airtable displays the pat string exactly once.","fix":"Open the ... menu next to the token and choose Regenerate token, then copy the new value."},{"problem":"429 with a required 30-second wait","cause":"More than 5 requests per second against one base, or 50 per second across the whole token.","fix":"Let Awwtomation back off for 30 seconds and use page sizes of 100 instead of many small calls."},{"problem":"enterprise.* scopes are greyed out","cause":"Those scopes are limited to Enterprise Scale plans.","fix":"Use the standard data and schema scopes. Enterprise admin endpoints are not available on other plans."}]} />
+
+## Related links
+
+- [Airtable API documentation](https://airtable.com/developers/web/api/authentication)
+- [Airtable credentials screen](https://airtable.com/create/tokens)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

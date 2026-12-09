@@ -1,0 +1,130 @@
+---
+title: "Shopee"
+description: "Connect Shopee to manage listings, stock and prices, ship orders and print labels, handle returns, read payouts, and run discounts and ads."
+slug: "shopee"
+authKind: "oauth"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://open.shopee.com/developer-guide/20"
+tagline: "Connect Shopee to manage listings, stock and prices, ship orders and print labels, handle returns, read payouts, and run discounts and ads."
+---
+You create an app in the Shopee Open Platform Console and Shopee approves it. You enter its Live Partner ID and Live Key in Awwtomation, then sign in on Shopee's page and pick your shop.
+
+<FactRow items={[{"label":"Setup time","value":"20 min, plus Shopee's review"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://partner.shopeemobile.com"},{"label":"Rate limits","value":"Shopee limits each app and publishes no numbers. Too many requests at once gives error_rate_limit: wait and try again. error_limit means the app has used its calls for the day, until 00:00 UTC+08:00."}]} />
+
+## What you need
+
+- A Shopee seller account that meets Shopee's criteria for your market. Shopee lists these in its Developer account registration guide: Singapore, Indonesia and Thailand, for example, take Mall or Managed sellers.
+- The login of that seller account, to verify it and to approve the app. A sub-account cannot sign in on the authorization page.
+- An email address for the developer account. Shopee says it cannot be changed after you register.
+- Awwtomation's redirect URL from the connect form: https://app.awwtomation.com/api/providers/shopee/callback
+
+## Get your Shopee credentials
+
+<Steps>
+
+<Step>
+
+### Sign up and verify your seller account
+
+Go to **open.shopee.com** and choose **Log In**, then **Sign up**. Enter your email, type the code Shopee sends you, and set a password. Open the **Console**, then **App Management** and **App List**, and choose your account type. If you sell on Shopee, pick **Shopee Seller**, log in with your seller account to verify it, then pick **Individual Seller** or **Registered Business Seller**. Fill in the details and select **Submit**. Leave **Key Account Manager's Email** blank if you have no Shopee account manager.
+
+[Go to this page in Shopee](https://open.shopee.com/console)
+
+<StepScreen console={{"name":"Shopee Open Platform Console","theme":"light","brand":"#EE4D2D","sidebarDark":false,"nav":[{"label":"App List","icon":"LayoutGrid","section":"App Management"},{"label":"Create App","icon":"Plus","section":"App Management"},{"label":"Go Live","icon":"Rocket","section":"Awwtomation Toko Satu"},{"label":"App Key","icon":"Key","section":"Awwtomation Toko Satu"}],"topbar":{"search":false,"account":"toko.satu@example.com","actions":["Documentation"]}}} screen={{"url":"open.shopee.com/console","sidebarActive":"App List","breadcrumb":"App Management / App List","bodyTitle":"Choose your account type","elements":[{"kind":"panel","title":"Account type","checks":[{"label":"Shopee Seller","checked":true,"hint":"You sell on Shopee. Only serves your own shops."},{"label":"Third-party Partner Platform","checked":false,"hint":"A company with a live product that serves other sellers."}]},{"kind":"panel","title":"Shopee Seller Identification","fields":[{"label":"Seller Type","value":"Registered Business Seller"},{"label":"Key Account Manager's Email","value":"","hint":"Leave blank if you have none"}]},{"kind":"note","text":"Shopee emails you when the profile is approved. It says seller applications take 3 working days, or 7 in Indonesia."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a Seller In House System app
+
+Once Shopee approves your profile, go back to **App List** and select **Create App**. Under **Basic Information**, set **App Type** to **Seller In House System**, the type for your own shops, which reaches the most APIs. Give it an **App Name**, an **App Description** and an **App Logo**. On the app's page, set the **Live Redirect URL Domain** to `app.awwtomation.com`. Shopee refuses the sign-in if this differs. Your app starts with a Test Partner ID and Test Key, which only work with sandbox.
+
+[Go to this page in Shopee](https://open.shopee.com/console)
+
+<StepScreen console={{"name":"Shopee Open Platform Console","theme":"light","brand":"#EE4D2D","sidebarDark":false,"nav":[{"label":"App List","icon":"LayoutGrid","section":"App Management"},{"label":"Create App","icon":"Plus","section":"App Management"},{"label":"Go Live","icon":"Rocket","section":"Awwtomation Toko Satu"},{"label":"App Key","icon":"Key","section":"Awwtomation Toko Satu"}],"topbar":{"search":false,"account":"toko.satu@example.com","actions":["Documentation"]}}} screen={{"url":"open.shopee.com/console","sidebarActive":"Create App","breadcrumb":"App Management / Create App","bodyTitle":"Basic Information","elements":[{"kind":"panel","title":"App","fields":[{"label":"App Type","value":"Seller In House System"},{"label":"App Name","value":"Awwtomation Toko Satu"},{"label":"App Description","value":"Connects my shop to my AI tools"},{"label":"Live Redirect URL Domain","value":"app.awwtomation.com","mono":true,"hint":"Must match, or Shopee refuses the sign-in"}]},{"kind":"toolbar","buttons":[{"label":"Submit","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Submit the app to Go Live
+
+In **App List**, select the app, then **Go Live**, and fill in the page. Under the **PII Necessity Declaration**, leave **Does this App require buyer PII access?** turned **off**. With it on, Shopee accepts calls only from the IP addresses you declare, and buyers' details are the only thing it adds. If the form asks for your IT assets, choose **IP address(es) unavailable** and give a reason. Submit. Shopee says it reviews the app 24 hours after you submit, and that this cannot be sped up.
+
+[Go to this page in Shopee](https://open.shopee.com/console)
+
+<StepScreen console={{"name":"Shopee Open Platform Console","theme":"light","brand":"#EE4D2D","sidebarDark":false,"nav":[{"label":"App List","icon":"LayoutGrid","section":"App Management"},{"label":"Create App","icon":"Plus","section":"App Management"},{"label":"Go Live","icon":"Rocket","section":"Awwtomation Toko Satu"},{"label":"App Key","icon":"Key","section":"Awwtomation Toko Satu"}],"topbar":{"search":false,"account":"toko.satu@example.com","actions":["Documentation"]}}} screen={{"url":"open.shopee.com/console","sidebarActive":"Go Live","breadcrumb":"App List / Awwtomation Toko Satu / Go Live","bodyTitle":"Go Live","elements":[{"kind":"panel","title":"PII Necessity Declaration","checks":[{"label":"Does this App require buyer PII access?","checked":false,"hint":"Leave off. Buyer details then come back masked."}]},{"kind":"panel","title":"IT assets","checks":[{"label":"IP address(es) unavailable","checked":true,"hint":"Add your reason in the box below"}]},{"kind":"toolbar","buttons":[{"label":"Submit","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Live Partner ID and Live Key
+
+When the app's status reads **Online**, open it and find **App Key**. Copy the **Live Partner ID**, which is all numbers, and the **Live Key**. Don't use the Test ones: they only work with sandbox. If the key ever leaks, select **Edit** and **Reset** beside it, then connect again in Awwtomation.
+
+[Go to this page in Shopee](https://open.shopee.com/console)
+
+<StepScreen console={{"name":"Shopee Open Platform Console","theme":"light","brand":"#EE4D2D","sidebarDark":false,"nav":[{"label":"App List","icon":"LayoutGrid","section":"App Management"},{"label":"Create App","icon":"Plus","section":"App Management"},{"label":"Go Live","icon":"Rocket","section":"Awwtomation Toko Satu"},{"label":"App Key","icon":"Key","section":"Awwtomation Toko Satu"}],"topbar":{"search":false,"account":"toko.satu@example.com","actions":["Documentation"]}}} screen={{"url":"open.shopee.com/console","sidebarActive":"App Key","breadcrumb":"App List / Awwtomation Toko Satu","bodyTitle":"App Key","elements":[{"kind":"kv","title":"Live","rows":[["App status","Online"],["Live Partner ID","2001234"],["Live Key","Hidden until you choose Show"]]},{"kind":"note","text":"Test Partner ID and Test Key work only in sandbox."}]}} />
+
+</Step>
+
+<Step>
+
+### Enter both in Awwtomation and sign in
+
+In Awwtomation, open **Shopee** in the marketplace and enter the **Live Partner ID** and **Live Key**. Under **More options**, leave **Environment** and **Sign in as** blank unless your developer account is on Shopee's Brazil or mainland China site. Select **Sign in with Shopee**, log in with your shop account or main account, type the code Shopee sends your phone and select **Confirm Authorization**. Shopee asks how long to authorize: choose up to **365 days**. If you sell cross-border from a main account, tick **Auth Merchant** too. Back in Awwtomation, pick the shop to connect.
+
+[Go to this page in Shopee](https://app.awwtomation.com)
+
+<StepScreen console={{"name":"Shopee Open Platform Console","theme":"light","brand":"#EE4D2D","sidebarDark":false,"nav":[{"label":"App List","icon":"LayoutGrid","section":"App Management"},{"label":"Create App","icon":"Plus","section":"App Management"},{"label":"Go Live","icon":"Rocket","section":"Awwtomation Toko Satu"},{"label":"App Key","icon":"Key","section":"Awwtomation Toko Satu"}],"topbar":{"search":false,"account":"toko.satu@example.com","actions":["Documentation"]}}} screen={{"url":"open.shopee.com/auth","sidebarActive":"App Key","breadcrumb":"Shopee Authorization","bodyTitle":"Confirm Authorization","elements":[{"kind":"panel","title":"Authorize Awwtomation Toko Satu","fields":[{"label":"Shop","value":"Toko Satu"},{"label":"Authorization validity","value":"365 days","hint":"Awwtomation loses access when this ends"}]},{"kind":"toolbar","buttons":[{"label":"Confirm Authorization","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Shopee to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Shopee through its own Shopee app. When the form says **One click, no setup**, click **Connect Shopee**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Shopee** to open **Connect Shopee**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="shopee" />
+
+<CallbackUrl slug="shopee" />
+
+**Accounts.** The form has no workspace step: you choose the shops to connect, and the workspace each one goes in, after you sign in.
+
+**Connect.** Click **Sign in with Shopee**, sign in to Shopee and approve the request. Shopee signs in with OAuth, so an Owner or Admin has to connect it.
+
+### Choose the shops to connect
+
+After you sign in, Awwtomation lists the shops this login can reach under **Select shops to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each shop becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Shopee; the switch then shows **Grant write access at Shopee**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Shopee while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Shopee as Connected under your shop's name and region, such as Toko Satu (SG), and shopee_get_shop_overview returns the shop's status, its performance and the orders waiting to ship.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"The domain of redirect_uri is not consistent with the Redirect URL Domain declared in console\"","cause":"The Live Redirect URL Domain on your app differs from Awwtomation's address.","fix":"Set the **Live Redirect URL Domain** on your app to `app.awwtomation.com` and try again."},{"problem":"\"Shopee would not complete this sign-in\"","cause":"The Partner ID and key are from different apps, you used the Test ones, or the code expired. Shopee's code works once and lasts 10 minutes.","fix":"Check the app's status is **Online**, copy the **Live Partner ID** and **Live Key** again and start over."},{"problem":"\"Shopee rejected this Partner ID and Partner Key\"","cause":"The key was reset or mistyped, or the app is on another site.","fix":"Copy the **Live Key** again. For sandbox, or a developer account on Shopee's Brazil or mainland China site, fill in **Environment** under **More options**."},{"problem":"\"Your app only accepts calls from declared addresses\"","cause":"The app's PII Necessity Declaration is on, so Shopee only accepts its declared IP addresses.","fix":"Turn the declaration off on the app and resubmit it. Buyer details then come back masked."},{"problem":"A tool says \"This app type cannot use this tool\"","cause":"Each app type has its own API permissions. An ERP System app has no Ads tools, and Video, Livestream and Brand Portal need their own types.","fix":"See **API Permission** on the app's page. For your own shops, use a **Seller In House System** app."},{"problem":"A tool says it \"works on a merchant\"","cause":"Global products belong to a merchant, and Shopee gives a merchant and each shop separate access. A workspace holds one Shopee connection.","fix":"Sign in with your main account, tick **Auth Merchant**, and connect the merchant in its own workspace."},{"problem":"\"Shopee no longer accepts this connection's sign-in\"","cause":"The connection went unused for 30 days, the authorization period ended, or the seller removed the app.","fix":"Connect Shopee again and sign in. The connection page shows when the authorization ends."},{"problem":"Buyer names and addresses show as masked","cause":"Shopee masks them unless the app holds access to personal data.","fix":"This is normal, and orders otherwise work as usual. Shopee's Requesting Access to Sensitive Data guide explains how to ask for them."}]} />
+
+## Related links
+
+- [Shopee API documentation](https://open.shopee.com/developer-guide/20)
+- [Shopee credentials screen](https://open.shopee.com/console)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

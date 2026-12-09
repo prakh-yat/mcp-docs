@@ -1,0 +1,127 @@
+---
+title: "Employment Hero"
+description: "Connect Employment Hero to manage people, leave, timesheets and rosters, check certifications and policies, and run payroll."
+slug: "employment-hero"
+authKind: "oauth"
+category: "People & HR"
+providerDocsUrl: "https://developer.employmenthero.com/api-references/authentication"
+tagline: "Connect Employment Hero to manage people, leave, timesheets and rosters, check certifications and policies, and run payroll."
+---
+Employment Hero has two separate APIs. For HR, create an OAuth 2.0 application in the Developer Portal, add Awwtomation's redirect URL, enter its Client ID and Client secret, then sign in and pick the organisation. For Payroll, generate an API key under My Account and enter that. Fill in either or both.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.employmenthero.com"},{"label":"Rate limits","value":"The HR API allows 20 requests a second and 100 a minute. The Payroll API allows 5 requests a second per key and address. Going over answers 429 until the window passes."}]} />
+
+## What you need
+
+- For HR: an Employment Hero account on a Platinum subscription or above, which is what opens the Developer Portal. Sign in as an owner or admin: the connection can only see what that person can see.
+- For Payroll: a login to Employment Hero Payroll. The API key can do what you can do in Payroll, so use a login with the right access.
+- Awwtomation's redirect URL for the HR application, shown on the connect form: https://app.awwtomation.com/api/providers/employment-hero/callback
+
+## Get your Employment Hero credentials
+
+<Steps>
+
+<Step>
+
+### Decide which parts you need
+
+Use **HR** for people, leave, timesheets, rosters, certifications, policies and payslips. Use **Payroll** for pay runs, pay categories and the rest of Employment Hero Payroll. If you only use Payroll, skip to the step on the API key: you need no application and no sign-in.
+
+</Step>
+
+<Step>
+
+### Open the Developer Portal
+
+Sign in at **secure.employmenthero.com** as an owner or admin. Open the menu under your name in the top right corner and click **Developer Portal**. If you do not see it, your subscription is below Platinum.
+
+[Go to this page in Employment Hero](https://secure.employmenthero.com/)
+
+</Step>
+
+<Step>
+
+### Create an application with Awwtomation's redirect URL
+
+Add a new OAuth 2.0 application. Give it a name such as `Awwtomation`, and under **Redirect URI(s)** paste `https://app.awwtomation.com/api/providers/employment-hero/callback`. Under **Scope**, tick everything you may want, because **scopes are a one-time choice**: they cannot be changed once the application exists. It must include the organisations scope, or Awwtomation cannot list your organisations.
+
+[Go to this page in Employment Hero](https://secure.employmenthero.com/)
+
+<StepScreen console={{"name":"Employment Hero Developer Portal","theme":"light","brand":"#9A58FC","sidebarDark":false,"nav":[{"label":"OAuth 2.0 Applications","icon":"LayoutGrid","section":"Developer Portal"},{"label":"My Webhooks","icon":"Webhook","section":"Developer Portal"}],"topbar":{"search":false,"account":"Northwind Studio","actions":[]}}} screen={{"url":"secure.employmenthero.com","sidebarActive":"OAuth 2.0 Applications","breadcrumb":"Developer Portal / OAuth 2.0 Applications","bodyTitle":"Register an application","elements":[{"kind":"modal","title":"OAuth 2.0 application","fields":[{"label":"Name","value":"Awwtomation"},{"label":"Scope","value":"urn:mainapp:organisations:read, urn:mainapp:employees:read, ..."},{"label":"Redirect URI(s)","value":"https://app.awwtomation.com/api/providers/employment-hero/callback","mono":true}],"buttons":[{"label":"Create","primary":true,"mark":true}]},{"kind":"banner","tone":"warn","text":"Scopes cannot be changed after the application is created. A missed scope means creating a new application."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Client secret
+
+Open the application's details page and copy its **Client ID** and **Client secret**.
+
+[Go to this page in Employment Hero](https://secure.employmenthero.com/)
+
+<StepScreen console={{"name":"Employment Hero Developer Portal","theme":"light","brand":"#9A58FC","sidebarDark":false,"nav":[{"label":"OAuth 2.0 Applications","icon":"LayoutGrid","section":"Developer Portal"},{"label":"My Webhooks","icon":"Webhook","section":"Developer Portal"}],"topbar":{"search":false,"account":"Northwind Studio","actions":[]}}} screen={{"url":"secure.employmenthero.com","sidebarActive":"OAuth 2.0 Applications","breadcrumb":"Developer Portal / OAuth 2.0 Applications / Awwtomation","bodyTitle":"Awwtomation","elements":[{"kind":"kv","title":"Credentials","rows":[["Client ID","u6zcls9nx3b9Lq0sSLg****"],["Client secret","75bAHTX7oo2ksTgnZO7****"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Generate a Payroll API key, if you use Payroll
+
+In **Employment Hero Payroll**, click your name in the top right corner, then **My Account**. Click **Generate API Key**, then copy the key. Clicking **Change API Key** later replaces it, and anything using the old one stops working.
+
+</Step>
+
+<Step>
+
+### Enter them in Awwtomation and connect
+
+On the Employment Hero form in Awwtomation, enter the **Client ID** and **Client secret** for HR, the **Payroll API key** for Payroll, or both. Click **Connect Employment Hero**. With an application, sign in on Employment Hero's page and grant access, then choose the organisation to connect. With a key alone, choose the Payroll business.
+
+</Step>
+
+</Steps>
+
+## Add Employment Hero to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Employment Hero through its own Employment Hero app. When the form says **One click, no setup**, click **Connect Employment Hero**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Employment Hero** to open **Connect Employment Hero**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="employment-hero" />
+
+<CallbackUrl slug="employment-hero" />
+
+**Accounts.** The form has no workspace step: you choose the organisations to connect, and the workspace each one goes in, after you sign in.
+
+**Connect.** Click **Connect Employment Hero**, sign in to Employment Hero and approve the request. Employment Hero signs in with OAuth, so an Owner or Admin has to connect it.
+
+### Choose the organisations to connect
+
+After you sign in, Awwtomation lists the organisations this login can reach under **Select organisations to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each organisation becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Employment Hero; the switch then shows **Grant write access at Employment Hero**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Employment Hero while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Employment Hero as Connected under your organisation's or business's name. employment_hero_headcount_summary returns your people, or employment_hero_payroll_list_pay_runs returns your pay runs.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"There is no Developer Portal in the menu","cause":"API access is available on a Platinum subscription and above.","fix":"Upgrade through Employment Hero, or connect with a Payroll API key if Payroll is what you need."},{"problem":"Employment Hero shows an error instead of asking for access","cause":"Awwtomation's redirect URL is not on your application, or differs by a character.","fix":"On your application in the Developer Portal set a Redirect URI to `https://app.awwtomation.com/api/providers/employment-hero/callback` and connect again."},{"problem":"\"Employment Hero did not accept the app's Client ID and Client secret\"","cause":"A value was mistyped, or the secret belongs to another application.","fix":"Copy both again from the application's details page in the Developer Portal."},{"problem":"\"Employment Hero would not list your organisations\"","cause":"The application was created without the organisations scope. Scopes cannot be added later.","fix":"Create a new application with `urn:mainapp:organisations:read` ticked and connect with that one."},{"problem":"A tool answers 403","cause":"Either the person who signed in lacks that role, or the application lacks that scope.","fix":"Connect again as an owner or admin. If that does not help, create a new application with the missing scope."},{"problem":"\"Employment Hero Payroll did not accept that API key\"","cause":"The key was mistyped, or someone clicked Change API Key, which replaces the old one.","fix":"Copy the current key from My Account in Payroll and connect again."},{"problem":"Payroll tools ask for a businessId","cause":"Your key reaches several businesses and none has your HR organisation's exact name, so Awwtomation did not guess.","fix":"Ask the AI to run employment_hero_payroll_list_businesses and name the business in each request."},{"problem":"A Payroll tool answers 404","cause":"Some Payroll tools exist only for some countries, and the tool's description says which.","fix":"Use the tool for your business's country. Search with employment_hero_search_tools."}]} />
+
+## Related links
+
+- [Employment Hero API documentation](https://developer.employmenthero.com/api-references/authentication)
+- [Employment Hero credentials screen](https://secure.employmenthero.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

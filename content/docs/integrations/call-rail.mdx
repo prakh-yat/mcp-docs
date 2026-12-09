@@ -1,0 +1,105 @@
+---
+title: "CallRail"
+description: "Connect CallRail to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "call-rail"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://apidocs.callrail.com/"
+tagline: "Connect CallRail to see which marketing drives your phone calls, read call recordings and transcripts, qualify leads, and manage tracking numbers and texts."
+---
+You end up with one CallRail API key, a long hex string, which goes into Awwtomation's API key field.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.callrail.com/v3"},{"label":"Rate limits","value":"1,000 requests an hour and 10,000 a day for general endpoints. SMS sends (150/hour, 1,000/day) and outbound calls (100/hour, 2,000/day) are capped lower, and over-limit requests return HTTP 429."}]} />
+
+## What you need
+
+- A CallRail account on any plan
+- Sign in as a user who can see every company you want the MCP to reach. Keys are personal and inherit that user's permissions
+- That same user needs the rights to send texts or place outbound calls if you want those tools to work
+
+## Get your CallRail credentials
+
+<Steps>
+
+<Step>
+
+### Sign in as the right CallRail user
+
+Sign in at **app.callrail.com** as the user whose company access you want the AI to have.
+
+[Go to this page in CallRail](https://app.callrail.com/)
+
+</Step>
+
+<Step>
+
+### Open the API Keys page
+
+Click your name at the bottom left, choose **My Account**, then select **API Keys** under the **Security** heading in the left menu.
+
+[Go to this page in CallRail](https://app.callrail.com/)
+
+<StepScreen console={{"name":"CallRail","theme":"light","brand":"#388AED","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Numbers","icon":"Phone"},{"label":"Lead Center","icon":"MessageSquare","badge":"3"},{"label":"Analytics","icon":"ChartBar"},{"label":"Integrations","icon":"Plug"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search calls, numbers, and companies","account":"Acme Marketing","actions":["Support","What's New","Account"]}}} screen={{"url":"app.callrail.com/a/447120/account/api_keys","sidebarActive":"Settings","breadcrumb":"My Account / Security / API Keys","bodyTitle":"API Keys","bodySubtitle":"Keys you created. Keys made by other users are never listed here.","elements":[{"kind":"banner","tone":"info","text":"A key is displayed once, at creation. Copy it before closing the dialog."},{"kind":"toolbar","buttons":[{"label":"Create API V2 Key","primary":true,"mark":true}]},{"kind":"table","head":["Name","Key","Version","Created"],"rows":[[{"t":"Reporting export","sub":"created by you"},"a71b****4e08",{"pill":"v2","tone":"success"},"Mar 4, 2026"],[{"t":"Legacy dashboard","sub":"created by you"},"c904****11fd",{"pill":"v1","tone":"neutral"},"Nov 18, 2025"]]},{"kind":"note","text":"Rename a key with the pencil icon in the Name column. Remove one with the Delete icon on the right."}]}} />
+
+</Step>
+
+<Step>
+
+### Create the key
+
+Click **Create API V2 Key**, type a name such as `Awwtomation`, and click **Create**.
+
+<StepScreen console={{"name":"CallRail","theme":"light","brand":"#388AED","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Numbers","icon":"Phone"},{"label":"Lead Center","icon":"MessageSquare","badge":"3"},{"label":"Analytics","icon":"ChartBar"},{"label":"Integrations","icon":"Plug"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search calls, numbers, and companies","account":"Acme Marketing","actions":["Support","What's New","Account"]}}} screen={{"url":"app.callrail.com/a/447120/account/api_keys","sidebarActive":"Settings","breadcrumb":"My Account / Security / API Keys","bodyTitle":"API Keys","elements":[{"kind":"modal","title":"Create API V2 Key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"e.g. CRM integration","mono":false}],"buttons":[{"label":"Cancel","primary":false},{"label":"Create","primary":true,"mark":true}]},{"kind":"note","text":"There is no scope picker. The key acts with the permissions of the user who made it."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key into Awwtomation
+
+Copy the value from the confirmation dialog and paste it into Awwtomation's **API key** field.
+
+<StepScreen console={{"name":"CallRail","theme":"light","brand":"#388AED","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Numbers","icon":"Phone"},{"label":"Lead Center","icon":"MessageSquare","badge":"3"},{"label":"Analytics","icon":"ChartBar"},{"label":"Integrations","icon":"Plug"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search calls, numbers, and companies","account":"Acme Marketing","actions":["Support","What's New","Account"]}}} screen={{"url":"app.callrail.com/a/447120/account/api_keys","sidebarActive":"Settings","breadcrumb":null,"bodyTitle":"API Keys","elements":[{"kind":"modal","title":"Your new API key","fields":[{"label":"API key","value":"8f3c****b21a","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Done","primary":false}]},{"kind":"kv","title":"How Awwtomation sends it","rows":[["Base URL","https://api.callrail.com/v3/"],["Header","Authorization: Token token=\"****\""]]},{"kind":"note","text":"Treat the key like a password. Anyone holding it can read your call recordings."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add CallRail to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **CallRail** to open **Connect CallRail**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="call-rail" />
+
+**Accounts.** The form has no workspace step: you choose the accounts to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with CallRail and shows the account it reached, and whether the key can make changes or is read-only. **Connect CallRail** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the accounts to connect
+
+After you sign in, Awwtomation lists the accounts this login can reach under **Select accounts to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each account becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in CallRail while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the CallRail connection Connected and the account or company tools return your CallRail companies with their names and IDs.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized on every call","cause":"The key was mistyped, has extra whitespace, or was deleted in CallRail.","fix":"Create a fresh key on the API Keys page and paste it again with no surrounding spaces."},{"problem":"You cannot find a key a colleague made","cause":"The API Keys page lists only keys created by the signed-in user, even for admins.","fix":"Create your own key, or ask that colleague to send theirs."},{"problem":"Some companies are missing","cause":"API keys inherit the permissions of the user who created them.","fix":"Have an account-level user create the key, then reconnect in Awwtomation with that key."},{"problem":"The button reads Create API V3 Key, not V2","cause":"Some accounts show a newer label on the same screen.","fix":"Use it. Either button mints a token the v3 API accepts."},{"problem":"403 on sending a text or tagging a call","cause":"The user who created the key lacks that permission in CallRail.","fix":"Grant the user the missing permission, or create the key from an account-level user, then reconnect."},{"problem":"429 Too Many Requests","cause":"You crossed the hourly or daily quota.","fix":"Pause and retry after the window resets, or ask CallRail support to raise the limit."}]} />
+
+## Related links
+
+- [CallRail API documentation](https://apidocs.callrail.com/)
+- [CallRail credentials screen](https://app.callrail.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

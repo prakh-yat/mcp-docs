@@ -1,0 +1,137 @@
+{
+  "slug": "stability-ai",
+  "credentialSummary": "You paste one value into Awwtomation: a Stability AI API key.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Stability AI account. Signing up with a Google account gives you 25 free credits",
+    "Credits on the account, if your AI will make anything. One credit is one US cent, and you buy them on the Billing page. Checking your balance needs no credits"
+  ],
+  "console": {
+    "name": "Stability AI",
+    "entryUrl": "https://platform.stability.ai/dashboard/api-keys",
+    "theme": "light",
+    "brand": "#7b5fd6",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "acme",
+      "actions": []
+    },
+    "nav": [
+      {
+        "label": "API keys",
+        "icon": "Key"
+      },
+      {
+        "label": "Billing",
+        "icon": "CreditCard"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open your API keys in Stability AI",
+      "body": "Sign in to Stability AI and open **platform.stability.ai/dashboard/api-keys**. A key reaches everything on its account and has no permission options, so sign in to the account whose credits you want to spend.",
+      "url": "https://platform.stability.ai/dashboard/api-keys",
+      "screen": null
+    },
+    {
+      "title": "Create a key for Awwtomation and copy it",
+      "body": "You could copy a key you already have. A new one is better, because you can later delete it without touching your other apps. Create a key, then copy it rather than retyping it, since some characters look alike.",
+      "url": "https://platform.stability.ai/dashboard/api-keys",
+      "screen": {
+        "url": "platform.stability.ai/dashboard/api-keys",
+        "sidebarActive": "API keys",
+        "breadcrumb": "Dashboard / API keys",
+        "bodyTitle": "API keys",
+        "bodySubtitle": "Keys authenticate your requests to the Stability AI API.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Your key",
+            "fields": [
+              {
+                "label": "Key",
+                "value": "sk-*****************************************",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "This view is a simplified sketch: the labels on your page may differ slightly."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it by reading your account and credit balance from Stability AI, which costs nothing. New connections start read-only, so your AI can check your balance and fetch finished results, but cannot make anything or spend credits until an owner or admin allows write actions.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Stability AI API key",
+      "why": "Stability AI keys have no scopes. A key reaches everything on its account, including the credits it spends."
+    },
+    {
+      "scope": "Read-only connection in Awwtomation",
+      "why": "The limit lives in Awwtomation. On read-only your AI can read your account, balance and engines, and fetch results of jobs already started. Every tool that makes or edits an image, audio or a 3D model stays blocked, so no credits are spent."
+    }
+  ],
+  "verify": "Awwtomation marks the Stability AI connection Verified, labels it with your account email and shows your credit balance. Asking the AI how many Stability AI credits you have returns the real number at no cost.",
+  "troubleshooting": [
+    {
+      "problem": "\"Stability AI did not accept this API key...\"",
+      "cause": "The key was copied incompletely or has been deleted.",
+      "fix": "Open platform.stability.ai/dashboard/api-keys and copy a key that is still active, or create a new one."
+    },
+    {
+      "problem": "The AI says it cannot make an image",
+      "cause": "The connection is read-only, which is how new connections start.",
+      "fix": "An owner or admin can allow write actions on the connection in Awwtomation."
+    },
+    {
+      "problem": "The AI says the account is out of credits",
+      "cause": "Stability AI answered 402, because the balance is too low for that call. Nothing was charged.",
+      "fix": "Buy credits at platform.stability.ai/dashboard/billing, then try again."
+    },
+    {
+      "problem": "A download link says the file has expired",
+      "cause": "Awwtomation keeps each finished file for one hour, then deletes it.",
+      "fix": "Save files when you get them. A job that gave a generation id can be fetched again for 24 hours. Anything else needs to be made again, which spends credits."
+    },
+    {
+      "problem": "The AI says it cannot read a file on my computer",
+      "cause": "Awwtomation runs on a server, so a path on your computer means nothing to it.",
+      "fix": "Give your AI a public link to the file, a download link from an earlier result, or the file as base64. Files can be up to 10 MiB."
+    },
+    {
+      "problem": "The result came back blurred",
+      "cause": "Stability AI's content moderation filtered the result. The answer shows finish_reason CONTENT_FILTERED.",
+      "fix": "Change the prompt and try again."
+    }
+  ],
+  "apiBaseUrl": "https://api.stability.ai",
+  "rateLimits": "Stability AI allows 150 requests in any 10 seconds. Over that it answers 429 and blocks the key for 60 seconds. Results of longer jobs should be checked at most once every 10 seconds, which Awwtomation does for you.",
+  "sources": [
+    "https://docs.stability.ai/getting-started",
+    "https://docs.stability.ai/api-reference",
+    "https://docs.stability.ai/faq",
+    "https://docs.stability.ai/pricing",
+    "https://docs.stability.ai/release-notes",
+    "https://docs.stability.ai/openapi.json",
+    "https://docs.stability.ai/openapi-v1.json"
+  ]
+}

@@ -1,0 +1,143 @@
+---
+title: "Google Slides"
+description: "Connect Google Slides to Claude, ChatGPT and other MCP clients with Awwtomation. Covers OAuth scope verification, the OAuth app and common errors."
+slug: "google-slides"
+authKind: "oauth"
+category: "Productivity & Docs"
+providerDocsUrl: "https://developers.google.com/workspace/slides/api/guides/overview"
+tagline: "Connect Google Slides to find and read decks, add slides with their text, fill templates, format text and shapes, add images, tables and charts, comment, and share the file."
+---
+You end up pasting the OAuth Client ID and Client Secret of a Web application client you create in the Google Cloud console, on a project where both the Google Slides API and the Google Drive API are enabled.
+
+<FactRow items={[{"label":"Setup time","value":"10 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://slides.googleapis.com/v1/presentations"},{"label":"Rate limits","value":"Per minute, per project and per user: 3,000 and 600 read requests, 300 and 60 thumbnail requests, 600 and 60 write requests. There is no daily cap. Going over returns 429 Too many requests."}]} />
+
+## What you need
+
+- A Google account that can open the presentations you want the AI to work on, plus a Google Cloud project you own. Creating one is free and the Slides and Drive APIs need no billing account
+- Owner or Editor role on that Cloud project, so you can enable APIs and create OAuth clients
+- Both the Google Slides API and the Google Drive API enabled on the same project, because Slides alone cannot find, copy or share a deck. The Google Sheets API is optional, for placing spreadsheet charts on slides
+- The Awwtomation callback URL, copied from the Google Slides connect form before you start
+- Personal gmail.com accounts can only use the External audience. Internal needs a Google Workspace organisation
+
+## Get your Google Slides credentials
+
+<Steps>
+
+<Step>
+
+### Enable the Google Slides API and the Google Drive API
+
+Pick or create a project in the top bar, then open **APIs & Services → Library**. Search for **Google Slides API** and click **Enable**, then come back and do the same for **Google Drive API**. If you want the AI to put charts from your spreadsheets on slides, enable **Google Sheets API** as well.
+
+[Go to this page in Google Slides](https://console.cloud.google.com/apis/library/slides.googleapis.com)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-slides-mcp","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/apis/library/slides.googleapis.com","sidebarActive":"Library","breadcrumb":"APIs & Services / Library / Google Slides API","bodyTitle":"Google Slides API","bodySubtitle":"Reads and writes Google Slides presentations.","elements":[{"kind":"toolbar","buttons":[{"label":"Enable","primary":true,"mark":true},{"label":"Try this API","primary":false}]},{"kind":"kv","title":"Details","rows":[["Service name","slides.googleapis.com"],["Project","acme-slides-mcp"],["Status","Not enabled"]]},{"kind":"note","text":"Repeat at console.cloud.google.com/apis/library/drive.googleapis.com for the Drive API, and sheets.googleapis.com if you want charts."}]}} />
+
+</Step>
+
+<Step>
+
+### Fill in the Google Auth Platform branding
+
+Open **Google Auth Platform → Branding**. If it says **Google Auth platform not configured yet**, click **Get Started**. Enter an **App name** and a **User support email**, choose **External** under **Audience** unless every user sits in your Workspace organisation, add an **Email address** under **Contact Information**, agree to the user data policy, then click **Continue** and **Create**.
+
+[Go to this page in Google Slides](https://console.cloud.google.com/auth/branding)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-slides-mcp","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/branding","sidebarActive":"Branding","breadcrumb":"Google Auth Platform / Branding","bodyTitle":"Branding","elements":[{"kind":"banner","tone":"neutral","text":"Google Auth platform not configured yet"},{"kind":"panel","title":"App Information","fields":[{"label":"App name","value":"Awwtomation Slides","placeholder":null,"mono":false},{"label":"User support email","value":"you@example.com","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Next","primary":true,"mark":true}]},{"kind":"note","text":"The wizard then asks for Audience, Contact Information and the user data policy before Create."}]}} />
+
+</Step>
+
+<Step>
+
+### Publish the app
+
+Open **Google Auth Platform → Audience**. If **Publishing status** reads **Testing**, click **Publish app** and confirm. Publishing needs no review from Google; it only means the consent screen will show a one-time unverified-app warning.
+
+[Go to this page in Google Slides](https://console.cloud.google.com/auth/audience)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-slides-mcp","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/audience","sidebarActive":"Audience","breadcrumb":"Google Auth Platform / Audience","bodyTitle":"Audience","bodySubtitle":"Choose who can authorize this app to access their account data.","elements":[{"kind":"banner","tone":"warn","text":"While publishing status is Testing, refresh tokens for test users expire 7 days after consent."},{"kind":"panel","title":"Publishing status","fields":[{"label":"User type","value":"External","placeholder":null,"mono":false},{"label":"Publishing status","value":"Testing","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Publish app","primary":true,"mark":true}]},{"kind":"table","head":["Test users","Added"],"rows":[["ops@acme.com","Mar 4, 2026"]]},{"kind":"note","text":"Once published this reads In production and the test-user list no longer applies."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a Web application OAuth client
+
+Open **Google Auth Platform → Clients** and click **Create client**. Set **Application type** to **Web application**, name it `Awwtomation Slides`, click **Add URI** under **Authorized redirect URIs**, paste the callback URL from the Awwtomation connect form exactly as shown, and click **Create**. If you already made a client here for another Awwtomation Google connector, you can reuse it.
+
+[Go to this page in Google Slides](https://console.cloud.google.com/auth/clients/create)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-slides-mcp","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/clients/create","sidebarActive":"Clients","breadcrumb":"Google Auth Platform / Clients / Create client","bodyTitle":"Create OAuth client ID","bodySubtitle":"A client ID identifies a single app to Google's OAuth servers.","elements":[{"kind":"panel","title":"Create OAuth client ID","fields":[{"label":"Application type","value":"Web application","placeholder":null,"mono":false},{"label":"Name","value":"Awwtomation Slides","placeholder":null,"mono":false},{"label":"Authorized JavaScript origins","value":"","placeholder":"https://www.example.com","mono":true},{"label":"Authorized redirect URIs","value":"https://app.awwtomation.com/api/providers/google/callback","placeholder":null,"mono":true}],"checks":[],"buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"Leave Authorized JavaScript origins empty. Google matches the redirect URI character for character."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Client Secret
+
+Copy the **Client ID** and **Client secret** from the **OAuth client created** dialog before you close it. If the dialog is already gone, open the client from **Clients** and click **Add secret** to mint a new one.
+
+[Go to this page in Google Slides](https://console.cloud.google.com/auth/clients)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-slides-mcp","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/clients","sidebarActive":"Clients","breadcrumb":"Google Auth Platform / Clients","bodyTitle":"Clients","elements":[{"kind":"modal","title":"OAuth client created","fields":[{"label":"Client ID","value":"5031****-a7q2.apps.googleusercontent.com","mono":true},{"label":"Client secret","value":"GOCSPX-****4a2f","mono":true}],"buttons":[{"label":"Download JSON","primary":false},{"label":"OK","primary":true,"mark":true}]},{"kind":"table","head":["Name","Type","Client ID","Creation date"],"rows":[[{"t":"Awwtomation Slides","sub":"Web application"},"Web","5031****-a7q2","Mar 4, 2026"]]},{"kind":"note","text":"After this dialog closes the console shows only the last four characters of the secret."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both values into Awwtomation and authorize
+
+On Awwtomation's Google Slides connect form, paste the values into **OAuth Client ID** and **OAuth Client Secret**, then click **Authorize with Google**. Choose the Google account whose presentations the AI should reach. On the **Google hasn't verified this app** screen click **Advanced** and continue to your app, then allow the Google Drive permission.
+
+</Step>
+
+</Steps>
+
+## Add Google Slides to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Google Slides through its own Google app. When the form says **One click, no setup**, click **Connect Google**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+One Google sign-in can cover several Google connectors: tick the others under **Also connect with this sign-in** and each one becomes its own connection.
+
+In the Awwtomation app, open **Marketplace** and pick **Google Slides** to open **Connect Google Slides**. When you use your own app, the form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="google-slides" />
+
+<CallbackUrl slug="google-slides" />
+
+**Connect.** Click **Authorize with Google**, sign in to Google Slides and approve the request. Google Slides signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Google Slides; the switch then shows **Grant write access at Google Slides**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Google Slides while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Google Slides shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="google-slides" notes={[{"scope":"https://www.googleapis.com/auth/drive","why":"The one permission the connection asks for. It covers the Slides API and the Drive calls around it, so Awwtomation can find a deck by name, read and edit it, copy a template, and move, rename, share or trash the file. The narrower presentations scopes cannot list, copy or share a file. Google classes drive as a restricted scope, which is why the unverified-app warning appears on first consent."}]} />
+
+## Check the connection
+
+After consent Awwtomation shows Google Slides as Connected with the Google account's name and email. If the Slides API was left off, the connect stops with "The Google Slides API is not enabled in your Google Cloud project" instead. Ask the AI to list your presentations and real deck names come back from your Drive.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Error 400: redirect_uri_mismatch","cause":"The Authorized redirect URI on the client does not exactly match the callback URL Awwtomation sends, usually a trailing slash or http instead of https.","fix":"Open the client under Google Auth Platform → Clients and paste the callback URL straight from the Awwtomation connect form. Changes can take a few minutes to take effect."},{"problem":"The connection works for about a week, then stops with invalid_grant","cause":"The app is still in Testing on the Audience page, so Google expired the refresh token 7 days after consent. Awwtomation reports it as Google's 7 day Testing-mode expiry.","fix":"Go to Google Auth Platform → Audience, click Publish app, then reconnect Google Slides in Awwtomation. Reconnecting without publishing only buys another 7 days."},{"problem":"Connecting fails with \"The Google Slides API is not enabled in your Google Cloud project\"","cause":"Awwtomation probes the Slides API while connecting, and Google answered SERVICE_DISABLED for the project that owns the OAuth client.","fix":"Enable Google Slides API in APIs & Services → Library on that same project, wait a minute, then connect again."},{"problem":"Finding, copying or sharing a deck fails with 403 accessNotConfigured, or \"Google Drive API has not been used in project\"","cause":"Only the Slides API was enabled. Listing, copying, moving and sharing presentations all go through the Drive API.","fix":"Enable Google Drive API in APIs & Services → Library on the same project, then retry."},{"problem":"list_sheet_charts or insert_sheets_chart fails with \"Google Sheets API has not been used in project\"","cause":"Placing a spreadsheet chart reads the spreadsheet through the Sheets API, which is optional and was not enabled.","fix":"Enable Google Sheets API on the same project. Nothing else in the connector needs it."},{"problem":"Error 400: admin_policy_enforced on Google's sign-in screen","cause":"Your Google Workspace admin restricts which third-party apps can reach Drive, and this OAuth client is not trusted.","fix":"Ask the admin to allow the client ID under the Admin console's API controls (Manage third-party app access), or connect with an account outside that restriction."},{"problem":"429 Too many requests while reading or rendering many slides","cause":"A per-minute Slides quota ran out. Thumbnails are the tightest: 60 per minute per user.","fix":"Wait a minute and retry. Render fewer slides at a time, and use read_presentation for text instead of thumbnails."}]} />
+
+## Related links
+
+- [Google Slides API documentation](https://developers.google.com/workspace/slides/api/guides/overview)
+- [Google Slides credentials screen](https://console.cloud.google.com/auth/clients)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

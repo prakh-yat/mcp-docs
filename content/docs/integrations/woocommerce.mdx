@@ -1,0 +1,112 @@
+---
+title: "WooCommerce"
+description: "Connect WooCommerce to manage products, orders, customers, coupons, and sales reports for your store. Step-by-step MCP setup for Claude and ChatGPT."
+slug: "woocommerce"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://woocommerce.github.io/woocommerce-rest-api-docs/"
+tagline: "Connect WooCommerce to manage products, orders, customers, coupons, and sales reports for your store."
+---
+You end up pasting your store's home URL plus a WooCommerce REST API Consumer key (ck_...) and Consumer secret (cs_...) generated in WooCommerce > Settings > Advanced > REST API.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://YOUR-STORE.com/wp-json/wc/v3"},{"label":"Rate limits","value":"WooCommerce core does not publish an API rate limit. Throughput is bounded by your own WordPress host, and managed hosts or security plugins such as Wordfence may add their own throttling."}]} />
+
+## What you need
+
+- A self-hosted WordPress site with the WooCommerce plugin active (WooCommerce 3.4 or later)
+- A WordPress user with the Administrator role, because the Advanced settings tab is admin-only
+- The store served over HTTPS, otherwise the REST API refuses Basic Auth credentials
+- Pretty permalinks enabled (Settings > Permalinks set to anything other than Plain) so /wp-json/ resolves
+
+## Get your WooCommerce credentials
+
+<Steps>
+
+<Step>
+
+### Turn on pretty permalinks
+
+Go to **Settings > Permalinks**, choose **Post name**, and click **Save Changes**. Then load `https://YOUR-STORE.com/wp-json/wc/v3` in a browser and check that JSON comes back rather than a 404 page.
+
+Open `https://YOUR-STORE.com/wp-admin/options-permalink.php` (replace YOUR-STORE with your WooCommerce store).
+
+</Step>
+
+<Step>
+
+### Open the WooCommerce REST API key list
+
+In the WordPress sidebar click **WooCommerce > Settings**, open the **Advanced** tab, then click the **REST API** section.
+
+Open `https://YOUR-STORE.com/wp-admin/admin.php?page=wc-settings&tab=advanced&section=keys` (replace YOUR-STORE with your WooCommerce store).
+
+<StepScreen console={{"name":"WordPress Admin","theme":"light","brand":"#2271B1","sidebarDark":true,"nav":[{"label":"Dashboard","icon":"Gauge"},{"label":"Posts","icon":"Pin"},{"label":"Media","icon":"Image"},{"label":"Pages","icon":"FileText"},{"label":"Comments","icon":"MessageSquare","badge":"3"},{"label":"WooCommerce","icon":"Store","section":"Store"},{"label":"Products","icon":"Package","section":"Store"},{"label":"Analytics","icon":"ChartBar","section":"Store"},{"label":"Marketing","icon":"Megaphone","section":"Store"},{"label":"Appearance","icon":"Paintbrush","section":"Site"},{"label":"Plugins","icon":"Plug","badge":"2","section":"Site"},{"label":"Users","icon":"Users","section":"Site"},{"label":"Tools","icon":"Wrench","section":"Site"},{"label":"Settings","icon":"Settings","section":"Site"}],"topbar":{"search":false,"account":"Howdy, admin","actions":["Visit Site","Comments","+ New"]}}} screen={{"url":"YOUR-STORE.com/wp-admin/admin.php?page=wc-settings&tab=advanced&section=keys","sidebarActive":"WooCommerce","breadcrumb":"WooCommerce / Settings / Advanced","bodyTitle":"REST API","bodySubtitle":"Keys and applications that can read or write to this store over the REST API.","tabs":{"items":["Page setup","REST API","Webhooks","WooCommerce.com","Features"],"active":"REST API"},"elements":[{"kind":"toolbar","buttons":[{"label":"Add key","primary":true,"mark":true}]},{"kind":"table","head":["Description","Consumer key ending in","User","Permissions","Last access"],"rows":[[{"t":"Legacy import script","sub":"Created Jan 12, 2026"},"…4d1c","admin",{"pill":"Read","tone":"neutral"},"Mar 4, 2026"],[{"t":"Storefront widget","sub":"Created Feb 2, 2026"},"…8b73","admin",{"pill":"Read/Write","tone":"success"},"Mar 6, 2026"]]},{"kind":"note","text":"An empty list here means no keys have been created yet."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a Read/Write key
+
+Click **Add key**, type a **Description**, leave **User** on your administrator account, and set **Permissions** to **Read/Write**. Click **Generate API key**.
+
+Open `https://YOUR-STORE.com/wp-admin/admin.php?page=wc-settings&tab=advanced&section=keys&create-key=1` (replace YOUR-STORE with your WooCommerce store).
+
+<StepScreen console={{"name":"WordPress Admin","theme":"light","brand":"#2271B1","sidebarDark":true,"nav":[{"label":"Dashboard","icon":"Gauge"},{"label":"Posts","icon":"Pin"},{"label":"Media","icon":"Image"},{"label":"Pages","icon":"FileText"},{"label":"Comments","icon":"MessageSquare","badge":"3"},{"label":"WooCommerce","icon":"Store","section":"Store"},{"label":"Products","icon":"Package","section":"Store"},{"label":"Analytics","icon":"ChartBar","section":"Store"},{"label":"Marketing","icon":"Megaphone","section":"Store"},{"label":"Appearance","icon":"Paintbrush","section":"Site"},{"label":"Plugins","icon":"Plug","badge":"2","section":"Site"},{"label":"Users","icon":"Users","section":"Site"},{"label":"Tools","icon":"Wrench","section":"Site"},{"label":"Settings","icon":"Settings","section":"Site"}],"topbar":{"search":false,"account":"Howdy, admin","actions":["Visit Site","Comments","+ New"]}}} screen={{"url":"YOUR-STORE.com/wp-admin/admin.php?page=wc-settings&tab=advanced&section=keys&create-key=1","sidebarActive":"WooCommerce","breadcrumb":"WooCommerce / Settings / Advanced / REST API","bodyTitle":"Key details","bodySubtitle":"The key inherits the capabilities of the WordPress user you select.","tabs":{"items":["Page setup","REST API","Webhooks","WooCommerce.com","Features"],"active":"REST API"},"elements":[{"kind":"panel","title":"Key details","fields":[{"label":"Description","value":"Awwtomation","placeholder":"Give the key a name","mono":false},{"label":"User","value":"admin","placeholder":null,"mono":false},{"label":"Permissions","value":"Read/Write","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Generate API key","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"Permissions offers Read, Write and Read/Write. Awwtomation needs Read/Write."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the consumer key and consumer secret
+
+Copy **Consumer key** and **Consumer secret** from the results screen before you navigate away. Click **Copy** beside each value.
+
+<StepScreen console={{"name":"WordPress Admin","theme":"light","brand":"#2271B1","sidebarDark":true,"nav":[{"label":"Dashboard","icon":"Gauge"},{"label":"Posts","icon":"Pin"},{"label":"Media","icon":"Image"},{"label":"Pages","icon":"FileText"},{"label":"Comments","icon":"MessageSquare","badge":"3"},{"label":"WooCommerce","icon":"Store","section":"Store"},{"label":"Products","icon":"Package","section":"Store"},{"label":"Analytics","icon":"ChartBar","section":"Store"},{"label":"Marketing","icon":"Megaphone","section":"Store"},{"label":"Appearance","icon":"Paintbrush","section":"Site"},{"label":"Plugins","icon":"Plug","badge":"2","section":"Site"},{"label":"Users","icon":"Users","section":"Site"},{"label":"Tools","icon":"Wrench","section":"Site"},{"label":"Settings","icon":"Settings","section":"Site"}],"topbar":{"search":false,"account":"Howdy, admin","actions":["Visit Site","Comments","+ New"]}}} screen={{"url":"YOUR-STORE.com/wp-admin/admin.php?page=wc-settings&tab=advanced&section=keys","sidebarActive":"WooCommerce","breadcrumb":"WooCommerce / Settings / Advanced / REST API","bodyTitle":"Key details","tabs":{"items":["Page setup","REST API","Webhooks","WooCommerce.com","Features"],"active":"REST API"},"elements":[{"kind":"banner","tone":"success","text":"API key generated successfully. Make sure to copy your new keys now as the secret key will be hidden once you leave this page."},{"kind":"kv","title":"Awwtomation","rows":[["Consumer key","ck_****9f2a"],["Consumer secret","cs_****7b41"],["QR Code","Scan to load both values into a mobile app"]]},{"kind":"toolbar","buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Revoke key","primary":false}]},{"kind":"note","text":"The secret is displayed exactly once."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the three values into Awwtomation
+
+Set **Store URL** to your store's home URL with no trailing path, for example `https://YOUR-STORE.com`. Paste the **Consumer key** and **Consumer secret**, then save.
+
+</Step>
+
+</Steps>
+
+## Add WooCommerce to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **WooCommerce** to open **Connect WooCommerce**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="woocommerce" />
+
+**Check and connect.** As you paste, the form checks the credential with WooCommerce and shows the account it reached, and whether the key can make changes or is read-only. **Connect WooCommerce** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in WooCommerce while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the WooCommerce connector as Connected and a test call lists your store's products. The key's row in WooCommerce > Settings > Advanced > REST API updates its Last access column to today.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 woocommerce_rest_cannot_view or \"Consumer key is invalid\"","cause":"The key was pasted with a trailing space, or the store is on plain HTTP so the Authorization header is stripped.","fix":"Re-copy both values and confirm the Store URL starts with https://. If your host strips Authorization headers, add the standard WordPress SetEnvIf or RewriteRule for HTTP_AUTHORIZATION to .htaccess."},{"problem":"404 rest_no_route on /wp-json/wc/v3","cause":"Permalinks are set to Plain, or WooCommerce is deactivated.","fix":"Set Settings > Permalinks to Post name, click Save Changes to flush rewrite rules, and confirm WooCommerce is active under Plugins."},{"problem":"403 woocommerce_rest_authentication_error on writes","cause":"The key was created with Read permissions, or the linked WordPress user is not an administrator.","fix":"Revoke the key and create a new one with Permissions set to Read/Write against an administrator account."},{"problem":"There is no REST API section under Advanced","cause":"The store runs WooCommerce older than 3.4, where keys lived under WooCommerce > Settings > API > Keys/Apps.","fix":"Update WooCommerce, or create the key on the old API tab. The generated key works the same either way."},{"problem":"Consumer secret was lost after closing the page","cause":"WooCommerce displays the secret only once, at generation time.","fix":"Click Revoke key on that row and generate a fresh key. There is no way to re-display an existing secret."}]} />
+
+## Related links
+
+- [WooCommerce API documentation](https://woocommerce.github.io/woocommerce-rest-api-docs/)
+- WooCommerce credentials screen: `https://YOUR-STORE.com/wp-admin/admin.php?page=wc-settings&tab=advanced&section=keys` (replace YOUR-STORE with your WooCommerce store)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

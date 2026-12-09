@@ -1,0 +1,222 @@
+{
+  "slug": "coolify",
+  "credentialSummary": "You paste one value into Awwtomation: an API token you create in Coolify under Keys & Tokens, API Tokens. If you host Coolify yourself, you also paste the address you open it at.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "Coolify Cloud, or self-hosted Coolify 4 on any plan, including the free open-source edition",
+    "Self-hosted only: a Coolify address the internet can reach over HTTPS, like https://coolify.yourdomain.com. Coolify opened at an IP and port such as http://203.0.113.10:8000 has no HTTPS until you give it a domain under Settings, General, URL",
+    "Self-hosted only: an instance admin to switch on API access under Settings, Advanced",
+    "A Coolify account in the team whose projects you want the AI to reach. A token works for one team"
+  ],
+  "console": {
+    "name": "Coolify",
+    "entryUrl": "https://app.coolify.io/security/api-tokens",
+    "theme": "dark",
+    "brand": "#8C52FF",
+    "sidebarDark": true,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme",
+      "actions": []
+    },
+    "nav": [
+      { "label": "Dashboard", "icon": "House", "section": "Workspace" },
+      { "label": "Projects", "icon": "LayoutGrid", "section": "Workspace" },
+      { "label": "Terminal", "icon": "SquareTerminal", "section": "Workspace" },
+      { "label": "Servers", "icon": "Server", "section": "Infrastructure" },
+      { "label": "Sources", "icon": "GitBranch", "section": "Infrastructure" },
+      { "label": "Destinations", "icon": "Network", "section": "Infrastructure" },
+      { "label": "S3 Storage", "icon": "Database", "section": "Infrastructure" },
+      { "label": "Shared Variables", "icon": "Variable", "section": "Infrastructure" },
+      { "label": "Team", "icon": "Users", "section": "Manage" },
+      { "label": "Notifications", "icon": "Bell", "section": "Manage" },
+      { "label": "Keys & Tokens", "icon": "KeyRound", "section": "Manage" },
+      { "label": "Tags", "icon": "Tag", "section": "Manage" },
+      { "label": "Settings", "icon": "Settings", "section": "Manage" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Self-hosted only: switch on API access",
+      "body": "On Coolify Cloud the API is already on, so skip to the next step. On your own Coolify, sign in as an instance admin, open **Settings** and then **Advanced**. Under **API and MCP**, set **API access** to **Enabled**. Leave **Allowed API IPs** empty: when it lists addresses, Coolify refuses every call from anywhere else, Awwtomation included. Click **Save changes**.",
+      "url": "https://YOUR-DOMAIN/settings/advanced",
+      "screen": {
+        "url": "coolify.yourdomain.com/settings/advanced",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Advanced",
+        "bodyTitle": "Advanced",
+        "bodySubtitle": "Advanced settings for your Coolify instance.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API and MCP",
+            "fields": [
+              { "label": "API access", "value": "Enabled", "placeholder": null, "mono": false },
+              { "label": "MCP server", "value": "Disabled", "placeholder": null, "mono": false },
+              { "label": "Allowed API IPs", "value": null, "placeholder": "Empty allows every address", "mono": true }
+            ],
+            "buttons": [{ "label": "Save changes", "primary": true, "mark": true }]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Open API Tokens",
+      "body": "Make sure the team you want is selected at the bottom of the sidebar: a token can only reach the team that was active when you made it. Open **Keys & Tokens** in the sidebar, then the **API Tokens** tab, and click **New token**.",
+      "url": "https://app.coolify.io/security/api-tokens",
+      "screen": {
+        "url": "app.coolify.io/security/api-tokens",
+        "sidebarActive": "Keys & Tokens",
+        "breadcrumb": "Keys & Tokens / API Tokens",
+        "bodyTitle": "API Tokens",
+        "bodySubtitle": "Tokens are created with the current team as scope.",
+        "tabs": { "items": ["Private Keys", "Cloud Tokens", "Cloud-Init Scripts", "API Tokens"], "active": "API Tokens" },
+        "elements": [
+          { "kind": "toolbar", "buttons": [{ "label": "New token", "primary": true, "mark": true }] },
+          { "kind": "empty", "text": "No API tokens yet.", "hint": "Tokens let integrations and AI clients use the Coolify API." }
+        ]
+      }
+    },
+    {
+      "title": "Create the token",
+      "body": "Under **Description** type `Awwtomation`. Under **Expires in** pick how long it should last; **Never** saves you from reconnecting, a date is safer. Under **Permissions** tick **read**, **read:sensitive**, **write**, **delete** and **deploy** to let the AI do everything, or only **read** and **read:sensitive** for a connection that can look but not change anything. read:sensitive lets it read logs and environment variable values. Leave **Access** on **All resources in the team**, then click **Create token**.",
+      "url": "https://app.coolify.io/security/api-tokens",
+      "screen": {
+        "url": "app.coolify.io/security/api-tokens",
+        "sidebarActive": "Keys & Tokens",
+        "breadcrumb": "Keys & Tokens / API Tokens",
+        "bodyTitle": "API Tokens",
+        "bodySubtitle": "Tokens are created with the current team as scope.",
+        "tabs": { "items": ["Private Keys", "Cloud Tokens", "Cloud-Init Scripts", "API Tokens"], "active": "API Tokens" },
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "New API token",
+            "fields": [
+              { "label": "Description", "value": "Awwtomation", "placeholder": null, "mono": false },
+              { "label": "Expires in", "value": "1 year", "placeholder": null, "mono": false },
+              { "label": "Access", "value": "All resources in the team", "placeholder": null, "mono": false }
+            ],
+            "checks": [
+              { "label": "root", "checked": false, "hint": "Not needed" },
+              { "label": "read", "checked": true },
+              { "label": "read:sensitive", "checked": true, "hint": "Logs and variable values" },
+              { "label": "write", "checked": true },
+              { "label": "delete", "checked": true },
+              { "label": "deploy", "checked": true, "hint": "Deploy, start, stop, restart" }
+            ],
+            "buttons": [
+              { "label": "Cancel", "primary": false, "mark": false },
+              { "label": "Create token", "primary": true, "mark": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "Coolify shows the new token in the **Copy your token** window and will not show it again. Copy all of it: it starts with a number and a `|`, like `12|AbCd...`, and Awwtomation needs both halves. Then click **Done**. If you lose it, choose **Roll** on the token to get a new value.",
+      "url": "https://app.coolify.io/security/api-tokens",
+      "screen": {
+        "url": "app.coolify.io/security/api-tokens",
+        "sidebarActive": "Keys & Tokens",
+        "breadcrumb": "Keys & Tokens / API Tokens",
+        "bodyTitle": "API Tokens",
+        "bodySubtitle": "Tokens are created with the current team as scope.",
+        "tabs": { "items": ["Private Keys", "Cloud Tokens", "Cloud-Init Scripts", "API Tokens"], "active": "API Tokens" },
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Copy your token",
+            "fields": [{ "label": "Token", "value": "12|AbCdEfGh****56789abcd", "placeholder": null, "mono": true }],
+            "buttons": [{ "label": "Done", "primary": true, "mark": false }]
+          },
+          { "kind": "note", "text": "This is the only time the complete token is shown. Copy it now." }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation and connect",
+      "body": "In Awwtomation open **Coolify**. If you host Coolify yourself, paste the address you open it at under **Coolify address**, like `https://coolify.yourdomain.com`; leave it empty for Coolify Cloud. Paste the token under **API token** and click **Connect Coolify**. Awwtomation checks that Coolify accepts the token and names the connection after your team.",
+      "url": "https://app.awwtomation.com/marketplace",
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "read",
+      "why": "Lists and reads projects, servers, applications, services, databases, deployments and settings. Without read:sensitive, secrets in the answers are hidden."
+    },
+    {
+      "scope": "read:sensitive",
+      "why": "Lets the AI read container logs, build logs and environment variable values. Most values also need the token's owner to be a team admin or owner. SSH private keys are never shown to the AI, whatever the token allows."
+    },
+    {
+      "scope": "write",
+      "why": "Creates and changes applications, services, databases, environment variables, domains, backups and settings. It cannot delete."
+    },
+    {
+      "scope": "delete",
+      "why": "Deletes resources, variables, storages, backups, scheduled tasks and tags. Deleting an application, service or database also deletes its volumes unless the AI is told to keep them."
+    },
+    {
+      "scope": "deploy",
+      "why": "Deploys, starts, stops, restarts and rolls back, and cancels deployments."
+    },
+    {
+      "scope": "Read-only access",
+      "why": "Tick only read (and read:sensitive for logs). Awwtomation also hides every tool that changes Coolify while the connection is read-only."
+    }
+  ],
+  "verify": "Awwtomation calls your Coolify with the token, reads its version and the team the token belongs to, and marks the connection Verified under your team's name. Asking the AI for an overview of your Coolify returns its version, your projects and servers, and which applications, services and databases are running, stopped or unhealthy.",
+  "troubleshooting": [
+    {
+      "problem": "\"Coolify at ... did not accept this token ...\"",
+      "cause": "Only part of the token was copied, or it expired, was paused, rolled or revoked. Changing your Coolify password also revokes your tokens. On a self-hosted Coolify with no address entered, Awwtomation tried Coolify Cloud.",
+      "fix": "Create a new token and copy all of it, including the number and `|` at the start. If you host Coolify yourself, enter your Coolify address too."
+    },
+    {
+      "problem": "\"The API is switched off on this Coolify ...\"",
+      "cause": "API access is off on your self-hosted instance, which is the default.",
+      "fix": "As an instance admin open Settings, Advanced, and set API access to Enabled."
+    },
+    {
+      "problem": "\"This Coolify only accepts API calls from the addresses in ... Allowed API IPs ...\"",
+      "cause": "Allowed API IPs under Settings, Advanced lists addresses, and Awwtomation's is not one of them.",
+      "fix": "Empty the field, or set it to 0.0.0.0, and save."
+    },
+    {
+      "problem": "\"We could not reach ... over HTTPS\" or \"... is a private address ...\"",
+      "cause": "Your Coolify is opened at an IP and port without HTTPS, or only on a private network or VPN.",
+      "fix": "Give Coolify a domain under Settings, General, URL, point its DNS at the server, and use that https:// address. A Coolify only on a private network cannot be connected."
+    },
+    {
+      "problem": "A tool answers 403 with \"Missing required permissions\"",
+      "cause": "The token does not have that permission, for example deploy for a restart or read:sensitive for logs.",
+      "fix": "In Coolify open Keys & Tokens, API Tokens, choose Edit on the token, tick the permission and save. The token keeps working with the new access, so there is nothing to reconnect."
+    },
+    {
+      "problem": "Calls answer 429 \"Too many failed API requests\"",
+      "cause": "Coolify blocks a token for 1, then 5, then 15 minutes after 30 refused calls in a minute.",
+      "fix": "Wait for the block to end and give the token the permissions the AI needs, so the calls stop being refused."
+    },
+    {
+      "problem": "A tool answers 404",
+      "cause": "A wrong uuid, a resource in another team, or a tool newer than your Coolify version.",
+      "fix": "Ask the AI to find the resource by name. Updating Coolify adds the newer tools."
+    }
+  ],
+  "apiBaseUrl": "https://app.coolify.io/api/v1",
+  "rateLimits": "200 requests a minute per user by default; self-hosted admins can change it with API_RATE_LIMIT. 30 refused requests in a minute block the token for a while.",
+  "sources": [
+    "https://coolify.io/docs/api/authorization",
+    "https://coolify.io/docs/core/security/credentials/api-tokens",
+    "https://coolify.io/docs/api/permissions",
+    "https://coolify.io/docs/api/ip-allowlist",
+    "https://coolify.io/docs/api/rate-limits",
+    "https://coolify.io/docs/api/errors",
+    "https://github.com/coollabsio/coolify/blob/v4.7.5/openapi.json"
+  ]
+}

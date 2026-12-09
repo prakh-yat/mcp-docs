@@ -1,0 +1,226 @@
+{
+  "slug": "hubspot",
+  "credentialSummary": "You end up with one HubSpot access token (it looks like pat-na1-…) that you paste into Awwtomation's \"Private App access token\" field.",
+  "difficulty": "easy",
+  "timeEstimate": "6 min",
+  "prerequisites": [
+    "A HubSpot account on any tier, including Free",
+    "Super Admin permissions, because only Super Admins can see or create private apps and service keys",
+    "A list of the data you want Awwtomation to reach, since you tick the scopes yourself and a missing scope fails at call time",
+    "Somewhere safe to store the token. It is revealed only behind a Show token click and is treated as a password"
+  ],
+  "console": {
+    "name": "HubSpot",
+    "entryUrl": "https://app.hubspot.com/l/legacy-apps",
+    "theme": "light",
+    "brand": "#FF4800",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search HubSpot",
+      "account": "Acme Supply Co.",
+      "actions": ["Quick Create", "Marketplace", "Help", "Settings", "Notifications"]
+    },
+    "nav": [
+      {"label": "Global Home", "icon": "House"},
+      {"label": "Bookmarks", "icon": "Bookmark"},
+      {"label": "CRM", "icon": "Users"},
+      {"label": "Marketing", "icon": "Megaphone"},
+      {"label": "Content", "icon": "FileText"},
+      {"label": "Sales", "icon": "Handshake"},
+      {"label": "Revenue", "icon": "CreditCard"},
+      {"label": "Service", "icon": "LifeBuoy"},
+      {"label": "Data management", "icon": "Database"},
+      {"label": "Automations", "icon": "Zap"},
+      {"label": "Reporting", "icon": "ChartBar"},
+      {"label": "Breeze", "icon": "Sparkles"},
+      {"label": "Development", "icon": "Code"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Legacy apps in HubSpot",
+      "body": "In the main left sidebar click **Development**, then click **Legacy apps**.",
+      "url": "https://app.hubspot.com/l/legacy-apps",
+      "screen": {
+        "url": "app.hubspot.com/legacy-apps/12345678",
+        "sidebarActive": "Development",
+        "breadcrumb": "Development / Legacy apps",
+        "bodyTitle": "Legacy apps",
+        "bodySubtitle": "Private and public apps built before the new developer platform.",
+        "tabs": {"items": ["Legacy apps", "Keys", "Test accounts"], "active": "Legacy apps"},
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Legacy apps are still supported by HubSpot, but don't have access to the latest app features."
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {"label": "Create legacy app", "primary": true, "mark": true}
+            ]
+          },
+          {
+            "kind": "table",
+            "head": ["Name", "Type", "Scopes", "Status", "Last modified"],
+            "rows": [
+              [
+                {"t": "Warehouse sync", "sub": "Created by Dana Reyes"},
+                "Private",
+                "6",
+                {"pill": "Active", "tone": "success"},
+                "Jan 12, 2026"
+              ],
+              [
+                {"t": "Reporting export", "sub": "Created by Sam Okoye"},
+                "Private",
+                "3",
+                {"pill": "Active", "tone": "success"},
+                "Mar 4, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Development also holds Keys, where service keys live if your account can no longer create legacy apps."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a private app and name it",
+      "body": "Click **Create legacy app** in the top right and choose **Private**. On the **Basic Info** tab, name the app `Awwtomation`."
+    },
+    {
+      "title": "Grant the scopes Awwtomation needs",
+      "body": "Open the **Scopes** tab and search for the objects you want to reach. Tick at least `crm.objects.contacts.read` and `crm.objects.contacts.write`, plus a write scope for anything Awwtomation should change.",
+      "url": "https://app.hubspot.com/l/legacy-apps",
+      "screen": {
+        "url": "app.hubspot.com/legacy-apps/12345678/create",
+        "sidebarActive": "Development",
+        "breadcrumb": "Development / Legacy apps / Create private app",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Private app",
+        "tabs": {"items": ["Basic Info", "Scopes", "Webhooks", "Auth", "Logs"], "active": "Scopes"},
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {"label": "Cancel", "primary": false, "mark": false},
+              {"label": "Create app", "primary": true, "mark": false}
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "CRM",
+            "fields": [
+              {"label": "Find a scope", "value": "crm.objects", "placeholder": "Search scopes", "mono": true}
+            ],
+            "checks": [
+              {"label": "crm.objects.contacts.read", "checked": true, "hint": "Contacts"},
+              {"label": "crm.objects.contacts.write", "checked": true, "hint": "Contacts"},
+              {"label": "crm.objects.companies.read", "checked": true, "hint": "Companies"},
+              {"label": "crm.objects.deals.write", "checked": true, "hint": "Deals"},
+              {"label": "tickets", "checked": false, "hint": "Service tickets"}
+            ],
+            "buttons": [
+              {"label": "Update", "primary": true, "mark": true}
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Selected scopes: 4. The counter sits above the scope list and updates as you tick."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create the app and copy the access token",
+      "body": "Click **Create app** in the top right, then **Continue creating** in the confirmation dialog. On the **Auth** tab click **Show token**, then **Copy**.",
+      "url": "https://app.hubspot.com/l/legacy-apps",
+      "screen": {
+        "url": "app.hubspot.com/legacy-apps/12345678/87654321",
+        "sidebarActive": "Development",
+        "breadcrumb": "Development / Legacy apps / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Private app",
+        "tabs": {"items": ["Basic Info", "Scopes", "Webhooks", "Auth", "Logs"], "active": "Auth"},
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Access token",
+            "fields": [
+              {"label": "Access token", "value": "pat-na1-****-****-****-********2b7d", "placeholder": null, "mono": true}
+            ],
+            "checks": [],
+            "buttons": [
+              {"label": "Show token", "primary": false, "mark": false},
+              {"label": "Copy", "primary": true, "mark": true},
+              {"label": "Rotate", "primary": false, "mark": false}
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "App details",
+            "rows": [
+              ["App ID", "8765****"],
+              ["Hub ID", "1234****"],
+              ["Scopes granted", "4"],
+              ["Created", "Mar 4, 2026"]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Private apps have no client secret. The access token is the whole credential."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation",
+      "body": "Open the HubSpot connector in Awwtomation and paste the value into **Private App access token**. Click **Connect**.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {"scope": "crm.objects.contacts.read", "why": "Required for every contact lookup, search and list tool."},
+    {"scope": "crm.objects.contacts.write", "why": "Needed to create or update contacts and to associate them with other records."},
+    {"scope": "crm.objects.companies.read", "why": "Company records and the contact to company associations."},
+    {"scope": "crm.objects.deals.write", "why": "Creating deals and moving them between pipeline stages."},
+    {"scope": "tickets", "why": "Service Hub tickets. One scope covers both read and write."},
+    {"scope": "crm.schemas.custom.read", "why": "Lets the connector discover custom objects and their properties instead of guessing."},
+    {"scope": "crm.lists.read", "why": "Reading static and active lists, and their memberships."}
+  ],
+  "verify": "Awwtomation shows HubSpot as Connected with your Hub ID, and asking it for your five most recently created contacts returns real records instead of a scope error.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized on every call",
+      "cause": "The token was truncated on copy, or the private app was deleted or rotated after you pasted it.",
+      "fix": "Reopen the app's Auth tab, click Show token then Copy rather than selecting the masked text by hand, and re-paste it into Awwtomation. HubSpot does not email or rotate the token on a schedule, so the same value stays valid until you rotate it."
+    },
+    {
+      "problem": "403 with MISSING_SCOPES on some tools only",
+      "cause": "The token authenticated fine but the private app was never granted that object's scope.",
+      "fix": "Development → Legacy apps → your app → Scopes → Add new scope, tick the missing scope, then Update and Save. The existing token picks up the new scope with no re-copy needed."
+    },
+    {
+      "problem": "I cannot see Legacy apps or Private apps anywhere",
+      "cause": "You are not a Super Admin, or your account can no longer create legacy private apps. HubSpot is winding legacy private apps down in favour of account service keys.",
+      "fix": "Ask a Super Admin to create it, or use the replacement path: Development → Keys → Service keys → Create service key, add the same scopes, then Show and Copy. The resulting pat-na1 token works in the same Awwtomation field."
+    },
+    {
+      "problem": "429 Too Many Requests during a large sync",
+      "cause": "You hit the per-app burst limit of 100 to 190 requests per 10 seconds.",
+      "fix": "Let Awwtomation retry, narrow the request, or add the API add-on to raise the ceiling to 200 requests per 10 seconds."
+    }
+  ],
+  "apiBaseUrl": "https://api.hubapi.com",
+  "rateLimits": "Free and Starter allow 100 requests per 10 seconds per app and 250,000 per day. Professional gets 190 per 10 seconds and 625,000 per day. Enterprise gets 190 per 10 seconds and 1,000,000 per day.",
+  "sources": [
+    "https://developers.hubspot.com/docs/guides/apps/private-apps/overview",
+    "https://developers.hubspot.com/docs/apps/legacy-apps/private-apps/overview",
+    "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/account-service-keys",
+    "https://knowledge.hubspot.com/account/a-guide-to-hubspots-new-navigation"
+  ]
+}

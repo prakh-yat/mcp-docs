@@ -1,0 +1,114 @@
+---
+title: "Salesloft"
+description: "Connect Salesloft to find people and accounts, run cadences, handle tasks and calls, and review emails and conversations."
+slug: "salesloft"
+authKind: "credentials"
+category: "CRM & Sales"
+providerDocsUrl: "https://developers.salesloft.com/docs/platform/api-basics/api-key-authentication/"
+tagline: "Connect Salesloft to find people and accounts, run cadences, handle tasks and calls, and review emails and conversations."
+---
+You paste one value into Awwtomation: a Salesloft API key, made under Your Applications, API Keys in your Salesloft account.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.salesloft.com/v2"},{"label":"Rate limits","value":"600 cost per minute, per team rather than per integration. A request costs 1, rising to 3, 8, 10 and 30 for pages past 100, 150, 250 and 500. Responses carry x-ratelimit-endpoint-cost and x-ratelimit-remaining-minute. Bulk jobs run outside the limit once started."}]} />
+
+## What you need
+
+- A Salesloft account. Salesloft's guides say a user with the Admin role should make the key, so ask an Admin if you do not see API Keys
+- Knowing which areas your AI should reach, because you choose the key's scopes when you make it
+
+## Get your Salesloft credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to your Salesloft account
+
+Open [accounts.salesloft.com](https://accounts.salesloft.com) and sign in with the account the AI should work as. A key can read and do what its scopes allow, so an Admin's key suits a whole team.
+
+[Go to this page in Salesloft](https://accounts.salesloft.com)
+
+</Step>
+
+<Step>
+
+### Start a new API key
+
+Open **Your Applications**, then **API Keys**, then click **Create New**. The link above opens the new key page directly. Some accounts show the same page under Settings, Integrations, API.
+
+[Go to this page in Salesloft](https://accounts.salesloft.com/api_keys/new)
+
+<StepScreen console={{"name":"Salesloft","theme":"light","brand":"#3CCB66","sidebarDark":false,"nav":[{"label":"Your Applications","icon":"Puzzle"}],"topbar":{"search":false,"account":"Sam Lee","actions":[]}}} screen={{"url":"accounts.salesloft.com/api_keys","sidebarActive":"Your Applications","breadcrumb":"Your Applications / API Keys","bodyTitle":"API Keys","elements":[{"kind":"toolbar","buttons":[{"label":"Create New","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Name the key and tick its scopes
+
+Enter a name such as **Awwtomation**, then tick the scopes. For every tool to work, tick the groups **Buyers and companies**, **CRM**, **Sales activity**, **Team administration** and **Workflows**. For a key that can never change anything, tick only the scopes ending in **:read**. Save stays off until at least one scope is ticked. Privileged scopes, such as **email_contents:read** for email bodies, sit behind **Show**.
+
+[Go to this page in Salesloft](https://accounts.salesloft.com/api_keys/new)
+
+<StepScreen console={{"name":"Salesloft","theme":"light","brand":"#3CCB66","sidebarDark":false,"nav":[{"label":"Your Applications","icon":"Puzzle"}],"topbar":{"search":false,"account":"Sam Lee","actions":[]}}} screen={{"url":"accounts.salesloft.com/api_keys/new","sidebarActive":"Your Applications","breadcrumb":"Your Applications / API Keys","bodyTitle":"New API Key","elements":[{"kind":"panel","title":"Key details","fields":[{"label":"Name","value":"Awwtomation","mono":false}],"buttons":[]},{"kind":"table","head":["Scope group","Example scopes"],"rows":[["Buyers and companies","people:read, accounts:read"],["CRM","crm:read"],["Sales activity","cadences:read, calls:read, emails:read"],["Team administration","team:read"],["Workflows","workflow:read"]]},{"kind":"toolbar","buttons":[{"label":"Save","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key
+
+The next screen shows the key. Copy it now: it starts with **ak_** or **v2_ak_**, followed by a long string of letters and numbers. Treat it like a password.
+
+<StepScreen console={{"name":"Salesloft","theme":"light","brand":"#3CCB66","sidebarDark":false,"nav":[{"label":"Your Applications","icon":"Puzzle"}],"topbar":{"search":false,"account":"Sam Lee","actions":[]}}} screen={{"url":"accounts.salesloft.com/api_keys","sidebarActive":"Your Applications","breadcrumb":"Your Applications / API Keys","bodyTitle":"API Key","elements":[{"kind":"panel","title":"Awwtomation","fields":[{"label":"Key","value":"ak_••••••••••••••••••••••••••••••••a7c4","mono":true}],"buttons":[]},{"kind":"note","text":"Copy the whole value. Awwtomation needs only this key."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it by asking Salesloft who it belongs to, stores it encrypted and locks the connection to your team. New connections start read-only until an owner or admin allows write actions.
+
+</Step>
+
+</Steps>
+
+## Add Salesloft to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Salesloft through its own Salesloft app. When the form says **One click, no setup**, click **Connect Salesloft**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Salesloft** to open **Connect Salesloft**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="salesloft" />
+
+**Check and connect.** As you paste, the form checks the credential with Salesloft and shows the account it reached, and whether the key can make changes or is read-only. **Connect Salesloft** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Salesloft; the switch then shows **Grant write access at Salesloft**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Salesloft while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Salesloft connection Verified under your team's name. Asking the AI what you have to do in Salesloft today returns your overdue and due tasks, cadence steps and meetings.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Salesloft did not accept this API key.\"","cause":"The key was copied incompletely, has extra text around it, or was deleted from the API Keys list.","fix":"Check the key under **Your Applications**, **API Keys**. If you no longer have its value, click **Create New** and paste the new key."},{"problem":"\"That does not look like a Salesloft API key.\"","cause":"Something other than the key was pasted, such as a link or a password.","fix":"Paste only the key value, which starts with **ak_** or **v2_ak_**. Awwtomation never needs your Salesloft password."},{"problem":"API Keys is not in your account","cause":"Salesloft's guides say an Admin generates keys, and your role may not show the page.","fix":"Ask a Salesloft Admin to make the key, or to give you access."},{"problem":"A tool answers that Salesloft refused the request and names a scope","cause":"The key was made without that scope, or your Salesloft role does not allow the action.","fix":"Edit the key under **Your Applications**, **API Keys**, tick the scope and try again. If it is already ticked, ask an Admin about your role."},{"problem":"Emails come back without a body or subject","cause":"The key lacks the privileged **email_contents:read** scope.","fix":"Edit the key, click **Show** to see the privileged scopes, and tick **email_contents:read**."},{"problem":"\"Your Salesloft team has used its requests for this minute.\"","cause":"The limit of 600 a minute is shared by everything your team runs on the Salesloft API.","fix":"Wait a minute and try again. If it keeps happening, check which other tools your team has connected to the API."}]} />
+
+## Related links
+
+- [Salesloft API documentation](https://developers.salesloft.com/docs/platform/api-basics/api-key-authentication/)
+- [Salesloft credentials screen](https://accounts.salesloft.com/api_keys/new)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

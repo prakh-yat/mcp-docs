@@ -1,0 +1,131 @@
+---
+title: Roles and permissions
+seoTitle: Roles and permissions in Awwtomation
+description: Roles and permissions in Awwtomation explained. What Owners, Admins and Members can each do, how access to workspaces and connections is set, and invites.
+---
+
+Everyone in an Awwtomation organization has one of three roles: **Owner**, **Admin** or **Member**. The role decides what a person may do in the app. Separately, each person's access decides which workspaces and connections their AI client can reach, and whether it may write.
+
+| Role | In short |
+| --- | --- |
+| Owner | Runs the organization, including plan, billing and security. Reaches every workspace. |
+| Admin | Runs the team day to day: people, workspaces and connections they can reach. No billing. |
+| Member | Uses the workspaces and connections they are given. Asks an Owner or Admin to connect new tools. |
+
+There are no custom roles. These three, plus per-person access, are the whole model.
+
+## Team and people
+
+| Action | Owner | Admin | Member |
+| --- | :---: | :---: | :---: |
+| See the team list | Yes | Yes | Read only |
+| Invite someone as Member or Admin | Yes | Yes | No |
+| Revoke a pending invitation | Yes | Yes | No |
+| Remove someone from the team | Yes | Yes | No |
+| Change someone's role | Yes | Yes | No |
+| Make someone an Owner, or demote an Owner | Yes | No | No |
+| Set what a person can reach | Yes | Yes, within their own reach | No |
+
+An Admin can grow the team but cannot create an Owner or take that role away from one.
+
+## Workspaces
+
+| Action | Owner | Admin | Member |
+| --- | :---: | :---: | :---: |
+| Create a workspace | Yes | No | No |
+| Delete a workspace | Yes | No | No |
+| Rename a workspace | Yes | Yes | No |
+| Choose who is in a workspace | Yes | Yes | No |
+| Open a workspace | All of them | The ones they can reach | The ones they can reach |
+
+## Connections
+
+| Action | Owner | Admin | Member |
+| --- | :---: | :---: | :---: |
+| Connect a tool | Yes | Yes | By request |
+| Reconnect a tool | Yes | Yes | No |
+| Switch **Allow write actions** on or off | Yes | Yes | No |
+| Set **Member access** on a connection | Yes | Yes | No |
+| Delete a connection | Yes, with a code | Yes, with a code | No |
+| Approve a Member's request | Yes | Yes | No |
+| Use a connection through an AI client | Yes | Yes | Yes |
+
+A Member never connects a tool directly. They send a request that an Owner or Admin approves, and only for tools that use a pasted key. Tools that sign in with OAuth must be connected by an Owner or Admin. Deleting a connection also asks for a one-time code sent by email. See [approvals and one-time codes](/docs/concepts/approvals/).
+
+## Dashboards
+
+| Action | Owner | Admin | Member |
+| --- | :---: | :---: | :---: |
+| Create a dashboard | Yes | Yes | No |
+| See every dashboard, including private ones | Yes | No | No |
+| Share a dashboard they created | Yes | Yes | No |
+| Rename, share or delete any dashboard | Yes | No | No |
+| Open dashboards shared with them | Yes | Yes | Yes |
+
+An Admin's dashboard stays private until they share it. Each share is either **Can view** or **Can edit**. Deleting a dashboard asks for a one-time code.
+
+## Settings
+
+| Section | Owner | Admin | Member |
+| --- | :---: | :---: | :---: |
+| General: team name, members, invitations, workspaces | Yes | Yes | Read only |
+| General: data export and danger zone | Yes | No | No |
+| Plans & Billing | Yes | No | No |
+| Security | Yes | No | No |
+| Audit log | Yes | Yes, for their workspaces | No |
+
+Anything about money, account deletion, data export or network security belongs to Owners alone.
+
+## What each person can reach
+
+Each person's access has two parts, and an Owner or Admin sets both.
+
+- **Workspaces.** Which workspaces are switched on for them. On a paid plan you can limit someone to some workspaces. At least one stays on: to take away all access, remove the person from the team.
+- **Connections.** For each connection, **No access**, **Read** or **Read and write**. Read lets their AI client look things up. Read and write also lets it create, change and delete. You can also choose **Curated** or **Full catalog** for the tools they see.
+
+You can set this from three places, and they always agree: the person's access in **Settings → General**, the **Member access** button on a connection's **Configure** page, and a workspace's members panel.
+
+A few rules apply on top:
+
+- If nobody has decided yet, a person who is not an Owner gets **Read** on the curated tools.
+- A connector added to a workspace later reaches everyone in that workspace, as Read, until someone unchecks them.
+- Owners always keep every workspace and every connection. An Owner can still limit their own AI client to Read.
+- The connection's own **Allow write actions** switch is the ceiling for everyone, Owners included.
+
+[Access modes and tool catalogs](/docs/concepts/access-modes/) covers how these combine.
+
+## Invitations
+
+Owners and Admins invite people from **Settings → General**. The invite dialog walks through **Details**, **Workspaces**, **Connections** and **Review**, so the new person's access is set before they arrive. The role is Member or Admin. Promoting someone to Owner happens afterwards.
+
+Enter an email address to invite one person, or leave it blank to get a shareable link. Invitations expire after 14 days and work once.
+
+Someone who signs up with your company's email domain without an invitation sees a page saying their team is already on Awwtomation and that they need an invitation to join. They are not added silently.
+
+### Require a second admin
+
+An Owner can turn on **Require a second admin to approve new members** under **Settings → Security**. While it is on, every new invitation and every promotion waits until a second Owner or Admin approves it, never the person who asked. Pending approvals show in **Settings → General** with **Approve** and **Reject**.
+
+The setting needs at least two Owners or Admins. Turning it on pauses invitations already waiting and revokes shareable invite links that were not made for a named person.
+
+## Guardrails for everyone
+
+- Nobody can change their own role. Only an Owner can change their own access, and only between Read and Read and write.
+- Nobody can remove themselves from the organization.
+- The last Owner cannot be removed or demoted.
+- A workspace in another organization is never reachable, whatever your role.
+
+## How changes reach the AI client
+
+Nothing about access is baked into a client's token. On every request, Awwtomation reads the person's role and access as they stand right then. So:
+
+- Removing someone cuts off their AI clients on the next request.
+- Switching a connection to **No access** or **Read** applies on that person's next call.
+- Turning off **Allow write actions** hides write tools for everyone straight away.
+
+There is no waiting for a token to expire.
+
+<Cards>
+  <Card title="Approvals and one-time codes" href="/docs/concepts/approvals/" description="How Members request tools, and which actions need a code." />
+  <Card title="Access modes and tool catalogs" href="/docs/concepts/access-modes/" description="Exactly what a person gets on a connection." />
+</Cards>

@@ -1,0 +1,235 @@
+{
+  "slug": "ramp",
+  "credentialSummary": "You end up pasting the Client ID and Client Secret of an app you make in your Ramp account. Awwtomation works out on its own whether the app is on production or the sandbox, and which scopes it holds.",
+  "difficulty": "moderate",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A Ramp account with Admin access: only an admin can open Company, then Developer",
+    "To test without real money: a sandbox account at demo.ramp.com, which you request from Ramp. A production app does not work there, nor a sandbox app on production",
+    "Purchase orders, custom records, audit logs, item receipts and procurement requests need the Ramp Plus plan"
+  ],
+  "console": {
+    "name": "Ramp",
+    "entryUrl": "https://app.ramp.com/settings/ramp-developer",
+    "theme": "light",
+    "brand": "#000000",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search Ramp",
+      "account": "Acme Inc",
+      "actions": ["Help", "Notifications"]
+    },
+    "nav": [
+      {"label": "Insights", "icon": "ChartLine"},
+      {"label": "Expenses", "icon": "CreditCard"},
+      {"label": "Bill Pay", "icon": "ReceiptText"},
+      {"label": "Vendors", "icon": "Store"},
+      {"label": "Company", "icon": "Building2"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the Developer page",
+      "body": "Sign in to Ramp as an admin and go to **Company**, then **Developer**. For test data, do this at `demo.ramp.com` instead: sandbox and production need separate apps.",
+      "url": "https://app.ramp.com/settings/ramp-developer",
+      "screen": {
+        "url": "app.ramp.com/settings/ramp-developer",
+        "sidebarActive": "Company",
+        "breadcrumb": "Company / Developer",
+        "bodyTitle": "Developer",
+        "bodySubtitle": "Apps that connect to the Ramp Developer API.",
+        "elements": [
+          {"kind": "toolbar", "buttons": [{"label": "Create New App", "primary": true, "mark": true}]},
+          {"kind": "empty", "text": "No apps yet."}
+        ]
+      }
+    },
+    {
+      "title": "Create an app",
+      "body": "Click **Create New App**, name it `Awwtomation` and accept Ramp's terms. The app's page opens.",
+      "url": "https://app.ramp.com/settings/ramp-developer",
+      "screen": {
+        "url": "app.ramp.com/settings/ramp-developer",
+        "sidebarActive": "Company",
+        "breadcrumb": "Company / Developer / Create New App",
+        "bodyTitle": "Developer",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create New App",
+            "fields": [
+              {"label": "App name", "value": "Awwtomation", "placeholder": "My app"}
+            ],
+            "buttons": [
+              {"label": "Create", "primary": true, "mark": true},
+              {"label": "Cancel", "primary": false}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Add the Client Credentials grant",
+      "body": "Under **Grant types**, click **Add new grant type** and choose **Client Credentials**. Without it, Ramp will not give the app a token.",
+      "url": "https://app.ramp.com/settings/ramp-developer",
+      "screen": {
+        "url": "app.ramp.com/settings/ramp-developer",
+        "sidebarActive": "Company",
+        "breadcrumb": "Company / Developer / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Grant types",
+            "checks": [
+              {"label": "Client Credentials", "checked": true, "hint": "Server-to-server, no sign-in screen"}
+            ],
+            "buttons": [{"label": "Add new grant type", "primary": false, "mark": true}]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Tick the scopes the AI should reach",
+      "body": "Under **Scopes**, click **Configure allowed scopes** and tick what you want, then save. For reporting only, tick just the ones ending in `:read`. Add `business:read` so Awwtomation can show your company's name.",
+      "url": "https://app.ramp.com/settings/ramp-developer",
+      "screen": {
+        "url": "app.ramp.com/settings/ramp-developer",
+        "sidebarActive": "Company",
+        "breadcrumb": "Company / Developer / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Configure allowed scopes",
+            "checks": [
+              {"label": "business:read", "checked": true},
+              {"label": "transactions:read", "checked": true},
+              {"label": "bills:read", "checked": true},
+              {"label": "vendors:read", "checked": true},
+              {"label": "users:read", "checked": true},
+              {"label": "cards:read", "checked": true},
+              {"label": "payments:write", "checked": false, "hint": "Lets the AI pay vendors"}
+            ],
+            "buttons": [{"label": "Save", "primary": true, "mark": true}]
+          },
+          {"kind": "banner", "tone": "info", "text": "A scope you tick later works on the next call. There is no need to reconnect."}
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and Client Secret",
+      "body": "On the same page, copy the **Client ID** and the **Client Secret**. Both must come from the same app.",
+      "url": "https://app.ramp.com/settings/ramp-developer",
+      "screen": {
+        "url": "app.ramp.com/settings/ramp-developer",
+        "sidebarActive": "Company",
+        "breadcrumb": "Company / Developer / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Credentials",
+            "rows": [
+              ["Client ID", "ramp****b1c9"],
+              ["Client Secret", "ramp****7e2a"]
+            ]
+          },
+          {"kind": "note", "text": "The secret is only used on Awwtomation's servers, to get Ramp access tokens. It is stored encrypted."}
+        ]
+      }
+    },
+    {
+      "title": "Connect in Awwtomation",
+      "body": "Paste the Client ID and the Client Secret into Awwtomation's Ramp form and click **Connect Ramp**. Awwtomation checks them with Ramp, finds out whether the app is on production or the sandbox and which scopes it holds, and shows your company's name.",
+      "url": "https://docs.ramp.com/developer-api/v1/getting-started"
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "business:read",
+      "why": "Shows your company's name on the connection, and reads balances and limits. Everything else still works without it."
+    },
+    {
+      "scope": "transactions:read",
+      "why": "Card transactions: the spend summary and finding what is missing a receipt or memo."
+    },
+    {
+      "scope": "bills:read and bills:write",
+      "why": "Reading bills, and creating, changing, holding or archiving them. Writing can lead to a real payment once a bill is approved."
+    },
+    {
+      "scope": "payments:read and payments:write",
+      "why": "Reading vendor payments, and creating, changing, cancelling or retrying them. Writing moves real money on a production app."
+    },
+    {
+      "scope": "vendors:read and vendors:write",
+      "why": "Reading vendors and their contacts, and creating or changing them, including their bank details."
+    },
+    {
+      "scope": "cards:read and cards:write, funds:read and funds:write",
+      "why": "Listing cards and funds, and issuing, suspending or ending them. Writing lets people spend real money."
+    },
+    {
+      "scope": "users:read and users:write",
+      "why": "Listing people and roles, and inviting, changing or deactivating them."
+    },
+    {
+      "scope": "cards:read_vault and embedded_cards:write",
+      "why": "Awwtomation never asks for these two, even if your app holds them, so full card numbers and security codes cannot be read through it."
+    }
+  ],
+  "verify": "Awwtomation shows the Ramp connector as Connected with your company's name (marked sandbox for a sandbox app), says whether it is on production or the sandbox, and says how many of the permissions it can use the app holds.",
+  "troubleshooting": [
+    {
+      "problem": "Ramp did not accept this Client ID and Client Secret",
+      "cause": "The two values come from different apps, one was copied with a space or cut short, or the app was deleted.",
+      "fix": "Open the app under Company, then Developer, copy both values from that one page again, and paste only the values."
+    },
+    {
+      "problem": "Ramp knows this app, but it cannot get a token on its own yet",
+      "cause": "The app does not have the Client Credentials grant.",
+      "fix": "On the app's page, click Add new grant type under Grant types and choose Client Credentials. Then connect again."
+    },
+    {
+      "problem": "This Ramp app has no scopes Awwtomation can use",
+      "cause": "No scope is ticked on the app, or only ones Awwtomation does not use.",
+      "fix": "Click Configure allowed scopes on the app, tick what the AI should reach, save, and connect again."
+    },
+    {
+      "problem": "A tool says it needs a scope this app does not hold",
+      "cause": "That scope is not ticked on the app.",
+      "fix": "Click Configure allowed scopes, tick the scope the message names and save. Ask again: there is no need to reconnect."
+    },
+    {
+      "problem": "A tool is refused with no scope named",
+      "cause": "The feature is on the Ramp Plus plan, or the person who created the app has lost the role it needs.",
+      "fix": "Check your Ramp plan, or ask an admin to recreate the app."
+    },
+    {
+      "problem": "Nothing with that id was found",
+      "cause": "Production and the sandbox are separate: an id from one is not found on the other.",
+      "fix": "Check which one the connection is on (the connector card says sandbox for a sandbox app), and connect the other app if needed."
+    },
+    {
+      "problem": "Too many requests",
+      "cause": "Ramp limits requests by address and can hold them back for a full minute after going over.",
+      "fix": "Wait a minute and try again. For totals, ask for a spend summary or bills overview, which read many pages for you."
+    }
+  ],
+  "apiBaseUrl": "https://api.ramp.com",
+  "rateLimits": "Ramp allows 200 requests per 10 seconds per source address and 100 token requests per 10 seconds, and going over can block requests for 60 seconds. Access tokens last 10 days and Awwtomation reuses them.",
+  "sources": [
+    "https://docs.ramp.com/developer-api/v1/getting-started",
+    "https://docs.ramp.com/developer-api/v1/authorization",
+    "https://docs.ramp.com/developer-api/v1/pagination",
+    "https://docs.ramp.com/developer-api/v1/error-handling",
+    "https://docs.ramp.com/developer-api/v1/rate-limiting",
+    "https://docs.ramp.com/developer-api/v1/sandbox",
+    "https://docs.ramp.com/developer-api/v1/monetary-values",
+    "https://docs.ramp.com/developer-api/v1/webhooks",
+    "https://docs.ramp.com/developer-api/v1/ramp-mcp",
+    "https://docs.ramp.com/openapi/developer-api.json"
+  ]
+}

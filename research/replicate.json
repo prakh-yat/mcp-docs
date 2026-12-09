@@ -1,0 +1,144 @@
+{
+  "slug": "replicate",
+  "credentialSummary": "You paste one value into Awwtomation: a Replicate API token, which starts with r8_.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Replicate account. You sign in to Replicate with a GitHub account",
+    "Prepaid credit on the account, if your AI will run models. Replicate takes payment up front under Account, then Billing. Searching models and reading past runs need no credit"
+  ],
+  "console": {
+    "name": "Replicate",
+    "entryUrl": "https://replicate.com/account/api-tokens",
+    "theme": "light",
+    "brand": "#000000",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "acme",
+      "actions": []
+    },
+    "nav": [
+      { "label": "Profile", "icon": "User" },
+      { "label": "API tokens", "icon": "Key" },
+      { "label": "Billing", "icon": "CreditCard" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open your API tokens in Replicate",
+      "body": "Sign in to Replicate and open **replicate.com/account/api-tokens**. To connect an organization, use a token that belongs to that organization. A token reaches everything on its account and has no permission options, so choose the right account now. You can connect another later with its own token.",
+      "url": "https://replicate.com/account/api-tokens",
+      "screen": null
+    },
+    {
+      "title": "Create a token for Awwtomation and copy it",
+      "body": "Replicate makes a default token when you sign up, and you could use that one. A separate token is better: give it a name like **Awwtomation** and create it, then copy it. You can later turn this one off without touching your other apps.",
+      "url": "https://replicate.com/account/api-tokens",
+      "screen": {
+        "url": "replicate.com/account/api-tokens",
+        "sidebarActive": "API tokens",
+        "breadcrumb": "Account / API tokens",
+        "bodyTitle": "API tokens",
+        "bodySubtitle": "Tokens authenticate your requests to Replicate's API.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Create a token",
+            "fields": [
+              { "label": "Token name", "value": "Awwtomation", "placeholder": null, "mono": false }
+            ],
+            "buttons": [
+              { "label": "Create token", "primary": true, "mark": false }
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Awwtomation",
+            "fields": [
+              { "label": "Token", "value": "r8_*************************************", "placeholder": null, "mono": true }
+            ],
+            "buttons": [
+              { "label": "Copy", "primary": true, "mark": true }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "This view is a simplified sketch: the labels on your page may differ slightly. Tokens are 40 characters long and start with r8_."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation",
+      "body": "In Awwtomation, paste the token into **API token** and connect. Awwtomation checks it by reading your account name from Replicate. New connections start read-only, so your AI can search models and read past runs but cannot start a run or spend credit until an owner or admin allows write actions.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Replicate API token",
+      "why": "Replicate tokens have no scopes. A token reaches everything on one user or organization: models, runs, trainings, deployments, files and the credit balance they spend."
+    },
+    {
+      "scope": "Read-only connection in Awwtomation",
+      "why": "The limit lives in Awwtomation. On read-only your AI can search models, read their inputs and check past runs. Runs, trainings, uploads, changes, deletes and the webhook signing secret stay blocked, so no credit is spent."
+    }
+  ],
+  "verify": "Awwtomation marks the Replicate connection Verified and labels it with your account name and username. Asking the AI to find a model for a task, then to show that model's inputs, returns real results at no cost.",
+  "troubleshooting": [
+    {
+      "problem": "\"Replicate did not accept this API token...\"",
+      "cause": "The token was copied incompletely or has been turned off.",
+      "fix": "Open replicate.com/account/api-tokens and copy a token that is still active. It starts with r8_ and is 40 characters long."
+    },
+    {
+      "problem": "\"That is a webhook signing secret...\"",
+      "cause": "A value starting with whsec_ was pasted. It proves webhooks came from Replicate and cannot call the API.",
+      "fix": "Paste an API token from replicate.com/account/api-tokens instead."
+    },
+    {
+      "problem": "The AI says it cannot run a model",
+      "cause": "The connection is read-only, which is how every new connection starts. Running a model spends credit, so it counts as a write.",
+      "fix": "Have an owner or admin allow write actions on the connection in Awwtomation."
+    },
+    {
+      "problem": "Runs are refused because of credit, or stop starting",
+      "cause": "The account's prepaid credit is used up. At zero, Replicate starts no new work and shuts down what it is running for you.",
+      "fix": "Add credit under Account, then Billing, in Replicate. Auto reload keeps it from running out."
+    },
+    {
+      "problem": "\"Nothing was started and nothing was spent...\"",
+      "cause": "An input does not match the model: an unknown name, a value outside its limits, or a file given as a path on a computer.",
+      "fix": "The message names each problem. The AI can read the model's inputs and try again. For a file with no public link, it can upload the file first."
+    },
+    {
+      "problem": "An output link no longer opens",
+      "cause": "Replicate removes the inputs, outputs, files and logs of an API run about an hour after it runs.",
+      "fix": "Save what you want to keep as soon as the run ends. Past that, run the model again."
+    },
+    {
+      "problem": "A run says it is still going when the AI stops waiting",
+      "cause": "Long models outlast one wait. The run carries on at Replicate, and it stops by itself after 30 minutes.",
+      "fix": "Ask the AI to keep waiting for the same run. It has the id. Starting again would pay twice."
+    },
+    {
+      "problem": "Tools fail with 429",
+      "cause": "Replicate allows 600 run creations and 3000 other requests per minute. Limits are stronger when credit runs low, and only 6 requests per minute with granted credit and no payment method.",
+      "fix": "The answer says when the limit resets. Adding a payment method or more credit lifts the lower limits."
+    }
+  ],
+  "apiBaseUrl": "https://api.replicate.com/v1",
+  "rateLimits": "Replicate allows 600 run creations per minute and 3000 requests per minute on everything else, with short bursts above that. Limits get stronger when credit runs low, and accounts with granted credit and no payment method get 1 request per second, up to 6 per minute. Over the limit it answers 429 and says when the limit resets.",
+  "sources": [
+    "https://replicate.com/docs/topics/security/api-tokens",
+    "https://replicate.com/docs/topics/predictions/rate-limits",
+    "https://replicate.com/docs/topics/predictions/data-retention",
+    "https://replicate.com/docs/topics/predictions/lifecycle",
+    "https://replicate.com/docs/topics/billing",
+    "https://replicate.com/docs/topics/billing/prepaid-credit",
+    "https://replicate.com/docs/reference/http",
+    "https://api.replicate.com/openapi.json"
+  ]
+}

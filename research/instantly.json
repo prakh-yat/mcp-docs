@@ -1,0 +1,275 @@
+{
+  "slug": "instantly",
+  "credentialSummary": "You paste one value into Awwtomation: an Instantly API v2 key with the all:all scope, shown once when you create it. An agency's admin-workspace key also reaches every client sub-workspace in its workspace group.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "An Instantly workspace on a paid plan. Instantly's help center says API access is available on all Outbound plans, and a workspace without an active paid plan answers API calls with HTTP 402.",
+    "Access to the workspace's Settings, Integrations page, where API keys are created",
+    "An API v2 key. Instantly deprecated API v1 on January 19, 2026, and v1 keys do not work with v2.",
+    "For agencies: the admin workspace of your Instantly workspace group, if one key should reach every client. Only sub-workspaces that accepted the group invitation are listed."
+  ],
+  "console": {
+    "name": "Instantly",
+    "entryUrl": "https://app.instantly.ai/app/settings/integrations",
+    "theme": "light",
+    "brand": "#0282FF",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Outbound",
+      "actions": [
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Email Accounts",
+        "icon": "Mail"
+      },
+      {
+        "label": "Campaigns",
+        "icon": "Send"
+      },
+      {
+        "label": "Unibox",
+        "icon": "Inbox"
+      },
+      {
+        "label": "Analytics",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "CRM",
+        "icon": "Contact"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open API Keys in your Instantly settings",
+      "body": "Sign in at app.instantly.ai and open **Settings**, then **Integrations**. In the left sidebar of the Integrations page, click **API Keys**. If you run a workspace group, do this while you are in the admin workspace.",
+      "url": "https://app.instantly.ai/app/settings/integrations",
+      "screen": {
+        "url": "app.instantly.ai/app/settings/integrations",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Integrations / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Keys for the Instantly API v2. Each key carries the scopes you chose when you created it.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create API Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Scopes",
+              "Created"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "CRM sync",
+                  "sub": "Created by Dana Reyes"
+                },
+                {
+                  "pill": "leads:all",
+                  "tone": "neutral"
+                },
+                "Aug 12, 2026"
+              ],
+              [
+                {
+                  "t": "Reporting export",
+                  "sub": "Created by Sam Okoye"
+                },
+                {
+                  "pill": "all:read",
+                  "tone": "neutral"
+                },
+                "Sep 3, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Existing keys are listed by name. Instantly never shows a key's value again after creation."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a key with the all:all scope",
+      "body": "Click **Create API Key**. Enter a name such as `Awwtomation` (the name is only for display), select the `all:all` scope, and click **Create**. A narrower key also connects as long as it includes `workspaces:read`, but tools outside its scopes return 403.",
+      "url": "https://app.instantly.ai/app/settings/integrations",
+      "screen": {
+        "url": "app.instantly.ai/app/settings/integrations",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Integrations / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Keys for the Instantly API v2. Each key carries the scopes you chose when you created it.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create API Key",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "mono": false
+              },
+              {
+                "label": "Scopes",
+                "value": "all:all",
+                "mono": true,
+                "hint": "Full access, so every Awwtomation Instantly tool works"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "To change a key's scopes later, create a new key with the scopes you want and reconnect Awwtomation with it."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key while it is on screen",
+      "body": "Copy the key as soon as Instantly displays it. Instantly shows it only once and cannot recover it, so if you close the dialog first, delete that key and create another.",
+      "url": "https://app.instantly.ai/app/settings/integrations",
+      "screen": {
+        "url": "app.instantly.ai/app/settings/integrations",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Integrations / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Keys for the Instantly API v2. Each key carries the scopes you chose when you created it.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Awwtomation",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "****************************Qk9w",
+                "mono": true,
+                "hint": "Shown once. Store it somewhere safe."
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "icon": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Copy the whole key. Awwtomation also accepts it with a Bearer prefix or surrounding quotes and strips them."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation and pick the workspace",
+      "body": "In Awwtomation, paste the key into **Instantly API key** and click **Connect Instantly**. Awwtomation lists the key's own workspace plus every accepted sub-workspace in your workspace group. Tick the workspaces to connect, choose the Awwtomation workspace each one goes into, and click the **Connect** button under the list.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "all:all",
+      "why": "Recommended. Every Awwtomation Instantly tool works, from campaign launches and Unibox replies to warmup, webhooks and the sub-workspace picker."
+    },
+    {
+      "scope": "all:read",
+      "why": "Read-only access to everything. Listing campaigns, leads, analytics and the Unibox works, but create, update, reply and delete tools return 403."
+    },
+    {
+      "scope": "workspaces:read",
+      "why": "The minimum Awwtomation needs to connect: it reads the current workspace to verify the key and label the connection. Without it the connect step fails with a missing-scope message."
+    },
+    {
+      "scope": "workspace_group_members:read",
+      "why": "Lets the picker list your agency's sub-workspaces. Without it the picker shows only the key's own workspace."
+    },
+    {
+      "scope": "campaigns:all, leads:all, emails:all, accounts:all",
+      "why": "Resource scopes for a deliberately narrower key. Each tool's description names the scope it needs, for example emails:create to reply from the Unibox or campaigns:update to activate a campaign."
+    }
+  ],
+  "verify": "Awwtomation marks the connection Verified and labels it `Instantly · <workspace name>`. Asking the AI to list your campaigns returns your real campaign names, and the workspace tool reports the workspace's id, name and plan.",
+  "troubleshooting": [
+    {
+      "problem": "Instantly rejected this API key",
+      "cause": "Instantly answered 401: the key was cut short when copying, it was deleted in Instantly, or it is an old API v1 key.",
+      "fix": "Create a new key under Settings, Integrations, API Keys and paste it in full. API v1 keys never work with v2."
+    },
+    {
+      "problem": "This Instantly workspace has no active paid plan",
+      "cause": "Instantly answers API calls with HTTP 402 when the workspace has no active paid plan.",
+      "fix": "Upgrade the workspace to a paid plan in Instantly, then connect again."
+    },
+    {
+      "problem": "This API key isn't allowed to read your workspace",
+      "cause": "The key was created without workspaces:read (or a broader scope that includes it), so Awwtomation's verify call got 403.",
+      "fix": "Create a replacement key with the all:all scope, or one that at least includes workspaces:read, and reconnect."
+    },
+    {
+      "problem": "Some tools work but others return 403",
+      "cause": "The key's scopes do not cover those tools. For example a key without emails:create cannot send Unibox replies.",
+      "fix": "Check the scope named in the failing tool's description, then create a key with all:all and reconnect."
+    },
+    {
+      "problem": "The picker shows only one workspace",
+      "cause": "The key belongs to a sub-workspace rather than the admin workspace, it lacks workspace_group_members:read, or the client workspaces have not accepted the group invitation.",
+      "fix": "Create the key inside the admin workspace with all:all, make sure each client accepted the invitation, and reconnect."
+    },
+    {
+      "problem": "This API key can no longer act on the selected sub-workspace",
+      "cause": "The sub-workspace left or was removed from your workspace group, so Instantly refuses the x-as-workspace switch Awwtomation sends.",
+      "fix": "Re-add the sub-workspace to the group in Instantly, then reconnect Instantly in Awwtomation and pick it again."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "The workspace crossed Instantly's limit of 100 requests a second or 6,000 a minute, which every key in the workspace shares. Listing Unibox emails is throttled further, to 20 requests a minute.",
+      "fix": "Wait a minute and retry. Ask the AI to filter Unibox reads (unread, received, one campaign) instead of paging through everything."
+    }
+  ],
+  "apiBaseUrl": "https://api.instantly.ai/api/v2",
+  "rateLimits": "100 requests per second and 6,000 per minute per workspace, shared by every API key in that workspace (v1 and v2 together). Listing Unibox emails is limited to 20 requests a minute. Over a limit, calls fail with 429.",
+  "sources": [
+    "https://developer.instantly.ai/getting-started/getting-started",
+    "https://developer.instantly.ai/quickstart.md",
+    "https://developer.instantly.ai/getting-started/rate-limit",
+    "https://help.instantly.ai/articles/10432807-api-v2",
+    "https://feedback.instantly.ai/changelog/instantly-api-v2-is-officially-here",
+    "https://instantly.ai/pricing"
+  ]
+}

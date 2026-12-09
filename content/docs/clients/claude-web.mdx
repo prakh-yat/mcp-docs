@@ -1,0 +1,113 @@
+---
+title: Claude on the web
+seoTitle: Connect Claude.ai to Awwtomation MCP
+description: Connect Claude on the web to Awwtomation in one click or by hand. Add a custom connector with the MCP URL, sign in with OAuth and choose what Claude can reach.
+---
+
+On claude.ai, Awwtomation is added as a custom connector. The quickest route is the **Add to Claude** link, which opens the dialog with everything filled in. After that you sign in on Awwtomation and choose which connectors Claude may use.
+
+<FactRow
+  items={[
+    { label: "Name", value: "Awwtomation" },
+    { label: "URL", value: "https://app.awwtomation.com/mcp" },
+    { label: "Sign-in", value: "OAuth, nothing to paste" },
+    { label: "Works on", value: "claude.ai and Claude Desktop" }
+  ]}
+/>
+
+## Who can add the connector
+
+<Tabs items={["Free and individual plans", "Team or Enterprise"]}>
+<Tab value="Free and individual plans">
+
+You add Awwtomation yourself. The Free plan allows one custom connector, so remove any other custom connector before you start.
+
+</Tab>
+<Tab value="Team or Enterprise">
+
+Only an owner can add a custom connector. The owner does it once from **Organization settings → Connectors → Add**, picks the custom option, and chooses **Web** if Claude asks. Everyone else then connects it from **Customize → Connectors**, which runs their own sign-in.
+
+</Tab>
+</Tabs>
+
+## Add Awwtomation in one click
+
+[Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Awwtomation&connectorUrl=https%3A%2F%2Fapp.awwtomation.com%2Fmcp)
+
+The link opens Claude with the **Add custom connector** dialog already filled in. Press **Add**, then approve on Awwtomation as described in step 3 below.
+
+## Connect Claude to Awwtomation by hand
+
+<Steps>
+<Step>
+
+### Open connector settings
+
+On claude.ai, go to **Customize → Connectors**, click **+ Add**, then choose **Add custom connector**.
+
+</Step>
+<Step>
+
+### Paste the gateway URL
+
+Use `Awwtomation` as the name and this URL, then click **Continue**:
+
+```text
+https://app.awwtomation.com/mcp
+```
+
+Keep the sign-in options Claude marks **Detected** and click **Add**. Claude registers itself with Awwtomation automatically, so you never handle a token.
+
+</Step>
+<Step>
+
+### Approve on Awwtomation
+
+Click **Connect** if the connector shows it. Claude sends you to Awwtomation's consent screen, which groups your workspaces by team. Sign in if asked, tick the connectors Claude should reach, and press **Authorize**.
+
+</Step>
+<Step>
+
+### Try it
+
+Open a new chat and check that Awwtomation shows as connected. Ask Claude to call `list_connections` to see exactly what it can reach.
+
+</Step>
+</Steps>
+
+<Callout type="success">
+  Leave a team fully ticked on the consent screen and any connector added to that team later reaches Claude too, with no need to reconnect.
+</Callout>
+
+## Troubleshooting
+
+<Troubleshooting
+  items={[
+    {
+      problem: "There is no Add custom connector option",
+      cause: "Team and Enterprise reserve custom connectors for owners, and Free allows only one.",
+      fix: "Ask an owner to add Awwtomation from Organization settings, Connectors, then enable it from Customize, Connectors. On Free, remove the other custom connector."
+    },
+    {
+      problem: "Claude does not use Awwtomation in a chat",
+      cause: "Connectors can be off for an individual conversation.",
+      fix: "Press + in the chat, open Connectors (or Plugins) and switch Awwtomation on."
+    },
+    {
+      problem: "The wrong workspace or account shows up",
+      cause: "The consent screen decides which workspaces this client sees, and it uses whoever is signed in to Awwtomation in that browser.",
+      fix: "Remove Awwtomation from Claude, add it again and tick the right workspace. If the consent screen shows someone else's account, sign out of Awwtomation in that browser first."
+    },
+    {
+      problem: "A connector says it needs reconnecting",
+      cause: "The tool's own sign-in has expired or been revoked. Claude is fine.",
+      fix: "Open the connector in Awwtomation and reconnect it. Claude picks it up again on its next request."
+    }
+  ]}
+/>
+
+## Related
+
+- [Claude Desktop](/docs/clients/claude-desktop/) uses the same Customize → Connectors page.
+- [Access modes](/docs/concepts/access-modes/) explains why some write tools may be missing.
+- [Anthropic's guide to custom connectors](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)

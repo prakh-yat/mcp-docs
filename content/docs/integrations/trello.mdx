@@ -1,0 +1,115 @@
+---
+title: "Trello"
+description: "Connect Trello to create and move cards across boards and lists, and manage comments, members, labels, and checklists. MCP setup for Claude and ChatGPT."
+slug: "trello"
+authKind: "credentials"
+category: "Productivity & Docs"
+providerDocsUrl: "https://developer.atlassian.com/cloud/trello/guides/rest-api/api-introduction/"
+tagline: "Connect Trello to create and move cards across boards and lists, and manage comments, members, labels, and checklists."
+---
+You paste two values into Awwtomation: the API Key generated on a Trello Power-Up you own, and a user Token you grant that Power-Up against your own Trello account.
+
+<FactRow items={[{"label":"Setup time","value":"6 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.trello.com/1"},{"label":"Rate limits","value":"300 requests per 10 seconds per API key and 100 requests per 10 seconds per token. The /1/members/ endpoints are additionally capped at 100 requests per 900 seconds."}]} />
+
+## What you need
+
+- Trello account on any plan, including Free
+- Membership of a Trello Workspace that can own the Power-Up. Trello issues API keys per Power-Up, so there is no standalone API key page.
+- A Trello login that is a member of the boards you want Awwtomation to reach
+
+## Get your Trello credentials
+
+<Steps>
+
+<Step>
+
+### Open the Power-Ups admin portal
+
+Sign in to Trello, then open **https://trello.com/power-ups/admin**.
+
+[Go to this page in Trello](https://trello.com/power-ups/admin)
+
+<StepScreen console={{"name":"Trello Power-Ups Admin","theme":"light","brand":"#1868DB","sidebarDark":false,"nav":[{"label":"Basic Information","icon":"FileText","section":"Awwtomation"},{"label":"Capabilities","icon":"Puzzle","section":"Awwtomation"},{"label":"API Key","icon":"Key","section":"Awwtomation"},{"label":"Collaborators","icon":"Users","section":"Awwtomation"},{"label":"Listings","icon":"Store","section":"Awwtomation"},{"label":"Privacy and Compliance","icon":"Shield","section":"Awwtomation"},{"label":"Distribution","icon":"Globe","section":"Awwtomation"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme HQ","actions":["Help","Notifications"]}}} screen={{"url":"trello.com/power-ups/admin","sidebarActive":null,"breadcrumb":null,"bodyTitle":"Power-Ups","bodySubtitle":"Power-Ups and integrations you administer.","elements":[{"kind":"banner","tone":"info","text":"Every Trello API key belongs to a Power-Up. Create one to get a key."},{"kind":"toolbar","buttons":[{"label":"New","primary":true,"mark":true}]},{"kind":"table","head":["Name","Workspace","Status","Created"],"rows":[[{"t":"Awwtomation","sub":"Private integration"},"Acme HQ",{"pill":"Draft","tone":"neutral"},"Mar 4, 2026"]]},{"kind":"note","text":"trello.com/apps/admin opens the same portal."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a Power-Up to own the key
+
+Click **New** in the top right and fill in **Name**, **Workspace**, **Email**, **Support Email** and **Author**. Click **Create**.
+
+[Go to this page in Trello](https://trello.com/power-ups/admin)
+
+<StepScreen console={{"name":"Trello Power-Ups Admin","theme":"light","brand":"#1868DB","sidebarDark":false,"nav":[{"label":"Basic Information","icon":"FileText","section":"Awwtomation"},{"label":"Capabilities","icon":"Puzzle","section":"Awwtomation"},{"label":"API Key","icon":"Key","section":"Awwtomation"},{"label":"Collaborators","icon":"Users","section":"Awwtomation"},{"label":"Listings","icon":"Store","section":"Awwtomation"},{"label":"Privacy and Compliance","icon":"Shield","section":"Awwtomation"},{"label":"Distribution","icon":"Globe","section":"Awwtomation"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme HQ","actions":["Help","Notifications"]}}} screen={{"url":"trello.com/power-ups/admin","sidebarActive":null,"breadcrumb":"Power-Ups / New","bodyTitle":"Power-Ups","bodySubtitle":"Power-Ups and integrations you administer.","elements":[{"kind":"modal","title":"Create a new Power-Up or Integration","fields":[{"label":"Name","value":"Awwtomation","mono":false},{"label":"Workspace","value":"Acme HQ","mono":false},{"label":"iframe connector URL","value":"","placeholder":"https://example.com/connector","mono":true},{"label":"Email","value":"ops@example.com","mono":false},{"label":"Support Email","value":"ops@example.com","mono":false},{"label":"Author","value":"Acme Ops","mono":false}],"buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"The Workspace you pick becomes the owner of the key."}]}} />
+
+</Step>
+
+<Step>
+
+### Generate the API Key
+
+Open the new Power-Up and click **API Key** in the left menu. Click **Generate a new API Key** and copy the value labelled **Key**.
+
+[Go to this page in Trello](https://trello.com/power-ups/admin)
+
+<StepScreen console={{"name":"Trello Power-Ups Admin","theme":"light","brand":"#1868DB","sidebarDark":false,"nav":[{"label":"Basic Information","icon":"FileText","section":"Awwtomation"},{"label":"Capabilities","icon":"Puzzle","section":"Awwtomation"},{"label":"API Key","icon":"Key","section":"Awwtomation"},{"label":"Collaborators","icon":"Users","section":"Awwtomation"},{"label":"Listings","icon":"Store","section":"Awwtomation"},{"label":"Privacy and Compliance","icon":"Shield","section":"Awwtomation"},{"label":"Distribution","icon":"Globe","section":"Awwtomation"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme HQ","actions":["Help","Notifications"]}}} screen={{"url":"trello.com/power-ups/admin","sidebarActive":"API Key","breadcrumb":"Power-Ups / Awwtomation / API Key","bodyTitle":"API Key","bodySubtitle":"Keys let your integration talk to the Trello REST API.","elements":[{"kind":"banner","tone":"warn","text":"The API key is public. The token you generate from it is not."},{"kind":"kv","title":"Trello auth","rows":[["Key","a1b2****9f3c"],["Secret","sh_****hidden"],["Created","Mar 4, 2026"]]},{"kind":"toolbar","buttons":[{"label":"Generate a new API Key","primary":true,"mark":true},{"label":"Delete","primary":false}]},{"kind":"note","text":"Awwtomation does not use the secret."}]}} />
+
+</Step>
+
+<Step>
+
+### Authorize yourself and copy the Token
+
+On the same page, click the hyperlinked **Token** to the right of your key. Click **Allow**, then copy the token from the page that follows.
+
+Open `https://trello.com/1/authorize?expiration=never&scope=read,write,account&response_type=token&key=YOUR_KEY` (replace YOUR_KEY with your Trello key).
+
+<StepScreen console={{"name":"Trello Power-Ups Admin","theme":"light","brand":"#1868DB","sidebarDark":false,"nav":[{"label":"Basic Information","icon":"FileText","section":"Awwtomation"},{"label":"Capabilities","icon":"Puzzle","section":"Awwtomation"},{"label":"API Key","icon":"Key","section":"Awwtomation"},{"label":"Collaborators","icon":"Users","section":"Awwtomation"},{"label":"Listings","icon":"Store","section":"Awwtomation"},{"label":"Privacy and Compliance","icon":"Shield","section":"Awwtomation"},{"label":"Distribution","icon":"Globe","section":"Awwtomation"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme HQ","actions":["Help","Notifications"]}}} screen={{"url":"trello.com/1/authorize","sidebarActive":null,"breadcrumb":null,"bodyTitle":"Awwtomation would like to use your account","bodySubtitle":"This application will be able to act on your behalf.","elements":[{"kind":"panel","title":"Requested permissions","fields":[],"checks":[{"label":"Read your boards, lists and cards","checked":true,"hint":"read"},{"label":"Create and update boards, lists and cards","checked":true,"hint":"write"},{"label":"Read your member email and mark notifications read","checked":true,"hint":"account"},{"label":"Expiration: never","checked":true,"hint":"expiration"}],"buttons":[{"label":"Allow","primary":true,"mark":true},{"label":"Deny","primary":false}]},{"kind":"note","text":"The token is shown once on the next page. Copy it there."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both values into Awwtomation
+
+Put the key in **API Key** and the token in **Token**, then click connect.
+
+</Step>
+
+</Steps>
+
+## Add Trello to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Trello** to open **Connect Trello**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="trello" />
+
+**Check and connect.** As you paste, the form checks the credential with Trello and shows the account it reached, and whether the key can make changes or is read-only. **Connect Trello** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Trello while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Trello connection as Connected and names the Trello member the token belongs to. Asking for your boards returns the boards in the Workspace you authorized.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The left menu shows Authorization instead of API Key","cause":"Some accounts are on the newer admin layout.","fix":"Open Authorization, then Trello auth. The same key and Token link live there."},{"problem":"The New Power-Up form refuses to save","cause":"iframe connector URL is listed as required for real Power-Ups.","fix":"Put any https URL you control in that field. Awwtomation never loads it."},{"problem":"401 with body 'invalid token'","cause":"The token was revoked, expired, or belongs to a different API key.","fix":"Re-run the Token link from the same Power-Up's API Key page with expiration=never and paste the fresh token."},{"problem":"401 with body 'invalid key'","cause":"You pasted the Power-Up's secret instead of the API key, or the Power-Up was deleted.","fix":"Copy the value labelled Key on the API Key tab, not the secret."},{"problem":"429 Too Many Requests","cause":"More than 300 calls per 10s on the key or 100 per 10s on the token.","fix":"Slow the tool calls down. The x-rate-limit-api-key-remaining and x-rate-limit-api-token-remaining headers show your budget."},{"problem":"Boards are missing from results","cause":"The token only sees boards your Trello user is a member of.","fix":"Add yourself to the board, or generate the token from an account that is a member of it."},{"problem":"You need to revoke access","cause":"The token stays valid until you disable it.","fix":"Open your Trello profile, go to Settings, then Applications, and remove the token."}]} />
+
+## Related links
+
+- [Trello API documentation](https://developer.atlassian.com/cloud/trello/guides/rest-api/api-introduction/)
+- [Trello credentials screen](https://trello.com/power-ups/admin)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

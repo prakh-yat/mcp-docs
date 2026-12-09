@@ -1,0 +1,157 @@
+{
+  "slug": "wise",
+  "credentialSummary": "You paste one value into Awwtomation: a Wise API token, made under Your Account, Connect and manage apps, API tokens. Awwtomation works out whether it is live or sandbox, and you then choose which profile the connection uses.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Wise account you can sign in to. Wise writes its token guide for business accounts, so use one if you have it",
+    "Two-step verification on that account, which Wise asks for when you make the token",
+    "No app or review is needed",
+    "To try it safely first, a free test account at wise-sandbox.com. The two-step code there is always 111111"
+  ],
+  "console": {
+    "name": "Wise",
+    "entryUrl": "https://wise.com/your-account/integrations-and-tools/api-tokens",
+    "theme": "light",
+    "brand": "#9FE870",
+    "sidebarDark": false,
+    "topbar": { "search": false, "account": "Acme Ltd", "actions": ["Help"] },
+    "nav": [
+      { "label": "Home", "icon": "House" },
+      { "label": "Cards", "icon": "CreditCard" },
+      { "label": "Transactions", "icon": "Repeat" },
+      { "label": "Payments", "icon": "Send" },
+      { "label": "Recipients", "icon": "Users" },
+      { "label": "Your account", "icon": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open API tokens on Wise",
+      "body": "Sign in to [Wise](https://wise.com/your-account/integrations-and-tools/api-tokens) and go to **Your Account**, **Connect and manage apps**, **API tokens**. If you have a business account, switch to it first. To connect a test account instead, do the same at [wise-sandbox.com](https://wise-sandbox.com).",
+      "url": "https://wise.com/your-account/integrations-and-tools/api-tokens",
+      "screen": {
+        "url": "wise.com/your-account/integrations-and-tools/api-tokens",
+        "sidebarActive": "Your account",
+        "breadcrumb": "Your account / Connect and manage apps / API tokens",
+        "bodyTitle": "API tokens",
+        "elements": [
+          { "kind": "toolbar", "buttons": [{ "label": "Add new token", "primary": true, "mark": true }] },
+          { "kind": "empty", "text": "No API tokens yet", "hint": "Make a token to connect an app to your Wise account." }
+        ]
+      }
+    },
+    {
+      "title": "Name the token and set its access level",
+      "body": "Click **Add new token** and finish Wise's two-step verification. Name it something like **Awwtomation** and choose the access level: **Full access** to create recipients and transfers, or **Read only** to look at balances, rates and transfers without changing anything.",
+      "url": "https://wise.com/your-account/integrations-and-tools/api-tokens",
+      "screen": {
+        "url": "wise.com/your-account/integrations-and-tools/api-tokens",
+        "sidebarActive": "Your account",
+        "breadcrumb": "Your account / Connect and manage apps / API tokens",
+        "bodyTitle": "Add new token",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "New API token",
+            "fields": [
+              { "label": "Name", "value": "Awwtomation", "mono": false },
+              { "label": "Access level", "value": "Full access", "mono": false }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "Copy the token straight away. Wise shows it only once, so if you lose it, revoke it and make another.",
+      "url": "https://wise.com/your-account/integrations-and-tools/api-tokens",
+      "screen": {
+        "url": "wise.com/your-account/integrations-and-tools/api-tokens",
+        "sidebarActive": "Your account",
+        "breadcrumb": "Your account / Connect and manage apps / API tokens",
+        "bodyTitle": "API tokens",
+        "elements": [
+          { "kind": "banner", "tone": "warn", "text": "Copy your token now. You will not be able to see it again." },
+          {
+            "kind": "panel",
+            "title": "Awwtomation",
+            "fields": [
+              { "label": "Token", "value": "12345678-abcd-4ef0-9876-1234567890ab", "mono": true, "mark": true },
+              { "label": "Access level", "value": "Full access", "mono": false }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation and choose a profile",
+      "body": "In Awwtomation, paste the token into **API token** and connect. Awwtomation checks it, works out whether it is a live or sandbox token, and lists your profiles. Choose the personal or business profile this connection should use. Every call uses that profile, and asking for another is refused.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Token access level",
+      "why": "Wise lets you make a token Full access or Read only. A read only token cannot create recipients or transfers, whatever Awwtomation allows."
+    },
+    {
+      "scope": "One profile per connection",
+      "why": "A token reaches all your profiles, so you choose one when you connect. To use both a personal and a business profile, connect each in its own Awwtomation workspace. Ids such as a transfer id are account wide at Wise, so the list tools are what keep to the chosen profile."
+    },
+    {
+      "scope": "What a personal token reaches",
+      "why": "Wise's guide lists quotes, recipients, transfers and batch groups for personal tokens, and its reference adds balances and activity. Cards, verification and some profile setup are documented for partner sign-ins, and Wise may refuse those. The tool's answer says so."
+    },
+    {
+      "scope": "Approval in the UK and EEA",
+      "why": "Wise asks the account holder to approve actions such as funding a transfer or reading a statement themselves. Awwtomation explains this and points to wise.com. It never tries to clear the check. Wise's guide says business accounts in the US, Canada, Australia, New Zealand, Singapore and Malaysia can fund transfers and read statements through the API, subject to regional rules."
+    },
+    {
+      "scope": "Real money",
+      "why": "On a live connection, funding a transfer, converting between balances and cancelling act at once. Preparing a transfer moves no money. Use a read only token, or read-only access in Awwtomation, for a look-only connection, or connect a sandbox token first."
+    }
+  ],
+  "verify": "Awwtomation marks the Wise connection Verified with your profile's name and type, adds sandbox for a test token, and notes whether real money can move. Asking the AI what you hold in each currency returns every balance, and wise_connection_profile always says whether the connection is live or sandbox.",
+  "troubleshooting": [
+    {
+      "problem": "Wise did not accept this API token",
+      "fix": "The token was revoked or not copied whole. Wise shows a token once, so make a new one under API tokens and paste that."
+    },
+    {
+      "problem": "Wise accepted the token but would not list its profiles",
+      "fix": "Switch to your business account on wise.com, make the token there, and connect again."
+    },
+    {
+      "problem": "A tool says Wise needs strong customer authentication",
+      "fix": "Nothing went wrong and nothing was changed. On UK and EEA profiles Wise wants you to approve this yourself: pay the transfer or download the statement on wise.com or in the Wise app."
+    },
+    {
+      "problem": "A tool says Wise keeps this call to partner sign-ins",
+      "fix": "Wise reserves that part of its API for partners. Personal tokens cover quotes, recipients, transfers, batch payments, balances and tracking."
+    },
+    {
+      "problem": "Wise refused a change, with no mention of approval",
+      "fix": "The token may be read only: check its access level under API tokens, and make a Full access one if needed. Wise also says business accounts with payment approvals on cannot create transfers through the API."
+    },
+    {
+      "problem": "A record cannot be found",
+      "fix": "Sandbox and live are separate. An id from one does not exist on the other, so check which one this connection uses with wise_connection_profile."
+    },
+    {
+      "problem": "A simulate tool is refused",
+      "fix": "These only run on a sandbox connection. Make a token at wise-sandbox.com and connect it."
+    }
+  ],
+  "apiBaseUrl": "https://api.wise.com",
+  "rateLimits": "Personal API tokens: 100 requests a second and 900 a minute per user, then 429 with a Retry-After header. Some services, such as quotes, have limits of their own.",
+  "sources": [
+    "https://docs.wise.com/guides/developer/auth-and-security/personal-api-token",
+    "https://docs.wise.com/guides/product/send-money/use-cases/payouts-smbs",
+    "https://docs.wise.com/guides/developer/auth-and-security/sca-and-2fa",
+    "https://docs.wise.com/guides/developer/environments",
+    "https://docs.wise.com/guides/developer/global-versioning",
+    "https://docs.wise.com/api-reference"
+  ]
+}

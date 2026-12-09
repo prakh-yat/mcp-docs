@@ -1,0 +1,101 @@
+---
+title: "Okendo"
+description: "Connect Okendo to manage storefront reviews and ratings, photo and video media, AI review summaries, and loyalty. MCP setup guide for Claude and ChatGPT."
+slug: "okendo"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://docs.okendo.io/on-site/storefront-rest-api"
+tagline: "Connect Okendo to manage storefront reviews and ratings, photo and video media, AI review summaries, and loyalty."
+---
+A single value: your Okendo User ID, the store's subscriber UUID, copied from the Credentials card on Settings / Integrations and pasted into Awwtomation's Okendo User ID field.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.okendo.io/v1"}]} />
+
+## What you need
+
+- An Okendo account with Okendo Reviews installed on your store
+- Any Okendo plan. The User ID is a public storefront identifier, so no paid API add-on and no app review is needed
+- Access to the Okendo admin at reviews.okendo.io/admin, or the Okendo app tile in your Shopify or BigCommerce admin
+
+## Get your Okendo credentials
+
+<Steps>
+
+<Step>
+
+### Open the Okendo admin
+
+Go to **reviews.okendo.io/admin** and sign in, or open **Apps** in your store admin and click **Okendo**.
+
+[Go to this page in Okendo](https://reviews.okendo.io/admin/)
+
+</Step>
+
+<Step>
+
+### Open Settings, then Integrations
+
+Click **Settings** at the bottom of the dark left rail. In the secondary column that opens, choose **Integrations** under the **Settings** group.
+
+[Go to this page in Okendo](https://reviews.okendo.io/admin/settings/integrations)
+
+<StepScreen console={{"name":"Okendo Admin","theme":"light","brand":"#00CAAA","sidebarDark":true,"nav":[{"label":"Reviews","icon":"Star"},{"label":"Profiles","icon":"Users"},{"label":"Mail","icon":"Mail"},{"label":"Surveys","icon":"ClipboardList"},{"label":"Quizzes","icon":"ListChecks"},{"label":"Loyalty","icon":"Award"},{"label":"Referrals","icon":"UserPlus"},{"label":"Insights","icon":"ChartBar"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications","Account"]}}} screen={{"url":"reviews.okendo.io/admin/settings/integrations","sidebarActive":"Settings","breadcrumb":"Settings / Integrations","bodyTitle":"Integrations","bodySubtitle":"Connect Okendo to the rest of your stack.","elements":[{"kind":"panel","title":"Credentials","fields":[{"label":"Okendo","value":"Useful keys for integrating Okendo with other platforms","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Okendo","primary":false,"mark":true}]},{"kind":"table","head":["Section","Cards"],"rows":[["AI & MCP",{"t":"Okendo MCP","sub":"For AI assistants"}],["Page Builders","PageFly"],["Subscriptions","Recharge"]]},{"kind":"note","text":"The Zendesk, Klaviyo and Meta cards sit further down the same page."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the User ID
+
+Click the **Okendo** row inside the **Credentials** card to expand it, then copy the **User ID** with its copy button.
+
+[Go to this page in Okendo](https://reviews.okendo.io/admin/settings/integrations)
+
+<StepScreen console={{"name":"Okendo Admin","theme":"light","brand":"#00CAAA","sidebarDark":true,"nav":[{"label":"Reviews","icon":"Star"},{"label":"Profiles","icon":"Users"},{"label":"Mail","icon":"Mail"},{"label":"Surveys","icon":"ClipboardList"},{"label":"Quizzes","icon":"ListChecks"},{"label":"Loyalty","icon":"Award"},{"label":"Referrals","icon":"UserPlus"},{"label":"Insights","icon":"ChartBar"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications","Account"]}}} screen={{"url":"reviews.okendo.io/admin/settings/integrations","sidebarActive":"Settings","breadcrumb":"Settings / Integrations","bodyTitle":"Integrations","bodySubtitle":"Connect Okendo to the rest of your stack.","elements":[{"kind":"panel","title":"Okendo","fields":[{"label":"User ID","value":"8f3c1e00-0000-4a2f-b7de-••••••••4a2f","placeholder":null,"mono":true},{"label":"Merchant REST API Key","value":"Requires the Merchant API plan","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Copy","primary":true,"mark":true}]},{"kind":"note","text":"Helper text under the field reads \"Unique user ID for your store\"."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+Paste the UUID into Awwtomation's **Okendo User ID** field and connect.
+
+</Step>
+
+</Steps>
+
+## Add Okendo to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Okendo** to open **Connect Okendo**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="okendo" />
+
+**Check and connect.** As you paste, the form checks the credential with Okendo and shows the account it reached, and whether the key can make changes or is read-only. **Connect Okendo** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Okendo while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks Okendo as Connected, and asking it to list your latest reviews returns real review text and star ratings from your store rather than an empty list.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Tools succeed but every review list comes back empty","cause":"The storefront API answers with HTTP 200 and an empty reviews array for a store id it does not recognise, so a mistyped UUID looks like a store with no reviews.","fix":"Re-copy the User ID from the Credentials card with the copy button instead of typing it, and confirm you are in the Okendo account for the store you expect."},{"problem":"You cannot reach the admin to read the ID","cause":"Your session has expired or you only have access through the storefront.","fix":"Read the same value off your live storefront instead. The Okendo widget script carries it as a `subscriberId` parameter."},{"problem":"You cannot find a Settings then Integrations screen","cause":"You are looking at the Okendo widget settings inside your ecommerce platform rather than the Okendo admin itself.","fix":"Open reviews.okendo.io/admin directly, then click Settings at the bottom of the dark left rail."},{"problem":"The User ID field is blank or the page will not load","cause":"Your Okendo user has not been granted access to this store, or the session has expired.","fix":"Sign out and back in. If it is still blank, ask an Okendo account admin to add you to the store or email solutions@okendo.io."}]} />
+
+## Related links
+
+- [Okendo API documentation](https://docs.okendo.io/on-site/storefront-rest-api)
+- [Okendo credentials screen](https://reviews.okendo.io/admin/settings/integrations)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

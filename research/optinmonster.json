@@ -1,0 +1,116 @@
+{
+  "slug": "optinmonster",
+  "credentialSummary": "Nothing has to be typed into Awwtomation. You click Sign in with OptinMonster, approve Awwtomation, sign in to OptinMonster and choose what your AI may do. There is no developer app or callback URL to set up. Under More options you can use an OptinMonster API key instead of signing in, which reaches lead export and delete, tags, integrations and revenue reporting, but not campaign design or display rules.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "An OptinMonster account. Its pricing page lists MCP access from the Basic plan",
+    "A login whose role in OptinMonster allows what the AI should do: the AI can never do more than your own role",
+    "Pop-up blockers must allow the OptinMonster sign-in window to open",
+    "Only if the AI should change anything: an owner or admin in Awwtomation to allow write actions"
+  ],
+  "console": {
+    "brand": "#0D82DF",
+    "entryUrl": "https://app.optinmonster.com/account/api/",
+    "name": "OptinMonster",
+    "nav": [
+      { "icon": "LayoutDashboard", "label": "Dashboard" },
+      { "icon": "Megaphone", "label": "Campaigns" },
+      { "icon": "Users", "label": "Subscribers" },
+      { "icon": "Plug", "label": "Integrations" },
+      { "icon": "Settings", "label": "My Account" }
+    ],
+    "sidebarDark": false,
+    "theme": "light",
+    "topbar": {
+      "account": "you@example.com",
+      "actions": ["Help"],
+      "search": false
+    }
+  },
+  "steps": [
+    {
+      "body": "Open the **OptinMonster** connector in Awwtomation and click **Sign in with OptinMonster**. There are no fields to fill in: no API key, no developer app and nothing to register.",
+      "screen": null,
+      "title": "Start the connection from Awwtomation",
+      "url": null
+    },
+    {
+      "body": "A page on **mcp.optinmonster.com** asks **Approve this connection?** and names Awwtomation. Click **Continue**. Choose **Cancel** if you do not recognize the application or address it shows.",
+      "screen": {
+        "bodySubtitle": "Awwtomation wants to use your OptinMonster account through the OptinMonster MCP Server.",
+        "bodyTitle": "Approve this connection?",
+        "breadcrumb": null,
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Next, OptinMonster will ask you to sign in and confirm the permissions you grant.",
+            "fields": [],
+            "buttons": [
+              { "label": "Continue", "mark": true, "primary": true },
+              { "label": "Cancel", "mark": false, "primary": false }
+            ],
+            "checks": []
+          }
+        ],
+        "sidebarActive": null,
+        "url": "mcp.optinmonster.com/authorize"
+      },
+      "title": "Approve Awwtomation",
+      "url": null
+    },
+    {
+      "body": "Sign in to OptinMonster and choose the permissions to grant. Reading and editing are separate, and lead details such as emails are separate from lead counts, so you can leave off anything your AI should not touch. You return to Awwtomation when you are done.",
+      "screen": null,
+      "title": "Sign in and choose permissions",
+      "url": null
+    },
+    {
+      "body": "Optional, instead of signing in. Open **My Account, then API** in OptinMonster, create or copy an API key, then in Awwtomation open **More options** and paste it. A key reaches lead lists, export and delete, tags, integrations and revenue reporting, but not campaign design or display rules. To have both, add a second connection.",
+      "screen": null,
+      "title": "Or connect with an API key",
+      "url": "https://app.optinmonster.com/account/api/"
+    }
+  ],
+  "scopeNotes": [
+    { "scope": "account:read", "why": "Names the OptinMonster account the connection acts on." },
+    { "scope": "sites:read, sites:write, sites:delete", "why": "List and manage the websites in the account." },
+    { "scope": "campaigns:read, campaigns:write", "why": "Read, build, edit, pause, duplicate and assign campaigns." },
+    { "scope": "campaigns:delete", "why": "Remove campaigns. Leave it off if your AI should never delete." },
+    { "scope": "analytics:read", "why": "Read campaign results." },
+    { "scope": "leads:read", "why": "Read lead counts, with no personal details." },
+    { "scope": "leads:pii", "why": "Read lead details such as emails. Leave it off if your AI should see counts only." },
+    { "scope": "integrations:read, integrations:write", "why": "See and connect email and CRM tools." },
+    { "scope": "images:read, images:write", "why": "Find and add images for campaigns." }
+  ],
+  "verify": "The OptinMonster card in Awwtomation shows Connected with the number of tools your permissions allow. Asking the AI for the connection profile (`optinmonster_connection_profile`) lists them by area.",
+  "troubleshooting": [
+    {
+      "problem": "The sign-in window never opens",
+      "cause": "A pop-up blocker is stopping the OptinMonster sign-in window.",
+      "fix": "Allow pop-ups for Awwtomation in your browser and click Sign in with OptinMonster again."
+    },
+    {
+      "problem": "A tool you expected is missing or refused",
+      "cause": "That permission was not granted at sign-in, or your role in OptinMonster does not allow it.",
+      "fix": "Reconnect OptinMonster in Awwtomation and tick that permission, or ask an account owner about your role."
+    },
+    {
+      "problem": "Awwtomation says no permissions were granted",
+      "cause": "Every permission was left off during sign-in.",
+      "fix": "Connect again and tick at least the read permissions."
+    },
+    {
+      "problem": "Your API key is not accepted",
+      "cause": "The key was mistyped or revoked, or it is the older API username and key pair.",
+      "fix": "Create a key under My Account, then API, in OptinMonster and paste it again."
+    }
+  ],
+  "apiBaseUrl": "https://mcp.optinmonster.com/mcp",
+  "sources": [
+    "https://optinmonster.com/mcp/",
+    "https://optinmonster.com/optinmonster-mcp-announcement/",
+    "https://optinmonster.com/docs/how-the-optinmonster-api-key-works-with-wordpress/",
+    "https://optinmonster.com/pricing/"
+  ]
+}

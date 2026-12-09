@@ -1,0 +1,195 @@
+{
+  "slug": "clickup",
+  "credentialSummary": "You paste one value into Awwtomation: your ClickUp Personal API Token, a single string beginning with pk_.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "Any ClickUp account, including Free Forever",
+    "Membership of every Workspace you want the MCP to reach. A personal token carries your own access and nothing more.",
+    "No admin role required. Anyone with a ClickUp login can generate a personal token."
+  ],
+  "console": {
+    "name": "ClickUp",
+    "entryUrl": "https://app.clickup.com/settings/apps",
+    "theme": "light",
+    "brand": "#7B68EE",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme Supply",
+      "actions": ["Help", "Notifications"]
+    },
+    "nav": [
+      {"label": "My Settings", "icon": "User", "section": "My Settings"},
+      {"label": "Notifications", "icon": "Bell", "section": "My Settings"},
+      {"label": "Calendars", "icon": "Calendar", "section": "My Settings"},
+      {"label": "Apps", "icon": "Puzzle", "section": "My Settings"},
+      {"label": "Referrals", "icon": "Gift", "section": "My Settings"},
+      {"label": "Rewards", "icon": "Award", "section": "My Settings"},
+      {"label": "Workspace", "icon": "Building2", "section": "Workspace"},
+      {"label": "Security & Permissions", "icon": "Shield", "section": "Workspace"},
+      {"label": "People", "icon": "Users", "section": "Workspace"},
+      {"label": "Integrations", "icon": "Plug", "section": "Workspace"},
+      {"label": "ClickApps", "icon": "Zap", "section": "Workspace"},
+      {"label": "Import/Export", "icon": "Database", "section": "Workspace"},
+      {"label": "Trash", "icon": "Trash2", "section": "Workspace"},
+      {"label": "Billing", "icon": "CreditCard", "section": "Workspace"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open your personal settings",
+      "body": "Sign in at app.clickup.com and click your **avatar** in the top-right corner. Choose **Settings**.",
+      "url": "https://app.clickup.com/settings/profile",
+      "screen": null
+    },
+    {
+      "title": "Open Apps in the settings sidebar",
+      "body": "Under **My Settings** in the sidebar, click **Apps**. The **API Token** block sits at the top of the page.",
+      "url": "https://app.clickup.com/settings/apps",
+      "screen": {
+        "url": "app.clickup.com/settings/apps",
+        "sidebarActive": "Apps",
+        "breadcrumb": "Settings / My Settings / Apps",
+        "bodyTitle": "Apps",
+        "bodySubtitle": "Personal API tokens and the OAuth apps you have built.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API Token",
+            "fields": [
+              {
+                "label": "API Token",
+                "value": "No token generated yet",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {"label": "Generate", "primary": true, "mark": true}
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {"label": "Create an App", "primary": false}
+            ]
+          },
+          {
+            "kind": "table",
+            "head": ["App", "Client ID", "Status", "Created"],
+            "rows": [
+              [
+                {"t": "Acme Reporting", "sub": "OAuth app"},
+                "AB12CD****EF34",
+                {"pill": "Active", "tone": "success"},
+                "Jan 18, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "OAuth apps listed here are separate from the personal token above."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Generate and copy the token",
+      "body": "Click **Generate**, or **Regenerate** if a token already exists. Click **Copy** to put the `pk_` value on your clipboard.",
+      "url": "https://app.clickup.com/settings/apps",
+      "screen": {
+        "url": "app.clickup.com/settings/apps",
+        "sidebarActive": "Apps",
+        "breadcrumb": "Settings / My Settings / Apps",
+        "bodyTitle": "Apps",
+        "bodySubtitle": "Personal API tokens and the OAuth apps you have built.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API Token",
+            "fields": [
+              {
+                "label": "API Token",
+                "value": "pk_1234567_****9C1A",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {"label": "Copy", "primary": true, "mark": true},
+              {"label": "Regenerate", "primary": false}
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Token details",
+            "rows": [
+              ["Prefix", "pk_"],
+              ["Expires", "Never"],
+              ["Scope", "Your ClickUp user, all Workspaces you belong to"]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Regenerating invalidates the previous token the moment the new one appears."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation",
+      "body": "In Awwtomation, paste the value into **API token** and click **Save**.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Personal API token (pk_)",
+      "why": "Has no scope picker. It carries exactly the permissions your ClickUp user has, across every Workspace you created or joined. It never expires until you regenerate it."
+    },
+    {
+      "scope": "OAuth2 access token",
+      "why": "Accepted in the same field. Use it instead if you need the connection limited to one Workspace, or tied to a service identity rather than your own login."
+    }
+  ],
+  "verify": "Awwtomation shows the ClickUp connection as Connected and the workspace picker fills with the ClickUp Workspaces your account belongs to.",
+  "troubleshooting": [
+    {
+      "problem": "There is no API Token block on the settings page",
+      "cause": "You opened Workspace settings from the Workspace avatar in the top-left. The personal token lives in your own settings.",
+      "fix": "Open **Settings** from your avatar in the top-right, then click **Apps** in the sidebar."
+    },
+    {
+      "problem": "401 with `Token not found` or `OAUTH_017`",
+      "cause": "The token was pasted with a `Bearer ` prefix, or truncated when copied.",
+      "fix": "Re-copy with the **Copy** button and paste the raw value. It must start with `pk_` and contain no spaces. ClickUp expects the raw token in the `Authorization` header with no prefix, which Awwtomation handles."
+    },
+    {
+      "problem": "`Team not authorized` on some Spaces or Lists",
+      "cause": "Personal tokens only reach Workspaces your own user is a member of.",
+      "fix": "Have a Workspace owner invite your user, or generate the token from an account that already has access."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "You crossed the per-token per-minute rate limit for your plan.",
+      "fix": "Wait for the window in the `X-RateLimit-Reset` header and reduce polling frequency in your automations."
+    },
+    {
+      "problem": "The token stopped working overnight",
+      "cause": "Somebody clicked **Regenerate**, which invalidates the previous token instantly.",
+      "fix": "Generate a fresh token and paste the new value into Awwtomation."
+    }
+  ],
+  "apiBaseUrl": "https://api.clickup.com/api/v2",
+  "rateLimits": "100 requests per minute per token on Free Forever, Unlimited and Business. 1,000/min on Business Plus and 10,000/min on Enterprise.",
+  "sources": [
+    "https://developer.clickup.com/docs/authentication",
+    "https://developer.clickup.com/docs/rate-limits",
+    "https://developer.clickup.com/docs/Getting%20Started",
+    "https://developer.clickup.com/reference/getauthorizeduser",
+    "https://help.clickup.com/hc/en-us/articles/6311968998167-My-Settings"
+  ]
+}

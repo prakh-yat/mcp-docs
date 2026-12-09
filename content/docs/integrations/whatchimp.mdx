@@ -1,0 +1,99 @@
+---
+title: "WhatChimp"
+description: "Connect WhatChimp to send WhatsApp messages and templates, manage subscribers and labels, and run chatbot flows. MCP setup guide for Claude and ChatGPT."
+slug: "whatchimp"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://help.whatchimp.com/docs/whatchimp-apis"
+tagline: "Connect WhatChimp to send WhatsApp messages and templates, manage subscribers and labels, and run chatbot flows."
+---
+Two values go into Awwtomation: the key shown under Your API key in WhatChimp's API Developer Console, and the phone_number_id of your connected WhatsApp number.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://app.whatchimp.com/api/v1"}]} />
+
+## What you need
+
+- A WhatChimp account at app.whatchimp.com
+- A WhatsApp Business number already connected through Connect Account, because the Phone Number ID does not exist until a number is linked
+- Owner or admin access, since only those roles can open Settings, API Developer Console
+
+## Get your WhatChimp credentials
+
+<Steps>
+
+<Step>
+
+### Open the API Developer Console
+
+Sign in at **app.whatchimp.com**, click **Settings** in the left sidebar, and choose **API Developer Console**.
+
+[Go to this page in WhatChimp](https://app.whatchimp.com/api/developer/console)
+
+<StepScreen console={{"name":"WhatChimp","theme":"light","brand":"#1A7EFB","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Connect Account","icon":"Plug"},{"label":"Omnichannel Inbox","icon":"Mail","badge":"7"},{"label":"Chat Routing","icon":"Route"},{"label":"Bot Manager","icon":"Bot"},{"label":"Broadcasting","icon":"Megaphone"},{"label":"Subscriber Manager","icon":"Users"},{"label":"Appointment Booking","icon":"Calendar"},{"label":"Catalog","icon":"Boxes"},{"label":"Integrations","icon":"Puzzle"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Support","actions":["Help","Notifications"]}}} screen={{"url":"app.whatchimp.com/api/developer/console","sidebarActive":"Settings","breadcrumb":"Settings / API Developer Console","bodyTitle":"API Developer Console","bodySubtitle":"Your API key, endpoint reference and endpoint generators.","tabs":{"items":["WhatsApp API","Subscriber API","Label API","Catalog API","Direct Login API"],"active":"WhatsApp API"},"elements":[{"kind":"table","head":["Endpoint","Method","Purpose"],"rows":[[{"t":"/api/v1/whatsapp/send","sub":"Send Message"},"GET, POST","Send a text message or an approved template"],[{"t":"/api/v1/whatsapp/send/template","sub":"Send Template with Buttons"},"POST","Send a template whose quick reply buttons run a bot flow"],[{"t":"/api/v1/whatsapp/get/conversation","sub":"Conversation"},"GET, POST","Read a subscriber thread"],[{"t":"/api/v1/whatsapp/get/message-status","sub":"Message Status"},"GET, POST","Check delivery status"]]},{"kind":"note","text":"Every endpoint on this page takes apiToken and phone_number_id as query parameters."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy your API key
+
+Find **Your API key** at the top of the console and click **Copy**. Click **Generate API key** only if no key exists yet or the current one has leaked.
+
+<StepScreen console={{"name":"WhatChimp","theme":"light","brand":"#1A7EFB","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Connect Account","icon":"Plug"},{"label":"Omnichannel Inbox","icon":"Mail","badge":"7"},{"label":"Chat Routing","icon":"Route"},{"label":"Bot Manager","icon":"Bot"},{"label":"Broadcasting","icon":"Megaphone"},{"label":"Subscriber Manager","icon":"Users"},{"label":"Appointment Booking","icon":"Calendar"},{"label":"Catalog","icon":"Boxes"},{"label":"Integrations","icon":"Puzzle"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Support","actions":["Help","Notifications"]}}} screen={{"url":"app.whatchimp.com/api/developer/console","sidebarActive":"Settings","breadcrumb":"Settings / API Developer Console","bodyTitle":"API Developer Console","bodySubtitle":"Your API key, endpoint reference and endpoint generators.","elements":[{"kind":"panel","title":"Your API key","fields":[{"label":"API key","value":"a3f9****************************c17e","placeholder":null,"mono":true}],"checks":[],"buttons":[{"label":"Copy","primary":false,"mark":true},{"label":"Generate API key","primary":true}]},{"kind":"kv","title":"Account","rows":[["Workspace","Acme Support"],["Connected numbers","1"],["Key status","Active"]]},{"kind":"banner","tone":"warn","text":"Generating a new key immediately invalidates the old one."}]}} />
+
+</Step>
+
+<Step>
+
+### Read the Phone Number ID from the endpoint generator
+
+Scroll to **Send Message** and open **Generate API End-point: Send Template Message**. Pick your number in the **WhatsApp Account** dropdown, then copy the digits after `phone_number_id=` in the generated URL.
+
+<StepScreen console={{"name":"WhatChimp","theme":"light","brand":"#1A7EFB","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Connect Account","icon":"Plug"},{"label":"Omnichannel Inbox","icon":"Mail","badge":"7"},{"label":"Chat Routing","icon":"Route"},{"label":"Bot Manager","icon":"Bot"},{"label":"Broadcasting","icon":"Megaphone"},{"label":"Subscriber Manager","icon":"Users"},{"label":"Appointment Booking","icon":"Calendar"},{"label":"Catalog","icon":"Boxes"},{"label":"Integrations","icon":"Puzzle"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Support","actions":["Help","Notifications"]}}} screen={{"url":"app.whatchimp.com/api/developer/console#send-message","sidebarActive":"Settings","breadcrumb":"Settings / API Developer Console / Send Message","bodyTitle":"Send Message","bodySubtitle":"Pick an account and a template to build a ready-to-call URL.","elements":[{"kind":"panel","title":"Generate API End-point: Send Template Message","fields":[{"label":"WhatsApp Account","value":"Acme Support, +1 555 0100","placeholder":"Select a WhatsApp account","mono":false},{"label":"Message Template","value":"order_update (Utility)","placeholder":"Select a template","mono":false},{"label":"Generated endpoint","value":"https://app.whatchimp.com/api/v1/whatsapp/send?apiToken=API-KEY&phone_number_id=1098****4321&template_name=order_update&language_code=en_US","mono":true}],"checks":[],"buttons":[{"label":"Copy URL","primary":true,"mark":true}]},{"kind":"kv","title":"Connected numbers","rows":[["Acme Support","+1 555 0100"],["Phone Number ID","1098****4321"]]},{"kind":"note","text":"The digits after phone_number_id= are the value Awwtomation asks for."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both values into Awwtomation
+
+Open the WhatChimp connector in Awwtomation, paste the key into **API token** and the digits into **Phone Number ID**, then save.
+
+</Step>
+
+</Steps>
+
+## Add WhatChimp to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **WhatChimp** to open **Connect WhatChimp**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="whatchimp" />
+
+**Check and connect.** As you paste, the form checks the credential with WhatChimp and shows the account it reached, and whether the key can make changes or is read-only. **Connect WhatChimp** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in WhatChimp while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks WhatChimp as Connected and a read call such as fetching message status returns a JSON body with status 1 rather than an error object.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Every call comes back with status 0 and an authentication message","cause":"The apiToken value is wrong, or the key was regenerated in the console after you saved it in Awwtomation.","fix":"Reopen Settings, API Developer Console, copy the key under Your API key, and re-save it in Awwtomation."},{"problem":"Subscriber limit has been exceeded","cause":"Your WhatChimp plan's subscriber cap is full. This is a plan limit rather than an auth failure.","fix":"Upgrade the WhatChimp plan or delete inactive subscribers in Subscriber Manager."},{"problem":"Plain text messages are rejected","cause":"WhatsApp only allows free-form text inside the 24-hour customer service window.","fix":"Send a Meta-approved template instead and check its approval state under Bot Manager, Message Template."},{"problem":"Calls fail with an unknown phone number","cause":"The Phone Number ID belongs to a different WhatChimp account, or the number was disconnected.","fix":"Re-select the number in the console's Send Message generator and copy phone_number_id from the freshly built URL."},{"problem":"The WhatsApp Account dropdown is empty","cause":"No WhatsApp Business number is linked to the account yet.","fix":"Open Connect Account and finish the Embedded Signup flow, then return to the console."}]} />
+
+## Related links
+
+- [WhatChimp API documentation](https://help.whatchimp.com/docs/whatchimp-apis)
+- [WhatChimp credentials screen](https://app.whatchimp.com/api/developer/console)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

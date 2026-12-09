@@ -1,0 +1,173 @@
+{
+  "slug": "airwallex",
+  "credentialSummary": "You end up pasting a Client ID and an API key from the Airwallex web app. Awwtomation works out on its own whether the key is a live or a sandbox one, and the connection says which it is on.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "An Airwallex account you can sign in to, with the Owner, Admin or Developer role. Sandbox accounts are free and ready at once",
+    "For live data, a business account Airwallex has verified",
+    "Some products, such as Issuing, Billing and connected accounts, have to be on for your account"
+  ],
+  "console": {
+    "name": "Airwallex",
+    "entryUrl": "https://www.airwallex.com/app/",
+    "theme": "light",
+    "brand": "#e96d39",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme Pty Ltd",
+      "actions": ["Help", "Notifications"]
+    },
+    "nav": [
+      { "label": "Home", "icon": "House" },
+      { "label": "Wallet", "icon": "Wallet" },
+      { "label": "Transfers", "icon": "Send" },
+      { "label": "Payments", "icon": "CreditCard" },
+      { "label": "Settings", "icon": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open API keys",
+      "body": "Sign in to the Airwallex web app, open **Settings**, then **Developer**, then **API keys**. The page shows your **Client ID** and your keys. To try Awwtomation with test money first, do this at `www.sandbox.airwallex.com` instead: sandbox keys are separate.",
+      "url": "https://www.airwallex.com/app/",
+      "screen": {
+        "url": "www.airwallex.com/app",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Developer / API keys",
+        "bodyTitle": "API keys",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              { "label": "New scoped API key", "primary": true, "mark": true }
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Your credentials",
+            "rows": [["Client ID", "Cl1ent1dExample00"]]
+          },
+          {
+            "kind": "note",
+            "text": "You need the Owner, Admin or Developer role to see this page."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a scoped API key",
+      "body": "Click **New scoped API key** and name it `Awwtomation`. Under **Account-level permissions** choose the account and tick **Read** and **Write** on what the AI should use, such as Balances, Transfers, Beneficiaries, Conversion and Payment Acceptance. Billing and Spend sit under **Organization-level permissions**. For a look-only connection, tick only **Read**. A tool that needs more later says which permission to add.",
+      "url": "https://www.airwallex.com/app/",
+      "screen": {
+        "url": "www.airwallex.com/app",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Developer / API keys",
+        "bodyTitle": "API keys",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "New scoped API key",
+            "fields": [
+              { "label": "API key name", "value": "Awwtomation" }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": ["Resource", "Read", "Write"],
+            "rows": [
+              ["Balances", "Yes", ""],
+              ["Transfers", "Yes", "Yes"],
+              ["Beneficiaries", "Yes", "Yes"],
+              ["Conversion", "Yes", "Yes"],
+              ["Payment Acceptance", "Yes", "Yes"]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              { "label": "Create", "primary": true, "mark": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the API key",
+      "body": "Click **Create** and copy the API key straight away: Airwallex shows it once. If you lose it, choose **Regenerate** from the three dots beside the key, then enter your password.",
+      "url": "https://www.airwallex.com/app/",
+      "screen": {
+        "url": "www.airwallex.com/app",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Developer / API keys",
+        "bodyTitle": "API keys",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Copy this key now. You will not be able to view it again."
+          },
+          {
+            "kind": "kv",
+            "title": "Awwtomation",
+            "rows": [["API key", "••••••••••••••••••••••••"]]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Connect in Awwtomation",
+      "body": "Paste the **Client ID** and the **API key** into Awwtomation's Airwallex form and click **Connect Airwallex**. Awwtomation checks them with Airwallex, finds out whether the key is live or sandbox, and shows the account it belongs to. If your key is linked to several accounts, open **More options** and add the one to use as **Account ID** (from **Settings**, then **Account details**).",
+      "url": "https://www.airwallex.com/docs/developer-tools/api/manage-api-keys"
+    }
+  ],
+  "scopeNotes": [
+    { "scope": "Balances and Global Accounts", "why": "Balances per currency, global account details and the money coming in." },
+    { "scope": "Transfers and Beneficiaries", "why": "Listing and sending payouts, and saving who gets paid. Write access here can move real money on a live key." },
+    { "scope": "Conversion", "why": "Exchange rates, locked quotes and currency conversions." },
+    { "scope": "Payment Acceptance", "why": "Payment links, payments, refunds, disputes and settlements." },
+    { "scope": "Billing and Spend", "why": "Invoices, subscriptions, bills and expenses. These are organization-level permissions." },
+    { "scope": "Issuing", "why": "Issued cards, cardholders and card transactions. Full card numbers and CVVs never pass through Awwtomation." }
+  ],
+  "verify": "Awwtomation shows the Airwallex connector as Connected with your business name (marked sandbox for a sandbox key), and says whether payments and transfers move real money.",
+  "troubleshooting": [
+    {
+      "problem": "Airwallex did not accept this Client ID and API key",
+      "cause": "One of the values was cut short, the key was regenerated or deleted, or the key is limited to certain IP addresses.",
+      "fix": "Copy the Client ID again, regenerate the API key if you no longer have it, and remove any IP limit on the key."
+    },
+    {
+      "problem": "A tool says the API key is not allowed to do this",
+      "cause": "The key's scopes do not cover that product, or the product is not on for your account.",
+      "fix": "The message names the scope. Edit the key in Settings, Developer, API keys and add it; the change applies from the next call. Your Airwallex contact can switch a product on."
+    },
+    {
+      "problem": "Balances and transfers are refused, but Billing works",
+      "cause": "The key has no account-level access, which happens when it is linked to several accounts and the connection does not name one.",
+      "fix": "Connect again and, under More options, add the account as Account ID. It starts acct_ and is in Settings, Account details."
+    },
+    {
+      "problem": "Nothing with that id was found",
+      "cause": "Live and sandbox are separate: an id from one does not exist on the other.",
+      "fix": "Check which system the connection is on (its name says sandbox when it is) and use an id from there."
+    },
+    {
+      "problem": "A card number was refused",
+      "cause": "Awwtomation never accepts full card numbers or CVCs.",
+      "fix": "Use a saved payment consent, a card id for an issued card, a payment link or Airwallex's own checkout."
+    }
+  ],
+  "apiBaseUrl": "https://api.airwallex.com",
+  "rateLimits": "Live: 100 requests a second overall, 20 a second per endpoint and 50 at once. Sandbox: 20, 10 and 10. Sign-ins are limited to 100 a minute per key; access tokens last 30 minutes and Awwtomation reuses them.",
+  "sources": [
+    "https://www.airwallex.com/docs/api/introduction",
+    "https://www.airwallex.com/docs/developer-tools/api/manage-api-keys",
+    "https://www.airwallex.com/docs/developer-tools/api/api-key-scopes",
+    "https://www.airwallex.com/docs/developer-tools/api/rate-limits",
+    "https://www.airwallex.com/docs/developer-tools/sandbox-environment",
+    "https://www.airwallex.com/docs/api/versioning",
+    "https://www.airwallex.com/docs/api/errors"
+  ]
+}

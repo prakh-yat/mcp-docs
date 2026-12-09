@@ -1,0 +1,115 @@
+---
+title: "AfterShip"
+description: "Connect AfterShip to track shipments and delivery dates, manage returns, buy shipping labels, sync orders, and handle protection and warranty claims."
+slug: "aftership"
+authKind: "credentials"
+category: "Shipping & Fulfilment"
+providerDocsUrl: "https://www.aftership.com/docs/tracking/quickstart/authentication"
+tagline: "Connect AfterShip to track shipments and delivery dates, manage returns, buy shipping labels, sync orders, and handle protection and warranty claims."
+---
+You paste one AfterShip organization API key (it starts with asat_). It works for every product you give it Read or Write access to, and an optional Environment field sends Shipping and Protection calls to AfterShip's sandbox.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.aftership.com"},{"label":"Rate limits","value":"Tracking API limits are per endpoint: 20 requests a second to create trackings, 6 to list them, 5 for most single-tracking calls and 3 for courier detection. Shipping and Returns allow 10 requests a second per organization. Over a limit AfterShip answers 429 TooManyRequests; Enterprise plans can get custom limits."}]} />
+
+## What you need
+
+- An AfterShip plan that includes the API for each product you want: Tracking API and webhooks come with Tracking Premium or Enterprise, the Returns API with Returns Premium or Enterprise, and the labels and rates APIs with Shipping Pro or Enterprise.
+- An AfterShip member role that can view and edit API keys in your organization
+- A short list of the products the AI should use (Tracking, Returns, Shipping, Protection, Parser, Commerce, Organization), because you grant Read or Write per product
+
+## Get your AfterShip credentials
+
+<Steps>
+
+<Step>
+
+### Open API keys
+
+Sign in to AfterShip and open **Settings**, **API keys**, or go straight to organization.automizely.com/api-keys. Keys made here belong to the whole organization and work across every AfterShip product.
+
+[Go to this page in AfterShip](https://organization.automizely.com/api-keys)
+
+<StepScreen console={{"name":"AfterShip","theme":"light","brand":"#FF6B2B","sidebarDark":false,"nav":[{"label":"Tracking","icon":"Truck","section":"Products"},{"label":"Returns","icon":"Undo2","section":"Products"},{"label":"Shipping","icon":"Package","section":"Products"},{"label":"Protection","icon":"ShieldCheck","section":"Products"},{"label":"Members","icon":"Users","section":"Organization"},{"label":"API keys","icon":"Key","section":"Organization"}],"topbar":{"search":false,"account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"organization.automizely.com/api-keys","sidebarActive":"API keys","breadcrumb":"Settings / API keys","bodyTitle":"API keys","bodySubtitle":"Organization API keys, sent in the as-api-key header.","elements":[{"kind":"toolbar","buttons":[{"label":"Create API key","primary":true,"mark":true}]},{"kind":"table","head":["Name","Signature header","Created"],"rows":[[{"t":"Shopify sync","sub":"asat_****1c07"},"API key","Feb 20, 2026"],[{"t":"Warehouse WMS","sub":"asat_****9e44"},"AES","Jun 5, 2026"]]},{"kind":"note","text":"AfterShip recommends deleting keys nobody uses. Check a key is unused before you delete it."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the key and keep the signature header on API key
+
+Click **Create API key** and enter a name such as `Awwtomation`. For the signature header, keep **API key**. AES and RSA keys require every request to be signed, which Awwtomation does not do, so they fail with 401.
+
+[Go to this page in AfterShip](https://organization.automizely.com/api-keys)
+
+<StepScreen console={{"name":"AfterShip","theme":"light","brand":"#FF6B2B","sidebarDark":false,"nav":[{"label":"Tracking","icon":"Truck","section":"Products"},{"label":"Returns","icon":"Undo2","section":"Products"},{"label":"Shipping","icon":"Package","section":"Products"},{"label":"Protection","icon":"ShieldCheck","section":"Products"},{"label":"Members","icon":"Users","section":"Organization"},{"label":"API keys","icon":"Key","section":"Organization"}],"topbar":{"search":false,"account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"organization.automizely.com/api-keys","sidebarActive":"API keys","breadcrumb":"Settings / API keys / Create API key","bodyTitle":"Create API key","bodySubtitle":"Name the key, choose its signature header and set its permissions.","elements":[{"kind":"panel","title":"Key details","fields":[{"label":"Name","value":"Awwtomation","mono":false},{"label":"Signature header","value":"API key","mono":false,"hint":"AES and RSA need a computed signature on every request"}]},{"kind":"note","text":"With the API key option, the key alone in the as-api-key header authenticates each call."}]}} />
+
+</Step>
+
+<Step>
+
+### Grant Read or Write per product, then save
+
+Set each product the AI should use to **Read** or **Write**: Tracking, Returns, Shipping, Protection, Parser, Commerce and Organization. Read lets the AI look; Write also lets it create trackings, act on returns, buy labels or insure orders. Leave the rest without access, then click **Save**.
+
+[Go to this page in AfterShip](https://organization.automizely.com/api-keys)
+
+<StepScreen console={{"name":"AfterShip","theme":"light","brand":"#FF6B2B","sidebarDark":false,"nav":[{"label":"Tracking","icon":"Truck","section":"Products"},{"label":"Returns","icon":"Undo2","section":"Products"},{"label":"Shipping","icon":"Package","section":"Products"},{"label":"Protection","icon":"ShieldCheck","section":"Products"},{"label":"Members","icon":"Users","section":"Organization"},{"label":"API keys","icon":"Key","section":"Organization"}],"topbar":{"search":false,"account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"organization.automizely.com/api-keys","sidebarActive":"API keys","breadcrumb":"Settings / API keys / Create API key","bodyTitle":"Create API key","bodySubtitle":"Name the key, choose its signature header and set its permissions.","elements":[{"kind":"panel","title":"API permissions","fields":[{"label":"Tracking","value":"Write","mono":false},{"label":"Returns","value":"Write","mono":false},{"label":"Shipping","value":"Read","mono":false},{"label":"Commerce","value":"Read","mono":false},{"label":"Organization","value":"Read","mono":false}],"buttons":[{"label":"Save","primary":true,"mark":true}]},{"kind":"note","text":"A product left without access answers 403, even if your plan includes it."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key
+
+Copy the new key's value. It starts with `asat_`.
+
+[Go to this page in AfterShip](https://organization.automizely.com/api-keys)
+
+<StepScreen console={{"name":"AfterShip","theme":"light","brand":"#FF6B2B","sidebarDark":false,"nav":[{"label":"Tracking","icon":"Truck","section":"Products"},{"label":"Returns","icon":"Undo2","section":"Products"},{"label":"Shipping","icon":"Package","section":"Products"},{"label":"Protection","icon":"ShieldCheck","section":"Products"},{"label":"Members","icon":"Users","section":"Organization"},{"label":"API keys","icon":"Key","section":"Organization"}],"topbar":{"search":false,"account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"organization.automizely.com/api-keys","sidebarActive":"API keys","breadcrumb":"Settings / API keys / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Organization API key","elements":[{"kind":"kv","title":"Key","rows":[["API key","asat_a76e************************23d5"],["Signature header","API key"],["Permissions","Tracking, Returns: Write · Shipping, Commerce, Organization: Read"]]},{"kind":"note","text":"The same key works against AfterShip's sandbox for Shipping and Protection. No second key is needed."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+In Awwtomation, paste the key into **API key**. Leave **Environment (optional)** blank for your live account, or type `sandbox` to send Shipping and Protection calls to AfterShip's test environment, where labels are free test labels and coverages are not charged. Click **Connect AfterShip**.
+
+</Step>
+
+</Steps>
+
+## Add AfterShip to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **AfterShip** to open **Connect AfterShip**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="aftership" />
+
+**Check and connect.** As you paste, the form checks the credential with AfterShip and shows the account it reached, and whether the key can make changes or is read-only. **Connect AfterShip** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in AfterShip while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows AfterShip as Verified (or `AfterShip (sandbox)`), and the connection profile lists which products the key could read at connect time. Asking the AI which parcels hit a delivery exception this week returns real trackings.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 `The API key is invalid.`","cause":"The key was copied incompletely or deleted, or its signature header is AES or RSA, which needs signed requests.","fix":"Create a key with the signature header set to API key, copy it in full, and reconnect."},{"problem":"AfterShip accepted this key, but it can't read Tracking, Returns, Shipping, Commerce, Protection, Warranty or Organization data","cause":"Every product on the key is set to no access, or the organization has no plan that includes the API for those products.","fix":"Edit the key under Settings, API keys and give Read or Write to the products you use, then connect again."},{"problem":"Some products answer 403 while others work","cause":"That product is set to no access on the key, or its plan does not include the API (for example Tracking Essentials).","fix":"Grant the product Read or Write on the key, or move that product to a plan with API access. The connection profile shows which products answered at connect time."},{"problem":"Commerce tools ask which store to use","cause":"AfterShip needs the Commerce store in an as-store-id header, and your organization has more than one store.","fix":"Pick a store id from the list in the error, or ask the AI to run list_stores first. With a single store Awwtomation fills it in."},{"problem":"Labels made in sandbox are missing from the live account","cause":"Sandbox shipper accounts and labels are separate from live ones. Only Shipping and Protection use the sandbox; every other product stays live.","fix":"Reconnect with Environment left blank when you are ready to buy real labels."},{"problem":"429 TooManyRequests","cause":"Tracking limits each endpoint separately (listing trackings allows 6 requests a second, courier detection 3), and Shipping and Returns allow 10 requests a second per organization.","fix":"Slow down and retry. List trackings with filters such as tracking_numbers or a date range instead of paging through everything."},{"problem":"Environment must be production or sandbox","cause":"The Environment field contains something other than those two values.","fix":"Leave it blank for your live account, or type sandbox."}]} />
+
+## Related links
+
+- [AfterShip API documentation](https://www.aftership.com/docs/tracking/quickstart/authentication)
+- [AfterShip credentials screen](https://organization.automizely.com/api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

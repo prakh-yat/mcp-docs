@@ -1,0 +1,130 @@
+---
+title: "VWO"
+description: "Connect VWO, now Wingify, to read test results, set up campaigns, goals and variations, and manage feature flags and reports."
+slug: "vwo"
+authKind: "oauth"
+category: "Analytics & SEO"
+providerDocsUrl: "https://developers.wingify.com/reference/authentication"
+tagline: "Connect VWO, now Wingify, to read test results, set up campaigns, goals and variations, and manage feature flags and reports."
+---
+Nothing is typed into Awwtomation. You click Connect VWO, sign in to VWO (now Wingify), choose a permission level and approve Awwtomation, then choose which workspace to connect if you can reach several. Awwtomation is already registered with VWO, so there is no developer app, secret or callback URL. An API token from Developers, Tokens in VWO works too, under More options.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://app.wingify.com/api/v2"}]} />
+
+## What you need
+
+- A VWO account with API access. VWO's help centre says its API is only available on the Enterprise plan
+- Your role in VWO caps what the AI can do: Browse only reads, Design can create, Publish and Admin can start and stop tests
+- Pop-up blockers must allow the VWO sign-in window to open
+- Only if the AI should change anything: an owner or admin in Awwtomation to allow write actions
+
+## Get your VWO credentials
+
+<Steps>
+
+<Step>
+
+### Start the connection from Awwtomation
+
+Open the **VWO** connector in Awwtomation and click **Connect VWO**. There are no fields to fill in: no token, no account id and no developer app.
+
+</Step>
+
+<Step>
+
+### Sign in to VWO in the pop-up
+
+The sign-in window opens on **app.wingify.com**, because VWO now goes by Wingify. It is the same product and the same login. Sign in with the account the AI should work as.
+
+<StepScreen console={{"name":"VWO","theme":"light","brand":"#212326","sidebarDark":false,"nav":[{"icon":"LayoutDashboard","label":"Dashboard"},{"icon":"KeyRound","label":"Developers"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"url":"app.wingify.com/#/login","sidebarActive":null,"breadcrumb":null,"bodyTitle":"Sign in","bodySubtitle":null,"elements":[{"kind":"panel","title":"Sign in","fields":[{"label":"Email","mono":false,"placeholder":"you@example.com","value":"you@example.com"},{"label":"Password","mono":false,"placeholder":null,"value":"••••••••"}],"buttons":[{"label":"Sign in","primary":true,"mark":true}],"checks":[]},{"kind":"note","text":"Awwtomation never sees your VWO password. VWO hands back a token once you approve."}]}} />
+
+</Step>
+
+<Step>
+
+### Choose the access to grant, and approve
+
+VWO asks which account to connect and which permission level to grant. **Browse** only reads. **Design** can also create campaigns. **Publish** and **Admin** can start and stop tests. Your own role in VWO is the limit. The labels on your screen may differ a little from this picture.
+
+<StepScreen console={{"name":"VWO","theme":"light","brand":"#212326","sidebarDark":false,"nav":[{"icon":"LayoutDashboard","label":"Dashboard"},{"icon":"KeyRound","label":"Developers"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"url":"app.wingify.com/#/authorize","sidebarActive":null,"breadcrumb":null,"bodyTitle":"Authorize Awwtomation","bodySubtitle":"Awwtomation is asking to use your VWO account.","elements":[{"kind":"panel","title":"Permission level","checks":[{"checked":false,"label":"Admin","hint":"Everything your role allows"},{"checked":true,"label":"Publish","hint":"Create, start and stop tests"},{"checked":false,"label":"Design","hint":"Create tests"},{"checked":false,"label":"Browse","hint":"Read only"}],"fields":[],"buttons":[{"label":"Authorize","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Choose the workspace in Awwtomation
+
+Back in Awwtomation, pick the workspace this connection is for. With one workspace there is just one row to choose. The connection is locked to it, and a request for another workspace is refused. To work with another, connect it as a second connection.
+
+<StepScreen console={{"name":"VWO","theme":"light","brand":"#212326","sidebarDark":false,"nav":[{"icon":"LayoutDashboard","label":"Dashboard"},{"icon":"KeyRound","label":"Developers"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"url":"app.awwtomation.com/connectors/vwo","sidebarActive":null,"breadcrumb":"Connectors / VWO","bodyTitle":"Choose a workspace","bodySubtitle":"Your VWO login reaches these workspaces.","elements":[{"kind":"panel","title":"Workspaces","checks":[{"checked":true,"label":"Main store","hint":"Workspace 40505"},{"checked":false,"label":"EU store","hint":"Workspace 40506"}],"fields":[],"buttons":[{"label":"Connect","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Or paste an API token instead
+
+Prefer a token? In VWO open **Developers**, then **Tokens**, add a token and pick its permission level. In Awwtomation open **More options**, paste it into **API token** and connect. The token lasts until you revoke it. The insight tools, such as heatmap analysis, need a sign-in rather than a token.
+
+[Go to this page in VWO](https://app.wingify.com/#/developers/tokens)
+
+<StepScreen console={{"name":"VWO","theme":"light","brand":"#212326","sidebarDark":false,"nav":[{"icon":"LayoutDashboard","label":"Dashboard"},{"icon":"KeyRound","label":"Developers"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"url":"app.wingify.com/#/developers/tokens","sidebarActive":"Developers","breadcrumb":"Developers / Tokens","bodyTitle":"Tokens","bodySubtitle":"Each token has a permission level.","elements":[{"kind":"toolbar","buttons":[{"label":"Add another API token","primary":true,"mark":true,"icon":"Plus"}]},{"kind":"modal","title":"Awwtomation","fields":[{"label":"Token","mono":true,"value":"96ca7182****************************"}],"buttons":[{"label":"Close","primary":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Check the connection in Awwtomation
+
+The VWO card in Awwtomation reads **Connected**, with the workspace name. The everyday tools load at once, and the whole API is one search away. Starting a test and every other change wait until an owner or admin allows write actions in Awwtomation.
+
+<StepScreen console={{"name":"VWO","theme":"light","brand":"#212326","sidebarDark":false,"nav":[{"icon":"LayoutDashboard","label":"Dashboard"},{"icon":"KeyRound","label":"Developers"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"url":"app.awwtomation.com/connectors/vwo","sidebarActive":null,"breadcrumb":"Connectors / VWO","bodyTitle":"VWO","bodySubtitle":null,"elements":[{"kind":"kv","title":"Connection","rows":[["Status","Connected"],["Workspace","Main store"],["Access","Read only until write actions are allowed"]]},{"kind":"table","head":["Area","Example tool","Access"],"rows":[[{"t":"Find tests","sub":"By name, status or type"},"vwo_find_campaigns",{"pill":"Read","tone":"neutral"}],[{"t":"Test details","sub":"Settings and results"},"vwo_get_campaign",{"pill":"Read","tone":"neutral"}],[{"t":"Page health","sub":"Friction and rage clicks"},"vwo_get_page_overview",{"pill":"Read","tone":"neutral"}],[{"t":"New test","sub":"Not started until you say"},"vwo_create_campaign",{"pill":"Write","tone":"warn"}],[{"t":"Start or pause","sub":"Reaches real visitors"},"vwo_update_campaign_status",{"pill":"Write","tone":"warn"}]]}]}} />
+
+</Step>
+
+</Steps>
+
+## Add VWO to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **VWO** to open **Connect VWO**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Details.** Fill in the form:
+
+<ConnectFields slug="vwo" />
+
+**Accounts.** The form has no workspace step: you choose the workspaces to connect, and the workspace each one goes in, after you sign in.
+
+**Connect.** Click **Connect VWO**, sign in to VWO and approve the request. VWO signs in with OAuth, so an Owner or Admin has to connect it.
+
+### Choose the workspaces to connect
+
+After you sign in, Awwtomation lists the workspaces this login can reach under **Select workspaces to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each workspace becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in VWO while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+VWO shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="vwo" notes={[{"scope":"browse","why":"Read only. The safest level if the AI should only report."},{"scope":"design","why":"Adds creating campaigns and metrics."},{"scope":"publish","why":"Adds starting, pausing and stopping tests, which reach real visitors."},{"scope":"admin","why":"Adds managing people and workspaces. Your own role in VWO is always the limit."}]} />
+
+## Check the connection
+
+The VWO card in Awwtomation shows Connected with the workspace name. Asking the AI for the connection profile (`vwo_connection_profile`) names the workspace and how you connected, and asking it to list your running tests (`vwo_find_campaigns`) confirms it can read them.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The sign-in window never opens","cause":"A pop-up blocker is stopping the VWO sign-in window.","fix":"Allow pop-ups for Awwtomation in your browser and click Connect VWO again."},{"problem":"\"VWO refused access\"","cause":"VWO lists its API under the Enterprise plan, or your role may not be able to use it.","fix":"Check this workspace's plan and your role with your VWO contact, then connect again."},{"problem":"\"VWO did not accept this token\"","cause":"The token was copied in part or was revoked.","fix":"In VWO open Developers, then Tokens, copy the token again or make a new one, and paste it."},{"problem":"\"Your VWO login cannot reach this workspace any more\"","cause":"The login was removed from the workspace after connecting.","fix":"Reconnect with a login that belongs to the workspace, or choose another workspace."},{"problem":"A change is refused with a 403","cause":"The permission level chosen for this connection, or your role in VWO, does not allow it.","fix":"Connect again and choose a higher level, or ask an admin in VWO to raise your role."},{"problem":"Feature flag tools answer 404","cause":"These tools apply only to workspaces with Feature Experimentation.","fix":"Turn on Feature Experimentation in VWO, or use the campaign tools."},{"problem":"A tool answers 429","cause":"VWO allows one request per second for each token, and asks for at least a minute's wait after going over.","fix":"Wait a minute and try again. Awwtomation makes requests take turns, so this is rare unless the same token is used elsewhere too."},{"problem":"\"VWO's insight tools did not accept this connection\"","cause":"This connection was made with a pasted API token, and these tools need a sign-in.","fix":"Connect VWO again by signing in. Every other VWO tool is unaffected."}]} />
+
+## Related links
+
+- [VWO API documentation](https://developers.wingify.com/reference/authentication)
+- [VWO credentials screen](https://app.wingify.com/#/developers/tokens)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

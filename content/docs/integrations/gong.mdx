@@ -1,0 +1,111 @@
+---
+title: "Gong"
+description: "Connect Gong to find calls, read transcripts and summaries, track team activity and scorecards, ask about deals, and manage Engage flows."
+slug: "gong"
+authKind: "credentials"
+category: "CRM & Sales"
+providerDocsUrl: "https://help.gong.io/docs/receive-access-to-the-api"
+tagline: "Connect Gong to find calls, read transcripts and summaries, track team activity and scorecards, ask about deals, and manage Engage flows."
+---
+You paste two values into Awwtomation: an access key and its secret, which a Gong Tech admin makes under Admin center, Settings, Ecosystem, API. A key belongs to the whole company and covers all its workspaces, so there is nothing to choose afterwards.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.gong.io/v2"},{"label":"Rate limits","value":"Gong allows 3 calls a second and 10,000 a day per company, shared with every other integration. Above that it answers 429 with a Retry-After header. Gong can change these limits on request. Awwtomation retries a brief 429 by itself."}]} />
+
+## What you need
+
+- A Gong account, on any plan
+- A Tech admin login: only that role can make API keys
+- Nothing to apply for: the key works as soon as it is made
+- AI answers and briefs only: enough Gong credits, since those two tools spend them
+- Meetings API only: Gong keeps it in limited release, and your Gong contact can turn it on
+
+## Get your Gong credentials
+
+<Steps>
+
+<Step>
+
+### Open the API page
+
+Sign in to Gong as a Tech admin. In the left sidebar click **Admin center**, then in the **Settings** tab click **API** under **Ecosystem**. If you do not see it, you are not a Tech admin: ask whoever manages Gong at your company.
+
+[Go to this page in Gong](https://app.gong.io/company/api-authentication?currentTab=MY_API_TAB)
+
+<StepScreen console={{"name":"Gong","theme":"light","brand":"#7121DB","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Conversations","icon":"Users"},{"label":"Deals","icon":"Code"},{"label":"Admin center","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.gong.io/company/api-authentication","sidebarActive":"Admin center","breadcrumb":"Admin center / Settings / Ecosystem / API","bodyTitle":"API","bodySubtitle":"Keys for reaching your company's Gong data from other systems.","elements":[{"kind":"toolbar","buttons":[{"label":"+ Get API key","primary":true,"mark":true}]},{"kind":"empty","text":"Your API keys are listed here","hint":"Make a new one just for Awwtomation, so you can change or remove it on its own."}]}} />
+
+</Step>
+
+<Step>
+
+### Make a key
+
+Click **+ Get API key** and enter `Awwtomation` as the **Key name**. Leave **TTL (days)** empty so the key does not expire. Leave **Trusted IPs** empty unless your company requires it: a key limited to other addresses is refused. Then click **Get API key**.
+
+[Go to this page in Gong](https://help.gong.io/docs/receive-access-to-the-api)
+
+<StepScreen console={{"name":"Gong","theme":"light","brand":"#7121DB","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Conversations","icon":"Users"},{"label":"Deals","icon":"Code"},{"label":"Admin center","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.gong.io/company/api-authentication","sidebarActive":"Admin center","breadcrumb":"Admin center / Settings / Ecosystem / API","bodyTitle":"API","elements":[{"kind":"modal","title":"Get API key","fields":[{"label":"Key name","value":"Awwtomation","placeholder":"What this key is for"},{"label":"TTL (days)","value":"","placeholder":"Leave empty for no expiration","hint":"Optional"},{"label":"Trusted IPs","value":"","placeholder":"Leave empty to allow any address","hint":"Optional"}],"buttons":[{"label":"Get API key","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the access key and secret
+
+Gong now shows both values. **Copy both before you close this window: the secret cannot be shown again.** Then click **Done**. The key appears in the **API keys** tab.
+
+[Go to this page in Gong](https://help.gong.io/docs/receive-access-to-the-api)
+
+<StepScreen console={{"name":"Gong","theme":"light","brand":"#7121DB","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Conversations","icon":"Users"},{"label":"Deals","icon":"Code"},{"label":"Admin center","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.gong.io/company/api-authentication","sidebarActive":"Admin center","breadcrumb":"Admin center / Settings / Ecosystem / API","bodyTitle":"API","elements":[{"kind":"modal","title":"Your API key","fields":[{"label":"Access key","value":"AB12CD34EF56GH78","hint":"Copy this"},{"label":"Access key secret","value":"eyJhbGciOi...","hint":"Shown only now"}],"buttons":[{"label":"Done","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+Paste the **Access key** and **Access key secret** into Awwtomation's Gong form and click **Connect**. Awwtomation checks them against Gong and shows your workspace. Most companies stop here. If Gong refuses a key you know is right, look on the same API page for your company's base URL, and enter it under **More options**.
+
+[Go to this page in Gong](https://help.gong.io/docs/receive-access-to-the-api)
+
+</Step>
+
+</Steps>
+
+## Add Gong to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Gong through its own Gong app. When the form says **One click, no setup**, click **Connect Gong**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Gong** to open **Connect Gong**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="gong" />
+
+**Check and connect.** As you paste, the form checks the credential with Gong and shows the account it reached, and whether the key can make changes or is read-only. **Connect Gong** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Gong; the switch then shows **Grant write access at Gong**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Gong while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Gong connector as Connected with your workspace's name, or the number of workspaces if you have several.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Gong did not accept this access key and secret","cause":"A value was copied with something extra or cut short, the key was deleted or reached its TTL, or your company uses its own base URL.","fix":"Gong cannot show a secret again, so make a new key and copy both values. If that still fails, copy your company's base URL from the same API page into More options."},{"problem":"Gong refused this key (403)","cause":"The key has Trusted IPs, and this connection's address is not on the list.","fix":"Open the key's More actions, then Edit, and clear Trusted IPs, or make a new key without them. Changes can take up to five minutes to apply."},{"problem":"I do not see API under Ecosystem","cause":"You are not a Tech admin, or your seat does not include it.","fix":"Ask the person who manages Gong at your company to make the key and send you both values, or to connect it themselves."},{"problem":"A question about an account or deal answers 402","cause":"Your company has run out of Gong credits, which AI answers and briefs spend.","fix":"A Gong admin can check credits in Gong. Finding calls, reading transcripts and pulling stats need no credits and keep working."},{"problem":"A tool answers 429","cause":"Gong allows 3 calls a second and 10,000 a day across your whole company, including every other integration.","fix":"Wait as the message says and try again. If it lasts all day, the daily limit is used up. Gong can raise it if you ask through help.gong.io."},{"problem":"A call is missing, or has no transcript","cause":"Private calls are left out of the API, and a recent call may still be processing.","fix":"Check the call in Gong. If it is new, try again later."},{"problem":"Meeting tools answer 403","cause":"Gong keeps the Meetings API in limited release.","fix":"Ask your Gong contact to turn it on. Nothing else is affected."}]} />
+
+## Related links
+
+- [Gong API documentation](https://help.gong.io/docs/receive-access-to-the-api)
+- [Gong credentials screen](https://app.gong.io/company/api-authentication?currentTab=MY_API_TAB)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

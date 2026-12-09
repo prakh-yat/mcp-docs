@@ -1,0 +1,212 @@
+{
+  "slug": "circle",
+  "credentialSummary": "You paste one value into Awwtomation: an Admin V2 token from Settings, Developers, Tokens in Circle. One token belongs to one community, so there is nothing to choose afterwards. Two more tokens are optional, for acting as a member and for the Data API.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Circle community on the Business plan or higher: the Professional plan does not include Circle's APIs",
+    "Admin access to the community, since only admins can create tokens",
+    "Nothing to apply for: the token works straight away",
+    "This is Circle the community platform at circle.so, not Circle the payments company"
+  ],
+  "console": {
+    "name": "Circle",
+    "entryUrl": "https://app.circle.so",
+    "theme": "light",
+    "brand": "#506CF0",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "account": "Sam Lee",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Members",
+        "icon": "Users"
+      },
+      {
+        "label": "Spaces",
+        "icon": "LayoutGrid"
+      },
+      {
+        "label": "Posts",
+        "icon": "FileText"
+      },
+      {
+        "label": "Events",
+        "icon": "Calendar"
+      },
+      {
+        "label": "Developers",
+        "icon": "Code"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Developers in your community's settings",
+      "body": "Sign in to your Circle community as an admin. Go to **Settings**, then **Developers**, then **Tokens**. The address depends on your community, so go through the menu.",
+      "url": "https://api.circle.so/apis/admin-api/quick-start",
+      "screen": {
+        "url": "your-community.circle.so/settings",
+        "sidebarActive": "Developers",
+        "breadcrumb": "Settings / Developers / Tokens",
+        "bodyTitle": "Tokens",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Your request usage for the month also shows under Developers."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create an Admin V2 token",
+      "body": "Create a new token and set its type to **Admin V2**. The type matters: Admin V1 and Headless Auth tokens look the same but do not work on this API. Copy the token, and keep it private, because it can read and change everything in your community.",
+      "url": "https://api.circle.so/apis/admin-api/quick-start",
+      "screen": {
+        "url": "your-community.circle.so/settings",
+        "sidebarActive": "Developers",
+        "breadcrumb": "Settings / Developers / Tokens",
+        "bodyTitle": "New token",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Token",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation"
+              },
+              {
+                "label": "Type",
+                "value": "Admin V2",
+                "hint": "Pick this one"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Connect in Awwtomation",
+      "body": "Paste the token into Awwtomation's Circle form and click **Connect**. Awwtomation reads your community's details once to check it, and labels the connection with your community's name.",
+      "url": "https://api.circle.so/apis/admin-api/quick-start"
+    },
+    {
+      "title": "Check it is connected",
+      "body": "The Circle card in Awwtomation reads **Connected**, with your community's name. New connections start read-only, so posting, inviting members and sending messages wait until an owner or admin allows write actions in Awwtomation.",
+      "url": null,
+      "screen": {
+        "url": "app.awwtomation.com",
+        "sidebarActive": null,
+        "breadcrumb": "Connectors / Circle",
+        "bodyTitle": "Circle",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Connection",
+            "rows": [
+              [
+                "Status",
+                "Connected"
+              ],
+              [
+                "Account",
+                "Acme Community"
+              ],
+              [
+                "Access",
+                "Read only"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Optional: add the member and data tools",
+      "body": "Most people can stop here. Under **More options** on the form you can add two things. A **Headless Auth** token with one member's email adds tools that act as that member: their notifications, bookmarks, chats and likes. Each member who uses them counts toward Circle's monthly active member allowance. A **Data API** token adds your community's event history, and the Data API is a paid add-on you arrange with Circle.",
+      "url": "https://api.circle.so/apis/headless/quick-start"
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Admin V2 token",
+      "why": "Circle has no narrower kind and no scopes to choose: it can read and change everything in the community. To limit the AI, keep write actions off in Awwtomation: every tool that changes something is then hidden and refused."
+    },
+    {
+      "scope": "Headless Auth token (optional)",
+      "why": "Lets Awwtomation sign in as the one member you name, so the member tools act as them. The AI cannot switch to another member, and it never sees the sign-in."
+    },
+    {
+      "scope": "Data API token (optional)",
+      "why": "Read-only event history. Needs Circle's paid Data API add-on."
+    }
+  ],
+  "verify": "Awwtomation shows the Circle connector as Connected, labelled with your community's name, after one read of your community's details.",
+  "troubleshooting": [
+    {
+      "problem": "Circle did not accept this token",
+      "cause": "The token's type is Admin V1 or Headless Auth, it was copied only in part, or it was deleted.",
+      "fix": "Under Settings, Developers, Tokens, create a token with the type Admin V2, and paste that in full."
+    },
+    {
+      "problem": "Circle says this community's plan does not include the Admin API",
+      "cause": "The community is on the Professional plan. Circle answers 403 until the plan includes its APIs.",
+      "fix": "Move to the Business plan or higher in Circle, then connect again."
+    },
+    {
+      "problem": "Circle found no member with that email",
+      "cause": "The email under More options is not a member of this community.",
+      "fix": "Use the email that member signs in with, or leave both member fields empty."
+    },
+    {
+      "problem": "The Headless Auth token belongs to a different community",
+      "cause": "The two tokens came from two communities.",
+      "fix": "Create both under Settings, Developers, Tokens in the same community."
+    },
+    {
+      "problem": "A tool answers that it needs a Headless Auth or Data API token",
+      "cause": "It is a member or data tool, and those tokens are optional.",
+      "fix": "Reconnect Circle and add the token under More options. Most member actions also have an admin tool that needs nothing extra."
+    },
+    {
+      "problem": "Circle is limiting requests",
+      "cause": "Circle allows 2000 requests per 5 minutes from one address, and Awwtomation also keeps each connection to a fair share of that.",
+      "fix": "Wait a few minutes and try again, and ask for fewer things at once."
+    },
+    {
+      "problem": "Your request count is higher than expected",
+      "cause": "Every call counts toward your plan's monthly requests, including ones Circle refuses, and requests past the allowance are billed. It takes about five minutes to show.",
+      "fix": "Watch usage under Settings, Developers. Keep write actions off and ask for what you need with a filter rather than whole lists."
+    },
+    {
+      "problem": "A post could not be created in a space",
+      "cause": "Basic posts go only in discussion spaces. Event, course, chat and image spaces take their own kinds of content.",
+      "fix": "Pick a discussion space, or ask for an event, a lesson or an image post instead."
+    }
+  ],
+  "apiBaseUrl": "https://app.circle.so/api/admin/v2",
+  "sources": [
+    "https://api.circle.so/apis/admin-api/quick-start",
+    "https://api.circle.so/apis/admin-api/usage-and-limits",
+    "https://api.circle.so/apis/admin-api/usage-and-limits/optimizing-usage",
+    "https://api.circle.so/apis/headless/quick-start",
+    "https://api.circle.so/apis/headless/usage-and-limits",
+    "https://api.circle.so/apis/data-api",
+    "https://api-headless.circle.so/api/admin/v2/swagger.yaml",
+    "https://circle.so/pricing"
+  ]
+}

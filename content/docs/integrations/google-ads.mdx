@@ -1,0 +1,134 @@
+---
+title: "Google Ads"
+description: "Connect Google Ads to manage campaigns, ad groups, ads, keywords, and budgets, and track conversions and performance. MCP setup for Claude and ChatGPT."
+slug: "google-ads"
+authKind: "oauth"
+category: "Ads & Social"
+providerDocsUrl: "https://developers.google.com/google-ads/api/docs/start"
+tagline: "Connect Google Ads to manage campaigns, ad groups, ads, keywords, and budgets, and track conversions and performance."
+---
+You end up with three values: an OAuth Client ID and Client Secret from a Google Cloud project, plus a 22-character developer token from your Google Ads manager account's API Center.
+
+<FactRow items={[{"label":"Setup time","value":"20 min, plus a few business days if your developer token still needs review"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://googleads.googleapis.com"},{"label":"Rate limits","value":"Limits follow the developer token's access level rather than a fixed rate. Test Account access is restricted to test accounts at 15,000 operations per day, Explorer access reaches production accounts at 2,880 operations per day, Basic allows 15,000 per day, and Standard is effectively unlimited for most services. Individual accounts are additionally throttled with RESOURCE_TEMPORARILY_EXHAUSTED."}]} />
+
+## What you need
+
+- A Google Ads manager (MCC) account. The API Center only exists there, and it cannot be a test manager account.
+- Owner or Editor on a Google Cloud project. A free project is fine, and the Google Ads API carries no Cloud charge.
+- A live company website URL and a monitored contact email, both asked for on the API Access form.
+- A developer token above Test Account access. New tokens only reach Google Ads test accounts until you apply for Explorer, Basic or Standard.
+
+## Get your Google Ads credentials
+
+<Steps>
+
+<Step>
+
+### Enable the Google Ads API on your Cloud project
+
+Pick or create a project in the project chip at the top, then open **APIs & Services → Library**. Search for **Google Ads API** and click **Enable**.
+
+[Go to this page in Google Ads](https://console.cloud.google.com/apis/library/googleads.googleapis.com)
+
+<StepScreen console={{"name":"Google Cloud Console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Puzzle","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-ads-connector","actions":["Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/apis/library/googleads.googleapis.com","sidebarActive":"Library","breadcrumb":"APIs & Services / Library / Google Ads API","bodyTitle":"Google Ads API","bodySubtitle":"Google LLC","elements":[{"kind":"toolbar","buttons":[{"label":"Enable","primary":true,"mark":true},{"label":"Try this API","primary":false}]},{"kind":"kv","title":"Details","rows":[["Type","APIs & services"],["Category","Advertising"],["Service name","googleads.googleapis.com"],["Project","acme-ads-connector"]]},{"kind":"note","text":"Enable the API on the same project that will own the OAuth client."}]}} />
+
+</Step>
+
+<Step>
+
+### Publish the OAuth app
+
+Open **Google Auth Platform → Branding** and fill in **App name** and **User support email**. Then open **Audience**, set **User type** to **External**, and click **Publish app**.
+
+[Go to this page in Google Ads](https://console.cloud.google.com/auth/audience)
+
+<StepScreen console={{"name":"Google Cloud Console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Puzzle","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-ads-connector","actions":["Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/audience","sidebarActive":"Audience","breadcrumb":"Google Auth Platform / Audience","bodyTitle":"Audience","bodySubtitle":"Choose who can request access to your app's data.","elements":[{"kind":"banner","tone":"warn","text":"Publishing status: Testing. Refresh tokens issued while an app is in Testing expire after 7 days."},{"kind":"panel","title":"Publishing status","fields":[{"label":"User type","value":"External","mono":false},{"label":"Publishing status","value":"Testing","mono":false},{"label":"App name","value":"Awwtomation Google Ads","mono":false}],"buttons":[{"label":"Publish app","primary":true,"mark":true}]},{"kind":"empty","text":"No test users","hint":"Test users are only needed while the app stays in Testing."},{"kind":"note","text":"Publishing needs no Google review for the adwords scope."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a Web application OAuth client
+
+Go to **Google Auth Platform → Clients** and click **Create client**, then set **Application type** to **Web application** and paste Awwtomation's callback URL into **Authorized redirect URIs**. Click **Create**, then copy the **Client ID** and **Client secret** from the dialog.
+
+[Go to this page in Google Ads](https://console.cloud.google.com/auth/clients)
+
+<StepScreen console={{"name":"Google Cloud Console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Puzzle","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-ads-connector","actions":["Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/clients","sidebarActive":"Clients","breadcrumb":"Google Auth Platform / Clients","bodyTitle":"Create OAuth client ID","bodySubtitle":"A client is the credential your app uses to call Google's OAuth 2.0 endpoint.","elements":[{"kind":"panel","title":"Client details","fields":[{"label":"Application type","value":"Web application","mono":false},{"label":"Name","value":"Awwtomation Google Ads","mono":false},{"label":"Authorized JavaScript origins","value":"","placeholder":"https://www.example.com","mono":true},{"label":"Authorized redirect URIs","value":"https://app.awwtomation.com/api/providers/google/callback","mono":true}],"buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"modal","title":"OAuth client created","fields":[{"label":"Client ID","value":"4172****-8k1n****.apps.googleusercontent.com","mono":true},{"label":"Client secret","value":"GOCSPX-****************4a2f","mono":true}],"buttons":[{"label":"Download JSON","primary":false},{"label":"OK","primary":true,"mark":true}]},{"kind":"note","text":"Copy the redirect URI from Awwtomation rather than retyping it. Google matches it character for character."}]}} />
+
+</Step>
+
+<Step>
+
+### Apply for a developer token in the API Center
+
+Sign in to your Google Ads **manager (MCC) account** and open **Admin → API Center**, or go straight to ads.google.com/aw/apicenter. Complete the **API Access** form, accept the terms, and submit it.
+
+[Go to this page in Google Ads](https://ads.google.com/aw/apicenter)
+
+</Step>
+
+<Step>
+
+### Paste all three values into Awwtomation
+
+Copy the 22-character **Developer token** from the API Center. In Awwtomation fill **OAuth Client ID**, **OAuth Client Secret** and **Developer Token**, save, then run the Google Ads sign-in.
+
+[Go to this page in Google Ads](https://ads.google.com/aw/apicenter)
+
+</Step>
+
+</Steps>
+
+## Add Google Ads to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Google Ads through its own Google app. When the form says **One click, no setup**, click **Connect Google**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+One Google sign-in can cover several Google connectors: tick the others under **Also connect with this sign-in** and each one becomes its own connection.
+
+In the Awwtomation app, open **Marketplace** and pick **Google Ads** to open **Connect Google Ads**. When you use your own app, the form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="google-ads" />
+
+<CallbackUrl slug="google-ads" />
+
+**Accounts.** The form has no workspace step: you choose the accounts to connect, and the workspace each one goes in, after you sign in.
+
+**Connect.** Click **Authorize with Google**, sign in to Google Ads and approve the request. Google Ads signs in with OAuth, so an Owner or Admin has to connect it.
+
+### Choose the accounts to connect
+
+After you sign in, Awwtomation lists the accounts this login can reach under **Select accounts to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each account becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Google Ads; the switch then shows **Grant write access at Google Ads**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Google Ads while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Google Ads shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="google-ads" notes={[{"scope":"https://www.googleapis.com/auth/adwords","why":"The single scope the Google Ads API uses. It covers every Awwtomation Google Ads tool, including campaigns, ad groups, ads, keywords, budgets and reporting."}]} />
+
+## Check the connection
+
+The Google Ads connector in Awwtomation flips to Connected after the Google sign-in, and asking for your accessible customer accounts returns your real account names and 10-digit customer IDs.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"DEVELOPER_TOKEN_NOT_APPROVED","cause":"Your token is still at Test Account access, so it can only call Google Ads test accounts.","fix":"Apply for a higher access level in the API Center. Explorer reaches production accounts at a low daily cap, and Basic or Standard requires review. Point the connection at a test account in the meantime."},{"problem":"accessNotConfigured, Google Ads API has not been used in project ...","cause":"The Google Ads API is not enabled on the Cloud project that owns the OAuth client.","fix":"Enable Google Ads API in APIs & Services → Library on that exact project, then retry after a minute."},{"problem":"redirect_uri_mismatch on the consent screen","cause":"The callback URL on the OAuth client does not match the one Awwtomation sends, often by a trailing slash.","fix":"Copy Awwtomation's callback URL from the connector page and paste it into Authorized redirect URIs. Do not retype it."},{"problem":"The connection works for a week, then invalid_grant","cause":"The Cloud project's OAuth app is still in Testing, and Google expires those refresh tokens after 7 days.","fix":"Open Google Auth Platform → Audience, click Publish app, then reconnect once to get a durable refresh token."},{"problem":"Google shows a \"Google hasn't verified this app\" warning","cause":"The app is published but not verified, which is normal for an internal integration using only the adwords scope.","fix":"Click Advanced, then continue. The warning appears once per user."},{"problem":"There is no API Center in my Google Ads account","cause":"You are signed in to a regular Google Ads account, or to a test manager account.","fix":"Create or switch to a real manager (MCC) account at ads.google.com and open Admin → API Center there. One token then covers the accounts under it."},{"problem":"USER_PERMISSION_DENIED on a customer account","cause":"The Google account you signed in with has no access to that Google Ads customer, or the call is not going through the manager account.","fix":"Grant that Google account access in Google Ads → Admin → Access and security, then reconnect."}]} />
+
+## Related links
+
+- [Google Ads API documentation](https://developers.google.com/google-ads/api/docs/start)
+- [Google Ads credentials screen](https://console.cloud.google.com/auth/clients)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

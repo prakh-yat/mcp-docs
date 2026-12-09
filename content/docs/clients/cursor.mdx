@@ -1,0 +1,103 @@
+---
+title: Grok Build (formerly Cursor)
+seoTitle: Connect Cursor (Grok Build) to Awwtomation
+description: Connect Cursor, now the Grok Build app, to Awwtomation with the install link or mcp.json, switch it on under Customize then MCPs, and sign in with OAuth.
+---
+
+Cursor became the Grok Build desktop app on 30 November 2026, and it still reads Cursor's `mcp.json` files. Add Awwtomation with the install link or by editing `mcp.json`, switch it on under **Customize → MCPs**, then sign in and approve your connectors.
+
+<FactRow
+  items={[
+    { label: "Server name", value: "awwtomation" },
+    { label: "URL", value: "https://app.awwtomation.com/mcp" },
+    { label: "Config file", value: "~/.cursor/mcp.json" },
+    { label: "Sign-in", value: "OAuth, from Customize → MCPs" }
+  ]}
+/>
+
+<Callout type="info">
+  On a team, an admin can limit which servers run with the **MCP Allowlist**. If Awwtomation will not start, ask them to allow it.
+</Callout>
+
+## Add Awwtomation with the install link
+
+[Add to Grok Build](cursor://anysphere.cursor-deeplink/mcp/install?name=awwtomation&config=eyJ1cmwiOiJodHRwczovL2FwcC5hd3d0b21hdGlvbi5jb20vbWNwIn0%3D)
+
+The link opens Grok Build and asks whether to add Awwtomation. Confirm it, then sign in from **Customize → MCPs** (step 2 below). If the link does nothing, [open it through cursor.com](https://cursor.com/en/install-mcp?name=awwtomation&config=eyJ1cmwiOiJodHRwczovL2FwcC5hd3d0b21hdGlvbi5jb20vbWNwIn0%3D) instead.
+
+## Connect Grok Build to Awwtomation by hand
+
+<Steps>
+<Step>
+
+### Add Awwtomation to mcp.json
+
+Open `~/.cursor/mcp.json` to use Awwtomation in every project, or `.cursor/mcp.json` inside a project for that project only. Add the `awwtomation` entry under `mcpServers`, next to any servers already there:
+
+```json
+{
+  "mcpServers": {
+    "awwtomation": {
+      "url": "https://app.awwtomation.com/mcp"
+    }
+  }
+}
+```
+
+Save the file and restart Grok Build.
+
+</Step>
+<Step>
+
+### Switch it on and sign in
+
+Open **Customize** in the sidebar, then **MCPs**. Awwtomation appears with a toggle. Switch it on and click the sign-in prompt that shows up beside it.
+
+</Step>
+<Step>
+
+### Approve the connectors
+
+Grok Build opens Awwtomation in your browser. Sign in if you need to, tick the connections the agent may reach, and press **Authorize**.
+
+</Step>
+<Step>
+
+### Confirm the tools loaded
+
+Awwtomation's tools appear in the tools list at the top of the chat panel. Ask the agent to `list_connections` to see what it was granted.
+
+</Step>
+</Steps>
+
+## Troubleshooting
+
+<Troubleshooting
+  items={[
+    {
+      problem: "The install button does nothing",
+      cause: "The link needs the Grok Build desktop app (formerly Cursor) on this computer.",
+      fix: "Try the cursor.com link, or add Awwtomation to mcp.json by hand."
+    },
+    {
+      problem: "Awwtomation is not listed after editing mcp.json",
+      cause: "The change only shows after a restart, and the entry has to sit in valid JSON.",
+      fix: "Save the file, restart Grok Build, and check the JSON is valid with awwtomation inside mcpServers."
+    },
+    {
+      problem: "Awwtomation will not start on a team account",
+      cause: "A team admin can restrict servers with the MCP Allowlist.",
+      fix: "Ask the admin to add Awwtomation to the allowlist."
+    },
+    {
+      problem: "Connected, but no tools show",
+      cause: "The agent only gets the connections you ticked on the consent screen.",
+      fix: "Connect a tool in Awwtomation first, then remove Awwtomation from Grok Build and add it again so it asks for consent once more."
+    }
+  ]}
+/>
+
+## Related
+
+- [VS Code](/docs/clients/vscode/) and [Devin Desktop (formerly Windsurf)](/docs/clients/windsurf/) are other editors with their own steps.
+- [Grok Build MCP documentation](https://docs.grok.com/build/agents-window/mcp)

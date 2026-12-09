@@ -1,0 +1,136 @@
+---
+title: "Google Analytics 4"
+description: "Connect Google Analytics 4 to run analytics reports, view realtime data, explore audiences, and manage properties. MCP setup guide for Claude and ChatGPT."
+slug: "google-analytics"
+authKind: "oauth"
+category: "Analytics & SEO"
+providerDocsUrl: "https://developers.google.com/analytics/devguides/reporting/data/v1"
+tagline: "Connect Google Analytics 4 to run analytics reports, view realtime data, explore audiences, and manage properties."
+---
+You end up with two values from one Google Cloud OAuth client, the Client ID (…apps.googleusercontent.com) and the Client secret (GOCSPX-…), which you paste into Awwtomation's OAuth Client ID and OAuth Client Secret fields.
+
+<FactRow items={[{"label":"Setup time","value":"12 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://analyticsdata.googleapis.com/v1beta"},{"label":"Rate limits","value":"Standard (free) GA4 properties get 200,000 Data API core tokens per property per day, 40,000 per hour, and at most 10 concurrent requests."}]} />
+
+## What you need
+
+- A Google account with at least Viewer access on the GA4 property you want to read
+- A Google Cloud project you can edit. The free tier is fine, because the Analytics APIs cost nothing
+- The Awwtomation callback URL, copied from the connector screen before you start
+- Editor or Owner on the Cloud project, so you can enable APIs and create OAuth clients
+
+## Get your Google Analytics 4 credentials
+
+<Steps>
+
+<Step>
+
+### Pick or create a Google Cloud project
+
+Open the Google Cloud console and click the **project picker** in the top bar. Select an existing project, or click **New project** and name it `awwtomation-analytics`.
+
+[Go to this page in Google Analytics 4](https://console.cloud.google.com/projectcreate)
+
+</Step>
+
+<Step>
+
+### Enable both Analytics APIs
+
+Go to **APIs & Services → Library**, search for **Google Analytics Data API** and click **Enable**. Return to the library and do the same for the **Google Analytics Admin API**.
+
+[Go to this page in Google Analytics 4](https://console.cloud.google.com/apis/library)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Page usage agreements","icon":"FileText","section":"APIs & Services"},{"label":"Domain verification","icon":"Globe","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Key","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"awwtomation-analytics","actions":["Gemini","Cloud Shell","Notifications","Help","Support"]}}} screen={{"url":"console.cloud.google.com/apis/library/analyticsdata.googleapis.com","sidebarActive":"Library","breadcrumb":"APIs & Services / Library / Product details","bodyTitle":"Google Analytics Data API","bodySubtitle":"Accesses report data in Google Analytics.","elements":[{"kind":"toolbar","buttons":[{"label":"Enable","primary":true,"mark":true},{"label":"Try this API","primary":false,"mark":false}]},{"kind":"kv","title":"Additional details","rows":[["Type","APIs & services"],["Last updated","Aug 12, 2026"],["Category","Analytics, Google Enterprise APIs"],["Service name","analyticsdata.googleapis.com"]]},{"kind":"table","head":["API","Status","Requests (30d)"],"rows":[["Google Analytics Data API",{"pill":"Not enabled","tone":"neutral"},"0"],["Google Analytics Admin API",{"pill":"Not enabled","tone":"neutral"},"0"]]},{"kind":"note","text":"Both APIs must be enabled on the same project that will own the OAuth client."}]}} />
+
+</Step>
+
+<Step>
+
+### Fill in Branding, then publish the app
+
+Open **Google Auth Platform → Branding** and enter the **App name** and **User support email**. Open **Audience**, set **User type** to **External**, and click **Publish app**.
+
+[Go to this page in Google Analytics 4](https://console.cloud.google.com/auth/audience)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Page usage agreements","icon":"FileText","section":"APIs & Services"},{"label":"Domain verification","icon":"Globe","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Key","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"awwtomation-analytics","actions":["Gemini","Cloud Shell","Notifications","Help","Support"]}}} screen={{"url":"console.cloud.google.com/auth/audience","sidebarActive":"Audience","breadcrumb":"Google Auth Platform / Audience","bodyTitle":"Audience","bodySubtitle":"Choose who can access your app and manage your test users.","elements":[{"kind":"banner","tone":"warn","text":"Your app is in Testing. Refresh tokens issued to test users expire after 7 days."},{"kind":"kv","title":"Publishing status","rows":[["User type","External"],["Publishing status","Testing"],["Test users","1 of 100"]]},{"kind":"toolbar","buttons":[{"label":"Publish app","primary":true,"mark":true},{"label":"Back to testing","primary":false,"mark":false}]},{"kind":"note","text":"Publishing needs no Google review. It adds a one-time unverified-app screen where you click Advanced and continue."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a Web application OAuth client
+
+Go to **Google Auth Platform → Clients** and click **Create client**. Set **Application type** to **Web application**, name it `Awwtomation`, then click **Add URI** under **Authorized redirect URIs** and paste the callback URL copied from Awwtomation.
+
+[Go to this page in Google Analytics 4](https://console.cloud.google.com/auth/clients/create)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Page usage agreements","icon":"FileText","section":"APIs & Services"},{"label":"Domain verification","icon":"Globe","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Key","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"awwtomation-analytics","actions":["Gemini","Cloud Shell","Notifications","Help","Support"]}}} screen={{"url":"console.cloud.google.com/auth/clients/create","sidebarActive":"Clients","breadcrumb":"Google Auth Platform / Clients / Create client","bodyTitle":"Create OAuth client ID","bodySubtitle":"A client ID is used to identify a single app to Google's OAuth servers.","elements":[{"kind":"panel","title":"Client details","fields":[{"label":"Application type","value":"Web application","placeholder":null,"mono":false},{"label":"Name","value":"Awwtomation","placeholder":null,"mono":false},{"label":"Authorized JavaScript origins","value":"","placeholder":"https://www.example.com","mono":true},{"label":"Authorized redirect URIs","value":"https://app.awwtomation.com/api/providers/google/callback","placeholder":"https://","mono":true}],"checks":[],"buttons":[{"label":"Add URI","primary":false,"mark":false},{"label":"Create","primary":true,"mark":true}]},{"kind":"note","text":"Google matches the redirect URI character for character, including any trailing slash."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and secret into Awwtomation
+
+Copy both values from the **OAuth client created** dialog before you close it. Paste them into Awwtomation's **OAuth Client ID** and **OAuth Client Secret** fields, click **Connect**, and pick the Google account with access to your GA4 property.
+
+[Go to this page in Google Analytics 4](https://console.cloud.google.com/auth/clients)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Page usage agreements","icon":"FileText","section":"APIs & Services"},{"label":"Domain verification","icon":"Globe","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Key","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"awwtomation-analytics","actions":["Gemini","Cloud Shell","Notifications","Help","Support"]}}} screen={{"url":"console.cloud.google.com/auth/clients","sidebarActive":"Clients","breadcrumb":"Google Auth Platform / Clients","bodyTitle":"Clients","bodySubtitle":"OAuth clients that can request tokens for this project.","elements":[{"kind":"modal","title":"OAuth client created","fields":[{"label":"Client ID","value":"418***-a7f2q****.apps.googleusercontent.com","mono":true},{"label":"Client secret","value":"GOCSPX-****************9d1c","mono":true}],"buttons":[{"label":"Download JSON","primary":false,"mark":false},{"label":"OK","primary":true,"mark":true}]},{"kind":"table","head":["Name","Type","Client ID","Status","Creation date"],"rows":[[{"t":"Awwtomation","sub":"Web application"},"Web application","418***-a7f2q****",{"pill":"Enabled","tone":"success"},"Mar 4, 2026"]]},{"kind":"note","text":"Google stores only a hash of the secret. Once this dialog closes it shows the last four characters and nothing more."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Google Analytics 4 to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Google Analytics 4 through its own Google app. When the form says **One click, no setup**, click **Connect Google**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+One Google sign-in can cover several Google connectors: tick the others under **Also connect with this sign-in** and each one becomes its own connection.
+
+In the Awwtomation app, open **Marketplace** and pick **Google Analytics 4** to open **Connect Google Analytics 4**.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="google-analytics" />
+
+<CallbackUrl slug="google-analytics" />
+
+**Accounts.** The form has no workspace step: you choose the properties to connect, and the workspace each one goes in, after you sign in.
+
+**Connect.** Click **Authorize with Google**, sign in to Google Analytics 4 and approve the request. Google Analytics 4 signs in with OAuth, so an Owner or Admin has to connect it.
+
+### Choose the properties to connect
+
+After you sign in, Awwtomation lists the properties this login can reach under **Select properties to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each property becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Google Analytics 4; the switch then shows **Grant write access at Google Analytics 4**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Google Analytics 4 while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Google Analytics 4 shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="google-analytics" notes={[{"scope":"https://www.googleapis.com/auth/analytics.readonly","why":"Every report, realtime query, metadata lookup and property listing Awwtomation performs."},{"scope":"https://www.googleapis.com/auth/analytics.edit","why":"Only needed for the write-side Admin API tools such as creating custom dimensions, key events, audiences or data streams. Drop it if you want a read-only connection."}]} />
+
+## Check the connection
+
+Awwtomation lists your GA4 properties by name after the consent screen, and asking for last week's sessions by channel returns numbers that match the Google Analytics UI.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Error 400: redirect_uri_mismatch","cause":"The Authorized redirect URI on the OAuth client is not byte-identical to the callback Awwtomation sends.","fix":"Copy the callback straight out of Awwtomation, paste it into Google Auth Platform → Clients → your client → Authorized redirect URIs, save, and retry. Changes can take a few minutes to propagate."},{"problem":"The connection works for a week, then fails with invalid_grant","cause":"The OAuth app is still in Testing, so Google expires its refresh tokens after exactly 7 days.","fix":"Google Auth Platform → Audience → Publish app, then reconnect once in Awwtomation to mint a fresh refresh token."},{"problem":"403 accessNotConfigured or SERVICE_DISABLED","cause":"The Analytics Data API or the Analytics Admin API was never enabled on the project that owns this client.","fix":"APIs & Services → Library, enable both Google Analytics Data API and Google Analytics Admin API on the same project, then retry."},{"problem":"Connected, but no properties are listed","cause":"The Google account you consented with has no GA4 access, or you picked the wrong account at the chooser.","fix":"Give that account at least Viewer on the property in GA4 Admin → Property access management, then disconnect and reconnect."},{"problem":"429 RESOURCE_EXHAUSTED on big date ranges","cause":"Wide reports burn core tokens fast on standard properties.","fix":"Narrow the date range or the number of dimensions, or spread requests out. The hourly bucket refills every hour."}]} />
+
+## Related links
+
+- [Google Analytics 4 API documentation](https://developers.google.com/analytics/devguides/reporting/data/v1)
+- [Google Analytics 4 credentials screen](https://console.cloud.google.com/auth/clients)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

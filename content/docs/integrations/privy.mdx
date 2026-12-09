@@ -1,0 +1,107 @@
+---
+title: "Privy"
+description: "Connect Privy to manage store contacts and consent, see popup, email and SMS results, report orders, and send events that start flows."
+slug: "privy"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://help.privy.com/docs/api-reference/api-tokens"
+tagline: "Connect Privy to manage store contacts and consent, see popup, email and SMS results, report orders, and send events that start flows."
+---
+You paste one value into Awwtomation: a Privy API token, made in the Privy dashboard under Settings, API Tokens. If the token can reach subaccounts, you then choose which account the connection is for.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.privy.com/v1"},{"label":"Rate limits","value":"Per account across all its tokens, by default: 60 requests a minute and 10,000 a day. A 429 answer says how many seconds to wait in Retry-After."}]} />
+
+## What you need
+
+- A Privy account at privy.com on a paid plan: Privy only offers API access on paid accounts. This is the popups, email and SMS platform for online stores, not the wallet company at privy.io
+- If you manage subaccounts and want to reach them from the parent account's token, decide which ones before you create the token: this cannot be changed later
+- For product and coupon code tools, a Shopify or BigCommerce store connected to Privy
+
+## Get your Privy credentials
+
+<Steps>
+
+<Step>
+
+### Open API Tokens in your Privy settings
+
+Sign in to the [Privy dashboard](https://dashboard.privy.com), select **Settings** in the lower left corner, then **API Tokens**. In a subaccount, this page makes a token for that subaccount only.
+
+[Go to this page in Privy](https://dashboard.privy.com)
+
+<StepScreen console={{"name":"Privy","theme":"light","brand":"#052B37","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Displays","icon":"LayoutGrid"},{"label":"Campaigns","icon":"Mail"},{"label":"Flows","icon":"Zap"},{"label":"Contacts","icon":"Users"},{"label":"Reports","icon":"ChartBar"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"My Store","actions":["Help"]}}} screen={{"url":"dashboard.privy.com","sidebarActive":"Settings","breadcrumb":"Settings / API Tokens","bodyTitle":"API Tokens","elements":[{"kind":"toolbar","buttons":[{"label":"Create Token","primary":true,"mark":true}]},{"kind":"empty","text":"No API tokens yet","hint":"Create a token to use the Privy API."}]}} />
+
+</Step>
+
+<Step>
+
+### Create the token
+
+Click **Create Token**. Enter a name such as **Awwtomation**, tick the permissions and pick how long it lasts. Tick every permission for full use, or only those ending in **_read** to keep the token read-only. **No expiration** means you will not have to reconnect. If your account has subaccounts, choose **Parent only**, **All subaccounts** or **Selected subaccounts**.
+
+[Go to this page in Privy](https://dashboard.privy.com)
+
+<StepScreen console={{"name":"Privy","theme":"light","brand":"#052B37","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Displays","icon":"LayoutGrid"},{"label":"Campaigns","icon":"Mail"},{"label":"Flows","icon":"Zap"},{"label":"Contacts","icon":"Users"},{"label":"Reports","icon":"ChartBar"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"My Store","actions":["Help"]}}} screen={{"url":"dashboard.privy.com","sidebarActive":"Settings","breadcrumb":"Settings / API Tokens","bodyTitle":"API Tokens","elements":[{"kind":"modal","title":"Create Token","fields":[{"label":"Name","value":"Awwtomation","placeholder":"Name this token","mono":false},{"label":"Expiration","value":"No expiration","placeholder":null,"mono":false}],"checks":[{"label":"contacts_read","checked":true},{"label":"contacts_write","checked":true},{"label":"campaigns_read","checked":true},{"label":"flows_read","checked":true},{"label":"displays_read","checked":true},{"label":"segments_read","checked":true},{"label":"coupons_read","checked":true},{"label":"orders_read","checked":true},{"label":"orders_write","checked":true},{"label":"products_read","checked":true},{"label":"reports_read","checked":true},{"label":"events_write","checked":true}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Create Token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Copy the token now. Privy shows it only once and you cannot view it again. It starts with **privy_**.
+
+[Go to this page in Privy](https://dashboard.privy.com)
+
+<StepScreen console={{"name":"Privy","theme":"light","brand":"#052B37","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Displays","icon":"LayoutGrid"},{"label":"Campaigns","icon":"Mail"},{"label":"Flows","icon":"Zap"},{"label":"Contacts","icon":"Users"},{"label":"Reports","icon":"ChartBar"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"My Store","actions":["Help"]}}} screen={{"url":"dashboard.privy.com","sidebarActive":"Settings","breadcrumb":"Settings / API Tokens","bodyTitle":"API Tokens","elements":[{"kind":"banner","tone":"warn","text":"Copy your token now. You will not be able to view it again."},{"kind":"panel","title":"Awwtomation","fields":[{"label":"API token","value":"privy_••••••••••••••••••••••••••••••••••••a1b2","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation and choose the account
+
+In Awwtomation, paste the token into **API token** and connect. Awwtomation checks it and lists your Privy account and any subaccounts the token reaches. Choose the account this connection is for; each one goes into its own Awwtomation workspace. The connection is then locked to it.
+
+</Step>
+
+</Steps>
+
+## Add Privy to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Privy** to open **Connect Privy**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="privy" />
+
+**Accounts.** The form has no workspace step: you choose the accounts to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Privy and shows the account it reached, and whether the key can make changes or is read-only. **Connect Privy** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the accounts to connect
+
+After you sign in, Awwtomation lists the accounts this login can reach under **Select accounts to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each account becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Privy while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Privy connection Verified with your account's name. Asking the AI how the store did over the last 30 days returns signups, subscribers and attributed revenue, and the privy_check_access tool lists which read permissions the token holds.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Privy did not accept this API token","cause":"","fix":"The token has expired or been revoked, or was not copied whole. Tokens cannot be viewed twice, so create a new one under Settings, API Tokens and paste that."},{"problem":"Privy says API access is not on for this account","cause":"","fix":"API access comes with a paid Privy plan. Upgrade, or if you already pay, email support@privy.com and ask them to turn it on."},{"problem":"A tool is refused for a missing permission","cause":"","fix":"The token was made without it, and the message names which one. Create a new token with it ticked, then connect Privy again in Awwtomation."},{"problem":"This token can no longer reach that subaccount","cause":"","fix":"A token's reach is fixed when it is made. Create a new token that includes the subaccount and connect again, or make the token inside the subaccount."},{"problem":"That looks like a key from the Privy wallet product","cause":"","fix":"privy.io is a different company. Sign in at dashboard.privy.com and create an API token there."},{"problem":"Contact reads say contacts are not ready","cause":"","fix":"Privy has not given this account's contacts API ids yet. Email support@privy.com to have this turned on."},{"problem":"Product tools say no store is connected","cause":"","fix":"Products, collections and coupon code checks read a connected Shopify or BigCommerce store. Connect the store to Privy first."},{"problem":"Privy is limiting requests","cause":"","fix":"All tokens on an account share one limit, by default 60 requests a minute and 10,000 a day. Wait a minute and try again, or ask support@privy.com about higher limits."}]} />
+
+## Related links
+
+- [Privy API documentation](https://help.privy.com/docs/api-reference/api-tokens)
+- [Privy credentials screen](https://dashboard.privy.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

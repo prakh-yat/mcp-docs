@@ -1,0 +1,107 @@
+---
+title: "Vercel"
+description: "Connect Vercel to check deployments and build logs, ship and roll back sites, and manage projects, domains, DNS and environment variables."
+slug: "vercel"
+authKind: "credentials"
+category: "Developer & Infrastructure"
+providerDocsUrl: "https://vercel.com/docs/rest-api"
+tagline: "Connect Vercel to check deployments and build logs, ship and roll back sites, and manage projects, domains, DNS and environment variables."
+---
+You paste one value into Awwtomation: an access token from the Tokens page of your Vercel account settings. If the token reaches several teams, you then choose which team the connection is for.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.vercel.com"},{"label":"Rate limits","value":"Limits are per endpoint and per team or user, for example 500 deployment reads a minute, 120 environment variable writes a minute and 100 deployments a day on Hobby (6,000 on Pro). Over a limit Vercel answers 429 with the time the limit resets."}]} />
+
+## What you need
+
+- A Vercel account. Access tokens are free on every Vercel plan, including Hobby
+- To change projects, deployments, environment variables or domains, a team role that allows it (Owner or Member can do almost everything)
+- If your team requires SAML single sign-on or two-factor authentication, sign in that way before you create the token
+
+## Get your Vercel credentials
+
+<Steps>
+
+<Step>
+
+### Open the Tokens page of your account settings
+
+Sign in at vercel.com. Open your **Account Settings** (from your avatar), then **Tokens**. You can also go straight to vercel.com/account/tokens.
+
+[Go to this page in Vercel](https://vercel.com/account/tokens)
+
+<StepScreen console={{"name":"Vercel","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"General","icon":"User","section":"Account Settings"},{"label":"Tokens","icon":"Key","section":"Account Settings"}],"topbar":{"search":false,"account":"Ada Dev","actions":["Docs"]}}} screen={{"url":"vercel.com/account/tokens","sidebarActive":"Tokens","breadcrumb":"Account Settings / Tokens","bodyTitle":"Tokens","bodySubtitle":"Create and manage access tokens for the Vercel REST API and CLI.","elements":[{"kind":"panel","title":"Create Token","fields":[{"label":"Token Name","value":null,"placeholder":"Enter a name for your token","mono":false},{"label":"Scope","value":"Full Account","placeholder":null,"mono":false},{"label":"Expiration","value":"1 Year","placeholder":null,"mono":false}],"buttons":[{"label":"Create","primary":true,"mark":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Name the token, pick its scope and expiration
+
+Enter a name that tells you what it is for, such as Awwtomation. Open **Scope** and choose **Full Account** to be able to connect any of your teams, or pick one team and then **All Projects**. Choose an **Expiration** (a longer one means fewer reconnects) and click **Create**.
+
+[Go to this page in Vercel](https://vercel.com/account/tokens)
+
+<StepScreen console={{"name":"Vercel","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"General","icon":"User","section":"Account Settings"},{"label":"Tokens","icon":"Key","section":"Account Settings"}],"topbar":{"search":false,"account":"Ada Dev","actions":["Docs"]}}} screen={{"url":"vercel.com/account/tokens","sidebarActive":"Tokens","breadcrumb":"Account Settings / Tokens","bodyTitle":"Tokens","bodySubtitle":"Create and manage access tokens for the Vercel REST API and CLI.","elements":[{"kind":"panel","title":"Create Token","fields":[{"label":"Token Name","value":"Awwtomation","placeholder":"Enter a name for your token","mono":false},{"label":"Scope","value":"Full Account","placeholder":null,"mono":false},{"label":"Expiration","value":"1 Year","placeholder":null,"mono":false}],"buttons":[{"label":"Create","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Vercel shows the new token once; new tokens start with **vcp_**. Copy it now: once you close the dialog you cannot see it again.
+
+[Go to this page in Vercel](https://vercel.com/account/tokens)
+
+<StepScreen console={{"name":"Vercel","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"General","icon":"User","section":"Account Settings"},{"label":"Tokens","icon":"Key","section":"Account Settings"}],"topbar":{"search":false,"account":"Ada Dev","actions":["Docs"]}}} screen={{"url":"vercel.com/account/tokens","sidebarActive":"Tokens","breadcrumb":"Account Settings / Tokens","bodyTitle":"Tokens","bodySubtitle":"Create and manage access tokens for the Vercel REST API and CLI.","elements":[{"kind":"banner","tone":"warn","text":"Make sure to copy your token now. You won't be able to see it again."},{"kind":"panel","title":"Awwtomation","fields":[{"label":"Token","value":"vcp_7Hq2****************************x9Lm","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Done","primary":false,"mark":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation and choose the team
+
+In Awwtomation, paste the token into **Access token** and connect. Awwtomation checks it and lists the Vercel teams it can reach; choose the team this connection is for (each team goes into its own workspace). The connection is then locked to that team. A token limited to one project connects as that project's team and only reaches that project.
+
+</Step>
+
+</Steps>
+
+## Add Vercel to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Vercel** to open **Connect Vercel**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="vercel" />
+
+**Accounts.** The form has no workspace step: you choose the teams to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Vercel and shows the account it reached, and whether the key can make changes or is read-only. **Connect Vercel** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the teams to connect
+
+After you sign in, Awwtomation lists the teams this login can reach under **Select teams to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each team becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Vercel while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Vercel connection Verified with your team's name and records your role, the team's plan, your email and when the token expires. Asking the AI for an overview of a project returns its production URL, recent deployments and domains.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Vercel did not accept this access token...\"","cause":"The token was copied incompletely, it expired on the date chosen when it was made, or it was deleted.","fix":"Create a new token on the **Tokens** page of your account settings and connect again."},{"problem":"\"This token cannot reach any of your Vercel teams...\" or \"cannot reach the Vercel team...\"","cause":"The team requires SAML single sign-on or two-factor authentication and the token was made without it, or the token's scope is a different team.","fix":"Sign in to the team with SSO or two-factor authentication, then create a new token with **Scope** set to **Full Account** or that team."},{"problem":"A tool answers that the connection is bound to a different team","cause":"The AI named another team than the one this connection was made for.","fix":"Ask about the connected team, or connect Vercel again and choose the other team for its own workspace."},{"problem":"Webhook triggers stay quiet","cause":"Account webhooks are available on Vercel Pro and Enterprise teams only.","fix":"On a Hobby team, use the deployment triggers that check on a short cycle instead."}]} />
+
+## Related links
+
+- [Vercel API documentation](https://vercel.com/docs/rest-api)
+- [Vercel credentials screen](https://vercel.com/account/tokens)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

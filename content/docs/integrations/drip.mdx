@@ -1,0 +1,98 @@
+---
+title: "Drip"
+description: "Connect Drip to manage people and tags, build and send emails, run workflows, track carts and orders, and report on email revenue."
+slug: "drip"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://developer.drip.com/#authentication"
+tagline: "Connect Drip to manage people and tags, build and send emails, run workflows, track carts and orders, and report on email revenue."
+---
+You paste one Drip API token from your own User Settings page. There is no app to create and no approval to wait for. If you can open several Drip accounts, you choose which one each connection is for.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.getdrip.com"},{"label":"Rate limits","value":"3,600 requests an hour; 50 an hour on batch endpoints, with up to 1,000 records each; 20 an hour per account on email metrics; 20 an hour and 40 a day per user on test emails. Over a limit returns 429, with Retry-After on metrics and test emails. Several writes to one person at once also return a 429, which does not use up the hourly limit."}]} />
+
+## What you need
+
+- A Drip account you can sign in to
+- If Drip says API access is not enabled for your account, ask support@drip.com to turn it on
+
+## Get your Drip credentials
+
+<Steps>
+
+<Step>
+
+### Open User Settings
+
+Sign in to Drip, open **Settings**, then **User Settings**. The link below goes straight there once you are signed in.
+
+[Go to this page in Drip](https://www.getdrip.com/user/edit)
+
+<StepScreen console={{"name":"Drip","theme":"light","brand":"#F224F2","sidebarDark":false,"nav":[{"label":"People","icon":"Users","section":"Marketing"},{"label":"Campaigns","icon":"Mail","section":"Marketing"},{"label":"Workflows","icon":"Workflow","section":"Marketing"},{"label":"Forms","icon":"FileText","section":"Marketing"},{"label":"Analytics","icon":"ChartBar","section":"Marketing"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":false,"account":"Acme Supply","actions":["Help"]}}} screen={{"url":"www.getdrip.com/user/edit","sidebarActive":"Settings","breadcrumb":"Settings / User Settings","bodyTitle":"User Settings","bodySubtitle":"Your own login, not the whole account.","elements":[{"kind":"kv","title":"User info","rows":[["Name","Ada Lovelace"],["Email","ada@acme-supply.com"]]},{"kind":"note","text":"The API Token is further down this same page."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy your API Token
+
+Scroll to **API Token** near the bottom of the page and copy the token shown. Copy this one rather than generating a new one: **a new token stops anything still using the old one**, such as another integration you already run.
+
+[Go to this page in Drip](https://www.getdrip.com/user/edit)
+
+<StepScreen console={{"name":"Drip","theme":"light","brand":"#F224F2","sidebarDark":false,"nav":[{"label":"People","icon":"Users","section":"Marketing"},{"label":"Campaigns","icon":"Mail","section":"Marketing"},{"label":"Workflows","icon":"Workflow","section":"Marketing"},{"label":"Forms","icon":"FileText","section":"Marketing"},{"label":"Analytics","icon":"ChartBar","section":"Marketing"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":false,"account":"Acme Supply","actions":["Help"]}}} screen={{"url":"www.getdrip.com/user/edit","sidebarActive":"Settings","breadcrumb":"Settings / User Settings","bodyTitle":"User Settings","bodySubtitle":"Your own login, not the whole account.","elements":[{"kind":"panel","title":"API Token","fields":[{"label":"API Token","value":"1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d","placeholder":"","mono":true}],"buttons":[{"label":"Generate a New API Token","primary":false}]},{"kind":"banner","tone":"warn","text":"Generating a new token cancels this one straight away."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+Paste it into **API token** and connect. Awwtomation checks it with Drip and lists the accounts it can open. If there are several, choose which ones to connect; each becomes its own connection, bound to that account. You never type an account ID.
+
+</Step>
+
+</Steps>
+
+## Add Drip to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Drip through its own Drip app. When the form says **One click, no setup**, click **Connect Drip**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Drip** to open **Connect Drip**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="drip" />
+
+**Accounts.** The form has no workspace step: you choose the accounts to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Drip and shows the account it reached, and whether the key can make changes or is read-only. **Connect Drip** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the accounts to connect
+
+After you sign in, Awwtomation lists the accounts this login can reach under **Select accounts to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each account becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Drip; the switch then shows **Grant write access at Drip**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Drip while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Drip as Verified with your account's name as the label. Ask for your account overview: drip_account_overview returns your active, unsubscribed and undeliverable people instead of an authentication error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Drip did not accept this API token\"","cause":"The token was cut short, or someone generated a new one since you copied it, which cancels the old one.","fix":"Copy the API Token again from User Settings in Drip and paste it whole."},{"problem":"\"Drip refused this token. API access may be off for your account\"","cause":"API access is not switched on for this Drip account.","fix":"Ask support@drip.com to turn on API access, then connect again."},{"problem":"\"This Drip login can no longer open the account\"","cause":"Your Drip user was removed from that account after you connected it.","fix":"Ask the account's owner to add you again, or connect another account."},{"problem":"A connection that worked stops working","cause":"A new API token was generated in Drip. That cancels the token Awwtomation holds.","fix":"Copy the new token from User Settings and reconnect Drip in Awwtomation."},{"problem":"Drip refuses an email with a message about unsubscribe or postal address","cause":"Drip requires an unsubscribe tag and a postal address tag in the HTML itself. Filling in a postal address field is not enough.","fix":"Add {{ unsubscribe_link }} and {{ inline_postal_address }} to the email's footer."},{"problem":"A person cannot be found, though they exist in Drip","cause":"Drip's person endpoints only work with active people, so an unsubscribed person can read as not found.","fix":"Use drip_list_subscribers with status=all to see them."}]} />
+
+## Related links
+
+- [Drip API documentation](https://developer.drip.com/#authentication)
+- [Drip credentials screen](https://www.getdrip.com/user/edit)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

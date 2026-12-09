@@ -1,0 +1,127 @@
+---
+title: "Hootsuite"
+description: "Connect Hootsuite to schedule and approve social posts, attach images and video, and manage social accounts, teams and members."
+slug: "hootsuite"
+authKind: "oauth"
+category: "Ads & Social"
+providerDocsUrl: "https://developer.hootsuite.com/docs/api-authentication"
+tagline: "Connect Hootsuite to schedule and approve social posts, attach images and video, and manage social accounts, teams and members."
+---
+Nothing is typed into Awwtomation. You click Connect Hootsuite, sign in to Hootsuite and approve Awwtomation. Awwtomation is already registered with Hootsuite, so there is no developer app, callback URL or secret to deal with. Only Analytics and Inbox 2.0 need your own Hootsuite app, whose Client ID and secret go under More options.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://platform.hootsuite.com"},{"label":"Rate limits","value":"20 requests a second and 100,000 calls a day per API client."}]} />
+
+## What you need
+
+- A Hootsuite login with at least one social account in it
+- Your permissions in Hootsuite decide what the AI can do: publishing needs at least Limited on a social account, and managing members or teams needs Admin or above
+- Pop-up blockers must allow the Hootsuite sign-in window to open
+- Only if the AI should schedule or change anything: an owner or admin in Awwtomation to allow write actions
+- Only for Analytics: Hootsuite's Advanced Analytics add-on and your own app. Only for Inbox 2.0: an Org App that Hootsuite has linked to your organization
+
+## Get your Hootsuite credentials
+
+<Steps>
+
+<Step>
+
+### Start the connection from Awwtomation
+
+Open the **Hootsuite** connector in Awwtomation and click **Connect Hootsuite**. There are no fields to fill in: no key, no secret and no developer app.
+
+</Step>
+
+<Step>
+
+### Sign in to Hootsuite in the pop-up
+
+The sign-in window opens on **hootsuite.com**. Sign in with the Hootsuite login the AI should work as. If you are already signed in, Hootsuite goes straight to the next step.
+
+<StepScreen console={{"name":"Hootsuite","theme":"light","brand":"#FF4C46","sidebarDark":false,"nav":[{"icon":"CalendarDays","label":"Planner"},{"icon":"LayoutGrid","label":"App directory"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"url":"hootsuite.com/idp/login","sidebarActive":null,"breadcrumb":null,"bodyTitle":"Log in to Hootsuite","bodySubtitle":null,"elements":[{"kind":"panel","title":"Log in","fields":[{"label":"Email","mono":false,"placeholder":"you@example.com","value":"you@example.com"},{"label":"Password","mono":false,"placeholder":null,"value":"••••••••"}],"buttons":[{"label":"Log in","primary":true,"mark":true}],"checks":[]},{"kind":"note","text":"Awwtomation never sees your Hootsuite password. Hootsuite hands back a token once you approve."}]}} />
+
+</Step>
+
+<Step>
+
+### Allow Awwtomation
+
+Hootsuite asks whether **Awwtomation** may access your account. Click **Allow**. Awwtomation asks only to stay connected, so you do not have to sign in again each time.
+
+<StepScreen console={{"name":"Hootsuite","theme":"light","brand":"#FF4C46","sidebarDark":false,"nav":[{"icon":"CalendarDays","label":"Planner"},{"icon":"LayoutGrid","label":"App directory"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"url":"hootsuite.com/idp/consent","sidebarActive":null,"breadcrumb":null,"bodyTitle":"Allow Awwtomation","bodySubtitle":"Awwtomation is asking to access your Hootsuite account.","elements":[{"kind":"panel","title":"Awwtomation","fields":[],"buttons":[{"label":"Allow","primary":true,"mark":true}],"checks":[]}]}} />
+
+</Step>
+
+<Step>
+
+### Check the connection in Awwtomation
+
+The Hootsuite card in Awwtomation reads **Connected**, with your name. The everyday tools load at once, and the whole API is one search away. Scheduling and every other change wait until an owner or admin allows write actions in Awwtomation.
+
+<StepScreen console={{"name":"Hootsuite","theme":"light","brand":"#FF4C46","sidebarDark":false,"nav":[{"icon":"CalendarDays","label":"Planner"},{"icon":"LayoutGrid","label":"App directory"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"url":"app.awwtomation.com/connectors/hootsuite","sidebarActive":null,"breadcrumb":"Connectors / Hootsuite","bodyTitle":"Hootsuite","bodySubtitle":null,"elements":[{"kind":"kv","title":"Connection","rows":[["Status","Connected"],["Account","Pat Doe"],["Access","Read only until write actions are allowed"]]},{"kind":"table","head":["Area","Example tool","Access"],"rows":[[{"t":"Social accounts","sub":"Ids, networks, reconnect status"},"hootsuite_list_social_profiles",{"pill":"Read","tone":"neutral"}],[{"t":"The calendar","sub":"Any range, by account"},"hootsuite_list_posts",{"pill":"Read","tone":"neutral"}],[{"t":"Schedule a post","sub":"By account name, with files"},"hootsuite_schedule_post",{"pill":"Write","tone":"warn"}],[{"t":"Approvals","sub":"Approve or reject by id"},"hootsuite_review_post",{"pill":"Write","tone":"warn"}]]}]}} />
+
+</Step>
+
+<Step>
+
+### For Analytics only: make your own Hootsuite app
+
+Skip this unless you have the **Advanced Analytics** add-on and want metrics. Sign in to Hootsuite, open **App directory**, then **Developer apps**. The first visit asks for a developer account, which Hootsuite approves by email. Create a new app. Under **Security**, on the **Rest API** tab, tick **analytics:read**, save, and copy the **Client ID** and **Client secret**. Find your app in the App Directory and install it. Your **Member ID** is on your Developer Profile. In Awwtomation open **More options**, fill in those three, leave **Organization ID** empty, and connect.
+
+[Go to this page in Hootsuite](https://hootsuite.com/dashboard#/app-directory/developers/my-apps)
+
+<StepScreen console={{"name":"Hootsuite","theme":"light","brand":"#FF4C46","sidebarDark":false,"nav":[{"icon":"CalendarDays","label":"Planner"},{"icon":"LayoutGrid","label":"App directory"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"url":"hootsuite.com/dashboard#/app-directory/developers/my-apps","sidebarActive":"App directory","breadcrumb":"Developer apps / Security","bodyTitle":"Rest API","bodySubtitle":null,"elements":[{"kind":"panel","title":"Credentials","fields":[{"label":"Client ID","mono":true,"placeholder":null,"value":"1a2b3c4d-1234","mark":true},{"label":"Client secret","mono":true,"placeholder":null,"value":"••••••••","mark":true}],"buttons":[{"label":"Save","primary":true,"mark":false}],"checks":[{"checked":true,"label":"analytics:read","hint":"Needs the Advanced Analytics add-on"}]}]}} />
+
+</Step>
+
+<Step>
+
+### For Inbox 2.0 only: use an Org App
+
+Skip this unless you use Hootsuite's Inbox 2.0. Its API answers only an Org App that Hootsuite has linked to your organization. Add a non-paying member with Admin permission to the organization, then ask Hootsuite's developer support to link your app, giving your **app id**, **organization id** and that **member id**. Once it is linked, fill in **Client ID**, **Client secret** and **Organization ID** under **More options**, leave **Member ID** empty, and connect. That connection is locked to the one organization.
+
+[Go to this page in Hootsuite](https://developer.hootsuite.com/docs/set-up-an-org-app)
+
+</Step>
+
+</Steps>
+
+## Add Hootsuite to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Hootsuite** to open **Connect Hootsuite**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Details.** Fill in the form:
+
+<ConnectFields slug="hootsuite" />
+
+**Connect.** Click **Connect Hootsuite**, sign in to Hootsuite and approve the request. Hootsuite signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Hootsuite while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Hootsuite shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="hootsuite" notes={[{"scope":"offline","why":"Keeps the connection alive. A sign-in asks only for this and otherwise has your own permissions in Hootsuite."}]} />
+
+## Check the connection
+
+The Hootsuite card in Awwtomation shows Connected with your name. Asking the AI for the connection profile (`hootsuite_connection_profile`) names you and your organizations, and asking what is scheduled this month (`hootsuite_list_posts`) returns posts rather than an authorization error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The sign-in window never opens","cause":"A pop-up blocker is stopping the Hootsuite sign-in window.","fix":"Allow pop-ups for Awwtomation in your browser and click Connect Hootsuite again."},{"problem":"\"Hootsuite no longer accepts this sign-in\"","cause":"Access was removed in Hootsuite, or the login changed.","fix":"Click Connect Hootsuite again and sign in. It takes one click."},{"problem":"Analytics tools say they need the add-on or your own app","cause":"A sign-in cannot reach the Analytics API, and Hootsuite needs the Advanced Analytics add-on.","fix":"Follow the Analytics step above. Without the add-on, Hootsuite's Analytics API stays closed."},{"problem":"Inbox tools are refused","cause":"Hootsuite's Inbox API answers only an Org App it has linked to your organization.","fix":"Follow the Inbox step above, and connect with the Organization ID."},{"problem":"\"Hootsuite would not issue a token for this member\"","cause":"Your own app is not installed for that member, or the Member ID is wrong.","fix":"Install the app from the App Directory while signed in as that member, and copy the Member ID from the Developer Profile."},{"problem":"\"Hootsuite did not accept this Client ID and Client secret\"","cause":"One of them was copied in part, or the secret changed.","fix":"Copy both again from your app's Security section, on the Rest API tab."},{"problem":"A post is refused as too soon","cause":"Hootsuite wants a scheduled time at least 5 minutes ahead, or 15 minutes for video.","fix":"Ask for a later time, or leave the time out to send at the soonest moment."},{"problem":"A post to TikTok or YouTube is refused","cause":"Hootsuite's API does not publish to TikTok, YouTube or Bluesky.","fix":"Schedule those in Hootsuite itself."},{"problem":"An insufficient permissions answer","cause":"The API has the same permissions you have in Hootsuite.","fix":"Ask an admin of the organization to give you the permission, or connect with a login that has it."}]} />
+
+## Related links
+
+- [Hootsuite API documentation](https://developer.hootsuite.com/docs/api-authentication)
+- [Hootsuite credentials screen](https://hootsuite.com/dashboard#/app-directory/developers/my-apps)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

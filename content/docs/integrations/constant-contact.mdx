@@ -1,0 +1,127 @@
+---
+title: "Constant Contact"
+description: "Connect Constant Contact to manage contacts, lists and tags, build and send email campaigns, run events and automations, and track opens and clicks."
+slug: "constant-contact"
+authKind: "oauth"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://developer.constantcontact.com/api_guide/oauth2-authorization/server-flow"
+tagline: "Connect Constant Contact to manage contacts, lists and tags, build and send email campaigns, run events and automations, and track opens and clicks."
+---
+You paste the API Key (client ID) and a generated client secret of an app you create in Constant Contact's V3 developer portal, then sign in to Constant Contact and approve access.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.cc.email/v3"},{"label":"Rate limits","value":"10,000 requests per day and 4 requests per second per API key (your app), shared by every account connected through it. The daily count resets at 00:00 UTC, and a 429 names quota_exceeded or throttled."}]} />
+
+## What you need
+
+- A Constant Contact account you can sign in to. Create the app while signed in to the account you want to connect: until Constant Contact approves an app, only the user who created it can authorize it.
+- Awwtomation's Redirect URI from the connect form: https://app.awwtomation.com/api/providers/constant-contact/callback
+- A user role that can reach the data you want. Constant Contact limits some user roles regardless of the permissions an app asks for.
+
+## Get your Constant Contact credentials
+
+<Steps>
+
+<Step>
+
+### Open My Applications
+
+Go to **app.constantcontact.com/pages/dma/portal** and sign in with the Constant Contact account you want to connect. The **My Applications** page lists your apps. Click **New Application**.
+
+[Go to this page in Constant Contact](https://app.constantcontact.com/pages/dma/portal)
+
+<StepScreen console={{"name":"Constant Contact","theme":"light","brand":"#1856ED","sidebarDark":false,"nav":[{"label":"My Applications","icon":"LayoutGrid","section":"V3 developer portal"},{"label":"API Guide","icon":"BookOpen","section":"V3 developer portal"},{"label":"API Reference","icon":"Code","section":"V3 developer portal"},{"label":"Getting Started","icon":"Rocket","section":"V3 developer portal"}],"topbar":{"search":false,"account":"Northwind Coffee","actions":["Help"]}}} screen={{"url":"app.constantcontact.com/pages/dma/portal","sidebarActive":"My Applications","breadcrumb":"Developer portal / My Applications","bodyTitle":"My Applications","bodySubtitle":"Applications registered to call the V3 API.","elements":[{"kind":"toolbar","buttons":[{"label":"New Application","primary":true,"mark":true}]},{"kind":"table","head":["Applications","API Key",""],"rows":[[{"t":"Website signup sync","sub":"Authorization Code Flow"},"6f2a****-****-****-****-****91c4","edit"]]},{"kind":"note","text":"A developer account can hold up to 50 applications."}]}} />
+
+</Step>
+
+<Step>
+
+### Create the application
+
+Enter a name your users will recognize, such as `Awwtomation`: Constant Contact shows it when asking for access. Choose **Authorization Code Flow and Implicit Flow**, choose **Long Lived Refresh Tokens** (**Rotating Refresh** works too), and click **Create**.
+
+[Go to this page in Constant Contact](https://app.constantcontact.com/pages/dma/portal)
+
+<StepScreen console={{"name":"Constant Contact","theme":"light","brand":"#1856ED","sidebarDark":false,"nav":[{"label":"My Applications","icon":"LayoutGrid","section":"V3 developer portal"},{"label":"API Guide","icon":"BookOpen","section":"V3 developer portal"},{"label":"API Reference","icon":"Code","section":"V3 developer portal"},{"label":"Getting Started","icon":"Rocket","section":"V3 developer portal"}],"topbar":{"search":false,"account":"Northwind Coffee","actions":["Help"]}}} screen={{"url":"app.constantcontact.com/pages/dma/portal","sidebarActive":"My Applications","breadcrumb":"Developer portal / My Applications","bodyTitle":"My Applications","elements":[{"kind":"modal","title":"New Application","fields":[{"label":"Name","value":"Awwtomation","mono":false}],"checks":[{"label":"Authorization Code Flow and Implicit Flow","checked":true,"hint":"The flow Awwtomation uses"},{"label":"Proof Key for Code Exchange (PKCE) Flow","checked":false},{"label":"Device Authorization Flow","checked":false},{"label":"Long Lived Refresh Tokens","checked":true},{"label":"Rotating Refresh","checked":false,"hint":"Also works with Awwtomation"}],"buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"Pick one OAuth2 flow and one refresh token type."}]}} />
+
+</Step>
+
+<Step>
+
+### Add Awwtomation's Redirect URI
+
+Back on **My Applications**, click **edit** next to the new app. In the **Redirect URI** section add `https://app.awwtomation.com/api/providers/constant-contact/callback` exactly as Awwtomation shows it, then click **Save**.
+
+[Go to this page in Constant Contact](https://app.constantcontact.com/pages/dma/portal)
+
+<StepScreen console={{"name":"Constant Contact","theme":"light","brand":"#1856ED","sidebarDark":false,"nav":[{"label":"My Applications","icon":"LayoutGrid","section":"V3 developer portal"},{"label":"API Guide","icon":"BookOpen","section":"V3 developer portal"},{"label":"API Reference","icon":"Code","section":"V3 developer portal"},{"label":"Getting Started","icon":"Rocket","section":"V3 developer portal"}],"topbar":{"search":false,"account":"Northwind Coffee","actions":["Help"]}}} screen={{"url":"app.constantcontact.com/pages/dma/portal","sidebarActive":"My Applications","breadcrumb":"Developer portal / My Applications / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Details","elements":[{"kind":"panel","title":"Redirect URI","fields":[{"label":"Redirect URI","value":"https://app.awwtomation.com/api/providers/constant-contact/callback","mono":true}],"buttons":[{"label":"Save","primary":true,"mark":true}]},{"kind":"note","text":"Constant Contact does not accept wildcards or URI fragments, so the address must match character for character."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the API Key and generate a client secret
+
+On the app's **Details** view, copy the **API Key**. Click **Generate Client Secret** and copy the secret straight away: Constant Contact shows it once, and generating another one replaces it. Click **Save**.
+
+[Go to this page in Constant Contact](https://app.constantcontact.com/pages/dma/portal)
+
+<StepScreen console={{"name":"Constant Contact","theme":"light","brand":"#1856ED","sidebarDark":false,"nav":[{"label":"My Applications","icon":"LayoutGrid","section":"V3 developer portal"},{"label":"API Guide","icon":"BookOpen","section":"V3 developer portal"},{"label":"API Reference","icon":"Code","section":"V3 developer portal"},{"label":"Getting Started","icon":"Rocket","section":"V3 developer portal"}],"topbar":{"search":false,"account":"Northwind Coffee","actions":["Help"]}}} screen={{"url":"app.constantcontact.com/pages/dma/portal","sidebarActive":"My Applications","breadcrumb":"Developer portal / My Applications / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Details","elements":[{"kind":"kv","title":"Details","rows":[["API Key","b3d1****-****-****-****-****7a20"],["OAuth2 flow","Authorization Code Flow and Implicit Flow"],["Refresh tokens","Long Lived Refresh Tokens"]]},{"kind":"panel","title":"Client secret","fields":[{"label":"Client Secret","value":"Nq7v****kP2e","mono":true}],"buttons":[{"label":"Generate Client Secret","primary":true,"mark":true},{"label":"Save","primary":false}]},{"kind":"note","text":"The full secret is shown only right after you generate it."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both into Awwtomation and sign in
+
+Paste the API Key into **API key (client ID)** and the secret into **Client secret**, then click **Sign in with Constant Contact**. Sign in with the same account that created the app and approve access.
+
+</Step>
+
+</Steps>
+
+## Add Constant Contact to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Constant Contact through its own Constant Contact app. When the form says **One click, no setup**, click **Connect Constant Contact**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Constant Contact** to open **Connect Constant Contact**. When you use your own app, the form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="constant-contact" />
+
+<CallbackUrl slug="constant-contact" />
+
+**Connect.** Click **Sign in with Constant Contact**, sign in to Constant Contact and approve the request. Constant Contact signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Constant Contact; the switch then shows **Grant write access at Constant Contact**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Constant Contact while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Constant Contact shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="constant-contact" notes={[{"scope":"account_read","why":"Reads the account summary, sender addresses and user privileges. Awwtomation reads the account summary when you connect to record which account the sign-in is for, so the connection fails without it."},{"scope":"contact_data","why":"Reads and writes contacts, lists, tags, custom fields and segments, runs bulk imports, exports and list or tag changes, and reads contact reports. Without it every contact and list tool answers 403."},{"scope":"campaign_data","why":"Reads and writes email campaigns, test sends, scheduling, A/B tests and resends, and reads email campaign reports such as opens and clicks."},{"scope":"offline_access","why":"Makes Constant Contact issue a refresh token. Without it the connection stops working once the access token expires, within a day."},{"scope":"account_update","why":"Changes account details, such as adding a sender email address or updating the physical address campaigns print in their footer."}]} />
+
+## Check the connection
+
+Awwtomation shows Constant Contact as Connected under your organization name, and constant_contact_get_account_summary returns that account's organization_name and contact_email.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Constant Contact did not accept the app's API key and client secret\"","cause":"Constant Contact answered invalid_client: the API Key or secret was mistyped, or a newer secret was generated after you copied this one.","fix":"Open the app on **My Applications**, click **Generate Client Secret**, click **Save**, and paste the new secret and the **API Key** into Awwtomation again."},{"problem":"Constant Contact shows a redirect_uri error instead of the sign-in page","cause":"Awwtomation's callback is not registered under **Redirect URI** on the app, or differs by a character.","fix":"Add `https://app.awwtomation.com/api/providers/constant-contact/callback` under **Redirect URI**, click **Save**, and connect again."},{"problem":"\"Constant Contact signed in but refused to read the account\"","cause":"You signed in with an account other than the one that created the app, and Constant Contact has not approved the app yet, or not every permission was approved.","fix":"Sign in with the account that created the app and approve every permission. To connect other accounts through this app, call Constant Contact support on 866-289-2101 to start the approval process."},{"problem":"\"Constant Contact's authorization code expired before it could be used\"","cause":"Authorization codes last 5 minutes and work once.","fix":"Start the connection again and finish the sign-in without leaving the page open."},{"problem":"\"Constant Contact signed in but issued no refresh token\"","cause":"The sign-in did not grant offline_access, so the connection would stop within a day.","fix":"Connect again and approve every permission on the consent screen."},{"problem":"429 with quota_exceeded or throttled","cause":"Your app's API key used its 10,000 requests for the day (quota_exceeded) or went over 4 requests a second (throttled). Every account connected through the app shares the same budget.","fix":"Wait for the daily reset at 00:00 UTC, or spread calls out. Bulk tools such as import_contacts_json and export_contacts_csv do in one request what would take hundreds of single calls."},{"problem":"\"Constant Contact no longer accepts this sign-in\"","cause":"Access was revoked, the app or its secret changed, or the refresh token expired after 180 days unused.","fix":"Reconnect Constant Contact to sign in again."}]} />
+
+## Related links
+
+- [Constant Contact API documentation](https://developer.constantcontact.com/api_guide/oauth2-authorization/server-flow)
+- [Constant Contact credentials screen](https://app.constantcontact.com/pages/dma/portal)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

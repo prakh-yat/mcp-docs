@@ -1,0 +1,259 @@
+{
+  "slug": "heygen",
+  "credentialSummary": "You paste one value into Awwtomation: the HeyGen API key created in Settings, API, which Awwtomation sends as the X-Api-Key header.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A HeyGen account you can sign into at app.heygen.com",
+    "Access to the workspace whose credits Awwtomation should spend. Keys are issued per workspace.",
+    "Credits or a wallet balance on that workspace. Every render draws the balance down."
+  ],
+  "console": {
+    "name": "HeyGen",
+    "entryUrl": "https://app.heygen.com/home?from=&nav=API",
+    "theme": "light",
+    "brand": "#00C3FF",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search avatars, voices and videos",
+      "account": "Acme Supply",
+      "actions": [
+        "Upgrade",
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Account",
+        "icon": "User",
+        "section": "Personal"
+      },
+      {
+        "label": "Preferences",
+        "icon": "SlidersHorizontal",
+        "section": "Personal"
+      },
+      {
+        "label": "Personalization",
+        "icon": "Sparkles",
+        "section": "Personal"
+      },
+      {
+        "label": "Usage & History",
+        "icon": "ChartColumn",
+        "section": "Personal"
+      },
+      {
+        "label": "General",
+        "icon": "Settings",
+        "section": "Workspace"
+      },
+      {
+        "label": "Members",
+        "icon": "Users",
+        "section": "Workspace"
+      },
+      {
+        "label": "Plan & Billing",
+        "icon": "CreditCard",
+        "section": "Workspace"
+      },
+      {
+        "label": "API",
+        "icon": "Code",
+        "section": "Workspace"
+      },
+      {
+        "label": "Integrations",
+        "icon": "Plug",
+        "section": "Workspace"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API dashboard",
+      "body": "Sign in at **app.heygen.com** and open **Settings**, then **API**. The direct link is `https://app.heygen.com/home?from=&nav=API`.",
+      "url": "https://app.heygen.com/home?from=&nav=API",
+      "screen": {
+        "url": "app.heygen.com/home?from=&nav=API",
+        "sidebarActive": "API",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Keys, usage and quota for this workspace.",
+        "tabs": {
+          "items": [
+            "API Keys",
+            "Usage",
+            "Webhooks"
+          ],
+          "active": "API Keys"
+        },
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Keys belong to the workspace shown above, not to your personal login."
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create new key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Key",
+              "Status",
+              "Created"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Default key",
+                  "sub": "Acme Supply workspace"
+                },
+                "••••••••••••d41b",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                },
+                "Mar 4, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Workspace",
+            "rows": [
+              [
+                "Name",
+                "Acme Supply"
+              ],
+              [
+                "Billing",
+                "Pay-as-you-go wallet"
+              ],
+              [
+                "Concurrent jobs",
+                "10"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create the key and copy it",
+      "body": "Click **Create new key**, name it **Awwtomation**, and copy the value straight away.",
+      "url": "https://app.heygen.com/home?from=&nav=API",
+      "screen": {
+        "url": "app.heygen.com/home?from=&nav=API",
+        "sidebarActive": "API",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Keys, usage and quota for this workspace.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Your new API key",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": "My integration",
+                "mono": false
+              },
+              {
+                "label": "API key",
+                "value": "hg_••••••••••••••d41b",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy and close",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Store the key in a password manager before closing the dialog."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Check the key works",
+      "body": "Run `curl -X GET \"https://api.heygen.com/v3/users/me\" -H \"X-Api-Key: $HEYGEN_API_KEY\"`. A 200 with your account details confirms the key is live.",
+      "url": null
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "Enter the value in **API key** on Awwtomation's HeyGen form, then save.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "No scopes",
+      "why": "HeyGen API keys are not scoped. One key grants every API capability the workspace has, so treat it as a full-access credential."
+    },
+    {
+      "scope": "Workspace-bound",
+      "why": "The key is issued per workspace and spends that workspace's credits. Switch workspace before creating the key if you want a different budget."
+    },
+    {
+      "scope": "Server-side only",
+      "why": "HeyGen states the key must never appear in client-side or browser code. Awwtomation keeps it encrypted and calls the API from the server."
+    }
+  ],
+  "verify": "Awwtomation shows HeyGen as Connected and the avatar and voice listing tools return your workspace's avatars and voices instead of an authentication error.",
+  "troubleshooting": [
+    {
+      "problem": "401 unauthorized",
+      "cause": "The key was mistyped, truncated, or deleted from Settings, API.",
+      "fix": "Create a fresh key, copy it with the copy button, and re-save the Awwtomation connection."
+    },
+    {
+      "problem": "You closed the dialog before copying the key",
+      "cause": "The full value is only shown at creation time.",
+      "fix": "Delete that key on the API page and create a new one."
+    },
+    {
+      "problem": "Videos fail with an insufficient-credits error",
+      "cause": "The workspace behind the key has no remaining credits or wallet balance.",
+      "fix": "Top up the wallet, or issue a key from a workspace that has credits."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "A rate limit was hit, or more than 10 video jobs are running at once on Pay-as-you-go.",
+      "fix": "Wait for the Retry-After interval, let running renders finish, or ask HeyGen to raise the quota."
+    },
+    {
+      "problem": "Tools see the wrong avatars",
+      "cause": "The key was created while a different workspace was selected.",
+      "fix": "Switch to the correct workspace in app.heygen.com and create a new key there."
+    }
+  ],
+  "apiBaseUrl": "https://api.heygen.com",
+  "rateLimits": "Endpoints are rate limited and answer 429 with a Retry-After header. Pay-as-you-go plans are capped at 10 concurrent video jobs, counting Video Agent sessions, avatar renders and translations. Per-endpoint request ceilings are not published.",
+  "sources": [
+    "https://developers.heygen.com/llms.txt",
+    "https://developers.heygen.com/docs/api-key.md",
+    "https://developers.heygen.com/docs/quick-start.md",
+    "https://developers.heygen.com/docs/usage-limits.md",
+    "https://developers.heygen.com/docs/for-ai-agents.md"
+  ]
+}

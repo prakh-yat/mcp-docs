@@ -1,0 +1,163 @@
+{
+  "slug": "paddle",
+  "credentialSummary": "You paste one value into Awwtomation: a Paddle API key, made under My account, Settings, Authentication. A live key connects your real account and a sandbox key your test account; the key itself says which.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Paddle Billing account, live or sandbox. Anyone who signed up after 8 August 2023 has Paddle Billing. Paddle Classic is a different product and does not work with this connector",
+    "A dashboard login that can open Authentication under Settings",
+    "No plan, app or review is needed. Paddle has no fee for API access"
+  ],
+  "console": {
+    "name": "Paddle",
+    "entryUrl": "https://vendors.paddle.com/settings/authentication",
+    "theme": "light",
+    "brand": "#FFD400",
+    "sidebarDark": false,
+    "topbar": { "search": false, "account": "Sam Lee", "actions": ["Help"] },
+    "nav": [
+      { "label": "Catalog", "icon": "Package" },
+      { "label": "Customers", "icon": "Users" },
+      { "label": "Transactions", "icon": "CreditCard" },
+      { "label": "Subscriptions", "icon": "Repeat" },
+      { "label": "Reports", "icon": "ChartBar" },
+      { "label": "Checkout", "icon": "ShoppingCart" },
+      { "label": "Events", "icon": "Bell" },
+      { "label": "My account", "icon": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Authentication in your Paddle settings",
+      "body": "Sign in to [Paddle](https://vendors.paddle.com/settings/authentication) and go to **My account**, **Settings**, **Authentication**, then open the **API keys** tab. To connect your test account instead, do the same at [sandbox-vendors.paddle.com](https://sandbox-vendors.paddle.com/settings/authentication).",
+      "url": "https://vendors.paddle.com/settings/authentication",
+      "screen": {
+        "url": "vendors.paddle.com/settings/authentication",
+        "sidebarActive": "My account",
+        "breadcrumb": "My account / Settings / Authentication",
+        "bodyTitle": "Authentication",
+        "tabs": { "items": ["API keys", "Client-side tokens"], "active": "API keys" },
+        "elements": [
+          { "kind": "toolbar", "buttons": [{ "label": "New API key", "primary": true, "mark": true }] },
+          { "kind": "empty", "text": "No API keys yet", "hint": "Create a key to work with the Paddle API." }
+        ]
+      }
+    },
+    {
+      "title": "Name the key and choose its permissions",
+      "body": "Click **New API key**. Enter a name such as **Awwtomation** and a description, then select the permissions. Choose what you want the AI to be able to do: every permission for full use, or only those ending in **.read** for a look-only connection. A tool that needs something else says which permission to add later.",
+      "url": "https://vendors.paddle.com/settings/authentication",
+      "screen": {
+        "url": "vendors.paddle.com/settings/authentication",
+        "sidebarActive": "My account",
+        "breadcrumb": "My account / Settings / Authentication",
+        "bodyTitle": "Authentication",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "New API key",
+            "fields": [
+              { "label": "Name", "value": "Awwtomation", "mono": false },
+              { "label": "Description", "value": "AI access through Awwtomation", "mono": false }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": ["Permission", "Allows"],
+            "rows": [
+              ["customer.read", "View customers"],
+              ["subscription.write", "Change subscriptions"],
+              ["transaction.read", "View transactions and invoices"],
+              ["metrics.read", "View revenue and subscriber numbers"]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Set the expiry, save and copy the key",
+      "body": "Set the expiry date. Keys last 90 days unless you choose otherwise, and a year at most, so pick a later date to reconnect less often. Click **Save**, then copy the key right away: Paddle shows it only once. A live key starts `pdl_live_apikey_` and a sandbox key `pdl_sdbx_apikey_`.",
+      "url": "https://vendors.paddle.com/settings/authentication",
+      "screen": {
+        "url": "vendors.paddle.com/settings/authentication",
+        "sidebarActive": "My account",
+        "breadcrumb": "My account / Settings / Authentication",
+        "bodyTitle": "Authentication",
+        "elements": [
+          { "kind": "banner", "tone": "warn", "text": "Copy your API key now. For security reasons it is only visible once." },
+          {
+            "kind": "panel",
+            "title": "Awwtomation",
+            "fields": [
+              { "label": "API key", "value": "pdl_live_apikey_••••••••••••••••••••••••", "mono": true }
+            ],
+            "buttons": [{ "label": "Copy", "primary": true, "mark": true }]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it, reads which account and environment it belongs to, and connects. There is nothing else to fill in.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Permissions on the key",
+      "why": "Paddle checks every call against the permissions you selected, such as subscription.write or metrics.read, and write includes read. A refused tool names the one it needs. Keys do not pick up new permissions on their own, so add them to the key in Paddle."
+    },
+    {
+      "scope": "Sandbox or live",
+      "why": "A sandbox key only ever reaches your sandbox account, and a live key only your live account. They are separate accounts with separate ids, so connect each on its own if you want both."
+    },
+    {
+      "scope": "One account per key",
+      "why": "A key belongs to one Paddle account, so there is no account to choose."
+    },
+    {
+      "scope": "Write actions",
+      "why": "A live key with write permissions can refund payments and change what customers pay. Use a key with only .read permissions, or turn off write actions in Awwtomation, for a look-only connection."
+    }
+  ],
+  "verify": "Awwtomation marks the Paddle connection Verified with your account's name, adds (sandbox) for a sandbox key, and records the key's permissions. Asking the AI for net revenue over the last 30 days returns totals in your balance currency, as long as the key has metrics.read.",
+  "troubleshooting": [
+    {
+      "problem": "Paddle did not accept this API key",
+      "fix": "The key has expired, was revoked, or was not copied whole. Keys cannot be viewed twice, so make a new one under Authentication and paste that."
+    },
+    {
+      "problem": "That is a client-side token",
+      "fix": "Client-side tokens start test_ or live_ and only open checkouts. Open the API keys tab under Authentication and make a key there."
+    },
+    {
+      "problem": "Paddle Billing is not turned on for this account",
+      "fix": "This connector works with Paddle Billing. Paddle Classic accounts use a different API and need moving to Paddle Billing first."
+    },
+    {
+      "problem": "A tool says the key does not have a permission",
+      "fix": "Open Authentication in Paddle, edit the key and add the permission the message names. You do not need to connect again."
+    },
+    {
+      "problem": "A checkout link fails because no default payment link is set",
+      "fix": "Set one under Checkout, Checkout configuration, Default payment link. The address must be on an approved domain, under My account, Settings, Website approval."
+    },
+    {
+      "problem": "A record cannot be found",
+      "fix": "Sandbox and live are separate accounts. An id from one does not exist on the other, so check which one this connection uses."
+    },
+    {
+      "problem": "A connection that worked has stopped",
+      "fix": "API keys expire, after 90 days unless another date was chosen. Make a new key in Paddle, with a later expiry, and connect again."
+    }
+  ],
+  "apiBaseUrl": "https://api.paddle.com",
+  "rateLimits": "240 requests a minute per IP address, then a 60 second pause. Pricing and transaction previews: 1,000 a minute. Immediate charges: 20 an hour and 100 a day per subscription.",
+  "sources": [
+    "https://developer.paddle.com/api-reference/about/authentication",
+    "https://developer.paddle.com/api-reference/about/permissions",
+    "https://developer.paddle.com/api-reference/about/rate-limiting",
+    "https://developer.paddle.com/api-reference/api-root/get-api-root"
+  ]
+}

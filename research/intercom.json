@@ -1,0 +1,299 @@
+{
+  "slug": "intercom",
+  "credentialSummary": "You paste the Access Token that Intercom's Developer Hub issues for a private app installed on your workspace, plus the one-word data region (us, eu or au) that workspace is hosted in.",
+  "difficulty": "easy",
+  "timeEstimate": "4 min",
+  "prerequisites": [
+    "An Intercom workspace on any plan. The Developer Hub is free.",
+    "A teammate account that can create apps in that workspace (Owner or Admin).",
+    "Knowing which region hosts your workspace: US, EU or Australia."
+  ],
+  "console": {
+    "name": "Intercom Developer Hub",
+    "entryUrl": "https://app.intercom.com/a/apps/_/developer-hub/app-packages",
+    "theme": "light",
+    "brand": "#000CE1",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Support",
+      "actions": [
+        "Documentation",
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Your apps",
+        "icon": "Boxes"
+      },
+      {
+        "label": "Basic information",
+        "icon": "FileText",
+        "section": "Configure"
+      },
+      {
+        "label": "Authentication",
+        "icon": "Key",
+        "section": "Configure"
+      },
+      {
+        "label": "Canvas Kit",
+        "icon": "Layers",
+        "section": "Configure"
+      },
+      {
+        "label": "Webhooks",
+        "icon": "Zap",
+        "section": "Configure"
+      },
+      {
+        "label": "Your workspaces",
+        "icon": "Building2",
+        "section": "Test and publish"
+      },
+      {
+        "label": "App Store listing",
+        "icon": "Store",
+        "section": "Test and publish"
+      },
+      {
+        "label": "Submit for review",
+        "icon": "Shield",
+        "section": "Test and publish"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the Intercom Developer Hub",
+      "body": "Sign in to Intercom and go to **app.intercom.com/a/apps/_/developer-hub**. Click **Your apps** in the sidebar.",
+      "url": "https://app.intercom.com/a/apps/_/developer-hub/app-packages",
+      "screen": {
+        "url": "app.intercom.com/a/apps/_/developer-hub/app-packages",
+        "sidebarActive": "Your apps",
+        "breadcrumb": null,
+        "bodyTitle": "Your apps",
+        "bodySubtitle": "Apps you have built on the Intercom platform.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "New app",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "App",
+              "Workspace",
+              "Type",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Reporting sync",
+                  "sub": "Created Mar 4, 2026"
+                },
+                "Acme Support",
+                "Private",
+                {
+                  "pill": "Installed",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "Billing lookup",
+                  "sub": "Created Jan 9, 2026"
+                },
+                "Acme Support",
+                "Private",
+                {
+                  "pill": "Not installed",
+                  "tone": "neutral"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Click New app to start a fresh one for Awwtomation."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a private app for Awwtomation",
+      "body": "Click **New app**, type `Awwtomation` in the name field, and pick your workspace from the **Workspace** dropdown. Click **Create app**.",
+      "url": "https://app.intercom.com/a/apps/_/developer-hub/app-packages",
+      "screen": {
+        "url": "app.intercom.com/a/apps/_/developer-hub/app-packages",
+        "sidebarActive": "Your apps",
+        "breadcrumb": null,
+        "bodyTitle": "Your apps",
+        "bodySubtitle": "Apps you have built on the Intercom platform.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "New app",
+            "fields": [
+              {
+                "label": "App name",
+                "value": "Awwtomation",
+                "mono": false
+              },
+              {
+                "label": "Workspace",
+                "value": "Acme Support",
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false
+              },
+              {
+                "label": "Create app",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "One app installs on one workspace. Create a second app for a second workspace."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Access Token",
+      "body": "In the app sidebar open **Configure → Authentication**. Copy the value shown under **Access Token**.",
+      "url": "https://app.intercom.com/a/apps/_/developer-hub/app-packages",
+      "screen": {
+        "url": "app.intercom.com/a/apps/_/developer-hub/tc9x4k2p/authentication",
+        "sidebarActive": "Authentication",
+        "breadcrumb": "Your apps / Awwtomation / Configure",
+        "bodyTitle": "Authentication",
+        "bodySubtitle": "How this app proves who it is when it calls the Intercom API.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Awwtomation is installed on Acme Support. The token below reads and writes that workspace."
+          },
+          {
+            "kind": "panel",
+            "title": "Access Token",
+            "fields": [
+              {
+                "label": "Access Token",
+                "value": "dG9rOmFiYzEyM****4f2c",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "checks": [
+              {
+                "label": "Use OAuth",
+                "checked": false,
+                "hint": "Leave off. A private app authenticates with the Access Token above."
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Regenerate token",
+                "primary": false
+              },
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "App details",
+            "rows": [
+              [
+                "App ID",
+                "tc9x****"
+              ],
+              [
+                "Type",
+                "Private"
+              ],
+              [
+                "Installed on",
+                "Acme Support"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The same token is repeated under Test and publish → Your workspaces."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token and region into Awwtomation",
+      "body": "Paste the token into **Access token**, then set **Data region** to `us`, `eu` or `au` to match your workspace. Leave the region blank for US.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Read and write conversations",
+      "why": "Needed for the conversation, reply and ticket tools."
+    },
+    {
+      "scope": "Read and write users and companies",
+      "why": "Needed to look up and update contacts and companies."
+    },
+    {
+      "scope": "Read and write help centre content",
+      "why": "Needed to publish or edit articles and news items."
+    }
+  ],
+  "verify": "The Intercom connection flips to Connected in Awwtomation and its tools appear. Listing recent conversations returns real records from that workspace.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized on every call",
+      "cause": "The token belongs to a workspace in a different data region than the one selected, or it was truncated when copied.",
+      "fix": "Re-copy the whole Access Token from Configure → Authentication, then set Data region to us, eu or au to match your workspace. Each region has its own host: api.intercom.io, api.eu.intercom.io, api.au.intercom.io."
+    },
+    {
+      "problem": "403 Forbidden on some endpoints only",
+      "cause": "The app does not hold the permission that endpoint requires.",
+      "fix": "Open the app in the Developer Hub, tick the missing read and write permissions, save, then reconnect in Awwtomation."
+    },
+    {
+      "problem": "No Access Token shown on the Authentication page",
+      "cause": "The app was never installed on a workspace.",
+      "fix": "Go to Test and publish → Your workspaces and click Install app next to the workspace you want. The token then appears beside it."
+    },
+    {
+      "problem": "The connection stopped working after someone clicked Regenerate token",
+      "cause": "Regenerating issues a new Access Token and invalidates the old one.",
+      "fix": "Copy the new token from Configure → Authentication and update the Awwtomation connection."
+    }
+  ],
+  "apiBaseUrl": "https://api.intercom.io",
+  "rateLimits": "Private apps get 10,000 API calls per minute per app and 25,000 per minute across the whole workspace, refilled in 10-second windows.",
+  "sources": [
+    "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication",
+    "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/installing-uninstalling-apps",
+    "https://developers.intercom.com/docs/build-an-integration/getting-started",
+    "https://developers.intercom.com/docs/build-an-integration/learn-more/rest-apis",
+    "https://developers.intercom.com/docs/references/rest-api/errors/rate-limiting"
+  ]
+}

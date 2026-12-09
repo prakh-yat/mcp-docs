@@ -1,0 +1,115 @@
+---
+title: "FullStory"
+description: "Connect FullStory to find users and sessions, summarize what people did, run metrics and funnels, send events, and export segments."
+slug: "fullstory"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://developer.fullstory.com/server/authentication/"
+tagline: "Connect FullStory to find users and sessions, summarize what people did, run metrics and funnels, send events, and export segments."
+---
+You paste one value into Awwtomation: a FullStory API key, made under Settings, then Integrations, then API Keys. Awwtomation reads your organization and the key's level from it. A key belongs to one organization, and FullStory shows it only once.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.fullstory.com"},{"label":"Rate limits","value":"FullStory limits requests per second with short bursts, and answers 429 with Retry-After. It does not publish the numbers for its Server API. Its AI tools allow 3 requests per second per organization per endpoint, with bursts up to 20."}]} />
+
+## What you need
+
+- A FullStory account
+- An Admin role to make an Admin key, or an Architect role to make an Architect key. A Standard role can make a Standard key
+- For metrics, funnels and session review: StoryAI turned on by an Admin
+
+## Get your FullStory credentials
+
+<Steps>
+
+<Step>
+
+### Open the API Keys page
+
+Sign in to FullStory. If you normally sign in at **app.eu1.fullstory.com**, use that address. Open **Settings**, then **Integrations**, then **API Keys**.
+
+[Go to this page in FullStory](https://app.fullstory.com)
+
+</Step>
+
+<Step>
+
+### Create a key
+
+Click **Create key** and enter a name such as `Awwtomation`. Choose a **Permission level**. **Admin** lets every tool work. **Architect** reads user details, session events and exports, and needs an Enterprise plan. **Standard** sends data and lists sessions. You can only choose your own level or lower. Save the key.
+
+[Go to this page in FullStory](https://developer.fullstory.com/server/authentication/)
+
+<StepScreen console={{"name":"FullStory","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"Account Management","icon":"Building2"},{"label":"Integrations","icon":"Plug"},{"label":"API Keys","icon":"KeyRound"},{"label":"StoryAI Features","icon":"Sparkles"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"app.fullstory.com/ui/acme/settings/apikeys","sidebarActive":"API Keys","breadcrumb":"Settings / Integrations / API Keys","bodyTitle":"API Keys","elements":[{"kind":"panel","title":"Create key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"A name for this key"},{"label":"Permission level","value":"Admin","placeholder":null}],"buttons":[{"label":"Save","primary":true,"mark":true}]},{"kind":"note","text":"This view is a simplified sketch: the labels on your page may differ slightly."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key
+
+FullStory shows the key **only once**, so copy it now. It starts with your data center, like `na1.` or `eu1.`.
+
+[Go to this page in FullStory](https://developer.fullstory.com/server/authentication/)
+
+<StepScreen console={{"name":"FullStory","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"Account Management","icon":"Building2"},{"label":"Integrations","icon":"Plug"},{"label":"API Keys","icon":"KeyRound"},{"label":"StoryAI Features","icon":"Sparkles"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"app.fullstory.com/ui/acme/settings/apikeys","sidebarActive":"API Keys","breadcrumb":"Settings / Integrations / API Keys","bodyTitle":"API Keys","elements":[{"kind":"panel","title":"Awwtomation","fields":[{"label":"Key","value":"na1.a1b2****e5f6","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]},{"kind":"banner","tone":"warn","text":"You will not be able to see this key again."}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+Paste the key into Awwtomation's FullStory form and click **Connect**. That is all Awwtomation needs: it finds your organization and data center from the key.
+
+[Go to this page in FullStory](https://developer.fullstory.com/server/authentication/)
+
+</Step>
+
+<Step>
+
+### Turn on metrics and funnels (optional)
+
+Metrics, funnels, journeys and session review come from FullStory's own AI tools. If Awwtomation says they are off, an Admin opens **Settings**, then **Account Management**, then **StoryAI Features**, and turns on **StoryAI** and the **Model Context Protocol** switch. Everything else works without this.
+
+[Go to this page in FullStory](https://developer.fullstory.com/mcp/faq/)
+
+<StepScreen console={{"name":"FullStory","theme":"light","brand":"#000000","sidebarDark":false,"nav":[{"label":"Account Management","icon":"Building2"},{"label":"Integrations","icon":"Plug"},{"label":"API Keys","icon":"KeyRound"},{"label":"StoryAI Features","icon":"Sparkles"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"app.fullstory.com/ui/acme/settings/storyai","sidebarActive":"StoryAI Features","breadcrumb":"Settings / Account Management / StoryAI Features","bodyTitle":"StoryAI Features","elements":[{"kind":"kv","rows":[["StoryAI","On"],["Model Context Protocol","On"]]},{"kind":"note","text":"This view is a simplified sketch: the labels on your page may differ slightly."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add FullStory to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **FullStory** to open **Connect FullStory**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="fullstory" />
+
+**Check and connect.** As you paste, the form checks the credential with FullStory and shows the account it reached, and whether the key can make changes or is read-only. **Connect FullStory** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in FullStory while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the FullStory connector as Connected, named after your organization. It reads your organization and the key's level from FullStory, then checks whether FullStory's AI tools answer. A note says when the key's level or StoryAI will limit what your AI can do, and the connection stays.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"FullStory did not accept this API key","cause":"The key was cut short or copied with something extra, or it has been deleted.","fix":"FullStory shows a key only once, so make a new one under Settings, then Integrations, then API Keys, and paste it."},{"problem":"A tool says it usually needs an Architect or Admin key","cause":"The key's level is too low for that tool.","fix":"Make a key with a higher level and connect again. Only an Admin can make an Admin key, and Architect keys need an Enterprise plan."},{"problem":"Metrics are off, or no analytics tools are offered","cause":"StoryAI or its Model Context Protocol switch is off for your account.","fix":"Ask an Admin to turn both on at Settings, then Account Management, then StoryAI Features."},{"problem":"An export is refused","cause":"Segment Export is an add-on on Enterprise and Advanced plans, and it needs an Architect or Admin key.","fix":"Ask FullStory about the add-on, and check the key's level."},{"problem":"Session events or summaries are refused","cause":"The Sessions API is part of Anywhere: Activation and is counted against an Activation quota.","fix":"Check your FullStory plan and quota. Finding a person and listing their sessions still works."},{"problem":"FullStory answers 429","cause":"Too many requests at once, or this period's server event quota is used up.","fix":"Wait and try again. Ask your AI to check the FullStory quotas to see which it is."}]} />
+
+## Related links
+
+- [FullStory API documentation](https://developer.fullstory.com/server/authentication/)
+- [FullStory credentials screen](https://app.fullstory.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

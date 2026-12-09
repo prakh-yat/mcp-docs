@@ -1,0 +1,120 @@
+---
+title: "Miro"
+description: "Connect Miro to manage boards and sharing, and create sticky notes, shapes, text, cards, frames, and connectors. MCP setup guide for Claude and ChatGPT."
+slug: "miro"
+authKind: "oauth"
+category: "Productivity & Docs"
+providerDocsUrl: "https://developers.miro.com/docs/getting-started-with-oauth"
+tagline: "Connect Miro to manage boards and sharing, and create sticky notes, shapes, text, cards, frames, and connectors."
+---
+You end up pasting the Client ID and Client secret of a Miro app you create in your own Developer team.
+
+<FactRow items={[{"label":"Setup time","value":"6 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.miro.com/v2"},{"label":"Rate limits","value":"Credit-based and applied per user per app. A global ceiling of 100,000 credits per minute, with calls costing 50 credits (Level 1, 2,000 per minute), 100 credits (Level 2, 1,000 per minute), 500 credits (Level 3, 200 per minute) or 2,000 credits (Level 4, 50 per minute)."}]} />
+
+## What you need
+
+- A Miro account. The Free plan is enough to create an app.
+- A Developer team. Miro creates one at no cost the first time you build an app.
+- An Enterprise plan if you need the organizations:read and organizations:teams:read scopes
+- Awwtomation's callback URL copied, ready to paste as the app's redirect URI
+
+## Get your Miro credentials
+
+<Steps>
+
+<Step>
+
+### Open Your apps
+
+Click your avatar in the top right, choose **Settings**, then open the **Your apps** tab. Click **+ Create new app**.
+
+[Go to this page in Miro](https://miro.com/app/settings/user-profile/apps)
+
+</Step>
+
+<Step>
+
+### Name the app and enable expiring tokens
+
+In the **Create new app** modal, type `Awwtomation` in **App name** and tick **Expire user authorization token**. Click **Create app**.
+
+<StepScreen console={{"name":"Miro","theme":"light","brand":"#4262FF","sidebarDark":false,"nav":[{"label":"Profile","icon":"User","section":"Settings"},{"label":"Notifications","icon":"Bell","section":"Settings"},{"label":"Your apps","icon":"Puzzle","section":"Settings","badge":"2"},{"label":"Beta features","icon":"Zap","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search boards and apps","account":"Acme Dev team","actions":["Help","Notifications"]}}} screen={{"url":"miro.com/app/settings/user-profile/apps","sidebarActive":"Your apps","breadcrumb":"Settings / Your apps","bodyTitle":"Your apps","bodySubtitle":"Apps you have built, grouped by Developer team.","tabs":{"items":["Your apps","Installed apps"],"active":"Your apps"},"elements":[{"kind":"toolbar","buttons":[{"label":"+ Create new app","primary":true,"mark":true}]},{"kind":"banner","tone":"warn","text":"Expire user authorization token cannot be changed after the app is created."},{"kind":"modal","title":"Create new app","fields":[{"label":"App name","value":"Awwtomation","placeholder":"My integration","mono":false},{"label":"Developer team","value":"Acme Dev team","mono":false}],"checks":[{"label":"Expire user authorization token","checked":true,"hint":"Access token expires in 1 hour, refresh token in 60 days."}],"buttons":[{"label":"Cancel","primary":false},{"label":"Create app","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Add the redirect URI
+
+On the app settings page, scroll to **Redirect URI for OAuth2.0**, paste Awwtomation's callback URL and click **Add**. The URI must match what Awwtomation sends, character for character.
+
+<StepScreen console={{"name":"Miro","theme":"light","brand":"#4262FF","sidebarDark":false,"nav":[{"label":"Profile","icon":"User","section":"Settings"},{"label":"Notifications","icon":"Bell","section":"Settings"},{"label":"Your apps","icon":"Puzzle","section":"Settings","badge":"2"},{"label":"Beta features","icon":"Zap","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search boards and apps","account":"Acme Dev team","actions":["Help","Notifications"]}}} screen={{"url":"miro.com/app/settings/user-profile/apps/3458764591****2077","sidebarActive":"Your apps","breadcrumb":"Settings / Your apps / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Acme Dev team","tabs":{"items":["App settings","App manifest","Analytics"],"active":"App settings"},"elements":[{"kind":"panel","title":"Redirect URI for OAuth2.0","fields":[{"label":"Redirect URI","value":"https://app.awwtomation.com/api/providers/miro/callback","placeholder":"https://","mono":true}],"buttons":[{"label":"Add","primary":true,"mark":true}]},{"kind":"table","head":["Redirect URI","Options"],"rows":[["https://app.awwtomation.com/api/providers/miro/callback",{"pill":"Default","tone":"neutral"}]]}]}} />
+
+</Step>
+
+<Step>
+
+### Tick the permission scopes
+
+Scroll to **Permissions** and tick `boards:read`, `boards:write`, `identity:read` and `team:read`. Leave the `organizations:*` boxes clear unless your account is on Enterprise.
+
+<StepScreen console={{"name":"Miro","theme":"light","brand":"#4262FF","sidebarDark":false,"nav":[{"label":"Profile","icon":"User","section":"Settings"},{"label":"Notifications","icon":"Bell","section":"Settings"},{"label":"Your apps","icon":"Puzzle","section":"Settings","badge":"2"},{"label":"Beta features","icon":"Zap","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search boards and apps","account":"Acme Dev team","actions":["Help","Notifications"]}}} screen={{"url":"miro.com/app/settings/user-profile/apps/3458764591****2077","sidebarActive":"Your apps","breadcrumb":"Settings / Your apps / Awwtomation","bodyTitle":"Awwtomation","tabs":{"items":["App settings","App manifest","Analytics"],"active":"App settings"},"elements":[{"kind":"panel","title":"Permissions","checks":[{"label":"boards:read","checked":true,"hint":"Retrieve boards, board members and items."},{"label":"boards:write","checked":true,"hint":"Create, update or delete boards and items."},{"label":"identity:read","checked":true,"hint":"Read the current user's profile, including email."},{"label":"team:read","checked":true,"hint":"Read current team information."},{"label":"team:write","checked":false,"hint":"Update team settings and invitations."},{"label":"organizations:read","checked":false,"hint":"Enterprise plans only."},{"label":"organizations:teams:read","checked":false,"hint":"Enterprise plans only."}],"buttons":[{"label":"Install app and get OAuth token","primary":true,"mark":true}]},{"kind":"note","text":"Users see this scope list on the consent screen when they connect."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Client secret
+
+Open **App Credentials** on the same page and copy **Client ID** and **Client secret** into the matching Awwtomation fields. Save, then run the connect flow.
+
+[Go to this page in Miro](https://miro.com/app/settings/user-profile/apps)
+
+<StepScreen console={{"name":"Miro","theme":"light","brand":"#4262FF","sidebarDark":false,"nav":[{"label":"Profile","icon":"User","section":"Settings"},{"label":"Notifications","icon":"Bell","section":"Settings"},{"label":"Your apps","icon":"Puzzle","section":"Settings","badge":"2"},{"label":"Beta features","icon":"Zap","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search boards and apps","account":"Acme Dev team","actions":["Help","Notifications"]}}} screen={{"url":"miro.com/app/settings/user-profile/apps/3458764591****2077","sidebarActive":"Your apps","breadcrumb":"Settings / Your apps / Awwtomation","bodyTitle":"Awwtomation","tabs":{"items":["App settings","App manifest","Analytics"],"active":"App settings"},"elements":[{"kind":"kv","title":"App Credentials","rows":[["Client ID","3458764591****2077"],["Client secret","kQ8xN2****d51f"],["App ID","3074457360****8815"]]},{"kind":"toolbar","buttons":[{"label":"Copy","primary":true,"mark":true}]},{"kind":"note","text":"Both values stay readable on this page, so you can come back for them."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Miro to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Miro** to open **Connect Miro**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="miro" />
+
+<CallbackUrl slug="miro" />
+
+**Connect.** Click **Authorize with Miro**, sign in to Miro and approve the request. Miro signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Miro while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Miro shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="miro" notes={[{"scope":"boards:read","why":"Retrieve information about boards, board members and items. Every read tool depends on it."},{"scope":"boards:write","why":"Create, update or delete boards, members and items: sticky notes, shapes, text, cards, frames and connectors."},{"scope":"identity:read","why":"Reads the connected user's profile, including email, so Awwtomation can show whose account is attached."},{"scope":"team:read","why":"Reads current team information, needed to list the teams a board can belong to."},{"scope":"organizations:read","why":"Organisation name, plan, licences, settings and members. Enterprise plans only, so leave it off otherwise or authorisation fails."}]} />
+
+## Check the connection
+
+After the OAuth redirect completes, Awwtomation shows the Miro connector as Connected with your Miro name attached, and asking it to list boards returns the boards in your team.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"redirect_uri_mismatch during the connect flow","cause":"The redirect URI on the Miro app does not exactly match the callback URL Awwtomation sends.","fix":"Re-copy Awwtomation's callback URL and add it verbatim under Redirect URI for OAuth2.0. Scheme, host, path and any trailing slash all have to match."},{"problem":"The connection stops working after about an hour","cause":"The app was created without Expire user authorization token ticked, so Miro never issued a refresh token.","fix":"That checkbox is fixed at creation time and cannot be edited afterwards. Create a new app with it ticked, move the redirect URI and scopes over, then reconnect."},{"problem":"Authorisation fails when organizations scopes are requested","cause":"The organizations:read and organizations:teams:read scopes are Enterprise only.","fix":"Untick those scopes under Permissions unless your Miro account is on Enterprise, then reconnect."},{"problem":"The app does not appear in your normal team","cause":"Apps are created inside a Developer team, which is separate from your working team.","fix":"Install the app to the team whose boards you want to reach using Install app and get OAuth token."},{"problem":"429 Too Many Requests on bulk board edits","cause":"The app hit Miro's per-minute credit ceiling.","fix":"Slow the run down and batch item creation. Creating or updating an item is a Level 2 call at 100 credits and 1,000 per minute, and deleting one is Level 3 at 500 credits and 200 per minute."}]} />
+
+## Related links
+
+- [Miro API documentation](https://developers.miro.com/docs/getting-started-with-oauth)
+- [Miro credentials screen](https://miro.com/app/settings/user-profile/apps)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

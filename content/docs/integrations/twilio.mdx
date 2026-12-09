@@ -1,0 +1,113 @@
+---
+title: "Twilio"
+description: "Connect Twilio to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "twilio"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://www.twilio.com/docs/usage/api"
+tagline: "Connect Twilio to send SMS/MMS/WhatsApp, place and control voice calls, search and buy phone numbers, run Verify (OTP), Lookups, Messaging Services, Conversations, Content templates, and Studio. All of Twilio from one connection."
+---
+You end up pasting two values Twilio shows together under API Credentials in Workbench: your Account SID (starts with AC) and the matching Auth Token.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.twilio.com/2010-04-01"},{"label":"Rate limits","value":"Twilio publishes no single global limit. Rate and concurrency caps are per product, and exceeding them returns 429 Too Many Requests. The Twilio-Concurrent-Requests response header shows current concurrency."}]} />
+
+## What you need
+
+- Twilio account, including a free trial account with its sending restrictions
+- Console sign-in with the Owner or Administrator role, because the Auth Token is hidden from users without account-admin permissions
+- If you use subaccounts, know which subaccount Awwtomation should be locked to. Each subaccount has its own SID and Auth Token.
+
+## Get your Twilio credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to the Twilio Console
+
+Go to **console.twilio.com** and sign in. Both credentials sit in **Workbench**, the panel docked at the bottom of every Console page.
+
+[Go to this page in Twilio](https://console.twilio.com/)
+
+</Step>
+
+<Step>
+
+### Confirm which account you are connecting
+
+Open the account switcher in the top bar and check the friendly name. If you run subaccounts, switch to the exact subaccount Awwtomation should act on.
+
+[Go to this page in Twilio](https://console.twilio.com/us1/account)
+
+<StepScreen console={{"name":"Twilio Console","theme":"light","brand":"#0263E0","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Develop","icon":"Code"},{"label":"Monitor","icon":"ChartBar"},{"label":"Account","icon":"Shield"},{"label":"Billing","icon":"CreditCard"},{"label":"Explore Products","icon":"Boxes","section":"Discover"}],"topbar":{"search":true,"searchPlaceholder":"Search Twilio","account":"My first Twilio account","actions":["Docs","Help","Notifications"]}}} screen={{"url":"console.twilio.com/us1/account/manage-account/general-settings","sidebarActive":"Account","breadcrumb":"Account / Manage account","bodyTitle":"Account Dashboard","bodySubtitle":"Overview of this Twilio account and its subaccounts.","tabs":{"items":["General settings","Subaccounts","Manage users"],"active":"Subaccounts"},"elements":[{"kind":"banner","tone":"warn","text":"Trial account. You can only message or call numbers you have verified."},{"kind":"toolbar","buttons":[{"label":"My first Twilio account","primary":false,"mark":true},{"label":"Upgrade","primary":true,"mark":false}]},{"kind":"table","head":["Friendly name","Account SID","Type","Status"],"rows":[[{"t":"My first Twilio account","sub":"Owner"},"ACb3f1a2****9e42","Parent",{"pill":"Active","tone":"success"}],[{"t":"Staging","sub":"Subaccount"},"AC77c04d****1b08","Subaccount",{"pill":"Active","tone":"success"}],[{"t":"Sandbox","sub":"Subaccount"},"AC91be55****7cd3","Subaccount",{"pill":"Suspended","tone":"warn"}]]},{"kind":"note","text":"Each subaccount carries its own Account SID and Auth Token. Copy the pair that belongs together."}]}} />
+
+</Step>
+
+<Step>
+
+### Open Workbench and copy the Account SID
+
+Click the **Workbench** tab at the bottom of the Console and stay on the **Overview** tab. Under **API Credentials**, copy the **Account SID** and paste it into the Awwtomation **Account SID** field.
+
+[Go to this page in Twilio](https://console.twilio.com/)
+
+<StepScreen console={{"name":"Twilio Console","theme":"light","brand":"#0263E0","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Develop","icon":"Code"},{"label":"Monitor","icon":"ChartBar"},{"label":"Account","icon":"Shield"},{"label":"Billing","icon":"CreditCard"},{"label":"Explore Products","icon":"Boxes","section":"Discover"}],"topbar":{"search":true,"searchPlaceholder":"Search Twilio","account":"My first Twilio account","actions":["Docs","Help","Notifications"]}}} screen={{"url":"console.twilio.com/us1","sidebarActive":"Home","breadcrumb":"Workbench / Overview","bodyTitle":"Workbench","bodySubtitle":"Credentials, debugger and alarms, docked to every Console page.","tabs":{"items":["Overview","Debugger","Alarms"],"active":"Overview"},"elements":[{"kind":"kv","title":"API Credentials","rows":[["Account SID","ACb3f1a2****9e42"],["Auth Token","••••••••••••••••••••••••"],["Region","US1"]]},{"kind":"toolbar","buttons":[{"label":"Copy Account SID","primary":false,"mark":true},{"label":"Show","primary":false,"mark":false}]},{"kind":"note","text":"A Quick Actions row under the credentials links to Home, Messaging, Phone Numbers, API keys, Debugger, Usage and Docs."}]}} />
+
+</Step>
+
+<Step>
+
+### Reveal and copy the Auth Token
+
+In the same **API Credentials** block, click the **eye icon** beside **Auth Token** to reveal it, then click the **copy icon**. Paste the value into the Awwtomation **Auth Token** field.
+
+[Go to this page in Twilio](https://console.twilio.com/)
+
+<StepScreen console={{"name":"Twilio Console","theme":"light","brand":"#0263E0","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Develop","icon":"Code"},{"label":"Monitor","icon":"ChartBar"},{"label":"Account","icon":"Shield"},{"label":"Billing","icon":"CreditCard"},{"label":"Explore Products","icon":"Boxes","section":"Discover"}],"topbar":{"search":true,"searchPlaceholder":"Search Twilio","account":"My first Twilio account","actions":["Docs","Help","Notifications"]}}} screen={{"url":"console.twilio.com/us1","sidebarActive":"Home","breadcrumb":"Workbench / Overview","bodyTitle":"Workbench","bodySubtitle":"Credentials, debugger and alarms, docked to every Console page.","tabs":{"items":["Overview","Debugger","Alarms"],"active":"Overview"},"elements":[{"kind":"kv","title":"API Credentials","rows":[["Account SID","ACb3f1a2****9e42"],["Auth Token","7f2c****a91d"],["Region","US1"]]},{"kind":"toolbar","buttons":[{"label":"Copy Auth Token","primary":true,"mark":true},{"label":"Hide","primary":false,"mark":false}]},{"kind":"note","text":"Hide the token again once it is on the clipboard."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both values into Awwtomation
+
+Fill **Account SID** and **Auth Token** in Awwtomation and click **Save**. Awwtomation fills the SID into the `{AccountSid}` segment of every core Twilio API path for you.
+
+</Step>
+
+</Steps>
+
+## Add Twilio to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Twilio** to open **Connect Twilio**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="twilio" />
+
+**Check and connect.** As you paste, the form checks the credential with Twilio and shows the account it reached, and whether the key can make changes or is read-only. **Connect Twilio** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Twilio while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Twilio connector as Connected and displays the friendly name of the account, for example "My first Twilio account". Asking for your Twilio phone numbers returns the numbers owned by that account.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized, error 20003 Authenticate","cause":"The Auth Token does not match the Account SID, or the token was rotated after you copied it.","fix":"Re-copy both values from the same Workbench API Credentials block in one sitting, then save the connection again."},{"problem":"The Auth Token has been shared or leaked","cause":"A full-account credential in the wrong hands can send messages and buy numbers on your bill.","fix":"Go to **Settings** then **Account settings** then **API keys & auth tokens** and issue a new primary Auth Token. In the legacy Console the same page is **Admin** then **Account management** then **Keys & credentials** then **API keys & tokens**. Reconnect Awwtomation with the new value."},{"problem":"404 on every request, or Console resources appear to be missing","cause":"You copied the parent account SID but the resources live in a subaccount, or the reverse.","fix":"Switch to the correct subaccount in the account switcher and copy that subaccount's SID and Auth Token."},{"problem":"Error 21608, the number is unverified","cause":"The account is still a trial account, which can only message or call numbers you have verified.","fix":"Verify the destination number in the Console, or upgrade the Twilio account."},{"problem":"429 Too Many Requests","cause":"Per-product rate or concurrency limits were exceeded.","fix":"Slow the calls down, watch the Twilio-Concurrent-Requests response header, and retry after a short backoff."}]} />
+
+## Related links
+
+- [Twilio API documentation](https://www.twilio.com/docs/usage/api)
+- [Twilio credentials screen](https://console.twilio.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,115 @@
+---
+title: "Wave"
+description: "Connect Wave to create and send invoices, record payments, see who owes you, manage customers and products, and add income and expenses."
+slug: "wave"
+authKind: "credentials"
+category: "Finance & Billing"
+providerDocsUrl: "https://developer.waveapps.com/hc/en-us/articles/50682277703188-3-Authentication"
+tagline: "Connect Wave to create and send invoices, record payments, see who owes you, manage customers and products, and add income and expenses."
+---
+You paste one value into Awwtomation: a Full Access Token from a small application you make in Wave's developer portal. It takes about three minutes and needs no review or paid plan. If your login has several businesses, you then pick the one to connect.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://gql.waveapps.com/graphql/public (GraphQL, Bearer token)"},{"label":"Rate limits","value":"Wave's documents, as far as we could read them, publish no fixed limit. If Wave answers that it is limiting requests, wait a minute and try again."}]} />
+
+## What you need
+
+- A Wave account you can sign in to, with at least one business
+- Nothing to install. The application you make is only a place for the token to live, so any name will do
+- A minute to copy the token when it is created
+
+## Get your Wave credentials
+
+<Steps>
+
+<Step>
+
+### Open Manage Applications
+
+Sign in to Wave, open **Wave's developer portal** and choose **Manage Applications** from the left navigation. If you already have an application there, skip to the step that creates the token.
+
+[Go to this page in Wave](https://developer.waveapps.com/hc/en-us/articles/50869865197460-Manage-applications)
+
+<StepScreen console={{"name":"Wave Developer Portal","theme":"light","brand":"#0041FF","sidebarDark":false,"nav":[{"label":"Manage Applications","icon":"LayoutGrid","section":"Developer"},{"label":"API Reference","icon":"BookOpen","section":"Developer"}],"topbar":{"search":false,"account":"Jordan Lee","actions":["Help"]}}} screen={{"url":"developer.waveapps.com","sidebarActive":"Manage Applications","breadcrumb":"Developer","bodyTitle":"Manage Applications","elements":[{"kind":"toolbar","buttons":[{"label":"Get started","primary":true,"mark":true}]},{"kind":"empty","text":"Your applications appear here."}]}} />
+
+</Step>
+
+<Step>
+
+### Create the application
+
+Click **Get started** and complete the form. Any name works, such as **Awwtomation**. If it asks for a redirect URI, enter **https://awwtomation.com**: a Full Access Token never uses it. Accept the terms and click **Create application**. Wave then shows a Client ID and Client Secret, which you do not need here.
+
+<StepScreen console={{"name":"Wave Developer Portal","theme":"light","brand":"#0041FF","sidebarDark":false,"nav":[{"label":"Manage Applications","icon":"LayoutGrid","section":"Developer"},{"label":"API Reference","icon":"BookOpen","section":"Developer"}],"topbar":{"search":false,"account":"Jordan Lee","actions":["Help"]}}} screen={{"url":"developer.waveapps.com","sidebarActive":"Manage Applications","breadcrumb":"Manage Applications","bodyTitle":"Create an application","elements":[{"kind":"panel","title":"Application","fields":[{"label":"Name","value":"Awwtomation","placeholder":"","mono":false},{"label":"Redirect URI","value":"https://awwtomation.com","placeholder":"","mono":true}],"buttons":[{"label":"Create application","primary":true,"mark":true}]},{"kind":"note","text":"Wave asks you to accept its terms before it creates the application. Read them: they are between you and Wave."}]}} />
+
+</Step>
+
+<Step>
+
+### Create the token
+
+Open your application from **Manage Applications** and click **Create token**. Copy the token and keep it private: it acts as you, with everything your Wave login can do, in every business you own. The **Client ID** and **Client Secret** on this page are not the token.
+
+<StepScreen console={{"name":"Wave Developer Portal","theme":"light","brand":"#0041FF","sidebarDark":false,"nav":[{"label":"Manage Applications","icon":"LayoutGrid","section":"Developer"},{"label":"API Reference","icon":"BookOpen","section":"Developer"}],"topbar":{"search":false,"account":"Jordan Lee","actions":["Help"]}}} screen={{"url":"developer.waveapps.com","sidebarActive":"Manage Applications","breadcrumb":"Manage Applications","bodyTitle":"Awwtomation","bodySubtitle":"Full Access Token","elements":[{"kind":"toolbar","buttons":[{"label":"Create token","primary":true,"mark":true}]},{"kind":"note","text":"Click Revoke here at any time to stop the token. It stops working at once."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+In Awwtomation open **Marketplace**, find **Wave**, click **Connect** and paste the token into **Full Access Token**. Awwtomation checks it against Wave and stores it encrypted.
+
+</Step>
+
+<Step>
+
+### Choose your business
+
+Awwtomation lists the businesses your login owns. Pick the one to connect and the workspace it belongs in. The connection stays locked to that business, even though the token could reach the others. To connect a second business, choose it for a different workspace.
+
+</Step>
+
+</Steps>
+
+## Add Wave to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Wave through its own Wave app. When the form says **One click, no setup**, click **Connect Wave**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Wave** to open **Connect Wave**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="wave" />
+
+**Accounts.** The form has no workspace step: you choose the businesses to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Wave and shows the account it reached, and whether the key can make changes or is read-only. **Connect Wave** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the businesses to connect
+
+After you sign in, Awwtomation lists the businesses this login can reach under **Select businesses to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each business becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Wave; the switch then shows **Grant write access at Wave**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Wave while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation reads your user and the business you picked, and names the connection after the business. It also notes when the business cannot email invoices yet. Asking the AI who owes you money confirms it works.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Wave did not accept this token. In Wave's developer portal open Manage Applications, open your application, click Create token, and paste the new token. A revoked token stops working at once.\"","cause":"Part of the token was missed when copying, the token was revoked, or the Client ID or Client Secret was pasted instead.","fix":"Create a new token on your application, copy the whole value and paste it into Awwtomation."},{"problem":"\"Your Wave login cannot reach this business any more.\"","cause":"The business was removed, or the token belongs to a different Wave login.","fix":"Create a token while signed in to the login that owns the business, then reconnect Wave in Awwtomation."},{"problem":"An invoice will not send","cause":"Wave sends only an approved invoice, and only if email sending is turned on for the business.","fix":"Ask the AI to approve the invoice first. If it still fails, the connection profile says whether the business can email invoices. Check that in Wave, or mark the invoice as sent and send it yourself."},{"problem":"\"Wave refused to renew this sign-in\"","cause":"On a sign-in connection, the business no longer has an active Pro or Wave Advisor subscription.","fix":"Renew the subscription, or reconnect Wave with a Full Access Token."},{"problem":"The AI cannot find bills, reports or past transactions","cause":"Wave's API does not offer them. It can add income and expenses but not read them back, and it reads vendors without changing them.","fix":"Do those in Wave itself."}]} />
+
+## Related links
+
+- [Wave API documentation](https://developer.waveapps.com/hc/en-us/articles/50682277703188-3-Authentication)
+- [Wave credentials screen](https://developer.waveapps.com/hc/en-us/articles/50869865197460-Manage-applications)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

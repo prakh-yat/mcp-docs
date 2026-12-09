@@ -1,0 +1,185 @@
+{
+  "slug": "privy",
+  "credentialSummary": "You paste one value into Awwtomation: a Privy API token, made in the Privy dashboard under Settings, API Tokens. If the token can reach subaccounts, you then choose which account the connection is for.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Privy account at privy.com on a paid plan: Privy only offers API access on paid accounts. This is the popups, email and SMS platform for online stores, not the wallet company at privy.io",
+    "If you manage subaccounts and want to reach them from the parent account's token, decide which ones before you create the token: this cannot be changed later",
+    "For product and coupon code tools, a Shopify or BigCommerce store connected to Privy"
+  ],
+  "console": {
+    "name": "Privy",
+    "entryUrl": "https://dashboard.privy.com",
+    "theme": "light",
+    "brand": "#052B37",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "My Store",
+      "actions": ["Help"]
+    },
+    "nav": [
+      { "label": "Home", "icon": "House" },
+      { "label": "Displays", "icon": "LayoutGrid" },
+      { "label": "Campaigns", "icon": "Mail" },
+      { "label": "Flows", "icon": "Zap" },
+      { "label": "Contacts", "icon": "Users" },
+      { "label": "Reports", "icon": "ChartBar" },
+      { "label": "Settings", "icon": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open API Tokens in your Privy settings",
+      "body": "Sign in to the [Privy dashboard](https://dashboard.privy.com), select **Settings** in the lower left corner, then **API Tokens**. In a subaccount, this page makes a token for that subaccount only.",
+      "url": "https://dashboard.privy.com",
+      "screen": {
+        "url": "dashboard.privy.com",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API Tokens",
+        "bodyTitle": "API Tokens",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              { "label": "Create Token", "primary": true, "mark": true }
+            ]
+          },
+          {
+            "kind": "empty",
+            "text": "No API tokens yet",
+            "hint": "Create a token to use the Privy API."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create the token",
+      "body": "Click **Create Token**. Enter a name such as **Awwtomation**, tick the permissions and pick how long it lasts. Tick every permission for full use, or only those ending in **_read** to keep the token read-only. **No expiration** means you will not have to reconnect. If your account has subaccounts, choose **Parent only**, **All subaccounts** or **Selected subaccounts**.",
+      "url": "https://dashboard.privy.com",
+      "screen": {
+        "url": "dashboard.privy.com",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API Tokens",
+        "bodyTitle": "API Tokens",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create Token",
+            "fields": [
+              { "label": "Name", "value": "Awwtomation", "placeholder": "Name this token", "mono": false },
+              { "label": "Expiration", "value": "No expiration", "placeholder": null, "mono": false }
+            ],
+            "checks": [
+              { "label": "contacts_read", "checked": true },
+              { "label": "contacts_write", "checked": true },
+              { "label": "campaigns_read", "checked": true },
+              { "label": "flows_read", "checked": true },
+              { "label": "displays_read", "checked": true },
+              { "label": "segments_read", "checked": true },
+              { "label": "coupons_read", "checked": true },
+              { "label": "orders_read", "checked": true },
+              { "label": "orders_write", "checked": true },
+              { "label": "products_read", "checked": true },
+              { "label": "reports_read", "checked": true },
+              { "label": "events_write", "checked": true }
+            ],
+            "buttons": [
+              { "label": "Cancel", "primary": false, "mark": false },
+              { "label": "Create Token", "primary": true, "mark": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "Copy the token now. Privy shows it only once and you cannot view it again. It starts with **privy_**.",
+      "url": "https://dashboard.privy.com",
+      "screen": {
+        "url": "dashboard.privy.com",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API Tokens",
+        "bodyTitle": "API Tokens",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Copy your token now. You will not be able to view it again."
+          },
+          {
+            "kind": "panel",
+            "title": "Awwtomation",
+            "fields": [
+              { "label": "API token", "value": "privy_••••••••••••••••••••••••••••••••••••a1b2", "mono": true }
+            ],
+            "buttons": [
+              { "label": "Copy", "primary": true, "mark": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation and choose the account",
+      "body": "In Awwtomation, paste the token into **API token** and connect. Awwtomation checks it and lists your Privy account and any subaccounts the token reaches. Choose the account this connection is for; each one goes into its own Awwtomation workspace. The connection is then locked to it.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    { "scope": "contacts_read, contacts_write", "why": "List, find, add, change and delete contacts, read their activity and read contact imports. Without contacts_write, the contact changes are refused." },
+    { "scope": "reports_read", "why": "Every performance report: business summary, campaigns, flows, displays and top products. Needed on its own, even when the token can read the records being reported on." },
+    { "scope": "campaigns_read, flows_read, displays_read, segments_read, coupons_read", "why": "Read what is set up in each area. Privy's API does not create or send these, so they stay in the dashboard." },
+    { "scope": "orders_read, orders_write", "why": "Read orders from every source, and report orders from a store Privy has no connection to. A reported order can start flows." },
+    { "scope": "products_read", "why": "Read the connected Shopify or BigCommerce store's products and collections, live." },
+    { "scope": "events_write", "why": "Send custom events. A flow keyed on the event can start and message real people." },
+    { "scope": "One account per connection", "why": "Awwtomation sends the chosen subaccount on every call and refuses another one, so an AI working on one store cannot read or change another. Token reach is fixed by Privy when the token is made." }
+  ],
+  "verify": "Awwtomation marks the Privy connection Verified with your account's name. Asking the AI how the store did over the last 30 days returns signups, subscribers and attributed revenue, and the privy_check_access tool lists which read permissions the token holds.",
+  "troubleshooting": [
+    {
+      "problem": "Privy did not accept this API token",
+      "fix": "The token has expired or been revoked, or was not copied whole. Tokens cannot be viewed twice, so create a new one under Settings, API Tokens and paste that."
+    },
+    {
+      "problem": "Privy says API access is not on for this account",
+      "fix": "API access comes with a paid Privy plan. Upgrade, or if you already pay, email support@privy.com and ask them to turn it on."
+    },
+    {
+      "problem": "A tool is refused for a missing permission",
+      "fix": "The token was made without it, and the message names which one. Create a new token with it ticked, then connect Privy again in Awwtomation."
+    },
+    {
+      "problem": "This token can no longer reach that subaccount",
+      "fix": "A token's reach is fixed when it is made. Create a new token that includes the subaccount and connect again, or make the token inside the subaccount."
+    },
+    {
+      "problem": "That looks like a key from the Privy wallet product",
+      "fix": "privy.io is a different company. Sign in at dashboard.privy.com and create an API token there."
+    },
+    {
+      "problem": "Contact reads say contacts are not ready",
+      "fix": "Privy has not given this account's contacts API ids yet. Email support@privy.com to have this turned on."
+    },
+    {
+      "problem": "Product tools say no store is connected",
+      "fix": "Products, collections and coupon code checks read a connected Shopify or BigCommerce store. Connect the store to Privy first."
+    },
+    {
+      "problem": "Privy is limiting requests",
+      "fix": "All tokens on an account share one limit, by default 60 requests a minute and 10,000 a day. Wait a minute and try again, or ask support@privy.com about higher limits."
+    }
+  ],
+  "apiBaseUrl": "https://api.privy.com/v1",
+  "rateLimits": "Per account across all its tokens, by default: 60 requests a minute and 10,000 a day. A 429 answer says how many seconds to wait in Retry-After.",
+  "sources": [
+    "https://help.privy.com/docs/api-reference/overview.md",
+    "https://help.privy.com/docs/api-reference/api-tokens.md",
+    "https://help.privy.com/docs/api-reference/authentication.md",
+    "https://help.privy.com/docs/api-reference/rate-limits.md",
+    "https://help.privy.com/docs/api-reference/errors.md",
+    "https://help.privy.com/openapi/privy-api.yaml"
+  ]
+}

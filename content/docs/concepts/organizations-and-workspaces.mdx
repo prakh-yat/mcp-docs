@@ -1,0 +1,68 @@
+---
+title: Organizations and workspaces
+seoTitle: Organizations and workspaces in Awwtomation
+description: How organizations and workspaces work in Awwtomation. Your organization is your team and its plan, and each workspace in it holds one connection per provider.
+---
+
+Awwtomation has two levels. Your **organization** is the team: its members, plan, billing and security settings. Inside it sit **workspaces**, and each workspace holds at most one connection per provider. Most teams make one workspace per client, brand or region.
+
+```text
+Organization (your team, shown by its team name)
+  └── Workspace (for example, one per client)
+        └── Connection (one per provider, each with its own MCP tools)
+```
+
+## Organization
+
+The organization is where people, the plan and billing live. Its name appears as the **Team name** in **Settings → General**, and that is the name people see elsewhere:
+
+- On the consent screen, workspaces are grouped under their team.
+- In AI clients, a connection is labelled with its team and workspace, for example "Acme / Spring launch".
+
+### How an organization is created
+
+- The first person to sign up with a company email domain creates the organization for that domain and becomes its Owner.
+- Anyone else from that domain who signs up without an invitation is told their team is already on Awwtomation and that they need an invitation to join.
+- Personal addresses such as Gmail or Outlook each get an organization of their own, so strangers who share an email provider never land in one team.
+
+### Belonging to more than one
+
+You can be a member of several organizations, for example your own and a client's. Use **Switch organization** to move between them. You can also **Create an organization**: your own account, with its own plan, workspaces and team, separate from any you were invited to.
+
+## Workspace
+
+A workspace sits inside an organization and can hold any mix of providers, but only one connection per provider. Connecting a second Klaviyo account therefore means using a second workspace. That rule is what keeps "Klaviyo" unambiguous for the AI client within a workspace.
+
+Your first workspace is created for you during sign-up and named after you. After that:
+
+| Action | Who can do it |
+| --- | --- |
+| Create a workspace | Owners |
+| Delete a workspace | Owners |
+| Rename a workspace | Owners and Admins |
+| Choose who is in a workspace | Owners and Admins |
+
+All of this happens in the **Workspaces** section of **Settings → General**. Admins only see and manage the workspaces they can reach.
+
+<Callout type="info">
+  A connector added to a workspace later reaches everyone in that workspace, as Read, until an Owner or Admin unchecks them in the workspace's members panel. On a paid plan you can also limit each person to particular workspaces. See [roles and permissions](/docs/concepts/members-and-permissions/).
+</Callout>
+
+## Plan limits
+
+How many workspaces, connections and members you can have depends on the plan. Connections are counted across the whole organization, not per workspace.
+
+| Plan | Workspaces | Connections | Members |
+| --- | --- | --- | --- |
+| Free | 1 | 2 | 1 |
+| Starter | 3 | 15 | 2 |
+| Studio | 10 | 60 | 8 |
+| Scale | 25 | 150 | 20 |
+| Enterprise | Custom | Custom | Custom |
+
+Owners can see and change the plan under **Settings → Plans & Billing**.
+
+<Cards>
+  <Card title="Roles and permissions" href="/docs/concepts/members-and-permissions/" description="What Owners, Admins and Members can each do." />
+  <Card title="Connections" href="/docs/concepts/connections/" description="How a credential becomes a verified connection." />
+</Cards>

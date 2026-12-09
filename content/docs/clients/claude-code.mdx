@@ -1,0 +1,99 @@
+---
+title: Claude Code
+seoTitle: Connect Claude Code to Awwtomation MCP
+description: Connect Claude Code to Awwtomation with one claude mcp add command, sign in from /mcp in your browser, then choose which connectors the agent can reach.
+---
+
+Claude Code adds Awwtomation with a single terminal command. The command only registers the server, so you then sign in from `/mcp` and approve on Awwtomation which connectors the agent may use. No API key is involved.
+
+<FactRow
+  items={[
+    { label: "Server name", value: "awwtomation" },
+    { label: "URL", value: "https://app.awwtomation.com/mcp" },
+    { label: "Transport", value: "HTTP (Streamable HTTP)" },
+    { label: "Sign-in", value: "OAuth in your browser" }
+  ]}
+/>
+
+## Connect Claude Code to Awwtomation
+
+<Steps>
+<Step>
+
+### Add the server
+
+Run this in a terminal:
+
+```bash
+claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp
+```
+
+It adds Awwtomation to the project you are in. To have it in every project, put `--scope user` after `add`:
+
+```bash
+claude mcp add --scope user --transport http awwtomation https://app.awwtomation.com/mcp
+```
+
+</Step>
+<Step>
+
+### Sign in
+
+Start Claude Code and run `/mcp`. Choose **awwtomation** and follow the login steps in your browser. From the shell, this does the same:
+
+```bash
+claude mcp login awwtomation
+```
+
+</Step>
+<Step>
+
+### Approve the connectors
+
+Claude Code opens Awwtomation in your browser. Sign in if you are not already, tick the connections Claude Code may reach, and press **Authorize**.
+
+</Step>
+<Step>
+
+### Confirm the tools loaded
+
+Run `/mcp` again and check that awwtomation shows as connected. Then ask Claude to `list_connections` to see what it was granted.
+
+</Step>
+</Steps>
+
+## How the grant works
+
+The consent you give belongs to Claude Code only. Claude Desktop, Codex or any other client signs in separately and holds its own grant. One URL still covers every workspace and connection you can reach, so you never need a second server entry for a second workspace.
+
+## Troubleshooting
+
+<Troubleshooting
+  items={[
+    {
+      problem: "Awwtomation is missing in another project",
+      cause: "Without a scope, the command adds the server to the current project only.",
+      fix: "Run the add command again with --scope user after add."
+    },
+    {
+      problem: "Awwtomation was connected and now asks to sign in",
+      cause: "The stored sign-in expired or was removed.",
+      fix: "Run /mcp, select awwtomation and sign in again from its menu, or run claude mcp login awwtomation."
+    },
+    {
+      problem: "Connected, but no tools show",
+      cause: "Claude Code only sees the connections you ticked on the consent screen.",
+      fix: "Connect a tool in Awwtomation if you have none, then remove awwtomation and add it again so you are asked for consent once more. Restart Claude Code afterwards."
+    },
+    {
+      problem: "Write tools are missing",
+      cause: "Your access to that connection is read only.",
+      fix: "An Owner or Admin can switch on Allow write actions on the connection's Configure page and set your access to Read and write."
+    }
+  ]}
+/>
+
+## Related
+
+- [Claude Desktop](/docs/clients/claude-desktop/) and [Claude on the web](/docs/clients/claude-web/) use a custom connector instead.
+- [Anthropic's Claude Code MCP documentation](https://code.claude.com/docs/en/mcp)

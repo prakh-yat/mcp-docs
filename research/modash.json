@@ -1,0 +1,129 @@
+{
+  "slug": "modash",
+  "credentialSummary": "You paste one value into Awwtomation: the API token from the Developer page of your Modash account.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Modash account with an API plan. Modash sells the API separately from its app, by contract, so a normal Modash subscription does not include it",
+    "Credits on the plan: Discovery credits for search and reports, Raw API requests for live posts and comments. The two are sold separately, and one token uses both"
+  ],
+  "console": {
+    "name": "Modash",
+    "entryUrl": "https://marketer.modash.io/developer",
+    "theme": "light",
+    "brand": "#C67FA3",
+    "sidebarDark": true,
+    "topbar": {
+      "search": false,
+      "account": "Acme Marketing",
+      "actions": []
+    },
+    "nav": [
+      { "label": "Discovery", "icon": "Search" },
+      { "label": "Lists", "icon": "List" },
+      { "label": "Developer", "icon": "Key" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in and open the Developer page",
+      "body": "Sign in to Modash, then open **marketer.modash.io/developer**. This is the page Modash's own error messages point to for the API token. If you have no API plan yet, ask Modash for one first: their API pricing page has a link to book a call, and they can give you testing credits.",
+      "url": "https://marketer.modash.io/developer",
+      "screen": {
+        "url": "marketer.modash.io/developer",
+        "sidebarActive": "Developer",
+        "breadcrumb": "Developer",
+        "bodyTitle": "API access",
+        "bodySubtitle": "Your token authenticates every request to the Modash API.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API token",
+            "fields": [
+              { "label": "Token", "value": "****************************", "placeholder": null, "mono": true }
+            ],
+            "buttons": [
+              { "label": "Copy", "primary": true, "mark": true }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "This view is a simplified sketch: the labels on your page may differ slightly. A token reaches the whole Modash account."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation",
+      "body": "In Awwtomation, paste the token into **Modash API token** and connect. Modash does not share account names with its API, so you can type one under **More options** to tell connections apart. Awwtomation checks the token by reading your balance, which costs nothing, and shows what is left of your credits and Raw API requests.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Decide which AI clients may use it",
+      "body": "New connections start read-only, but read-only will not stop spending here. In Modash only changes to AI search lists count as writes, so searches and reports stay available and use credits. Tick Modash on the Awwtomation consent screen only for AI clients that should spend them.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Modash API token",
+      "why": "Modash tokens have no scopes. A token reaches the Discovery API and the Raw API, as far as the account's plan allows, and spends the account's balance."
+    },
+    {
+      "scope": "Read-only connection in Awwtomation",
+      "why": "This blocks creating and deleting AI search lists and changing their members. Searches, reports, email lookups and Raw API calls are reads, so they keep working and keep spending."
+    }
+  ],
+  "verify": "Awwtomation marks the Modash connection Verified and shows your remaining Discovery credits and Raw API requests beside it. If either is zero, it says which tools will be refused. Asking the AI to check your Modash credits returns the same numbers, for free.",
+  "troubleshooting": [
+    {
+      "problem": "\"Modash did not accept this token...\"",
+      "cause": "The token was copied incompletely or has been changed, or the account has no API plan.",
+      "fix": "Open marketer.modash.io/developer, copy the token again and paste only the token. If the page shows no token, ask Modash about an API plan at hello@modash.io."
+    },
+    {
+      "problem": "Searches work but the raw_ tools are refused, or the other way round",
+      "cause": "Modash sells the Discovery API and the Raw API separately, and the plan has only one of them, or one has run out.",
+      "fix": "Ask the AI to check your Modash credits. If a side is empty or missing, Modash can add it through your account manager or hello@modash.io."
+    },
+    {
+      "problem": "not_enough_credits",
+      "cause": "The balance cannot cover the call. An email lookup needs 0.02 credits for every address sent, even though only matches are charged.",
+      "fix": "Top up through Modash, or send fewer addresses at a time."
+    },
+    {
+      "problem": "retry_later on a report",
+      "cause": "Modash is still building the audience data for this account.",
+      "fix": "Try again in a few hours. This answer is free. For performance data, a minute is usually enough."
+    },
+    {
+      "problem": "A creator is not found",
+      "cause": "Modash's database covers creators from about 1,000 followers, and AI search from about 10,000. Private and removed accounts are left out.",
+      "fix": "Check the handle. The raw_ tools fetch public accounts of any size live. Modash says a missing profile can appear within 2 to 4 weeks after it is searched for."
+    },
+    {
+      "problem": "A search returns nothing after adding a location or brand",
+      "cause": "AI search and ordinary search use different location and brand ids, so an id from one does not work in the other.",
+      "fix": "Ask the AI to look the name up again for the search it is running. The lookup_filter_ids tool fetches the right kind."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Modash allows about 2 requests a second on searches and reports, and 1 on AI search, across the whole account.",
+      "fix": "Wait a few seconds and run calls one at a time. Other tools using the same Modash account count too."
+    }
+  ],
+  "apiBaseUrl": "https://api.modash.io/v1",
+  "rateLimits": "About 2 requests a second on reports, search and audience overlap, 1 on AI search, and about 10 on topics and hashtags, shared by the account. Dictionaries of languages, locations and interests are not limited. Over the limit it answers 429.",
+  "sources": [
+    "https://docs.modash.io/products/discovery_api/docs/info",
+    "https://docs.modash.io/products/raw_api/docs/info",
+    "https://api.modash.io/v1/doc-json",
+    "https://help.modash.io/en/articles/14035513-api-overview-and-getting-started",
+    "https://help.modash.io/en/articles/14035619-api-cheat-sheet-limits-filters-metrics",
+    "https://help.modash.io/en/articles/14035652-api-error-handling",
+    "https://help.modash.io/en/articles/12959883-api-changelog",
+    "https://modash.io/influencer-marketing-api/pricing"
+  ]
+}

@@ -1,0 +1,103 @@
+---
+title: "Acuity Scheduling"
+description: "Connect Acuity Scheduling to book and manage appointments, availability, clients, intake forms, coupons, and orders. MCP setup for Claude and ChatGPT."
+slug: "acuity-scheduling"
+authKind: "credentials"
+category: "Scheduling"
+providerDocsUrl: "https://developers.acuityscheduling.com/reference/quick-start"
+tagline: "Connect Acuity Scheduling to book and manage appointments, availability, clients, intake forms, coupons, and orders."
+---
+You paste two values from one Acuity screen: the numeric User ID and the matching API Key. Awwtomation sends them together as HTTP Basic auth.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://acuityscheduling.com/api/v1"},{"label":"Rate limits","value":"10 requests per second and 20 concurrent connections per IP address. Going over returns HTTP 429."}]} />
+
+## What you need
+
+- An Acuity Scheduling (formerly Squarespace Scheduling) account on any paid plan
+- Owner or admin sign-in. Team-member logins without Business Settings access cannot open Integrations
+- The credentials belong to the whole account, so the connection is locked to that one Acuity business
+
+## Get your Acuity Scheduling credentials
+
+<Steps>
+
+<Step>
+
+### Open Integrations under Business Settings
+
+Sign in at secure.acuityscheduling.com. In the left sidebar scroll to the **Business Settings** group and click **Integrations**.
+
+[Go to this page in Acuity Scheduling](https://secure.acuityscheduling.com/app.php?action=settings&key=api)
+
+<StepScreen console={{"name":"Acuity Scheduling","theme":"light","brand":"#1B2737","sidebarDark":false,"nav":[{"label":"Calendar","icon":"Calendar"},{"label":"Clients","icon":"Users"},{"label":"Products","icon":"Tag"},{"label":"Reports","icon":"ChartBar"},{"label":"Appointment Types","icon":"Layers","section":"Business Settings"},{"label":"Availability","icon":"Clock","section":"Business Settings"},{"label":"Client's Scheduling Page","icon":"Globe","section":"Business Settings"},{"label":"Payment Settings","icon":"CreditCard","section":"Business Settings"},{"label":"Integrations","icon":"Puzzle","section":"Business Settings"},{"label":"Import & Export","icon":"Database","section":"Business Settings"}],"topbar":{"search":false,"searchPlaceholder":"Search clients","account":"Northside Physio","actions":["Help","Account"]}}} screen={{"url":"secure.acuityscheduling.com/app.php?action=settings&key=integrations","sidebarActive":"Integrations","breadcrumb":"Business Settings / Integrations","bodyTitle":"Integrations","bodySubtitle":"Connect Acuity to the other tools your business runs on.","tabs":{"items":["Featured","Payment Processors","Calendar Sync","Email Marketing","Analytics + Custom Integrations"],"active":"Featured"},"elements":[{"kind":"table","head":["Integration","Category","Status"],"rows":[[{"t":"Google Calendar","sub":"Two-way sync"},"Calendar Sync",{"pill":"Connected","tone":"success"}],[{"t":"Stripe","sub":"Card payments"},"Payment Processors",{"pill":"Connected","tone":"success"}],[{"t":"Zapier","sub":"8,000+ apps"},"Analytics + Custom Integrations",{"pill":"Not set up","tone":"neutral"}],[{"t":"API","sub":"Direct REST access"},"Analytics + Custom Integrations",{"pill":"Available","tone":"warn"}]]},{"kind":"note","text":"Acuity has no separate developer console. Everything API-related lives on this page."}]}} />
+
+</Step>
+
+<Step>
+
+### Open Analytics + Custom Integrations and click view credentials
+
+Click **Analytics + Custom Integrations** in the category menu, then scroll to the **API** block. Click **view credentials**, next to the **Developer's Site** button.
+
+[Go to this page in Acuity Scheduling](https://secure.acuityscheduling.com/app.php?action=settings&key=api)
+
+<StepScreen console={{"name":"Acuity Scheduling","theme":"light","brand":"#1B2737","sidebarDark":false,"nav":[{"label":"Calendar","icon":"Calendar"},{"label":"Clients","icon":"Users"},{"label":"Products","icon":"Tag"},{"label":"Reports","icon":"ChartBar"},{"label":"Appointment Types","icon":"Layers","section":"Business Settings"},{"label":"Availability","icon":"Clock","section":"Business Settings"},{"label":"Client's Scheduling Page","icon":"Globe","section":"Business Settings"},{"label":"Payment Settings","icon":"CreditCard","section":"Business Settings"},{"label":"Integrations","icon":"Puzzle","section":"Business Settings"},{"label":"Import & Export","icon":"Database","section":"Business Settings"}],"topbar":{"search":false,"searchPlaceholder":"Search clients","account":"Northside Physio","actions":["Help","Account"]}}} screen={{"url":"secure.acuityscheduling.com/app.php?action=settings&key=api","sidebarActive":"Integrations","breadcrumb":"Business Settings / Integrations","bodyTitle":"Analytics + Custom Integrations","tabs":{"items":["Featured","Payment Processors","Calendar Sync","Email Marketing","Analytics + Custom Integrations"],"active":"Analytics + Custom Integrations"},"elements":[{"kind":"table","head":["Integration","Status",""],"rows":[["Google Analytics",{"pill":"Not set up","tone":"neutral"},"Set up"],["Google Tag Manager",{"pill":"Not set up","tone":"neutral"},"Set up"],["Webhooks",{"pill":"Available","tone":"warn"},"Configure"]]},{"kind":"panel","title":"API","fields":[{"label":"Access","value":"Direct API access for this account","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Developer's Site","primary":false,"mark":false},{"label":"view credentials","primary":true,"mark":true}]},{"kind":"note","text":"The API block sits at the bottom of this category."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the User ID and API Key
+
+Copy the numeric **User ID** and the **API Key** from the expanded panel. The User ID is the Basic-auth username and the API Key is the password.
+
+[Go to this page in Acuity Scheduling](https://secure.acuityscheduling.com/app.php?action=settings&key=api)
+
+<StepScreen console={{"name":"Acuity Scheduling","theme":"light","brand":"#1B2737","sidebarDark":false,"nav":[{"label":"Calendar","icon":"Calendar"},{"label":"Clients","icon":"Users"},{"label":"Products","icon":"Tag"},{"label":"Reports","icon":"ChartBar"},{"label":"Appointment Types","icon":"Layers","section":"Business Settings"},{"label":"Availability","icon":"Clock","section":"Business Settings"},{"label":"Client's Scheduling Page","icon":"Globe","section":"Business Settings"},{"label":"Payment Settings","icon":"CreditCard","section":"Business Settings"},{"label":"Integrations","icon":"Puzzle","section":"Business Settings"},{"label":"Import & Export","icon":"Database","section":"Business Settings"}],"topbar":{"search":false,"searchPlaceholder":"Search clients","account":"Northside Physio","actions":["Help","Account"]}}} screen={{"url":"secure.acuityscheduling.com/app.php?action=settings&key=api","sidebarActive":"Integrations","breadcrumb":"Business Settings / Integrations / API","bodyTitle":"API credentials","bodySubtitle":"Use the User ID as the username and the API Key as the password.","elements":[{"kind":"banner","tone":"warn","text":"Anyone with this pair can read and write every appointment on the account."},{"kind":"kv","title":"Credentials","rows":[["User ID","1234****"],["API Key","a1b2****9f3c"]]},{"kind":"toolbar","buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Regenerate API Key","primary":false,"mark":false}]},{"kind":"note","text":"Both values appear together, so copy them in one visit."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both values into Awwtomation
+
+Put the numeric value in **User ID** and the secret in **API Key**, then click connect.
+
+</Step>
+
+</Steps>
+
+## Add Acuity Scheduling to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Acuity Scheduling** to open **Connect Acuity Scheduling**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="acuity-scheduling" />
+
+**Check and connect.** As you paste, the form checks the credential with Acuity Scheduling and shows the account it reached, and whether the key can make changes or is read-only. **Connect Acuity Scheduling** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Acuity Scheduling while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks Acuity Scheduling as Connected and the appointment-type tool returns your real appointment types instead of an auth error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The User ID and API Key are swapped, mistyped, or copied with surrounding whitespace. A stray leading space in the key is the most common cause.","fix":"Reopen Integrations, Analytics + Custom Integrations, API, view credentials, and re-copy both values. Make sure the numeric one goes in User ID."},{"problem":"No API block on the Integrations page","cause":"You are signed in as a team member whose permissions exclude Business Settings, or on a sub-account rather than the owning account.","fix":"Sign in as the account owner or ask them to read the credentials for you."},{"problem":"The key stopped working after months of use","cause":"Acuity does not email or rotate these on a schedule, so the same pair stays valid until somebody regenerates it.","fix":"Check whether a colleague clicked Regenerate API Key, then re-copy the current pair into Awwtomation."},{"problem":"429 Too Many Requests","cause":"Acuity limits callers to 10 requests per second and 20 concurrent connections per IP.","fix":"Space out bulk operations. The limit resets immediately, so a short retry with backoff clears it."}]} />
+
+## Related links
+
+- [Acuity Scheduling API documentation](https://developers.acuityscheduling.com/reference/quick-start)
+- [Acuity Scheduling credentials screen](https://secure.acuityscheduling.com/app.php?action=settings&key=api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

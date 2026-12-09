@@ -1,0 +1,128 @@
+{
+  "slug": "xero",
+  "credentialSummary": "You paste the Client id and a freshly generated Client secret from a Xero Web app you create in the Xero Developer portal.",
+  "difficulty": "easy",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "Xero login with access to at least one organisation. The free Demo Company works for testing.",
+    "No developer programme signup or app review is needed. A private Web app can connect up to 25 organisations.",
+    "Adviser or Standard access on the organisation you want to authorise"
+  ],
+  "console": {
+    "name": "Xero Developer",
+    "entryUrl": "https://developer.xero.com/app/manage",
+    "theme": "light",
+    "brand": "#13B5EA",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Ops",
+      "actions": ["Documentation", "API Explorer", "Support"]
+    },
+    "nav": [
+      {"label": "My Apps", "icon": "Boxes"},
+      {"label": "App details", "icon": "FileText", "section": "Awwtomation"},
+      {"label": "Configuration", "icon": "Settings", "section": "Awwtomation"},
+      {"label": "Webhooks", "icon": "Webhook", "section": "Awwtomation"},
+      {"label": "Team", "icon": "Users", "section": "Awwtomation"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open My Apps in the Xero Developer portal",
+      "body": "Go to **https://developer.xero.com/app/manage** and sign in with your normal Xero login.",
+      "url": "https://developer.xero.com/app/manage",
+      "screen": {
+        "url": "developer.xero.com/app/manage",
+        "sidebarActive": "My Apps",
+        "breadcrumb": null,
+        "bodyTitle": "My Apps",
+        "bodySubtitle": "Apps you have created on the Xero Developer platform.",
+        "elements": [
+          {"kind": "toolbar", "buttons": [{"label": "New app", "primary": true, "mark": true}]},
+          {"kind": "table", "head": ["App name", "Integration type", "Connections", "Created"],
+           "rows": [[{"t": "Awwtomation", "sub": "OAuth 2.0"}, "Web app", {"pill": "0 of 25", "tone": "neutral"}, "Mar 4, 2026"]]},
+          {"kind": "note", "text": "An empty list is normal on a first visit."}
+        ]
+      }
+    },
+    {
+      "title": "Create a Web app",
+      "body": "Click **New app**, enter an **App name**, and choose **Web app** as the **Integration type**. Add your **Company or application URL**, paste Awwtomation's callback into **Redirect URI**, tick the terms box and click **Create app**.",
+      "url": "https://developer.xero.com/app/manage",
+      "screen": {
+        "url": "developer.xero.com/app/manage/newapp",
+        "sidebarActive": "My Apps",
+        "breadcrumb": "My Apps / New app",
+        "bodyTitle": "Add a new app",
+        "bodySubtitle": "Tell us about the app you are building.",
+        "elements": [
+          {"kind": "panel", "title": "App details",
+           "fields": [
+             {"label": "App name", "value": "Awwtomation", "mono": false},
+             {"label": "Integration type", "value": "Web app", "mono": false},
+             {"label": "Company or application URL", "value": "https://example.com", "mono": true},
+             {"label": "Redirect URI", "value": "https://app.awwtomation.com/api/providers/xero/callback", "mono": true}
+           ],
+           "checks": [{"label": "I have read and agree to the Xero Developer Platform Terms & Conditions", "checked": true, "hint": null}],
+           "buttons": [{"label": "Create app", "primary": true, "mark": true}, {"label": "Cancel", "primary": false}]},
+          {"kind": "note", "text": "Mobile or desktop app and Machine to machine use different flows. Pick Web app."}
+        ]
+      }
+    },
+    {
+      "title": "Reveal the Client id",
+      "body": "Open the app and click **Configuration** in the left pane. Click the eye icon beside **Client id** and copy the value into Awwtomation's **Client ID** field.",
+      "url": "https://developer.xero.com/app/manage"
+    },
+    {
+      "title": "Generate a Client secret",
+      "body": "On the same **Configuration** page click **Generate a secret**. Copy the value from the **Client secret 1** box before you leave the page.",
+      "url": "https://developer.xero.com/app/manage",
+      "screen": {
+        "url": "developer.xero.com/app/manage/details",
+        "sidebarActive": "Configuration",
+        "breadcrumb": "My Apps / Awwtomation / Configuration",
+        "bodyTitle": "Configuration",
+        "bodySubtitle": "Credentials and redirect URIs for this app.",
+        "elements": [
+          {"kind": "kv", "title": "App credentials", "rows": [["Client id", "7B4C****E12A"], ["Client secret 1", "Generated Mar 4, 2026"], ["Redirect URI", "https://app.awwtomation.com/api/providers/xero/callback"]]},
+          {"kind": "modal", "title": "Client secret 1",
+           "fields": [{"label": "Client secret", "value": "kQ8s****Zt5v", "mono": true}],
+           "buttons": [{"label": "Copy", "primary": true, "mark": true}, {"label": "Done", "primary": false}]},
+          {"kind": "note", "text": "Xero shows the secret once. Leaving the page means generating a replacement."}
+        ]
+      }
+    },
+    {
+      "title": "Connect in Awwtomation and choose the organisation",
+      "body": "Paste both values into Awwtomation and click connect. On Xero's consent screen pick the **organisation** and click **Allow access**.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {"scope": "offline_access", "why": "Issues the refresh token. Without it the connection dies after 30 minutes and cannot renew itself."},
+    {"scope": "accounting.transactions", "why": "Invoices, bills, credit notes, payments and bank transactions, read and write."},
+    {"scope": "accounting.contacts", "why": "Customers and suppliers."},
+    {"scope": "accounting.settings", "why": "Chart of accounts, tax rates, tracking categories and organisation details."},
+    {"scope": "accounting.reports.read", "why": "Profit and loss, balance sheet, aged receivables and the other standard reports."},
+    {"scope": "payroll.employees", "why": "Only granted if your Xero region has Payroll. On regions without it the payroll tools return errors."}
+  ],
+  "verify": "Awwtomation shows the Xero connection as Connected and names the authorised organisation. A contacts or invoices call returns rows from that organisation.",
+  "troubleshooting": [
+    {"problem": "unauthorized_client or redirect_uri mismatch on the consent screen", "cause": "The Redirect URI on the app's Configuration page does not exactly match Awwtomation's callback.", "fix": "Copy the callback from Awwtomation, paste it into Configuration, then Redirect URIs, and click Save."},
+    {"problem": "You lost the client secret", "cause": "Xero shows a secret once and never again.", "fix": "Open the app's Configuration page, click Generate a secret, and paste the new value into Awwtomation. Delete the old secret afterwards."},
+    {"problem": "invalid_grant when the connection refreshes", "cause": "offline_access was not requested, or the refresh token went unused for 60 days.", "fix": "Reconnect from Awwtomation so a new refresh token is issued."},
+    {"problem": "403 on payroll or projects endpoints", "cause": "That Xero product is not enabled on the organisation, or the scope was not consented.", "fix": "Enable the product in Xero, then reconnect so consent is granted again."},
+    {"problem": "429 Too Many Requests", "cause": "Over 60 calls in a minute or 5,000 in a day for that organisation.", "fix": "Wait for the period named in the Retry-After header. The X-MinLimit-Remaining and X-DayLimit-Remaining headers show what is left."}
+  ],
+  "apiBaseUrl": "https://api.xero.com/api.xro/2.0",
+  "rateLimits": "Per connected organisation: 60 calls per minute, 5,000 calls per day, and 5 concurrent calls. App-wide across all organisations: 10,000 calls per minute. Exceeding any limit returns 429 with a Retry-After header.",
+  "sources": [
+    "https://developer.xero.com/documentation/guides/oauth2/auth-flow/",
+    "https://developer.xero.com/faq/limits",
+    "https://docs.codat.io/integrations/accounting/xero/accounting-xero-setup/",
+    "https://nango.dev/docs/api-integrations/xero/how-to-register-your-own-xero-api-oauth-app",
+    "https://developers.apideck.com/connectors/xero/docs/application_owner+oauth_credentials"
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "slug": "bannerbear",
+  "credentialSummary": "You paste one value into Awwtomation: a Bannerbear API key starting with bb_ak_v5_, created on the API Keys page of your Bannerbear dashboard. A Project API key from an older V2 project works too.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Bannerbear account. The free trial includes 30 API credits and needs no card",
+    "At least one template in Bannerbear to render from, or one installed from the template library",
+    "Enough credits for what you plan to run: every image, animation and video spends API credits, and AI tools spend AI credits"
+  ],
+  "console": {
+    "name": "Bannerbear",
+    "entryUrl": "https://app.bannerbear.com/v5/api_keys",
+    "theme": "light",
+    "brand": "#FFD701",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Studio",
+      "actions": [
+        "Docs",
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Templates",
+        "icon": "LayoutTemplate"
+      },
+      {
+        "label": "Animations",
+        "icon": "Clapperboard"
+      },
+      {
+        "label": "Workflows",
+        "icon": "Workflow"
+      },
+      {
+        "label": "Images",
+        "icon": "Image"
+      },
+      {
+        "label": "Webhooks",
+        "icon": "Webhook"
+      },
+      {
+        "label": "API Keys",
+        "icon": "Key"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign up or sign in at bannerbear.com",
+      "body": "Create a Bannerbear account or sign in. A new account starts on a free trial with 30 API credits and no card; you can pick a plan later. If your dashboard offers a version switcher, stay on the current version (V5) for a new key.",
+      "url": "https://app.bannerbear.com/",
+      "screen": null
+    },
+    {
+      "title": "Open API Keys and create a key",
+      "body": "Open **API Keys** (app.bannerbear.com/v5/api_keys) and create a new key. Give it a name such as Awwtomation. Leave **Scopes** empty for full access, or tick only what your AI should do, such as `image_templates:read` and `images:write`. Leave **Allowed origins** empty, because Awwtomation calls Bannerbear from its servers, not from a browser.",
+      "url": "https://app.bannerbear.com/v5/api_keys",
+      "screen": {
+        "url": "app.bannerbear.com/v5/api_keys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Workspace / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Create, roll and delete the keys that reach this workspace.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "New API key",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": "e.g. Production",
+                "mono": false
+              },
+              {
+                "label": "Scopes",
+                "value": "",
+                "placeholder": "None selected: full access",
+                "mono": false
+              },
+              {
+                "label": "Allowed origins",
+                "value": "",
+                "placeholder": "Leave empty for no restriction",
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Create key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "A key belongs to one workspace. Scopes come in read and write pairs per resource, for example images:read and images:write."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key",
+      "body": "Copy the new key. It starts with `bb_ak_v5_`. You can roll it later to get a new value, or delete it to cut Awwtomation off.",
+      "url": "https://app.bannerbear.com/v5/api_keys",
+      "screen": {
+        "url": "app.bannerbear.com/v5/api_keys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Workspace / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Create, roll and delete the keys that reach this workspace.",
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Key",
+              "Scopes",
+              ""
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Awwtomation",
+                  "sub": "Created today"
+                },
+                "bb_ak_v5_************************41c2",
+                "Full access",
+                {
+                  "pill": "Copy",
+                  "tone": "brand"
+                }
+              ],
+              [
+                {
+                  "t": "Website forms",
+                  "sub": "Created Aug 12, 2026"
+                },
+                "bb_ak_v5_************************9d07",
+                "images:write",
+                {
+                  "pill": "Copy",
+                  "tone": "brand"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Using an older V2 project instead",
+      "body": "If your templates live in a V2 project, open that project, then **Settings**, **API Key**, and copy the **Project API Key**. A V2 key and a V5 key are not interchangeable: each reaches only its own API, and Awwtomation shows the tools that match the key you paste. A V2 **Master API key** also works if you paste the project's uid under **More options**, **Project ID**.",
+      "url": "https://app.bannerbear.com/",
+      "screen": {
+        "url": "app.bannerbear.com/projects",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Project / Settings / API Key",
+        "bodyTitle": "API Key",
+        "bodySubtitle": "This key gives full access to this project only.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Project API Key",
+            "fields": [
+              {
+                "label": "Key",
+                "value": "bb_pr_****************************7a1e",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it by reading your workspace (or V2 project), plan and credits from Bannerbear, and loads the tools for that key's version.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "No scopes (full access)",
+      "why": "Every tool works: templates, images, batches, animations, workflows, media tools, Instant URLs, webhooks and assets."
+    },
+    {
+      "scope": "image_templates:read + images:write",
+      "why": "Enough to list templates and render images, the most common job. Add animations:write, workflows:write or tools:write for animations, workflow runs and media tools."
+    },
+    {
+      "scope": "Read scopes only",
+      "why": "The AI can browse templates, renders and runs but cannot create anything, which also means it spends no credits."
+    },
+    {
+      "scope": "Allowed origins",
+      "why": "Restricts browser use of the key. Leave it empty for Awwtomation."
+    }
+  ],
+  "verify": "Awwtomation marks the Bannerbear connection Verified with your workspace name (or the V2 project's name) and records the plan, the credits left and the key's scopes. Asking the AI to list your templates returns them with their uids and sizes.",
+  "troubleshooting": [
+    {
+      "problem": "\"Bannerbear did not accept this API key...\"",
+      "cause": "The key was copied incompletely, deleted or rolled, or a signing key was pasted instead of an API key.",
+      "fix": "Create or roll a key under **API Keys** and paste the whole key, which starts with bb_ak_v5_. For a V2 project, copy the Project API key again from the project's **Settings**, **API Key**."
+    },
+    {
+      "problem": "\"This is a Bannerbear Master API key, which reaches every project...\"",
+      "cause": "A V2 Master API key was pasted without a project.",
+      "fix": "Open **More options** and paste the uid of one of the projects listed in the message, or paste that project's own Project API key instead."
+    },
+    {
+      "problem": "Tools fail with 403",
+      "cause": "The key's scopes do not cover what the AI tried, or the template only lets its owner's keys change it.",
+      "fix": "The error names the missing scope, for example images:write. Add it to the key under **API Keys**, or ask the template's owner to allow team changes."
+    },
+    {
+      "problem": "Tools fail with 402",
+      "cause": "The workspace has used up this month's API credits, or its AI credits for AI tools.",
+      "fix": "Top up or upgrade in Bannerbear, or wait for the monthly reset. The AI can check the balance with get_account."
+    },
+    {
+      "problem": "The AI says a tool is for the other API version",
+      "cause": "V5 and V2 keys are not interchangeable, and the AI picked a tool for the other version.",
+      "fix": "Nothing to change: the message names the tool that does the job with your key, and the AI uses that one."
+    }
+  ],
+  "apiBaseUrl": "https://api.bannerbear.com/v5",
+  "rateLimits": "The V5 API allows 60 POST requests per 10 seconds; the V2 API 30 requests per 10 seconds. Over the limit Bannerbear answers 429. Renders are asynchronous: a create answers 202 and the result follows within seconds for images and longer for videos. The synchronous host waits about 10 seconds before answering 408.",
+  "sources": [
+    "https://developers.bannerbear.com/v5/",
+    "https://api.bannerbear.com/v5/openapi.json",
+    "https://developers.bannerbear.com/v2/",
+    "https://www.bannerbear.com/changelog/",
+    "https://www.bannerbear.com/help/articles/363-what-are-the-bannerbear-api-keys"
+  ]
+}

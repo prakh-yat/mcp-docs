@@ -1,0 +1,103 @@
+---
+title: "Apollo"
+description: "Connect Apollo to search and enrich people and companies, and manage contacts, deals, sequences, tasks, and calls. MCP setup guide for Claude and ChatGPT."
+slug: "apollo"
+authKind: "credentials"
+category: "CRM & Sales"
+providerDocsUrl: "https://docs.apollo.io/reference/authentication"
+tagline: "Connect Apollo to search and enrich people and companies, and manage contacts, deals, sequences, tasks, and calls."
+---
+You end up with one Apollo API key string, shown once at creation, that you paste into Awwtomation's API key field.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.apollo.io/api/v1"},{"label":"Rate limits","value":"Enforced per team across minute, hour and day windows. Roughly 50 calls per minute on Free and 200 on paid plans for standard endpoints, with higher search and enrichment allowances on paid plans."}]} />
+
+## What you need
+
+- Apollo account on a plan that includes API access
+- Permission to open Settings and the Integrations tab for your Apollo team
+- A decision on master key (every endpoint) versus a scoped key
+
+## Get your Apollo credentials
+
+<Steps>
+
+<Step>
+
+### Open Settings and the Integrations tab
+
+Sign in to Apollo, click **Settings** at the bottom of the sidebar, then open the **Integrations** tab. Find the **API** card and click **Connect**.
+
+[Go to this page in Apollo](https://app.apollo.io/#/settings/integrations)
+
+<StepScreen console={{"name":"Apollo","theme":"light","brand":"#3186FF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"People","icon":"Users","section":"Prospect and enrich"},{"label":"Companies","icon":"Building2","section":"Prospect and enrich"},{"label":"Lists","icon":"Layers","section":"Prospect and enrich"},{"label":"Data enrichment","icon":"Database","section":"Prospect and enrich"},{"label":"Sequences","icon":"Zap","section":"Engage"},{"label":"Emails","icon":"Mail","section":"Engage"},{"label":"Calls","icon":"Phone","section":"Engage"},{"label":"Tasks","icon":"SquareCheck","section":"Engage"},{"label":"Conversations","icon":"MessageSquare","section":"Win deals"},{"label":"Deals","icon":"Handshake","section":"Win deals"},{"label":"Workflows","icon":"Workflow","section":"Tools and automation"},{"label":"Analytics","icon":"ChartBar","section":"Tools and automation"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search people, companies, and lists","account":"Acme Supply","actions":["Credits","Help","Notifications"]}}} screen={{"url":"app.apollo.io/#/settings/integrations","sidebarActive":"Settings","breadcrumb":"Settings / Integrations","bodyTitle":"Integrations","bodySubtitle":"Connect Apollo to the tools your team already uses.","tabs":{"items":["All","CRM","Email","Dialer","API"],"active":"API"},"elements":[{"kind":"table","head":["Integration","Status",""],"rows":[[{"t":"Salesforce","sub":"Two-way CRM sync"},{"pill":"Not connected","tone":"neutral"},"Connect"],[{"t":"HubSpot","sub":"Two-way CRM sync"},{"pill":"Connected","tone":"success"},"Manage"],[{"t":"API","sub":"Build against the Apollo REST API"},{"pill":"Not connected","tone":"neutral"},"Connect"]]},{"kind":"toolbar","buttons":[{"label":"Connect","primary":true,"mark":true}]},{"kind":"note","text":"The API card sits with the other integrations, not under profile settings."}]}} />
+
+</Step>
+
+<Step>
+
+### Open the API keys list
+
+Click **API Keys** on the Apollo API screen. The same list is at developer.apollo.io/#/keys.
+
+[Go to this page in Apollo](https://developer.apollo.io/#/keys)
+
+<StepScreen console={{"name":"Apollo","theme":"light","brand":"#3186FF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"People","icon":"Users","section":"Prospect and enrich"},{"label":"Companies","icon":"Building2","section":"Prospect and enrich"},{"label":"Lists","icon":"Layers","section":"Prospect and enrich"},{"label":"Data enrichment","icon":"Database","section":"Prospect and enrich"},{"label":"Sequences","icon":"Zap","section":"Engage"},{"label":"Emails","icon":"Mail","section":"Engage"},{"label":"Calls","icon":"Phone","section":"Engage"},{"label":"Tasks","icon":"SquareCheck","section":"Engage"},{"label":"Conversations","icon":"MessageSquare","section":"Win deals"},{"label":"Deals","icon":"Handshake","section":"Win deals"},{"label":"Workflows","icon":"Workflow","section":"Tools and automation"},{"label":"Analytics","icon":"ChartBar","section":"Tools and automation"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search people, companies, and lists","account":"Acme Supply","actions":["Credits","Help","Notifications"]}}} screen={{"url":"developer.apollo.io/#/keys","sidebarActive":"Settings","breadcrumb":"Settings / Integrations / API","bodyTitle":"API keys","bodySubtitle":"Keys authenticate every request to the Apollo REST API.","tabs":{"items":["API keys","Usage","Subscription"],"active":"API keys"},"elements":[{"kind":"toolbar","buttons":[{"label":"Create new key","primary":true,"mark":true}]},{"kind":"table","head":["Name","Key","Access","Created","Status"],"rows":[[{"t":"Zapier import","sub":"People Search only"},"****9c14",{"pill":"Scoped","tone":"neutral"},"Mar 4, 2026",{"pill":"Active","tone":"success"}]]},{"kind":"note","text":"The Usage tab shows credits spent and the per-minute, per-hour and per-day call limits."}]}} />
+
+</Step>
+
+<Step>
+
+### Create the key with full endpoint access
+
+Click **Create new key**, fill in **Name** and **Description**, then turn on **Set as master key**. Click **Create API key**.
+
+<StepScreen console={{"name":"Apollo","theme":"light","brand":"#3186FF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"People","icon":"Users","section":"Prospect and enrich"},{"label":"Companies","icon":"Building2","section":"Prospect and enrich"},{"label":"Lists","icon":"Layers","section":"Prospect and enrich"},{"label":"Data enrichment","icon":"Database","section":"Prospect and enrich"},{"label":"Sequences","icon":"Zap","section":"Engage"},{"label":"Emails","icon":"Mail","section":"Engage"},{"label":"Calls","icon":"Phone","section":"Engage"},{"label":"Tasks","icon":"SquareCheck","section":"Engage"},{"label":"Conversations","icon":"MessageSquare","section":"Win deals"},{"label":"Deals","icon":"Handshake","section":"Win deals"},{"label":"Workflows","icon":"Workflow","section":"Tools and automation"},{"label":"Analytics","icon":"ChartBar","section":"Tools and automation"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search people, companies, and lists","account":"Acme Supply","actions":["Credits","Help","Notifications"]}}} screen={{"url":"developer.apollo.io/#/keys","sidebarActive":"Settings","breadcrumb":"Settings / Integrations / API","bodyTitle":"API keys","tabs":{"items":["API keys","Usage","Subscription"],"active":"API keys"},"elements":[{"kind":"modal","title":"Create new key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"Name this key","mono":false},{"label":"Description","value":"MCP server connection","placeholder":"What is this key for?","mono":false}],"checks":[{"label":"Set as master key","checked":true,"hint":"Grants access to every endpoint, including ones a scoped key cannot reach."}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Create API key","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key before you leave the page
+
+Click **Copy** on the confirmation panel. Paste the value into Awwtomation's **API key** field and save the connection.
+
+<StepScreen console={{"name":"Apollo","theme":"light","brand":"#3186FF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"People","icon":"Users","section":"Prospect and enrich"},{"label":"Companies","icon":"Building2","section":"Prospect and enrich"},{"label":"Lists","icon":"Layers","section":"Prospect and enrich"},{"label":"Data enrichment","icon":"Database","section":"Prospect and enrich"},{"label":"Sequences","icon":"Zap","section":"Engage"},{"label":"Emails","icon":"Mail","section":"Engage"},{"label":"Calls","icon":"Phone","section":"Engage"},{"label":"Tasks","icon":"SquareCheck","section":"Engage"},{"label":"Conversations","icon":"MessageSquare","section":"Win deals"},{"label":"Deals","icon":"Handshake","section":"Win deals"},{"label":"Workflows","icon":"Workflow","section":"Tools and automation"},{"label":"Analytics","icon":"ChartBar","section":"Tools and automation"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search people, companies, and lists","account":"Acme Supply","actions":["Credits","Help","Notifications"]}}} screen={{"url":"developer.apollo.io/#/keys","sidebarActive":"Settings","breadcrumb":null,"bodyTitle":"API keys","elements":[{"kind":"banner","tone":"warn","text":"Apollo shows the full key once. Copy it now."},{"kind":"modal","title":"Your new API key","fields":[{"label":"API key","value":"****************9c14","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]},{"kind":"note","text":"Existing keys can be regenerated or deleted from the same list."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Apollo to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Apollo** to open **Connect Apollo**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="apollo" />
+
+**Check and connect.** As you paste, the form checks the credential with Apollo and shows the account it reached, and whether the key can make changes or is read-only. **Connect Apollo** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Apollo while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Apollo connection Connected and the Apollo tool list appears. A first call such as a people search returns rows instead of an auth error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The key was mistyped, truncated, or deleted in Apollo.","fix":"Create a fresh key under Settings, Integrations, API Keys and paste the whole string with no leading or trailing spaces."},{"problem":"403 Forbidden on some tools only","cause":"The key is scoped and the endpoint behind that tool was not ticked, or the endpoint is master-key-only.","fix":"Edit the key's endpoint list, or create a replacement with Set as master key turned on."},{"problem":"403 on every call, including the health check","cause":"Your Apollo plan does not include API access.","fix":"Upgrade the plan or ask Apollo to enable API access, then retry with the same key."},{"problem":"429 Too Many Requests","cause":"Apollo rate limits per team across minute, hour and day windows.","fix":"Wait for the period named in the retry-after header. Limits are shared by everyone on your team rather than per key."}]} />
+
+## Related links
+
+- [Apollo API documentation](https://docs.apollo.io/reference/authentication)
+- [Apollo credentials screen](https://developer.apollo.io/#/keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

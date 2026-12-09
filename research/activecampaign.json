@@ -1,0 +1,195 @@
+{
+  "slug": "activecampaign",
+  "credentialSummary": "You end up pasting two values that sit one above the other on a single ActiveCampaign page: your account's API URL, which looks like https://your-account.api-us1.com, and the API Key beneath it.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "ActiveCampaign account on any plan",
+    "A user login that can open Settings. The key shown is per user, so the connection inherits that user's permissions.",
+    "Admin rights if you want to create a dedicated integration user instead of using your own key"
+  ],
+  "console": {
+    "name": "ActiveCampaign",
+    "entryUrl": "https://youraccount.activehosted.com/app/settings/developer",
+    "theme": "light",
+    "brand": "#004CFF",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme Co.",
+      "actions": ["Create", "Help", "Notifications"]
+    },
+    "nav": [
+      { "label": "Dashboard", "icon": "House" },
+      { "label": "Contacts", "icon": "Users" },
+      { "label": "Campaigns", "icon": "Mail" },
+      { "label": "Automations", "icon": "Zap" },
+      { "label": "Deals", "icon": "Briefcase" },
+      { "label": "Website", "icon": "Globe" },
+      { "label": "Conversations", "icon": "MessageSquare" },
+      { "label": "Reports", "icon": "ChartBar" },
+      { "label": "Apps", "icon": "Puzzle" },
+      { "label": "Settings", "icon": "Settings", "section": "Account" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Settings",
+      "body": "Sign in to ActiveCampaign and click **Settings**, the gear icon at the bottom of the left sidebar above your name.",
+      "url": "https://youraccount.activehosted.com/app/settings",
+      "screen": {
+        "url": "acme.activehosted.com/app/settings/account",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Account",
+        "bodyTitle": "Settings",
+        "bodySubtitle": "Account-wide configuration for Acme Co.",
+        "tabs": {
+          "items": ["Account", "Users", "Tracking", "Deals", "Developer", "Advanced"],
+          "active": "Account"
+        },
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Account",
+            "rows": [
+              ["Account name", "Acme Co."],
+              ["Account URL", "acme.activehosted.com"],
+              ["Plan", "Professional"],
+              ["Time zone", "Australia/Sydney"]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The Settings sub-navigation runs across the top of this page. Developer is the tab you need."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Go to the Developer tab",
+      "body": "Click **Developer** in the Settings sub-navigation. The direct address is `https://youraccount.activehosted.com/app/settings/developer`, where `youraccount` is your ActiveCampaign subdomain.",
+      "url": "https://youraccount.activehosted.com/app/settings/developer",
+      "screen": {
+        "url": "acme.activehosted.com/app/settings/developer",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Developer",
+        "bodyTitle": "Developer Settings",
+        "bodySubtitle": "API access, webhooks and integration credentials.",
+        "tabs": {
+          "items": ["Account", "Users", "Tracking", "Deals", "Developer", "Advanced"],
+          "active": "Developer"
+        },
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Each user in this account has their own API Key. The key below belongs to the signed-in user."
+          },
+          {
+            "kind": "kv",
+            "title": "API Access",
+            "rows": [
+              ["URL", "https://acme.api-us1.com"],
+              ["Key", "8f31c7a94b2e****d0a6"]
+            ]
+          },
+          {
+            "kind": "table",
+            "head": ["Webhook", "Events", "Status"],
+            "rows": [
+              [
+                { "t": "Contact sync", "sub": "https://hooks.acme.com/ac" },
+                "subscribe, update",
+                { "pill": "Active", "tone": "success" }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the URL and the Key",
+      "body": "Under **API Access**, click **Copy** beside **URL** and paste it into the Awwtomation **API URL** field, then copy **Key** into the Awwtomation **API Key** field. Copy the URL exactly, because the region segment is not always `api-us1`.",
+      "url": "https://youraccount.activehosted.com/app/settings/developer",
+      "screen": {
+        "url": "acme.activehosted.com/app/settings/developer",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Developer",
+        "bodyTitle": "Developer Settings",
+        "bodySubtitle": "API access, webhooks and integration credentials.",
+        "tabs": {
+          "items": ["Account", "Users", "Tracking", "Deals", "Developer", "Advanced"],
+          "active": "Developer"
+        },
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API Access",
+            "fields": [
+              { "label": "URL", "value": "https://acme.api-us1.com", "placeholder": null, "mono": true },
+              { "label": "Key", "value": "8f31c7a94b2e****d0a6", "placeholder": null, "mono": true }
+            ],
+            "buttons": [
+              { "label": "Copy URL", "primary": false, "mark": true },
+              { "label": "Copy Key", "primary": true, "mark": true }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The Developer tab value is the source of truth for that user's base URL."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Save the connection in Awwtomation",
+      "body": "Check both fields are filled in Awwtomation and click **Save**. Awwtomation sends the key as the `Api-Token` header against `<your API URL>/api/3/`.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Per-user key",
+      "why": "ActiveCampaign issues one key per user and the key inherits that user's group permissions. Create a dedicated integration user if you want to limit what Awwtomation can reach."
+    },
+    {
+      "scope": "Account-wide by default",
+      "why": "For an admin user the key can read and write contacts, lists, tags, deals, campaigns and automations, so treat it like a password."
+    }
+  ],
+  "verify": "Awwtomation shows the ActiveCampaign connector as Connected and reports the account it is locked to. Asking for your lists or a contact count returns real data from that account.",
+  "troubleshooting": [
+    {
+      "problem": "403 Forbidden, \"You do not have permission to access this resource\"",
+      "cause": "The API Key is correct but the API URL points at a different account, or the key belongs to a user without access.",
+      "fix": "Re-copy the URL and the Key together from **Settings** then **Developer** while signed in as the intended user."
+    },
+    {
+      "problem": "Requests 404 or the connection never validates",
+      "cause": "You pasted the app URL ending in activehosted.com, or you assumed api-us1 when the account sits in another region.",
+      "fix": "Use the exact URL shown under **API Access** on the Developer tab. Awwtomation converts an app URL for you, but the Developer value is authoritative."
+    },
+    {
+      "problem": "The key stops working after a staff change",
+      "cause": "The key belonged to a user who was deactivated or deleted.",
+      "fix": "Create a dedicated integration user, take that user's Developer key and reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "More than 5 requests per second on the account.",
+      "fix": "Back off for the number of seconds in the Retry-After header and watch RateLimit-Remaining to stay under the cap."
+    }
+  ],
+  "apiBaseUrl": "https://your-account.api-us1.com/api/3",
+  "rateLimits": "5 requests per second per account. Over the limit returns 429 with Retry-After, RateLimit-Limit and RateLimit-Remaining headers.",
+  "sources": [
+    "https://developers.activecampaign.com/reference/authentication",
+    "https://developers.activecampaign.com/reference/url",
+    "https://developers.activecampaign.com/reference/rate-limits",
+    "https://help.activecampaign.com/hc/en-us/articles/207317590-Getting-started-with-the-API",
+    "https://apination.happyfox.com/kb/article/164-how-to-locate-your-activecampaign-api-key-and-api-url/",
+    "https://www.activecampaign.design/docs/foundations/color"
+  ]
+}

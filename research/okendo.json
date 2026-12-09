@@ -1,0 +1,154 @@
+{
+  "slug": "okendo",
+  "credentialSummary": "A single value: your Okendo User ID, the store's subscriber UUID, copied from the Credentials card on Settings / Integrations and pasted into Awwtomation's Okendo User ID field.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "An Okendo account with Okendo Reviews installed on your store",
+    "Any Okendo plan. The User ID is a public storefront identifier, so no paid API add-on and no app review is needed",
+    "Access to the Okendo admin at reviews.okendo.io/admin, or the Okendo app tile in your Shopify or BigCommerce admin"
+  ],
+  "console": {
+    "name": "Okendo Admin",
+    "entryUrl": "https://reviews.okendo.io/admin/settings/integrations",
+    "theme": "light",
+    "brand": "#00CAAA",
+    "sidebarDark": true,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme Supply",
+      "actions": ["Help", "Notifications", "Account"]
+    },
+    "nav": [
+      {"label": "Reviews", "icon": "Star"},
+      {"label": "Profiles", "icon": "Users"},
+      {"label": "Mail", "icon": "Mail"},
+      {"label": "Surveys", "icon": "ClipboardList"},
+      {"label": "Quizzes", "icon": "ListChecks"},
+      {"label": "Loyalty", "icon": "Award"},
+      {"label": "Referrals", "icon": "UserPlus"},
+      {"label": "Insights", "icon": "ChartBar"},
+      {"label": "Settings", "icon": "Settings", "section": "Account"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the Okendo admin",
+      "body": "Go to **reviews.okendo.io/admin** and sign in, or open **Apps** in your store admin and click **Okendo**.",
+      "url": "https://reviews.okendo.io/admin/",
+      "screen": null
+    },
+    {
+      "title": "Open Settings, then Integrations",
+      "body": "Click **Settings** at the bottom of the dark left rail. In the secondary column that opens, choose **Integrations** under the **Settings** group.",
+      "url": "https://reviews.okendo.io/admin/settings/integrations",
+      "screen": {
+        "url": "reviews.okendo.io/admin/settings/integrations",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Integrations",
+        "bodyTitle": "Integrations",
+        "bodySubtitle": "Connect Okendo to the rest of your stack.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Credentials",
+            "fields": [
+              {"label": "Okendo", "value": "Useful keys for integrating Okendo with other platforms", "placeholder": null, "mono": false}
+            ],
+            "checks": [],
+            "buttons": [
+              {"label": "Okendo", "primary": false, "mark": true}
+            ]
+          },
+          {
+            "kind": "table",
+            "head": ["Section", "Cards"],
+            "rows": [
+              ["AI & MCP", {"t": "Okendo MCP", "sub": "For AI assistants"}],
+              ["Page Builders", "PageFly"],
+              ["Subscriptions", "Recharge"]
+            ]
+          },
+          {"kind": "note", "text": "The Zendesk, Klaviyo and Meta cards sit further down the same page."}
+        ]
+      }
+    },
+    {
+      "title": "Copy the User ID",
+      "body": "Click the **Okendo** row inside the **Credentials** card to expand it, then copy the **User ID** with its copy button.",
+      "url": "https://reviews.okendo.io/admin/settings/integrations",
+      "screen": {
+        "url": "reviews.okendo.io/admin/settings/integrations",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Integrations",
+        "bodyTitle": "Integrations",
+        "bodySubtitle": "Connect Okendo to the rest of your stack.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Okendo",
+            "fields": [
+              {"label": "User ID", "value": "8f3c1e00-0000-4a2f-b7de-••••••••4a2f", "placeholder": null, "mono": true},
+              {"label": "Merchant REST API Key", "value": "Requires the Merchant API plan", "placeholder": null, "mono": false}
+            ],
+            "checks": [],
+            "buttons": [
+              {"label": "Copy", "primary": true, "mark": true}
+            ]
+          },
+          {"kind": "note", "text": "Helper text under the field reads \"Unique user ID for your store\"."}
+        ]
+      }
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "Paste the UUID into Awwtomation's **Okendo User ID** field and connect.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Public storefront data",
+      "why": "The User ID only unlocks what the on-site widgets already publish: approved reviews, ratings, questions and media. It is an identifier, not a secret, and grants no write access."
+    },
+    {
+      "scope": "Merchant REST API Key (not required)",
+      "why": "The Merchant REST API Key on the same card is gated behind Okendo's Merchant API plan. Awwtomation's Okendo connector reads the storefront API only, so leave that key alone."
+    }
+  ],
+  "verify": "Awwtomation marks Okendo as Connected, and asking it to list your latest reviews returns real review text and star ratings from your store rather than an empty list.",
+  "troubleshooting": [
+    {
+      "problem": "Tools succeed but every review list comes back empty",
+      "cause": "The storefront API answers with HTTP 200 and an empty reviews array for a store id it does not recognise, so a mistyped UUID looks like a store with no reviews.",
+      "fix": "Re-copy the User ID from the Credentials card with the copy button instead of typing it, and confirm you are in the Okendo account for the store you expect."
+    },
+    {
+      "problem": "You cannot reach the admin to read the ID",
+      "cause": "Your session has expired or you only have access through the storefront.",
+      "fix": "Read the same value off your live storefront instead. The Okendo widget script carries it as a `subscriberId` parameter."
+    },
+    {
+      "problem": "You cannot find a Settings then Integrations screen",
+      "cause": "You are looking at the Okendo widget settings inside your ecommerce platform rather than the Okendo admin itself.",
+      "fix": "Open reviews.okendo.io/admin directly, then click Settings at the bottom of the dark left rail."
+    },
+    {
+      "problem": "The User ID field is blank or the page will not load",
+      "cause": "Your Okendo user has not been granted access to this store, or the session has expired.",
+      "fix": "Sign out and back in. If it is still blank, ask an Okendo account admin to add you to the store or email solutions@okendo.io."
+    }
+  ],
+  "apiBaseUrl": "https://api.okendo.io/v1",
+  "rateLimits": null,
+  "sources": [
+    "https://docs.okendo.io/on-site/storefront-rest-api",
+    "https://docs.okendo.io/on-site/storefront-rest-api/quick-start",
+    "https://support.okendo.io/en/articles/7972771-installing-referrals-widget-headless",
+    "https://reviews.okendo.io/admin/",
+    "https://reviews.okendo.io/admin/js/app.1dc380c5530c73bbfc1d.bundle.js",
+    "https://reviews.okendo.io/admin/css/app.1dc380c5530c73bbfc1d.6.min.css"
+  ]
+}

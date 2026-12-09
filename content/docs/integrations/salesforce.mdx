@@ -1,0 +1,142 @@
+---
+title: "Salesforce"
+description: "Connect Salesforce to manage accounts, contacts, leads, deals, cases and custom objects, run reports and flows, log activity, and handle approvals."
+slug: "salesforce"
+authKind: "oauth"
+category: "CRM & Sales"
+providerDocsUrl: "https://help.salesforce.com/s/articleView?id=xcloud.create_a_local_external_client_app.htm&type=5"
+tagline: "Connect Salesforce to manage accounts, contacts, leads, deals, cases and custom objects, run reports and flows, log activity, and handle approvals."
+---
+You paste the Consumer Key and Consumer Secret of an External Client App you create in Salesforce Setup, then sign in with Salesforce and allow access.
+
+<FactRow items={[{"label":"Setup time","value":"8 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://YOUR-DOMAIN.my.salesforce.com/services/data/v68.0"},{"label":"Rate limits","value":"Each org gets a rolling 24-hour allowance of API requests that all its integrations share: 15,000 on Developer Edition, and 100,000 plus a per-license amount on Enterprise, Unlimited and Performance (1,000 per Salesforce license on Enterprise, 5,000 on Unlimited and Performance). In production at most 25 requests that run for 20 seconds or longer can be open at once."}]} />
+
+## What you need
+
+- A Salesforce org on Enterprise, Unlimited, Performance or Developer Edition, or Professional Edition with the API add-on. A free Developer Edition org works for trying it out.
+- A Salesforce user with the API Enabled permission. System Administrators have it; other users get it from their profile or a permission set.
+- An administrator to create the External Client App. To connect a sandbox, create the app while signed in to that sandbox.
+- Awwtomation's callback URL from the connect form: https://app.awwtomation.com/api/providers/salesforce/callback
+
+## Get your Salesforce credentials
+
+<Steps>
+
+<Step>
+
+### Open External Client App Manager in Setup
+
+Sign in to Salesforce as an administrator of the org you want to connect. Click the gear icon, then **Setup**. Type `External Client App Manager` into **Quick Find**, open it, and click **New External Client App**.
+
+[Go to this page in Salesforce](https://login.salesforce.com/)
+
+<StepScreen console={{"name":"Salesforce Setup","theme":"light","brand":"#0176D3","sidebarDark":false,"nav":[{"label":"Setup Home","icon":"Home","section":"Setup"},{"label":"App Manager","icon":"LayoutGrid","section":"Apps"},{"label":"External Client App Manager","icon":"AppWindow","section":"External Client Apps"},{"label":"Settings","icon":"Settings","section":"External Client Apps"},{"label":"Connected Apps OAuth Usage","icon":"ShieldCheck","section":"Connected Apps"},{"label":"Users","icon":"Users","section":"Users"}],"topbar":{"search":true,"account":"admin@acme.com","actions":["Help"]}}} screen={{"url":"acme.my.salesforce-setup.com/lightning/setup/home","sidebarActive":"External Client App Manager","breadcrumb":"Setup / Apps / External Client Apps / External Client App Manager","bodyTitle":"External Client App Manager","bodySubtitle":"Apps that sign in to this org with OAuth.","elements":[{"kind":"toolbar","buttons":[{"label":"New External Client App","primary":true,"mark":true}]},{"kind":"table","head":["External Client App Name","Distribution State","Created"],"rows":[[{"t":"Data Loader sync","sub":"ops@acme.com"},{"pill":"Local","tone":"neutral"},"Mar 4, 2026"]]},{"kind":"note","text":"Quick Find searches the Setup menu, so typing External is enough to find it."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the app and keep it Local
+
+Under **Basic Information**, enter `Awwtomation` as the **External Client App Name** (the **API Name** fills itself in) and your email as the **Contact Email**. Leave **Distribution State** on **Local**: the app only needs to work in this org.
+
+<StepScreen console={{"name":"Salesforce Setup","theme":"light","brand":"#0176D3","sidebarDark":false,"nav":[{"label":"Setup Home","icon":"Home","section":"Setup"},{"label":"App Manager","icon":"LayoutGrid","section":"Apps"},{"label":"External Client App Manager","icon":"AppWindow","section":"External Client Apps"},{"label":"Settings","icon":"Settings","section":"External Client Apps"},{"label":"Connected Apps OAuth Usage","icon":"ShieldCheck","section":"Connected Apps"},{"label":"Users","icon":"Users","section":"Users"}],"topbar":{"search":true,"account":"admin@acme.com","actions":["Help"]}}} screen={{"url":"acme.my.salesforce-setup.com/lightning/setup/home","sidebarActive":"External Client App Manager","breadcrumb":"Setup / External Client App Manager / New External Client App","bodyTitle":"New External Client App","bodySubtitle":"Basic Information","elements":[{"kind":"panel","title":"Basic Information","fields":[{"label":"External Client App Name","value":"Awwtomation","mono":false},{"label":"API Name","value":"Awwtomation","mono":true},{"label":"Contact Email","value":"admin@acme.com","mono":false},{"label":"Distribution State","value":"Local","mono":false}],"buttons":[]}]}} />
+
+</Step>
+
+<Step>
+
+### Turn on OAuth and add Awwtomation's callback URL
+
+Expand **API (Enable OAuth Settings)** and tick **Enable OAuth**. Under **App Settings**, paste `https://app.awwtomation.com/api/providers/salesforce/callback` into **Callback URL**. In **OAuth Scopes**, move **Manage user data via APIs (api)** and **Perform requests at any time (refresh_token, offline_access)** to the selected list.
+
+<StepScreen console={{"name":"Salesforce Setup","theme":"light","brand":"#0176D3","sidebarDark":false,"nav":[{"label":"Setup Home","icon":"Home","section":"Setup"},{"label":"App Manager","icon":"LayoutGrid","section":"Apps"},{"label":"External Client App Manager","icon":"AppWindow","section":"External Client Apps"},{"label":"Settings","icon":"Settings","section":"External Client Apps"},{"label":"Connected Apps OAuth Usage","icon":"ShieldCheck","section":"Connected Apps"},{"label":"Users","icon":"Users","section":"Users"}],"topbar":{"search":true,"account":"admin@acme.com","actions":["Help"]}}} screen={{"url":"acme.my.salesforce-setup.com/lightning/setup/home","sidebarActive":"External Client App Manager","breadcrumb":"Setup / External Client App Manager / New External Client App","bodyTitle":"New External Client App","bodySubtitle":"API (Enable OAuth Settings)","elements":[{"kind":"panel","title":"App Settings","fields":[{"label":"Enable OAuth","value":"On","mono":false},{"label":"Callback URL","value":"https://app.awwtomation.com/api/providers/salesforce/callback","mono":true}],"buttons":[]},{"kind":"table","head":["Selected OAuth Scopes"],"rows":[[{"t":"Manage user data via APIs (api)"}],[{"t":"Perform requests at any time (refresh_token, offline_access)"}]]},{"kind":"note","text":"Salesforce compares the callback URL character for character, so copy it from the Awwtomation connect form."}]}} />
+
+</Step>
+
+<Step>
+
+### Keep the security options on and create the app
+
+Nothing under **Flow Enablement** needs ticking: Awwtomation uses the standard sign-in flow. Under **Security**, keep **Require secret for Web Server Flow**, **Require secret for Refresh Token Flow** and **Require Proof Key for Code Exchange (PKCE) extension for Supported Authorization Flows** ticked. **Enable Refresh Token Rotation** can stay on, since Awwtomation stores every new token. Click **Create**.
+
+<StepScreen console={{"name":"Salesforce Setup","theme":"light","brand":"#0176D3","sidebarDark":false,"nav":[{"label":"Setup Home","icon":"Home","section":"Setup"},{"label":"App Manager","icon":"LayoutGrid","section":"Apps"},{"label":"External Client App Manager","icon":"AppWindow","section":"External Client Apps"},{"label":"Settings","icon":"Settings","section":"External Client Apps"},{"label":"Connected Apps OAuth Usage","icon":"ShieldCheck","section":"Connected Apps"},{"label":"Users","icon":"Users","section":"Users"}],"topbar":{"search":true,"account":"admin@acme.com","actions":["Help"]}}} screen={{"url":"acme.my.salesforce-setup.com/lightning/setup/home","sidebarActive":"External Client App Manager","breadcrumb":"Setup / External Client App Manager / New External Client App","bodyTitle":"New External Client App","bodySubtitle":"Security","elements":[{"kind":"table","head":["Setting","Value"],"rows":[[{"t":"Require secret for Web Server Flow"},{"pill":"On","tone":"success"}],[{"t":"Require secret for Refresh Token Flow"},{"pill":"On","tone":"success"}],[{"t":"Require Proof Key for Code Exchange (PKCE) extension for Supported Authorization Flows"},{"pill":"On","tone":"success"}],[{"t":"Enable Refresh Token Rotation"},{"pill":"On or off","tone":"neutral"}]]},{"kind":"toolbar","buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel","primary":false,"mark":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Check who may sign in and how long access lasts
+
+Open the app's **Policies** tab and click **Edit**. Set **Permitted Users** to **All users may self-authorize**. Set **Refresh Token Policy** to **Refresh token is valid until revoked** so the connection does not expire. If your org limits logins by IP address, set **IP Relaxation** to **Relax IP restrictions**, because Awwtomation calls Salesforce from its own servers. Click **Save**.
+
+<StepScreen console={{"name":"Salesforce Setup","theme":"light","brand":"#0176D3","sidebarDark":false,"nav":[{"label":"Setup Home","icon":"Home","section":"Setup"},{"label":"App Manager","icon":"LayoutGrid","section":"Apps"},{"label":"External Client App Manager","icon":"AppWindow","section":"External Client Apps"},{"label":"Settings","icon":"Settings","section":"External Client Apps"},{"label":"Connected Apps OAuth Usage","icon":"ShieldCheck","section":"Connected Apps"},{"label":"Users","icon":"Users","section":"Users"}],"topbar":{"search":true,"account":"admin@acme.com","actions":["Help"]}}} screen={{"url":"acme.my.salesforce-setup.com/lightning/setup/home","sidebarActive":"External Client App Manager","breadcrumb":"Setup / External Client App Manager / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"External Client App","tabs":{"items":["Settings","Policies"],"active":"Policies"},"elements":[{"kind":"kv","title":"Plugin Policies","rows":[["Permitted Users","All users may self-authorize"]]},{"kind":"kv","title":"App Authorization","rows":[["Refresh Token Policy","Refresh token is valid until revoked"],["IP Relaxation","Relax IP restrictions"]]},{"kind":"toolbar","buttons":[{"label":"Save","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Consumer Key and Consumer Secret
+
+Open the **Settings** tab, expand **OAuth Settings** and click **Consumer Key and Secret**. Salesforce may email you a verification code first. Copy the **Consumer Key** (it starts with `3MVG`) and the **Consumer Secret**. A new app can take up to 10 minutes before Salesforce accepts it.
+
+<StepScreen console={{"name":"Salesforce Setup","theme":"light","brand":"#0176D3","sidebarDark":false,"nav":[{"label":"Setup Home","icon":"Home","section":"Setup"},{"label":"App Manager","icon":"LayoutGrid","section":"Apps"},{"label":"External Client App Manager","icon":"AppWindow","section":"External Client Apps"},{"label":"Settings","icon":"Settings","section":"External Client Apps"},{"label":"Connected Apps OAuth Usage","icon":"ShieldCheck","section":"Connected Apps"},{"label":"Users","icon":"Users","section":"Users"}],"topbar":{"search":true,"account":"admin@acme.com","actions":["Help"]}}} screen={{"url":"acme.my.salesforce-setup.com/lightning/setup/home","sidebarActive":"External Client App Manager","breadcrumb":"Setup / External Client App Manager / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"External Client App","tabs":{"items":["Settings","Policies"],"active":"Settings"},"elements":[{"kind":"toolbar","buttons":[{"label":"Consumer Key and Secret","primary":true,"mark":true}]},{"kind":"kv","title":"Consumer Details","rows":[["Consumer Key","3MVG9****Xq2T"],["Consumer Secret","7F3A****C91D"]]},{"kind":"note","text":"Keep the secret private: anyone holding both values can send your users to sign in as this app."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both values into Awwtomation and sign in with Salesforce
+
+In Awwtomation, paste the values into **Consumer Key** and **Consumer Secret**. Leave **Salesforce login address** empty for a production or Developer Edition org, type `sandbox` for a sandbox, or paste your My Domain address if your company signs in only through it. Click **Sign in with Salesforce**, log in, and click **Allow**.
+
+</Step>
+
+</Steps>
+
+## Add Salesforce to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Salesforce through its own Salesforce app. When the form says **One click, no setup**, click **Connect Salesforce**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Salesforce** to open **Connect Salesforce**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="salesforce" />
+
+<CallbackUrl slug="salesforce" />
+
+**Connect.** Click **Sign in with Salesforce**, sign in to Salesforce and approve the request. Salesforce signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Salesforce; the switch then shows **Grant write access at Salesforce**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Salesforce while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Salesforce shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="salesforce" notes={[{"scope":"api","why":"Manage user data via APIs. Every call Awwtomation makes for the AI needs it: records, SOQL and SOSL, composite requests, Bulk API, reports and dashboards, flows and actions, approvals, Tooling, UI API, Chatter and files, and CRM Analytics. What it reaches is still limited by the signed-in user's profile, permission sets and sharing."},{"scope":"refresh_token","why":"Perform requests at any time (refresh_token, offline_access). Lets Awwtomation renew the session when it times out, so you do not have to sign in again. Without it the connect stops with a message saying the scope is missing."}]} />
+
+## Check the connection
+
+Awwtomation shows Salesforce as Connected under your org's name (with (sandbox) after it for a sandbox), salesforce_get_org_limits returns DailyApiRequests with its Max and Remaining, and salesforce_describe_object for Account lists the fields your user can see.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Salesforce shows OAUTH_APPROVAL_ERROR_GENERIC or \"app must be installed into org\"","cause":"Your org only lets installed or approved apps sign in, and the user connecting does not have the Approve Uninstalled Connected Apps permission.","fix":"Connect as a System Administrator, or have an admin install the app once from Setup, **Connected Apps OAuth Usage**, then connect again."},{"problem":"Salesforce shows redirect_uri_mismatch","cause":"The app's **Callback URL** does not exactly match Awwtomation's callback.","fix":"Open the app in **External Client App Manager**, edit **OAuth Settings** on the **Settings** tab, set **Callback URL** to `https://app.awwtomation.com/api/providers/salesforce/callback`, save, wait a few minutes and connect again."},{"problem":"\"Salesforce did not accept the Consumer Key and Consumer Secret\"","cause":"One of the values was mistyped, or the app was created less than about 10 minutes ago.","fix":"Copy both values again from **Settings**, **OAuth Settings**, **Consumer Key and Secret**. If the app is new, wait 10 minutes and try again."},{"problem":"\"This Salesforce org's edition does not include API access\"","cause":"Salesforce answered API_DISABLED_FOR_ORG: the org's edition has no API access.","fix":"Enterprise, Unlimited, Performance and Developer Edition include it. On Professional Edition ask your Salesforce account executive for the API add-on."},{"problem":"\"Your Salesforce user does not have the \"API Enabled\" permission\"","cause":"Salesforce answered API_CURRENTLY_DISABLED for the user who signed in.","fix":"Ask an admin to turn on **API Enabled** in your profile or a permission set, or connect as a user who has it."},{"problem":"\"This Salesforce user may not use the app\"","cause":"The app's **Permitted Users** policy only lets admin-approved users sign in, and your profile or permission set is not on its list.","fix":"On the app's **Policies** tab set **Permitted Users** to **All users may self-authorize**, or add your profile or permission set to the app."},{"problem":"A working connection stops with \"Salesforce no longer accepts this connection's sign-in\"","cause":"The access was revoked, it expired under the app's **Refresh Token Policy**, the user lost access to the app, or the sandbox was refreshed.","fix":"Set **Refresh Token Policy** to **Refresh token is valid until revoked** on the app's **Policies** tab, then disconnect and reconnect Salesforce."},{"problem":"REQUEST_LIMIT_EXCEEDED","cause":"The org used its API request allowance for the last 24 hours, which every integration in the org shares.","fix":"Wait and retry, check what is left with salesforce_get_org_limits, and use bulk_query or bulk_load_records for large jobs instead of thousands of single calls."}]} />
+
+## Related links
+
+- [Salesforce API documentation](https://help.salesforce.com/s/articleView?id=xcloud.create_a_local_external_client_app.htm&type=5)
+- [Salesforce credentials screen](https://login.salesforce.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

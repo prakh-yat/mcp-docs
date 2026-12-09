@@ -1,0 +1,79 @@
+---
+title: Goose
+seoTitle: Connect Goose to Awwtomation MCP
+description: Connect Goose to Awwtomation as a Streamable HTTP extension with the Add to Goose link, or for one session from the CLI, then sign in with OAuth in a browser.
+---
+
+Goose adds Awwtomation as an extension. The **Add to Goose** link installs it in the desktop app for good, while a single CLI command adds it for one session only. Either way, Goose registers itself and sends you to your browser to sign in.
+
+<FactRow
+  items={[
+    { label: "Extension ID", value: "awwtomation" },
+    { label: "URL", value: "https://app.awwtomation.com/mcp" },
+    { label: "Type", value: "streamable_http" },
+    { label: "Sign-in", value: "OAuth, nothing to paste" }
+  ]}
+/>
+
+## Add Awwtomation as an extension
+
+[Add to Goose](goose://extension?url=https%3A%2F%2Fapp.awwtomation.com%2Fmcp&type=streamable_http&id=awwtomation&name=Awwtomation&description=Connect%20your%20business%20apps%20to%20AI)
+
+The link opens Goose and asks whether to add Awwtomation as an extension. Confirm it, then sign in when Goose sends you to your browser. It needs the Goose desktop app on this computer.
+
+## Connect Goose to Awwtomation from the CLI
+
+<Steps>
+<Step>
+
+### Start a session with Awwtomation
+
+```bash
+goose session --with-streamable-http-extension "https://app.awwtomation.com/mcp"
+```
+
+This adds Awwtomation for this session only. Use the link above to keep it as an extension.
+
+</Step>
+<Step>
+
+### Approve the connectors
+
+Goose registers itself with Awwtomation and opens your browser. Sign in if needed, tick the connections Goose may reach, and press **Authorize**.
+
+</Step>
+<Step>
+
+### Confirm the tools loaded
+
+Ask Goose to `list_connections` to see what it was granted.
+
+</Step>
+</Steps>
+
+## Troubleshooting
+
+<Troubleshooting
+  items={[
+    {
+      problem: "The Add to Goose button does nothing",
+      cause: "The link needs the Goose desktop app on this computer.",
+      fix: "Install the Goose desktop app and press the button again, or use the session command instead."
+    },
+    {
+      problem: "Awwtomation is gone in the next CLI session",
+      cause: "The session command adds the extension for that session only.",
+      fix: "Run the command again, or add Awwtomation permanently with the Add to Goose link."
+    },
+    {
+      problem: "Connected, but no tools show",
+      cause: "Goose only gets the connections ticked on the consent screen.",
+      fix: "Connect a tool in Awwtomation, then add the extension again and approve once more."
+    }
+  ]}
+/>
+
+## Related
+
+- [LM Studio](/docs/clients/lm-studio/) also installs from a link.
+- [Goose extension documentation](https://goose-docs.ai/docs/getting-started/using-extensions/)

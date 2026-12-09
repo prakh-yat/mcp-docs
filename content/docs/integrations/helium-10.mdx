@@ -1,0 +1,110 @@
+---
+title: "Helium 10"
+description: "Connect Helium 10 to research keywords and products, track keyword ranks, audit and write Amazon listings, and see profit, inventory and ad performance."
+slug: "helium-10"
+authKind: "oauth"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://kb.helium10.com/hc/en-us/articles/51580564409883-Getting-Started-with-Helium-10-MCP"
+tagline: "Connect Helium 10 to research keywords and products, track keyword ranks, audit and write Amazon listings, and see profit, inventory and ad performance."
+---
+Nothing is typed into Awwtomation. You click Authorize with Helium 10, sign in to Helium 10 and approve Awwtomation on Helium 10's consent screen. Awwtomation is already a registered Helium 10 client, so there is no API key, developer app or callback URL to set up. The account needs Helium 10's Diamond plan or above.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://mcp.helium10.com/mcp"}]} />
+
+## What you need
+
+- A Helium 10 account on the Diamond plan or above (Enterprise included). Helium 10 only includes its MCP from Diamond up, so a Platinum account cannot connect
+- The sign-in for that account at members.helium10.com
+- Pop-up blockers must allow the Helium 10 authorization window to open
+- Only if the AI should publish listings to Amazon or change ad campaigns: an owner or admin in Awwtomation to allow write actions
+
+## Get your Helium 10 credentials
+
+<Steps>
+
+<Step>
+
+### Make sure the account is on Diamond or above
+
+Decide which Helium 10 account the AI should use and check its plan. The Helium 10 MCP comes with **Diamond** and **Enterprise**; **Platinum** and the plans below it do not have it. On those plans the sign-in still goes through, but Helium 10 gives Awwtomation no tools and the connect stops, so upgrade first. Helium 10 lists its plans at helium10.com/pricing.
+
+[Go to this page in Helium 10](https://www.helium10.com/pricing/)
+
+</Step>
+
+<Step>
+
+### Start the connection from Awwtomation
+
+Open the **Helium 10** connector in Awwtomation and click **Authorize with Helium 10**. There are no fields to fill in: no API key, no developer app and nothing to register.
+
+</Step>
+
+<Step>
+
+### Sign in to Helium 10 in the popup
+
+The authorization window opens on **members.helium10.com**. Sign in with the account on Diamond or above. If you have more than one Helium 10 login, use the one with that plan.
+
+<StepScreen console={{"name":"Helium 10","theme":"light","brand":"#0081FF","sidebarDark":true,"nav":[{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Black Box","icon":"Package"},{"label":"Cerebro","icon":"Brain"},{"label":"Magnet","icon":"Magnet"},{"label":"Keyword Tracker","icon":"TrendingUp"},{"label":"Listing Builder","icon":"PenLine"},{"label":"Profits","icon":"CircleDollarSign"},{"label":"Inventory","icon":"Boxes"},{"label":"Ads","icon":"Megaphone"},{"label":"Account Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search tools","account":"Demo Brand","actions":["Help","Notifications"]}}} screen={{"url":"members.helium10.com","sidebarActive":null,"breadcrumb":null,"bodyTitle":"Sign in to Helium 10","bodySubtitle":"Use the account on the Diamond plan or above.","elements":[{"kind":"panel","title":"Sign in","fields":[{"label":"Email","value":"you@example.com","placeholder":"you@example.com","mono":false},{"label":"Password","value":"********","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Sign in","primary":true,"mark":true}]},{"kind":"note","text":"Awwtomation never sees this password. Helium 10 hands back a token once you approve."}]}} />
+
+</Step>
+
+<Step>
+
+### Click Authorize on Helium 10's consent screen
+
+Helium 10 then shows a consent screen naming **Awwtomation** and the one permission it asks for, `mcp:tools`. Click **Authorize**. Helium 10 passes the sign-in back to Awwtomation, which checks which tools the account has and finishes the connection.
+
+<StepScreen console={{"name":"Helium 10","theme":"light","brand":"#0081FF","sidebarDark":true,"nav":[{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Black Box","icon":"Package"},{"label":"Cerebro","icon":"Brain"},{"label":"Magnet","icon":"Magnet"},{"label":"Keyword Tracker","icon":"TrendingUp"},{"label":"Listing Builder","icon":"PenLine"},{"label":"Profits","icon":"CircleDollarSign"},{"label":"Inventory","icon":"Boxes"},{"label":"Ads","icon":"Megaphone"},{"label":"Account Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search tools","account":"Demo Brand","actions":["Help","Notifications"]}}} screen={{"url":"members.helium10.com","sidebarActive":null,"breadcrumb":null,"bodyTitle":"Authorize Awwtomation","bodySubtitle":"Awwtomation is asking to use your Helium 10 account.","elements":[{"kind":"panel","title":"Awwtomation would like to","fields":[],"checks":[{"label":"Use the Helium 10 MCP tools (mcp:tools)","checked":true,"hint":"Which tools that covers follows your plan."}],"buttons":[{"label":"Authorize","primary":true,"mark":true}]},{"kind":"note","text":"You can remove Awwtomation later under Account Settings in Helium 10."}]}} />
+
+</Step>
+
+<Step>
+
+### Check the connection in Awwtomation
+
+The Helium 10 card in Awwtomation reads **Connected**. Awwtomation mirrors Helium 10's own MCP server live, so the connection has every tool Helium 10 gives this account, grouped into keyword research, product research, Brand Analytics, Keyword Tracker, listings, Listing Builder, Profits, Inventory and Ads. `helium10_list_tools` and `helium10_call_tool` also reach any tool Helium 10 adds after you connect. To cut Awwtomation off later, disconnect it here or remove the connected app in Helium 10's **Account Settings**.
+
+<StepScreen console={{"name":"Helium 10","theme":"light","brand":"#0081FF","sidebarDark":true,"nav":[{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Black Box","icon":"Package"},{"label":"Cerebro","icon":"Brain"},{"label":"Magnet","icon":"Magnet"},{"label":"Keyword Tracker","icon":"TrendingUp"},{"label":"Listing Builder","icon":"PenLine"},{"label":"Profits","icon":"CircleDollarSign"},{"label":"Inventory","icon":"Boxes"},{"label":"Ads","icon":"Megaphone"},{"label":"Account Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search tools","account":"Demo Brand","actions":["Help","Notifications"]}}} screen={{"url":"app.awwtomation.com/connectors/helium-10","sidebarActive":null,"breadcrumb":"Connectors / Helium 10","bodyTitle":"Helium 10","elements":[{"kind":"kv","title":"Connection","rows":[["Status","Connected"],["Account","you@example.com"],["Scope","mcp:tools"],["Tools","Mirrored live from Helium 10"]]},{"kind":"table","head":["Toolset","Example tool","Access"],"rows":[[{"t":"Keyword Research","sub":"Cerebro, Magnet, keyword database"},"helium10_get_keywords_by_asin",{"pill":"Read","tone":"neutral"}],[{"t":"Product Research","sub":"Black Box, active and inactive"},"helium10_search_products",{"pill":"Read","tone":"neutral"}],[{"t":"Profits","sub":"Account and product P&L"},"helium10_get_account_profit_and_loss_summary",{"pill":"Read","tone":"neutral"}],[{"t":"Listing Builder","sub":"Publishes to Amazon"},"helium10_sync_listing_to_amazon",{"pill":"Write","tone":"warn"}],[{"t":"Ads","sub":"Bids and budgets"},"helium10_manage_ads_campaigns",{"pill":"Write","tone":"warn"}]]},{"kind":"note","text":"The two write tools wait until an owner or admin allows write actions in Awwtomation."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Helium 10 to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Helium 10** to open **Connect Helium 10**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Connect.** Click **Authorize with Helium 10**, sign in to Helium 10 and approve the request. Helium 10 signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Helium 10 while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Helium 10 shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="helium-10" notes={[{"scope":"mcp:tools","why":"The one scope Helium 10's MCP server offers. It lets Awwtomation list and call the tools Helium 10 gives the account: keyword research (Cerebro, Magnet), product research (Black Box), Amazon Brand Analytics, Keyword Tracker, Listing Analyzer, Listing Builder, Profits, Inventory and Ads, for Amazon's 24 marketplaces plus Walmart and TikTok Shop. The plan, not the scope, decides which tools those are."}]} />
+
+## Check the connection
+
+The Helium 10 card in Awwtomation shows Connected. Asking the AI for the connection profile (`helium10_connection_profile`) lists the account's tools by toolset, and asking which keywords one of your ASINs ranks for (`helium10_get_keywords_by_asin`) returns keywords with search volume rather than an authorization error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Connect says the Diamond plan is needed, or the account has no Helium 10 tools","cause":"The Helium 10 account is below Diamond. Sign-in works on Platinum and lower plans, but Helium 10 gives those accounts no MCP tools, so Awwtomation has nothing to mirror and stops the connect.","fix":"Upgrade the account to Diamond or Enterprise, or sign in with an account that has one, then click Authorize with Helium 10 again."},{"problem":"The authorization window never opens","cause":"A pop-up blocker is stopping the Helium 10 sign-in window.","fix":"Allow pop-ups for Awwtomation in your browser and click Authorize with Helium 10 again."},{"problem":"\"Your Helium 10 sign-in has ended...\"","cause":"Helium 10 signs a connection out after a period of inactivity, and also when Awwtomation is removed from the connected apps in Helium 10's Account Settings.","fix":"Reconnect Helium 10 in Awwtomation. It is one click on Authorize with Helium 10, a sign-in and Authorize; nothing else needs redoing."},{"problem":"Publishing a listing or changing an ad campaign is held back","cause":"Only two Helium 10 tools change anything: helium10_sync_listing_to_amazon, which overwrites the live Amazon listing, and helium10_manage_ads_campaigns, which changes bids and budgets. Awwtomation holds both until an owner or admin allows write actions.","fix":"Ask an owner or admin to allow write actions for Helium 10 in Awwtomation. Drafting with Listing Builder (generate_listing, rewrite_listing_section) changes nothing on Amazon and works without it."}]} />
+
+## Related links
+
+- [Helium 10 API documentation](https://kb.helium10.com/hc/en-us/articles/51580564409883-Getting-Started-with-Helium-10-MCP)
+- [Helium 10 credentials screen](https://members.helium10.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

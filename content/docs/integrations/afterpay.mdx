@@ -1,0 +1,106 @@
+---
+title: "Afterpay"
+description: "Connect Afterpay to find orders, capture and refund payments, make checkouts, and answer disputes. Setup guide for Claude, ChatGPT and other MCP clients."
+slug: "afterpay"
+authKind: "credentials"
+category: "Finance & Billing"
+providerDocsUrl: "https://developers.cash.app/afterpay/api-reference/reference/introduction/authentication"
+tagline: "Connect Afterpay to find orders, capture and refund payments, make checkouts, and answer disputes."
+---
+You paste your Merchant ID and Secret Key from the Afterpay Business Hub. Awwtomation works out whether they are live or sandbox by trying them.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"Live: https://global-api.afterpay.com. Sandbox: https://global-api-sandbox.afterpay.com. Both serve every region, including Clearpay. Awwtomation picks the right one."},{"label":"Rate limits","value":"Afterpay publishes no number. Over a limit it answers HTTP 429. Afterpay says a capture, refund or void can take up to 70 seconds to answer, and Awwtomation waits for it."}]} />
+
+## What you need
+
+- An approved Afterpay merchant account, or Clearpay in the UK.
+- A Business Hub login with the Hub Admin role. Other roles can see the Merchant ID but not the Secret Key.
+
+## Get your Afterpay credentials
+
+<Steps>
+
+<Step>
+
+### Open Settings in the Business Hub
+
+Sign in to the Business Hub as a Hub Admin and open the **Settings** tab. The direct link is `hub.us.afterpay.com/settings`. UK merchants use `hub.clearpay.co.uk/settings`. If you are not a Hub Admin, you will see the Merchant ID but not the Secret Key, so ask one for help.
+
+[Go to this page in Afterpay](https://hub.us.afterpay.com/settings)
+
+<StepScreen console={{"name":"Afterpay Business Hub","theme":"light","brand":"#B2FCE4","sidebarDark":false,"nav":[{"label":"Orders","icon":"ShoppingBag","section":"Business"},{"label":"Disputes","icon":"Shield","section":"Business"},{"label":"Settlements","icon":"Wallet","section":"Business"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":false,"account":"Acme Store","actions":["Help"]}}} screen={{"url":"hub.us.afterpay.com/settings","sidebarActive":"Settings","breadcrumb":"Settings","bodyTitle":"Settings","elements":[{"kind":"note","text":"A Hub Admin can see the merchant credentials here."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy your Merchant ID and Secret Key
+
+Copy both values. Each region has its own pair, so if you sell in two regions, connect each one on its own. Keep the Secret Key private: it reaches everything your merchant account can do.
+
+[Go to this page in Afterpay](https://hub.us.afterpay.com/settings)
+
+<StepScreen console={{"name":"Afterpay Business Hub","theme":"light","brand":"#B2FCE4","sidebarDark":false,"nav":[{"label":"Orders","icon":"ShoppingBag","section":"Business"},{"label":"Disputes","icon":"Shield","section":"Business"},{"label":"Settlements","icon":"Wallet","section":"Business"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":false,"account":"Acme Store","actions":["Help"]}}} screen={{"url":"hub.us.afterpay.com/settings","sidebarActive":"Settings","breadcrumb":"Settings","bodyTitle":"Settings","elements":[{"kind":"kv","rows":[["Merchant ID","600032000"],["Secret Key","••••••••••••"]]},{"kind":"banner","tone":"warn","text":"Anyone with these two values can act on your merchant account."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste them into Awwtomation
+
+Open **Afterpay** in Awwtomation, paste your **Merchant ID** and **Secret Key**, and connect. There is nothing else to fill in: Awwtomation tries the pair on Afterpay's live system and then on its sandbox, and reads your limits and currency, which changes nothing.
+
+</Step>
+
+<Step>
+
+### Allow writes only if you want them
+
+New connections start read-only, so the AI can find orders and read disputes but cannot change anything. Allow writes on the connection if you want it to capture, refund, void or answer disputes. On live details those move real money, so ask it to confirm first.
+
+</Step>
+
+<Step>
+
+### To use the sandbox
+
+Most people skip this. Sandbox credentials come from your Afterpay account manager, who can also give you access to the sandbox Business Hub at `portal.sandbox.afterpay.com/merchant/`. Connect them in the same way. Awwtomation recognises them as sandbox, and no money moves.
+
+</Step>
+
+</Steps>
+
+## Add Afterpay to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Afterpay** to open **Connect Afterpay**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="afterpay" />
+
+**Check and connect.** As you paste, the form checks the credential with Afterpay and shows the account it reached, and whether the key can make changes or is read-only. **Connect Afterpay** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Afterpay while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Afterpay as Verified, named with your Merchant ID, your region, and live or sandbox. Ask for an overview: afterpay_account_overview answers with the system, your order limits, your latest orders and the disputes waiting on you.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Afterpay did not accept this Merchant ID and Secret Key\"","cause":"One of the values was copied incompletely, or they belong to a different region.","fix":"Copy both again from Settings in the Business Hub, as a Hub Admin, and check they are for the region you mean."},{"problem":"\"Afterpay knows this Merchant ID but refused it\"","cause":"The account may not be active.","fix":"Check the account in the Business Hub, or ask your Afterpay account manager."},{"problem":"I can see the Merchant ID but not the Secret Key","cause":"Only a Hub Admin can see the Secret Key.","fix":"Ask a Hub Admin on your account to copy it, or to change your role."},{"problem":"On file tools answer feature_not_enabled","cause":"On file payments need separate approval from Afterpay.","fix":"Ask your Afterpay account manager. The rest of the connection works without it."},{"problem":"A checkout does not appear as an order","cause":"A checkout is only a link. No order exists until the customer confirms and the checkout is finished.","fix":"After the customer returns, finish it with afterpay_capture_full_payment or afterpay_authorize_payment."}]} />
+
+## Related links
+
+- [Afterpay API documentation](https://developers.cash.app/afterpay/api-reference/reference/introduction/authentication)
+- [Afterpay credentials screen](https://hub.us.afterpay.com/settings)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,104 @@
+---
+title: "Tapfiliate"
+description: "Connect Tapfiliate to rank your affiliates, review and approve commissions, track conversions and customers, and see who is owed what."
+slug: "tapfiliate"
+authKind: "credentials"
+category: "Ads & Social"
+providerDocsUrl: "https://developers.tapfiliate.com/authentication"
+tagline: "Connect Tapfiliate to rank your affiliates, review and approve commissions, track conversions and customers, and see who is owed what."
+---
+You paste one value into Awwtomation: the API key from Profile settings in Tapfiliate. One key belongs to your user in one Tapfiliate account, so there is nothing to choose afterwards.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.tapfiliate.com/1.6"}]} />
+
+## What you need
+
+- A Tapfiliate account on any plan: the pricing page ticks the REST API on Launch, Scale and Enterprise
+- A Tapfiliate user with API access, which you can read from your own Profile settings
+- Nothing to apply for: the key works straight away
+- The click tools use the Detailed API click report, which Tapfiliate lists on Enterprise only
+
+## Get your Tapfiliate credentials
+
+<Steps>
+
+<Step>
+
+### Open Profile settings
+
+Sign in to Tapfiliate, click your **initials** at the bottom left, and choose **Profile settings**. The direct link is `app.tapfiliate.com/a/profile/`.
+
+[Go to this page in Tapfiliate](https://app.tapfiliate.com/a/profile/)
+
+<StepScreen console={{"name":"Tapfiliate","theme":"light","brand":"#0070F0","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Affiliates","icon":"Users"},{"label":"Conversions","icon":"ShoppingCart"},{"label":"Commissions","icon":"Coins"},{"label":"Triggers","icon":"Zap"},{"label":"Profile settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.tapfiliate.com/a/profile/","sidebarActive":"Profile settings","breadcrumb":"Profile settings","bodyTitle":"Profile settings","elements":[{"kind":"banner","tone":"info","text":"Scroll past your details and company information. The Account ID and API Key are near the bottom."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the API key
+
+Scroll down to **API Key** and copy it. If there is no key yet, click **Generate API key** first. Do not generate a new one if you already have one: Tapfiliate stops the old key at once, along with anything else using it. The **Account ID** on the same page is only for the tracking script, so leave that one.
+
+[Go to this page in Tapfiliate](https://app.tapfiliate.com/a/profile/)
+
+<StepScreen console={{"name":"Tapfiliate","theme":"light","brand":"#0070F0","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Affiliates","icon":"Users"},{"label":"Conversions","icon":"ShoppingCart"},{"label":"Commissions","icon":"Coins"},{"label":"Triggers","icon":"Zap"},{"label":"Profile settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.tapfiliate.com/a/profile/","sidebarActive":"Profile settings","breadcrumb":"Profile settings","bodyTitle":"Profile settings","elements":[{"kind":"panel","title":"API","fields":[{"label":"Account Id","value":"48313:747ca7","hint":"For the tracking script. Not this one."},{"label":"API Key","value":"****************","hint":"Copy this one"}],"buttons":[{"label":"Copy API key","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+Paste the **API key** into Awwtomation's Tapfiliate form and click **Connect**. Awwtomation checks it with Tapfiliate and labels the connection with your program's name.
+
+[Go to this page in Tapfiliate](https://developers.tapfiliate.com/authentication)
+
+</Step>
+
+<Step>
+
+### Check it is connected
+
+The Tapfiliate card in Awwtomation reads **Connected**, with your program's name. New connections start read-only, so recording conversions and payments and approving commissions wait until an owner or admin allows write actions in Awwtomation.
+
+<StepScreen console={{"name":"Tapfiliate","theme":"light","brand":"#0070F0","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Affiliates","icon":"Users"},{"label":"Conversions","icon":"ShoppingCart"},{"label":"Commissions","icon":"Coins"},{"label":"Triggers","icon":"Zap"},{"label":"Profile settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.awwtomation.com","sidebarActive":null,"breadcrumb":"Connectors / Tapfiliate","bodyTitle":"Tapfiliate","elements":[{"kind":"kv","title":"Connection","rows":[["Status","Connected"],["Account","John's affiliate program"],["Access","Read only"]]}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Tapfiliate to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Tapfiliate** to open **Connect Tapfiliate**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="tapfiliate" />
+
+**Check and connect.** As you paste, the form checks the credential with Tapfiliate and shows the account it reached, and whether the key can make changes or is read-only. **Connect Tapfiliate** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Tapfiliate while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Tapfiliate connector as Connected, labelled with your program's name, after one read of your programs.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Tapfiliate did not accept this","cause":"The Account ID was copied instead of the API key, or the key was copied only in part, or a newer key has replaced it.","fix":"Open Profile settings in Tapfiliate and copy the API key in full, then connect again."},{"problem":"Tapfiliate accepted this key, but its user has no API access","cause":"The key is real, but your Tapfiliate user is not allowed to use the API.","fix":"Ask the account holder to grant it, or contact Tapfiliate support."},{"problem":"Approving a commission is refused","cause":"Your Tapfiliate user does not have the Approve commissions permission, or the commission is already approved in an account using Tapfiliate Pay, or the Tapfiliate Pay balance does not cover it.","fix":"Ask the account holder for the permission, or add funds to Tapfiliate Pay. An approved commission on Tapfiliate Pay cannot be changed."},{"problem":"The click tools are refused","cause":"Tapfiliate lists the Detailed API click report on Enterprise only.","fix":"Ask Tapfiliate about Enterprise. Conversions, commissions and affiliates work on every plan."},{"problem":"A conversion is refused with Cookie expired","cause":"The affiliate's click is older than the program's cookie time, which is normal for a late conversion.","fix":"Tell the AI to track it anyway. It then sends the override Tapfiliate offers for this."},{"problem":"A conversion is refused as a duplicate","cause":"A conversion with this external id already exists, so it is already recorded.","fix":"Treat it as done. Ask the AI to find it by that external id if you need to see it."},{"problem":"Tapfiliate is limiting requests","cause":"Limits are per endpoint and shared by everything using this key. The balances list allows only 10 calls a minute.","fix":"Wait a minute and try again. If your own scripts use the same key, space them out."}]} />
+
+## Related links
+
+- [Tapfiliate API documentation](https://developers.tapfiliate.com/authentication)
+- [Tapfiliate credentials screen](https://app.tapfiliate.com/a/profile/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

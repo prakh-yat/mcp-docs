@@ -1,0 +1,174 @@
+{
+  "slug": "mighty-networks",
+  "credentialSummary": "You give Awwtomation two things: your Network's address and a Mighty API key, made under Network Admin, Integrations, Mighty API. One key belongs to one Network, so there is nothing to choose afterwards. A second key is optional, for the older Admin REST API.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Mighty Network on the Scale, Growth or Mighty Pro plan, which is what the API comes with",
+    "Host access to the Network, since only hosts can make keys",
+    "Nothing to apply for: the key works straight away"
+  ],
+  "console": {
+    "name": "Mighty Networks",
+    "entryUrl": "https://www.mightynetworks.com",
+    "theme": "light",
+    "brand": "#092B2E",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "account": "Sam Lee",
+      "actions": ["Help"]
+    },
+    "nav": [
+      { "label": "Members", "icon": "Users" },
+      { "label": "Spaces", "icon": "LayoutGrid" },
+      { "label": "Branding", "icon": "Palette" },
+      { "label": "Integrations", "icon": "Code" },
+      { "label": "Settings", "icon": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the Mighty API settings",
+      "body": "Sign in to your Network as a host. Open **Network Admin**, then go to **Integrations** and **Mighty API**. The page sits on your Network's own address, so go through the menu.",
+      "url": "https://docs.mightynetworks.com/api/api-keys",
+      "screen": {
+        "url": "your-network.mn.co/admin",
+        "sidebarActive": "Integrations",
+        "breadcrumb": "Network Admin / Integrations / Mighty API",
+        "bodyTitle": "Mighty API",
+        "elements": [
+          { "kind": "banner", "tone": "info", "text": "Only hosts of the Network can make, see and revoke keys." }
+        ]
+      }
+    },
+    {
+      "title": "Make a key",
+      "body": "In the **API keys** card, click **New API Key**. Give it a name such as Awwtomation, tick the permissions you want the AI to have, and click **Create key**. To use every tool, tick every host permission. For a read-only connection, tick only the read ones.",
+      "url": "https://docs.mightynetworks.com/api/api-keys",
+      "screen": {
+        "url": "your-network.mn.co/admin",
+        "sidebarActive": "Integrations",
+        "breadcrumb": "Network Admin / Integrations / Mighty API",
+        "bodyTitle": "New API Key",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API key",
+            "fields": [
+              { "label": "Name", "value": "Awwtomation" },
+              { "label": "Scopes", "value": "host:read:network, host:write:network_posts, ...", "hint": "Choose at least one" }
+            ],
+            "buttons": [
+              { "label": "Create key", "primary": true, "mark": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key",
+      "body": "In the **API key created** dialog, click the copy icon at the end of the key field, then click **Done**. Mighty shows the key only once. If you lose it, make another and revoke the old one.",
+      "url": "https://docs.mightynetworks.com/api/api-keys",
+      "screen": {
+        "url": "your-network.mn.co/admin",
+        "sidebarActive": "Integrations",
+        "breadcrumb": "Network Admin / Integrations / Mighty API",
+        "bodyTitle": "API key created",
+        "elements": [
+          { "kind": "banner", "tone": "warn", "text": "This key is shown once and can't be retrieved again." }
+        ]
+      }
+    },
+    {
+      "title": "Connect in Awwtomation",
+      "body": "In Awwtomation's Mighty Networks form, enter your Network's address, such as my-community.mn.co, paste the key and click **Connect**. If your Network has a custom domain, use the name it has on mn.co or its numeric ID. Awwtomation reads your Network's details once to check the key, and labels the connection with your Network's name.",
+      "url": "https://docs.mightynetworks.com/api/api-keys"
+    },
+    {
+      "title": "Check it is connected",
+      "body": "The Mighty Networks card in Awwtomation reads **Connected**, with your Network's name. New connections start read-only, so posting, inviting and announcements wait until an owner or admin allows write actions in Awwtomation.",
+      "url": null,
+      "screen": {
+        "url": "app.awwtomation.com",
+        "sidebarActive": null,
+        "breadcrumb": "Connectors / Mighty Networks",
+        "bodyTitle": "Mighty Networks",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Connection",
+            "rows": [
+              ["Status", "Connected"],
+              ["Account", "Acme Community"],
+              ["Access", "Read only"]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Optional: add the Admin API key",
+      "body": "Most people can stop here: the tools that load by default do not need it. To also use the tools built on Mighty's older Admin REST API, go to **Network Admin**, **Settings**, **API Keys**, click **Generate New API Key**, and paste it under **More options** on Awwtomation's form. It is a different key from the Mighty API key.",
+      "url": "https://docs.mightynetworks.com/authentication"
+    }
+  ],
+  "scopeNotes": [
+    { "scope": "host:read:network", "why": "Reads all content in the Network. The simplest choice for a read-only connection." },
+    { "scope": "host:write:network_posts", "why": "Creates, edits and deletes posts, including other members' posts." },
+    { "scope": "host:write:network_members", "why": "Manages members, invitations, profile fields, badges, tags and moderation. This includes permanently deleting members." },
+    { "scope": "host:write:network_events", "why": "Creates, edits and deletes events, and manages who is attending." },
+    { "scope": "host:write:network_spaces", "why": "Creates, edits and deletes spaces, and manages who belongs to them." },
+    { "scope": "host:write:network_plans", "why": "Creates, edits and deletes plans, and manages subscriptions, coupons and gifts." },
+    { "scope": "host:write:network_announcements", "why": "Sends broadcast announcements to members." },
+    { "scope": "host:write:network_integrations", "why": "Creates, edits and deletes webhooks, automations and custom domains." },
+    { "scope": "host:write:network_assets", "why": "Uploads, deletes and manages images and files." },
+    { "scope": "host:write:network_settings", "why": "Manages Network settings, branding, appearance, navigation and onboarding." }
+  ],
+  "verify": "Awwtomation shows the Mighty Networks connector as Connected, labelled with your Network's name, after one read of your Network's details.",
+  "troubleshooting": [
+    {
+      "problem": "Mighty Networks did not accept this key for that Network",
+      "cause": "The key was revoked, was copied only in part, belongs to a different Network, or its maker is no longer a host. Mighty gives the same refusal for all of these.",
+      "fix": "Check the Network's address, then make a new key under Network Admin, Integrations, Mighty API and paste it in full."
+    },
+    {
+      "problem": "Mighty Networks found no Network with the API turned on",
+      "cause": "The address is misspelt, or the Network's plan does not include the API.",
+      "fix": "Check the address. The API comes with the Scale, Growth and Mighty Pro plans."
+    },
+    {
+      "problem": "That looks like a custom domain",
+      "cause": "The API finds a Network by its name on mn.co or its numeric ID, not by a custom domain.",
+      "fix": "Enter the name your Network has on mn.co, such as my-community, or its numeric ID."
+    },
+    {
+      "problem": "A tool says the key is missing a permission",
+      "cause": "A key's permissions are fixed when it is made.",
+      "fix": "Make a new key with that permission ticked, then connect again with it. The message names the permission."
+    },
+    {
+      "problem": "Mighty Networks did not accept the Admin API key",
+      "cause": "This field wants the older key from Settings, API Keys, which is different from a Mighty API key.",
+      "fix": "Make one under Network Admin, Settings, API Keys, or leave the field empty if you do not need the admin tools."
+    },
+    {
+      "problem": "This Network is out of API credits",
+      "cause": "Mighty refused the request because the Network has no credits left, so nothing ran.",
+      "fix": "A host can add credits in the Network's settings."
+    }
+  ],
+  "apiBaseUrl": "https://api.mn.co",
+  "sources": [
+    "https://docs.mightynetworks.com/api/api-keys",
+    "https://docs.mightynetworks.com/api/overview",
+    "https://docs.mightynetworks.com/authentication",
+    "https://docs.mightynetworks.com/admin-api",
+    "https://docs.mightynetworks.com/quickstart",
+    "https://docs.mightynetworks.com/oauth-applications",
+    "https://docs.mightynetworks.com/api/asset-uploads",
+    "https://docs.mightynetworks.com/api/webhooks",
+    "https://api.mn.co/admin/v1/spec.json",
+    "https://api.mn.co/graphql/schema.graphql"
+  ]
+}

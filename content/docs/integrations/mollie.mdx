@@ -1,0 +1,120 @@
+---
+title: "Mollie"
+description: "Connect Mollie to look up payments and customers, create payment links, issue refunds, run subscriptions, and check balances and settlements."
+slug: "mollie"
+authKind: "oauth"
+category: "Finance & Billing"
+providerDocsUrl: "https://docs.mollie.com/reference/authentication"
+tagline: "Connect Mollie to look up payments and customers, create payment links, issue refunds, run subscriptions, and check balances and settlements."
+---
+Nothing is typed into Awwtomation. You click Connect Mollie, sign in to Mollie and approve Awwtomation, then choose a website profile if your organization has several. There is no developer app, callback URL or key to deal with. If you prefer not to sign in, an API key or advanced access token from Developers, API keys in Mollie can be used under More options instead.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.mollie.com/v2"}]} />
+
+## What you need
+
+- A Mollie account. Taking real payments needs Mollie's onboarding to be finished, and test data works before that
+- Your role in Mollie decides what a sign-in can do: you can only approve permissions your role already has
+- Pop-up blockers must allow the Mollie sign-in window to open
+- Only if the AI should create, refund or change anything: an owner or admin in Awwtomation to allow write actions
+
+## Get your Mollie credentials
+
+<Steps>
+
+<Step>
+
+### Start the connection from Awwtomation
+
+Open the **Mollie** connector in Awwtomation and click **Connect Mollie**. There are no fields to fill in: no API key, no developer app and nothing to register.
+
+</Step>
+
+<Step>
+
+### Sign in to Mollie and approve
+
+The sign-in window opens on **my.mollie.com**. Sign in if you are not already, read the permissions Awwtomation is asking for, and approve. You can only ever approve what your own role in Mollie allows. Your password stays with Mollie.
+
+<StepScreen console={{"name":"Mollie","theme":"light","brand":"#111111","sidebarDark":false,"nav":[{"icon":"LayoutDashboard","label":"Home"},{"icon":"CreditCard","label":"Payments"},{"icon":"Users","label":"Customers"},{"icon":"Landmark","label":"Balances"},{"icon":"Code","label":"Developers"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"url":"my.mollie.com/oauth2/authorize","sidebarActive":null,"breadcrumb":null,"bodyTitle":"Connect Awwtomation to Mollie","bodySubtitle":"Awwtomation is asking to use your Mollie organization.","elements":[{"kind":"panel","title":"Awwtomation would like to","fields":[{"label":"View","mono":false,"placeholder":null,"value":"Payments, customers, balances and settlements"},{"label":"Manage","mono":false,"placeholder":null,"value":"Payments, refunds, subscriptions and webhooks"}],"buttons":[{"label":"Approve","mark":true,"primary":true}],"checks":[]},{"kind":"note","text":"Awwtomation never sees your Mollie password. Asking for a permission here does not let the AI use it: new connections start read-only in Awwtomation."}]}} />
+
+</Step>
+
+<Step>
+
+### Choose a website profile
+
+Back in Awwtomation, pick the **website profile** this connection should work on, and the workspace to put it in. Payments and customers belong to a profile, so each connection stays on the one you choose. If your organization has one profile, it is the only choice.
+
+<StepScreen console={{"name":"Mollie","theme":"light","brand":"#111111","sidebarDark":false,"nav":[{"icon":"LayoutDashboard","label":"Home"},{"icon":"CreditCard","label":"Payments"},{"icon":"Users","label":"Customers"},{"icon":"Landmark","label":"Balances"},{"icon":"Code","label":"Developers"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"url":"app.awwtomation.com/connect/accounts","sidebarActive":null,"breadcrumb":"Connectors / Mollie","bodyTitle":"Choose your website profiles","bodySubtitle":"Each one connects to a workspace.","elements":[{"kind":"table","head":["Website profile","Website","Workspace"],"rows":[[{"t":"Acme Shop","sub":"pfl_QkEhN94Ba"},"acme.example",{"pill":"Main","tone":"brand"}]]}]}} />
+
+</Step>
+
+<Step>
+
+### Prefer a key? Copy one from Mollie
+
+Only if you would rather not sign in, or want a connection that can only touch test data. In Mollie open **Developers**, then **API keys**, and create or copy a key. A **live_** key reaches live data and a **test_** key only test data; either reaches one website profile's payments, customers and subscriptions, but not balances, settlements, invoices or webhooks. For those, create an **advanced access token** on the same page (only Admins can) and tick its permissions. Mollie shows a secret once, so copy it right away, then paste it in Awwtomation under **More options** and click **Connect Mollie**.
+
+[Go to this page in Mollie](https://my.mollie.com/dashboard/developers/api-access-tokens)
+
+<StepScreen console={{"name":"Mollie","theme":"light","brand":"#111111","sidebarDark":false,"nav":[{"icon":"LayoutDashboard","label":"Home"},{"icon":"CreditCard","label":"Payments"},{"icon":"Users","label":"Customers"},{"icon":"Landmark","label":"Balances"},{"icon":"Code","label":"Developers"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"url":"my.mollie.com/dashboard/developers/api-access-tokens","sidebarActive":"Developers","breadcrumb":"Developers / API keys","bodyTitle":"API keys","bodySubtitle":"Keys are shown once, when they are created.","elements":[{"kind":"panel","title":"Website profile: Acme Shop","fields":[{"label":"Live API key","mono":true,"placeholder":null,"value":"live_dHar...XLSlXsM"},{"label":"Test API key","mono":true,"placeholder":null,"value":"test_dHar...XLSlXsM"}],"buttons":[{"label":"Create API key","mark":true,"primary":true}],"checks":[]},{"kind":"note","text":"To reach balances, settlements and invoices, create an advanced access token instead. It starts with access_."}]}} />
+
+</Step>
+
+<Step>
+
+### Check the connection in Awwtomation
+
+The Mollie card in Awwtomation reads **Connected**, with the profile name. The everyday tools load at once, and the whole API is one search away. Refunds, charges and every other change wait until an owner or admin allows write actions in Awwtomation.
+
+<StepScreen console={{"name":"Mollie","theme":"light","brand":"#111111","sidebarDark":false,"nav":[{"icon":"LayoutDashboard","label":"Home"},{"icon":"CreditCard","label":"Payments"},{"icon":"Users","label":"Customers"},{"icon":"Landmark","label":"Balances"},{"icon":"Code","label":"Developers"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"url":"app.awwtomation.com/connectors/mollie","sidebarActive":null,"breadcrumb":"Connectors / Mollie","bodyTitle":"Mollie","bodySubtitle":null,"elements":[{"kind":"kv","title":"Connection","rows":[["Status","Connected"],["Website profile","Acme Shop"],["Access","Read only until write actions are allowed"]]},{"kind":"table","head":["Area","Example tool","Access"],"rows":[[{"t":"Payments","sub":"With refunds and chargebacks"},"mollie_payment_overview",{"pill":"Read","tone":"neutral"}],[{"t":"Money","sub":"Balance and what is coming"},"mollie_balance_summary",{"pill":"Read","tone":"neutral"}],[{"t":"Refunds","sub":"Moves real money"},"mollie_refund_payment",{"pill":"Write","tone":"warn"}]]}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Mollie to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Mollie** to open **Connect Mollie**.
+
+**Details.** Fill in the form:
+
+<ConnectFields slug="mollie" />
+
+**Accounts.** The form has no workspace step: you choose the website profiles to connect, and the workspace each one goes in, after you sign in.
+
+**Connect.** Click **Connect Mollie**, sign in to Mollie and approve the request. Mollie signs in with OAuth, so an Owner or Admin has to connect it.
+
+### Choose the website profiles to connect
+
+After you sign in, Awwtomation lists the website profiles this login can reach under **Select website profiles to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each website profile becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Mollie while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Mollie shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="mollie" />
+
+## Check the connection
+
+The Mollie card in Awwtomation shows Connected with the website profile name. Asking the AI for the connection profile (`mollie_connection_profile`) says whether it is on live or test data, and asking who this connection is (`mollie_account_overview`) returns your organization and payment methods rather than an authorization error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The sign-in window never opens","cause":"A pop-up blocker is stopping the Mollie sign-in window.","fix":"Allow pop-ups for Awwtomation in your browser and click Connect Mollie again."},{"problem":"\"Mollie did not accept that key\"","cause":"The key was copied in part, or was removed in Mollie.","fix":"Under Developers, API keys in Mollie, create a new key, since a secret is shown only once, and paste that."},{"problem":"\"An API key cannot use this tool\"","cause":"A live_ or test_ key reaches one website profile's payment data only, and this tool needs organization access, such as balances, settlements or webhooks.","fix":"Reconnect Mollie by signing in, or paste an advanced access token with the permission the message names."},{"problem":"\"This connection is missing permission\"","cause":"The sign-in was not approved for it, your role in Mollie does not allow it, or an access token was made without it.","fix":"Reconnect and approve it, ask an Admin to change your role, or create a token with that permission. mollie_list_permissions shows what the connection has."},{"problem":"A payment the AI should find comes back as not found","cause":"It is on the other side: test and live data never mix, and a key reaches only its own website profile.","fix":"On a sign-in, ask for test data. With a key, connect the key for that mode and profile."},{"problem":"\"Your Mollie sign-in has ended\"","cause":"Awwtomation's access was removed in Mollie, or the sign-in can no longer be renewed.","fix":"Reconnect Mollie in Awwtomation. It takes one click and a sign-in."}]} />
+
+## Related links
+
+- [Mollie API documentation](https://docs.mollie.com/reference/authentication)
+- [Mollie credentials screen](https://my.mollie.com/dashboard/developers/api-access-tokens)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

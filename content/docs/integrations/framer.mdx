@@ -1,0 +1,87 @@
+---
+title: "Framer"
+description: "Connect Framer to update your CMS, edit pages and code, manage redirects, read site analytics, and publish your site. MCP setup for Claude and ChatGPT."
+slug: "framer"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://www.framer.com/developers/server-api-quick-start"
+tagline: "Connect Framer to update your CMS, edit pages and code, manage redirects, read site analytics, and publish your site."
+---
+You paste your project's URL and an API key from its settings. A key belongs to one project and acts as the person who made it, so one connection reaches one site.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"wss://api.framer.com/channel/headless-plugin. Framer's Server API is a WebSocket connection, not a set of web addresses. Awwtomation opens one for each call and closes it afterwards."},{"label":"Rate limits","value":"Framer does not publish a rate limit. It can refuse a key that has too many sessions open, and Awwtomation tries again before reporting that. Calls on one connection run one at a time."}]} />
+
+## What you need
+
+- A Framer project you can open and edit. A key acts as you, so it can only do what you can do in that project.
+
+## Get your Framer credentials
+
+<Steps>
+
+<Step>
+
+### Copy your project's URL
+
+Open the project in Framer and copy the address from your browser. It contains `/projects/` and looks like `https://framer.com/projects/My-Site--abc123`. The address of your published site is a different one and will not work here.
+
+[Go to this page in Framer](https://framer.com/projects)
+
+</Step>
+
+<Step>
+
+### Create an API key
+
+In the project, open **Site Settings**, or press Cmd+K and search for settings. Under **General**, find **API Keys**, create a key and copy it. A key just for Awwtomation is the safest choice, because you can delete it on its own.
+
+[Go to this page in Framer](https://framer.com/projects)
+
+<StepScreen console={{"name":"Framer","theme":"dark","brand":"#0099FF","sidebarDark":true,"nav":[{"label":"General","icon":"Settings","section":"Site Settings"}],"topbar":{"search":false,"account":"My Site","actions":[]}}} screen={{"url":"framer.com/projects/My-Site","sidebarActive":"General","breadcrumb":"Site Settings / General","bodyTitle":"API Keys","elements":[{"kind":"banner","tone":"info","text":"A key works for this project only and acts as the person who created it."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both into Awwtomation
+
+Open **Framer** in Awwtomation, paste the **Project URL** and the **API key**, and connect. Awwtomation opens the project to check them and names the connection after it. New connections start read-only, and an owner or admin can allow writes.
+
+</Step>
+
+</Steps>
+
+## Add Framer to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Framer** to open **Connect Framer**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="framer" />
+
+**Check and connect.** As you paste, the form checks the credential with Framer and shows the account it reached, and whether the key can make changes or is read-only. **Connect Framer** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Framer while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Framer as Verified, named after your project. Ask for an overview: framer_get_site_overview answers with what is live, the pages changed since the last publish, and your CMS collections.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Framer did not accept this API key for this project\"","cause":"The key was copied incompletely or deleted, or it was made in a different project. A key only works for the project it was made in.","fix":"Create a new key under Site Settings, General, API Keys in this project, and paste it with this project's URL."},{"problem":"\"That does not look like a Framer project URL\"","cause":"The address of the published site was pasted, or the project address was cut short.","fix":"Open the project in Framer and copy the whole address from your browser. It contains /projects/."},{"problem":"\"Framer refused the connection\"","cause":"Framer turned the connection away without saying why. The URL or key may be wrong, or Framer may be busy.","fix":"Check both values and try again in a minute. If it keeps happening, create a new key."},{"problem":"A tool says Framer has too many sessions open","cause":"Framer limits how many sessions a key can have open, including scripts of your own that use the same key.","fix":"Nothing was changed. Try again in a minute, and give other scripts their own key."},{"problem":"A change does not show on the live site","cause":"Edits save to the project, and visitors see them only after a publish and a deploy.","fix":"Ask the AI to publish and deploy, or publish from Framer yourself."}]} />
+
+## Related links
+
+- [Framer API documentation](https://www.framer.com/developers/server-api-quick-start)
+- [Framer credentials screen](https://framer.com/projects)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

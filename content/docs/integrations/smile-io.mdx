@@ -1,0 +1,107 @@
+---
+title: "Smile.io"
+description: "Connect Smile.io to look up loyalty customers, add or remove points, redeem rewards, record activities, and review referral and VIP settings."
+slug: "smile-io"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://help.smile.io/en/articles/11328240-manage-api-keys"
+tagline: "Connect Smile.io to look up loyalty customers, add or remove points, redeem rewards, record activities, and review referral and VIP settings."
+---
+You paste one value into Awwtomation: an API key made under Settings, Developer tools in Smile Admin. It needs a Smile Plus or Enterprise plan.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.smile.io/v1"},{"label":"Rate limits","value":"10 requests a second per API key. Over that Smile answers 429, and the limit clears after one second."}]} />
+
+## What you need
+
+- A Smile.io account on the Plus or Enterprise plan, the plans that include API access
+- Access to Smile Admin at app.smile.io
+- No app, redirect URL or review is needed: the key is the whole setup
+
+## Get your Smile.io credentials
+
+<Steps>
+
+<Step>
+
+### Open Developer tools in Smile Admin
+
+Sign in at app.smile.io, then open **Settings** and **Developer tools**. Find the card titled **Manage API keys**. Ignore the **Publishable key** card on the same page: that key starts with `pub_` and only works in a storefront.
+
+[Go to this page in Smile.io](https://app.smile.io/settings/developer-tools)
+
+<StepScreen console={{"name":"Smile Admin","theme":"light","brand":"#FFC419","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Points","icon":"Star"},{"label":"Referrals","icon":"UserPlus"},{"label":"VIP","icon":"Award"},{"label":"On-site content","icon":"Palette"},{"label":"Customers","icon":"Users"},{"label":"Analytics","icon":"ChartBar"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Store","actions":["Help"]}}} screen={{"url":"app.smile.io/settings/developer-tools","sidebarActive":"Settings","breadcrumb":"Settings / Developer tools","bodyTitle":"Developer tools","elements":[{"kind":"panel","title":"Manage API keys","fields":[],"buttons":[{"label":"Generate new API key","primary":true,"mark":true}]},{"kind":"note","text":"API keys are available on the Plus and Enterprise plans."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the key and tick its scopes
+
+Click **Generate new API key**. Call it **Awwtomation** and tick the scopes. Tick every scope so all the tools work: `customer:read`, `earning_rule:read`, `points_product:read`, `points_settings:read`, `points_transaction:read`, `referral_settings:read`, `reward_fulfillment:read`, `vip_tier:read`, `points_transaction:write`, `points_purchase:write` and `activity:write`. For a key that can only look, tick just the ones ending in `:read`. A key's name and scopes cannot be changed later. Click **Generate**.
+
+[Go to this page in Smile.io](https://app.smile.io/settings/developer-tools)
+
+<StepScreen console={{"name":"Smile Admin","theme":"light","brand":"#FFC419","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Points","icon":"Star"},{"label":"Referrals","icon":"UserPlus"},{"label":"VIP","icon":"Award"},{"label":"On-site content","icon":"Palette"},{"label":"Customers","icon":"Users"},{"label":"Analytics","icon":"ChartBar"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Store","actions":["Help"]}}} screen={{"url":"app.smile.io/settings/developer-tools","sidebarActive":"Settings","breadcrumb":"Settings / Developer tools","bodyTitle":"Developer tools","elements":[{"kind":"modal","title":"Generate new API key","fields":[{"label":"Name","value":"Awwtomation","placeholder":null,"mono":false},{"label":"Access scopes","value":"customer:read, points_transaction:read, points_transaction:write, ...","placeholder":null,"mono":true}],"buttons":[{"label":"Generate","primary":true,"mark":true},{"label":"Cancel","primary":false,"mark":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key
+
+Smile shows the new key, which starts with `api_`. Copy it now: you cannot see it again. If you lose it, make a new one and delete the old one.
+
+[Go to this page in Smile.io](https://app.smile.io/settings/developer-tools)
+
+<StepScreen console={{"name":"Smile Admin","theme":"light","brand":"#FFC419","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Points","icon":"Star"},{"label":"Referrals","icon":"UserPlus"},{"label":"VIP","icon":"Award"},{"label":"On-site content","icon":"Palette"},{"label":"Customers","icon":"Users"},{"label":"Analytics","icon":"ChartBar"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Store","actions":["Help"]}}} screen={{"url":"app.smile.io/settings/developer-tools","sidebarActive":"Settings","breadcrumb":"Settings / Developer tools","bodyTitle":"Developer tools","elements":[{"kind":"modal","title":"API key","fields":[{"label":"API key","value":"api_cnzGMghxTmPzK1sp","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]},{"kind":"banner","tone":"warn","text":"This is the only time the full key is shown. Save it now."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it right away and tells you if it cannot read part of your program, so you can make a new key with those scopes.
+
+</Step>
+
+</Steps>
+
+## Add Smile.io to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Smile.io through its own Smile.io app. When the form says **One click, no setup**, click **Connect Smile.io**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Smile.io** to open **Connect Smile.io**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="smile-io" />
+
+**Check and connect.** As you paste, the form checks the credential with Smile.io and shows the account it reached, and whether the key can make changes or is read-only. **Connect Smile.io** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Smile.io; the switch then shows **Grant write access at Smile.io**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Smile.io while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Smile.io connection Verified, and lists anything the key cannot read. Ask the AI for a customer's points balance or to summarize your loyalty program, and it answers from your account.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Smile.io did not accept this API key.\"","cause":"The key was copied only in part or was deleted, or it is an old private key, which Smile stopped accepting in January 2026.","fix":"Generate a new API key under **Settings**, **Developer tools**, copy the whole value and connect again."},{"problem":"\"That is your publishable key\"","cause":"You copied the `pub_` key from the Publishable key card, which only works in a storefront.","fix":"Use **Generate new API key** in the **Manage API keys** card instead. Its value starts with `api_`."},{"problem":"There is no way to generate an API key","cause":"API access is part of the Plus and Enterprise plans only.","fix":"Upgrade the plan in Smile Admin. Lower plans cannot make API keys."},{"problem":"A tool fails with a 403 that names a scope","cause":"The key was made without that scope, and a key's scopes cannot be edited.","fix":"Generate a new key with that scope ticked and connect again, then delete the old key."},{"problem":"Points settings or referral settings answer that nothing is set up","cause":"Smile answers 404 when that program is not active on the account.","fix":"Nothing is wrong. Turn the program on in Smile Admin if you want it."},{"problem":"An activity was recorded but the customer got no points","cause":"Smile works out rewards after recording an activity, and it only rewards one that matches a way to earn.","fix":"Wait a moment, then check that a way to earn exists for that custom activity type in Smile Admin."},{"problem":"\"Smile.io only allows this on a connection made by signing in\"","cause":"Smile refuses to create customer identities with an API key.","fix":"A customer appears in Smile on their own when they sign up in your store, so most stores never need this."}]} />
+
+## Related links
+
+- [Smile.io API documentation](https://help.smile.io/en/articles/11328240-manage-api-keys)
+- [Smile.io credentials screen](https://app.smile.io/settings/developer-tools)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,449 @@
+{
+  "slug": "dropbox",
+  "credentialSummary": "You create a scoped app in the Dropbox App Console, tick the permissions Awwtomation uses and add Awwtomation's redirect URI, then enter the app's App key and App secret in Awwtomation and sign in to Dropbox to approve access.",
+  "difficulty": "moderate",
+  "timeEstimate": "4 min",
+  "prerequisites": [
+    "A Dropbox account on any plan, Basic (free) included. Sign in to the App Console with the account you want to connect: a new app works for your own account straight away, with no review by Dropbox.",
+    "Awwtomation's redirect URI from the connect form: https://app.awwtomation.com/api/providers/dropbox/callback",
+    "Only for the team admin tools (members, groups, team folders, devices, legal holds and the activity log): a Dropbox team plan and a team admin account."
+  ],
+  "console": {
+    "name": "Dropbox App Console",
+    "entryUrl": "https://www.dropbox.com/developers/apps",
+    "theme": "light",
+    "brand": "#0061FE",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Ada Lovelace",
+      "actions": [
+        "Documentation",
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "My apps",
+        "icon": "LayoutGrid",
+        "section": "App Console"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings",
+        "section": "Awwtomation"
+      },
+      {
+        "label": "Permissions",
+        "icon": "ShieldCheck",
+        "section": "Awwtomation"
+      },
+      {
+        "label": "Branding",
+        "icon": "Palette",
+        "section": "Awwtomation"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the App Console",
+      "body": "Go to **dropbox.com/developers/apps** and sign in with the Dropbox account you want to connect. Click **Create app**.",
+      "url": "https://www.dropbox.com/developers/apps",
+      "screen": {
+        "url": "dropbox.com/developers/apps",
+        "sidebarActive": "My apps",
+        "breadcrumb": "App Console / My apps",
+        "bodyTitle": "My apps",
+        "bodySubtitle": "Apps you have created on the DBX Platform.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create app",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "empty",
+            "text": "You have not created any apps yet",
+            "hint": "Create one to get an App key and App secret."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a scoped app with Full Dropbox access",
+      "body": "Under **Choose an API** pick **Scoped access**. Under **Choose the type of access you need** pick **Full Dropbox** so the AI can reach every folder (App folder would limit it to one folder of its own). Name the app, such as `Awwtomation for Acme` (Dropbox does not allow the word Dropbox in app names), and click **Create app**.",
+      "url": "https://www.dropbox.com/developers/apps/create",
+      "screen": {
+        "url": "dropbox.com/developers/apps/create",
+        "sidebarActive": "My apps",
+        "breadcrumb": "App Console / Create app",
+        "bodyTitle": "Create a new app on the DBX Platform",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "1. Choose an API",
+            "checks": [
+              {
+                "label": "Scoped access",
+                "checked": true,
+                "hint": "Select the level of access your app needs to Dropbox data"
+              }
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "2. Choose the type of access you need",
+            "checks": [
+              {
+                "label": "App folder",
+                "checked": false,
+                "hint": "Access to a single folder created specifically for your app"
+              },
+              {
+                "label": "Full Dropbox",
+                "checked": true,
+                "hint": "Access to all files and folders in a user's Dropbox"
+              }
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "3. Name your app",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation for Acme"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create app",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Tick the permissions and submit",
+      "body": "Open the **Permissions** tab. Under **Individual Scopes** tick **account_info.write**, **files.metadata.write**, **files.content.write**, **files.content.read**, **sharing.write**, **file_requests.write** and **contacts.write** (ticking a write box ticks its read box too), then click **Submit** at the bottom. Leave **files.permanent_delete** unticked unless you want the AI to delete files for good. A team admin who wants the team tools also ticks the **Team Scopes** before submitting.",
+      "url": "https://www.dropbox.com/developers/apps",
+      "screen": {
+        "url": "dropbox.com/developers/apps/info/a1b2c3d4e5f6g7h#permissions",
+        "sidebarActive": "Permissions",
+        "breadcrumb": "My apps / Awwtomation for Acme / Permissions",
+        "bodyTitle": "Permissions",
+        "bodySubtitle": "Individual Scopes",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Account Info",
+            "checks": [
+              {
+                "label": "account_info.write",
+                "checked": true,
+                "hint": "View and edit basic information about your Dropbox account"
+              },
+              {
+                "label": "account_info.read",
+                "checked": true,
+                "hint": "Required for every app"
+              }
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Files and folders",
+            "checks": [
+              {
+                "label": "files.metadata.write",
+                "checked": true
+              },
+              {
+                "label": "files.metadata.read",
+                "checked": true
+              },
+              {
+                "label": "files.content.write",
+                "checked": true
+              },
+              {
+                "label": "files.content.read",
+                "checked": true
+              },
+              {
+                "label": "files.permanent_delete",
+                "checked": false,
+                "hint": "Optional, Dropbox team accounts only"
+              }
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Collaboration",
+            "checks": [
+              {
+                "label": "sharing.write",
+                "checked": true
+              },
+              {
+                "label": "sharing.read",
+                "checked": true
+              },
+              {
+                "label": "file_requests.write",
+                "checked": true
+              },
+              {
+                "label": "file_requests.read",
+                "checked": true
+              },
+              {
+                "label": "contacts.write",
+                "checked": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Submit",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Changes take effect only after Submit, and a connection keeps the permissions it was granted, so reconnect after adding one."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Add Awwtomation's redirect URI",
+      "body": "Open the **Settings** tab. Under **OAuth 2**, enter `https://app.awwtomation.com/api/providers/dropbox/callback` in **Redirect URIs** exactly as Awwtomation shows it and click **Add**.",
+      "url": "https://www.dropbox.com/developers/apps",
+      "screen": {
+        "url": "dropbox.com/developers/apps/info/a1b2c3d4e5f6g7h",
+        "sidebarActive": "Settings",
+        "breadcrumb": "My apps / Awwtomation for Acme / Settings",
+        "bodyTitle": "Settings",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Status",
+            "rows": [
+              [
+                "Status",
+                "Development"
+              ],
+              [
+                "Development users",
+                "Only you"
+              ],
+              [
+                "Permission type",
+                "Full Dropbox"
+              ]
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "OAuth 2",
+            "fields": [
+              {
+                "label": "Redirect URIs",
+                "value": "https://app.awwtomation.com/api/providers/dropbox/callback",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Add",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Generated access token is not needed: those tokens expire after a few hours. Awwtomation signs in for you and keeps the connection working."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the App key and App secret",
+      "body": "Still on **Settings**, copy the **App key**, then click **Show** next to **App secret** and copy it too.",
+      "url": "https://www.dropbox.com/developers/apps",
+      "screen": {
+        "url": "dropbox.com/developers/apps/info/a1b2c3d4e5f6g7h",
+        "sidebarActive": "Settings",
+        "breadcrumb": "My apps / Awwtomation for Acme / Settings",
+        "bodyTitle": "Settings",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "App key and secret",
+            "rows": [
+              [
+                "App key",
+                "a1b2c3d4e5f6g7h"
+              ],
+              [
+                "App secret",
+                "Show"
+              ]
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "App secret",
+            "fields": [
+              {
+                "label": "App secret",
+                "value": "k9x2****w7qp",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Show",
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Enter both in Awwtomation and sign in",
+      "body": "Enter the App key in **App key** and the secret in **App secret**, then click **Sign in with Dropbox**. Sign in with the same Dropbox account and click **Allow** on Dropbox's access page. A team admin who ticked the Team Scopes signs in as the admin and approves access for the team.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "account_info.read",
+      "why": "Reads your name, email, plan and storage use. Dropbox requires it for every app."
+    },
+    {
+      "scope": "account_info.write",
+      "why": "Sets or removes your account's profile photo."
+    },
+    {
+      "scope": "files.metadata.read",
+      "why": "Lists folders, searches, and reads each file's name, size, dates and versions. Without it no file tool works, so Awwtomation refuses to connect an app that lacks it."
+    },
+    {
+      "scope": "files.metadata.write",
+      "why": "Tags files and edits their custom properties."
+    },
+    {
+      "scope": "files.content.read",
+      "why": "Reads file contents: downloads, thumbnails, previews, exports, temporary links and document text extraction."
+    },
+    {
+      "scope": "files.content.write",
+      "why": "Uploads files, creates folders, copies, moves, deletes and restores, and saves files from a web address."
+    },
+    {
+      "scope": "sharing.read",
+      "why": "Lists shared links, shared folders and files shared with you, and their members."
+    },
+    {
+      "scope": "sharing.write",
+      "why": "Creates and removes shared links, shares folders and files, and adds or removes people."
+    },
+    {
+      "scope": "file_requests.read",
+      "why": "Lists your file requests and how many files each has received."
+    },
+    {
+      "scope": "file_requests.write",
+      "why": "Creates, changes, closes and deletes file requests."
+    },
+    {
+      "scope": "contacts.write",
+      "why": "Clears the contacts you added by hand to Dropbox's sharing suggestions."
+    },
+    {
+      "scope": "files.permanent_delete",
+      "why": "Optional. Deletes files for good instead of to Dropbox's deleted files. Dropbox offers it only to team accounts."
+    },
+    {
+      "scope": "Team Scopes (team_info, members, groups, team_data, sessions, events)",
+      "why": "Optional, for team admins. Manage the team's members, groups, team folders, devices and linked apps, legal holds and the activity log. With team scopes the sign-in links the whole team, and file tools act as the admin who connected."
+    }
+  ],
+  "verify": "Awwtomation shows Dropbox as Connected under your name and email, and dropbox_list_folder with the path \"\" lists the top of your Dropbox.",
+  "troubleshooting": [
+    {
+      "problem": "Dropbox shows an error about the redirect URI instead of asking for access",
+      "cause": "Awwtomation's callback is not in the app's Redirect URIs, or differs by a character.",
+      "fix": "On the app's **Settings** tab, under **OAuth 2**, add `https://app.awwtomation.com/api/providers/dropbox/callback` to **Redirect URIs** and click **Add**. Then connect again."
+    },
+    {
+      "problem": "\"Dropbox did not accept the App key and App secret\"",
+      "cause": "The App key or App secret was mistyped, or they come from different apps.",
+      "fix": "On the app's **Settings** tab copy the **App key**, click **Show** next to **App secret**, copy it, and enter both in Awwtomation again."
+    },
+    {
+      "problem": "\"Your Dropbox app has no file permissions yet\"",
+      "cause": "The app's Permissions tab was not submitted, so the sign-in granted only basic account information.",
+      "fix": "On the **Permissions** tab tick the scopes from the steps, click **Submit**, then connect again."
+    },
+    {
+      "problem": "A tool answers missing_scope",
+      "cause": "The app does not have the permission that tool needs, or it was added after you connected.",
+      "fix": "Tick the permission the message names on the **Permissions** tab, click **Submit**, then reconnect Dropbox in Awwtomation so the new sign-in includes it."
+    },
+    {
+      "problem": "A team tool says it needs a team admin connection",
+      "cause": "The connection is linked to one account, and team tools act on the whole team.",
+      "fix": "As a Dropbox team admin, tick the **Team Scopes** on the app's **Permissions** tab, click **Submit**, and reconnect Dropbox."
+    },
+    {
+      "problem": "Someone else cannot sign in through your app",
+      "cause": "A new app links only the account that created it.",
+      "fix": "On the **Settings** tab click **Enable additional users**, or have each person create an app of their own."
+    },
+    {
+      "problem": "Team folders are missing from listings",
+      "cause": "In a team with a team space, team folders live above your own folder.",
+      "fix": "Ask the AI to look in the team space: the tools take path_root \"team_space\" and then list from the top of the team's space."
+    },
+    {
+      "problem": "429 too_many_requests or too_many_write_operations",
+      "cause": "Dropbox limits each account, and many changes to the same folder at once also collide.",
+      "fix": "Wait for the time Dropbox gives and try again, and use the batch tools for many files."
+    },
+    {
+      "problem": "\"Dropbox no longer accepts this connection's sign-in\"",
+      "cause": "Access was removed in Dropbox (Settings, Connected apps), the app's secret changed, or the app was deleted.",
+      "fix": "Reconnect Dropbox to sign in again."
+    }
+  ],
+  "apiBaseUrl": "https://api.dropboxapi.com/2",
+  "rateLimits": "Per linked account (or per team for team admin tools). Dropbox publishes no numbers: when a limit is reached it answers 429 with a Retry-After header giving the seconds to wait. Many simultaneous changes to the same folder can also get 429 too_many_write_operations.",
+  "sources": [
+    "https://docs.dropboxapi.com/dropbox-api/docs/get-started/quick-start",
+    "https://docs.dropboxapi.com/dropbox-api/docs/get-started/tutorial/app-console",
+    "https://docs.dropboxapi.com/dropbox-api/docs/get-started/authorization",
+    "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+    "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+    "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/branding-guide",
+    "https://docs.dropboxapi.com/dropbox-api/docs/performance",
+    "https://docs.dropboxapi.com/dropbox-api/docs/error-handling",
+    "https://docs.dropboxapi.com/dropbox-api/docs/technical-reference/path-root-header-modes",
+    "https://github.com/dropbox/dropbox-api-spec"
+  ]
+}

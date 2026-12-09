@@ -1,0 +1,306 @@
+{
+  "slug": "crisp",
+  "credentialSummary": "You paste three values into Awwtomation: your Crisp Website ID, which is a UUID, plus both halves of a website API token, the token identifier and the secret token key.",
+  "difficulty": "easy",
+  "timeEstimate": "4 min",
+  "prerequisites": [
+    "A Crisp workspace on any plan. Website tokens need no Marketplace account and no approval",
+    "Owner-level access to the workspace. Workspace Settings → Advanced configuration is hidden from ordinary operators",
+    "Somewhere safe to paste the token pair immediately, because Crisp shows the key exactly once"
+  ],
+  "console": {
+    "name": "Crisp",
+    "entryUrl": "https://app.crisp.chat/settings/",
+    "theme": "light",
+    "brand": "#1972F5",
+    "sidebarDark": true,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search conversations, contacts",
+      "account": "Acme Supply",
+      "actions": [
+        "Availability",
+        "Notifications",
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Inbox",
+        "icon": "Inbox",
+        "badge": "7"
+      },
+      {
+        "label": "Contacts",
+        "icon": "Users"
+      },
+      {
+        "label": "Campaigns",
+        "icon": "Megaphone"
+      },
+      {
+        "label": "Helpdesk",
+        "icon": "BookOpen"
+      },
+      {
+        "label": "Analytics",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "Plugins",
+        "icon": "Puzzle"
+      },
+      {
+        "label": "Status Page",
+        "icon": "Activity"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Workspace Settings",
+      "body": "Click **Settings** at the bottom of the left sidebar, then switch to the **Workspace Settings** tab.",
+      "url": "https://app.crisp.chat/settings/",
+      "screen": null
+    },
+    {
+      "title": "Copy your Website ID",
+      "body": "Open **Setup & Integrations** and click **Copy** next to **Website ID**. Copy the UUID, not the workspace display name above it.",
+      "url": "https://app.crisp.chat/settings/",
+      "screen": {
+        "url": "app.crisp.chat/settings/website/e93e****-65bb/setup/",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Workspace Settings / Setup & Integrations",
+        "bodyTitle": "Setup & Integrations",
+        "bodySubtitle": "Install the chatbox and connect Crisp to your stack.",
+        "tabs": {
+          "items": [
+            "Personal Settings",
+            "Workspace Settings"
+          ],
+          "active": "Workspace Settings"
+        },
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Workspace",
+            "rows": [
+              [
+                "Workspace name",
+                "Acme Supply"
+              ],
+              [
+                "Website ID",
+                "e93e****-****-****-****-********65bb"
+              ],
+              [
+                "Plan",
+                "Pro"
+              ]
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Website ID",
+            "fields": [
+              {
+                "label": "Website ID",
+                "value": "e93e****-****-****-****-********65bb",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The same UUID appears as the /website/<id>/ segment of any dashboard URL."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Generate a website API token",
+      "body": "Open **Advanced configuration** in the same **Workspace Settings** tab and scroll to the **API Token** section. Click **Generate Token**.",
+      "url": null,
+      "screen": {
+        "url": "app.crisp.chat/settings/website/e93e****-65bb/advanced/",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Workspace Settings / Advanced configuration",
+        "bodyTitle": "Advanced configuration",
+        "bodySubtitle": "Developer access, webhooks and data controls.",
+        "tabs": {
+          "items": [
+            "Personal Settings",
+            "Workspace Settings"
+          ],
+          "active": "Workspace Settings"
+        },
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Only workspace owners can generate or revoke API tokens."
+          },
+          {
+            "kind": "panel",
+            "title": "API Token",
+            "fields": [
+              {
+                "label": "Status",
+                "value": "No token generated yet",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Tier",
+                "value": "website",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Generate Token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "MCP Server Token",
+            "fields": [
+              {
+                "label": "Status",
+                "value": "No token generated yet",
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Generate Token",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Generating a new token replaces the previous one for this workspace."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy both halves of the token pair",
+      "body": "Click **Copy credentials**, then paste the **identifier** and the **key** somewhere safe before you close the panel.",
+      "url": null,
+      "screen": {
+        "url": "app.crisp.chat/settings/website/e93e****-65bb/advanced/",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Workspace Settings / Advanced configuration",
+        "bodyTitle": "Advanced configuration",
+        "tabs": {
+          "items": [
+            "Personal Settings",
+            "Workspace Settings"
+          ],
+          "active": "Workspace Settings"
+        },
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Your API token",
+            "fields": [
+              {
+                "label": "Identifier",
+                "value": "8c84****-****-4b1e-****-a19f****72c1",
+                "mono": true
+              },
+              {
+                "label": "Key",
+                "value": "9f2c****************************1d7a",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Close",
+                "primary": false
+              },
+              {
+                "label": "Copy credentials",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "danger",
+            "text": "These credentials are only shown once. Copy them before closing."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste all three values into Awwtomation",
+      "body": "Fill **Website ID**, **Token Identifier** and **Token Key** in Awwtomation, then click **Connect**.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "X-Crisp-Tier: website",
+      "why": "Website tokens have no per-endpoint scopes. The token grants full read and write on exactly the workspace whose Website ID you supplied, which is why Awwtomation asks for the ID as well as the pair."
+    }
+  ],
+  "verify": "Awwtomation marks Crisp as Connected, names the workspace it locked onto, and a first tool call such as listing recent conversations returns real threads instead of a 401.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized on every call",
+      "cause": "Identifier and key were pasted into each other's field, or extra whitespace was copied with the key.",
+      "fix": "Re-paste carefully. The identifier is the shorter left-hand value. If in doubt, generate a fresh token and reconnect."
+    },
+    {
+      "problem": "403 on a workspace you can see in the dashboard",
+      "cause": "The Website ID belongs to a different workspace than the one the token was generated in. Website tokens are single-workspace.",
+      "fix": "Copy the Website ID from Setup & Integrations of the same workspace where you generated the token."
+    },
+    {
+      "problem": "Requests start failing part-way through the day",
+      "cause": "Website tokens are capped at 10,000 requests per day, and a stricter per-route limiter sits on top of that.",
+      "fix": "Back off and retry after a pause. If you need a larger quota, move to a Marketplace plugin token instead of a website token."
+    },
+    {
+      "problem": "Advanced configuration is not in the menu",
+      "cause": "You are signed in as an operator rather than an owner of the workspace.",
+      "fix": "Ask a workspace owner to generate the token, or have them raise your role."
+    },
+    {
+      "problem": "You generated an MCP Server Token but Awwtomation wants a pair",
+      "cause": "The Advanced configuration page offers both an API Token and a separate MCP Server Token. Awwtomation uses the REST API pair.",
+      "fix": "Use Generate Token in the API Token section and copy the identifier and key it returns."
+    }
+  ],
+  "apiBaseUrl": "https://api.crisp.chat/v1",
+  "rateLimits": "Website tokens are capped at 10,000 requests per day. Crisp also applies a load-balancer limit, a permissive API-global limiter and a stricter per-route limiter, so bursty polling on one route can return 429 well below the daily cap.",
+  "sources": [
+    "https://docs.crisp.chat/guides/rest-api/authentication/website-token/",
+    "https://docs.crisp.chat/guides/rest-api/authentication/",
+    "https://docs.crisp.chat/guides/rest-api/quickstart/",
+    "https://docs.crisp.chat/guides/mcp-server/quickstart/",
+    "https://help.crisp.chat/en/article/where-can-i-find-my-website-id-1ylqx1s/",
+    "https://docs.crisp.chat/guides/rest-api/rate-limits/"
+  ]
+}

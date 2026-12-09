@@ -1,0 +1,112 @@
+---
+title: "Amplitude"
+description: "Connect Amplitude to chart events, funnels, and retention, look up users and cohorts, and manage your event taxonomy. MCP setup for Claude and ChatGPT."
+slug: "amplitude"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://amplitude.com/docs/apis/authentication"
+tagline: "Connect Amplitude to chart events, funnels, and retention, look up users and cohorts, and manage your event taxonomy."
+---
+You paste two values for one Amplitude project: its API Key and a Secret Key, which Amplitude shows only when you generate it. Optional extra keys under More options add saved charts, Experiment and Enterprise organization tools.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://amplitude.com (EU projects: https://analytics.eu.amplitude.com); ingestion, Experiment and the Developer API use their own hosts"},{"label":"Rate limits","value":"Dashboard REST: up to 5 concurrent requests across all REST endpoints, a cost budget of 108,000 per hour and 1,000 per five minutes, and 360 queries an hour for User Activity and User Search; going over returns 429. Experiment Management API: 100 requests per second and 100,000 per day per project."}]} />
+
+## What you need
+
+- The Manager or Admin role in Amplitude, because only Managers and Admins can see and generate API keys and secret keys
+- The Amplitude project you want to connect. One Awwtomation connection is one project.
+- No region to look up: Awwtomation detects US or EU data residency itself
+- Optional extras only if you need them: Experiment for the Experiment keys, and an Enterprise plan for the SCIM and organization keys
+
+## Get your Amplitude credentials
+
+<Steps>
+
+<Step>
+
+### Open API Keys in Organization settings
+
+In Amplitude, click **Settings** (the gear icon) and choose **Organization settings**, then select **API Keys** in the side navigation and pick the project you want to connect. Only Managers and Admins see this page.
+
+[Go to this page in Amplitude](https://app.amplitude.com/)
+
+<StepScreen console={{"name":"Amplitude","theme":"light","brand":"#1E61F0","sidebarDark":false,"nav":[{"label":"General","icon":"Building2","section":"Organization settings"},{"label":"Members","icon":"Users","section":"Organization settings"},{"label":"Projects","icon":"FolderKanban","section":"Organization settings"},{"label":"API Keys","icon":"Key","section":"Organization settings"},{"label":"Access and SSO settings","icon":"Shield","section":"Organization settings"},{"label":"Plans & Billing","icon":"CreditCard","section":"Organization settings"},{"label":"Experiment","icon":"FlaskConical","section":"Products"},{"label":"Data","icon":"Database","section":"Products"}],"topbar":{"search":true,"searchPlaceholder":"Search Amplitude","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.amplitude.com","sidebarActive":"API Keys","breadcrumb":"Organization settings / API Keys","bodyTitle":"API Keys","bodySubtitle":"API keys and secret keys for each project in this organization.","elements":[{"kind":"panel","title":"Project","fields":[{"label":"Project","value":"Web App (Production)","placeholder":"Select a project","mono":false}],"checks":[],"buttons":[{"label":"Generate API Key","primary":false,"mark":false},{"label":"Generate Secret Key","primary":true,"mark":false}]},{"kind":"table","head":["Name","Type","Created"],"rows":[[{"t":"Default","sub":"3f9c****************************b21e"},"API Key","Jan 14, 2025"],[{"t":"Warehouse export","sub":"Secret value not shown"},"Secret Key","May 2, 2026"]]},{"kind":"note","text":"The same keys are also reachable from Projects, your project, General tab, with Manage next to API Key or Secret Key."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the project's API Key
+
+Copy the project's existing API key (32 characters), or click **Generate API Key**, name it `Awwtomation` and copy the new one. The API Key identifies the project; on its own it can't read any data.
+
+[Go to this page in Amplitude](https://app.amplitude.com/)
+
+<StepScreen console={{"name":"Amplitude","theme":"light","brand":"#1E61F0","sidebarDark":false,"nav":[{"label":"General","icon":"Building2","section":"Organization settings"},{"label":"Members","icon":"Users","section":"Organization settings"},{"label":"Projects","icon":"FolderKanban","section":"Organization settings"},{"label":"API Keys","icon":"Key","section":"Organization settings"},{"label":"Access and SSO settings","icon":"Shield","section":"Organization settings"},{"label":"Plans & Billing","icon":"CreditCard","section":"Organization settings"},{"label":"Experiment","icon":"FlaskConical","section":"Products"},{"label":"Data","icon":"Database","section":"Products"}],"topbar":{"search":true,"searchPlaceholder":"Search Amplitude","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.amplitude.com","sidebarActive":"API Keys","breadcrumb":"Organization settings / API Keys","bodyTitle":"API Keys","bodySubtitle":"API keys and secret keys for each project in this organization.","elements":[{"kind":"kv","title":"Web App (Production)","rows":[["API Key","3f9c4a7e2d1b8f60c5a9e7d3b4f2b21e"],["Project ID","123456"]]},{"kind":"toolbar","buttons":[{"label":"Copy","primary":true,"mark":true}]},{"kind":"note","text":"Use the API Key and Secret Key of the same project. A pair from two projects is rejected."}]}} />
+
+</Step>
+
+<Step>
+
+### Generate a Secret Key and copy it once
+
+Click **Generate Secret Key**, name it `Awwtomation` and copy it into a safe place straight away. Amplitude doesn't store secret keys, so this one can't be shown or retrieved again.
+
+[Go to this page in Amplitude](https://app.amplitude.com/)
+
+<StepScreen console={{"name":"Amplitude","theme":"light","brand":"#1E61F0","sidebarDark":false,"nav":[{"label":"General","icon":"Building2","section":"Organization settings"},{"label":"Members","icon":"Users","section":"Organization settings"},{"label":"Projects","icon":"FolderKanban","section":"Organization settings"},{"label":"API Keys","icon":"Key","section":"Organization settings"},{"label":"Access and SSO settings","icon":"Shield","section":"Organization settings"},{"label":"Plans & Billing","icon":"CreditCard","section":"Organization settings"},{"label":"Experiment","icon":"FlaskConical","section":"Products"},{"label":"Data","icon":"Database","section":"Products"}],"topbar":{"search":true,"searchPlaceholder":"Search Amplitude","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.amplitude.com","sidebarActive":"API Keys","breadcrumb":"Organization settings / API Keys","bodyTitle":"API Keys","bodySubtitle":"API keys and secret keys for each project in this organization.","elements":[{"kind":"modal","title":"Generate Secret Key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"Name this secret key","mono":false},{"label":"Secret Key","value":"a81d****************************07fe","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Done","primary":false,"mark":false}]},{"kind":"note","text":"A project can have several secret keys, so creating one for Awwtomation doesn't disturb keys your other tools use."}]}} />
+
+</Step>
+
+<Step>
+
+### Optional: collect extra keys for the tools you need
+
+Skip this for charts, funnels, retention, users, cohorts, export, taxonomy, annotations and ingestion, which the two project keys already cover. A **Personal Access Token** (your profile settings, Personal access tokens) adds saved charts (`list_saved_charts`, `query_saved_chart`), the project list, destinations, heatmaps and the newer taxonomy and flag endpoints, acting with your own permissions. An **Experiment Management API key** (in Experiment, **Management API** at the bottom left of the sidebar) adds flags, experiments, deployments, mutex and holdout groups, and lets `evaluate_variants` pick a deployment. An **Experiment deployment key** (Experiment, Deployments; starts `server-` or `client-`) only evaluates flags against that one deployment. A **SCIM key** (Enterprise: Organization settings, Access and SSO settings, Provisioning, Generate SCIM key) adds user and group provisioning. The **Organization API key** and **Organization secret key** (Enterprise, issued by Amplitude Support) add data access requests, audit logs and role management; the organization secret key alone adds org-wide user deletion.
+
+</Step>
+
+<Step>
+
+### Paste the keys into Awwtomation
+
+Paste into **API Key** and **Secret Key**. If you collected extras, open **More options** and fill the matching fields: **Personal Access Token (optional)**, **Experiment Management API key (optional)**, **Experiment deployment key (optional)**, **SCIM key (optional, Enterprise)**, **Organization API key (optional, Enterprise)** and **Organization secret key (optional, Enterprise)**. Leave **Organization ID (optional)** and **Project ID (optional)** blank unless a tool asks for them.
+
+</Step>
+
+</Steps>
+
+## Add Amplitude to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Amplitude** to open **Connect Amplitude**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="amplitude" />
+
+**Check and connect.** As you paste, the form checks the credential with Amplitude and shows the account it reached, and whether the key can make changes or is read-only. **Connect Amplitude** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Amplitude while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Amplitude as Verified with a label such as `project 123456 (US)`, or the organization and project names when a Personal Access Token supplied them. Ask which events were tracked last week: amplitude_list_events returns your event names instead of an Invalid API Key error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Amplitude rejected this API Key and Secret Key on both its US and EU data centers\"","cause":"One of the keys was mis-copied or revoked, or the Secret Key belongs to a different project than the API Key.","fix":"Copy the API Key again and generate a fresh Secret Key on the same project under Organization settings, API Keys, then reconnect."},{"problem":"\"The API Key and Secret Key are the same value\"","cause":"The API Key was pasted into both fields.","fix":"Generate a Secret Key for the project and paste it into Secret Key. The two are always different strings."},{"problem":"\"Amplitude rejected the Personal Access Token\" (or another optional key)","cause":"The extra key was revoked, mis-copied, or belongs to another organization or region than the project.","fix":"Create a new one where the field's help says, or leave that field blank: the connection works without it."},{"problem":"A tool says it needs an Experiment Management API key, a SCIM key or organization keys","cause":"That tool belongs to an API the two project keys can't reach.","fix":"Add the named key under More options on the connection. The error message says where to create it in Amplitude."},{"problem":"429 from chart, funnel or user tools","cause":"Amplitude allows 5 concurrent REST requests per project and a cost budget per hour and per five minutes; User Activity and User Search are capped at 360 queries an hour.","fix":"Wait a few minutes, then ask for fewer charts at once or a shorter date range."},{"problem":"get_user_profile fails on an EU project","cause":"Amplitude offers the User Profile API for US projects only.","fix":"Use search_users and get_user_activity instead, which work in both regions."},{"problem":"Event export says the file is larger than 50 MB","cause":"The requested hours hold more raw event data than Awwtomation downloads in one call.","fix":"Ask for a narrower UTC hour range, or filter by event type or user."}]} />
+
+## Related links
+
+- [Amplitude API documentation](https://amplitude.com/docs/apis/authentication)
+- [Amplitude credentials screen](https://app.amplitude.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

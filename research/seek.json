@@ -1,0 +1,277 @@
+{
+  "slug": "seek",
+  "credentialSummary": "You enter two values into Awwtomation: a Client ID and Client secret from Client credentials in SEEK's Developer Dashboard. SEEK has to approve your business first. You then pick the hirer the connection acts for.",
+  "difficulty": "advanced",
+  "timeEstimate": "5 min, after SEEK approves your business",
+  "prerequisites": [
+    "SEEK's approval for API access. Send the integration request form at au.employer.seek.com/partners/integration-request, or ask your SEEK Partner Manager",
+    "An admin login to SEEK's Developer Dashboard, which SEEK sets up for a contact you nominate",
+    "At least one hirer relationship, which SEEK's support team sets up. It decides which features work, such as job posting and application export"
+  ],
+  "console": {
+    "name": "SEEK Developer Dashboard",
+    "entryUrl": "https://developer.seek.com/manage/credentials",
+    "theme": "light",
+    "brand": "#0D3880",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "account": "Sam Lee",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Client credentials",
+        "icon": "Key"
+      },
+      {
+        "label": "Hirer relationships",
+        "icon": "Users"
+      },
+      {
+        "label": "GraphQL Explorer",
+        "icon": "Code"
+      },
+      {
+        "label": "Webhook subscriptions",
+        "icon": "Webhook"
+      },
+      {
+        "label": "Job Ads",
+        "icon": "FileText"
+      },
+      {
+        "label": "Notifications",
+        "icon": "Bell"
+      },
+      {
+        "label": "Users",
+        "icon": "CircleUser"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Ask SEEK for API access",
+      "body": "If you do not have a Developer Dashboard login yet, send SEEK's [integration request form](https://au.employer.seek.com/partners/integration-request/). Choose the **Platform type** that fits, such as **SEEK Customer** or **ATS**, and say which SEEK solutions you need. To post job ads you must also adopt an apply solution. SEEK assesses each request individually and says it will try to reply within 10 business days. If you already have a Partner Manager, ask them instead.",
+      "url": "https://au.employer.seek.com/partners/integration-request/",
+      "screen": {
+        "url": "au.employer.seek.com/partners/integration-request",
+        "breadcrumb": "SEEK Integrations / Integration Request for Partners",
+        "bodyTitle": "Integration Request for Partners",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Each partnership opportunity is assessed individually."
+          },
+          {
+            "kind": "kv",
+            "title": "Business details",
+            "rows": [
+              [
+                "Platform type",
+                "SEEK Customer"
+              ],
+              [
+                "SEEK solutions",
+                "SEEK Job Posting & SEEK Optimised Apply"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Open Client credentials",
+      "body": "When SEEK has set up your access, you get a welcome email for the Developer Dashboard. Sign in and open **Client credentials** under **Auth** in the left sidebar. If SEEK has not approved live credentials yet, you may only be able to make Playground ones, which work with mock data.",
+      "url": "https://developer.seek.com/manage/credentials",
+      "screen": {
+        "url": "developer.seek.com/manage/credentials",
+        "sidebarActive": "Client credentials",
+        "breadcrumb": "Auth / Client credentials",
+        "bodyTitle": "Client credentials",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Live credentials",
+            "note": "No credentials found.",
+            "buttons": [
+              {
+                "label": "+ New",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Playground credentials",
+            "note": "No credentials found.",
+            "buttons": [
+              {
+                "label": "+ New",
+                "primary": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a set of live credentials",
+      "body": "Click **New** under **Live credentials**, enter a name such as `Awwtomation`, and click **Create**. You can have two live sets at a time, so if you already have two, delete one that nothing uses first.",
+      "url": "https://developer.seek.com/manage/credentials",
+      "screen": {
+        "url": "developer.seek.com/manage/credentials",
+        "sidebarActive": "Client credentials",
+        "breadcrumb": "Auth / Client credentials",
+        "bodyTitle": "Client credentials",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "New live credentials",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": "A name for this set"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and Client secret",
+      "body": "Copy both values now. SEEK will not show the secret again after you close this dialog. If you lose it, make a new set.",
+      "url": "https://developer.seek.com/manage/credentials",
+      "screen": {
+        "url": "developer.seek.com/manage/credentials",
+        "sidebarActive": "Client credentials",
+        "breadcrumb": "Auth / Client credentials",
+        "bodyTitle": "Client credentials",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "You won't be able to view your client secret again after closing this dialog."
+          },
+          {
+            "kind": "panel",
+            "title": "New live credentials",
+            "fields": [
+              {
+                "label": "Client ID",
+                "value": "abc123def456",
+                "mono": true
+              },
+              {
+                "label": "Client secret",
+                "value": "••••••••••••••••",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Close",
+                "primary": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Connect in Awwtomation and pick your hirer",
+      "body": "In Awwtomation, open **Seek**, paste the **Client ID** and **Client secret**, and continue. Awwtomation lists the hirers linked to these credentials. Pick the one this connection should act for. To see what each hirer has switched on, open **Hirer relationships** in the dashboard.",
+      "url": "https://developer.seek.com/manage/hirer-relationships",
+      "screen": {
+        "url": "developer.seek.com/manage/hirer-relationships",
+        "sidebarActive": "Hirer relationships",
+        "breadcrumb": "Auth / Hirer relationships",
+        "bodyTitle": "Hirer relationships",
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "API Relationships",
+              "Application Methods"
+            ],
+            "rows": [
+              [
+                "Acme Pty Ltd",
+                "Application Export, Job Posting",
+                "SEEK's Apply Form"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Client ID and Client secret",
+      "why": "SEEK credentials have no scopes and grant full access to the data of every hirer linked to them. Keep the AI read-only with Awwtomation's write switch, and treat the secret like a password."
+    },
+    {
+      "scope": "One hirer per connection",
+      "why": "Awwtomation pins the connection to the hirer you pick, fills its id in on every request, and refuses another hirer, including an object that turns out to belong to one. Connect each hirer in its own workspace."
+    },
+    {
+      "scope": "Hirer relationships",
+      "why": "SEEK turns on features per hirer: JobPosting, ApplicationExport, ApplicationPrefill, ProactiveSourcing, CandidateProfiles and CandidateVerification. Without the right one, those tools answer that SEEK refused, and only SEEK's support team can add it."
+    }
+  ],
+  "verify": "Awwtomation marks the Seek connection Verified with your hirer's name, records your partner name and which SEEK features the hirer has, and says so if the credentials are Playground ones. Asking the AI which job ads are open returns your position openings.",
+  "troubleshooting": [
+    {
+      "problem": "SEEK did not accept this client ID and secret",
+      "fix": "Check both values under Client credentials. The secret shows only once, so if it is lost, make a new set and use that."
+    },
+    {
+      "problem": "SEEK has not linked any hirer to these credentials yet",
+      "fix": "A hirer relationship is set up by SEEK's support team. Ask them, or your Partner Manager, to add it, then connect again."
+    },
+    {
+      "problem": "A tool answers that SEEK refused it (FORBIDDEN)",
+      "fix": "The hirer does not have the relationship for that feature, or it has been disabled. Check Hirer relationships in the dashboard and ask SEEK to add what is missing."
+    },
+    {
+      "problem": "Writes are refused even though write actions are on",
+      "fix": "These are probably Playground credentials. SEEK checks a write's input in the Playground and then refuses it. Make live credentials and connect again."
+    },
+    {
+      "problem": "A job ad I posted does not appear yet",
+      "fix": "Posting runs in the background and usually takes under a minute. A failed post shows up as a PositionNotPosted event."
+    }
+  ],
+  "apiBaseUrl": "https://graphql.seek.com/graphql",
+  "rateLimits": "SEEK limits each query and mutation separately. Most limits are unpublished. It also rejects any request over a query complexity limit, which depends on the size of the expected answer.",
+  "sources": [
+    "https://developer.seek.com/introduction",
+    "https://developer.seek.com/auth",
+    "https://developer.seek.com/auth/partner-tokens",
+    "https://developer.seek.com/auth/hirer-relationships",
+    "https://developer.seek.com/graphql/error-responses",
+    "https://developer.seek.com/schema/definition",
+    "https://developer.seek.com/static/DeveloperDashboardGuide-Cnh30CJu.pdf",
+    "https://au.employer.seek.com/partners/integration-request/",
+    "https://sg.employer.seek.com/partners/terms-of-use"
+  ]
+}

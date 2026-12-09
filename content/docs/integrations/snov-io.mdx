@@ -1,0 +1,116 @@
+---
+title: "Snov.io"
+description: "Connect Snov.io to find and verify emails, search for leads, manage prospects and deals, and run email and LinkedIn campaigns."
+slug: "snov-io"
+authKind: "oauth"
+category: "CRM & Sales"
+providerDocsUrl: "https://snov.io/knowledgebase/how-to-use-snov-io-mcp-with-your-ai-assistant/"
+tagline: "Connect Snov.io to find and verify emails, search for leads, manage prospects and deals, and run email and LinkedIn campaigns."
+---
+Nothing is typed into Awwtomation. You click Authorize with Snov.io, sign in to Snov.io and approve Awwtomation. Awwtomation is already a registered Snov.io client, so there is no API key, developer app or callback URL to set up, and any plan works, including the free Trial. For webhooks, warm-up and the full API on a paid plan, an API User ID and API Secret from Account settings, API tab, go under More options instead.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.snov.io"}]} />
+
+## What you need
+
+- A Snov.io account. Any plan works for signing in, including the free Trial. Sign up at app.snov.io/register if you have none
+- Pop-up blockers must allow the Snov.io sign-in window to open
+- Only if you connect with API keys: a paid Snov.io plan, because the Trial leaves out API and webhook access
+- Only if the AI should add prospects, change campaigns or contact people: an owner or admin in Awwtomation to allow write actions
+
+## Get your Snov.io credentials
+
+<Steps>
+
+<Step>
+
+### Start the connection from Awwtomation
+
+Open the **Snov.io** connector in Awwtomation and click **Authorize with Snov.io**. There are no fields to fill in: no API key, no developer app and nothing to register.
+
+</Step>
+
+<Step>
+
+### Sign in to Snov.io in the pop-up
+
+The sign-in window opens on **app.snov.io**. Sign in with the Snov.io account the AI should work in. Snov.io suggests staying signed in to your account in another tab if the window asks you again.
+
+<StepScreen console={{"name":"Snov.io","theme":"light","brand":"#7D62EC","sidebarDark":false,"nav":[{"icon":"Users","label":"Prospects"},{"icon":"Search","label":"Lead Finder"},{"icon":"Send","label":"Campaigns"},{"icon":"Inbox","label":"Unibox"},{"icon":"Target","label":"Deals"},{"icon":"Settings","label":"Account settings"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"bodySubtitle":"Awwtomation is asking to use your Snov.io account.","bodyTitle":"Sign in to Snov.io","breadcrumb":null,"elements":[{"kind":"panel","title":"Sign in","fields":[{"label":"Email","mono":false,"placeholder":"you@example.com","value":"you@example.com"}],"buttons":[{"label":"Log in","mark":true,"primary":true}],"checks":[]},{"kind":"note","text":"Awwtomation never sees your Snov.io password. Snov.io hands back a token once you approve."}],"sidebarActive":null,"url":"app.snov.io/mcp/authorize"}} />
+
+</Step>
+
+<Step>
+
+### Approve Awwtomation
+
+Snov.io asks you to approve access for **Awwtomation**. Approve it and the window closes. Awwtomation then reads the list of tools Snov.io offers your account.
+
+<StepScreen console={{"name":"Snov.io","theme":"light","brand":"#7D62EC","sidebarDark":false,"nav":[{"icon":"Users","label":"Prospects"},{"icon":"Search","label":"Lead Finder"},{"icon":"Send","label":"Campaigns"},{"icon":"Inbox","label":"Unibox"},{"icon":"Target","label":"Deals"},{"icon":"Settings","label":"Account settings"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"bodySubtitle":"Review the connection before you approve it.","bodyTitle":"Approve Awwtomation","breadcrumb":null,"elements":[{"kind":"panel","title":"Awwtomation would like to use your Snov.io account","buttons":[{"label":"Approve","mark":true,"primary":true}],"checks":[],"fields":[]},{"kind":"note","text":"You can stop this at any time by removing the connection in Awwtomation."}],"sidebarActive":null,"url":"app.snov.io/mcp/authorize"}} />
+
+</Step>
+
+<Step>
+
+### Or use an API User ID and API Secret
+
+Do this instead of signing in if you need webhooks, warm-up or the full API, which come with paid plans. In Snov.io open **Account settings**, then the **API** tab, and copy the **API User ID** and **API Secret**. In Awwtomation open **More options**, fill in both, and click **Authorize with Snov.io**: the sign-in step is skipped. **Regenerate keys** on that page stops the old pair working, so use it only if you mean to replace them everywhere.
+
+[Go to this page in Snov.io](https://app.snov.io/account/api)
+
+<StepScreen console={{"name":"Snov.io","theme":"light","brand":"#7D62EC","sidebarDark":false,"nav":[{"icon":"Users","label":"Prospects"},{"icon":"Search","label":"Lead Finder"},{"icon":"Send","label":"Campaigns"},{"icon":"Inbox","label":"Unibox"},{"icon":"Target","label":"Deals"},{"icon":"Settings","label":"Account settings"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"bodySubtitle":"Use these to connect Snov.io to other tools.","bodyTitle":"API","breadcrumb":"Account settings / API","elements":[{"kind":"panel","title":"API credentials","fields":[{"label":"API User ID","mono":true,"placeholder":"","value":"c57a0459f6t1416...","mark":true},{"label":"API Secret","mono":true,"placeholder":"","value":"77cbf92b71553e8...","mark":true}],"buttons":[{"label":"Regenerate keys","mark":false,"primary":false}],"checks":[]}],"sidebarActive":"Account settings","url":"app.snov.io/account/api"}} />
+
+</Step>
+
+<Step>
+
+### Check the connection in Awwtomation
+
+The Snov.io card in Awwtomation reads **Connected**. A connection made by signing in has Snov.io's own tools, listed by `snov_list_tools`. A connection made with API keys has every API endpoint, and the balance shows how many credits are left. Anything that changes data or contacts people waits until an owner or admin allows write actions in Awwtomation.
+
+<StepScreen console={{"name":"Snov.io","theme":"light","brand":"#7D62EC","sidebarDark":false,"nav":[{"icon":"Users","label":"Prospects"},{"icon":"Search","label":"Lead Finder"},{"icon":"Send","label":"Campaigns"},{"icon":"Inbox","label":"Unibox"},{"icon":"Target","label":"Deals"},{"icon":"Settings","label":"Account settings"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"bodyTitle":"Snov.io","breadcrumb":"Connectors / Snov.io","elements":[{"kind":"kv","title":"Connection","rows":[["Status","Connected"],["Account","you@example.com"],["Access","Read only until write actions are allowed"]]},{"kind":"table","head":["Area","Example","Access"],"rows":[[{"t":"Finding emails","sub":"Spends credits"},"Find a person's email",{"pill":"Credits","tone":"warn"}],[{"t":"Verifying emails","sub":"Spends credits"},"Check a list of addresses",{"pill":"Credits","tone":"warn"}],[{"t":"Reports","sub":"Free"},"Campaign results and replies",{"pill":"Read","tone":"neutral"}],[{"t":"Campaigns","sub":"Reach real people"},"Create a draft, start it",{"pill":"Write","tone":"brand"}]]}],"sidebarActive":null,"url":"app.awwtomation.com/connectors/snov-io"}} />
+
+</Step>
+
+</Steps>
+
+## Add Snov.io to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Snov.io** to open **Connect Snov.io**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Details.** Fill in the form:
+
+<ConnectFields slug="snov-io" />
+
+**Connect.** Click **Authorize with Snov.io**, sign in to Snov.io and approve the request. Snov.io signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Snov.io while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Snov.io shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="snov-io" notes={[{"scope":"mcp","why":"The only scope Snov.io defines. It lets Awwtomation use Snov.io's MCP server for your account. What it can do follows your plan's credits, recipients and LinkedIn slots."}]} />
+
+## Check the connection
+
+The Snov.io card in Awwtomation shows Connected. Asking the AI for the connection profile (`snov_connection_profile`) says how the connection was made and which tools it reaches. On a connection made with API keys, asking how many credits are left (`snov_get_balance`) returns the balance rather than an authorization error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The sign-in window never opens","cause":"A pop-up blocker is stopping the Snov.io sign-in window.","fix":"Allow pop-ups for Awwtomation in your browser and click Authorize with Snov.io again."},{"problem":"\"Your Snov.io sign-in has ended...\"","cause":"The sign-in ended, or the connection was removed in Snov.io.","fix":"Reconnect Snov.io in Awwtomation: one click on Authorize with Snov.io and a sign-in."},{"problem":"\"Snov.io did not accept this API User ID and API Secret\"","cause":"The pair was mistyped, was replaced with Regenerate keys, or the account is on the Trial, which leaves out API access.","fix":"Copy both values again from Account settings, API tab. On the Trial, leave both fields empty and sign in instead."},{"problem":"A tool says this connection reaches other tools","cause":"A connection is either a sign-in or API keys, and the two reach different tools.","fix":"Call `snov_list_tools` on a signed-in connection, or `snov_search_tools` on one made with keys. To have both, add Snov.io twice."},{"problem":"A search answers not_enough_credits","cause":"The account ran out of credits partway through a search.","fix":"Check the balance in Snov.io and top up. Searches you already ran are not charged again."},{"problem":"\"Snov.io allows 60 requests a minute\"","cause":"Snov.io allows 60 API requests a minute.","fix":"Wait a minute and continue. Large batches go faster when the AI groups people: `snov_find_emails` takes up to 50 at once."},{"problem":"A webhook stopped sending events","cause":"Webhooks come with premium Snov.io plans, up to 50 per account, and Snov.io turns one off after failing for 38 hours.","fix":"Check the plan, and check the webhook's status with `snov_list_webhooks`. `snov_update_webhook_status` turns one back on."}]} />
+
+## Related links
+
+- [Snov.io API documentation](https://snov.io/knowledgebase/how-to-use-snov-io-mcp-with-your-ai-assistant/)
+- [Snov.io credentials screen](https://app.snov.io/login)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

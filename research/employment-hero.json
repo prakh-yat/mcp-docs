@@ -1,0 +1,197 @@
+{
+  "slug": "employment-hero",
+  "credentialSummary": "Employment Hero has two separate APIs. For HR, create an OAuth 2.0 application in the Developer Portal, add Awwtomation's redirect URL, enter its Client ID and Client secret, then sign in and pick the organisation. For Payroll, generate an API key under My Account and enter that. Fill in either or both.",
+  "difficulty": "moderate",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "For HR: an Employment Hero account on a Platinum subscription or above, which is what opens the Developer Portal. Sign in as an owner or admin: the connection can only see what that person can see.",
+    "For Payroll: a login to Employment Hero Payroll. The API key can do what you can do in Payroll, so use a login with the right access.",
+    "Awwtomation's redirect URL for the HR application, shown on the connect form: https://app.awwtomation.com/api/providers/employment-hero/callback"
+  ],
+  "console": {
+    "name": "Employment Hero Developer Portal",
+    "entryUrl": "https://secure.employmenthero.com/",
+    "theme": "light",
+    "brand": "#9A58FC",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Northwind Studio",
+      "actions": []
+    },
+    "nav": [
+      {
+        "label": "OAuth 2.0 Applications",
+        "icon": "LayoutGrid",
+        "section": "Developer Portal"
+      },
+      {
+        "label": "My Webhooks",
+        "icon": "Webhook",
+        "section": "Developer Portal"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Decide which parts you need",
+      "body": "Use **HR** for people, leave, timesheets, rosters, certifications, policies and payslips. Use **Payroll** for pay runs, pay categories and the rest of Employment Hero Payroll. If you only use Payroll, skip to the step on the API key: you need no application and no sign-in.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Open the Developer Portal",
+      "body": "Sign in at **secure.employmenthero.com** as an owner or admin. Open the menu under your name in the top right corner and click **Developer Portal**. If you do not see it, your subscription is below Platinum.",
+      "url": "https://secure.employmenthero.com/",
+      "screen": null
+    },
+    {
+      "title": "Create an application with Awwtomation's redirect URL",
+      "body": "Add a new OAuth 2.0 application. Give it a name such as `Awwtomation`, and under **Redirect URI(s)** paste `https://app.awwtomation.com/api/providers/employment-hero/callback`. Under **Scope**, tick everything you may want, because **scopes are a one-time choice**: they cannot be changed once the application exists. It must include the organisations scope, or Awwtomation cannot list your organisations.",
+      "url": "https://secure.employmenthero.com/",
+      "screen": {
+        "url": "secure.employmenthero.com",
+        "sidebarActive": "OAuth 2.0 Applications",
+        "breadcrumb": "Developer Portal / OAuth 2.0 Applications",
+        "bodyTitle": "Register an application",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "OAuth 2.0 application",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation"
+              },
+              {
+                "label": "Scope",
+                "value": "urn:mainapp:organisations:read, urn:mainapp:employees:read, ..."
+              },
+              {
+                "label": "Redirect URI(s)",
+                "value": "https://app.awwtomation.com/api/providers/employment-hero/callback",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Scopes cannot be changed after the application is created. A missed scope means creating a new application."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and Client secret",
+      "body": "Open the application's details page and copy its **Client ID** and **Client secret**.",
+      "url": "https://secure.employmenthero.com/",
+      "screen": {
+        "url": "secure.employmenthero.com",
+        "sidebarActive": "OAuth 2.0 Applications",
+        "breadcrumb": "Developer Portal / OAuth 2.0 Applications / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Credentials",
+            "rows": [
+              [
+                "Client ID",
+                "u6zcls9nx3b9Lq0sSLg****"
+              ],
+              [
+                "Client secret",
+                "75bAHTX7oo2ksTgnZO7****"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Generate a Payroll API key, if you use Payroll",
+      "body": "In **Employment Hero Payroll**, click your name in the top right corner, then **My Account**. Click **Generate API Key**, then copy the key. Clicking **Change API Key** later replaces it, and anything using the old one stops working.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Enter them in Awwtomation and connect",
+      "body": "On the Employment Hero form in Awwtomation, enter the **Client ID** and **Client secret** for HR, the **Payroll API key** for Payroll, or both. Click **Connect Employment Hero**. With an application, sign in on Employment Hero's page and grant access, then choose the organisation to connect. With a key alone, choose the Payroll business.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "urn:mainapp:organisations:read",
+      "why": "Lists your organisations and reads their details. Awwtomation needs it to connect, so include it when you create the application."
+    },
+    {
+      "scope": "urn:mainapp:employees:read",
+      "why": "Lists people and reads their records. Employment Hero lists the other scopes in the Developer Portal, in the same pattern for each kind of record."
+    }
+  ],
+  "verify": "Awwtomation shows Employment Hero as Connected under your organisation's or business's name. employment_hero_headcount_summary returns your people, or employment_hero_payroll_list_pay_runs returns your pay runs.",
+  "troubleshooting": [
+    {
+      "problem": "There is no Developer Portal in the menu",
+      "cause": "API access is available on a Platinum subscription and above.",
+      "fix": "Upgrade through Employment Hero, or connect with a Payroll API key if Payroll is what you need."
+    },
+    {
+      "problem": "Employment Hero shows an error instead of asking for access",
+      "cause": "Awwtomation's redirect URL is not on your application, or differs by a character.",
+      "fix": "On your application in the Developer Portal set a Redirect URI to `https://app.awwtomation.com/api/providers/employment-hero/callback` and connect again."
+    },
+    {
+      "problem": "\"Employment Hero did not accept the app's Client ID and Client secret\"",
+      "cause": "A value was mistyped, or the secret belongs to another application.",
+      "fix": "Copy both again from the application's details page in the Developer Portal."
+    },
+    {
+      "problem": "\"Employment Hero would not list your organisations\"",
+      "cause": "The application was created without the organisations scope. Scopes cannot be added later.",
+      "fix": "Create a new application with `urn:mainapp:organisations:read` ticked and connect with that one."
+    },
+    {
+      "problem": "A tool answers 403",
+      "cause": "Either the person who signed in lacks that role, or the application lacks that scope.",
+      "fix": "Connect again as an owner or admin. If that does not help, create a new application with the missing scope."
+    },
+    {
+      "problem": "\"Employment Hero Payroll did not accept that API key\"",
+      "cause": "The key was mistyped, or someone clicked Change API Key, which replaces the old one.",
+      "fix": "Copy the current key from My Account in Payroll and connect again."
+    },
+    {
+      "problem": "Payroll tools ask for a businessId",
+      "cause": "Your key reaches several businesses and none has your HR organisation's exact name, so Awwtomation did not guess.",
+      "fix": "Ask the AI to run employment_hero_payroll_list_businesses and name the business in each request."
+    },
+    {
+      "problem": "A Payroll tool answers 404",
+      "cause": "Some Payroll tools exist only for some countries, and the tool's description says which.",
+      "fix": "Use the tool for your business's country. Search with employment_hero_search_tools."
+    }
+  ],
+  "apiBaseUrl": "https://api.employmenthero.com",
+  "rateLimits": "The HR API allows 20 requests a second and 100 a minute. The Payroll API allows 5 requests a second per key and address. Going over answers 429 until the window passes.",
+  "sources": [
+    "https://developer.employmenthero.com/api-references",
+    "https://developer.employmenthero.com/api-references/authentication",
+    "https://developer.employmenthero.com/api-references/webhook",
+    "https://developer.employmenthero.com/postman-collection.json",
+    "https://api.keypay.com.au/guides/BasicAuth.html",
+    "https://api.keypay.com.au/guides/Usage.html",
+    "https://api.keypay.com.au/guides/ODataFiltering.html",
+    "https://api.keypay.com.au/swagger-au.json"
+  ]
+}

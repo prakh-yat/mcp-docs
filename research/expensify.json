@@ -1,0 +1,117 @@
+{
+  "slug": "expensify",
+  "credentialSummary": "You paste two values into Awwtomation: the partnerUserID and partnerUserSecret shown on Expensify's integrations page while you are signed in. There is no app to register.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "An Expensify account. Sign in as the person whose access the AI should have, because the connection acts as that account",
+    "To change a workspace, a workspace admin role. To use the card tools, a domain admin role",
+    "To create reports or expenses in someone else's account, a request to concierge@expensify.com first, because Expensify has to enable it. Everything else works without asking"
+  ],
+  "console": {
+    "name": "Expensify",
+    "entryUrl": "https://www.expensify.com/tools/integrations/",
+    "theme": "light",
+    "brand": "#03D47C",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Sam Lee",
+      "actions": []
+    },
+    "nav": []
+  },
+  "steps": [
+    {
+      "title": "Sign in and open the integrations page",
+      "body": "Open the [Expensify integrations page](https://www.expensify.com/tools/integrations/). If you are not signed in, Expensify asks you to sign in first and then brings you back. Use the account whose access the AI should have.",
+      "url": "https://www.expensify.com/tools/integrations/",
+      "screen": null
+    },
+    {
+      "title": "Copy the partnerUserID and partnerUserSecret",
+      "body": "The page generates a pair of credentials and shows them to you. Copy both now and keep them somewhere safe: Expensify shows them only once. If you have lost the secret, open the page again for a new pair.",
+      "url": "https://www.expensify.com/tools/integrations/",
+      "screen": {
+        "url": "www.expensify.com/tools/integrations",
+        "breadcrumb": "Tools / Integrations",
+        "bodyTitle": "Integrations",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Store these in a secure location. You will not be shown them again."
+          },
+          {
+            "kind": "panel",
+            "title": "Your credentials",
+            "fields": [
+              { "label": "partnerUserID", "value": "aa_sam_acme_com", "mono": true },
+              { "label": "partnerUserSecret", "value": "••••••••••••••••••••••••••••••••a7c4", "mono": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste both into Awwtomation",
+      "body": "In Awwtomation, paste them into **partnerUserID** and **partnerUserSecret** and connect. Awwtomation checks them by reading your workspace list and shows how many workspaces the account can reach. New connections start read-only.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "One account",
+      "why": "The credentials act as the account that made them, and that account's workspaces are all reachable. The AI names a workspace on each call, using the id from the workspace list."
+    },
+    {
+      "scope": "No permission settings",
+      "why": "Expensify's credentials cannot be limited on their side. Keep the connection read-only in Awwtomation to stop the AI changing anything."
+    },
+    {
+      "scope": "Your role",
+      "why": "Changing categories, tags, report fields or members needs a workspace admin, and card tools need a domain admin. Expensify refuses the rest."
+    },
+    {
+      "scope": "Acting on someone else's account",
+      "why": "Creating a report or expenses in another person's account needs Expensify to enable it through Concierge. Exporting from another person's account is limited to certain domains, and reading another person's workspaces needs access they or their domain have granted."
+    }
+  ],
+  "verify": "Awwtomation marks the Expensify connection Verified, labelled with your partnerUserID and the number of workspaces it can reach. Asking the AI to list your Expensify workspaces returns their names, types and your role on each.",
+  "troubleshooting": [
+    {
+      "problem": "Expensify did not accept these details",
+      "fix": "A value was not copied whole, or you pasted your sign-in email instead of the partnerUserID. Open expensify.com/tools/integrations for a new pair and paste both values."
+    },
+    {
+      "problem": "Not authorized to authenticate as user",
+      "fix": "Expensify has not enabled acting on someone else's account for you. Ask concierge@expensify.com to enable it, and make sure you are a domain and workspace admin. Retrying will not help."
+    },
+    {
+      "problem": "Expensify is limiting requests",
+      "fix": "An account can send 5 requests every 10 seconds and 20 every 60 seconds. Wait a minute, then ask for one thing at a time. Too many calls at once can also look like a credentials error, so try again before making a new pair."
+    },
+    {
+      "problem": "A date range is refused",
+      "fix": "One range can cover at most a year, and a start date more than a year ago needs an end date. Ask for a shorter range, or several in turn."
+    },
+    {
+      "problem": "A card tool is refused",
+      "fix": "Card tools need the credentials of a domain admin on that domain. Make a pair while signed in as a domain admin and reconnect."
+    },
+    {
+      "problem": "A PDF or Excel file is too large to return",
+      "fix": "Files in those formats come back only when small. Export as CSV to read it in chat, or have Expensify email a link to the file, which is a write action."
+    }
+  ],
+  "apiBaseUrl": "https://integrations.expensify.com/Integration-Server/ExpensifyIntegrations",
+  "rateLimits": "5 requests every 10 seconds and 20 requests every 60 seconds. Above that Expensify answers 429.",
+  "sources": [
+    "https://integrations.expensify.com/Integration-Server/doc/",
+    "https://integrations.expensify.com/Integration-Server/doc/employeeUpdater/",
+    "https://integrations.expensify.com/Integration-Server/doc/export_report_template.html",
+    "https://help.expensify.com/articles/new-expensify/connections/Expensify-API",
+    "https://help.expensify.com/articles/expensify-classic/connections/Expensify-API"
+  ]
+}

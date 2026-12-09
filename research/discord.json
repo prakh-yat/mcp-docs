@@ -1,0 +1,443 @@
+{
+ "slug": "discord",
+ "credentialSummary": "You paste one value into Awwtomation: the token of a bot you create for free in the Discord Developer Portal (Bot, Reset Token). It has three parts separated by dots and is about 70 characters long. There is no review and nothing to pay. You then pick which of the bot's servers to connect.",
+ "difficulty": "moderate",
+ "timeEstimate": "4 min",
+ "prerequisites": [
+  "A Discord account with two-factor authentication switched on is easiest: Discord may ask for a 2FA code when you reset a bot token",
+  "A server where you have the Manage Server permission (owners and admins do), so you can add the bot to it",
+  "A bot of its own for Awwtomation is best. A bot you already run elsewhere works too: Awwtomation only calls Discord's API and never takes over the bot's connection"
+ ],
+ "console": {
+  "name": "Discord Developer Portal",
+  "entryUrl": "https://discord.com/developers/applications",
+  "theme": "dark",
+  "brand": "#5865F2",
+  "sidebarDark": true,
+  "topbar": {
+   "search": false,
+   "account": "jordan",
+   "actions": [
+    "Documentation"
+   ]
+  },
+  "nav": [
+   {
+    "label": "Applications",
+    "icon": "LayoutGrid",
+    "section": "Developer Portal"
+   },
+   {
+    "label": "General Information",
+    "icon": "Info",
+    "section": "Settings"
+   },
+   {
+    "label": "Installation",
+    "icon": "Download",
+    "section": "Settings"
+   },
+   {
+    "label": "OAuth2",
+    "icon": "KeyRound",
+    "section": "Settings"
+   },
+   {
+    "label": "Bot",
+    "icon": "Bot",
+    "section": "Settings"
+   },
+   {
+    "label": "Emojis",
+    "icon": "Smile",
+    "section": "Settings"
+   },
+   {
+    "label": "Webhooks",
+    "icon": "Webhook",
+    "section": "Settings"
+   },
+   {
+    "label": "App Testers",
+    "icon": "Users",
+    "section": "Settings"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": "Create an application",
+   "body": "Open the Discord Developer Portal at **discord.com/developers/applications** and sign in. Click **New Application**, type a name such as `Acme Assistant` (the bot's name in your server, which you can change later), tick the box to agree to the Developer Terms of Service and Developer Policy, and click **Create**. Every new application comes with a bot user.",
+   "url": "https://discord.com/developers/applications",
+   "screen": {
+    "url": "discord.com/developers/applications",
+    "sidebarActive": "Applications",
+    "breadcrumb": "Applications",
+    "bodyTitle": "Applications",
+    "bodySubtitle": "Develop apps to customize and extend Discord for millions of users.",
+    "elements": [
+     {
+      "kind": "toolbar",
+      "buttons": [
+       {
+        "label": "New Application",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     },
+     {
+      "kind": "modal",
+      "title": "Create an application",
+      "fields": [
+       {
+        "label": "Name",
+        "value": "Acme Assistant",
+        "placeholder": null,
+        "mono": false
+       }
+      ],
+      "checks": [
+       {
+        "label": "By clicking Create, you agree to the Discord Developer Terms of Service and Developer Policy.",
+        "checked": true,
+        "hint": null
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Cancel",
+        "primary": false,
+        "mark": false
+       },
+       {
+        "label": "Create",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "The application is yours and free. Discord only reviews a bot once it is in 100 servers, which a bot for your own server never reaches."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Copy the bot token",
+   "body": "In the app's settings open **Bot** in the left sidebar. Under **Token** click **Reset Token**, confirm with **Yes, do it!** (Discord may ask for your 2FA code or password), then click **Copy**. Discord shows the token only this once. Anyone who has it controls the bot, so keep it private; if it leaks, click Reset Token again and reconnect with the new one.",
+   "url": "https://discord.com/developers/applications",
+   "screen": {
+    "url": "discord.com/developers/applications/1285948670445150320/bot",
+    "sidebarActive": "Bot",
+    "breadcrumb": "Acme Assistant / Bot",
+    "bodyTitle": "Bot",
+    "bodySubtitle": "Bring your app to life on Discord with a Bot user.",
+    "elements": [
+     {
+      "kind": "panel",
+      "title": "Token",
+      "note": "For security purposes, tokens can only be viewed once, when created. If you forgot or lost access to your token, please regenerate a new one.",
+      "fields": [
+       {
+        "label": "Token",
+        "value": "MTI4NTk0ODY3MDQ0NTE1MDMyMA.GaB1cD.e3f4****************************w1x",
+        "placeholder": null,
+        "mono": true
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Copy",
+        "primary": true,
+        "mark": true
+       },
+       {
+        "label": "Reset Token",
+        "primary": false,
+        "mark": false
+       }
+      ]
+     },
+     {
+      "kind": "banner",
+      "tone": "warn",
+      "text": "Do not copy the Application ID or the Public Key from General Information: Awwtomation needs the token from this page."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Turn on Message Content and Server Members",
+   "body": "Still on the **Bot** page, scroll to **Privileged Gateway Intents** and switch on **Message Content Intent** (so the AI can read what people write; without it message text comes back empty except messages that mention the bot) and **Server Members Intent** (so it can list members and see who joins). Leave **Presence Intent** off. Click **Save Changes**. Bots that can see fewer than 10,000 users switch these on freely.",
+   "url": "https://discord.com/developers/applications",
+   "screen": {
+    "url": "discord.com/developers/applications/1285948670445150320/bot",
+    "sidebarActive": "Bot",
+    "breadcrumb": "Acme Assistant / Bot",
+    "bodyTitle": "Bot",
+    "bodySubtitle": "Privileged Gateway Intents",
+    "elements": [
+     {
+      "kind": "panel",
+      "title": "Privileged Gateway Intents",
+      "note": "Some Gateway Intents require approval if your bot is verified. If you are developing an unverified bot, you can toggle these intents to access them.",
+      "checks": [
+       {
+        "label": "Presence Intent",
+        "checked": false,
+        "hint": "Not needed by Awwtomation"
+       },
+       {
+        "label": "Server Members Intent",
+        "checked": true,
+        "hint": "Lets the AI list members and watch who joins"
+       },
+       {
+        "label": "Message Content Intent",
+        "checked": true,
+        "hint": "Lets the AI read message text"
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Save Changes",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     },
+     {
+      "kind": "kv",
+      "title": "Authorization Flow",
+      "rows": [
+       [
+        "Public Bot",
+        "On by default. Turn it off if only you should be able to add this bot to servers."
+       ],
+       [
+        "Requires OAuth2 Code Grant",
+        "Leave off"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Choose what the bot may do",
+   "body": "Open **Installation**. Under **Installation Contexts** keep **Guild Install** ticked. Under **Install Link** choose **Discord Provided Link**. In **Default Install Settings**, for **Guild Install** add the scopes `applications.commands` and `bot`; a **Permissions** list appears. Pick what the AI should be able to do, for example View Channels, Send Messages, Send Messages in Threads, Create Public Threads, Manage Messages, Pin Messages, Embed Links, Attach Files, Read Message History, Add Reactions, Manage Channels, Manage Roles, Manage Webhooks, Create Events, Timeout Members, Kick Members and Ban Members. Click **Save Changes**, then **Copy** the install link.",
+   "url": "https://discord.com/developers/applications",
+   "screen": {
+    "url": "discord.com/developers/applications/1285948670445150320/installation",
+    "sidebarActive": "Installation",
+    "breadcrumb": "Acme Assistant / Installation",
+    "bodyTitle": "Installation",
+    "bodySubtitle": "Choose how your app can be installed",
+    "elements": [
+     {
+      "kind": "panel",
+      "title": "Installation Contexts",
+      "checks": [
+       {
+        "label": "User Install",
+        "checked": false,
+        "hint": null
+       },
+       {
+        "label": "Guild Install",
+        "checked": true,
+        "hint": "Needed to add the bot to a server"
+       }
+      ]
+     },
+     {
+      "kind": "panel",
+      "title": "Install Link",
+      "fields": [
+       {
+        "label": "Discord Provided Link",
+        "value": "https://discord.com/oauth2/authorize?client_id=1285948670445150320",
+        "placeholder": null,
+        "mono": true
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Copy",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     },
+     {
+      "kind": "kv",
+      "title": "Default Install Settings: Guild Install",
+      "rows": [
+       [
+        "Scopes",
+        "applications.commands, bot"
+       ],
+       [
+        "Permissions",
+        "View Channels, Send Messages, Manage Messages, Pin Messages, Read Message History, Manage Roles, Timeout Members, Ban Members, ..."
+       ]
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "Avoid Administrator: give the bot only what you want the AI to do. A server admin can change the bot's permissions later under Server Settings, Roles."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Add the bot to your server",
+   "body": "Paste the install link into your browser. Choose **Add to server**, pick your server from the list (you need the Manage Server permission there), check the permissions and click **Authorize**. The bot now shows in the server's member list. To connect more servers, open the same link again for each one.",
+   "url": null,
+   "screen": {
+    "url": "discord.com/oauth2/authorize?client_id=1285948670445150320",
+    "sidebarActive": "Applications",
+    "breadcrumb": "Add Acme Assistant",
+    "bodyTitle": "Acme Assistant",
+    "bodySubtitle": "wants to access your Discord account",
+    "elements": [
+     {
+      "kind": "panel",
+      "title": "Add to server",
+      "fields": [
+       {
+        "label": "Server",
+        "value": "Acme Community",
+        "placeholder": "Select a server",
+        "mono": false
+       }
+      ],
+      "note": "This requires you to have Manage Server permission in this server."
+     },
+     {
+      "kind": "modal",
+      "title": "Acme Assistant will be able to",
+      "checks": [
+       {
+        "label": "View Channels",
+        "checked": true,
+        "hint": null
+       },
+       {
+        "label": "Send Messages",
+        "checked": true,
+        "hint": null
+       },
+       {
+        "label": "Read Message History",
+        "checked": true,
+        "hint": null
+       },
+       {
+        "label": "Timeout Members",
+        "checked": true,
+        "hint": null
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Back",
+        "primary": false,
+        "mark": false
+       },
+       {
+        "label": "Authorize",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Paste the token into Awwtomation and pick the server",
+   "body": "In Awwtomation, open Discord in the Marketplace, paste the token into **Bot token** and connect. Awwtomation lists the servers your bot is in: choose one or more and the workspace each belongs to, and each server becomes its own connection. If the bot is in no server yet, Awwtomation shows the link that adds it.",
+   "url": null,
+   "screen": null
+  }
+ ],
+ "scopeNotes": [
+  {
+   "scope": "Bot token",
+   "why": "Acts as your bot in the servers it was added to, and nothing else: it never reaches your own Discord account, DMs or friends. Each Awwtomation connection is pinned to one of those servers."
+  },
+  {
+   "scope": "Message Content Intent",
+   "why": "Lets the bot see the text, embeds and attachments of messages. Without it Discord returns them empty, except messages that mention the bot or are sent to it directly, and message search does not work."
+  },
+  {
+   "scope": "Server Members Intent",
+   "why": "Lets the bot list every member and watch members join and leave. Finding a member by name works without it."
+  },
+  {
+   "scope": "Bot permissions (its role)",
+   "why": "Decide what the AI can do in each server and channel: send, pin and delete messages, manage channels and roles, time out, kick and ban. Discord also stops a bot from changing members or roles ranked above its own role."
+  },
+  {
+   "scope": "applications.commands",
+   "why": "Lets the bot register slash commands in the server. Awwtomation does not need it to work, but it is part of Discord's standard install and costs nothing."
+  }
+ ],
+ "verify": "Awwtomation checks that the token belongs to a bot, lists the bot's servers for you to choose from, then confirms the bot is in the chosen server and names the connection after it. It notes when Message Content Intent or Server Members Intent is off and which recommended permissions the bot's role is missing. Asking the AI for a server overview (discord_get_server_overview) or to read your general channel confirms it works.",
+ "troubleshooting": [
+  {
+   "problem": "\"Discord rejected this bot token. Copy a fresh one: in the Developer Portal open your app, go to Bot, click Reset Token and copy the token it shows.\"",
+   "cause": "Part of the token was missed when copying, or the token was reset in the Developer Portal since it was copied.",
+   "fix": "On the Bot page click **Reset Token**, copy the whole token in one go and paste it into Awwtomation."
+  },
+  {
+   "problem": "\"That is the Application ID, not the bot token.\" or \"That is the app's Public Key, not the bot token.\"",
+   "cause": "A value from General Information was copied instead of the token.",
+   "fix": "Open **Bot**, click **Reset Token** and copy the token it shows. The token has two dots in it."
+  },
+  {
+   "problem": "\"That is a user account's token, not a bot's.\"",
+   "cause": "The value came from a Discord user account rather than a bot. Discord does not allow automating user accounts.",
+   "fix": "Create an application in the Developer Portal and use its bot's token."
+  },
+  {
+   "problem": "\"Your bot is not in any server yet. Add it to your server first.\"",
+   "cause": "The bot was never added to a server, or was removed from all of them.",
+   "fix": "Open the link Awwtomation shows (or the Install Link on the Installation page), pick your server, click Authorize, then connect again."
+  },
+  {
+   "problem": "Messages come back with empty text",
+   "cause": "Message Content Intent is off for the bot, so Discord hides the text of messages that do not mention it.",
+   "fix": "On the Bot page switch on **Message Content Intent**, click **Save Changes**, and read the channel again."
+  },
+  {
+   "problem": "\"The bot is missing a permission for this\"",
+   "cause": "The bot's role lacks the permission the action needs, the channel's own permissions block it, or the member or role being changed ranks above the bot's role.",
+   "fix": "In Discord open Server Settings, Roles, choose the bot's role and switch the permission on (or edit the channel's permissions). For roles and moderation, drag the bot's role above the roles it should manage."
+  },
+  {
+   "problem": "\"Your bot is not in this server any more\"",
+   "cause": "Someone removed the bot from the server, or the server was deleted.",
+   "fix": "Add the bot again with its install link, then reconnect Discord in Awwtomation."
+  },
+  {
+   "problem": "\"channel ... is not in the server\"",
+   "cause": "The channel belongs to a different server. Each connection only reaches the one server it was made for.",
+   "fix": "Connect that server too (choose it in the server list when you connect) and ask the AI to use that connection."
+  }
+ ],
+ "apiBaseUrl": "https://discord.com/api/v10",
+ "rateLimits": "Discord limits each route per channel or server (a few messages per channel every few seconds) and each bot to 50 requests a second overall, answering 429 with the seconds to wait. An address that makes 10,000 refused requests (401, 403 or 429) in 10 minutes is blocked for a while, so Awwtomation stops retrying a refused token. Files can be up to 20 MB each and 25 MB per message unless the server is boosted; Awwtomation uploads up to 10 MB a file.",
+ "sources": [
+  "https://discord.com/developers/docs/quick-start/getting-started",
+  "https://discord.com/developers/docs/topics/oauth2#bot-authorization-flow",
+  "https://discord.com/developers/docs/events/gateway#privileged-intents",
+  "https://discord.com/developers/docs/topics/permissions",
+  "https://discord.com/developers/docs/topics/rate-limits",
+  "https://discord.com/developers/docs/reference",
+  "https://github.com/discord/discord-api-spec"
+ ]
+}

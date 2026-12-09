@@ -1,0 +1,115 @@
+---
+title: "Stamped"
+description: "Connect Stamped to read and answer reviews, questions and NPS, send review requests, and manage loyalty points, rewards and VIP tiers."
+slug: "stamped"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developers.stamped.io/docs/getting-started"
+tagline: "Connect Stamped to read and answer reviews, questions and NPS, send review requests, and manage loyalty points, rewards and VIP tiers."
+---
+You paste two values into Awwtomation from one page in Stamped: your Store Hash and an API key. The API Public Key on the same page is optional. Stamped says API access needs a Professional or Enterprise plan.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://stamped.io/api"},{"label":"Rate limits","value":"Stamped publishes no rate limit. If it answers 429, wait a minute and try again."}]} />
+
+## What you need
+
+- A Stamped account on a Professional or Enterprise plan, which Stamped says the API needs
+- You must be the store owner: only the owner can make API keys
+- No app, redirect URL or review is needed
+
+## Get your Stamped credentials
+
+<Steps>
+
+<Step>
+
+### Open API Keys in Stamped
+
+Sign in at go.stamped.io and open **Settings**. In the menu, click **Reviews Integrations** to open it, then **API Keys**. If you are in the Loyalty app, the same page is under **Loyalty Integrations**, **API Keys**.
+
+[Go to this page in Stamped](https://go.stamped.io/#/settings/api)
+
+<StepScreen console={{"name":"Stamped","theme":"light","brand":"#FF883B","sidebarDark":false,"nav":[{"label":"Settings","icon":"Settings"},{"label":"Customize","icon":"Palette"},{"label":"Coupons","icon":"Gift"},{"label":"SEO","icon":"Megaphone"},{"label":"Importer","icon":"Upload"},{"label":"Stamped IQ","icon":"Brain"},{"label":"Reviews Integrations","icon":"LayoutGrid"}],"topbar":{"search":false,"account":"Acme Store","actions":["Reviews","Loyalty"]}}} screen={{"url":"go.stamped.io/#/settings/api","sidebarActive":"Reviews Integrations","breadcrumb":"Settings / Reviews Integrations / API Keys","bodyTitle":"API Keys","elements":[{"kind":"panel","title":"Your API Keys","fields":[{"label":"API Public Key","value":"pubkey-XXXXXXXXXXXXXXXXXXXXXXXX","placeholder":null,"mono":true},{"label":"Store Hash","value":"••••••","placeholder":null,"mono":true}],"buttons":[{"label":"+ Add API Key","primary":false,"mark":false}]},{"kind":"note","text":"Only store owners can generate keys."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Store Hash
+
+Under **Store Hash**, click **Show** and copy the number. Stamped also calls this the Shop ID: they are the same value. Paste it into **Store Hash** in Awwtomation.
+
+[Go to this page in Stamped](https://go.stamped.io/#/settings/api)
+
+<StepScreen console={{"name":"Stamped","theme":"light","brand":"#FF883B","sidebarDark":false,"nav":[{"label":"Settings","icon":"Settings"},{"label":"Customize","icon":"Palette"},{"label":"Coupons","icon":"Gift"},{"label":"SEO","icon":"Megaphone"},{"label":"Importer","icon":"Upload"},{"label":"Stamped IQ","icon":"Brain"},{"label":"Reviews Integrations","icon":"LayoutGrid"}],"topbar":{"search":false,"account":"Acme Store","actions":["Reviews","Loyalty"]}}} screen={{"url":"go.stamped.io/#/settings/api","sidebarActive":"Reviews Integrations","breadcrumb":"Settings / Reviews Integrations / API Keys","bodyTitle":"API Keys","elements":[{"kind":"panel","title":"Your API Keys","fields":[{"label":"Store Hash","value":"270392","placeholder":null,"mono":true}],"buttons":[{"label":"Show","primary":false,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Make an API key
+
+Click **+ Add API Key** and copy the new key. Click **Edit** beside it if you want to name it Awwtomation. Treat it like a password. Paste it into **API key** in Awwtomation. If your page already lists an older private key that starts with `key-`, that one works here too.
+
+[Go to this page in Stamped](https://go.stamped.io/#/settings/api)
+
+<StepScreen console={{"name":"Stamped","theme":"light","brand":"#FF883B","sidebarDark":false,"nav":[{"label":"Settings","icon":"Settings"},{"label":"Customize","icon":"Palette"},{"label":"Coupons","icon":"Gift"},{"label":"SEO","icon":"Megaphone"},{"label":"Importer","icon":"Upload"},{"label":"Stamped IQ","icon":"Brain"},{"label":"Reviews Integrations","icon":"LayoutGrid"}],"topbar":{"search":false,"account":"Acme Store","actions":["Reviews","Loyalty"]}}} screen={{"url":"go.stamped.io/#/settings/api","sidebarActive":"Reviews Integrations","breadcrumb":"Settings / Reviews Integrations / API Keys","bodyTitle":"API Keys","elements":[{"kind":"panel","title":"Your API Keys","fields":[{"label":"Awwtomation","value":"••••••••••••••••••••••••••••","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":false,"mark":true},{"label":"+ Add API Key","primary":false,"mark":true}]},{"kind":"banner","tone":"warn","text":"A key can read and change everything in the store. Keep it private."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the API Public Key (optional)
+
+At the top of the page, copy **API Public Key**, which starts with `pubkey-`, and paste it into the optional field in Awwtomation. It turns on the tools for what shoppers see on your store and for submitting reviews. It also helps if your store still uses older keys. You can skip it and add it later by connecting again.
+
+[Go to this page in Stamped](https://go.stamped.io/#/settings/api)
+
+<StepScreen console={{"name":"Stamped","theme":"light","brand":"#FF883B","sidebarDark":false,"nav":[{"label":"Settings","icon":"Settings"},{"label":"Customize","icon":"Palette"},{"label":"Coupons","icon":"Gift"},{"label":"SEO","icon":"Megaphone"},{"label":"Importer","icon":"Upload"},{"label":"Stamped IQ","icon":"Brain"},{"label":"Reviews Integrations","icon":"LayoutGrid"}],"topbar":{"search":false,"account":"Acme Store","actions":["Reviews","Loyalty"]}}} screen={{"url":"go.stamped.io/#/settings/api","sidebarActive":"Reviews Integrations","breadcrumb":"Settings / Reviews Integrations / API Keys","bodyTitle":"API Keys","elements":[{"kind":"panel","title":"Your API Keys","fields":[{"label":"API Public Key","value":"pubkey-XXXXXXXXXXXXXXXXXXXXXXXX","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":false,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+Click connect. Awwtomation tries your Store Hash and key straight away against Stamped's reviews API and its newer customer API, and tells you if your store only has one of them or if something is missing.
+
+</Step>
+
+</Steps>
+
+## Add Stamped to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Stamped** to open **Connect Stamped**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="stamped" />
+
+**Check and connect.** As you paste, the form checks the credential with Stamped and shows the account it reached, and whether the key can make changes or is read-only. **Connect Stamped** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Stamped while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Stamped connection Verified and lists anything your store does not have. Ask the AI to summarize last month's reviews or look up a customer's points, and it answers from your store.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Stamped did not accept this Store Hash and key.\"","cause":"The hash or key was copied in part, the key was removed, or the account's plan has no API access.","fix":"Copy both again from **Settings**, **Reviews Integrations**, **API Keys**. Stamped says the API needs a Professional or Enterprise plan, and only the store owner can make keys."},{"problem":"\"That is your API Public Key\"","cause":"The `pubkey-` value went into the API key field.","fix":"Click **+ Add API Key**, and paste that key into **API key**. The public key has its own optional field."},{"problem":"Awwtomation says this store does not have Stamped's V3 API","cause":"Stamped only offers V3 to stores on the Loyalty 2.0 dashboard.","fix":"Reviews, questions and NPS still work, and the tools named legacy cover customers and points on the older program."},{"problem":"Awwtomation says Stamped refused the key on reviews, questions and NPS","cause":"Your store's reviews API still expects the older key pair.","fix":"Connect again with your API Public Key in the optional field. If that does not help, use the older private key that starts with `key-` from the same page."},{"problem":"A tool says it needs your API Public Key","cause":"Routes that show what shoppers see need the public key, and this connection does not have one.","fix":"Copy **API Public Key** from the API Keys page and connect again with it filled in."},{"problem":"A tool says Stamped's public reference does not cover this route","cause":"A few actions, such as replying to a review, use a route from Stamped's own dashboard. Stamped does not promise that API keys work on it.","fix":"Do that action in the Stamped dashboard. The other tools are not affected."},{"problem":"Creating or updating a customer, product or order fails","cause":"On Shopify and BigCommerce, your store owns those records and Stamped keeps them in sync.","fix":"Change the record in your store instead. These tools are meant for headless and custom stores."}]} />
+
+## Related links
+
+- [Stamped API documentation](https://developers.stamped.io/docs/getting-started)
+- [Stamped credentials screen](https://go.stamped.io/#/settings/api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

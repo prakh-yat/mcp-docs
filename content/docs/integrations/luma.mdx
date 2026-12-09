@@ -1,0 +1,100 @@
+---
+title: "Luma"
+description: "Connect Luma to create events, manage guests, tickets and coupons, send invites and email blasts, and work with your calendar's contacts."
+slug: "luma"
+authKind: "oauth"
+category: "Scheduling"
+providerDocsUrl: "https://help.luma.com/p/mcp"
+tagline: "Connect Luma to create events, manage guests, tickets and coupons, send invites and email blasts, and work with your calendar's contacts."
+---
+Nothing has to be typed into Awwtomation. You click Authorize with Luma, sign in to Luma and approve Awwtomation. There is no developer app or callback URL to set up, and any Luma account works. Under More options you can use an API key instead, from a calendar on Luma Plus, for webhooks, cancelling events and organization tools.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://mcp.luma.com"}]} />
+
+## What you need
+
+- A Luma account that manages the events or calendars you want to work with
+- Pop-up blockers must allow the Luma sign-in window to open
+- Only for the API key route: Luma Plus on the calendar
+- Only if the AI should change anything: an owner or admin in Awwtomation to allow write actions
+
+## Get your Luma credentials
+
+<Steps>
+
+<Step>
+
+### Start the connection from Awwtomation
+
+Open the **Luma** connector in Awwtomation and click **Authorize with Luma**. There are no fields to fill in: no API key, no developer app and nothing to register.
+
+</Step>
+
+<Step>
+
+### Sign in to Luma and approve
+
+The window opens on **luma.com**. Sign in with the account that manages your events if you are not signed in already, then click **Authorize**. Luma may show an **Unverified App** notice with Awwtomation's address, because it has not reviewed the app. Your AI will see what this account can see in Luma, and changes are made as this account.
+
+<StepScreen console={{"name":"Luma","theme":"light","brand":"#131517","sidebarDark":false,"nav":[{"icon":"Calendar","label":"Events"},{"icon":"Users","label":"People"},{"icon":"Settings","label":"Settings"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"bodySubtitle":"Once authorized, Awwtomation will be able to view and manage your events, calendars, and guest lists on your behalf.","bodyTitle":"Awwtomation is requesting access","breadcrumb":null,"elements":[{"kind":"banner","tone":"warn","text":"Unverified App. This app (app.awwtomation.com) is not verified by Luma. Only authorize apps you trust."},{"kind":"panel","title":"Approve","fields":[],"buttons":[{"label":"Authorize","mark":true,"primary":true},{"label":"Cancel","mark":false,"primary":false}],"checks":[]}],"sidebarActive":null,"url":"luma.com/oauth/consent"}} />
+
+</Step>
+
+<Step>
+
+### Use an API key instead, if you need one
+
+Optional, and only if you need webhooks, cancelling events or organization tools. It needs **Luma Plus** on the calendar. Open **luma.com/calendar/manage/api-keys**, choose the calendar, generate an API key and copy it. Back in Awwtomation, open **More options**, paste it into **API key** and connect. A key replaces signing in, and each key reaches only the calendar it was made on.
+
+[Go to this page in Luma](https://luma.com/calendar/manage/api-keys)
+
+<StepScreen console={{"name":"Luma","theme":"light","brand":"#131517","sidebarDark":false,"nav":[{"icon":"Calendar","label":"Events"},{"icon":"Users","label":"People"},{"icon":"Settings","label":"Settings"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"bodySubtitle":"Your API Keys give you API access to events that are managed by the calendar. Luma Plus is required to use the API.","bodyTitle":"Manage API Keys","breadcrumb":"Calendar / Settings / Developer","elements":[{"kind":"panel","title":"API key","fields":[{"label":"API key","mono":true,"placeholder":null,"value":"4b71...c0d2"}],"buttons":[{"label":"Generate","mark":true,"primary":true}],"checks":[]},{"kind":"note","text":"This key grants full access to the calendar, so treat it like a password."}],"sidebarActive":"Settings","url":"luma.com/calendar/manage/api-keys"}} />
+
+</Step>
+
+<Step>
+
+### Check it is connected
+
+The Luma card in Awwtomation reads **Connected**. New connections start read-only, so anything that changes Luma or contacts your guests waits until an owner or admin allows write actions in Awwtomation.
+
+<StepScreen console={{"name":"Luma","theme":"light","brand":"#131517","sidebarDark":false,"nav":[{"icon":"Calendar","label":"Events"},{"icon":"Users","label":"People"},{"icon":"Settings","label":"Settings"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"bodyTitle":"Luma","breadcrumb":"Connectors / Luma","elements":[{"kind":"kv","title":"Connection","rows":[["Status","Connected"],["Account","you@example.com"],["Access","Read only"]]}],"sidebarActive":null,"url":"app.awwtomation.com"}} />
+
+</Step>
+
+</Steps>
+
+## Add Luma to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Luma** to open **Connect Luma**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Details.** Fill in the form:
+
+<ConnectFields slug="luma" />
+
+**Connect.** Click **Authorize with Luma**, sign in to Luma and approve the request. Luma signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Luma while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+The Luma card in Awwtomation shows Connected. Asking the AI for the connection profile (`luma_connection_profile`) shows how it is connected and what it can reach, and asking for your upcoming events returns them rather than an authorization error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The sign-in window never opens","cause":"A pop-up blocker is stopping the Luma window.","fix":"Allow pop-ups for Awwtomation in your browser and click Authorize with Luma again."},{"problem":"Luma shows Page Not Found instead of the approval page","cause":"Luma has to read Awwtomation's sign-in details from its address, and could not reach them. This happens on a private or local Awwtomation address.","fix":"Connect from your public Awwtomation address, or use an API key under More options."},{"problem":"\"Your Luma sign-in has ended\"","cause":"The sign-in expired, or Awwtomation's access was removed in Luma.","fix":"Reconnect Luma in Awwtomation. It takes one click and a sign-in."},{"problem":"\"Luma did not accept this API key\"","cause":"The key was copied in part, or it was deleted or replaced.","fix":"Copy it again from your calendar's Developer settings in Luma, or generate a new one."},{"problem":"\"Luma refused this API key\"","cause":"API keys need Luma Plus on the calendar.","fix":"Upgrade the calendar in Luma, or connect by signing in, which needs no plan."},{"problem":"The AI says a tool needs an API key connection","cause":"Webhooks, cancelling events and organization tools are only on Luma's API.","fix":"Reconnect Luma with an API key from a calendar on Luma Plus, under More options."},{"problem":"Luma answers 429","cause":"Luma allows 200 requests a minute per calendar, and 500 for an organization key. Going over blocks the key for one minute.","fix":"Wait a minute, then try again with a narrower request."}]} />
+
+## Related links
+
+- [Luma API documentation](https://help.luma.com/p/mcp)
+- [Luma credentials screen](https://luma.com/calendar/manage/api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

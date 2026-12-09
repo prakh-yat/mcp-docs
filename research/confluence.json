@@ -1,0 +1,356 @@
+{
+  "slug": "confluence",
+  "credentialSummary": "You enter three values into Awwtomation: your Confluence Cloud site (yourcompany.atlassian.net), the email you sign in to Atlassian with, and an Atlassian API token, either a classic one or one with scopes.",
+  "difficulty": "easy",
+  "timeEstimate": "4 min",
+  "prerequisites": [
+    "A Confluence Cloud site on atlassian.net. Confluence Server and Confluence Data Center are not supported",
+    "An Atlassian account that can open Confluence on that site. The MCP works as this account and sees only the spaces and pages it can see",
+    "Access to the inbox of your Atlassian email: if you sign in with a password or a third-party login, Atlassian emails a one-time code before it lets you create a token",
+    "Permission to create API tokens. An organization admin can block them for managed accounts through an authentication policy"
+  ],
+  "console": {
+    "name": "Atlassian account",
+    "entryUrl": "https://id.atlassian.com/manage-profile/security/api-tokens",
+    "theme": "light",
+    "brand": "#0C66E4",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Dana Reyes",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Profile and visibility",
+        "icon": "User"
+      },
+      {
+        "label": "Email",
+        "icon": "Mail"
+      },
+      {
+        "label": "Security",
+        "icon": "Shield"
+      },
+      {
+        "label": "Account preferences",
+        "icon": "Settings"
+      },
+      {
+        "label": "Connected apps",
+        "icon": "Plug"
+      },
+      {
+        "label": "Products",
+        "icon": "LayoutGrid"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Copy your Confluence site address",
+      "body": "Open Confluence in your browser and copy the host from the address bar, for example `yourcompany.atlassian.net` (Confluence itself lives under `/wiki`). The name on its own (`yourcompany`) or a link to any page is enough for Awwtomation. Older sites that still answer on `yourcompany.jira.com` work too.",
+      "url": "https://YOUR-SITE.atlassian.net/wiki",
+      "screen": null
+    },
+    {
+      "title": "Open API tokens in your Atlassian account",
+      "body": "Go to `id.atlassian.com`, open **Security** and click **Create and manage API tokens**, or use the direct link. If Atlassian asks you to verify your identity, enter the one-time code it emails you.",
+      "url": "https://id.atlassian.com/manage-profile/security/api-tokens",
+      "screen": {
+        "url": "id.atlassian.com/manage-profile/security/api-tokens",
+        "sidebarActive": "Security",
+        "breadcrumb": "Atlassian account / Security / API tokens",
+        "bodyTitle": "API tokens",
+        "bodySubtitle": "A script or other process can use an API token to perform basic authentication with Jira Cloud applications or Confluence Cloud.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create API token",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Create API token with scopes",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Created",
+              "Expires",
+              ""
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Docs export",
+                  "sub": "Scopes: read:page:confluence"
+                },
+                "Mar 4, 2026",
+                "Mar 4, 2027",
+                {
+                  "pill": "Revoke",
+                  "tone": "danger"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Create API token makes a classic token that can do whatever your account can. Create API token with scopes limits it to the scopes you pick."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a classic API token",
+      "body": "Click **Create API token**. Name it `Awwtomation`, choose an expiry date between 1 and 365 days from today, and click **Create**. When the token expires, the connection stops working until you paste a new one.",
+      "url": "https://id.atlassian.com/manage-profile/security/api-tokens",
+      "screen": {
+        "url": "id.atlassian.com/manage-profile/security/api-tokens",
+        "sidebarActive": "Security",
+        "breadcrumb": "Atlassian account / Security / API tokens",
+        "bodyTitle": "API tokens",
+        "bodySubtitle": "A script or other process can use an API token to perform basic authentication with Jira Cloud applications or Confluence Cloud.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create an API token",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "mono": false
+              },
+              {
+                "label": "Expiration date",
+                "value": "Oct 25, 2027",
+                "hint": "1 to 365 days from today",
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "Click **Copy to clipboard** in the dialog. Tokens created now start with `ATATT`. Atlassian does not show the token again, so paste it somewhere safe or straight into Awwtomation.",
+      "url": "https://id.atlassian.com/manage-profile/security/api-tokens",
+      "screen": {
+        "url": "id.atlassian.com/manage-profile/security/api-tokens",
+        "sidebarActive": "Security",
+        "breadcrumb": "Atlassian account / Security / API tokens",
+        "bodyTitle": "API tokens",
+        "bodySubtitle": "A script or other process can use an API token to perform basic authentication with Jira Cloud applications or Confluence Cloud.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Your new API token",
+            "fields": [
+              {
+                "label": "API token",
+                "value": "ATATT3xFfGF0****************************9C1A",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy to clipboard",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Done",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Lost it? Revoke the token on this page and create a new one."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Or create a token with scopes",
+      "body": "To limit what the MCP can do, click **Create API token with scopes** instead. Name it and set its expiry, choose **Confluence** as the app, then tick the scopes the tools need: `read:page:confluence`, `read:space:confluence`, `read:comment:confluence`, `read:attachment:confluence`, `read:label:confluence` and `read:content-details:confluence` (search and users) for reading, and `write:page:confluence`, `write:comment:confluence`, `write:label:confluence` and `write:attachment:confluence` to change things. Click **Create** and copy the token. Awwtomation detects a scoped token when you connect and sends it through Atlassian's API gateway, which is the only place Atlassian accepts it.",
+      "url": "https://id.atlassian.com/manage-profile/security/api-tokens",
+      "screen": {
+        "url": "id.atlassian.com/manage-profile/security/api-tokens",
+        "sidebarActive": "Security",
+        "breadcrumb": "Atlassian account / Security / API tokens",
+        "bodyTitle": "API tokens",
+        "bodySubtitle": "A script or other process can use an API token to perform basic authentication with Jira Cloud applications or Confluence Cloud.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create API token with scopes",
+            "fields": [
+              {
+                "label": "App",
+                "value": "Confluence",
+                "mono": false
+              }
+            ],
+            "checks": [
+              {
+                "label": "read:page:confluence",
+                "checked": true,
+                "hint": "Pages and blog posts, with their bodies"
+              },
+              {
+                "label": "read:space:confluence",
+                "checked": true,
+                "hint": "Spaces and their pages"
+              },
+              {
+                "label": "read:content-details:confluence",
+                "checked": true,
+                "hint": "CQL search, users and page restrictions"
+              },
+              {
+                "label": "read:comment:confluence",
+                "checked": true,
+                "hint": "Footer and inline comments"
+              },
+              {
+                "label": "write:page:confluence",
+                "checked": true,
+                "hint": "Create, edit and move pages and blog posts"
+              },
+              {
+                "label": "write:space.permission:confluence",
+                "checked": false,
+                "hint": "Change who can use a space"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Back",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "A scoped token answers 401 for any tool outside its scopes. Tick the scopes for every kind of work you want the AI to do."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Enter the three values in Awwtomation",
+      "body": "In Awwtomation, fill in **Confluence site** with your site address, **Atlassian email** with the email you sign in to Atlassian with, and **API token** with the token you copied. Connect, and Awwtomation checks the token against your site (and Atlassian's API gateway for a scoped token) straight away.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Classic API token",
+      "why": "Created with Create API token. It can do whatever your Confluence account can, works directly against your site, and lets every tool run, including space and site administration if your account is an admin."
+    },
+    {
+      "scope": "API token with scopes",
+      "why": "Created with Create API token with scopes. Only accepted through Atlassian's API gateway, which Awwtomation finds automatically, and any tool outside its scopes answers 401."
+    },
+    {
+      "scope": "read:page:confluence / read:space:confluence",
+      "why": "Pages, blog posts and spaces with their bodies. Without them almost every read fails."
+    },
+    {
+      "scope": "read:content-details:confluence",
+      "why": "CQL search (search_pages, search_by_cql), user lookups and who you are. Without it Awwtomation still connects but search fails."
+    },
+    {
+      "scope": "read:comment:confluence / read:attachment:confluence / read:label:confluence",
+      "why": "Comments, files and labels on pages, and read_page's comment list."
+    },
+    {
+      "scope": "write:page:confluence / write:comment:confluence",
+      "why": "Creating, editing, appending to and moving pages and blog posts, and writing comments."
+    },
+    {
+      "scope": "write:label:confluence / write:attachment:confluence",
+      "why": "Adding and removing labels, and uploading files to pages."
+    },
+    {
+      "scope": "Administration scopes (write:space.permission:confluence, write:configuration:confluence, write:group:confluence)",
+      "why": "Space permissions, site settings and groups. Leave them off unless the AI should change how Confluence is set up."
+    }
+  ],
+  "verify": "Awwtomation marks the Confluence connection Verified, labelled with your site (yourcompany.atlassian.net) and a note saying which Atlassian user it acts as. For a scoped token it also notes that Confluence only allows what the scopes cover. Asking the AI to find a page you know returns its real title and link.",
+  "troubleshooting": [
+    {
+      "problem": "\"Confluence rejected that email and API token for yourcompany.atlassian.net.\"",
+      "cause": "The email is not the one the Atlassian account signs in with, the token was copied incompletely or has expired, or the account cannot open Confluence on that site.",
+      "fix": "Check the email under **Email** in your Atlassian account, create a fresh token and paste it in one piece, and confirm you can open Confluence on that site in your browser."
+    },
+    {
+      "problem": "\"There is no Atlassian Cloud site at yourcompany.atlassian.net.\"",
+      "cause": "The site name is mistyped or belongs to a different Atlassian organization.",
+      "fix": "Copy the host from your browser's address bar while Confluence is open and paste it into **Confluence site**."
+    },
+    {
+      "problem": "\"yourcompany.atlassian.net is an Atlassian site, but Confluence did not answer there.\"",
+      "cause": "The site exists but has no Confluence on it, for example a Jira-only site.",
+      "fix": "Use the site where your spaces live. Its address is in the browser when you open a Confluence page."
+    },
+    {
+      "problem": "The site address is refused as \"not a Confluence Cloud site\"",
+      "cause": "The address is a Confluence Server or Data Center host, or anything other than an atlassian.net (or older jira.com) site.",
+      "fix": "This connector works with Confluence Cloud only. Enter your site's atlassian.net address."
+    },
+    {
+      "problem": "Some tools answer 401 while others work",
+      "cause": "The connection uses a token with scopes, and those tools need a scope it was not given.",
+      "fix": "Create a new token with the missing scopes (or a classic token) and reconnect Confluence with it."
+    },
+    {
+      "problem": "A page you can see answers 404",
+      "cause": "Confluence answers 404 both when a page does not exist and when the connected account cannot see it, for example because of a page restriction or space permission.",
+      "fix": "Check the page id or link, and that the connected account can open the page in Confluence."
+    },
+    {
+      "problem": "There is no way to create an API token, or a working token suddenly stops",
+      "cause": "Your organization admin blocks API tokens for managed accounts through an authentication policy, or the token reached its expiry date (one year at most).",
+      "fix": "Ask your Atlassian organization admin to allow API tokens for your account, or create a new token and reconnect."
+    }
+  ],
+  "apiBaseUrl": "https://YOUR-SITE.atlassian.net/wiki/api/v2",
+  "rateLimits": "API token traffic is governed by Confluence Cloud's burst limits, measured over a few seconds, with extra protection on search, permission and admin endpoints. The hourly points quota (65,000 points an hour for an app on Tier 1) applies to apps, not to API tokens. Throttled requests get 429 with Retry-After and a RateLimit-Reason header.",
+  "sources": [
+    "https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/",
+    "https://support.atlassian.com/confluence/kb/scoped-api-tokens-in-confluence-cloud/",
+    "https://developer.atlassian.com/cloud/confluence/rate-limiting/",
+    "https://developer.atlassian.com/cloud/confluence/scopes-for-oauth-2-3LO-and-forge-apps/",
+    "https://developer.atlassian.com/cloud/confluence/rest/v2/intro/"
+  ]
+}

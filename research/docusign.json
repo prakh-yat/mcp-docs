@@ -1,0 +1,375 @@
+{
+  "slug": "docusign",
+  "credentialSummary": "You paste your Docusign app's Integration Key (Client ID) and a generated Secret Key (Client Secret) into Awwtomation, plus \"demo\" in the Environment box if the key was made in the developer sandbox.",
+  "difficulty": "moderate",
+  "timeEstimate": "8 min",
+  "prerequisites": [
+    "Docusign eSignature account. A free developer account at developers.docusign.com works for testing.",
+    "Account Administrator permissions. Apps and Keys is hidden from non-admin users.",
+    "For a production account, an integration key that has passed Docusign's Go-Live promotion if it was originally created in the demo environment"
+  ],
+  "console": {
+    "name": "Docusign Admin",
+    "entryUrl": "https://admin.docusign.com/apps-and-keys",
+    "theme": "light",
+    "brand": "#4C00FF",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme Supply",
+      "actions": [
+        "Apps",
+        "Support",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Account Profile",
+        "icon": "Building2",
+        "section": "Account"
+      },
+      {
+        "label": "Plan and Billing",
+        "icon": "CreditCard",
+        "section": "Account"
+      },
+      {
+        "label": "Security Settings",
+        "icon": "Shield",
+        "section": "Account"
+      },
+      {
+        "label": "Users",
+        "icon": "Users",
+        "section": "Users and Groups"
+      },
+      {
+        "label": "Groups",
+        "icon": "UsersRound",
+        "section": "Users and Groups"
+      },
+      {
+        "label": "Permission Profiles",
+        "icon": "KeyRound",
+        "section": "Users and Groups"
+      },
+      {
+        "label": "Signing Settings",
+        "icon": "PenLine",
+        "section": "Signing and Sending"
+      },
+      {
+        "label": "Sending Settings",
+        "icon": "Send",
+        "section": "Signing and Sending"
+      },
+      {
+        "label": "Templates",
+        "icon": "FileText",
+        "section": "Signing and Sending"
+      },
+      {
+        "label": "Connect",
+        "icon": "Zap",
+        "section": "Integrations"
+      },
+      {
+        "label": "Apps and Keys",
+        "icon": "Key",
+        "section": "Integrations"
+      },
+      {
+        "label": "Connected Apps",
+        "icon": "Puzzle",
+        "section": "Integrations"
+      },
+      {
+        "label": "Payments",
+        "icon": "CreditCard",
+        "section": "Integrations"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Apps and Keys",
+      "body": "Sign in as an account administrator and go to **Settings → Integrations → Apps and Keys**. Production accounts use `admin.docusign.com/apps-and-keys` and developer accounts use `admindemo.docusign.com/apps-and-keys`.",
+      "url": "https://admin.docusign.com/apps-and-keys",
+      "screen": {
+        "url": "admin.docusign.com/apps-and-keys",
+        "sidebarActive": "Apps and Keys",
+        "breadcrumb": "Settings / Integrations / Apps and Keys",
+        "bodyTitle": "Apps and Keys",
+        "bodySubtitle": "API information and integration keys for this account.",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "API and Keys",
+            "rows": [
+              [
+                "API Account ID",
+                "9c2e****-****-****-****-********71ab"
+              ],
+              [
+                "User ID (GUID)",
+                "3f81****-****-****-****-********02de"
+              ],
+              [
+                "Account Base URI",
+                "https://na4.docusign.net"
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "ADD APP AND INTEGRATION KEY",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "App name",
+              "Integration Key",
+              "Authentication",
+              "Created",
+              ""
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Internal reporting",
+                  "sub": "Web app"
+                },
+                "1a2b3c4d-****-****-****-9f0e1d2c3b4a",
+                {
+                  "pill": "Authorization Code Grant",
+                  "tone": "neutral"
+                },
+                "Mar 4, 2026",
+                "ACTIONS"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The Apps and Integration Keys list shows every app on this Docusign account, each with its own ACTIONS menu."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create an app for Awwtomation",
+      "body": "Click **ADD APP AND INTEGRATION KEY**, enter `Awwtomation` as the App Name, then click **ADD**.",
+      "url": null,
+      "screen": {
+        "url": "admin.docusign.com/apps-and-keys",
+        "sidebarActive": "Apps and Keys",
+        "breadcrumb": "Settings / Integrations / Apps and Keys",
+        "bodyTitle": "Apps and Keys",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Add app and integration key",
+            "fields": [
+              {
+                "label": "App Name",
+                "value": "Awwtomation",
+                "placeholder": "Up to 100 characters",
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "CANCEL",
+                "primary": false
+              },
+              {
+                "label": "ADD",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Integration Key",
+      "body": "Find the Awwtomation row, open its **ACTIONS** menu and choose **EDIT**. In **General Info**, click the copy icon next to **Integration Key** and paste that GUID into Awwtomation's **Integration Key (Client ID)** field.",
+      "url": null,
+      "screen": {
+        "url": "admin.docusign.com/apps-and-keys/Awwtomation",
+        "sidebarActive": "Apps and Keys",
+        "breadcrumb": "Settings / Integrations / Apps and Keys / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Configure authentication and redirect URIs for this app.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "General Info",
+            "fields": [
+              {
+                "label": "App Name",
+                "value": "Awwtomation",
+                "mono": false
+              },
+              {
+                "label": "Integration Key",
+                "value": "1a2b3c4d-****-****-****-9f0e1d2c3b4a",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": false,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The Integration Key is the OAuth client ID. Copy it rather than retyping it."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Answer Yes to storing a secret, then add a secret key",
+      "body": "In the **Authentication** section, under **User Application**, answer **Yes** to \"Is your application able to securely store a client secret?\". Click **ADD SECRET KEY**, copy the generated value into Awwtomation's **Secret Key (Client Secret)** field, then click **SAVE**.",
+      "url": null,
+      "screen": {
+        "url": "admin.docusign.com/apps-and-keys/Awwtomation",
+        "sidebarActive": "Apps and Keys",
+        "breadcrumb": "Settings / Integrations / Apps and Keys / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "tabs": {
+          "items": [
+            "Authentication",
+            "Additional settings",
+            "Service Integration"
+          ],
+          "active": "Authentication"
+        },
+        "elements": [
+          {
+            "kind": "note",
+            "text": "User Application: is your application able to securely store a client secret?"
+          },
+          {
+            "kind": "panel",
+            "title": "Authentication",
+            "checks": [
+              {
+                "label": "Yes",
+                "checked": true,
+                "hint": "Server-side app that can store a secret. Uses Authorization Code Grant."
+              },
+              {
+                "label": "No",
+                "checked": false,
+                "hint": "Single-page or mobile app. Uses PKCE or Implicit Grant instead."
+              },
+              {
+                "label": "Require Proof Key for Code Exchange (PKCE)",
+                "checked": false,
+                "hint": "Optional extra layer for Confidential Authorization Code Grant"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "ADD SECRET KEY",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Secret Key",
+              "Status",
+              "Created"
+            ],
+            "rows": [
+              [
+                "b7c9****-****-****-****-********e11d",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                },
+                "Mar 4, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Copy the secret before you click SAVE. After saving it is masked and cannot be revealed again."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Register Awwtomation's redirect URI",
+      "body": "Scroll to **Additional settings** and click **ADD URI** under **Redirect URIs**. Paste the callback URL exactly as Awwtomation prints it, then click **SAVE**.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Fill in the Environment box in Awwtomation",
+      "body": "Leave **Environment** blank for a live Docusign account. Type `demo` only if the Integration Key came from a developer account.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "signature",
+      "why": "Lets Awwtomation create and send envelopes, read envelope and recipient status, and use templates on behalf of the signed-in user."
+    },
+    {
+      "scope": "extended",
+      "why": "Returns a refresh token so the connection keeps working after the 8-hour access token expires, instead of asking you to reconnect."
+    }
+  ],
+  "verify": "The Docusign connector in Awwtomation flips to Connected and shows the Docusign account name and account ID it bound to. Asking for your recent envelopes returns real envelope IDs and statuses.",
+  "troubleshooting": [
+    {
+      "problem": "invalid_client on connect",
+      "cause": "The Integration Key and Secret Key are from different environments, or the secret was truncated when copied. Keys are not shared between demo and production.",
+      "fix": "Confirm the Environment field matches where the key was created (blank for production, demo for developer), then generate a fresh Secret Key and paste it again."
+    },
+    {
+      "problem": "The redirect URI is not registered for the client_id",
+      "cause": "Awwtomation's callback URL is missing from the app's Redirect URIs list, or differs in case, protocol or trailing slash.",
+      "fix": "Copy the callback exactly as Awwtomation prints it into Additional settings, Redirect URIs, and save."
+    },
+    {
+      "problem": "consent_required",
+      "cause": "The Docusign user has not granted the signature and extended scopes to this integration key, or an admin has locked down individual consent.",
+      "fix": "Re-run the connect flow and accept the consent screen. On locked-down accounts, ask an admin to grant admin consent for the integration key."
+    },
+    {
+      "problem": "Works in demo but 401s in production",
+      "cause": "The integration key was created in the developer environment and never promoted.",
+      "fix": "Run Docusign's Go-Live process to promote the key to production, or create a new key directly in the production account and leave Environment blank."
+    }
+  ],
+  "apiBaseUrl": "https://demo.docusign.net/restapi for developer accounts. For production, the per-account base URI returned by /oauth/userinfo, for example https://na4.docusign.net/restapi",
+  "rateLimits": "Docusign caps eSignature REST API traffic at 1,000 calls per hour per integration key and user, resetting on the hour. Over the cap you get HTTP 429.",
+  "sources": [
+    "https://www.docusign.com/blog/dsdev-new-api-and-keys-page",
+    "https://www.docusign.com/blog/developers/the-trenches-manage-your-docusign-integration-keys",
+    "https://docs.docusign.com/supportdocs/ndse-admin-guide/Content/api-keys.htm",
+    "https://support.docusign.com/s/articles/Redirect-URI-not-registered",
+    "https://documentation.conga.com/en/docusign-services/current/docusign-services-for-administrators/docusign-services-setup/post-installation-configuration/configuring-docusign-oauth-2.0-authentication-integration/setting-up-apps-and-keys-in-docusign-account",
+    "https://developers.docusign.com/platform/auth/authcode/",
+    "https://brand.docusign.com/color"
+  ]
+}

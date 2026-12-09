@@ -1,0 +1,114 @@
+---
+title: "Zendesk"
+description: "Connect Zendesk to manage support tickets, users, organizations, macros, views, triggers, and the help center. MCP setup guide for Claude and ChatGPT."
+slug: "zendesk"
+authKind: "credentials"
+category: "Support & Messaging"
+providerDocsUrl: "https://developer.zendesk.com/api-reference/ticketing/introduction/"
+tagline: "Connect Zendesk to manage support tickets, users, organizations, macros, views, triggers, and the help center."
+---
+You paste three things: your Zendesk subdomain, the email address of the admin who owns the token, and the API token string Zendesk shows once when you create it in Admin Center.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://YOUR-SUBDOMAIN.zendesk.com/api/v2"},{"label":"Rate limits","value":"Account-wide limits are plan-based, around 200 requests per minute on Suite Team and higher on larger plans, up to 2,500 per minute with the High Volume API add-on. Over-limit calls return 429 with a Retry-After header."}]} />
+
+## What you need
+
+- A Zendesk Support or Suite account.
+- The Administrator role. Agents and end users cannot create API tokens.
+- "Allow API token access" turned on for the account. Any admin can switch it off.
+- Do this before 27 October 2026. Zendesk stops issuing new API tokens on that date and deactivates all existing tokens on 30 April 2027.
+
+## Get your Zendesk credentials
+
+<Steps>
+
+<Step>
+
+### Open the API pages in Admin Center
+
+Sign in as an admin and open Admin Center at **`https://<your-subdomain>.zendesk.com/admin`**. In the left sidebar click **Apps and integrations**, then **APIs**.
+
+Open `https://YOUR-SUBDOMAIN.zendesk.com/admin/apps-integrations/apis/zendesk-api/settings` (replace YOUR-SUBDOMAIN with your Zendesk subdomain).
+
+</Step>
+
+<Step>
+
+### Turn on Allow API token access
+
+On the **API configuration** tab, tick **Allow API token access** and click **Save**.
+
+Open `https://YOUR-SUBDOMAIN.zendesk.com/admin/apps-integrations/apis/zendesk-api/settings` (replace YOUR-SUBDOMAIN with your Zendesk subdomain).
+
+<StepScreen console={{"name":"Zendesk Admin Center","theme":"light","brand":"#1F73B7","sidebarDark":false,"nav":[{"label":"Account","icon":"Building2"},{"label":"People","icon":"Users"},{"label":"Channels","icon":"Megaphone"},{"label":"AI","icon":"Sparkles"},{"label":"Workspaces","icon":"Layers"},{"label":"Objects and rules","icon":"Boxes"},{"label":"Apps and integrations","icon":"Plug"}],"topbar":{"search":true,"searchPlaceholder":"Search Admin Center","account":"Acme Support","actions":["Products","Help","Notifications"]}}} screen={{"url":"acme.zendesk.com/admin/apps-integrations/apis/zendesk-api/settings","sidebarActive":"Apps and integrations","breadcrumb":"Apps and integrations / APIs / Zendesk API","bodyTitle":"Zendesk API","bodySubtitle":"Control how applications authenticate against this account's API.","tabs":{"items":["API configuration","API tokens","OAuth clients"],"active":"API configuration"},"elements":[{"kind":"banner","tone":"warn","text":"Token access is currently off. Token-authenticated requests return 401 until you turn it on."},{"kind":"panel","title":"API configuration","fields":[],"checks":[{"label":"Allow API token access","checked":true,"hint":"Off by default. Turn it on before creating a token."},{"label":"Allow password access for end users","checked":false,"hint":"Leave off. Awwtomation never uses a Zendesk password."}],"buttons":[{"label":"Save","primary":true,"mark":true}]},{"kind":"note","text":"Tokens are created on the next tab, API tokens."}]}} />
+
+</Step>
+
+<Step>
+
+### Add an API token
+
+Open the **API tokens** tab and click **Add API token**. Type `Awwtomation` in **Description**.
+
+Open `https://YOUR-SUBDOMAIN.zendesk.com/admin/apps-integrations/apis/zendesk-api/api-tokens` (replace YOUR-SUBDOMAIN with your Zendesk subdomain).
+
+<StepScreen console={{"name":"Zendesk Admin Center","theme":"light","brand":"#1F73B7","sidebarDark":false,"nav":[{"label":"Account","icon":"Building2"},{"label":"People","icon":"Users"},{"label":"Channels","icon":"Megaphone"},{"label":"AI","icon":"Sparkles"},{"label":"Workspaces","icon":"Layers"},{"label":"Objects and rules","icon":"Boxes"},{"label":"Apps and integrations","icon":"Plug"}],"topbar":{"search":true,"searchPlaceholder":"Search Admin Center","account":"Acme Support","actions":["Products","Help","Notifications"]}}} screen={{"url":"acme.zendesk.com/admin/apps-integrations/apis/zendesk-api/api-tokens","sidebarActive":"Apps and integrations","breadcrumb":"Apps and integrations / APIs / Zendesk API","bodyTitle":"Zendesk API","bodySubtitle":"Control how applications authenticate against this account's API.","tabs":{"items":["API configuration","API tokens","OAuth clients"],"active":"API tokens"},"elements":[{"kind":"toolbar","buttons":[{"label":"Add API token","primary":true,"mark":true}]},{"kind":"table","head":["Token","Description","Created","Last used","Status"],"rows":[["****v3Xe",{"t":"Reporting export","sub":"Created by dana@acme.com"},"Mar 4, 2026","Aug 12, 2026",{"pill":"Active","tone":"success"}],["****7bQ1",{"t":"Legacy sync","sub":"Created by ops@acme.com"},"Jan 9, 2026","Never",{"pill":"Deactivated","tone":"danger"}]]},{"kind":"note","text":"An account holds up to 256 tokens. The row menu offers Edit, Deactivate and Delete."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token before you close the dialog
+
+Click **Copy** to take the full token string, then click **Save** to close the dialog.
+
+Open `https://YOUR-SUBDOMAIN.zendesk.com/admin/apps-integrations/apis/zendesk-api/api-tokens` (replace YOUR-SUBDOMAIN with your Zendesk subdomain).
+
+<StepScreen console={{"name":"Zendesk Admin Center","theme":"light","brand":"#1F73B7","sidebarDark":false,"nav":[{"label":"Account","icon":"Building2"},{"label":"People","icon":"Users"},{"label":"Channels","icon":"Megaphone"},{"label":"AI","icon":"Sparkles"},{"label":"Workspaces","icon":"Layers"},{"label":"Objects and rules","icon":"Boxes"},{"label":"Apps and integrations","icon":"Plug"}],"topbar":{"search":true,"searchPlaceholder":"Search Admin Center","account":"Acme Support","actions":["Products","Help","Notifications"]}}} screen={{"url":"acme.zendesk.com/admin/apps-integrations/apis/zendesk-api/api-tokens","sidebarActive":"Apps and integrations","breadcrumb":"Apps and integrations / APIs / Zendesk API","bodyTitle":"Zendesk API","bodySubtitle":"Control how applications authenticate against this account's API.","tabs":{"items":["API configuration","API tokens","OAuth clients"],"active":"API tokens"},"elements":[{"kind":"modal","title":"API token","fields":[{"label":"Description","value":"Awwtomation","mono":false},{"label":"API token","value":"9QpL****v3Xe","mono":true}],"buttons":[{"label":"Copy","primary":false,"mark":true},{"label":"Save","primary":true}]},{"kind":"note","text":"Copy first, then Save. Reopening the token later shows a truncated version only."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste subdomain, email and token into Awwtomation
+
+Enter the **Zendesk subdomain** (the `acme` in `https://acme.zendesk.com`), the **email of the admin who created the token**, and the token itself. The email must be the token owner's.
+
+</Step>
+
+</Steps>
+
+## Add Zendesk to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Zendesk** to open **Connect Zendesk**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="zendesk" />
+
+**Check and connect.** As you paste, the form checks the credential with Zendesk and shows the account it reached, and whether the key can make changes or is read-only. **Connect Zendesk** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Zendesk while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+The Zendesk connection shows Connected in Awwtomation and the Zendesk tools appear. Listing recent tickets or searching users returns rows from your own help desk.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The API configuration page asks you to accept terms","cause":"Nobody has used the API on this account before.","fix":"Tick the terms box and click Get started, then set Allow API token access and Save."},{"problem":"401 \"Couldn't authenticate you\"","cause":"API token access is off, the email does not belong to the token's account, or the token was copied incompletely.","fix":"Tick Allow API token access on the API configuration tab and Save, confirm the email is the admin who created the token, and re-create the token if you are unsure it was copied whole."},{"problem":"The connection worked, then broke about a month later","cause":"From 28 July 2026 Zendesk automatically deactivates API tokens that go 30 days without use.","fix":"Create a fresh API token and update the Awwtomation connection. Plan a move to OAuth before the April 2027 cutoff."},{"problem":"The Add API token button is missing or disabled","cause":"You are not an administrator, the account is at the 256-token limit, or the account is past Zendesk's 27 October 2026 token-creation cutoff.","fix":"Sign in as an admin, delete an unused token to free a slot, and check Zendesk's API token removal announcement for your account's phase."},{"problem":"429 Too Many Requests","cause":"The account-wide per-minute rate limit was exceeded.","fix":"Slow the tool calls down and respect the Retry-After header, or add the High Volume API add-on."}]} />
+
+## Related links
+
+- [Zendesk API documentation](https://developer.zendesk.com/api-reference/ticketing/introduction/)
+- Zendesk credentials screen: `https://YOUR-SUBDOMAIN.zendesk.com/admin/apps-integrations/apis/zendesk-api/api-tokens` (replace YOUR-SUBDOMAIN with your Zendesk subdomain)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

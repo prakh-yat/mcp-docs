@@ -1,0 +1,217 @@
+{
+  "slug": "thinkific",
+  "credentialSummary": "You paste one value into Awwtomation: a Thinkific API Access Token, made under Settings, Code & Analytics, API Access Tokens. No subdomain, no app to install.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Thinkific site on the Grow plan or above (Pro + Growth on some older plans). The Start plan does not include the API",
+    "A site owner or admin login, to reach Settings",
+    "A few features are limited further: multi-item checkout and subscription changes need Plus with Thinkific Payments"
+  ],
+  "console": {
+    "name": "Thinkific",
+    "entryUrl": "https://www.thinkific.com/",
+    "theme": "light",
+    "brand": "#271526",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Sam Lee",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "Manage learning content",
+        "icon": "FileText"
+      },
+      {
+        "label": "Market & sell",
+        "icon": "Tag"
+      },
+      {
+        "label": "Manage students",
+        "icon": "Users"
+      },
+      {
+        "label": "Design your site",
+        "icon": "Table"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Code & Analytics in your site's settings",
+      "body": "Sign in to your Thinkific site's admin, click **Settings**, then open the **Code & Analytics** tab and scroll to the **API Access Tokens** section. If you see only an **API** section with a key, keep scrolling: Awwtomation needs an API Access Token, not that older API key.",
+      "url": null,
+      "screen": {
+        "url": "your-site.thinkific.com/manage/settings",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Code & Analytics",
+        "bodyTitle": "Settings",
+        "tabs": {
+          "items": [
+            "General",
+            "Code & Analytics"
+          ],
+          "active": "Code & Analytics"
+        },
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Add API access token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "empty",
+            "text": "API Access Tokens",
+            "hint": "Tokens you add show here with their name and expiry date."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Add a token and choose its expiry",
+      "body": "Click **Add API access token**, enter a name such as **Awwtomation**, choose an expiry date and click **Save**. The token stops working on that date, so pick one that suits you and note it somewhere: you will make a new one then.",
+      "url": null,
+      "screen": {
+        "url": "your-site.thinkific.com/manage/settings",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Code & Analytics / API Access Tokens",
+        "bodyTitle": "Add API access token",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "New token",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation"
+              },
+              {
+                "label": "Expiry date",
+                "value": "Choose a date"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Save",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "Copy the value under **API Access Token** now. Thinkific shows it only once; afterwards only the name and expiry date are listed.",
+      "url": null,
+      "screen": {
+        "url": "your-site.thinkific.com/manage/settings",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Code & Analytics / API Access Tokens",
+        "bodyTitle": "API Access Tokens",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Copy this now. These values are only shown once."
+          },
+          {
+            "kind": "panel",
+            "title": "Awwtomation",
+            "fields": [
+              {
+                "label": "API Access Token",
+                "value": "••••••••••••••••••••••••••••••••a7c4",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation",
+      "body": "In Awwtomation, paste the token into **API Access Token** and connect. Awwtomation checks it and shows your site's name. The token reaches only that one site, so there is nothing more to choose.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "API Access Token",
+      "why": "Thinkific tokens have no scopes: a token can do what a site admin can, on the one site it was made on. Turn off write actions in Awwtomation to keep the AI read-only."
+    },
+    {
+      "scope": "Your plan",
+      "why": "The API needs Grow or above. Features your plan does not include, such as multi-item checkout or subscription changes on Plus, are refused by Thinkific for those calls."
+    },
+    {
+      "scope": "Thinkific Payments",
+      "why": "Payment failure, refund, subscription and abandoned cart data and events only exist for sites that use Thinkific Payments."
+    }
+  ],
+  "verify": "Awwtomation marks the Thinkific connection Verified with your site's name and records its web address and currency. Asking the AI to list your courses returns them.",
+  "troubleshooting": [
+    {
+      "problem": "Thinkific did not accept this token",
+      "fix": "The token was removed, has passed its expiry date, or was not copied whole; or you copied the older API key rather than an API Access Token. A site below the Grow plan gets the same answer. Check the plan, make a new token under Code & Analytics and paste that."
+    },
+    {
+      "problem": "A course is missing, or a course id says not found",
+      "fix": "Courses made with the new course builder are not in Thinkific's REST API. Ask the AI to use list_courses_graphql and get_course_graphql, which reach them."
+    },
+    {
+      "problem": "A student only has the free preview",
+      "fix": "Thinkific treats an enrollment with no activation date as a preview. Awwtomation's tools give full access unless asked otherwise; for an existing enrollment, ask the AI to activate it with update_enrollment."
+    },
+    {
+      "problem": "A call says the API rate limit was exceeded",
+      "fix": "Thinkific allows 120 REST requests a minute per site, 10 at a time, and 2000 GraphQL points a minute. Wait a minute, and ask for fewer rows at a time."
+    },
+    {
+      "problem": "A feature is refused as forbidden",
+      "fix": "Thinkific limits some features by plan, and enrollment changes need Grow or above. Check which plan the site is on."
+    },
+    {
+      "problem": "A beta tool stopped working or changed",
+      "fix": "Tools marked Beta use Thinkific's beta GraphQL API, which it may change without notice. Tell Awwtomation support which tool it was."
+    }
+  ],
+  "apiBaseUrl": "https://api.thinkific.com/api/public/v1",
+  "rateLimits": "REST: 120 requests a minute per site and 10 at a time, with a 429 and a RateLimit-Reset header past that; Plus sites can ask for more. GraphQL: 2000 cost points a minute, 1000 in one query, depth 15, 100 rows a page.",
+  "sources": [
+    "https://developers.thinkific.com/api/api-documentation",
+    "https://developers.thinkific.com/api/webhooks-api",
+    "https://support.thinkific.dev/hc/en-us/articles/38357676036887-Authorization-using-API-Access-Token",
+    "https://support.thinkific.dev/hc/en-us/articles/22112790485655",
+    "https://support.thinkific.dev/hc/en-us/articles/4422684774935-REST-API-Rate-Limits",
+    "https://support.thinkific.dev/hc/en-us/articles/22113098742935-GraphQL-Query-Limitations",
+    "https://studio.apollographql.com/public/thinkific-unified-graph/variant/stable-production/schema/reference",
+    "https://www.thinkific.com/pricing/"
+  ]
+}

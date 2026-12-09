@@ -1,0 +1,114 @@
+---
+title: "Calendly"
+description: "Connect Calendly to manage users, event types, scheduled events and invitees, availability, and routing forms. MCP setup guide for Claude and ChatGPT."
+slug: "calendly"
+authKind: "credentials"
+category: "Scheduling"
+providerDocsUrl: "https://developer.calendly.com/how-to-authenticate-with-personal-access-tokens"
+tagline: "Connect Calendly to manage users, event types, scheduled events and invitees, availability, and routing forms."
+---
+You end up pasting one Calendly personal access token, generated under Automations → Integrations & apps → API and webhooks and shown only once.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.calendly.com"},{"label":"Rate limits","value":"Calendly throttles per token but does not publish a fixed public figure. When you exceed it the API returns HTTP 429 with a Retry-After header, so back off for that many seconds and retry."}]} />
+
+## What you need
+
+- A Calendly account you can sign in to
+- Access to the email inbox on that account, because Calendly sends a verification code before it issues the token
+- A paid plan for the scheduling and webhook endpoints. Standard, Teams, Enterprise or legacy Professional all work
+- An account that can already see the event types and scheduled events you want Awwtomation to reach, because the token inherits your own user's permissions
+
+## Get your Calendly credentials
+
+<Steps>
+
+<Step>
+
+### Open the API and webhooks integration
+
+Click **Automations** in the left sidebar, then select the **Integrations & apps** tab. Find the **API and webhooks** tile and open it.
+
+[Go to this page in Calendly](https://calendly.com/integrations/api_webhooks)
+
+<StepScreen console={{"name":"Calendly","theme":"light","brand":"#006BFF","sidebarDark":false,"nav":[{"label":"Scheduling","icon":"CalendarDays"},{"label":"Calendar","icon":"Calendar"},{"label":"Notetaker","icon":"FileText"},{"label":"Contacts","icon":"Users"},{"label":"Payments","icon":"CreditCard"},{"label":"Automations","icon":"Zap"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Ops","actions":["Create","Help","Notifications"]}}} screen={{"url":"calendly.com/integrations","sidebarActive":"Automations","breadcrumb":"Automations / Integrations & apps","bodyTitle":"Integrations & apps","bodySubtitle":"Connect Calendly to the tools your team already uses.","tabs":{"items":["Workflows","Integrations & apps"],"active":"Integrations & apps"},"elements":[{"kind":"table","head":["App","Category","Status"],"rows":[[{"t":"Google Calendar","sub":"Two-way sync"},"Calendar",{"pill":"Connected","tone":"success"}],[{"t":"Zoom","sub":"Auto-created meeting links"},"Video conferencing",{"pill":"Connected","tone":"success"}],[{"t":"API and webhooks","sub":"Personal access tokens and webhook subscriptions"},"Developer tools",{"pill":"Available","tone":"neutral"}]]},{"kind":"note","text":"The tile sits under Developer tools in the integrations grid. Integrations & apps used to be its own sidebar item before Calendly moved it into Automations."}]}} />
+
+</Step>
+
+<Step>
+
+### Start a new personal access token
+
+On the **API and webhooks** page, click **Get a token now**. If you already have tokens listed, click **Generate new token** instead.
+
+[Go to this page in Calendly](https://calendly.com/integrations/api_webhooks)
+
+<StepScreen console={{"name":"Calendly","theme":"light","brand":"#006BFF","sidebarDark":false,"nav":[{"label":"Scheduling","icon":"CalendarDays"},{"label":"Calendar","icon":"Calendar"},{"label":"Notetaker","icon":"FileText"},{"label":"Contacts","icon":"Users"},{"label":"Payments","icon":"CreditCard"},{"label":"Automations","icon":"Zap"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Ops","actions":["Create","Help","Notifications"]}}} screen={{"url":"calendly.com/integrations/api_webhooks","sidebarActive":"Automations","breadcrumb":"Automations / Integrations & apps / API and webhooks","bodyTitle":"API and webhooks","bodySubtitle":"Build on the Calendly API with personal access tokens and webhook subscriptions.","tabs":{"items":["Personal access tokens","Webhook subscriptions"],"active":"Personal access tokens"},"elements":[{"kind":"table","head":["Name","Created","Last used","Status"],"rows":[[{"t":"zapier-prod","sub":"Created by you"},"Mar 4, 2026","Mar 9, 2026",{"pill":"Active","tone":"success"}]]},{"kind":"toolbar","buttons":[{"label":"Generate new token","primary":true,"mark":true},{"label":"Read the API docs","primary":false}]},{"kind":"note","text":"First-time users see a Get a token now button where the table would be."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the token and create it
+
+Under **Choose a name for this token**, type a name you will recognise later, such as `awwtomation`. Click **Create token**.
+
+<StepScreen console={{"name":"Calendly","theme":"light","brand":"#006BFF","sidebarDark":false,"nav":[{"label":"Scheduling","icon":"CalendarDays"},{"label":"Calendar","icon":"Calendar"},{"label":"Notetaker","icon":"FileText"},{"label":"Contacts","icon":"Users"},{"label":"Payments","icon":"CreditCard"},{"label":"Automations","icon":"Zap"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Ops","actions":["Create","Help","Notifications"]}}} screen={{"url":"calendly.com/integrations/api_webhooks","sidebarActive":"Automations","breadcrumb":"Automations / Integrations & apps / API and webhooks","bodyTitle":"API and webhooks","elements":[{"kind":"modal","title":"Create your personal access token","fields":[{"label":"Choose a name for this token","value":"awwtomation","placeholder":"e.g. My integration","mono":false}],"buttons":[{"label":"Create token","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"There are no scope checkboxes. The token carries your own account permissions."}]}} />
+
+</Step>
+
+<Step>
+
+### Enter the emailed authentication code
+
+Calendly emails you an authentication code. Open the email, then type the code into the verification prompt to continue.
+
+<StepScreen console={{"name":"Calendly","theme":"light","brand":"#006BFF","sidebarDark":false,"nav":[{"label":"Scheduling","icon":"CalendarDays"},{"label":"Calendar","icon":"Calendar"},{"label":"Notetaker","icon":"FileText"},{"label":"Contacts","icon":"Users"},{"label":"Payments","icon":"CreditCard"},{"label":"Automations","icon":"Zap"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Ops","actions":["Create","Help","Notifications"]}}} screen={{"url":"calendly.com/integrations/api_webhooks","sidebarActive":"Automations","breadcrumb":"Automations / Integrations & apps / API and webhooks","bodyTitle":"API and webhooks","elements":[{"kind":"banner","tone":"info","text":"We sent a code to you@example.com. Enter it to finish creating this token."},{"kind":"modal","title":"Verify it's you","fields":[{"label":"Authentication code","value":"••••••","placeholder":"6-digit code","mono":true}],"buttons":[{"label":"Verify","primary":true,"mark":true},{"label":"Resend code","primary":false}]},{"kind":"note","text":"This step is new. Older walkthroughs go straight from Create token to the token value."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token into Awwtomation
+
+Click **Copy token** and paste the value into Awwtomation's **Personal Access Token** field.
+
+<StepScreen console={{"name":"Calendly","theme":"light","brand":"#006BFF","sidebarDark":false,"nav":[{"label":"Scheduling","icon":"CalendarDays"},{"label":"Calendar","icon":"Calendar"},{"label":"Notetaker","icon":"FileText"},{"label":"Contacts","icon":"Users"},{"label":"Payments","icon":"CreditCard"},{"label":"Automations","icon":"Zap"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Ops","actions":["Create","Help","Notifications"]}}} screen={{"url":"calendly.com/integrations/api_webhooks","sidebarActive":"Automations","breadcrumb":"Automations / Integrations & apps / API and webhooks","bodyTitle":"API and webhooks","elements":[{"kind":"modal","title":"Your personal access token","fields":[{"label":"Token","value":"eyJraWQ****Qk9hZ","mono":true}],"buttons":[{"label":"Copy token","primary":true,"mark":true},{"label":"Done","primary":false}]},{"kind":"note","text":"Close this dialog and the value is gone. Calendly never redisplays it."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Calendly to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Calendly** to open **Connect Calendly**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="calendly" />
+
+**Check and connect.** As you paste, the form checks the credential with Calendly and shows the account it reached, and whether the key can make changes or is read-only. **Connect Calendly** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Calendly while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the connector as Connected with your Calendly name and organization URI. A test call listing event types returns your booking pages.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized on every call","cause":"The token was truncated on copy, or a stale token from a deleted Calendly user is being reused.","fix":"Generate a fresh token from Automations → Integrations & apps → API and webhooks and paste the whole string with no leading or trailing spaces."},{"problem":"You closed the token dialog before copying","cause":"Calendly does not store or redisplay the token value anywhere.","fix":"Delete the token from the Personal access tokens list and generate a new one."},{"problem":"The verification code never arrives","cause":"Calendly sends the code to the account email, which may be filtered or delayed.","fix":"Check spam and any shared-inbox rules, then click Resend code. The code is tied to the sign-in email on the Calendly account, not to your Awwtomation login."},{"problem":"403 Forbidden on webhook or scheduling endpoints","cause":"The Calendly account is on a free plan, or your user role is not an admin or owner of the organization.","fix":"Upgrade to Standard or Teams and above, or create the token from an account with organization admin rights."},{"problem":"403 on the activity log or invitee-deletion tools","cause":"Those endpoints are Enterprise only regardless of token.","fix":"Skip those tools, or connect a token from an Enterprise organization."},{"problem":"429 Too Many Requests","cause":"Too many calls in a short window from the same token.","fix":"Wait out the Retry-After header. Awwtomation retries automatically, so space out large sync jobs."}]} />
+
+## Related links
+
+- [Calendly API documentation](https://developer.calendly.com/how-to-authenticate-with-personal-access-tokens)
+- [Calendly credentials screen](https://calendly.com/integrations/api_webhooks)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

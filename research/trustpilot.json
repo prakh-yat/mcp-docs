@@ -1,0 +1,223 @@
+{
+  "slug": "trustpilot",
+  "credentialSummary": "You end up pasting a Trustpilot API key and Secret key from one application in Trustpilot Business, plus the domain your company is listed under, and the business user id of an Admin or Manager if you want to send invitations.",
+  "difficulty": "moderate",
+  "timeEstimate": "8 min",
+  "prerequisites": [
+    "Trustpilot Business account with a claimed profile for your domain",
+    "API access is included in Enterprise. On Premium it needs the API Module add-on, so it is not available on lower plans",
+    "Admin role in Trustpilot Business, since a 403 Forbidden on the private endpoints is almost always a missing admin right",
+    "For invitations only: the Trustpilot user you send on behalf of must have the Admin or Manager role",
+    "For the six ds_ tools only: a separate Trustpilot Data Solutions subscription, which has its own key"
+  ],
+  "console": {
+    "name": "Trustpilot Business",
+    "entryUrl": "https://businessapp.b2b.trustpilot.com/applications",
+    "theme": "light",
+    "brand": "#00B67A",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search reviews",
+      "account": "Acme Supply Co.",
+      "actions": ["Help", "Notifications"]
+    },
+    "nav": [
+      {"label": "Home", "icon": "House"},
+      {"label": "Manage reviews", "icon": "Star", "badge": "24"},
+      {"label": "Get reviews", "icon": "Megaphone"},
+      {"label": "Analytics", "icon": "ChartBar"},
+      {"label": "Share & promote", "icon": "Share2"},
+      {"label": "Integrations", "icon": "Plug"},
+      {"label": "Settings", "icon": "Settings"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the Trustpilot APIs page",
+      "body": "Sign in at `businessapp.b2b.trustpilot.com` and go to **Get reviews → Invitation methods**. Scroll down, click **Try a different way to get reviews**, then click **Trustpilot API**.",
+      "url": "https://businessapp.b2b.trustpilot.com/applications",
+      "screen": {
+        "url": "businessapp.b2b.trustpilot.com/applications",
+        "sidebarActive": "Get reviews",
+        "breadcrumb": "Get reviews / Invitation methods / Trustpilot API",
+        "bodyTitle": "Trustpilot APIs",
+        "bodySubtitle": "Create applications and manage the keys that call the Trustpilot APIs.",
+        "elements": [
+          {"kind": "banner", "tone": "info", "text": "API access is included in Enterprise. Premium plans can access it with the API Module add-on."},
+          {
+            "kind": "table",
+            "head": ["Application name", "API key", "Domains", "Created"],
+            "rows": [
+              [{"t": "Website widget", "sub": "Created by Dana Reid"}, "4Kx9****7b1c", "www.example.com", "Mar 4, 2026"]
+            ]
+          },
+          {"kind": "note", "text": "Each row under Your applications is one application. The API key and the Secret must come from the same row."}
+        ]
+      }
+    },
+    {
+      "title": "Create a new application",
+      "body": "Under **Create a new application**, enter a name such as `Awwtomation` and enter the domains you want to use for redirect URIs, one per line. Click **Create Application**.",
+      "url": "https://businessapp.b2b.trustpilot.com/applications",
+      "screen": {
+        "url": "businessapp.b2b.trustpilot.com/applications",
+        "sidebarActive": "Get reviews",
+        "breadcrumb": "Get reviews / Invitation methods / Trustpilot API",
+        "bodyTitle": "Trustpilot APIs",
+        "bodySubtitle": "Create applications and manage the keys that call the Trustpilot APIs.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Create a new application",
+            "fields": [
+              {"label": "Application name", "value": "Awwtomation", "placeholder": "e.g. Review sync", "mono": false},
+              {"label": "Domains", "value": "www.example.com", "placeholder": "www.yourdomain.com", "mono": true}
+            ],
+            "checks": [],
+            "buttons": [
+              {"label": "Create Application", "primary": true, "mark": true},
+              {"label": "Cancel", "primary": false}
+            ]
+          },
+          {"kind": "note", "text": "Only an Admin can create an application."}
+        ]
+      }
+    },
+    {
+      "title": "Reveal and copy both keys",
+      "body": "Find the new row under **Your applications** and click the **Eye** icon to reveal the API key and the Secret. Click the copy icon beside each value and paste both into Awwtomation.",
+      "url": "https://businessapp.b2b.trustpilot.com/applications",
+      "screen": {
+        "url": "businessapp.b2b.trustpilot.com/applications",
+        "sidebarActive": "Get reviews",
+        "breadcrumb": "Get reviews / Invitation methods / Trustpilot API",
+        "bodyTitle": "Your applications",
+        "elements": [
+          {
+            "kind": "table",
+            "head": ["Application name", "Status", "Created"],
+            "rows": [
+              [{"t": "Awwtomation", "sub": "www.example.com"}, {"pill": "Enabled", "tone": "success"}, "Mar 4, 2026"]
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Awwtomation",
+            "rows": [
+              ["API key (Client ID)", "9fQ2mT****a41c"],
+              ["Secret (Client Secret)", "s3cr****9d02"]
+            ]
+          },
+          {"kind": "note", "text": "Awwtomation exchanges the pair server-side for a client_credentials token at api.trustpilot.com/v1/oauth/oauth-business-users-for-applications/accesstoken."}
+        ]
+      }
+    },
+    {
+      "title": "Enter the domain your company is listed under",
+      "body": "Paste your website URL or your Trustpilot profile link into Awwtomation's **Business domain** field. Copy the domain exactly as it appears in your `trustpilot.com/review/...` URL.",
+      "url": "https://developers.trustpilot.com/business-units-api"
+    },
+    {
+      "title": "Copy your business user id (invitations only)",
+      "body": "Go to **Settings → Business settings → Users**, open the profile of the Admin or Manager who will send invitations, and copy their id. Leave Awwtomation's **Business user id** field blank if you are not sending invitations.",
+      "url": "https://developers.trustpilot.com/invitation-api",
+      "screen": {
+        "url": "businessapp.b2b.trustpilot.com/settings/users",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Business settings / Users",
+        "bodyTitle": "Users",
+        "bodySubtitle": "People who can sign in to this Trustpilot Business account.",
+        "elements": [
+          {"kind": "toolbar", "buttons": [{"label": "Add user", "primary": true}]},
+          {
+            "kind": "table",
+            "head": ["Name", "Email", "Role"],
+            "rows": [
+              [{"t": "Dana Reid", "sub": "Business user id 62a1****f0d9"}, "dana@example.com", {"pill": "Admin", "tone": "success"}],
+              [{"t": "Sam Okoro", "sub": "Business user id 7b4e****11c8"}, "sam@example.com", {"pill": "Manager", "tone": "neutral"}],
+              [{"t": "Alex Vidal", "sub": "Business user id 91df****40ab"}, "alex@example.com", {"pill": "Review manager", "tone": "warn"}]
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Dana Reid",
+            "rows": [
+              ["Business user id", "62a1****f0d9"],
+              ["Role", "Admin"]
+            ]
+          },
+          {"kind": "note", "text": "Only Admin and Manager users can be named as the invitation sender."}
+        ]
+      }
+    },
+    {
+      "title": "Add a Data Solutions API key (optional)",
+      "body": "Generate the key in the Data Solutions web app and paste it into Awwtomation's **Data Solutions API key** field. Leave the field blank if you do not have that subscription.",
+      "url": "https://developers.trustpilot.com/"
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Private business unit endpoints",
+      "why": "Reading unreplied reviews, posting replies and tagging feedback all sit behind the private /v1/private/business-units routes, which need the application API key and Secret, not just a public key."
+    },
+    {
+      "scope": "x-business-user-id",
+      "why": "Trustpilot documents that the user id \"can be found in business application's user profile page, and the user must have either Admin or Manager role\". The header is required on invitation calls made with a client_credentials token."
+    },
+    {
+      "scope": "Data Solutions key",
+      "why": "A separate product subscription. It unlocks only the ds_ tools and cannot read or reply to your private reviews."
+    }
+  ],
+  "verify": "Awwtomation shows the Trustpilot connector as Connected and displays your business unit name, domain, current TrustScore and review count on the connector card.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Trustpilot documents this as \"Unauthorized. The request lacked valid authentication.\" and notes it is \"often caused if the wrong authentication type is given with the request\". In practice the API key and Secret were taken from two different applications.",
+      "fix": "Go back to Get reviews → Invitation methods → Try a different way to get reviews → Trustpilot API, click the Eye icon on a single application row, and copy the API key and Secret from that one row."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "Trustpilot's error reference attributes this to admin rights or plan level.",
+      "fix": "Trustpilot's own advice: \"Make sure you have admin status and that you are signed up to the relevant Trustpilot plan.\" Ask an Admin to create the application, or add the API Module to your Premium plan."
+    },
+    {
+      "problem": "404 on every business-unit call",
+      "cause": "The domain entered is not the one the profile is listed under, for example example.com instead of www.example.com.",
+      "fix": "Open your public Trustpilot profile and copy the domain exactly as it appears in the trustpilot.com/review/... URL."
+    },
+    {
+      "problem": "Invitations fail but reviews work",
+      "cause": "The business user id is missing, or belongs to a user without the Admin or Manager role.",
+      "fix": "Go to Settings → Business settings → Users, open an Admin or Manager profile, and paste that id into the Business user id field."
+    },
+    {
+      "problem": "The Data Solutions key is rejected on ds_ tools",
+      "cause": "Data Solutions is a separate paid Trustpilot product with its own console. Its key is not created on the Trustpilot APIs screen.",
+      "fix": "Generate the key inside the Data Solutions web app and paste that value, not the application API key."
+    },
+    {
+      "problem": "Credentials stop working after a while",
+      "cause": "The application was disabled or removed in Trustpilot Business.",
+      "fix": "Trustpilot does not rotate keys on a schedule, so the same pair stays valid until someone disables or removes the application. Check the toggle on Your applications, or create a new application and paste the new pair."
+    }
+  ],
+  "apiBaseUrl": "https://api.trustpilot.com/v1",
+  "rateLimits": "Trustpilot recommends staying under 833 calls per 5 minutes and 10,000 calls per hour.",
+  "sources": [
+    "https://developers.trustpilot.com/",
+    "https://developers.trustpilot.com/introduction",
+    "https://developers.trustpilot.com/authentication",
+    "https://developers.trustpilot.com/grant-type-client-credentials/",
+    "https://developers.trustpilot.com/rate-limiting/",
+    "https://developers.trustpilot.com/common-error-messages/",
+    "https://developers.trustpilot.com/api-module-overview/",
+    "https://developers.trustpilot.com/business-units-api",
+    "https://developers.trustpilot.com/invitation-api",
+    "https://help.trustpilot.com/s/article/How-to-use-Trustpilot-APIs",
+    "https://help.trustpilot.com/s/article/Manage-Trustpilot-Business-users",
+    "https://help.trustpilot.com/s/article/Add-a-service-review-TrustBox-widget"
+  ]
+}

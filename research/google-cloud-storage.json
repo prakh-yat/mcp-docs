@@ -1,0 +1,597 @@
+{
+  "slug": "google-cloud-storage",
+  "credentialSummary": "You end up pasting a service account's JSON key file, and the project comes from the file. If your organization blocks service account keys, you paste the OAuth Client ID and Client Secret of a Web application client you create instead.",
+  "difficulty": "easy",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A Google Cloud project with Cloud Storage, and a role that can create service accounts and keys in it, such as Owner, or Service Account Admin with Service Account Key Admin",
+    "Billing on the project that holds your buckets. Google asks for it before a bucket can be created",
+    "For the OAuth route only: the Awwtomation callback URL, copied from the Google Cloud Storage connect form. Personal gmail.com accounts can only use the External audience; Internal needs a Google Workspace organisation"
+  ],
+  "console": {
+    "name": "Google Cloud console",
+    "entryUrl": "https://console.cloud.google.com/iam-admin/serviceaccounts",
+    "theme": "light",
+    "brand": "#0B57D0",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search (/) for resources, docs, products, and more",
+      "account": "acme-storage",
+      "actions": [
+        "Cloud Shell",
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "IAM",
+        "icon": "Users",
+        "section": "IAM & Admin"
+      },
+      {
+        "label": "Service Accounts",
+        "icon": "KeyRound",
+        "section": "IAM & Admin"
+      },
+      {
+        "label": "Enabled APIs & services",
+        "icon": "Layers",
+        "section": "APIs & Services"
+      },
+      {
+        "label": "Library",
+        "icon": "Boxes",
+        "section": "APIs & Services"
+      },
+      {
+        "label": "Credentials",
+        "icon": "Key",
+        "section": "APIs & Services"
+      },
+      {
+        "label": "Overview",
+        "icon": "House",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Branding",
+        "icon": "Palette",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Audience",
+        "icon": "Users",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Clients",
+        "icon": "KeyRound",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Data access",
+        "icon": "Shield",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Verification center",
+        "icon": "BadgeCheck",
+        "section": "Google Auth Platform"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Create a service account",
+      "body": "Open **IAM & Admin → Service Accounts**, pick your project in the top bar and click **Create service account**. Enter a **Service account name** such as Awwtomation. Google fills in the ID from it. Click **Create and continue**.",
+      "url": "https://console.cloud.google.com/iam-admin/serviceaccounts/create",
+      "screen": {
+        "url": "console.cloud.google.com/iam-admin/serviceaccounts/create",
+        "sidebarActive": "Service Accounts",
+        "breadcrumb": "IAM & Admin / Service Accounts / Create service account",
+        "bodyTitle": "Create service account",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Service account details",
+            "fields": [
+              {
+                "label": "Service account name",
+                "value": "Awwtomation",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Service account ID",
+                "value": "awwtomation",
+                "placeholder": null,
+                "mono": true
+              },
+              {
+                "label": "Service account description",
+                "value": "",
+                "placeholder": "Optional",
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Create and continue",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Done",
+                "primary": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Give it a Storage role",
+      "body": "Under **Permissions**, add one role. **Storage Admin** lets the AI manage buckets, files and access. **Storage Object User** lets it read and change files, and **Storage Object Viewer** only read them. Those two cannot list buckets, so add **Storage Bucket Viewer** as well, or tell the AI your bucket name. Click **Continue**, then **Done**. To limit it to one bucket, leave the role off here, then open the bucket's **Permissions** tab in Cloud Storage and grant the role to the account's email address.",
+      "url": null,
+      "screen": {
+        "url": "console.cloud.google.com/iam-admin/serviceaccounts/create",
+        "sidebarActive": "Service Accounts",
+        "breadcrumb": "IAM & Admin / Service Accounts / Create service account",
+        "bodyTitle": "Create service account",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Permissions (optional)",
+            "fields": [
+              {
+                "label": "Role",
+                "value": "Storage Object User",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Continue",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The next step, Principals with access, is optional. Click Done."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Download a JSON key",
+      "body": "Click the new account's email address in the list. Open the **Keys** tab, click **Add key**, then **Create new key**. Choose **JSON** and click **Create**. Your browser downloads the file. Anyone with it can use this account, so keep it safe and delete it once it is connected. If Google says key creation is blocked by an organization policy, go to the steps below that start with \"If keys are blocked\".",
+      "url": "https://console.cloud.google.com/iam-admin/serviceaccounts",
+      "screen": {
+        "url": "console.cloud.google.com/iam-admin/serviceaccounts",
+        "sidebarActive": "Service Accounts",
+        "breadcrumb": "IAM & Admin / Service Accounts / awwtomation / Keys",
+        "bodyTitle": "Keys",
+        "bodySubtitle": "awwtomation@acme-storage.iam.gserviceaccount.com",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Add key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Create private key",
+            "fields": [
+              {
+                "label": "Key type",
+                "value": "JSON",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "Open the downloaded file in any text editor and copy everything in it. On Awwtomation's Google Cloud Storage connect form, paste it into **Service account key** and click **Continue**. No consent screen follows, and there is nothing else to fill in: the project comes from the key. If your buckets are in another project, enter its ID under **More options → Google Cloud project ID**.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "If keys are blocked: check the Cloud Storage JSON API is enabled",
+      "body": "Pick the project in the top bar and open **APIs & Services → Library**. Search for **Google Cloud Storage JSON API**. Google turns it on automatically in new projects, so click **Enable** only if an older project shows it off.",
+      "url": "https://console.cloud.google.com/apis/library/storage-api.googleapis.com",
+      "screen": {
+        "url": "console.cloud.google.com/apis/library/storage-api.googleapis.com",
+        "sidebarActive": "Library",
+        "breadcrumb": "APIs & Services / Library / Google Cloud Storage JSON API",
+        "bodyTitle": "Google Cloud Storage JSON API",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Enable",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Try this API",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Details",
+            "rows": [
+              [
+                "Service name",
+                "storage-api.googleapis.com"
+              ],
+              [
+                "Project",
+                "acme-storage"
+              ],
+              [
+                "Status",
+                "Not enabled"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "New projects have this on already. If yours does, go on to the next step."
+          }
+        ]
+      }
+    },
+    {
+      "title": "If keys are blocked: fill in the Google Auth Platform branding",
+      "body": "Open **Google Auth Platform → Branding**. If it says **Google Auth platform not configured yet**, click **Get Started**. Enter an **App name** and a **User support email**, choose **External** under **Audience** unless every user sits in your Workspace organisation, add an **Email address** under **Contact Information**, agree to the user data policy, then click **Continue** and **Create**.",
+      "url": "https://console.cloud.google.com/auth/branding",
+      "screen": {
+        "url": "console.cloud.google.com/auth/branding",
+        "sidebarActive": "Branding",
+        "breadcrumb": "Google Auth Platform / Branding",
+        "bodyTitle": "Branding",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "neutral",
+            "text": "Google Auth platform not configured yet"
+          },
+          {
+            "kind": "panel",
+            "title": "App Information",
+            "fields": [
+              {
+                "label": "App name",
+                "value": "Awwtomation Cloud Storage",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "User support email",
+                "value": "you@example.com",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Next",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The wizard then asks for Audience, Contact Information and the user data policy before Create."
+          }
+        ]
+      }
+    },
+    {
+      "title": "If keys are blocked: publish the app",
+      "body": "Open **Google Auth Platform → Audience**. If **Publishing status** reads **Testing**, click **Publish app** and confirm. Publishing needs no review from Google; it only means the consent screen will show a one-time unverified-app warning.",
+      "url": "https://console.cloud.google.com/auth/audience",
+      "screen": {
+        "url": "console.cloud.google.com/auth/audience",
+        "sidebarActive": "Audience",
+        "breadcrumb": "Google Auth Platform / Audience",
+        "bodyTitle": "Audience",
+        "bodySubtitle": "Choose who can authorize this app to access their account data.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "While publishing status is Testing, refresh tokens for test users expire 7 days after consent."
+          },
+          {
+            "kind": "panel",
+            "title": "Publishing status",
+            "fields": [
+              {
+                "label": "User type",
+                "value": "External",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Publishing status",
+                "value": "Testing",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Publish app",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Test users",
+              "Added"
+            ],
+            "rows": [
+              [
+                "ops@acme.com",
+                "Mar 4, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Once published this reads In production and the test-user list no longer applies."
+          }
+        ]
+      }
+    },
+    {
+      "title": "If keys are blocked: create a Web application OAuth client",
+      "body": "Open **Google Auth Platform → Clients** and click **Create client**. Set **Application type** to **Web application**, name it `Awwtomation Cloud Storage`, click **Add URI** under **Authorized redirect URIs**, paste the callback URL from the Awwtomation connect form exactly as shown, and click **Create**. If you already made a client here for another Awwtomation Google connector, the same one works.",
+      "url": "https://console.cloud.google.com/auth/clients/create",
+      "screen": {
+        "url": "console.cloud.google.com/auth/clients/create",
+        "sidebarActive": "Clients",
+        "breadcrumb": "Google Auth Platform / Clients / Create client",
+        "bodyTitle": "Create OAuth client ID",
+        "bodySubtitle": "A client ID identifies a single app to Google's OAuth servers.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Create OAuth client ID",
+            "fields": [
+              {
+                "label": "Application type",
+                "value": "Web application",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Name",
+                "value": "Awwtomation Cloud Storage",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Authorized JavaScript origins",
+                "value": "",
+                "placeholder": "https://www.example.com",
+                "mono": true
+              },
+              {
+                "label": "Authorized redirect URIs",
+                "value": "https://app.awwtomation.com/api/providers/google/callback",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Leave Authorized JavaScript origins empty. Google matches the redirect URI character for character."
+          }
+        ]
+      }
+    },
+    {
+      "title": "If keys are blocked: copy the Client ID and Client Secret",
+      "body": "Copy the **Client ID** and **Client secret** from the **OAuth client created** dialog before you close it. If the dialog is already gone, open the client from **Clients** and click **Add secret** to mint a new one.",
+      "url": "https://console.cloud.google.com/auth/clients",
+      "screen": {
+        "url": "console.cloud.google.com/auth/clients",
+        "sidebarActive": "Clients",
+        "breadcrumb": "Google Auth Platform / Clients",
+        "bodyTitle": "Clients",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "OAuth client created",
+            "fields": [
+              {
+                "label": "Client ID",
+                "value": "8836****-q2w5.apps.googleusercontent.com",
+                "mono": true
+              },
+              {
+                "label": "Client secret",
+                "value": "GOCSPX-****e81c",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Download JSON",
+                "primary": false
+              },
+              {
+                "label": "OK",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Type",
+              "Client ID",
+              "Creation date"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Awwtomation Cloud Storage",
+                  "sub": "Web application"
+                },
+                "Web",
+                "8836****-q2w5",
+                "Mar 4, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "After this dialog closes the console shows only the last four characters of the secret."
+          }
+        ]
+      }
+    },
+    {
+      "title": "If keys are blocked: paste the values into Awwtomation and authorize",
+      "body": "On Awwtomation's Google Cloud Storage connect form, open **More options** and paste the values into **OAuth Client ID** and **OAuth Client Secret**. Enter your **Google Cloud project ID** if your buckets are in a different project from this client. Under **Permission at Google**, tick **Transfers, inventory reports and batch jobs** only if the AI should use those, or **View only at Google** if Google itself should refuse every change. Click **Continue**, click **Advanced** on the **Google hasn't verified this app** screen and continue, and leave the permission ticked.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "https://www.googleapis.com/auth/devstorage.full_control",
+      "why": "What your own OAuth client asks for by default. It is the only Cloud Storage permission every Cloud Storage tool works with, because Google asks for it even to read an ACL or a bucket's IAM policy. What the connection reaches is still decided by the Google account's IAM roles, and Awwtomation's own read-only switch still decides what the AI may do."
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/devstorage.read_only",
+      "why": "Asked for instead when you tick View only at Google. Google then refuses every change. Reading ACLs and bucket IAM policies stops working too."
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/cloud-platform",
+      "why": "Asked for instead when you tick Transfers, inventory reports and batch jobs. Google accepts nothing narrower for Storage Transfer Service, Storage Insights and Storage Batch Operations. A service account key needs no ticks: its roles decide what it can do."
+    }
+  ],
+  "verify": "After you paste the key or finish the consent, the connector shows Connected with the project and how many buckets it found. Awwtomation checks by listing the project's buckets, which changes nothing. An account that can use a bucket but not list buckets still connects, and the form says so. Ask the AI to list your buckets and their names come back.",
+  "troubleshooting": [
+    {
+      "problem": "Key creation is not allowed on this service account, or an organization policy blocks it",
+      "cause": "Google enforces iam.disableServiceAccountKeyCreation by default on organizations created on or after May 3, 2024.",
+      "fix": "Ask an organization admin to lift that policy for the project, or follow the steps in this guide that start with \"If keys are blocked\"."
+    },
+    {
+      "problem": "Awwtomation says Google refused this service account key",
+      "cause": "The key or the service account was deleted or disabled in the Google Cloud console.",
+      "fix": "Create a new JSON key under the account's Keys tab and connect Google Cloud Storage again."
+    },
+    {
+      "problem": "Awwtomation says the account can't list buckets in the project",
+      "cause": "Storage Object Viewer and Storage Object User do not include storage.buckets.list, and a role granted on one bucket says nothing about the project.",
+      "fix": "Nothing is broken: the AI can use any bucket you name. To let it list them, add Storage Bucket Viewer on the project, or set a Default bucket under More options."
+    },
+    {
+      "problem": "does not have storage.objects.get access",
+      "cause": "The account has no role on that bucket that includes the permission Google names.",
+      "fix": "Open the bucket's Permissions tab in Cloud Storage and grant the account's email address a role that includes it, such as Storage Object Viewer."
+    },
+    {
+      "problem": "Awwtomation says the Cloud Storage JSON API is switched off",
+      "cause": "It was turned off in the Cloud project, or an older project never had it on.",
+      "fix": "Open APIs & Services → Library, click Enable on Google Cloud Storage JSON API, wait a minute and connect again."
+    },
+    {
+      "problem": "Awwtomation says Google didn't accept the project this OAuth client belongs to",
+      "cause": "With the project left empty, Awwtomation uses the number at the start of your OAuth Client ID, and Google did not accept it.",
+      "fix": "Enter your Google Cloud project ID under More options. It is in the project picker at the top of the console."
+    },
+    {
+      "problem": "Error 400: redirect_uri_mismatch",
+      "cause": "The Authorized redirect URI on the client does not exactly match the callback URL Awwtomation sends, usually a trailing slash or http instead of https.",
+      "fix": "Open the client under Google Auth Platform → Clients and paste the callback URL straight from the Awwtomation connect form. Changes can take a few minutes to take effect."
+    },
+    {
+      "problem": "The connection works for about a week, then stops with invalid_grant",
+      "cause": "The app is still in Testing on the Audience page, so Google expired the refresh token 7 days after consent. Awwtomation reports it as Google's 7 day Testing-mode expiry.",
+      "fix": "Go to Google Auth Platform → Audience, click Publish app, then connect Google Cloud Storage again in Awwtomation. A service account key never has this problem."
+    },
+    {
+      "problem": "Bucket is a requester pays bucket but no user project provided",
+      "cause": "The bucket's owner set it so whoever reads it pays.",
+      "fix": "Tell the AI which of your projects should pay. It passes that as userProject."
+    },
+    {
+      "problem": "The AI refuses to make a bucket or file public",
+      "cause": "Awwtomation stops any grant to allUsers or allAuthenticatedUsers, which would open the data to anyone on the internet, until you agree.",
+      "fix": "Tell the AI you agree, and it repeats the call with confirmPublicAccess. Your organization's public access prevention setting can still refuse it at Google."
+    }
+  ],
+  "apiBaseUrl": "https://storage.googleapis.com/storage/v1",
+  "rateLimits": "Google publishes no per-project request quota for the core JSON API. It allows about one write a second to the same object name, about one bucket created or deleted every two seconds per project, and one metadata update a second per bucket. An object can be up to 5 TiB, and a resumable upload must finish within 7 days.",
+  "sources": [
+    "https://docs.cloud.google.com/storage/docs/json_api",
+    "https://storage.googleapis.com/$discovery/rest?version=v1",
+    "https://docs.cloud.google.com/storage/quotas",
+    "https://docs.cloud.google.com/storage/docs/access-control/iam-roles",
+    "https://docs.cloud.google.com/storage/docs/json_api/v1/objects/insert",
+    "https://docs.cloud.google.com/storage/docs/authentication/signatures",
+    "https://docs.cloud.google.com/service-usage/docs/enabled-service",
+    "https://docs.cloud.google.com/iam/docs/keys-create-delete",
+    "https://docs.cloud.google.com/iam/docs/service-accounts-create",
+    "https://support.google.com/cloud/answer/15549257?hl=en"
+  ]
+}

@@ -1,0 +1,126 @@
+---
+title: "YouTube Data"
+description: "Connect YouTube Data to Claude, ChatGPT and other MCP clients with Awwtomation. Covers OAuth scope verification, the OAuth app and common errors."
+slug: "youtube"
+authKind: "oauth"
+category: "Ads & Social"
+providerDocsUrl: "https://developers.google.com/youtube/v3/getting-started"
+tagline: "Connect YouTube to find videos and channels, read and reply to comments, build and reorder playlists, edit video details, manage subtitles, and follow a live stream."
+---
+You end up pasting a Google OAuth Client ID and its matching Client Secret, taken from a Web application client created in a Google Cloud project that has YouTube Data API v3 enabled.
+
+<FactRow items={[{"label":"Setup time","value":"12 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://www.googleapis.com/youtube/v3"},{"label":"Rate limits","value":"Quota based rather than request based. A new project gets 10,000 units per day, where a read costs about 1 unit, a write 50, and a search 100."}]} />
+
+## What you need
+
+- A Google account that owns or manages the YouTube channel you want to connect
+- A Google Cloud project you can edit. Creating one is free and takes a few seconds
+- Permission to publish the OAuth app in Google Auth Platform, under Audience
+- The Awwtomation callback URL copied to your clipboard, because Google matches redirect URIs character for character
+
+## Get your YouTube Data credentials
+
+<Steps>
+
+<Step>
+
+### Enable YouTube Data API v3 on your project
+
+Select the project you want to use in the top bar project picker, then open **APIs & Services → Library** and search for **YouTube Data API v3**. Click **Enable**.
+
+[Go to this page in YouTube Data](https://console.cloud.google.com/apis/library/youtube.googleapis.com)
+
+<StepScreen console={{"name":"Google Cloud Console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Key","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"Awwtomation Integrations","actions":["Gemini","Support","Docs","Notifications"]}}} screen={{"url":"console.cloud.google.com/apis/library/youtube.googleapis.com","sidebarActive":"Library","breadcrumb":"APIs & Services / Library","bodyTitle":"YouTube Data API v3","bodySubtitle":"The YouTube Data API v3 lets an app search for videos, manage playlists, and work with channel resources.","elements":[{"kind":"toolbar","buttons":[{"label":"Enable","primary":true,"mark":true},{"label":"Try this API","primary":false}]},{"kind":"kv","title":"API details","rows":[["Provider","Google"],["Service name","youtube.googleapis.com"],["Status","Not enabled"]]},{"kind":"note","text":"Once enabled the button reads Manage. Check that the project name in the top bar is the project you will create the client in."}]}} />
+
+</Step>
+
+<Step>
+
+### Set up the OAuth app branding
+
+Open **Google Auth Platform → Branding**. If the project has never been configured, click **Get started**, fill in **App name**, **User support email** and **Developer contact email**, choose **External** for the audience, and click **Create**.
+
+[Go to this page in YouTube Data](https://console.cloud.google.com/auth/branding)
+
+<StepScreen console={{"name":"Google Cloud Console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Key","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"Awwtomation Integrations","actions":["Gemini","Support","Docs","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/branding","sidebarActive":"Branding","breadcrumb":"Google Auth Platform / Branding","bodyTitle":"Branding","bodySubtitle":"What users see on the Google sign-in and consent screens for this app.","elements":[{"kind":"banner","tone":"info","text":"This is the page formerly known as the OAuth consent screen."},{"kind":"panel","title":"App information","fields":[{"label":"App name","value":"Awwtomation YouTube","placeholder":null,"mono":false},{"label":"User support email","value":"you@example.com","placeholder":null,"mono":false},{"label":"Developer contact email","value":"you@example.com","placeholder":null,"mono":false}],"buttons":[{"label":"Save","primary":true,"mark":true}]},{"kind":"note","text":"Branding must be configured before the Clients page will let you create a client."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a Web application OAuth client
+
+Go to **Google Auth Platform → Clients** and click **Create client**. Set **Application type** to **Web application**, click **Add URI** under **Authorized redirect URIs**, paste the callback URL from the Awwtomation connect screen, then click **Create**.
+
+[Go to this page in YouTube Data](https://console.cloud.google.com/auth/clients)
+
+<StepScreen console={{"name":"Google Cloud Console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Key","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"Awwtomation Integrations","actions":["Gemini","Support","Docs","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/clients","sidebarActive":"Clients","breadcrumb":"Google Auth Platform / Clients","bodyTitle":"Create OAuth client","bodySubtitle":"A client ID identifies your app to Google's OAuth servers.","elements":[{"kind":"panel","title":"Client details","fields":[{"label":"Application type","value":"Web application","placeholder":null,"mono":false},{"label":"Name","value":"Awwtomation","placeholder":null,"mono":false},{"label":"Authorized redirect URIs","value":"https://app.awwtomation.com/api/providers/google/callback","placeholder":null,"mono":true}],"buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"Paste the redirect URI rather than retyping it. Authorized JavaScript origins can stay empty because Awwtomation calls Google server-side."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Client secret
+
+Copy the **Client ID** and **Client secret** from the **OAuth client created** dialog into Awwtomation. If you already closed the dialog, open the client from the **Clients** list and click **Add secret**.
+
+<StepScreen console={{"name":"Google Cloud Console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Key","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"Awwtomation Integrations","actions":["Gemini","Support","Docs","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/clients","sidebarActive":"Clients","breadcrumb":"Google Auth Platform / Clients","bodyTitle":"Clients","bodySubtitle":"OAuth clients for this project.","elements":[{"kind":"table","head":["Name","Type","Client ID","Creation date"],"rows":[[{"t":"Awwtomation","sub":"Web application"},{"pill":"Enabled","tone":"success"},"8241****googleusercontent.com","Mar 4, 2026"]]},{"kind":"modal","title":"OAuth client created","fields":[{"label":"Client ID","value":"8241****-a7q2n0v.apps.googleusercontent.com","mono":true},{"label":"Client secret","value":"GOCSPX-****k93B","mono":true}],"buttons":[{"label":"OK","primary":true,"mark":true},{"label":"Download JSON","primary":false}]},{"kind":"note","text":"Google shows the secret in full only in this dialog."}]}} />
+
+</Step>
+
+<Step>
+
+### Publish the app so the connection does not expire
+
+Open **Google Auth Platform → Audience**. If **Publishing status** reads **Testing**, click **Publish app** and confirm.
+
+[Go to this page in YouTube Data](https://console.cloud.google.com/auth/audience)
+
+<StepScreen console={{"name":"Google Cloud Console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Key","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"Awwtomation Integrations","actions":["Gemini","Support","Docs","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/audience","sidebarActive":"Audience","breadcrumb":"Google Auth Platform / Audience","bodyTitle":"Audience","bodySubtitle":"Who can authorize this app to access their Google account data.","elements":[{"kind":"kv","title":"App status","rows":[["User type","External"],["Publishing status","Testing"],["OAuth user cap","0 / 100"]]},{"kind":"toolbar","buttons":[{"label":"Publish app","primary":true,"mark":true}]},{"kind":"note","text":"After publishing, Publishing status reads In production."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add YouTube Data to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **YouTube Data** to open **Connect YouTube Data**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="youtube" />
+
+<CallbackUrl slug="youtube" />
+
+**Connect.** Click **Authorize with Google**, sign in to YouTube Data and approve the request. YouTube Data signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in YouTube Data while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+YouTube Data shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="youtube" notes={[{"scope":"https://www.googleapis.com/auth/youtube.force-ssl","why":"The single scope Awwtomation requests. It covers reading and managing videos, playlists, comments, captions and live broadcasts over HTTPS, which is everything the YouTube tools do."}]} />
+
+## Check the connection
+
+After you paste both values, Awwtomation sends you to Google's consent screen for the account that owns the channel. Approve it and the connector card flips to Connected with the channel name shown, and a test call listing your uploads returns rows.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Error 400: redirect_uri_mismatch","cause":"The Authorized redirect URI on the Google client does not match Awwtomation's callback URL byte for byte.","fix":"Re-copy the callback URL from the Awwtomation connect screen and paste it into the client's Authorized redirect URIs. Watch for a missing or extra trailing slash, http instead of https, and stray whitespace."},{"problem":"accessNotConfigured, or \"YouTube Data API v3 has not been used in project ...\"","cause":"The API was enabled on a different Google Cloud project than the one that owns the OAuth client.","fix":"Check the project name in the console top bar, enable YouTube Data API v3 on that exact project, then retry after a minute."},{"problem":"Connection works for a week, then returns invalid_grant","cause":"The OAuth app was left in Testing status. Google expires authorizations by a test user seven days after consent.","fix":"Go to Google Auth Platform → Audience and click Publish app, then reconnect the connector in Awwtomation to mint a fresh refresh token. Publishing needs no Google review for this scope. It only adds a one-time \"Google hasn't verified this app\" screen where you click Advanced and continue."},{"problem":"quotaExceeded after a burst of searches","cause":"The project's default 10,000 units per day quota was consumed. A single search.list call costs 100 units.","fix":"Wait for the midnight Pacific reset, spread searches out, or request more quota from IAM & Admin → Quotas & System Limits."},{"problem":"You closed the creation dialog without copying the secret","cause":"Google never redisplays a client secret in full.","fix":"Open the client from Google Auth Platform → Clients, click Add secret, copy the new value, then disable the old secret."}]} />
+
+## Related links
+
+- [YouTube Data API documentation](https://developers.google.com/youtube/v3/getting-started)
+- [YouTube Data credentials screen](https://console.cloud.google.com/auth/clients)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

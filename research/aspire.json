@@ -1,0 +1,149 @@
+{
+  "slug": "aspire",
+  "credentialSummary": "You paste two values into Awwtomation: an API key you create in Aspire's settings, and your Client ID, which is in your Aspire web address. A third value, an Atlas token, is optional.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "An Aspire account for the influencer marketing platform at aspire.io, with permission to manage integrations",
+    "Optional: an Atlas token from your Aspire contact, if you want lookups of creators and posts through Aspire Atlas"
+  ],
+  "console": {
+    "name": "Aspire",
+    "entryUrl": "https://help.aspireiq.com/en/articles/14727976-getting-started-with-the-aspire-s-api",
+    "theme": "light",
+    "brand": "#1E4945",
+    "sidebarDark": true,
+    "topbar": {
+      "search": false,
+      "account": "Acme Brand",
+      "actions": []
+    },
+    "nav": [
+      { "label": "Projects", "icon": "FolderKanban" },
+      { "label": "Members", "icon": "Users" },
+      { "label": "Settings", "icon": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Create an API key in Aspire",
+      "body": "Sign in to Aspire. Open **Settings** at the bottom left, then **Integrations**, then **Aspire API**, and click **Create API Key**. Give it a name like Awwtomation. Under permissions, tick the read permissions: at least **read:social**, and **read:member** and **read:payment** for creator and payment data. Choose an expiry, or none. If you pick one, you will need a new key when it ends.",
+      "url": "https://help.aspireiq.com/en/articles/14727976-getting-started-with-the-aspire-s-api",
+      "screen": {
+        "url": "Settings > Integrations > Aspire API",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Integrations / Aspire API",
+        "bodyTitle": "Create API Key",
+        "bodySubtitle": "Name the key, pick its permissions and choose when it expires.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "New API key",
+            "fields": [
+              { "label": "Name", "value": "Awwtomation", "placeholder": null, "mono": false },
+              { "label": "Permissions", "value": "read:social, read:member, read:payment", "placeholder": null, "mono": true },
+              { "label": "Expiration", "value": "No expiration", "placeholder": null, "mono": false }
+            ],
+            "buttons": [
+              { "label": "Create", "primary": true, "mark": true }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "This view is a simplified sketch: the labels on your page may differ slightly."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key straight away",
+      "body": "Aspire shows the key only once. Copy it before you click **Done**. If you lose it, you cannot get it back, so create a new one.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Copy your Aspire web address",
+      "body": "While you are in Aspire, copy the address from your browser. Your Client ID is the part right after **/client/**. You can paste the whole address into Awwtomation, and it picks out the ID for you.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Paste both into Awwtomation",
+      "body": "In Awwtomation, paste the key into **API key** and the address into **Client ID**, then connect. Awwtomation checks them with one small read of your posts. If Aspire gave you an Atlas token, it goes under **More options**. It starts asp_sa_. Leave it empty if you have none.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Decide which AI clients may use it",
+      "body": "Every Aspire tool only reads, so no agent can change anything in Aspire or send a payment. Reports can include creator names and what they were paid, so tick Aspire on the Awwtomation consent screen only for AI clients that should see them.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "read:social",
+      "why": "Needed for most social reporting, which is what the posts and members reports read."
+    },
+    {
+      "scope": "read:member",
+      "why": "Aspire's permission for creator data. Aspire says read:member, read:payment, read:affiliate and read:product-fulfillment lay the ground for future reporting, so ticking them now can save making a new key later."
+    },
+    {
+      "scope": "read:payment",
+      "why": "Aspire's permission for payment data. The members report includes what each creator was paid. It is read access only."
+    },
+    {
+      "scope": "Atlas token (optional)",
+      "why": "A separate credential from your Aspire contact, starting asp_sa_. It adds lookups of creators, posts and tracked hashtags through Aspire Atlas. Some lookups spend Atlas credits."
+    }
+  ],
+  "verify": "Awwtomation marks the Aspire connection Verified and names it by your Client ID, because Aspire's API does not share workspace names. Ask the AI how your creators did last month to see real numbers.",
+  "troubleshooting": [
+    {
+      "problem": "\"Aspire did not accept this API key...\"",
+      "cause": "The key was copied incompletely, has stray spaces, has expired or was revoked.",
+      "fix": "Create a new key under Settings, Integrations, Aspire API and paste it. A lost key cannot be shown again."
+    },
+    {
+      "problem": "\"Aspire accepted the key but it cannot read this workspace...\"",
+      "cause": "The key belongs to another workspace, or it lacks the read:social permission.",
+      "fix": "Check the Client ID comes from the same workspace as the key. Permissions are chosen when a key is made, so create a new key if one is missing."
+    },
+    {
+      "problem": "Reports come back empty",
+      "cause": "Aspire answers with an empty list for a Client ID with no data, a date range with no posts, or filters that match nothing. By default only posts published in the dates count.",
+      "fix": "Check the Client ID, widen the dates or drop filters. To count activity recorded in those dates, ask the AI to use the insight date."
+    },
+    {
+      "problem": "An AI asks for a project ID",
+      "cause": "Aspire's API has no list of projects.",
+      "fix": "Tell it the project's name: it can find the ID from tracked posts. The number is also in the project's Aspire address, after /project/."
+    },
+    {
+      "problem": "\"This tool needs an Atlas token\"",
+      "cause": "The Atlas tools use a separate credential, and this connection has none.",
+      "fix": "Ask your Aspire contact for a token and reconnect with it under More options. Your own workspace's reports do not need it."
+    },
+    {
+      "problem": "An Atlas read says it is out of credits",
+      "cause": "The Atlas billing account has used its credits. Nothing was charged for the refused call.",
+      "fix": "Ask your Aspire contact to add credits. Ask the AI to show your Atlas account to see the balance."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Aspire limits how fast a key can call it. Atlas allows 60 requests a minute. Aspire does not publish a figure for reports.",
+      "fix": "Wait as long as the answer says, then try again."
+    }
+  ],
+  "apiBaseUrl": "https://public-api.aspireiq.com",
+  "rateLimits": "Reports: Aspire does not publish a figure, and answers 429 with how long to wait. Atlas: 60 requests a minute per token.",
+  "sources": [
+    "https://help.aspireiq.com/en/articles/14727976-getting-started-with-the-aspire-s-api",
+    "https://help.aspireiq.com/en/articles/14789264-frequently-asked-questions-the-aspire-api",
+    "https://public-api.aspireiq.com/docs",
+    "https://public-api.aspireiq.com/openapi.json",
+    "https://atlas.aspire.io/docs/",
+    "https://atlas.aspire.io/docs/openapi.json"
+  ]
+}

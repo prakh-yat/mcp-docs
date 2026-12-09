@@ -1,0 +1,90 @@
+---
+title: "Placid"
+description: "Connect Placid to fill your templates and make on-brand images, PDFs and videos, and manage templates, collections and fonts."
+slug: "placid"
+authKind: "credentials"
+category: "AI, Voice & Media"
+providerDocsUrl: "https://placid.app/docs/2.0/rest/authentication"
+tagline: "Connect Placid to fill your templates and make on-brand images, PDFs and videos, and manage templates, collections and fonts."
+---
+You paste one value into Awwtomation: a Placid API token, from the API Tokens page of the project you want to connect.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.placid.app/api/rest"},{"label":"Rate limits","value":"Placid allows 60 requests per minute, 10 simultaneous images with create_now and 30 requests per minute on the image URL API. Over the limit it answers 429. Files are generated in the background: a create call answers status queued, and the file follows within seconds for images and longer for videos."}]} />
+
+## What you need
+
+- A Placid account. You can sign up with no credit card and get a few free credits
+- A Placid project with the API integration. Create an API project, or add the integration to an existing one
+- At least one template with dynamic layers, so your AI has something to fill
+- Enough credits for what you plan to run: an image costs 1 credit (more above a 4000 px canvas), a PDF page 2 and ten seconds of video 10
+
+## Get your Placid credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to Placid and open your projects
+
+Sign in at placid.app/login and open the **Projects** overview. Choose the project whose templates your AI should use. A token reaches only its own project, so pick the right one now; you can connect another project later with its own token.
+
+[Go to this page in Placid](https://placid.app/app/projects)
+
+</Step>
+
+<Step>
+
+### Open API Tokens
+
+In the project, click **API Tokens** in the left menu. If the project has no such page, add the API integration to the project first, or create a new API project. Placid tokens have no permission options: a token can do everything in its project.
+
+[Go to this page in Placid](https://placid.app/app/projects)
+
+<StepScreen console={{"name":"Placid","theme":"light","brand":"#6745D7","sidebarDark":false,"nav":[{"label":"Templates","icon":"LayoutTemplate"},{"label":"Actions","icon":"Workflow"},{"label":"Font Settings","icon":"Type"},{"label":"API Tokens","icon":"Key"}],"topbar":{"search":false,"account":"Acme Studio","actions":[]}}} screen={{"url":"placid.app/app/projects","sidebarActive":"API Tokens","breadcrumb":"Projects / Acme Studio","bodyTitle":"API Tokens","bodySubtitle":"The token that identifies this project in API calls.","elements":[{"kind":"panel","title":"API token","fields":[{"label":"Token","value":"****************************","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]},{"kind":"note","text":"This view is a simplified sketch: the labels on your page may differ slightly. Each project has its own token."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+In Awwtomation, paste the token into **API token** and connect. Awwtomation checks it by reading the project's templates from Placid. New connections start read-only, so your AI can browse templates but cannot generate anything or spend credits until an owner or admin allows write actions.
+
+</Step>
+
+</Steps>
+
+## Add Placid to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Placid** to open **Connect Placid**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="placid" />
+
+**Check and connect.** As you paste, the form checks the credential with Placid and shows the account it reached, and whether the key can make changes or is read-only. **Connect Placid** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Placid while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Placid connection Verified and labels it with the name of a template from that project, since Placid's API does not report a project name. Asking the AI to list your templates returns them with their uuids and layers.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Placid did not accept this API token...\"","cause":"The token was copied incompletely or has been changed, or the project has no API integration.","fix":"Open the project in Placid, then **API Tokens**, copy the token again and paste only the token. If the page is missing, add the API integration to the project first."},{"problem":"\"That is an Editor SDK token...\"","cause":"A signed token for the Placid Editor SDK was pasted. It starts with eyJ and is made for embedding the editor.","fix":"Paste the token from the project's **API Tokens** page instead."},{"problem":"The AI cannot find a template or gets a 404","cause":"The template belongs to another project. A token only reaches its own project.","fix":"Connect that project with its own token, or move the template to the connected project."},{"problem":"\"has no dynamic layer named...\"","cause":"The layer name does not match the template, or the layer is not marked dynamic in the Placid editor. Nothing is generated and no credits are spent.","fix":"The message lists the template's layers. Use one of those names, or mark the layer as dynamic in the editor."},{"problem":"A file finishes with status error and MEDIA_DOWNLOAD_FAILED","cause":"Placid could not download a link in a layer, usually because it is not public.","fix":"Use a public link to the file, or ask the AI to store the file first with upload_media and use the link it returns."},{"problem":"Tools fail with 429","cause":"Placid allows 60 requests per minute, and 10 simultaneous images with create_now.","fix":"Wait a minute and try again. Ask Placid's support if you need a higher limit."}]} />
+
+## Related links
+
+- [Placid API documentation](https://placid.app/docs/2.0/rest/authentication)
+- [Placid credentials screen](https://placid.app/app/projects)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

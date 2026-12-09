@@ -1,0 +1,100 @@
+---
+title: "Brandwatch"
+description: "Connect Brandwatch to read social listening data, track brand mentions and sentiment, and manage saved searches, tags and alerts."
+slug: "brandwatch"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://developers.brandwatch.com/docs/authenticate"
+tagline: "Connect Brandwatch to read social listening data, track brand mentions and sentiment, and manage saved searches, tags and alerts."
+---
+You enter the username and password of a Brandwatch user. Awwtomation swaps them for an access token straight away and keeps only the token. Then you choose one project or all of them. A token you already have can go in instead.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.brandwatch.com"},{"label":"Rate limits","value":"Per Brandwatch client, on a rolling window: 30 calls in any 10 minutes by default, then HTTP 429. Each answer reports x-rate-limit and x-rate-limit-used."}]} />
+
+## What you need
+
+- A Brandwatch Consumer Research subscription
+- A Brandwatch user with the Regular or Admin role. Use a separate user made for this rather than your own login
+
+## Get your Brandwatch credentials
+
+<Steps>
+
+<Step>
+
+### Set up a separate Brandwatch user
+
+Awwtomation asks for a Brandwatch password, so give it a user made for this and not your own login. A Brandwatch admin opens **Admin settings**, then **Users and Clients**, and invites a new user with the **Regular** or **Admin** role. Brandwatch emails that address a link to set a name and password. The AI can reach whatever this user can open, so keep its access to what the AI should see.
+
+[Go to this page in Brandwatch](https://app.brandwatch.com)
+
+<StepScreen console={{"name":"Brandwatch","theme":"light","brand":"#4B9DBE","sidebarDark":true,"nav":[{"label":"Projects","icon":"FolderKanban"},{"label":"Dashboards","icon":"FileText"},{"label":"Admin settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"Admin settings > Users and Clients","sidebarActive":"Admin settings","breadcrumb":"Admin settings / Users and Clients","bodyTitle":"Invite a user","bodySubtitle":"Regular and Admin users can use the Brandwatch API.","elements":[{"kind":"panel","title":"New user","fields":[{"label":"Email","value":"awwtomation@acme.com","placeholder":null,"mono":false},{"label":"Role","value":"Regular","placeholder":null,"mono":false}],"buttons":[{"label":"Invite","primary":true,"mark":true}]},{"kind":"note","text":"This view is a simplified sketch: the labels on your page may differ slightly."}]}} />
+
+</Step>
+
+<Step>
+
+### Enter the username and password in Awwtomation
+
+In Awwtomation, enter that user's email as **Brandwatch username** and its **Brandwatch password**, then connect. Awwtomation sends them to Brandwatch once to get an access token, and does not keep the password. If the login belongs to several Brandwatch organizations, open **More options** and add the **Organization client ID**, which Brandwatch support can give you.
+
+</Step>
+
+<Step>
+
+### Choose a project
+
+Awwtomation lists the projects this user can open. Choose one to hold the connection to it, or choose **All projects** to let the AI name the project each time. Each choice goes in its own Awwtomation workspace.
+
+</Step>
+
+<Step>
+
+### Prefer not to enter a password?
+
+If you already have an access token from Brandwatch's **/oauth/token** call, open **More options**, paste it into **Access token**, and leave the username and password empty.
+
+[Go to this page in Brandwatch](https://developers.brandwatch.com/docs/authenticate)
+
+</Step>
+
+</Steps>
+
+## Add Brandwatch to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Brandwatch** to open **Connect Brandwatch**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="brandwatch" />
+
+**Accounts.** The form has no workspace step: you choose the projects to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Brandwatch and shows the account it reached, and whether the key can make changes or is read-only. **Connect Brandwatch** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the projects to connect
+
+After you sign in, Awwtomation lists the projects this login can reach under **Select projects to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each project becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Brandwatch while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Brandwatch connection Verified with your project or company name, and notes your rate limit and the date the token ends. Asking the AI who is connected returns the user, role and client.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Brandwatch did not accept that username and password","cause":"","fix":"Check both, and that the user can sign in at app.brandwatch.com. If the login belongs to several organizations, add the organization's client ID under More options. A login that uses single sign-on may have no password to use here, so ask your Brandwatch admin for a separate user."},{"problem":"Brandwatch refused this user","cause":"","fix":"Only Regular and Admin users can use the API. Ask your Brandwatch admin to change the role."},{"problem":"This user has no projects yet","cause":"","fix":"Ask your Brandwatch admin to share a project with this user, or create one in Brandwatch, then connect again."},{"problem":"Brandwatch no longer accepts this connection's token","cause":"","fix":"Tokens last a year by default, and Awwtomation does not keep the password that could renew one. Connect Brandwatch again with the username and password."},{"problem":"Brandwatch's rate limit is used up","cause":"","fix":"By default Brandwatch allows 30 API calls in any 10 minutes for your whole company, counting other tools that use the API. Wait a few minutes. Ask your account manager about a higher limit if this happens often."},{"problem":"X or LinkedIn mentions have no text","cause":"","fix":"That is Brandwatch's licensing. X posts come without text or author, and LinkedIn without text. Online news stops at 256 characters. The link and metadata are still there."},{"problem":"A new tag or category does not show on older mentions","cause":"","fix":"They only reach new mentions at first. Ask the AI to backfill the tag or category from a date."}]} />
+
+## Related links
+
+- [Brandwatch API documentation](https://developers.brandwatch.com/docs/authenticate)
+- [Brandwatch credentials screen](https://app.brandwatch.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

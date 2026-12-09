@@ -1,0 +1,134 @@
+---
+title: "OneDrive"
+description: "Connect OneDrive to find, read and upload files, organize folders, share links with people, and restore earlier versions."
+slug: "onedrive"
+authKind: "oauth"
+category: "Productivity & Docs"
+providerDocsUrl: "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+tagline: "Connect OneDrive to find, read and upload files, organize folders, share links with people, and restore earlier versions."
+---
+You register an app in the Microsoft Entra admin center, copy its Application (client) ID and a client secret Value into Awwtomation, then sign in with Microsoft and approve access to your OneDrive.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://graph.microsoft.com/v1.0"},{"label":"Rate limits","value":"OneDrive allows about 3,000 requests per 5 minutes per user, and each app gets a share of its organization's limit (from 1,250 resource units a minute for small organizations; a list or a write costs 2, a single read 1, a permission call 5). All of Microsoft Graph allows 130,000 requests per 10 seconds per app. A 429 says how long to wait in Retry-After."}]} />
+
+## What you need
+
+- A Microsoft account with OneDrive: a personal Microsoft account (OneDrive, Outlook.com, Hotmail or Live), or a work or school account on Microsoft 365 with a license that includes OneDrive. A work account's OneDrive must have been opened once in a browser so Microsoft has set it up.
+- A Microsoft Entra tenant you can register apps in: your organization's (members can register apps unless an admin turned that off, and the Application Developer role always can), or, with only a personal account, a tenant of your own such as the Default Directory of an Azure account.
+- Awwtomation's Redirect URI from the connect form: https://app.awwtomation.com/api/providers/microsoft/callback
+- Only for Files shared with me (other people's files, a colleague's or a team's drive): in most organizations an administrator approves that permission once. Your own files never need an admin by Microsoft's rules.
+
+## Get your OneDrive credentials
+
+<Steps>
+
+<Step>
+
+### Open App registrations
+
+Go to **entra.microsoft.com** and sign in. If you belong to several tenants, use the **Settings** icon in the top bar to switch to the one that should own the app. Open **Entra ID** > **App registrations** and select **New registration**.
+
+[Go to this page in OneDrive](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade)
+
+<StepScreen console={{"name":"Microsoft Entra admin center","theme":"light","brand":"#0078D4","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Overview","icon":"LayoutGrid","section":"Entra ID"},{"label":"Users","icon":"User","section":"Entra ID"},{"label":"Groups","icon":"Users","section":"Entra ID"},{"label":"Enterprise apps","icon":"AppWindow","section":"Entra ID"},{"label":"App registrations","icon":"LayoutGrid","section":"Entra ID"}],"topbar":{"search":true,"searchPlaceholder":"Search resources, services, and docs","account":"ada@contoso.com","actions":["Settings","Help"]}}} screen={{"url":"entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade","sidebarActive":"App registrations","breadcrumb":"Home / App registrations","bodyTitle":"App registrations","tabs":{"items":["All applications","Owned applications","Deleted applications"],"active":"Owned applications"},"elements":[{"kind":"toolbar","buttons":[{"label":"New registration","primary":true,"mark":true},{"label":"Endpoints","primary":false},{"label":"Refresh","primary":false}]},{"kind":"table","head":["Display name","Application (client) ID","Created on","Certificates & secrets"],"rows":[[{"t":"Marketing site","sub":"Single tenant only"},"4c5d****-****-****-****-****8e21","3/14/2026","Current"]]},{"kind":"note","text":"Owned applications lists the apps you registered yourself."}]}} />
+
+</Step>
+
+<Step>
+
+### Register the app
+
+Enter a **Name** people will recognize, such as `Awwtomation`: Microsoft shows it when asking for access. Under **Supported account types** pick **Any Entra ID Tenant + Personal Microsoft accounts**, so work, school and personal OneDrive accounts can all sign in, then select **Register**. **Single tenant only** works too for your organization's own accounts, but then the app's **Directory (tenant) ID** goes into Awwtomation as well.
+
+[Go to this page in OneDrive](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade)
+
+<StepScreen console={{"name":"Microsoft Entra admin center","theme":"light","brand":"#0078D4","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Overview","icon":"LayoutGrid","section":"Entra ID"},{"label":"Users","icon":"User","section":"Entra ID"},{"label":"Groups","icon":"Users","section":"Entra ID"},{"label":"Enterprise apps","icon":"AppWindow","section":"Entra ID"},{"label":"App registrations","icon":"LayoutGrid","section":"Entra ID"}],"topbar":{"search":true,"searchPlaceholder":"Search resources, services, and docs","account":"ada@contoso.com","actions":["Settings","Help"]}}} screen={{"url":"entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade","sidebarActive":"App registrations","breadcrumb":"Home / App registrations","bodyTitle":"Register an application","elements":[{"kind":"panel","title":"Name","note":"The user-facing display name for this application.","fields":[{"label":"Name","value":"Awwtomation","mono":false}]},{"kind":"panel","title":"Supported account types","fields":[{"label":"Who can use this application or access this API?","value":"Any Entra ID Tenant + Personal Microsoft accounts","hint":"Work, school and personal Microsoft accounts","mono":false}],"buttons":[{"label":"Register","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Add Awwtomation's Redirect URI
+
+On the new app, open **Authentication** under **Manage**. On the **Redirect URI configuration** tab select **Add Redirect URI**, choose the **Web** tile, enter `https://app.awwtomation.com/api/providers/microsoft/callback` exactly as Awwtomation shows it, and select **Configure**.
+
+<StepScreen console={{"name":"Microsoft Entra admin center","theme":"light","brand":"#0078D4","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Overview","icon":"LayoutGrid","section":"Entra ID"},{"label":"Users","icon":"User","section":"Entra ID"},{"label":"Groups","icon":"Users","section":"Entra ID"},{"label":"Enterprise apps","icon":"AppWindow","section":"Entra ID"},{"label":"App registrations","icon":"LayoutGrid","section":"Entra ID"}],"topbar":{"search":true,"searchPlaceholder":"Search resources, services, and docs","account":"ada@contoso.com","actions":["Settings","Help"]}}} screen={{"url":"entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Authentication","sidebarActive":"App registrations","breadcrumb":"Home / App registrations / Awwtomation","bodyTitle":"Awwtomation | Authentication","tabs":{"items":["Redirect URI configuration","Settings"],"active":"Redirect URI configuration"},"elements":[{"kind":"modal","title":"Configure Web","fields":[{"label":"Redirect URI","value":"https://app.awwtomation.com/api/providers/microsoft/callback","mono":true},{"label":"Front-channel logout URL","placeholder":"Leave empty","mono":true}],"buttons":[{"label":"Configure","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"Choose Web, not Single-page application or Mobile and desktop: the address must match character for character."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a client secret
+
+Open **Certificates & secrets**, stay on **Client secrets** and select **New client secret**. Enter a description such as `Awwtomation`, choose when it expires (24 months at most; Microsoft recommends less than 12) and select **Add**. Copy the **Value** column straight away: Microsoft never shows it again. The **Secret ID** beside it is not the secret.
+
+<StepScreen console={{"name":"Microsoft Entra admin center","theme":"light","brand":"#0078D4","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Overview","icon":"LayoutGrid","section":"Entra ID"},{"label":"Users","icon":"User","section":"Entra ID"},{"label":"Groups","icon":"Users","section":"Entra ID"},{"label":"Enterprise apps","icon":"AppWindow","section":"Entra ID"},{"label":"App registrations","icon":"LayoutGrid","section":"Entra ID"}],"topbar":{"search":true,"searchPlaceholder":"Search resources, services, and docs","account":"ada@contoso.com","actions":["Settings","Help"]}}} screen={{"url":"entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Credentials","sidebarActive":"App registrations","breadcrumb":"Home / App registrations / Awwtomation","bodyTitle":"Awwtomation | Certificates & secrets","tabs":{"items":["Certificates (0)","Client secrets (1)","Federated credentials (0)"],"active":"Client secrets (1)"},"elements":[{"kind":"toolbar","buttons":[{"label":"New client secret","primary":true}]},{"kind":"table","head":["Description","Expires","Value","Secret ID"],"rows":[["Awwtomation","4/24/2027",{"t":"Kq8~****************************3fZa","sub":"Copy this one"},"7d1e****-****-****-****-****0b9c"]]},{"kind":"banner","tone":"warn","text":"Client secret values cannot be viewed, except for immediately after creation. Be sure to save the secret when created before leaving the page."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Application (client) ID
+
+Open **Overview** and copy the **Application (client) ID**. You only need the **Directory (tenant) ID** if you chose **Single tenant only**.
+
+<StepScreen console={{"name":"Microsoft Entra admin center","theme":"light","brand":"#0078D4","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Overview","icon":"LayoutGrid","section":"Entra ID"},{"label":"Users","icon":"User","section":"Entra ID"},{"label":"Groups","icon":"Users","section":"Entra ID"},{"label":"Enterprise apps","icon":"AppWindow","section":"Entra ID"},{"label":"App registrations","icon":"LayoutGrid","section":"Entra ID"}],"topbar":{"search":true,"searchPlaceholder":"Search resources, services, and docs","account":"ada@contoso.com","actions":["Settings","Help"]}}} screen={{"url":"entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Overview","sidebarActive":"App registrations","breadcrumb":"Home / App registrations / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Overview","elements":[{"kind":"kv","title":"Essentials","rows":[["Display name","Awwtomation"],["Application (client) ID","2f6c****-****-****-****-****a91d"],["Directory (tenant) ID","72f9****-****-****-****-****1db4"],["Client credentials","0 certificate, 1 secret"],["Redirect URIs","1 web, 0 spa, 0 public client"]]},{"kind":"note","text":"The Application (client) ID is a GUID. A value with a tilde in it is a client secret."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both into Awwtomation and sign in
+
+In Awwtomation put the ID in **Application (client) ID** and the secret's Value in **Client secret Value** (the **Directory (tenant) ID** under **More options** only for a Single tenant only app). To also open files other people shared with you, tick **Files shared with me** under **More options**. Select **Sign in with Microsoft**, pick the account whose OneDrive you want, and select **Accept**.
+
+</Step>
+
+</Steps>
+
+## Add OneDrive to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect OneDrive through its own Microsoft app. When the form says **One click, no setup**, click **Connect Microsoft**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **OneDrive** to open **Connect OneDrive**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="onedrive" />
+
+<CallbackUrl slug="onedrive" />
+
+**Connect.** Click **Sign in with Microsoft**, sign in to OneDrive and approve the request. OneDrive signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at OneDrive; the switch then shows **Grant write access at OneDrive**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in OneDrive while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+OneDrive shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="onedrive" notes={[{"scope":"User.Read","why":"Reads your profile (name, address and account id) when you connect, so the connection is labeled with the right account."},{"scope":"Files.ReadWrite","why":"Reads and changes your own files and folders: list, search, read, upload, rename, move, copy, share and delete, plus versions and thumbnails. Without it every file tool answers 403."},{"scope":"offline_access","why":"Makes Microsoft issue a refresh token, so the connection keeps working after the access token expires within about an hour."},{"scope":"openid","why":"Sign-in: tells Awwtomation which Microsoft account approved access."},{"scope":"profile","why":"Sign-in: the account's name and tenant, used to label the connection and to send renewals to the right organization."},{"scope":"email","why":"Sign-in: the account's address, used to label the connection."}]} />
+
+## Check the connection
+
+Awwtomation shows OneDrive as Connected under the account's address, and onedrive_get_drive returns the drive's type and how much of its storage is used.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"The app's redirect URI does not match\"","cause":"Microsoft answered AADSTS50011: Awwtomation's callback is not registered as a Web redirect URI on the app, or differs by a character.","fix":"Open **Authentication**, select **Add Redirect URI**, choose **Web**, enter `https://app.awwtomation.com/api/providers/microsoft/callback` and select **Configure**, then connect again."},{"problem":"\"Microsoft did not accept the app's client secret\"","cause":"The **Secret ID** was pasted instead of the secret's **Value** (AADSTS7000215), or the Value was cut short when copying.","fix":"Under **Certificates & secrets** create a new client secret, copy its **Value** right away and paste it into Awwtomation."},{"problem":"\"The app's client secret has expired\"","cause":"Client secrets last at most 24 months (AADSTS7000222).","fix":"Create a new client secret under **Certificates & secrets** and reconnect OneDrive with its Value."},{"problem":"\"This app does not accept the kind of Microsoft account you signed in with\"","cause":"The app's **Supported account types** leaves out the account you signed in with, typically a personal Outlook.com account on an organization-only app.","fix":"Register the app with **Any Entra ID Tenant + Personal Microsoft accounts**, or sign in with an account from the app's own organization."},{"problem":"\"Your app is registered for one organization only\"","cause":"A Single tenant only app was used without its tenant (AADSTS50194).","fix":"Copy the **Directory (tenant) ID** from the app's **Overview**, enter it under **More options** in Awwtomation and connect again."},{"problem":"\"Your organization needs an administrator to approve this app\"","cause":"Your organization lets only admins approve apps, or only apps from verified publishers (AADSTS65001 or AADSTS90094).","fix":"An admin opens the app in the Microsoft Entra admin center, **API permissions**, and selects **Grant admin consent** for the organization. Then connect again."},{"problem":"\"This Microsoft account has no OneDrive yet\"","cause":"A work or school account's OneDrive is created the first time someone opens it, and needs a license that includes OneDrive.","fix":"Open OneDrive once in a browser (office.com, then OneDrive) so Microsoft sets it up, or ask your Microsoft 365 admin for a license that includes it. Then connect again."},{"problem":"\"This OneDrive connection can open only your own files\"","cause":"A tool named another person's drive, or a link into their OneDrive, and the connection was made without Files shared with me.","fix":"Reconnect OneDrive with **Files shared with me** ticked under **More options** (an administrator may have to approve it once). A sharing link can still be opened with open_sharing_link or onedrive_read_file."},{"problem":"Microsoft asks for an administrator only when Files shared with me is ticked","cause":"Since 2025 Microsoft's default consent settings let people approve an app's access to their own files, but not to every file they can open (Files.Read.All, Files.ReadWrite.All).","fix":"Connect without Files shared with me for your own files, or ask an admin to open the app under **Enterprise apps**, **Permissions** and select **Grant admin consent**."},{"problem":"429 with a Retry-After header","cause":"OneDrive allows about 3,000 requests per 5 minutes per user, and each app has a share of its organization's limit.","fix":"Wait the time Microsoft gives and try again. search_files, $select and onedrive_read_file do in one call what would otherwise take many."}]} />
+
+## Related links
+
+- [OneDrive API documentation](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app)
+- [OneDrive credentials screen](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

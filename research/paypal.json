@@ -1,0 +1,205 @@
+{
+  "slug": "paypal",
+  "credentialSummary": "You end up pasting the Client ID and Secret of a REST app from the PayPal developer dashboard. Every PayPal business account already has a Default Application you can use; Awwtomation works out on its own whether the app is a live or a sandbox one.",
+  "difficulty": "moderate",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A PayPal business account (going live and testing outside the US both need one); a free developer account is enough for sandbox testing in the US",
+    "Access to developer.paypal.com with that PayPal login",
+    "Transaction search, Invoicing, Subscriptions and Customer disputes are app features you tick yourself; nothing to apply for",
+    "Payouts only: PayPal support has to switch Payouts on for a live account before payouts can be sent"
+  ],
+  "console": {
+    "name": "PayPal Developer",
+    "entryUrl": "https://developer.paypal.com/dashboard/applications/live",
+    "theme": "light",
+    "brand": "#002991",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search docs",
+      "account": "Acme Store",
+      "actions": ["Help", "Notifications"]
+    },
+    "nav": [
+      {"label": "Home", "icon": "House"},
+      {"label": "Apps & Credentials", "icon": "KeyRound"},
+      {"label": "Testing Tools", "icon": "FlaskConical"},
+      {"label": "Event Logs", "icon": "ScrollText"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Apps & Credentials",
+      "body": "Log in at `developer.paypal.com` with your PayPal business account and open **Apps & Credentials**. Use the **Live** toggle for your real account, or **Sandbox** to try Awwtomation with test money first.",
+      "url": "https://developer.paypal.com/dashboard/applications/live",
+      "screen": {
+        "url": "developer.paypal.com/dashboard/applications/live",
+        "sidebarActive": "Apps & Credentials",
+        "breadcrumb": "Apps & Credentials",
+        "bodyTitle": "Apps & Credentials",
+        "bodySubtitle": "REST API apps and the credentials they call PayPal with.",
+        "tabs": {"items": ["Sandbox", "Live"], "active": "Live"},
+        "elements": [
+          {"kind": "toolbar", "buttons": [{"label": "Create App", "primary": true}]},
+          {
+            "kind": "table",
+            "head": ["App name", "Client ID", "Created"],
+            "rows": [
+              [{"t": "Default Application", "sub": "Merchant"}, "AYsq****bE4k", "Jan 12, 2026"]
+            ]
+          },
+          {"kind": "note", "text": "Every business account starts with a Default Application. Use it, or create an app just for Awwtomation."}
+        ]
+      }
+    },
+    {
+      "title": "Create an app for Awwtomation (optional)",
+      "body": "Click **Create App**, name it `Awwtomation`, keep **Merchant** as the **Type** and click **Create App**. On the Sandbox toggle, also pick the sandbox business account the app should act for. The app's details page opens.",
+      "url": "https://developer.paypal.com/dashboard/applications/live",
+      "screen": {
+        "url": "developer.paypal.com/dashboard/applications/live",
+        "sidebarActive": "Apps & Credentials",
+        "breadcrumb": "Apps & Credentials / Create App",
+        "bodyTitle": "Apps & Credentials",
+        "tabs": {"items": ["Sandbox", "Live"], "active": "Live"},
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create App",
+            "fields": [
+              {"label": "App Name", "value": "Awwtomation", "placeholder": "My app"},
+              {"label": "Type", "value": "Merchant", "hint": "Accept payments as a merchant (seller)"}
+            ],
+            "buttons": [
+              {"label": "Create App", "primary": true, "mark": true},
+              {"label": "Cancel", "primary": false}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Tick the features the AI should use",
+      "body": "On the app's page, scroll to **Features** and tick what you want Awwtomation to reach: **Transaction search** (sales totals, transaction history and balances), **Invoicing**, **Subscriptions**, **Customer disputes**, and **Payouts** if you send money out. Click **Save Changes**.",
+      "url": "https://developer.paypal.com/dashboard/applications/live",
+      "screen": {
+        "url": "developer.paypal.com/dashboard/applications/live",
+        "sidebarActive": "Apps & Credentials",
+        "breadcrumb": "Apps & Credentials / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Merchant app",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Features",
+            "note": "Choose what this app can do.",
+            "checks": [
+              {"label": "Accept payments", "checked": true, "hint": "Orders, captures and refunds"},
+              {"label": "Transaction search", "checked": true, "hint": "Transaction history and balances"},
+              {"label": "Invoicing", "checked": true},
+              {"label": "Subscriptions", "checked": true, "hint": "Plans, products and subscriptions"},
+              {"label": "Customer disputes", "checked": true},
+              {"label": "Payouts", "checked": false, "hint": "Live accounts need PayPal to switch Payouts on"}
+            ],
+            "buttons": [{"label": "Save Changes", "primary": true, "mark": true}]
+          },
+          {"kind": "note", "text": "A feature ticked after you connect can take a few hours to start working."}
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and Secret",
+      "body": "On the same page, copy the **Client ID**, then show the **Secret** under **Secret key 1** and copy it too. Both must come from the same app.",
+      "url": "https://developer.paypal.com/dashboard/applications/live",
+      "screen": {
+        "url": "developer.paypal.com/dashboard/applications/live",
+        "sidebarActive": "Apps & Credentials",
+        "breadcrumb": "Apps & Credentials / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Merchant app",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "API credentials",
+            "rows": [
+              ["Client ID", "AYsq****bE4k"],
+              ["Secret key 1", "EGnH****kZRb"]
+            ]
+          },
+          {"kind": "note", "text": "The Secret is only used on Awwtomation's servers, to get PayPal access tokens. It is stored encrypted."}
+        ]
+      }
+    },
+    {
+      "title": "Connect in Awwtomation",
+      "body": "Paste the Client ID and the Secret into Awwtomation's PayPal form and click **Connect PayPal**. Awwtomation checks the pair with PayPal, finds out whether it is a live or a sandbox app, and shows the account it belongs to.",
+      "url": "https://developer.paypal.com/api/rest/"
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Transaction search",
+      "why": "Needed for transaction history, balances, sales totals and finding a transaction by id. It is off on a new app, so the reporting tools are refused until it is ticked."
+    },
+    {
+      "scope": "Invoicing",
+      "why": "Creating, sending, reminding, cancelling and recording payments on invoices, plus recurring invoice series, templates and auto reminders."
+    },
+    {
+      "scope": "Subscriptions",
+      "why": "Billing plans, catalog products and subscriptions: listing, creating, pausing, resuming and cancelling them."
+    },
+    {
+      "scope": "Customer disputes",
+      "why": "Reading disputes and answering them: accepting a claim, sending evidence or a message, and making an offer."
+    },
+    {
+      "scope": "Payouts",
+      "why": "Sending money to other PayPal or Venmo accounts. On a live account PayPal support has to switch Payouts on first."
+    }
+  ],
+  "verify": "Awwtomation shows the PayPal connector as Connected with the account name (marked sandbox for a sandbox app) and lists any of the features above that are still turned off in the app.",
+  "troubleshooting": [
+    {
+      "problem": "PayPal did not accept this Client ID and Secret",
+      "cause": "The two values come from different apps, the Secret was copied with a space or cut short, or the app was deleted.",
+      "fix": "Open the app in Apps & Credentials, copy the Client ID and Secret key 1 from that one page again, and paste only the values."
+    },
+    {
+      "problem": "A tool says a feature is turned off",
+      "cause": "PayPal refuses calls for an app feature that is not ticked, such as Transaction search for sales totals and balances.",
+      "fix": "Tick the feature under the app's Features and click Save Changes. A feature ticked after connecting can take a few hours to start working."
+    },
+    {
+      "problem": "Nothing with that id was found",
+      "cause": "Live and sandbox are separate systems: an order, invoice or dispute id from one is not found on the other.",
+      "fix": "Check the connection is the system the id came from (the connector card says sandbox for a sandbox app), and connect the other app if needed."
+    },
+    {
+      "problem": "Transactions from today are missing",
+      "cause": "PayPal's transaction search can take up to three hours to show a new transaction, and covers at most 31 days per call.",
+      "fix": "Check again later; for longer ranges ask for a sales summary, which splits the range for you."
+    },
+    {
+      "problem": "Payouts are refused on a live account",
+      "cause": "Payouts is not switched on for the account, or the app's Payouts feature is not ticked.",
+      "fix": "Ask PayPal support to enable Payouts for your business account, then tick Payouts in the app's Features."
+    }
+  ],
+  "apiBaseUrl": "https://api-m.paypal.com",
+  "rateLimits": "PayPal publishes no fixed rate limit and throttles traffic that looks abusive with 429 RATE_LIMIT_REACHED; the Payouts API allows 400 POST requests a minute. Access tokens last about 9 hours and Awwtomation reuses them.",
+  "sources": [
+    "https://developer.paypal.com/api/rest/",
+    "https://developer.paypal.com/api/rest/authentication/",
+    "https://developer.paypal.com/api/rest/requests/",
+    "https://developer.paypal.com/api/rest/reference/idempotency/",
+    "https://developer.paypal.com/api/rest/reference/rate-limiting/",
+    "https://developer.paypal.com/api/rest/production/",
+    "https://developer.paypal.com/payouts/use-payouts/set-up",
+    "https://developer.paypal.com/api/payouts",
+    "https://developer.paypal.com/api/transaction-search/v1/",
+    "https://developer.paypal.com/disputes/test-go-live",
+    "https://developer.paypal.com/log-in/build"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "slug": "lusha",
+  "credentialSummary": "One Lusha API key, copied from API & connectors in your Lusha dashboard and pasted into Awwtomation's API key field. Your Lusha email is optional and only used for tables.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Lusha account on any plan, including Free, which has a key of its own and a smaller rate limit",
+    "API access still on for you. An admin or manager can turn it off under Account Settings, Permissions",
+    "Credits on the account, because searches and reveals spend them"
+  ],
+  "console": {
+    "name": "Lusha",
+    "entryUrl": "https://dashboard.lusha.com/api/manage-api-keys",
+    "theme": "light",
+    "brand": "#5F0CFE",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "searchPlaceholder": "",
+      "account": "Acme Supply",
+      "actions": ["Help"]
+    },
+    "nav": [
+      {"label": "Prospecting", "icon": "Search"},
+      {"label": "Workspace", "icon": "Layers"},
+      {"label": "API & connectors", "icon": "Key"},
+      {"label": "Account Settings", "icon": "Users"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in to Lusha",
+      "body": "Sign in at **dashboard.lusha.com** with your own account. A key acts as the person who owns it, so use the login you want your AI to work as.",
+      "url": "https://dashboard.lusha.com"
+    },
+    {
+      "title": "Copy your API key",
+      "body": "Open **API & connectors** in the left sidebar and click **Copy API key** at the top right. Every user has a key already, so there is nothing to create.",
+      "url": "https://dashboard.lusha.com/api/manage-api-keys",
+      "screen": {
+        "url": "dashboard.lusha.com/api/manage-api-keys",
+        "sidebarActive": "API & connectors",
+        "breadcrumb": "API & connectors / Manage API Keys",
+        "bodyTitle": "API & connectors",
+        "bodySubtitle": "Copy your key, or manage the keys on this account.",
+        "elements": [
+          {"kind": "toolbar", "buttons": [{"label": "Copy API key", "primary": true, "mark": true}]},
+          {
+            "kind": "table",
+            "head": ["Key", "Owner", "Monthly credit limit"],
+            "rows": [
+              ["2f1e****4b3c", "you@acme.com", {"pill": "No limit", "tone": "muted"}]
+            ]
+          },
+          {"kind": "note", "text": "Admins and managers can generate more keys here and put a monthly credit limit on each one."}
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "In Awwtomation, open the Lusha connector and paste the value into **API key**. To use Lusha tables without being asked for your email, open **More options** and fill in **Your Lusha email**. Click **Connect**.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {"scope": "No permission choices", "why": "A Lusha key has no scopes. It can use everything your plan includes, and it acts as the person who owns it."},
+    {"scope": "Credits", "why": "Keys draw on the account's shared credit pool. Searches, reveals, signals and reading table rows all spend credits, including on a read-only Awwtomation connection. An admin or manager can set a monthly limit on a key they generate, or a personal limit on a user."},
+    {"scope": "Your Lusha email", "why": "Lusha requires the email of a user on the account on every table call made with a key, and its API cannot say who a key belongs to. Awwtomation sends the one you give. Everything else works without it."},
+    {"scope": "Recommendations", "why": "These need a key owned by a team member. An account-wide key gets a 403, and the rest of the tools still work."}
+  ],
+  "verify": "Awwtomation marks the Lusha connector Connected, shows your plan and how many credits you have left. Checking the balance is free. Try asking your AI how many Lusha credits are left.",
+  "troubleshooting": [
+    {
+      "problem": "Lusha did not accept this API key",
+      "cause": "The key was not copied whole, or it was regenerated after you copied it. A malformed key is answered with 400 Invalid API key format.",
+      "fix": "Click Copy API key again in API & connectors and paste it without extra text."
+    },
+    {
+      "problem": "Lusha knows this key but will not let it in",
+      "cause": "The account is inactive, or an admin or manager turned off your API access, which suspends your key.",
+      "fix": "Ask an admin to turn your access back on under Account Settings, Permissions. The same key starts working again."
+    },
+    {
+      "problem": "Lusha allows this check 5 times a minute",
+      "cause": "The usage call Awwtomation connects with is limited to 5 calls a minute.",
+      "fix": "Wait a minute and click Connect again."
+    },
+    {
+      "problem": "402 on a search or a reveal",
+      "cause": "The account is out of credits, or the key or user has reached a monthly credit limit.",
+      "fix": "Check the balance in Lusha, then add credits or ask an admin to raise the limit."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Your plan's rate limit was reached. Free and Starter allow 40 requests a minute and 100 a day.",
+      "fix": "Wait and try again. If the daily limit is used up, it resets the next day, or a higher plan raises it."
+    },
+    {
+      "problem": "403 on recommendations only",
+      "cause": "The connected key is account-wide. Lusha gives recommendations only to a key owned by a team member.",
+      "fix": "Reconnect with a key you generated for yourself."
+    },
+    {
+      "problem": "A table tool asks for ownerEmail",
+      "cause": "Lusha requires the email of a user on the account on every table call, and none was given at connect.",
+      "fix": "Reconnect and fill in Your Lusha email under More options, or tell your AI which email to use."
+    },
+    {
+      "problem": "Website visitors answers 400",
+      "cause": "One of the domains is not set up for tracking in Lusha, which fails the whole request, or the date range is longer than 3 months.",
+      "fix": "Set the domain up for tracking in the Lusha dashboard and keep the range to 3 months or less."
+    }
+  ],
+  "apiBaseUrl": "https://api.lusha.com",
+  "rateLimits": "Per key, by plan. Free and Starter: 40 a minute and 100 a day. Pro: 50 a minute, 150 an hour, 1,500 a day. Premium: 300 a minute, 1,800 an hour, 18,000 a day. Scale: 300 a minute, 5,000 an hour, 50,000 a day. The account usage call is limited to 5 a minute, and webhook calls to 100 a minute.",
+  "sources": [
+    "https://docs.lusha.com/v2/authentication",
+    "https://docs.lusha.com/user-guide/lushas-api/all-there-is-to-know-about-lushas-api",
+    "https://docs.lusha.com/openapi.json",
+    "https://docs.lusha.com/tutorials/v3-migration-guide",
+    "https://docs.lusha.com/changelog/overview",
+    "https://docs.lusha.com/faq/api"
+  ]
+}

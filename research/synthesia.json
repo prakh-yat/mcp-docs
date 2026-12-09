@@ -1,0 +1,138 @@
+{
+  "slug": "synthesia",
+  "credentialSummary": "You paste one value into Awwtomation: a Synthesia API key, made under Developers in Synthesia with the right scopes ticked.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Synthesia account. Making videos through the API needs a Pro plan or above. Dubbing through the Localization API works on every plan",
+    "Credit in the workspace, if your AI will make real videos or dub them. Free test videos and reading your videos need none"
+  ],
+  "console": {
+    "name": "Synthesia",
+    "entryUrl": "https://app.synthesia.io/",
+    "theme": "light",
+    "brand": "#3E57DA",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme",
+      "actions": []
+    },
+    "nav": [
+      { "label": "Videos", "icon": "Video" },
+      { "label": "Avatars", "icon": "User" },
+      { "label": "Developers", "icon": "Code" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Developers in Synthesia",
+      "body": "Sign in to **Synthesia** and select **Developers** in the sidebar, then the **API keys** tab. A key belongs to the workspace you are in, so switch to the right workspace first. To work in another one later, connect it with its own key.",
+      "url": "https://app.synthesia.io/",
+      "screen": null
+    },
+    {
+      "title": "Make a key for Awwtomation",
+      "body": "Select **New API key** and name it **Awwtomation**. Under **Scopes**, tick **Legacy (v2)** for videos, templates, webhooks and uploads, and **Localization (write)** for dubbing. Tick **Interactive Avatars (write)** if you use live avatars. Your plan decides which ones you can tick. Under **Expires**, pick a longer time or **Never**: the default is 30 days, and your connection stops when the key expires. Then select **Create API key**.",
+      "url": "https://app.synthesia.io/",
+      "screen": {
+        "url": "app.synthesia.io",
+        "sidebarActive": "Developers",
+        "breadcrumb": "Developers / API keys",
+        "bodyTitle": "New API key",
+        "bodySubtitle": "Choose what this key can reach, and when it expires.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "New API key",
+            "fields": [
+              { "label": "Name", "value": "Awwtomation", "placeholder": null, "mono": false },
+              { "label": "Scopes", "value": "Legacy (v2), Localization (write)", "placeholder": null, "mono": false },
+              { "label": "Expires", "value": "Never", "placeholder": null, "mono": false }
+            ],
+            "buttons": [
+              { "label": "Create API key", "primary": true, "mark": true }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "This view is a simplified sketch: the labels on your page may differ slightly."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key right away",
+      "body": "Copy the key as soon as it appears. Synthesia only shows it in full once. If you lose it, delete it and make a new one.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "In Awwtomation, paste the key into **API key** and connect. Awwtomation tries your videos, your dubbing languages and your credit balance with free reads, and tells you if a scope is missing. New connections start read-only, so your AI can look at your videos and templates but cannot make anything or spend credit until an owner or admin allows write actions.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Legacy (v2)",
+      "why": "Videos, templates, translations, webhooks, uploads and audit logs. Without it the Video API answers 403. It needs a Pro plan or above, and it has no read-only version, so the read-only setting in Awwtomation does the limiting."
+    },
+    {
+      "scope": "Localization (write)",
+      "why": "Dubbing videos and adding languages. It includes Localization (read), which is enough to read dubbed videos and the language list. Legacy (v2) does not cover this one."
+    },
+    {
+      "scope": "Interactive Avatars (write)",
+      "why": "Creating interactive avatars and starting live sessions in your own LiveKit room. Leave it unticked if you do not use them."
+    },
+    {
+      "scope": "Read-only connection in Awwtomation",
+      "why": "The limit lives in Awwtomation. On read-only your AI can list videos and templates, find avatars and voices, and read your credit balance. Making, dubbing, uploading, changing and deleting stay blocked, so no credit is spent."
+    }
+  ],
+  "verify": "Awwtomation marks the Synthesia connection Verified and notes any scope the key is missing. Asking the AI how many credits you have left, then to list your videos, returns real results at no cost.",
+  "troubleshooting": [
+    {
+      "problem": "\"Synthesia did not accept this API key...\"",
+      "cause": "The key was copied incompletely, or it has been disabled or deleted. Synthesia also disables a key when the person who made it leaves the workspace.",
+      "fix": "Open Developers, then API keys, in Synthesia and make a new key. It is only shown in full once."
+    },
+    {
+      "problem": "\"This Synthesia API key has expired...\"",
+      "cause": "Keys expire on the date chosen when they were made. The default is 30 days.",
+      "fix": "Make a new key with a longer time or Never, and connect it in Awwtomation."
+    },
+    {
+      "problem": "\"This key cannot reach videos or dubbing...\"",
+      "cause": "The key has neither the Legacy (v2) nor the Localization scope, or your plan does not allow them.",
+      "fix": "Under Developers, then API keys, choose Edit key on this key and tick the scopes. Legacy (v2) needs a Pro plan or above. You do not need a new key for this."
+    },
+    {
+      "problem": "Videos answer 403, but dubbing works",
+      "cause": "The key has a Localization scope but not Legacy (v2). The two are separate: neither covers the other.",
+      "fix": "Tick Legacy (v2) under Edit key. Asking the AI to check the key's access shows which parts it can reach."
+    },
+    {
+      "problem": "The AI says it cannot make a video",
+      "cause": "The connection is read-only, which is how every new connection starts. Making a video can spend credit, so it counts as a write.",
+      "fix": "Have an owner or admin allow write actions on the connection in Awwtomation."
+    },
+    {
+      "problem": "The video has a watermark",
+      "cause": "Awwtomation's video tools make a free test unless told otherwise. Tests carry a watermark and are limited to 30 a day.",
+      "fix": "Once you are happy with it, ask the AI to make the final version without test mode. That one spends credit."
+    },
+    {
+      "problem": "A video stays in progress for a long time",
+      "cause": "Rendering takes a few minutes, and a finished video stays in progress while it passes moderation review.",
+      "fix": "Ask the AI to check on it again. It keeps the same video, so nothing is started twice."
+    },
+    {
+      "problem": "A download link no longer opens",
+      "cause": "Synthesia's download links are time-limited.",
+      "fix": "Ask the AI to get the video again. A fresh read gives a new link."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "slug": "kogan",
+  "credentialSummary": "You paste the Seller ID and Seller Token your Kogan marketplace account manager sends you. Awwtomation works out whether they are for the live store or the test system by trying them.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min once you have the details",
+  "prerequisites": [
+    "An approved Kogan Marketplace seller account.",
+    "A Seller ID and Seller Token from your Kogan marketplace account manager. Kogan has no page for making these yourself."
+  ],
+  "console": {
+    "name": "Kogan Marketplace API docs",
+    "entryUrl": "https://developers.kogan.com/docs/getting-started",
+    "theme": "light",
+    "brand": "#E4203E",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "actions": []
+    },
+    "nav": [
+      { "label": "Getting Started", "icon": "House", "section": "Getting started" },
+      { "label": "Authentication", "icon": "Key", "section": "Getting started" },
+      { "label": "Rate limits", "icon": "Bell", "section": "Getting started" },
+      { "label": "API: Product Create", "icon": "Boxes", "section": "Products" },
+      { "label": "API: Get Orders", "icon": "FileText", "section": "Orders" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "If you are not a seller yet, apply",
+      "body": "Kogan's guide starts with the **Kogan.com Marketplace Application Form**. Skip this if you already sell on Kogan.com. Kogan publishes no turnaround for approval.",
+      "url": "https://www.kogan.com/au/kogan-supplier-application-form/"
+    },
+    {
+      "title": "Ask your account manager for your API details",
+      "body": "Ask your Kogan marketplace account manager for your **Seller ID** and **Seller Token**. They set these up and send them to you, as Kogan's Authentication page says, so there is nothing to click in a console. The Seller ID is your account name, and the Seller Token is the API key.",
+      "url": "https://developers.kogan.com/docs/authentication",
+      "screen": {
+        "url": "developers.kogan.com/docs/authentication",
+        "sidebarActive": "Authentication",
+        "breadcrumb": "Getting started / Authentication",
+        "bodyTitle": "Authentication",
+        "elements": [
+          {
+            "kind": "table",
+            "head": ["Header", "What it is"],
+            "rows": [
+              ["SellerToken", "The API key"],
+              ["SellerID", "Your account name"]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Your marketplace account manager will set these up and communicate them with you."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste both into Awwtomation",
+      "body": "In Awwtomation, open **Kogan**, paste your **Seller ID** and **Seller Token**, and connect. There is no setting for live or test: Awwtomation tries the details on Kogan's live store first and then on its test system, and remembers which one took them."
+    },
+    {
+      "title": "Allow changes when you are ready",
+      "body": "New connections start read-only, so the AI can read products and orders and nothing else. Kogan's details have no read-only setting of their own. When you want the AI to change listings, send orders or issue refunds, an owner or admin can allow writes in Awwtomation."
+    },
+    {
+      "title": "To use the test system",
+      "body": "Kogan's guide has new integrations start on its test system, and your account manager gives you separate details for it. Connect them the same way and Awwtomation recognises them as test. Live has its own details, and products on test are not copied across, so you list them again on live."
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "No scopes",
+      "why": "A Seller ID and Seller Token have no scopes or read-only setting: they reach everything your seller account can do through the API. To limit what the AI can do, leave the connection read-only in Awwtomation, which is how new connections start."
+    },
+    {
+      "scope": "Enable and disable products",
+      "why": "Kogan keeps this call behind a permission. Email marketplace-support@kogan.com.au to ask for it. Until then it answers 403, and setting stock to 0 shows a product as sold out."
+    }
+  ],
+  "verify": "Awwtomation shows Kogan as Verified, named with your Seller ID, with (test) after it on the test system. Ask for an overview: kogan_account_overview answers with the system, the orders waiting to be sent and some of your products.",
+  "troubleshooting": [
+    {
+      "problem": "\"Kogan did not accept this Seller ID and Seller Token\"",
+      "cause": "One of the values was copied incompletely, or the token is no longer active.",
+      "fix": "Copy both again from what your account manager sent. If they are right, ask your account manager to check the token."
+    },
+    {
+      "problem": "\"Kogan is limiting requests for this seller right now\"",
+      "cause": "Your seller account went over one of Kogan's limits, perhaps through another tool using the same details.",
+      "fix": "Wait a minute and try again."
+    },
+    {
+      "problem": "kogan_set_product_status answers 403",
+      "cause": "Kogan has not given your account permission for this call.",
+      "fix": "Email marketplace-support@kogan.com.au, or set stock to 0 to show the product as sold out."
+    },
+    {
+      "problem": "An order you can see in your records answers not found",
+      "cause": "Kogan's single order lookup only returns orders waiting to be sent.",
+      "fix": "Use kogan_order_overview, which also looks through orders shipped or cancelled in the last 15 days."
+    },
+    {
+      "problem": "A product call succeeded but the product did not change",
+      "cause": "Product changes run in the background, and their errors only appear on the task.",
+      "fix": "Call kogan_wait_for_task with the task_id from the answer, and read the errors and warnings per SKU."
+    },
+    {
+      "problem": "A category does not work on live, or on test",
+      "cause": "Kogan's test system has different categories from the live store.",
+      "fix": "Find it again with kogan_find_category on the connection you are using."
+    }
+  ],
+  "apiBaseUrl": "Live: https://nimda.kogan.com/api/marketplace/v2/. Test: https://nimda-marketplace.aws.kgn.io/api/marketplace/v2/. Awwtomation picks the right one.",
+  "rateLimits": "500 requests a minute, 20,000 an hour and 100,000 a day. Over a limit Kogan answers HTTP 429 and says how many seconds to wait. A product batch takes 500 at most, and Kogan suggests 100 to 200, because a batch stops after 5 minutes.",
+  "sources": [
+    "https://developers.kogan.com/docs/getting-started",
+    "https://developers.kogan.com/docs/authentication",
+    "https://developers.kogan.com/docs/rate-limits",
+    "https://developers.kogan.com/docs/asynchronous-task-results",
+    "https://developers.kogan.com/docs/product-create",
+    "https://developers.kogan.com/docs/stock-and-price-updates",
+    "https://developers.kogan.com/docs/api-enabled-status-update",
+    "https://developers.kogan.com/docs/api-get-orders",
+    "https://developers.kogan.com/docs/api-fulfill-order",
+    "https://developers.kogan.com/docs/api-cancel-order",
+    "https://developers.kogan.com/docs/api-refund-order",
+    "https://nimda.kogan.com/api/marketplace/v2/"
+  ]
+}

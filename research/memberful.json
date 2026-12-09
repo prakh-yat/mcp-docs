@@ -1,0 +1,203 @@
+{
+ "slug": "memberful",
+ "credentialSummary": "You paste two values into Awwtomation: your Memberful site address, ending in .memberful.com, and the API key of a custom application, which you make under Settings, Custom applications in your Memberful dashboard.",
+ "difficulty": "easy",
+ "timeEstimate": "2 min",
+ "prerequisites": [
+  "A Memberful account you can sign in to, with access to Settings in the dashboard",
+  "Your site address, the one you sign in to, ending in .memberful.com. You use it even if members see your own domain"
+ ],
+ "console": {
+  "name": "Memberful dashboard",
+  "entryUrl": "https://YOUR-SITE.memberful.com/admin",
+  "theme": "light",
+  "brand": "#F04E23",
+  "sidebarDark": false,
+  "topbar": {
+   "search": false,
+   "account": "Acme Club",
+   "actions": []
+  },
+  "nav": [
+   {
+    "label": "Members",
+    "icon": "Users"
+   },
+   {
+    "label": "Plans",
+    "icon": "CreditCard"
+   },
+   {
+    "label": "Coupons",
+    "icon": "Tag"
+   },
+   {
+    "label": "Settings",
+    "icon": "Settings"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": "Find your site address",
+   "body": "Sign in to your Memberful dashboard and look at the address bar. Your site address is the part ending in `.memberful.com`, for example `acme.memberful.com`. Copy it, or just remember the first part.",
+   "url": "https://YOUR-SITE.memberful.com/admin",
+   "screen": null
+  },
+  {
+   "title": "Open Custom applications",
+   "body": "In the dashboard go to **Settings**, then **Custom applications**, and click **Add a new Custom Application**.",
+   "url": null,
+   "screen": {
+    "url": "acme.memberful.com/admin",
+    "sidebarActive": "Settings",
+    "breadcrumb": "Settings / Custom applications",
+    "bodyTitle": "Custom applications",
+    "bodySubtitle": "Add a new Custom Application and develop your own integration with Memberful.",
+    "elements": [
+     {
+      "kind": "toolbar",
+      "buttons": [
+       {
+        "label": "Add a new Custom Application",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Create the application",
+   "body": "Enter `Awwtomation` as the **Application name**. Leave **Include OAuth tokens with this application** unticked: Awwtomation only needs the API key. Click **Create Custom Application**.",
+   "url": null,
+   "screen": {
+    "url": "acme.memberful.com/admin",
+    "sidebarActive": "Settings",
+    "breadcrumb": "Settings / Custom applications / New",
+    "bodyTitle": "New custom application",
+    "bodySubtitle": null,
+    "elements": [
+     {
+      "kind": "panel",
+      "title": "New custom application",
+      "fields": [
+       {
+        "label": "Application name",
+        "value": "Awwtomation",
+        "placeholder": null,
+        "mono": false
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Create Custom Application",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "Leave Include OAuth tokens with this application unticked. That option is for signing your members in to your own app."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Copy the API key",
+   "body": "The application's page shows its **API Key**. Click **Copy** next to it. You can come back to this page later, and **Delete Application** turns the key off for good.",
+   "url": null,
+   "screen": {
+    "url": "acme.memberful.com/admin",
+    "sidebarActive": "Settings",
+    "breadcrumb": "Settings / Custom applications / Awwtomation",
+    "bodyTitle": "Awwtomation",
+    "bodySubtitle": "Custom application",
+    "elements": [
+     {
+      "kind": "panel",
+      "title": "API Key",
+      "fields": [
+       {
+        "label": "API Key",
+        "value": "TQhd****XnD7",
+        "placeholder": null,
+        "mono": true
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Copy",
+        "primary": true,
+        "mark": true
+       },
+       {
+        "label": "Delete Application",
+        "primary": false,
+        "mark": false
+       }
+      ]
+     },
+     {
+      "kind": "banner",
+      "tone": "warn",
+      "text": "This key reaches your real member data. Memberful has no test mode, so changes made with it are real at once."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Paste both values into Awwtomation and connect",
+   "body": "In Awwtomation open **Memberful**, enter your **Site address** and paste the **API key**, then click **Connect Memberful**. Awwtomation checks the key with a small read of your site and names the connection after your site address.",
+   "url": "https://app.awwtomation.com/marketplace",
+   "screen": null
+  }
+ ],
+ "scopeNotes": [
+  {
+   "scope": "API key from a custom application",
+   "why": "Reads and changes your site's data: members, subscriptions, plans and prices, coupons, orders and everything else in Memberful's API. To keep the AI read-only, turn off write actions in Awwtomation."
+  }
+ ],
+ "verify": "Awwtomation sends one small read to your site, which returns no member details, and marks the connection Verified under your site address. Asking the AI how many active members you have on each plan then returns your real numbers.",
+ "troubleshooting": [
+  {
+   "problem": "\"Memberful refused this key ...\"",
+   "cause": "The key was copied incompletely, its custom application was deleted, or it belongs to a different Memberful site.",
+   "fix": "Open **Settings**, **Custom applications**, open your application, click **Copy** next to **API Key**, and reconnect with the address of that same site."
+  },
+  {
+   "problem": "\"We could not find a Memberful site at ...\"",
+   "cause": "The address is mistyped, or it is your own domain rather than your Memberful address.",
+   "fix": "Use the address you sign in to, ending in `.memberful.com`, even if members see your own domain."
+  },
+  {
+   "problem": "\"That is not a Memberful site address ...\"",
+   "cause": "The address entered is your own custom domain or a link to another site.",
+   "fix": "Enter only your address ending in `.memberful.com`, for example `acme.memberful.com`."
+  },
+  {
+   "problem": "The AI says a plan does not exist when you can see it in Memberful",
+   "cause": "The words are crossed: what the dashboard calls a Plan is a pass in Memberful's API, and what the dashboard calls a Price is a plan in the API.",
+   "fix": "Ask the AI to look in Memberful's passes. The connector's descriptions already tell it this, so naming the plan usually works."
+  },
+  {
+   "problem": "A custom field is missing from an answer",
+   "cause": "Memberful's API only includes custom fields enabled before July 2021.",
+   "fix": "Read newer custom fields in the Memberful dashboard, or receive them with the custom_fields.updated webhook. This is a limit in Memberful's API."
+  }
+ ],
+ "apiBaseUrl": "https://YOUR-SITE.memberful.com/api/graphql",
+ "rateLimits": "Memberful publishes no request limit for its API. Tools that add up many records read at most 2,000 of them per call and say when they stopped early.",
+ "sources": [
+  "https://memberful.com/docs/api-reference/memberful-api",
+  "https://memberful.com/docs/api-reference/create-coupons-in-bulk-via-api",
+  "https://memberful.com/docs/api-reference/integrate-with-zapier",
+  "https://memberful.com/docs/api-reference/webhooks",
+  "https://memberful.com/docs/api-reference/webhook-event-reference",
+  "https://memberful.com/brand",
+  "https://github.com/mikeckennedy/memberful"
+ ]
+}

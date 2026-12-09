@@ -1,0 +1,180 @@
+{
+  "slug": "monday",
+  "credentialSummary": "You paste one value into Awwtomation: your monday.com personal API token, a long JWT-style string copied from the Developer Center. The API version box is optional and can stay blank.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A monday.com account on any plan, including Free",
+    "The token mirrors your own UI permissions. You must already be able to see the boards you want the MCP to read or write.",
+    "Account admins can read the same token from Administration, Connections, Personal API token"
+  ],
+  "console": {
+    "name": "monday.com Developer Center",
+    "entryUrl": "https://YOUR-ACCOUNT.monday.com/apps/manage/tokens",
+    "theme": "light",
+    "brand": "#0073EA",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Supply",
+      "actions": ["Docs", "Support", "Notifications"]
+    },
+    "nav": [
+      {"label": "My apps", "icon": "Boxes", "section": "Build"},
+      {"label": "Monetization", "icon": "CreditCard", "section": "Build"},
+      {"label": "API playground", "icon": "Code", "section": "API"},
+      {"label": "API token", "icon": "Key", "section": "API"},
+      {"label": "API analytics", "icon": "ChartBar", "section": "API"},
+      {"label": "Documentation", "icon": "FileText", "section": "Resources"},
+      {"label": "Support", "icon": "LifeBuoy", "section": "Resources"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the Developer Center",
+      "body": "Click your **profile avatar** in the top-right corner and choose **Developers**. The Developer Center opens in a new tab at `https://<your-account>.monday.com/apps/manage/`.",
+      "url": "https://YOUR-ACCOUNT.monday.com/apps/manage/tokens",
+      "screen": null
+    },
+    {
+      "title": "Open the API token tab",
+      "body": "In the Developer Center left menu, click **API token** under **API**.",
+      "url": "https://YOUR-ACCOUNT.monday.com/apps/manage/tokens",
+      "screen": {
+        "url": "YOUR-ACCOUNT.monday.com/apps/manage/tokens",
+        "sidebarActive": "API token",
+        "breadcrumb": "Developer Center / API / API token",
+        "bodyTitle": "API token",
+        "bodySubtitle": "Your personal token for the monday.com API.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Personal API token (V2)",
+            "fields": [
+              {
+                "label": "API token",
+                "value": "••••••••••••••••••••••••",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {"label": "Show", "primary": true, "mark": true},
+              {"label": "Regenerate", "primary": false}
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Token details",
+            "rows": [
+              ["Account", "Acme Supply"],
+              ["User", "ops@acmesupply.com"],
+              ["Default API version", "2026-07 (current)"],
+              ["Expires", "Never"]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "This is the personal V2 token. App OAuth credentials live under My apps."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Reveal and copy the token",
+      "body": "Click **Show**, then select and copy the entire string. It is a long JWT value with two dots in it.",
+      "url": "https://YOUR-ACCOUNT.monday.com/apps/manage/tokens",
+      "screen": {
+        "url": "YOUR-ACCOUNT.monday.com/apps/manage/tokens",
+        "sidebarActive": "API token",
+        "breadcrumb": "Developer Center / API / API token",
+        "bodyTitle": "API token",
+        "bodySubtitle": "Your personal token for the monday.com API.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Personal API token (V2)",
+            "fields": [
+              {
+                "label": "API token",
+                "value": "eyJhbGciOiJIUzI1NiJ9.****.Qk9w",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {"label": "Copy", "primary": true, "mark": true},
+              {"label": "Regenerate", "primary": false}
+            ]
+          },
+          {
+            "kind": "table",
+            "head": ["Plan limit", "Value", "Status"],
+            "rows": [
+              ["Requests per minute", "1,000", {"pill": "OK", "tone": "success"}],
+              ["Daily calls", "1,000", {"pill": "38% used", "tone": "warn"}],
+              ["Complexity per minute", "10,000,000", {"pill": "OK", "tone": "success"}]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Clicking Regenerate invalidates the current token immediately."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "Paste the value into **API token** in Awwtomation and click **Save**. Leave **API version** blank.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Personal API token",
+      "why": "Has no scope selection. Its permissions are exactly your own: whatever boards, columns and items you can see and edit in the monday UI."
+    },
+    {
+      "scope": "API version (optional)",
+      "why": "Sent as the `API-Version` header. monday ships a new dated version each quarter and Awwtomation uses the current stable release by default. Pin a dated version like `2026-01` only if a tool depends on a field that a newer release changed."
+    }
+  ],
+  "verify": "Awwtomation reports the monday.com connection as Connected and a board listing tool returns your real board names. The underlying `me { id name }` query resolves to your monday user.",
+  "troubleshooting": [
+    {
+      "problem": "There is no Developers option in the avatar menu",
+      "cause": "Your role does not expose the Developer Center on this account.",
+      "fix": "Ask an account admin to read the value from **Administration**, **Connections**, **Personal API token**."
+    },
+    {
+      "problem": "401 with `Not Authenticated` or `ApiKey is invalid`",
+      "cause": "A partially copied token, or a stale one after somebody clicked **Regenerate**.",
+      "fix": "Reveal the token again in the Developer Center, copy the entire string, and re-save it in Awwtomation."
+    },
+    {
+      "problem": "`ComplexityException` or complexity budget exhausted",
+      "cause": "GraphQL queries burned through the per-minute complexity points for your plan.",
+      "fix": "Wait the number of seconds in `retry_in_seconds`, then ask for fewer columns or fewer items per page."
+    },
+    {
+      "problem": "Daily call limit reached",
+      "cause": "Free, Basic and Standard accounts are capped at 1,000 API calls per day, resetting at midnight UTC.",
+      "fix": "Wait for the reset or upgrade the monday plan. Pro and Enterprise get much larger soft limits."
+    },
+    {
+      "problem": "A field or argument suddenly errors",
+      "cause": "The default API version rolled forward to a newer quarterly release with a breaking change.",
+      "fix": "Set the optional **API version** field in Awwtomation to the dated version your workflow was built against."
+    }
+  ],
+  "apiBaseUrl": "https://api.monday.com/v2",
+  "rateLimits": "1,000 requests per minute on most plans, 2,500 on Pro and 5,000 on Enterprise. Free, Basic and Standard also carry a daily cap of 1,000 calls. Personal tokens get a complexity budget of 10M points per minute, or 1M on free and trial accounts.",
+  "sources": [
+    "https://developer.monday.com/api-reference/docs/authentication",
+    "https://developer.monday.com/api-reference/docs/rate-limits",
+    "https://developer.monday.com/api-reference/docs/the-developer-center",
+    "https://developer.monday.com/apps/docs/the-developer-center",
+    "https://developer.monday.com/api-reference/docs/api-playground"
+  ]
+}

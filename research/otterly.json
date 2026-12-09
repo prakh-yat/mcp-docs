@@ -1,0 +1,345 @@
+{
+  "slug": "otterly",
+  "credentialSummary": "You end up with a single OtterlyAI API key, prefixed oai_live_, that you paste into Awwtomation's API key field.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "OtterlyAI account on a paid plan or an active free trial",
+    "The Admin role on the OtterlyAI account. Only admins can create, rotate or revoke API keys",
+    "Access to the workspaces whose brand reports you want Awwtomation to read"
+  ],
+  "console": {
+    "name": "OtterlyAI",
+    "entryUrl": "https://app.otterly.ai/api-keys",
+    "theme": "light",
+    "brand": "#E40072",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "searchPlaceholder": "Search prompts",
+      "account": "Acme Brand",
+      "actions": [
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "House"
+      },
+      {
+        "label": "Prompt Research",
+        "icon": "Search"
+      },
+      {
+        "label": "Brand Reports",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "Citations",
+        "icon": "Link"
+      },
+      {
+        "label": "Agent Analytics",
+        "icon": "Zap"
+      },
+      {
+        "label": "GEO Audit",
+        "icon": "Shield"
+      },
+      {
+        "label": "Recommendations",
+        "icon": "Lightbulb"
+      },
+      {
+        "label": "Workspaces",
+        "icon": "Layers"
+      },
+      {
+        "label": "API Keys",
+        "icon": "Key",
+        "section": "Admin"
+      },
+      {
+        "label": "Members",
+        "icon": "Users",
+        "section": "Admin"
+      },
+      {
+        "label": "Billing",
+        "icon": "CreditCard",
+        "section": "Admin"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in to the OtterlyAI dashboard",
+      "body": "Go to **app.otterly.ai** and sign in with an account that holds the **Admin** role.",
+      "url": "https://app.otterly.ai"
+    },
+    {
+      "title": "Open Admin → API Keys",
+      "body": "In the left menu open **Admin** and click **API Keys**. The direct link is **app.otterly.ai/api-keys**.",
+      "url": "https://app.otterly.ai/api-keys",
+      "screen": {
+        "url": "app.otterly.ai/api-keys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Admin / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Create, rotate and revoke keys for the OtterlyAI Public API.",
+        "tabs": {
+          "items": [
+            "Keys",
+            "Usage"
+          ],
+          "active": "Keys"
+        },
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Only account admins can create or revoke API keys."
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create API key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Key",
+              "Workspaces",
+              "Access",
+              "Status",
+              "Created"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Looker export",
+                  "sub": "dana@acme.com"
+                },
+                "oai_live_****9f21",
+                "Acme Brand",
+                {
+                  "pill": "Read",
+                  "tone": "neutral"
+                },
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                },
+                "Mar 4, 2026"
+              ],
+              [
+                {
+                  "t": "Old Zap key",
+                  "sub": "sam@acme.com"
+                },
+                "oai_live_****1c07",
+                "Acme DACH",
+                {
+                  "pill": "Read & write",
+                  "tone": "warn"
+                },
+                {
+                  "pill": "Revoked",
+                  "tone": "danger"
+                },
+                "Jan 11, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "API Keys sits under Admin in the left menu."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create the key and pick its workspaces",
+      "body": "Click **Create API key**, name it `Awwtomation`, tick every workspace Awwtomation should read and set the access level to **Read**. Click **Create key**.",
+      "url": "https://app.otterly.ai/api-keys",
+      "screen": {
+        "url": "app.otterly.ai/api-keys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Admin / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Create, rotate and revoke keys for the OtterlyAI Public API.",
+        "tabs": {
+          "items": [
+            "Keys",
+            "Usage"
+          ],
+          "active": "Keys"
+        },
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create API key",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": "e.g. Reporting integration",
+                "mono": false
+              }
+            ],
+            "checks": [
+              {
+                "label": "Acme Brand",
+                "checked": true,
+                "hint": "Brand reports, prompts and citations"
+              },
+              {
+                "label": "Acme DACH",
+                "checked": false,
+                "hint": "Not granted to this key"
+              },
+              {
+                "label": "Read",
+                "checked": true,
+                "hint": "Every report endpoint Awwtomation calls"
+              },
+              {
+                "label": "Read & write",
+                "checked": false,
+                "hint": "Also creates prompts, tags and GEO audits"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create key",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "A key with no workspace ticked returns 403 on every report endpoint."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key into Awwtomation",
+      "body": "Click **Copy** and paste the value into Awwtomation's **API key** field before you close the dialog.",
+      "url": null,
+      "screen": {
+        "url": "app.otterly.ai/api-keys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Admin / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Create, rotate and revoke keys for the OtterlyAI Public API.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Copy your API key",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "oai_live_****9f21",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Done",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "This is the only time OtterlyAI displays the full key."
+          },
+          {
+            "kind": "note",
+            "text": "Lose the key and you rotate or revoke it, there is no way to reveal it again."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Read",
+      "why": "Brand reports, prompts, citations, agent analytics and audits are all GET requests, so Read covers everything Awwtomation reads."
+    },
+    {
+      "scope": "Read & write",
+      "why": "Needed only to create prompts or tags and to trigger on-demand GEO audits."
+    },
+    {
+      "scope": "Workspace grant",
+      "why": "Keys are workspace scoped. A workspace you do not tick is invisible to the key and returns 403."
+    }
+  ],
+  "verify": "Awwtomation shows the connection as Connected and the workspace picker lists the OtterlyAI workspaces you granted. Asking for your brand reports returns real report names rather than an empty list.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key was mistyped, truncated on paste, or revoked in OtterlyAI.",
+      "fix": "Re-copy the key, checking it starts with oai_live_, or create a new one at app.otterly.ai/api-keys."
+    },
+    {
+      "problem": "The key is no longer on screen",
+      "cause": "OtterlyAI shows the full secret once, at creation.",
+      "fix": "Rotate or revoke the key on the API Keys page and create a replacement, then paste the new value into Awwtomation."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The access level is too low, or the workspace you are querying was not ticked when the key was created.",
+      "fix": "Create a new key with Read access and every workspace Awwtomation needs selected."
+    },
+    {
+      "problem": "The API Keys page is missing",
+      "cause": "You are signed in as a workspace member rather than an account admin.",
+      "fix": "Ask an OtterlyAI account admin to create the key, or have them grant you the Admin role."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Your plan's Public API allowance for the current period is used up, or requests are arriving too fast.",
+      "fix": "Wait and retry. Check the Usage tab on the API Keys page for current-period consumption and upgrade the plan if you keep hitting the ceiling."
+    },
+    {
+      "problem": "Reports come back empty",
+      "cause": "The key is valid but scoped to a different workspace than the brand you are asking about.",
+      "fix": "Check the Workspaces column on the API Keys page and create a replacement key that covers the right one."
+    }
+  ],
+  "apiBaseUrl": "https://data.otterly.ai/v1",
+  "rateLimits": "OtterlyAI meters Public API requests against your plan's per-period allowance and returns 429 once you exceed it. The account endpoint and the Usage tab report current consumption and limits.",
+  "sources": [
+    "https://docs.otterly.ai/authentication",
+    "https://docs.otterly.ai/introduction.md",
+    "https://docs.otterly.ai/llms.txt",
+    "https://data.otterly.ai/v1/openapi.json",
+    "https://help.otterly.ai/do-you-provide-an-api-for-otterlyai",
+    "https://help.otterly.ai/changelog",
+    "https://help.otterly.ai/what-are-workspaces-and-how-can-they-help-you-stay-organized-across-clients",
+    "https://otterly.ai/blog/otterlyai-public-api-claude-skill-launch/",
+    "https://otterly.ai/features"
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "slug": "fish-audio",
+  "credentialSummary": "You end up pasting one Fish Audio secret key, created on the API Keys page and shown only once, into Awwtomation, plus an optional TTS model id such as s2.1-pro.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Fish Audio account signed in at fish.audio",
+    "API credit topped up if you plan to use a paid model. The s2.1-pro-free tier costs nothing but carries no latency guarantee.",
+    "API credit is separate from the playground quota included with a Premium plan"
+  ],
+  "console": {
+    "name": "Fish Audio",
+    "entryUrl": "https://fish.audio/app/api-keys/",
+    "theme": "light",
+    "brand": "#0F0E0D",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search voices",
+      "account": "Acme Supply Co.",
+      "actions": ["Credits", "Notifications", "Help"]
+    },
+    "nav": [
+      {"label": "Discovery", "icon": "Compass"},
+      {"label": "Playground", "icon": "Wand"},
+      {"label": "My Voices", "icon": "Mic"},
+      {"label": "Generation History", "icon": "History"},
+      {"label": "Agents", "icon": "Bot"},
+      {"label": "Dashboard", "icon": "LayoutDashboard", "section": "Developer"},
+      {"label": "API Keys", "icon": "Key", "section": "Developer"},
+      {"label": "API Billing", "icon": "CreditCard", "section": "Developer"},
+      {"label": "Developer Docs", "icon": "FileText", "section": "Developer"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API Keys page",
+      "body": "Sign in at **fish.audio** and click **API Keys** under **Developer** in the left sidebar. You can also go straight to `fish.audio/app/api-keys/`.",
+      "url": "https://fish.audio/app/api-keys/",
+      "screen": {
+        "url": "fish.audio/app/api-keys/",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Developer / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Secret keys that authenticate requests to api.fish.audio.",
+        "tabs": {"items": ["All", "Active", "Expired"], "active": "All"},
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "All keys share a concurrency limit of 5. Top up $100+ to unlock 15 concurrent requests, or top up $1000+ to unlock 50."
+          },
+          {"kind": "toolbar", "buttons": [{"label": "Create API Key", "primary": true, "mark": true}]},
+          {
+            "kind": "table",
+            "head": ["Name", "Secret Key", "Expiration Date", "Status", "Actions"],
+            "rows": [
+              [
+                {"t": "Awwtomation", "sub": "Created by you"},
+                "d41c8f****9b7c",
+                "Never",
+                {"pill": "Active", "tone": "success"},
+                "Delete"
+              ],
+              [
+                {"t": "Playground test", "sub": "Created by you"},
+                "aa71b2****40e8",
+                "Feb 1, 2026",
+                {"pill": "Expired", "tone": "danger"},
+                "Delete"
+              ]
+            ]
+          },
+          {"kind": "note", "text": "Keys are listed masked. Fish Audio never re-displays a full secret."}
+        ]
+      }
+    },
+    {
+      "title": "Create a key",
+      "body": "Click **Create API Key** and type `Awwtomation` into **Key name**. Choose **Never Expire** under **Expiration**, then click **Create**.",
+      "url": "https://fish.audio/app/api-keys/",
+      "screen": {
+        "url": "fish.audio/app/api-keys/",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Developer / API Keys",
+        "bodyTitle": "API Keys",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create API Key",
+            "fields": [
+              {"label": "Key name", "value": "Awwtomation", "placeholder": "Name your API Key", "mono": false}
+            ],
+            "checks": [
+              {"label": "Never Expire", "checked": true, "hint": "Other options: 7 days, 30 days, 90 days"},
+              {"label": "Expiration Notification", "checked": false, "hint": "Emails you before the key lapses"}
+            ],
+            "buttons": [
+              {"label": "Cancel", "primary": false},
+              {"label": "Create", "primary": true, "mark": true}
+            ]
+          },
+          {"kind": "note", "text": "A dated expiry stops the Awwtomation connection the moment it lapses."}
+        ]
+      }
+    },
+    {
+      "title": "Copy the key before you close the dialog",
+      "body": "Click **Copy API key** in the **Save your API key** dialog and paste it into your password manager. Click **I've saved my key** to close.",
+      "url": null,
+      "screen": {
+        "url": "fish.audio/app/api-keys/",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Developer / API Keys",
+        "bodyTitle": "API Keys",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Save your API key",
+            "fields": [
+              {"label": "Secret Key", "value": "d41c8f••••••••••••9b7c", "mono": true}
+            ],
+            "buttons": [
+              {"label": "Copy API key", "primary": true, "mark": true},
+              {"label": "I've saved my key", "primary": false}
+            ]
+          },
+          {"kind": "note", "text": "This is the only time the full key is visible. Losing it means deleting the key and creating another."}
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation and pick a model",
+      "body": "Paste the secret into **API key** on Awwtomation's Fish Audio form. Leave **TTS model (optional)** blank to use `s2.1-pro-free`, or enter `s2.1-pro`, `s2-pro` or `s1` to bill against your API credit.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [],
+  "verify": "The Fish Audio connector in Awwtomation shows Connected, and a text-to-speech tool returns playable audio. The call also appears under API Billing in the Fish Audio dashboard.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key was pasted with surrounding whitespace, or it has since been deleted or has expired.",
+      "fix": "Check the key's row on the API Keys page reads Active, and create a fresh key if it reads Expired."
+    },
+    {
+      "problem": "The connection worked and then stopped after a month",
+      "cause": "The key was created with a 7, 30 or 90 day expiry.",
+      "fix": "Create a replacement key with Never Expire and update it in Awwtomation."
+    },
+    {
+      "problem": "Payment or insufficient-credit error on a paid model",
+      "cause": "The s2.1-pro, s2-pro and s1 models consume API credit, which is separate from any Premium playground quota.",
+      "fix": "Top up API credit under API Billing, or clear the TTS model field so the connection falls back to s2.1-pro-free."
+    },
+    {
+      "problem": "Requests queue or fail under load",
+      "cause": "Every key on the account shares one concurrency allowance, which starts at 5 concurrent requests.",
+      "fix": "Shorten requests, or top up $100 or more to move to 15 concurrent requests. Topping up $1,000 or more unlocks 50."
+    },
+    {
+      "problem": "API access suddenly suspended across all keys",
+      "cause": "The Fish Audio account was scheduled for closure, which suspends every key immediately.",
+      "fix": "Contact Fish Audio support to reinstate the account before reconnecting."
+    }
+  ],
+  "apiBaseUrl": "https://api.fish.audio",
+  "rateLimits": "Fish Audio limits by concurrent requests rather than requests per minute. The default is 5 concurrent, rising to 15 once you have paid $100 or more and 50 at $1,000 or more, shared across every key on the account.",
+  "sources": [
+    "https://docs.fish.audio/api-reference/introduction",
+    "https://docs.fish.audio/developer-guide/getting-started/quickstart",
+    "https://docs.fish.audio/developer-guide/getting-started/api-key",
+    "https://docs.fish.audio/developer-guide/models-pricing/models-overview.md",
+    "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits.md",
+    "https://fish.audio/app/api-keys/"
+  ]
+}

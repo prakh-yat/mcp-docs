@@ -1,0 +1,124 @@
+---
+title: "Meta Ads"
+description: "Connect Meta Ads to manage campaigns, ad sets, ads, and creatives, and track insights, audiences, and lead ads. MCP setup guide for Claude and ChatGPT."
+slug: "meta-ads"
+authKind: "credentials"
+category: "Ads & Social"
+providerDocsUrl: "https://developers.facebook.com/docs/marketing-apis/overview"
+tagline: "Connect Meta Ads to manage campaigns, ad sets, ads, and creatives, and track insights, audiences, and lead ads."
+---
+You end up with a never-expiring System User access token from Meta Business settings, and optionally your app's App Secret, to paste into Awwtomation.
+
+<FactRow items={[{"label":"Setup time","value":"12 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://graph.facebook.com"},{"label":"Rate limits","value":"Marketing API calls are governed by Business Use Case rate limits that scale with the ad account's spend rather than a fixed number. The X-Business-Use-Case-Usage header reports usage, and error 17 means you are throttled."}]} />
+
+## What you need
+
+- Admin role on the Meta business portfolio that owns the ad account. Only admins can create system users or generate their tokens.
+- A Meta app at developers.facebook.com with the Marketing API product added.
+- The ad account you want to reach must already be owned by, or shared with, that business portfolio.
+- Advanced access to ads_management, which usually needs App Review before the token works on ad accounts outside your own business.
+
+## Get your Meta Ads credentials
+
+<Steps>
+
+<Step>
+
+### Create a system user
+
+Open **business.facebook.com/settings**, pick the business portfolio that owns your ad account, then go to **Users → System users** and click **Add**. Name it `Awwtomation`, choose the **Admin** system user role, and click **Create system user**.
+
+[Go to this page in Meta Ads](https://business.facebook.com/settings/system-users)
+
+<StepScreen console={{"name":"Meta Business settings","theme":"light","brand":"#0866FF","sidebarDark":false,"nav":[{"label":"People","icon":"Users","section":"Users"},{"label":"Partners","icon":"Handshake","section":"Users"},{"label":"System users","icon":"Bot","section":"Users"},{"label":"Pages","icon":"FileText","section":"Accounts"},{"label":"Ad accounts","icon":"Megaphone","section":"Accounts","badge":"3"},{"label":"Business asset groups","icon":"Boxes","section":"Accounts"},{"label":"Apps","icon":"Puzzle","section":"Accounts"},{"label":"Instagram accounts","icon":"Camera","section":"Accounts"},{"label":"Datasets","icon":"Database","section":"Data sources"},{"label":"Catalogs","icon":"Tag","section":"Data sources"},{"label":"Domains","icon":"Globe","section":"Brand safety and suitability"},{"label":"Integrations","icon":"Plug"},{"label":"Payment methods","icon":"CreditCard"},{"label":"Security center","icon":"Shield"},{"label":"Requests","icon":"Bell","badge":"2"},{"label":"Business info","icon":"Building2"}],"topbar":{"search":true,"searchPlaceholder":"Search business settings","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"business.facebook.com/settings/system-users","sidebarActive":"System users","breadcrumb":"Business settings / Users / System users","bodyTitle":"System users","bodySubtitle":"System users are automated accounts that call the Meta APIs on behalf of your business.","elements":[{"kind":"toolbar","buttons":[{"label":"Add","primary":true,"mark":true}]},{"kind":"table","head":["Name","Role","Assigned assets","Created"],"rows":[[{"t":"Reporting bot","sub":"System user"},{"pill":"Employee","tone":"neutral"},"2 assets","Jan 12, 2026"],[{"t":"Catalog sync","sub":"System user"},{"pill":"Admin","tone":"success"},"5 assets","Mar 4, 2026"]]},{"kind":"modal","title":"Create system user","fields":[{"label":"System user name","value":"Awwtomation","mono":false},{"label":"System user role","value":"Admin","mono":false}],"buttons":[{"label":"Cancel","primary":false},{"label":"Create system user","primary":true,"mark":true}]},{"kind":"note","text":"System users belong to the business portfolio, not to a personal Facebook profile."}]}} />
+
+</Step>
+
+<Step>
+
+### Assign the ad account and the app
+
+Select the new system user and click **Add assets**. Under **Ad accounts** tick your account, turn on **Manage campaigns**, and click **Save changes**. Repeat with the **Apps** asset type and pick the Meta app whose credentials you will use.
+
+[Go to this page in Meta Ads](https://business.facebook.com/settings/system-users)
+
+<StepScreen console={{"name":"Meta Business settings","theme":"light","brand":"#0866FF","sidebarDark":false,"nav":[{"label":"People","icon":"Users","section":"Users"},{"label":"Partners","icon":"Handshake","section":"Users"},{"label":"System users","icon":"Bot","section":"Users"},{"label":"Pages","icon":"FileText","section":"Accounts"},{"label":"Ad accounts","icon":"Megaphone","section":"Accounts","badge":"3"},{"label":"Business asset groups","icon":"Boxes","section":"Accounts"},{"label":"Apps","icon":"Puzzle","section":"Accounts"},{"label":"Instagram accounts","icon":"Camera","section":"Accounts"},{"label":"Datasets","icon":"Database","section":"Data sources"},{"label":"Catalogs","icon":"Tag","section":"Data sources"},{"label":"Domains","icon":"Globe","section":"Brand safety and suitability"},{"label":"Integrations","icon":"Plug"},{"label":"Payment methods","icon":"CreditCard"},{"label":"Security center","icon":"Shield"},{"label":"Requests","icon":"Bell","badge":"2"},{"label":"Business info","icon":"Building2"}],"topbar":{"search":true,"searchPlaceholder":"Search business settings","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"business.facebook.com/settings/system-users","sidebarActive":"System users","breadcrumb":"Business settings / Users / System users / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Admin system user","tabs":{"items":["Assigned assets","Generated tokens"],"active":"Assigned assets"},"elements":[{"kind":"toolbar","buttons":[{"label":"Add assets","primary":true,"mark":true},{"label":"Generate new token","primary":false},{"label":"Remove","primary":false}]},{"kind":"modal","title":"Select assets and assign permissions","fields":[{"label":"Asset type","value":"Ad accounts","mono":false},{"label":"Selected","value":"Acme Store Ads (act_****3271)","mono":true}],"checks":[{"label":"View performance","checked":true,"hint":"Read insights and reports"},{"label":"Manage campaigns","checked":true,"hint":"Create and edit campaigns, ad sets and ads"},{"label":"Manage ad account","checked":false,"hint":"Change billing and account settings"}],"buttons":[{"label":"Cancel","primary":false},{"label":"Save changes","primary":true,"mark":true}]},{"kind":"note","text":"View performance on its own is read-only and blocks every write tool."}]}} />
+
+</Step>
+
+<Step>
+
+### Generate a never-expiring token
+
+On the system user, click **Generate new token**. Select your app, set **Token expiration** to **Never**, tick **ads_management**, **ads_read** and **business_management**, then click **Generate token**.
+
+[Go to this page in Meta Ads](https://business.facebook.com/settings/system-users)
+
+<StepScreen console={{"name":"Meta Business settings","theme":"light","brand":"#0866FF","sidebarDark":false,"nav":[{"label":"People","icon":"Users","section":"Users"},{"label":"Partners","icon":"Handshake","section":"Users"},{"label":"System users","icon":"Bot","section":"Users"},{"label":"Pages","icon":"FileText","section":"Accounts"},{"label":"Ad accounts","icon":"Megaphone","section":"Accounts","badge":"3"},{"label":"Business asset groups","icon":"Boxes","section":"Accounts"},{"label":"Apps","icon":"Puzzle","section":"Accounts"},{"label":"Instagram accounts","icon":"Camera","section":"Accounts"},{"label":"Datasets","icon":"Database","section":"Data sources"},{"label":"Catalogs","icon":"Tag","section":"Data sources"},{"label":"Domains","icon":"Globe","section":"Brand safety and suitability"},{"label":"Integrations","icon":"Plug"},{"label":"Payment methods","icon":"CreditCard"},{"label":"Security center","icon":"Shield"},{"label":"Requests","icon":"Bell","badge":"2"},{"label":"Business info","icon":"Building2"}],"topbar":{"search":true,"searchPlaceholder":"Search business settings","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"business.facebook.com/settings/system-users","sidebarActive":"System users","breadcrumb":"Business settings / Users / System users / Awwtomation","bodyTitle":"Generate token","bodySubtitle":"Permissions are baked into the token when it is generated.","elements":[{"kind":"panel","title":"Generate token","fields":[{"label":"Select app","value":"Awwtomation Connector","placeholder":"Select an app","mono":false},{"label":"Token expiration","value":"Never","mono":false}],"checks":[{"label":"ads_management","checked":true,"hint":"Create and edit campaigns, ad sets, ads and creatives"},{"label":"ads_read","checked":true,"hint":"Read insights and campaign structure"},{"label":"business_management","checked":true,"hint":"Read the business portfolio, catalogs and asset links"},{"label":"leads_retrieval","checked":false,"hint":"Only if you use the lead ads tools"}],"buttons":[{"label":"Cancel","primary":false},{"label":"Generate token","primary":true,"mark":true}]},{"kind":"note","text":"The Available Permissions list only shows scopes your app has been granted."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token now
+
+Click the copy icon in the confirmation dialog and store the token somewhere safe, then click **OK**.
+
+<StepScreen console={{"name":"Meta Business settings","theme":"light","brand":"#0866FF","sidebarDark":false,"nav":[{"label":"People","icon":"Users","section":"Users"},{"label":"Partners","icon":"Handshake","section":"Users"},{"label":"System users","icon":"Bot","section":"Users"},{"label":"Pages","icon":"FileText","section":"Accounts"},{"label":"Ad accounts","icon":"Megaphone","section":"Accounts","badge":"3"},{"label":"Business asset groups","icon":"Boxes","section":"Accounts"},{"label":"Apps","icon":"Puzzle","section":"Accounts"},{"label":"Instagram accounts","icon":"Camera","section":"Accounts"},{"label":"Datasets","icon":"Database","section":"Data sources"},{"label":"Catalogs","icon":"Tag","section":"Data sources"},{"label":"Domains","icon":"Globe","section":"Brand safety and suitability"},{"label":"Integrations","icon":"Plug"},{"label":"Payment methods","icon":"CreditCard"},{"label":"Security center","icon":"Shield"},{"label":"Requests","icon":"Bell","badge":"2"},{"label":"Business info","icon":"Building2"}],"topbar":{"search":true,"searchPlaceholder":"Search business settings","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"business.facebook.com/settings/system-users","sidebarActive":"System users","breadcrumb":"Business settings / Users / System users / Awwtomation","bodyTitle":"System users","tabs":{"items":["Assigned assets","Generated tokens"],"active":"Generated tokens"},"elements":[{"kind":"banner","tone":"warn","text":"This is the only time the full token is shown."},{"kind":"modal","title":"Your access token","fields":[{"label":"System user access token","value":"EAAG****************************9d4c","mono":true}],"buttons":[{"label":"Copy","primary":false,"mark":true},{"label":"OK","primary":true}]},{"kind":"table","head":["App","Scopes","Expires","Status"],"rows":[[{"t":"Awwtomation Connector","sub":"App ID 8812****"},"ads_management, ads_read, business_management","Never",{"pill":"Active","tone":"success"}]]},{"kind":"note","text":"Losing the token is recoverable. Generate a new one and the old one keeps working until you revoke it."}]}} />
+
+</Step>
+
+<Step>
+
+### Optionally add the App Secret, then paste into Awwtomation
+
+If your app has **Require app secret** turned on, open **developers.facebook.com/apps → your app → App settings → Basic** and click **Show** next to **App secret**. In Awwtomation paste the token into **System User access token**, paste the secret into **App Secret (optional)**, and save.
+
+[Go to this page in Meta Ads](https://developers.facebook.com/apps)
+
+</Step>
+
+</Steps>
+
+## Add Meta Ads to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Meta Ads through its own Meta app. When the form says **One click, no setup**, click **Connect Meta**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Meta Ads** to open **Connect Meta Ads**. When you use your own app, the form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="meta-ads" />
+
+**Accounts.** The form has no workspace step: you choose the ad accounts to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Meta Ads and shows the account it reached, and whether the key can make changes or is read-only. **Connect Meta Ads** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the ad accounts to connect
+
+After you sign in, Awwtomation lists the ad accounts this login can reach under **Select ad accounts to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each ad account becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Meta Ads; the switch then shows **Grant write access at Meta Ads**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Meta Ads while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+The Meta Ads connector in Awwtomation flips to Connected and lists your ad accounts by name and act_ id. Asking for last week's campaign spend returns real numbers.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"OAuthException code 190: Invalid OAuth access token","cause":"The token was revoked, the system user lost its app assignment, or a short-lived token from the Graph API Explorer was pasted instead of the system user token.","fix":"Re-assign the app to the system user in Business settings and generate a fresh token with Token expiration set to Never."},{"problem":"(#200) Requires ads_management permission","cause":"The token was generated before the app had that permission, or only ads_read was ticked.","fix":"Generate a new token with ads_management ticked. Permissions are fixed at generation time, so adding them later does not upgrade an existing token."},{"problem":"(#100) Unsupported get request on act_XXXX","cause":"The ad account was never assigned to the system user, or it is owned by a different business portfolio.","fix":"Open Business settings → Users → System users → your user → Add assets → Ad accounts, tick the account and turn on Manage campaigns."},{"problem":"The token never appears after clicking Generate new token","cause":"The Meta app was not assigned to the system user, so there is nothing to select in the app dropdown.","fix":"Add the app under the Apps asset type first, then generate the token."},{"problem":"(#17) User request limit reached","cause":"Meta's Business Use Case rate limits, which scale with the ad account's spend, have been hit.","fix":"Slow down and retry later. The X-Business-Use-Case-Usage response header reports how much of the budget is consumed."},{"problem":"Invalid appsecret_proof provided","cause":"The App Secret belongs to a different app than the one the token was generated for.","fix":"Clear the App Secret field, or paste the secret from the exact app you chose in the Generate token dialog."}]} />
+
+## Related links
+
+- [Meta Ads API documentation](https://developers.facebook.com/docs/marketing-apis/overview)
+- [Meta Ads credentials screen](https://business.facebook.com/settings/system-users)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

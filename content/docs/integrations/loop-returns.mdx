@@ -1,0 +1,99 @@
+---
+title: "Loop Returns"
+description: "Connect Loop Returns to find and process returns and exchanges, check what can be returned, manage labels, and report on why shoppers return."
+slug: "loop-returns"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://docs.loopreturns.com/api-reference/authentication"
+tagline: "Connect Loop Returns to find and process returns and exchanges, check what can be returned, manage labels, and report on why shoppers return."
+---
+You paste one API key from the Developer tools page in Loop admin. The key belongs to one shop, and the scopes you tick decide what the AI can do.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.loopreturns.com/api/2026-10"},{"label":"Rate limits","value":"300 requests a minute for each API key. Over that, Loop answers 429."}]} />
+
+## What you need
+
+- A Loop admin login for the shop you want to connect, at admin.loopreturns.com
+- A Loop plan that includes the Developers page. Loop's help center says it may not be on every plan, so check that you can open Developer tools
+- A decision on what the AI may do: the scopes you tick on the key are the outer limit
+
+## Get your Loop Returns credentials
+
+<Steps>
+
+<Step>
+
+### Open Developer tools in Loop
+
+Sign in at **admin.loopreturns.com**. Open **Returns management**, then **Tools & integrations**, then **Developer tools**. Scroll past the webhooks to the **API Keys** section.
+
+[Go to this page in Loop Returns](https://admin.loopreturns.com/settings/developers)
+
+<StepScreen console={{"name":"Loop","theme":"light","brand":"#056EF5","sidebarDark":false,"nav":[{"label":"Returns management","icon":"PackageOpen"},{"label":"Tools & integrations","icon":"Puzzle","section":"Returns management"},{"label":"Developer tools","icon":"Code","section":"Returns management"}],"topbar":{"search":false,"account":"Acme Outfitters","actions":["Help"]}}} screen={{"url":"admin.loopreturns.com/settings/developers","sidebarActive":"Developer tools","breadcrumb":"Tools & integrations / Developer tools","bodyTitle":"Developer tools","elements":[{"kind":"toolbar","buttons":[{"label":"Generate API key","primary":true,"mark":true}]},{"kind":"note","text":"This is a sketch of the page. Webhooks are listed above the API Keys section."}]}} />
+
+</Step>
+
+<Step>
+
+### Generate a key with the scopes you want
+
+Click **Generate API key** and tick the scopes the AI should have. **Returns** and **Orders** cover most jobs. Give the key a name you will recognise, such as `Awwtomation`, then click **Generate**.
+
+[Go to this page in Loop Returns](https://admin.loopreturns.com/settings/developers)
+
+<StepScreen console={{"name":"Loop","theme":"light","brand":"#056EF5","sidebarDark":false,"nav":[{"label":"Returns management","icon":"PackageOpen"},{"label":"Tools & integrations","icon":"Puzzle","section":"Returns management"},{"label":"Developer tools","icon":"Code","section":"Returns management"}],"topbar":{"search":false,"account":"Acme Outfitters","actions":["Help"]}}} screen={{"url":"admin.loopreturns.com/settings/developers","sidebarActive":"Developer tools","breadcrumb":"Tools & integrations / Developer tools","bodyTitle":"Developer tools","elements":[{"kind":"panel","title":"Generate API key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"Name this key","mono":false}],"checks":[{"label":"Returns","checked":true,"hint":"Read and act on returns, notes, grading and labels"},{"label":"Orders","checked":true,"hint":"Deep links, eligibility checks, allow and block lists"},{"label":"Developer Tools","checked":true,"hint":"Webhooks"},{"label":"Destinations (Read)","checked":true,"hint":"See where returns ship to"},{"label":"Destinations (Write)","checked":false,"hint":"Create and edit destinations"},{"label":"Happy Returns Shipments (Read)","checked":false,"hint":"Happy Returns shipments and items"}],"buttons":[{"label":"Generate","primary":true,"mark":true}]},{"kind":"note","text":"You can edit a key's scopes later without making a new key. Your list may show more scopes, depending on what your shop uses."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key
+
+Copy the new key from the **API Keys** section and keep it safe. Anyone with it can do what its scopes allow.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+Open the Loop Returns connector in Awwtomation. Paste the key into **API key** and click **Connect**. Awwtomation checks it with Loop and shows your shop's name and the scopes on the key.
+
+</Step>
+
+</Steps>
+
+## Add Loop Returns to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Loop Returns** to open **Connect Loop Returns**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="loop-returns" />
+
+**Check and connect.** As you paste, the form checks the credential with Loop Returns and shows the account it reached, and whether the key can make changes or is read-only. **Connect Loop Returns** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Loop Returns while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks Loop Returns Connected and shows your shop's name and the key's scopes. Asking for recent returns lists real return ids from that shop.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Loop did not accept this API key","cause":"The key was cut off when pasted, was deleted in Developer tools, or belongs to a different environment.","fix":"Copy the key again from Developer tools, or generate a new one, and paste the whole value."},{"problem":"One tool says Unauthorized while others work","cause":"Loop answers 401 both for a wrong key and for a good key missing a scope.","fix":"Ask the AI to run get_api_key_info to see the key's scopes. Add the missing scope to the same key in Developer tools."},{"problem":"You cannot find Developer tools in Loop admin","cause":"Loop's help center says the Developers page may not be on every plan.","fix":"Ask your Merchant Success Manager or support@loopreturns.com about adding it."},{"problem":"Draft return tools answer draft-returns-not-enabled","cause":"The Return Create API is not turned on for your shop.","fix":"Ask your Loop point of contact to enable it, and add the Draft Returns scopes to the key."},{"problem":"A return was processed but still shows as open","cause":"Loop queues processing, so a successful answer means it was accepted, not finished.","fix":"Read the return again in a moment. It closes when processing finishes. A return.processing.failed webhook reports a failure."}]} />
+
+## Related links
+
+- [Loop Returns API documentation](https://docs.loopreturns.com/api-reference/authentication)
+- [Loop Returns credentials screen](https://admin.loopreturns.com/settings/developers)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

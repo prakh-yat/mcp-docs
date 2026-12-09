@@ -1,0 +1,144 @@
+---
+title: "SharePoint"
+description: "Connect SharePoint to search your sites, read and update lists, work with document libraries, and draft and publish pages."
+slug: "sharepoint"
+authKind: "oauth"
+category: "Productivity & Docs"
+providerDocsUrl: "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+tagline: "Connect SharePoint to search your sites, read and update lists, work with document libraries, and draft and publish pages."
+---
+You register an app in the Microsoft Entra admin center, copy its Application (client) ID and a client secret Value into Awwtomation, then sign in with your work or school Microsoft account and approve access to SharePoint. In most organizations an administrator approves it once.
+
+<FactRow items={[{"label":"Setup time","value":"10 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://graph.microsoft.com/v1.0"},{"label":"Rate limits","value":"SharePoint allows about 3,000 requests per 5 minutes per person, and each app gets a share of its organization's limit (from 1,250 resource units a minute for small organizations; a list or a write costs 2, a single read 1, a permission call 5). All of Microsoft Graph allows 130,000 requests per 10 seconds per app. A 429 says how long to wait in Retry-After."}]} />
+
+## What you need
+
+- A work or school account on Microsoft 365 with a license that includes SharePoint. Personal Microsoft accounts have no SharePoint.
+- A Microsoft Entra tenant you can register apps in: your organization's (members can register apps unless an admin turned that off, and the Application Developer role always can).
+- Awwtomation's Redirect URI from the connect form: https://app.awwtomation.com/api/providers/microsoft/callback
+- In most organizations, an administrator who can approve the app once: a Global Administrator, Privileged Role Administrator or Cloud Application Administrator. SharePoint needs Sites.Read.All or Sites.ReadWrite.All, and since 2025 Microsoft's default consent settings stop people approving those for themselves.
+
+## Get your SharePoint credentials
+
+<Steps>
+
+<Step>
+
+### Open App registrations
+
+Go to **entra.microsoft.com** and sign in. If you belong to several tenants, use the **Settings** icon in the top bar to switch to the one that should own the app. Open **Entra ID** > **App registrations** and select **New registration**.
+
+[Go to this page in SharePoint](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade)
+
+<StepScreen console={{"name":"Microsoft Entra admin center","theme":"light","brand":"#0078D4","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Overview","icon":"LayoutGrid","section":"Entra ID"},{"label":"Users","icon":"User","section":"Entra ID"},{"label":"Groups","icon":"Users","section":"Entra ID"},{"label":"Enterprise apps","icon":"AppWindow","section":"Entra ID"},{"label":"App registrations","icon":"LayoutGrid","section":"Entra ID"}],"topbar":{"search":true,"searchPlaceholder":"Search resources, services, and docs","account":"ada@contoso.com","actions":["Settings","Help"]}}} screen={{"url":"entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade","sidebarActive":"App registrations","breadcrumb":"Home / App registrations","bodyTitle":"App registrations","tabs":{"items":["All applications","Owned applications","Deleted applications"],"active":"Owned applications"},"elements":[{"kind":"toolbar","buttons":[{"label":"New registration","primary":true,"mark":true},{"label":"Endpoints","primary":false},{"label":"Refresh","primary":false}]},{"kind":"table","head":["Display name","Application (client) ID","Created on","Certificates & secrets"],"rows":[[{"t":"Marketing site","sub":"Single tenant only"},"4c5d****-****-****-****-****8e21","3/14/2026","Current"]]},{"kind":"note","text":"Owned applications lists the apps you registered yourself."}]}} />
+
+</Step>
+
+<Step>
+
+### Register the app
+
+Enter a **Name** people will recognize, such as `Awwtomation`: Microsoft shows it when asking for access. Under **Supported account types** pick **Any Entra ID Tenant**, then select **Register**. **Single tenant only** works too for your organization's own accounts, but then the app's **Directory (tenant) ID** goes into Awwtomation as well.
+
+[Go to this page in SharePoint](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade)
+
+<StepScreen console={{"name":"Microsoft Entra admin center","theme":"light","brand":"#0078D4","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Overview","icon":"LayoutGrid","section":"Entra ID"},{"label":"Users","icon":"User","section":"Entra ID"},{"label":"Groups","icon":"Users","section":"Entra ID"},{"label":"Enterprise apps","icon":"AppWindow","section":"Entra ID"},{"label":"App registrations","icon":"LayoutGrid","section":"Entra ID"}],"topbar":{"search":true,"searchPlaceholder":"Search resources, services, and docs","account":"ada@contoso.com","actions":["Settings","Help"]}}} screen={{"url":"entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade","sidebarActive":"App registrations","breadcrumb":"Home / App registrations","bodyTitle":"Register an application","elements":[{"kind":"panel","title":"Name","note":"The user-facing display name for this application.","fields":[{"label":"Name","value":"Awwtomation","mono":false}]},{"kind":"panel","title":"Supported account types","fields":[{"label":"Who can use this application or access this API?","value":"Any Entra ID Tenant","hint":"Work and school Microsoft accounts","mono":false}],"buttons":[{"label":"Register","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Add Awwtomation's Redirect URI
+
+On the new app, open **Authentication** under **Manage**. On the **Redirect URI configuration** tab select **Add Redirect URI**, choose the **Web** tile, enter `https://app.awwtomation.com/api/providers/microsoft/callback` exactly as Awwtomation shows it, and select **Configure**.
+
+<StepScreen console={{"name":"Microsoft Entra admin center","theme":"light","brand":"#0078D4","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Overview","icon":"LayoutGrid","section":"Entra ID"},{"label":"Users","icon":"User","section":"Entra ID"},{"label":"Groups","icon":"Users","section":"Entra ID"},{"label":"Enterprise apps","icon":"AppWindow","section":"Entra ID"},{"label":"App registrations","icon":"LayoutGrid","section":"Entra ID"}],"topbar":{"search":true,"searchPlaceholder":"Search resources, services, and docs","account":"ada@contoso.com","actions":["Settings","Help"]}}} screen={{"url":"entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Authentication","sidebarActive":"App registrations","breadcrumb":"Home / App registrations / Awwtomation","bodyTitle":"Awwtomation | Authentication","tabs":{"items":["Redirect URI configuration","Settings"],"active":"Redirect URI configuration"},"elements":[{"kind":"modal","title":"Configure Web","fields":[{"label":"Redirect URI","value":"https://app.awwtomation.com/api/providers/microsoft/callback","mono":true},{"label":"Front-channel logout URL","placeholder":"Leave empty","mono":true}],"buttons":[{"label":"Configure","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"Choose Web, not Single-page application or Mobile and desktop: the address must match character for character."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a client secret
+
+Open **Certificates & secrets**, stay on **Client secrets** and select **New client secret**. Enter a description such as `Awwtomation`, choose when it expires (24 months at most; Microsoft recommends less than 12) and select **Add**. Copy the **Value** column straight away: Microsoft never shows it again. The **Secret ID** beside it is not the secret.
+
+<StepScreen console={{"name":"Microsoft Entra admin center","theme":"light","brand":"#0078D4","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Overview","icon":"LayoutGrid","section":"Entra ID"},{"label":"Users","icon":"User","section":"Entra ID"},{"label":"Groups","icon":"Users","section":"Entra ID"},{"label":"Enterprise apps","icon":"AppWindow","section":"Entra ID"},{"label":"App registrations","icon":"LayoutGrid","section":"Entra ID"}],"topbar":{"search":true,"searchPlaceholder":"Search resources, services, and docs","account":"ada@contoso.com","actions":["Settings","Help"]}}} screen={{"url":"entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Credentials","sidebarActive":"App registrations","breadcrumb":"Home / App registrations / Awwtomation","bodyTitle":"Awwtomation | Certificates & secrets","tabs":{"items":["Certificates (0)","Client secrets (1)","Federated credentials (0)"],"active":"Client secrets (1)"},"elements":[{"kind":"toolbar","buttons":[{"label":"New client secret","primary":true}]},{"kind":"table","head":["Description","Expires","Value","Secret ID"],"rows":[["Awwtomation","4/24/2027",{"t":"Kq8~****************************3fZa","sub":"Copy this one"},"7d1e****-****-****-****-****0b9c"]]},{"kind":"banner","tone":"warn","text":"Client secret values cannot be viewed, except for immediately after creation. Be sure to save the secret when created before leaving the page."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Application (client) ID
+
+Open **Overview** and copy the **Application (client) ID**. You only need the **Directory (tenant) ID** if you chose **Single tenant only**.
+
+<StepScreen console={{"name":"Microsoft Entra admin center","theme":"light","brand":"#0078D4","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Overview","icon":"LayoutGrid","section":"Entra ID"},{"label":"Users","icon":"User","section":"Entra ID"},{"label":"Groups","icon":"Users","section":"Entra ID"},{"label":"Enterprise apps","icon":"AppWindow","section":"Entra ID"},{"label":"App registrations","icon":"LayoutGrid","section":"Entra ID"}],"topbar":{"search":true,"searchPlaceholder":"Search resources, services, and docs","account":"ada@contoso.com","actions":["Settings","Help"]}}} screen={{"url":"entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Overview","sidebarActive":"App registrations","breadcrumb":"Home / App registrations / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Overview","elements":[{"kind":"kv","title":"Essentials","rows":[["Display name","Awwtomation"],["Application (client) ID","2f6c****-****-****-****-****a91d"],["Directory (tenant) ID","72f9****-****-****-****-****1db4"],["Client credentials","0 certificate, 1 secret"],["Redirect URIs","1 web, 0 spa, 0 public client"]]},{"kind":"note","text":"The Application (client) ID is a GUID. A value with a tilde in it is a client secret."}]}} />
+
+</Step>
+
+<Step>
+
+### Add the permissions and approve them
+
+Open **API permissions** and select **Add a permission**, then **Microsoft Graph**, then **Delegated permissions**. Tick `Sites.ReadWrite.All`, `Sites.Manage.All`, `User.Read` and `offline_access`, then select **Add permissions**. If you are an administrator, select **Grant admin consent** for your organization. If you are not, send this page to one: it is the step that lets people in your organization connect.
+
+<StepScreen console={{"name":"Microsoft Entra admin center","theme":"light","brand":"#0078D4","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Overview","icon":"LayoutGrid","section":"Entra ID"},{"label":"Users","icon":"User","section":"Entra ID"},{"label":"Groups","icon":"Users","section":"Entra ID"},{"label":"Enterprise apps","icon":"AppWindow","section":"Entra ID"},{"label":"App registrations","icon":"LayoutGrid","section":"Entra ID"}],"topbar":{"search":true,"searchPlaceholder":"Search resources, services, and docs","account":"ada@contoso.com","actions":["Settings","Help"]}}} screen={{"url":"entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/CallAnAPI","sidebarActive":"App registrations","breadcrumb":"Home / App registrations / Awwtomation","bodyTitle":"Awwtomation | API permissions","elements":[{"kind":"toolbar","buttons":[{"label":"Add a permission","primary":false},{"label":"Grant admin consent for Contoso","primary":true,"mark":true}]},{"kind":"table","head":["API / Permissions name","Type","Admin consent required","Status"],"rows":[["Sites.ReadWrite.All","Delegated","No",{"t":"Granted for Contoso","sub":"After Grant admin consent"}],["Sites.Manage.All","Delegated","No",{"t":"Granted for Contoso","sub":"After Grant admin consent"}],["User.Read","Delegated","No","Granted for Contoso"],["offline_access","Delegated","No","Granted for Contoso"]]},{"kind":"banner","tone":"info","text":"Admin consent required can say No here and an administrator still be needed: the organization's consent settings decide, and Microsoft's default stops people approving Sites permissions themselves."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both into Awwtomation and sign in
+
+In Awwtomation put the ID in **Application (client) ID** and the secret's Value in **Client secret Value** (the **Directory (tenant) ID** under **More options** only for a Single tenant only app). Under **More options** you can also tick **Term store**, **Site administration** or **Organization settings**; each needs an administrator. Select **Sign in with Microsoft**, pick your work or school account and select **Accept**. If Microsoft says **Need admin approval**, an administrator has to do the previous step first.
+
+</Step>
+
+</Steps>
+
+## Add SharePoint to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect SharePoint through its own Microsoft app. When the form says **One click, no setup**, click **Connect Microsoft**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **SharePoint** to open **Connect SharePoint**. When you use your own app, the form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="sharepoint" />
+
+<CallbackUrl slug="sharepoint" />
+
+**Connect.** Click **Sign in with Microsoft**, sign in to SharePoint and approve the request. SharePoint signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at SharePoint; the switch then shows **Grant write access at SharePoint**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in SharePoint while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+SharePoint shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="sharepoint" notes={[{"scope":"User.Read","why":"Reads your profile (name, address and account id) when you connect, so the connection is labeled with the right account."},{"scope":"Sites.ReadWrite.All","why":"Reads and changes rows, files and pages in sites you can edit, shares files, and follows sites."},{"scope":"Sites.Manage.All","why":"Creates and deletes lists, and changes columns and content types. Microsoft requires it for those even with Sites.ReadWrite.All."},{"scope":"offline_access","why":"Makes Microsoft issue a refresh token, so the connection keeps working after the access token expires within about an hour."},{"scope":"openid","why":"Sign-in: tells Awwtomation which Microsoft account approved access."},{"scope":"profile","why":"Sign-in: the account's name and tenant, used to label the connection and to send renewals to the right organization."},{"scope":"email","why":"Sign-in: the account's address, used to label the connection."}]} />
+
+## Check the connection
+
+Awwtomation shows SharePoint as Connected under the account's address, and sharepoint_search_sites lists the sites you can open.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"The app's redirect URI does not match\"","cause":"Microsoft answered AADSTS50011: Awwtomation's callback is not registered as a Web redirect URI on the app, or differs by a character.","fix":"Open **Authentication**, select **Add Redirect URI**, choose **Web**, enter `https://app.awwtomation.com/api/providers/microsoft/callback` and select **Configure**, then connect again."},{"problem":"\"Microsoft did not accept the app's client secret\"","cause":"The **Secret ID** was pasted instead of the secret's **Value** (AADSTS7000215), or the Value was cut short when copying.","fix":"Under **Certificates & secrets** create a new client secret, copy its **Value** right away and paste it into Awwtomation."},{"problem":"\"The app's client secret has expired\"","cause":"Client secrets last at most 24 months (AADSTS7000222).","fix":"Create a new client secret under **Certificates & secrets** and reconnect SharePoint with its Value."},{"problem":"\"This app does not accept the kind of Microsoft account you signed in with\"","cause":"You signed in with a personal Microsoft account. SharePoint needs a work or school one.","fix":"Sign in with your Microsoft 365 work or school account, and register the app with **Any Entra ID Tenant**."},{"problem":"\"Your app is registered for one organization only\"","cause":"A Single tenant only app was used without its tenant (AADSTS50194).","fix":"Copy the **Directory (tenant) ID** from the app's **Overview**, enter it under **More options** in Awwtomation and connect again."},{"problem":"\"Need admin approval\" on Microsoft's page, or \"Your organization needs an administrator to approve this app\"","cause":"Since 2025 Microsoft's default consent settings stop people approving an app that asks for Sites.Read.All or Sites.ReadWrite.All (AADSTS65001 or AADSTS90094). Nothing narrower reaches SharePoint sites.","fix":"An admin opens the app in the Microsoft Entra admin center, **API permissions**, and selects **Grant admin consent** for the organization. Then connect again."},{"problem":"\"This organization has no SharePoint Online that this account can reach\"","cause":"The account has no license that includes SharePoint, or the organization does not use SharePoint Online.","fix":"Ask your Microsoft 365 admin for a license that includes SharePoint, then connect again."},{"problem":"\"This needs TermStore.Read.All (Term store), which this connection was not given\"","cause":"The term store, site administration and organization settings are optional and were not ticked when connecting.","fix":"Reconnect SharePoint with the box the message names ticked under **More options**, and have an administrator approve it."},{"problem":"403 on a site or list even though the connection is fine","cause":"The connection acts as you: your own rights in SharePoint are the limit, whatever the connection allows.","fix":"Ask the site's owner for access. Open the same link in a browser to check."},{"problem":"A filter or a new row says a column name is wrong","cause":"Rows use a column's internal name, which can differ from what the page shows: Due Date is often DueDate or field_3.","fix":"sharepoint_describe_list gives every column's internal name."},{"problem":"429 with a Retry-After header","cause":"SharePoint allows about 3,000 requests per 5 minutes per person, and each app has a share of its organization's limit.","fix":"Wait the time Microsoft gives and try again. sharepoint_search and the fields option do in one call what would otherwise take many."}]} />
+
+## Related links
+
+- [SharePoint API documentation](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app)
+- [SharePoint credentials screen](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,119 @@
+---
+title: "Vimeo"
+description: "Connect Vimeo to upload and organize your videos, manage folders, showcases, captions and live events, and see how each video performs."
+slug: "vimeo"
+authKind: "credentials"
+category: "AI, Voice & Media"
+providerDocsUrl: "https://developer.vimeo.com/api/guides/start"
+tagline: "Connect Vimeo to upload and organize your videos, manage folders, showcases, captions and live events, and see how each video performs."
+---
+You paste one value into Awwtomation: an access token from a small app you make in Vimeo's developer site. Making the app and the token takes about two minutes, costs nothing and needs no review.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.vimeo.com (Accept: application/vnd.vimeo.*+json;version=3.4)"},{"label":"Rate limits","value":"Vimeo limits each person per minute according to their Vimeo membership, and doubles the quota for requests that ask for specific fields, which Awwtomation does by default when reading videos. Above the limit it answers 429 until the next minute."}]} />
+
+## What you need
+
+- A Vimeo account you can sign in to
+- Nothing to install. The app you make is only a place for the token to live, so any name will do
+- A minute to copy the token when it is generated
+
+## Get your Vimeo credentials
+
+<Steps>
+
+<Step>
+
+### Open My Apps and start a new app
+
+Sign in to Vimeo and go to **developer.vimeo.com/apps**. This is the **My Apps** page. Click **Create an app**. In Vimeo's terms an app can be as small as a script, so you are not building anything: it only gives the token somewhere to live.
+
+[Go to this page in Vimeo](https://developer.vimeo.com/apps)
+
+<StepScreen console={{"name":"Vimeo Developer","theme":"light","brand":"#11A2C1","sidebarDark":false,"nav":[{"label":"My Apps","icon":"LayoutGrid","section":"Developer"},{"label":"API Reference","icon":"BookOpen","section":"Developer"},{"label":"Help","icon":"CircleHelp","section":"Developer"}],"topbar":{"search":false,"account":"Jordan Lee","actions":["Help"]}}} screen={{"url":"developer.vimeo.com/apps","sidebarActive":"My Apps","breadcrumb":"Developer","bodyTitle":"My Apps","elements":[{"kind":"toolbar","buttons":[{"label":"Create an app","primary":true,"mark":true}]},{"kind":"empty","text":"Your apps appear here."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the app and create it
+
+Give the app any **App name**, such as **Awwtomation**, and a short **Brief description**. For **Will people besides you be able to access your app?** choose **No**. Tick the box to agree to the **Vimeo Developer Addendum** and the **Vimeo Terms of Service**, then click **Create App**.
+
+[Go to this page in Vimeo](https://developer.vimeo.com/apps/new)
+
+<StepScreen console={{"name":"Vimeo Developer","theme":"light","brand":"#11A2C1","sidebarDark":false,"nav":[{"label":"My Apps","icon":"LayoutGrid","section":"Developer"},{"label":"API Reference","icon":"BookOpen","section":"Developer"},{"label":"Help","icon":"CircleHelp","section":"Developer"}],"topbar":{"search":false,"account":"Jordan Lee","actions":["Help"]}}} screen={{"url":"developer.vimeo.com/apps/new","sidebarActive":"My Apps","breadcrumb":"My Apps","bodyTitle":"Create a new app","elements":[{"kind":"panel","title":"App details","fields":[{"label":"App name","value":"Awwtomation","placeholder":"Add a name for your app","mono":false},{"label":"Brief description","value":"Connects my Vimeo account to Awwtomation","placeholder":"","mono":false}],"buttons":[{"label":"Create App","primary":true,"mark":true}]},{"kind":"kv","rows":[["Will people besides you be able to access your app?","No"]]},{"kind":"note","text":"The confirmation box above the button must be ticked before Vimeo creates the app."}]}} />
+
+</Step>
+
+<Step>
+
+### Generate an access token
+
+Vimeo opens your app's page. Scroll to **Generate an access token**. Pick **Authenticated (you)**, because an **Unauthenticated** token only sees public data and Awwtomation will refuse it. Tick the scopes: **Public**, **Private**, **Create**, **Edit**, **Delete**, **Interact**, **Upload** and **Stats** for everything, or **Public**, **Private** and **Stats** for read-only use. Click **Generate**.
+
+[Go to this page in Vimeo](https://developer.vimeo.com/apps)
+
+<StepScreen console={{"name":"Vimeo Developer","theme":"light","brand":"#11A2C1","sidebarDark":false,"nav":[{"label":"My Apps","icon":"LayoutGrid","section":"Developer"},{"label":"API Reference","icon":"BookOpen","section":"Developer"},{"label":"Help","icon":"CircleHelp","section":"Developer"}],"topbar":{"search":false,"account":"Jordan Lee","actions":["Help"]}}} screen={{"url":"developer.vimeo.com/apps/123456","sidebarActive":"My Apps","breadcrumb":"My Apps","bodyTitle":"Awwtomation","bodySubtitle":"Generate an access token","elements":[{"kind":"kv","rows":[["Token type","Authenticated (you)"]]},{"kind":"table","head":["Scope","Ticked"],"rows":[["Public (required)","Yes"],["Private","Yes"],["Create","Yes"],["Edit","Yes"],["Delete","Yes"],["Interact","Yes"],["Upload","Yes"],["Stats","Yes"]]},{"kind":"toolbar","buttons":[{"label":"Generate","primary":true,"mark":true}]},{"kind":"note","text":"Vimeo asks for Private before it lets you tick most other scopes."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+The new token appears under **Personal Access Tokens** on the same page. Copy it right away and keep it private, because anyone who has it can use your account within its scopes. The **Client identifier** and **Client secrets** on this page are not tokens, so leave those alone.
+
+[Go to this page in Vimeo](https://developer.vimeo.com/apps)
+
+<StepScreen console={{"name":"Vimeo Developer","theme":"light","brand":"#11A2C1","sidebarDark":false,"nav":[{"label":"My Apps","icon":"LayoutGrid","section":"Developer"},{"label":"API Reference","icon":"BookOpen","section":"Developer"},{"label":"Help","icon":"CircleHelp","section":"Developer"}],"topbar":{"search":false,"account":"Jordan Lee","actions":["Help"]}}} screen={{"url":"developer.vimeo.com/apps/123456","sidebarActive":"My Apps","breadcrumb":"My Apps","bodyTitle":"Awwtomation","bodySubtitle":"Personal Access Tokens","elements":[{"kind":"banner","tone":"warn","text":"Copy your token now and keep it somewhere safe."},{"kind":"panel","title":"New token","fields":[{"label":"Token","value":"3f7a9c1e5b2d4f6a8c0e...","placeholder":"","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+In Awwtomation open **Marketplace**, find **Vimeo**, click **Connect** and paste the token into **Access token**. Awwtomation checks it against your account, names the connection after your Vimeo user and stores the token encrypted.
+
+</Step>
+
+</Steps>
+
+## Add Vimeo to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Vimeo through its own Vimeo app. When the form says **One click, no setup**, click **Connect Vimeo**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Vimeo** to open **Connect Vimeo**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="vimeo" />
+
+**Check and connect.** As you paste, the form checks the credential with Vimeo and shows the account it reached, and whether the key can make changes or is read-only. **Connect Vimeo** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Vimeo; the switch then shows **Grant write access at Vimeo**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Vimeo while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation reads the token's own details, shows the connection under your Vimeo name and notes the scopes it has, including when it is read-only. Asking the AI to list your five newest videos confirms it works.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Vimeo did not accept this access token. On your app's page at developer.vimeo.com/apps, generate a new one under Generate an access token and paste that. The Client identifier and Client secret on the same page are not tokens.\"","cause":"Part of the token was missed when copying, the token was deleted, or the client identifier or a client secret was pasted instead.","fix":"Generate a new token on your app's page, copy the whole value and paste it into Awwtomation."},{"problem":"\"This token is Unauthenticated, so it is not tied to your Vimeo account.\"","cause":"Unauthenticated was picked when the token was generated. That kind only sees public data.","fix":"Generate a new token with Authenticated (you) selected and connect with that."},{"problem":"A tool answers that it needs a scope","cause":"The token was generated without that scope, and a token cannot gain scopes later.","fix":"Generate a new token with the scope ticked, then reconnect Vimeo in Awwtomation with it."},{"problem":"Vimeo refuses an upload","cause":"Your app may need upload access. Vimeo's guide asks for it before uploading, and a Vimeo Free account has to ask through support.","fix":"On your app's page find Upload Access under Permissions and choose Request Upload Access. On a Free account, open a ticket with Vimeo support instead."},{"problem":"A connection that used to work now fails","cause":"Vimeo automatically deletes tokens that look inactive, or the token was deleted under Personal Access Tokens.","fix":"Generate a new token and reconnect Vimeo in Awwtomation."},{"problem":"A team's videos do not show up","cause":"A token belongs to one Vimeo user and works on that user's library by default.","fix":"Ask the AI to use the team owner's user id. Your Vimeo user must be on the team, and Vimeo applies your role there."}]} />
+
+## Related links
+
+- [Vimeo API documentation](https://developer.vimeo.com/api/guides/start)
+- [Vimeo credentials screen](https://developer.vimeo.com/apps)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

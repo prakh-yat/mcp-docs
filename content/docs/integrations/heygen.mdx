@@ -1,0 +1,99 @@
+---
+title: "HeyGen"
+description: "Connect HeyGen to generate AI avatar videos, manage avatars and voices, and translate, lip-sync, and template your videos."
+slug: "heygen"
+authKind: "credentials"
+category: "AI, Voice & Media"
+providerDocsUrl: "https://docs.heygen.com/reference/authentication"
+tagline: "Connect HeyGen to generate AI avatar videos, manage avatars and voices, and translate, lip-sync, and template your videos."
+---
+You paste one value into Awwtomation: the HeyGen API key created in Settings, API, which Awwtomation sends as the X-Api-Key header.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.heygen.com"},{"label":"Rate limits","value":"Endpoints are rate limited and answer 429 with a Retry-After header. Pay-as-you-go plans are capped at 10 concurrent video jobs, counting Video Agent sessions, avatar renders and translations. Per-endpoint request ceilings are not published."}]} />
+
+## What you need
+
+- A HeyGen account you can sign into at app.heygen.com
+- Access to the workspace whose credits Awwtomation should spend. Keys are issued per workspace.
+- Credits or a wallet balance on that workspace. Every render draws the balance down.
+
+## Get your HeyGen credentials
+
+<Steps>
+
+<Step>
+
+### Open the API dashboard
+
+Sign in at **app.heygen.com** and open **Settings**, then **API**. The direct link is `https://app.heygen.com/home?from=&nav=API`.
+
+[Go to this page in HeyGen](https://app.heygen.com/home?from=&nav=API)
+
+<StepScreen console={{"name":"HeyGen","theme":"light","brand":"#00C3FF","sidebarDark":false,"nav":[{"label":"Account","icon":"User","section":"Personal"},{"label":"Preferences","icon":"SlidersHorizontal","section":"Personal"},{"label":"Personalization","icon":"Sparkles","section":"Personal"},{"label":"Usage & History","icon":"ChartColumn","section":"Personal"},{"label":"General","icon":"Settings","section":"Workspace"},{"label":"Members","icon":"Users","section":"Workspace"},{"label":"Plan & Billing","icon":"CreditCard","section":"Workspace"},{"label":"API","icon":"Code","section":"Workspace"},{"label":"Integrations","icon":"Plug","section":"Workspace"}],"topbar":{"search":true,"searchPlaceholder":"Search avatars, voices and videos","account":"Acme Supply","actions":["Upgrade","Help","Notifications"]}}} screen={{"url":"app.heygen.com/home?from=&nav=API","sidebarActive":"API","breadcrumb":"Settings / API","bodyTitle":"API","bodySubtitle":"Keys, usage and quota for this workspace.","tabs":{"items":["API Keys","Usage","Webhooks"],"active":"API Keys"},"elements":[{"kind":"banner","tone":"info","text":"Keys belong to the workspace shown above, not to your personal login."},{"kind":"toolbar","buttons":[{"label":"Create new key","primary":true,"mark":true}]},{"kind":"table","head":["Name","Key","Status","Created"],"rows":[[{"t":"Default key","sub":"Acme Supply workspace"},"••••••••••••d41b",{"pill":"Active","tone":"success"},"Mar 4, 2026"]]},{"kind":"kv","title":"Workspace","rows":[["Name","Acme Supply"],["Billing","Pay-as-you-go wallet"],["Concurrent jobs","10"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Create the key and copy it
+
+Click **Create new key**, name it **Awwtomation**, and copy the value straight away.
+
+[Go to this page in HeyGen](https://app.heygen.com/home?from=&nav=API)
+
+<StepScreen console={{"name":"HeyGen","theme":"light","brand":"#00C3FF","sidebarDark":false,"nav":[{"label":"Account","icon":"User","section":"Personal"},{"label":"Preferences","icon":"SlidersHorizontal","section":"Personal"},{"label":"Personalization","icon":"Sparkles","section":"Personal"},{"label":"Usage & History","icon":"ChartColumn","section":"Personal"},{"label":"General","icon":"Settings","section":"Workspace"},{"label":"Members","icon":"Users","section":"Workspace"},{"label":"Plan & Billing","icon":"CreditCard","section":"Workspace"},{"label":"API","icon":"Code","section":"Workspace"},{"label":"Integrations","icon":"Plug","section":"Workspace"}],"topbar":{"search":true,"searchPlaceholder":"Search avatars, voices and videos","account":"Acme Supply","actions":["Upgrade","Help","Notifications"]}}} screen={{"url":"app.heygen.com/home?from=&nav=API","sidebarActive":"API","breadcrumb":"Settings / API","bodyTitle":"API","bodySubtitle":"Keys, usage and quota for this workspace.","elements":[{"kind":"modal","title":"Your new API key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"My integration","mono":false},{"label":"API key","value":"hg_••••••••••••••d41b","placeholder":null,"mono":true}],"buttons":[{"label":"Copy and close","primary":true,"mark":true}]},{"kind":"note","text":"Store the key in a password manager before closing the dialog."}]}} />
+
+</Step>
+
+<Step>
+
+### Check the key works
+
+Run `curl -X GET "https://api.heygen.com/v3/users/me" -H "X-Api-Key: $HEYGEN_API_KEY"`. A 200 with your account details confirms the key is live.
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+Enter the value in **API key** on Awwtomation's HeyGen form, then save.
+
+</Step>
+
+</Steps>
+
+## Add HeyGen to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **HeyGen** to open **Connect HeyGen**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="heygen" />
+
+**Check and connect.** As you paste, the form checks the credential with HeyGen and shows the account it reached, and whether the key can make changes or is read-only. **Connect HeyGen** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in HeyGen while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows HeyGen as Connected and the avatar and voice listing tools return your workspace's avatars and voices instead of an authentication error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 unauthorized","cause":"The key was mistyped, truncated, or deleted from Settings, API.","fix":"Create a fresh key, copy it with the copy button, and re-save the Awwtomation connection."},{"problem":"You closed the dialog before copying the key","cause":"The full value is only shown at creation time.","fix":"Delete that key on the API page and create a new one."},{"problem":"Videos fail with an insufficient-credits error","cause":"The workspace behind the key has no remaining credits or wallet balance.","fix":"Top up the wallet, or issue a key from a workspace that has credits."},{"problem":"429 Too Many Requests","cause":"A rate limit was hit, or more than 10 video jobs are running at once on Pay-as-you-go.","fix":"Wait for the Retry-After interval, let running renders finish, or ask HeyGen to raise the quota."},{"problem":"Tools see the wrong avatars","cause":"The key was created while a different workspace was selected.","fix":"Switch to the correct workspace in app.heygen.com and create a new key there."}]} />
+
+## Related links
+
+- [HeyGen API documentation](https://docs.heygen.com/reference/authentication)
+- [HeyGen credentials screen](https://app.heygen.com/home?from=&nav=API)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

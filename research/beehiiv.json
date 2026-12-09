@@ -1,0 +1,259 @@
+{
+  "slug": "beehiiv",
+  "credentialSummary": "You paste one beehiiv workspace API key into Awwtomation, then pick which publications to connect and the Awwtomation workspace each one goes into.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "The Owner or Admin role in your beehiiv workspace. Only they can create API keys.",
+    "Any beehiiv plan for subscribers, segments, automations and stats. Creating or updating posts through the API needs the Pro or Enterprise plan (Pro was called Max before beehiiv renamed its plans).",
+    "Time for a quick identity check: beehiiv may ask you to verify your identity with Stripe when you create the key.",
+    "If the key should reach only some publications, know which ones. You restrict it while creating or editing the key."
+  ],
+  "console": {
+    "name": "beehiiv",
+    "entryUrl": "https://app.beehiiv.com/",
+    "theme": "light",
+    "brand": "#784DC9",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "The Weekly Brief",
+      "actions": [
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Posts",
+        "icon": "Newspaper"
+      },
+      {
+        "label": "Audience",
+        "icon": "Users"
+      },
+      {
+        "label": "Grow",
+        "icon": "Rocket"
+      },
+      {
+        "label": "Monetize",
+        "icon": "DollarSign"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      },
+      {
+        "label": "API",
+        "icon": "Code",
+        "section": "Workspace Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API page in Workspace Settings",
+      "body": "Sign in at app.beehiiv.com, click **Settings**, then click **API** under the **Workspace Settings** section.",
+      "url": "https://app.beehiiv.com/",
+      "screen": {
+        "url": "app.beehiiv.com/settings",
+        "sidebarActive": "API",
+        "breadcrumb": "Settings / Workspace Settings / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Workspace API keys. A key reaches every publication unless you restrict it.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create New API Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Publications",
+              "Created"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Zapier",
+                  "sub": "Created by Dana Reyes"
+                },
+                "All publications",
+                "Feb 11, 2026"
+              ],
+              [
+                {
+                  "t": "Signup form",
+                  "sub": "Created by Sam Okoye"
+                },
+                "The Weekly Brief",
+                "Jul 30, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "If you do not see Workspace Settings, ask a workspace Owner or Admin to create the key."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create the key and choose its publications",
+      "body": "Click **Create New API Key** and name it, for example `Awwtomation`. Leave publication access open so the key reaches every publication in the workspace, or restrict it to the publications Awwtomation should see. Complete the Stripe identity check if beehiiv asks for it.",
+      "url": "https://app.beehiiv.com/",
+      "screen": {
+        "url": "app.beehiiv.com/settings",
+        "sidebarActive": "API",
+        "breadcrumb": "Settings / Workspace Settings / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Workspace API keys. A key reaches every publication unless you restrict it.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "New API key",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "mono": false
+              }
+            ],
+            "checks": [
+              {
+                "label": "The Weekly Brief",
+                "checked": true,
+                "hint": "Publication"
+              },
+              {
+                "label": "Pro Tips",
+                "checked": true,
+                "hint": "Publication"
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "A restricted key answers 404 for publications outside its list, exactly as if they did not exist."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key before leaving the page",
+      "body": "Copy the key straight away. beehiiv makes it inaccessible once you leave the page, so a lost key means creating a new one.",
+      "url": "https://app.beehiiv.com/",
+      "screen": {
+        "url": "app.beehiiv.com/settings",
+        "sidebarActive": "API",
+        "breadcrumb": "Settings / Workspace Settings / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Workspace API keys. A key reaches every publication unless you restrict it.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Awwtomation",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "************************************9b2c",
+                "mono": true,
+                "hint": "Inaccessible after you leave this page"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "icon": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The key is a Bearer token for the whole workspace (or its chosen publications). Treat it like a password."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation and pick publications",
+      "body": "In Awwtomation, paste the key into **API key** and click **Connect beehiiv**. Awwtomation lists every publication the key can reach. Tick the ones to connect, choose the Awwtomation workspace for each, and click the **Connect** button under the list.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Workspace key (all publications)",
+      "why": "The default. Reaches every publication in the workspace, so the picker lists them all and you map each one to its own Awwtomation workspace."
+    },
+    {
+      "scope": "Publication-restricted key",
+      "why": "Reaches only the publications you chose. Others answer 404, the publication list shows only the allowed ones, and data deletion requests return 403 because they apply to the whole workspace."
+    },
+    {
+      "scope": "Pro or Enterprise plan (Send API)",
+      "why": "Needed for create_post, update_post and post templates. On Free or Lite those tools fail while subscriber, segment, automation and stats tools keep working."
+    },
+    {
+      "scope": "Owner or Admin role",
+      "why": "Required to create the key at all. Other roles cannot reach the API page."
+    }
+  ],
+  "verify": "Awwtomation shows each publication as its own Verified connection labelled `beehiiv · <publication name>`. Asking the AI for the publication's subscriber count and average open rate returns real numbers.",
+  "troubleshooting": [
+    {
+      "problem": "401 `The api key is not valid` (code INVALID_API_KEY)",
+      "cause": "The key was copied incompletely, or it was deleted in beehiiv.",
+      "fix": "Create a new key under Settings, Workspace Settings, API, copy it before leaving the page, and reconnect."
+    },
+    {
+      "problem": "A publication is missing from Awwtomation's picker",
+      "cause": "The key is restricted to other publications. A restricted key cannot see the rest at all.",
+      "fix": "Edit the key in beehiiv to include that publication, or create an unrestricted key, then open the picker again."
+    },
+    {
+      "problem": "This beehiiv API key can no longer reach the connected publication",
+      "cause": "The key's publication list changed, or the publication was removed, so beehiiv answers 403 or 404 for it.",
+      "fix": "Reconnect beehiiv with a key that includes the publication."
+    },
+    {
+      "problem": "Creating or updating a post fails while other tools work",
+      "cause": "beehiiv only allows post creation through the API on the Pro and Enterprise plans.",
+      "fix": "Upgrade the publication to Pro or Enterprise, or draft the post in the beehiiv editor."
+    },
+    {
+      "problem": "get_post returns 202 or nothing right after create_post",
+      "cause": "beehiiv creates posts asynchronously, so the post can take a few seconds to appear. 404 POST_CREATION_FAILED means it will never exist.",
+      "fix": "Wait a few seconds and read it again. On POST_CREATION_FAILED, check the content and create it again."
+    },
+    {
+      "problem": "Data deletion or export tools are refused",
+      "cause": "beehiiv support has to enable exports and data deletion for your account, and a publication-restricted key gets 403 on data deletion.",
+      "fix": "Ask beehiiv support to enable the feature, and use an unrestricted key for workspace-wide deletion requests."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "The key went over its per-minute allowance, which depends on your plan (30 a minute on Free).",
+      "fix": "Wait for the 60-second window to reset and retry. Bulk subscriber work goes faster on a higher plan."
+    }
+  ],
+  "apiBaseUrl": "https://api.beehiiv.com/v2",
+  "rateLimits": "Per API key, in fixed 60-second windows: 30 requests a minute on Free, 180 on Lite, 500 on Pro and 800 on Enterprise. A key's first request after it has been idle is held to 180. Calls over the limit get 429, and every response carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset headers.",
+  "sources": [
+    "https://developers.beehiiv.com/welcome/create-an-api-key",
+    "https://developers.beehiiv.com/welcome/rate-limiting",
+    "https://developers.beehiiv.com/api-reference/posts/create",
+    "https://www.beehiiv.com/pricing"
+  ]
+}

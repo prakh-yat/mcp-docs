@@ -1,0 +1,194 @@
+{
+  "slug": "similarweb",
+  "credentialSummary": "You end up with one Similarweb Standard API key, generated under Settings → Account → API and switched on in the Activation column, pasted into Awwtomation's API Key field.",
+  "difficulty": "moderate",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A Similarweb subscription that includes API access (Standard API, Batch API, or both)",
+    "Account admin role, because only account admins can generate API keys",
+    "Add-on entitlements for App Intelligence and for some keyword and demographics endpoints",
+    "Data credits remaining on the subscription"
+  ],
+  "console": {
+    "name": "Similarweb",
+    "entryUrl": "https://pro.similarweb.com/",
+    "theme": "light",
+    "brand": "#195AFE",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search a website, market or keyword",
+      "account": "Acme Analytics",
+      "actions": ["Help", "Notifications"]
+    },
+    "nav": [
+      {"label": "Home", "icon": "House"},
+      {"label": "Dashboards", "icon": "LayoutDashboard"},
+      {"label": "Web Analysis", "icon": "Globe"},
+      {"label": "Market Research", "icon": "ChartBar"},
+      {"label": "Sales Intelligence", "icon": "Briefcase"},
+      {"label": "Shopper Intelligence", "icon": "ShoppingBag"},
+      {"label": "App Intelligence", "icon": "Smartphone"},
+      {"label": "Alerts", "icon": "Bell", "badge": "3"},
+      {"label": "Settings", "icon": "Settings", "section": "Account"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in as an account admin",
+      "body": "Go to **pro.similarweb.com** and sign in. Only account admins can generate API keys.",
+      "url": "https://pro.similarweb.com/",
+      "screen": null
+    },
+    {
+      "title": "Open Settings, then Account",
+      "body": "In the left rail click **Settings**, then **Account**. Open the **API** tab.",
+      "url": "https://pro.similarweb.com/",
+      "screen": {
+        "url": "pro.similarweb.com/settings/account",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Account",
+        "bodyTitle": "Account",
+        "bodySubtitle": "Subscription, seats and API access for this account.",
+        "tabs": {"items": ["Account", "Users", "API", "Billing"], "active": "Account"},
+        "elements": [
+          {"kind": "banner", "tone": "info", "text": "Open the API tab to manage Standard API and Batch API keys."},
+          {"kind": "kv", "title": "Subscription", "rows": [["Plan", "Digital Research Intelligence"], ["Seats", "12 of 15 used"], ["Renewal", "Jan 12, 2027"], ["API access", "Standard API"]]},
+          {"kind": "note", "text": "The API tab is hidden for non-admin users and for plans without API access."}
+        ]
+      }
+    },
+    {
+      "title": "Open Standard API and generate a key",
+      "body": "In the **API** section choose **Standard API**, then click **Generate a new API key**.",
+      "url": null,
+      "screen": {
+        "url": "pro.similarweb.com/settings/account/api",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Account / API",
+        "bodyTitle": "Standard API",
+        "bodySubtitle": "Generate and manage keys for the Standard REST API.",
+        "tabs": {"items": ["Standard API", "Batch API", "Credit management"], "active": "Standard API"},
+        "elements": [
+          {"kind": "toolbar", "buttons": [{"label": "Generate a new API key", "primary": true, "mark": true}]},
+          {"kind": "table",
+           "head": ["Title", "Key", "Created Date", "Last Used", "Monthly Usage", "Activation"],
+           "rows": [[{"t": "Reporting", "sub": "ops@example.com"}, "a1b2****9f3c", "Jan 12, 2026", "Mar 6, 2026", "1,240", {"pill": "On", "tone": "success"}]]},
+          {"kind": "note", "text": "A Batch API key will not authenticate the Standard endpoints Awwtomation calls."}
+        ]
+      }
+    },
+    {
+      "title": "Set the primary user and create the key",
+      "body": "Enter the email address of the **primary user** for the key and click **Create**. Copy the key from the **Generated Keys** table.",
+      "url": null,
+      "screen": {
+        "url": "pro.similarweb.com/settings/account/api",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Account / API",
+        "bodyTitle": "Standard API",
+        "bodySubtitle": "Generate and manage keys for the Standard REST API.",
+        "tabs": {"items": ["Standard API", "Batch API", "Credit management"], "active": "Standard API"},
+        "elements": [
+          {"kind": "modal",
+           "title": "Generate a new API key",
+           "fields": [
+             {"label": "Primary user", "value": "ops@example.com", "placeholder": "Select the primary user of the API key", "mono": false},
+             {"label": "Title", "value": "Awwtomation", "placeholder": "Key title", "mono": false}
+           ],
+           "buttons": [{"label": "Cancel", "primary": false, "mark": false}, {"label": "Create", "primary": true, "mark": true}]},
+          {"kind": "kv", "title": "New key", "rows": [["API key", "7f4c****7d21"], ["Primary user", "ops@example.com"], ["Activation", "Off"]]}
+        ]
+      }
+    },
+    {
+      "title": "Switch the Activation toggle on",
+      "body": "In **Generated Keys**, click the control to the left of the user's email address to expand their keys. Turn the toggle in the **Activation** column **on** for the new key.",
+      "url": null,
+      "screen": {
+        "url": "pro.similarweb.com/settings/account/api",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Account / API",
+        "bodyTitle": "Standard API",
+        "bodySubtitle": "Generated Keys",
+        "tabs": {"items": ["Standard API", "Batch API", "Credit management"], "active": "Standard API"},
+        "elements": [
+          {"kind": "table",
+           "head": ["Title", "Key", "Created Date", "Last Used", "Monthly Usage", "Activation"],
+           "rows": [
+             [{"t": "Awwtomation", "sub": "ops@example.com"}, "7f4c****7d21", "Mar 4, 2026", "Never", "0", {"pill": "Off", "tone": "warn"}],
+             [{"t": "Reporting", "sub": "ops@example.com"}, "a1b2****9f3c", "Jan 12, 2026", "Mar 6, 2026", "1,240", {"pill": "On", "tone": "success"}]
+           ]},
+          {"kind": "panel",
+           "title": "Activation",
+           "fields": [],
+           "checks": [{"label": "Awwtomation", "checked": true, "hint": "Toggle on before the key will authenticate"}],
+           "buttons": [{"label": "Save", "primary": true, "mark": true}]},
+          {"kind": "note", "text": "An inactive key returns Invalid API key on every request."}
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "Open the Similarweb connector in Awwtomation, paste the value into **API Key**, and save.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Standard API",
+      "why": "The REST product Awwtomation calls for traffic, engagement, ranks, keywords, referrals and demographics."
+    },
+    {
+      "scope": "Batch API",
+      "why": "A separate product for bulk domain pulls. A batch-only key will not authenticate the Standard endpoints Awwtomation uses."
+    },
+    {
+      "scope": "App Intelligence add-on",
+      "why": "Required for app downloads, MAU and DAU, and app ranking endpoints. Without it those calls return a permissions error."
+    },
+    {
+      "scope": "Trends and Traffic Analytics entitlements",
+      "why": "Some keyword and audience demographics endpoints are gated behind the matching subscription add-on."
+    }
+  ],
+  "verify": "Awwtomation marks the Similarweb connector Connected, and a test call for total traffic on a domain returns monthly visits instead of an error.",
+  "troubleshooting": [
+    {
+      "problem": "Every request fails with \"Invalid API key\"",
+      "cause": "The key was generated but never activated, or it was copied with trailing whitespace.",
+      "fix": "Return to Settings → Account → API, switch the Activation toggle on for that key, then re-paste it into Awwtomation."
+    },
+    {
+      "problem": "The API section is missing or read-only",
+      "cause": "You are not an account admin, or the subscription does not include API access.",
+      "fix": "Ask the subscription owner to run these steps or to make you an account admin."
+    },
+    {
+      "problem": "403 or \"not available for your subscription\"",
+      "cause": "The endpoint belongs to a product or add-on the plan does not include, such as App Intelligence, Trends, or certain keyword reports.",
+      "fix": "Call the Check Capabilities endpoint to see what the key covers, then ask your Similarweb rep to enable the add-on."
+    },
+    {
+      "problem": "HTTP 429 Too many requests",
+      "cause": "More than 10 requests per second were sent on the key.",
+      "fix": "Pace the agent, or ask Similarweb about the Batch API for bulk domain work."
+    },
+    {
+      "problem": "Requests succeed but the data is empty",
+      "cause": "The account is out of data credits, or the domain has too little traffic for Similarweb to report on.",
+      "fix": "Check remaining credits under Settings → Account → API → Credit management, then test with a high-traffic domain."
+    }
+  ],
+  "apiBaseUrl": "https://api.similarweb.com/v1",
+  "rateLimits": "10 requests per second per API key. Anything above that returns HTTP 429. Every call also draws data credits from the subscription's pool.",
+  "sources": [
+    "https://developers.similarweb.com/docs/authentication",
+    "https://developers.similarweb.com/docs/getting-started",
+    "https://developers.similarweb.com/docs/check-your-balance",
+    "https://developers.similarweb.com/docs/rate-limit",
+    "https://developers.similarweb.com/reference/visits",
+    "https://support.similarweb.com/hc/en-us/articles/360018977477-Web-Intelligence"
+  ]
+}

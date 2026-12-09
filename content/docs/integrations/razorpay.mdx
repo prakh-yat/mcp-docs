@@ -1,0 +1,110 @@
+---
+title: "Razorpay"
+description: "Connect Razorpay to manage orders, payments, refunds, settlements, subscriptions, payment links, and payouts. MCP setup guide for Claude and ChatGPT."
+slug: "razorpay"
+authKind: "credentials"
+category: "Finance & Billing"
+providerDocsUrl: "https://razorpay.com/docs/api/"
+tagline: "Connect Razorpay to manage orders, payments, refunds, settlements, subscriptions, payment links, and payouts."
+---
+A Razorpay API key pair, the Key Id starting rzp_live_ or rzp_test_ plus the matching Key Secret, which the Dashboard reveals only once.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.razorpay.com/v1"}]} />
+
+## What you need
+
+- A Razorpay merchant account. Live Mode keys also need the account activated through KYC
+- Owner or Admin access, because API Keys sits under Account & Settings
+- Verified website or app details on the account, which Razorpay requires before it will issue Live Mode keys
+- One active key pair per mode per account. Regenerating replaces whatever is running in production today
+
+## Get your Razorpay credentials
+
+<Steps>
+
+<Step>
+
+### Pick the mode before you generate anything
+
+Sign in at **dashboard.razorpay.com** and set the switch in the top bar to **Live Mode** or **Test Mode**. Generate the key in the mode you want Awwtomation to talk to.
+
+[Go to this page in Razorpay](https://dashboard.razorpay.com/app/dashboard)
+
+<StepScreen console={{"name":"Razorpay Dashboard","theme":"light","brand":"#1364F1","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Transactions","icon":"ArrowLeftRight"},{"label":"Settlements","icon":"Banknote"},{"label":"Payments Products","icon":"CreditCard"},{"label":"Customers","icon":"Users"},{"label":"Reports","icon":"FileText"},{"label":"Account & Settings","icon":"Settings","section":"Admin"}],"topbar":{"search":true,"searchPlaceholder":"Search payments, orders, customers","account":"Acme Retail Pvt Ltd","actions":["Live Mode","Help","Notifications"]}}} screen={{"url":"dashboard.razorpay.com/app/dashboard","sidebarActive":"Home","breadcrumb":null,"bodyTitle":"Home","bodySubtitle":"Acme Retail Pvt Ltd","tabs":{"items":["Test Mode","Live Mode"],"active":"Live Mode"},"elements":[{"kind":"banner","tone":"info","text":"Test Mode keys only process simulated transactions. No money moves."},{"kind":"table","head":["Metric","Today","Status"],"rows":[["Authorized payments","1,284",{"pill":"Live","tone":"success"}],["Pending settlement","Rs 4,21,900",{"pill":"Scheduled","tone":"neutral"}]]},{"kind":"note","text":"The mode switch sits in the top bar and controls every page below it."}]}} />
+
+</Step>
+
+<Step>
+
+### Open Account & Settings then API Keys
+
+Click **Account & Settings** in the left navigation, then open **API Keys** under **Website and app settings**.
+
+[Go to this page in Razorpay](https://dashboard.razorpay.com/app/keys)
+
+<StepScreen console={{"name":"Razorpay Dashboard","theme":"light","brand":"#1364F1","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Transactions","icon":"ArrowLeftRight"},{"label":"Settlements","icon":"Banknote"},{"label":"Payments Products","icon":"CreditCard"},{"label":"Customers","icon":"Users"},{"label":"Reports","icon":"FileText"},{"label":"Account & Settings","icon":"Settings","section":"Admin"}],"topbar":{"search":true,"searchPlaceholder":"Search payments, orders, customers","account":"Acme Retail Pvt Ltd","actions":["Live Mode","Help","Notifications"]}}} screen={{"url":"dashboard.razorpay.com/app/keys","sidebarActive":"Account & Settings","breadcrumb":"Account & Settings / Website and app settings / API Keys","bodyTitle":"API Keys","bodySubtitle":"Keys used to authenticate API requests from your server.","tabs":{"items":["API Keys","Webhooks","Configuration"],"active":"API Keys"},"elements":[{"kind":"toolbar","buttons":[{"label":"Generate Key","primary":true,"mark":true},{"label":"Regenerate Key","primary":false}]},{"kind":"table","head":["Key Id","Created on","Status"],"rows":[[{"t":"rzp_live_****4a2f","sub":"Live Mode"},"Mar 4, 2026",{"pill":"Active","tone":"success"}]]},{"kind":"note","text":"When a pair already exists the button reads Regenerate Key and the old pair stops working."}]}} />
+
+</Step>
+
+<Step>
+
+### Generate the key pair
+
+Click **Generate Key**, then read the **Key Id** and **Key Secret** from the dialog that opens.
+
+<StepScreen console={{"name":"Razorpay Dashboard","theme":"light","brand":"#1364F1","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Transactions","icon":"ArrowLeftRight"},{"label":"Settlements","icon":"Banknote"},{"label":"Payments Products","icon":"CreditCard"},{"label":"Customers","icon":"Users"},{"label":"Reports","icon":"FileText"},{"label":"Account & Settings","icon":"Settings","section":"Admin"}],"topbar":{"search":true,"searchPlaceholder":"Search payments, orders, customers","account":"Acme Retail Pvt Ltd","actions":["Live Mode","Help","Notifications"]}}} screen={{"url":"dashboard.razorpay.com/app/keys","sidebarActive":"Account & Settings","breadcrumb":null,"bodyTitle":"API Keys","elements":[{"kind":"modal","title":"Key generated successfully","fields":[{"label":"Key Id","value":"rzp_live_****4a2f","mono":true},{"label":"Key Secret","value":"****b71c","mono":true}],"buttons":[{"label":"Download Key Details","primary":true,"mark":true},{"label":"Copy","primary":false}]},{"kind":"banner","tone":"warn","text":"Do not share your API Key secret with anyone or on any public platforms."}]}} />
+
+</Step>
+
+<Step>
+
+### Save the secret before closing the dialog
+
+Click **Download Key Details**, or copy both halves by hand. Close the dialog only after the secret is stored somewhere safe.
+
+</Step>
+
+<Step>
+
+### Paste both values into Awwtomation
+
+Open the Razorpay connector in Awwtomation. Paste the `rzp_` value into **Key ID** and the secret into **Key Secret**, then click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Razorpay to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Razorpay** to open **Connect Razorpay**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="razorpay" />
+
+**Check and connect.** As you paste, the form checks the credential with Razorpay and shows the account it reached, and whether the key can make changes or is read-only. **Connect Razorpay** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Razorpay while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Razorpay connector as Connected and reports the mode it read from the Key Id prefix. Asking for recent payments or settlements returns rows from that Razorpay account.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 with \"Authentication failed\"","cause":"The Key Id and Key Secret came from different generations, or the pair was regenerated after you pasted it.","fix":"Generate a fresh pair and paste both halves from the same dialog. A Key Id never works with an older secret."},{"problem":"The Key Secret is no longer visible on the Dashboard","cause":"Razorpay shows the secret once. After that only the Key Id is listed.","fix":"Regenerate the pair, then update every integration that used the old secret."},{"problem":"The connection succeeds but live data is empty","cause":"The key was generated while the Dashboard was in Test Mode, so it only sees simulated transactions.","fix":"Switch to Live Mode, generate a Live key pair, and replace both values in Awwtomation."},{"problem":"Generate Key is blocked in Live Mode","cause":"The account has not finished activation, or the website and app details have not been verified.","fix":"Complete KYC and verify the website details under Account & Settings, or connect with Test Mode keys in the meantime."},{"problem":"Payouts or subscription endpoints return 400 or 403","cause":"RazorpayX Payouts and Subscriptions are separate products that must be enabled on the account.","fix":"Enable the product under Account & Settings and retry with the same key pair."}]} />
+
+## Related links
+
+- [Razorpay API documentation](https://razorpay.com/docs/api/)
+- [Razorpay credentials screen](https://dashboard.razorpay.com/app/keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

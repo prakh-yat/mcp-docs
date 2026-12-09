@@ -1,0 +1,168 @@
+{
+  "slug": "bamboo-hr",
+  "credentialSummary": "You end up with two values: your BambooHR company subdomain, the part before .bamboohr.com, and a personal API key shown once when you generate it.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A BambooHR user account with the API Keys option in the user menu, which is permission-gated",
+    "An admin to generate the key if Awwtomation needs full employee, payroll or time-off data, because a key inherits the creating user's permissions exactly",
+    "Your company subdomain from the login URL, for example acme in `https://acme.bamboohr.com`"
+  ],
+  "console": {
+    "name": "BambooHR",
+    "entryUrl": "https://YOUR-SUBDOMAIN.bamboohr.com/settings/permissions/api.php",
+    "theme": "light",
+    "brand": "#73C41D",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search employees, files, and more",
+      "account": "Acme Corp",
+      "actions": ["Help", "Notifications"]
+    },
+    "nav": [
+      { "label": "Home", "icon": "House" },
+      { "label": "My Info", "icon": "User" },
+      { "label": "People", "icon": "Users", "badge": "142" },
+      { "label": "Hiring", "icon": "Briefcase" },
+      { "label": "Reports", "icon": "ChartBar" },
+      { "label": "Files", "icon": "FileText" },
+      { "label": "Settings", "icon": "Settings", "section": "Admin" },
+      { "label": "Dana Reyes", "icon": "CircleUser", "section": "Account" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Note your company subdomain",
+      "body": "Read the address bar while signed in to BambooHR. In `https://acme.bamboohr.com`, the **acme** part is what goes in Awwtomation's **Company subdomain** field.",
+      "url": null
+    },
+    {
+      "title": "Open API Keys from your user menu",
+      "body": "Click **your name** in the lower-left corner of any page, then choose **API Keys**. Account owners can also reach the full list at **Settings > Account > API Keys**.",
+      "url": null,
+      "screen": {
+        "url": "acme.bamboohr.com/settings/permissions/api.php",
+        "sidebarActive": "Dana Reyes",
+        "breadcrumb": "Settings / Account / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "View and manage every API key connected to this account.",
+        "tabs": { "items": ["Account Information", "Users", "API Keys"], "active": "API Keys" },
+        "elements": [
+          { "kind": "toolbar", "buttons": [{ "label": "Add New Key", "primary": true, "mark": true }] },
+          {
+            "kind": "table",
+            "head": ["Key Name", "Created By", "Created", "Last Used", ""],
+            "rows": [
+              [
+                { "t": "Payroll export", "sub": "Full Access" },
+                "Dana Reyes",
+                "Mar 4, 2026",
+                "Mar 12, 2026",
+                "Delete"
+              ],
+              [
+                { "t": "Directory sync", "sub": "Employee Self-Service" },
+                "Sam Okafor",
+                "Jan 9, 2026",
+                { "pill": "Never", "tone": "warn" },
+                "Delete"
+              ]
+            ]
+          },
+          { "kind": "note", "text": "Your name sits at the bottom of the left navigation. The API Keys entry lives in that menu." }
+        ]
+      }
+    },
+    {
+      "title": "Add a new key and generate it",
+      "body": "Click **Add New Key**, type `Awwtomation` into **API Key Name**, then click **Generate Key**.",
+      "url": null,
+      "screen": {
+        "url": "acme.bamboohr.com/settings/permissions/api.php",
+        "sidebarActive": "Dana Reyes",
+        "breadcrumb": "Settings / Account / API Keys",
+        "bodyTitle": "API Keys",
+        "tabs": { "items": ["Account Information", "Users", "API Keys"], "active": "API Keys" },
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Add New API Key",
+            "fields": [{ "label": "API Key Name", "value": "Awwtomation", "placeholder": "e.g. Payroll export", "mono": false }],
+            "checks": [],
+            "buttons": [
+              { "label": "Cancel", "primary": false, "mark": false },
+              { "label": "Generate Key", "primary": true, "mark": true }
+            ]
+          },
+          { "kind": "note", "text": "There is no scope picker. The key inherits your own BambooHR permissions." }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key",
+      "body": "Click **COPY KEY** in the confirmation dialog.",
+      "url": null,
+      "screen": {
+        "url": "acme.bamboohr.com/settings/permissions/api.php",
+        "sidebarActive": "Dana Reyes",
+        "breadcrumb": null,
+        "bodyTitle": "API Keys",
+        "elements": [
+          { "kind": "banner", "tone": "warn", "text": "BambooHR displays this value once. Copy it before closing the dialog." },
+          {
+            "kind": "modal",
+            "title": "Your new API key",
+            "fields": [{ "label": "API key", "value": "****************b81d", "mono": true }],
+            "buttons": [{ "label": "COPY KEY", "primary": true, "mark": true }]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste both values into Awwtomation",
+      "body": "Put the subdomain in **Company subdomain** and the key in **API key**, then save the connection."
+    }
+  ],
+  "scopeNotes": [
+    { "scope": "Creating user's permissions", "why": "BambooHR keys have no scope picker. The key sees exactly what the person who made it can see." },
+    { "scope": "Admin or Full Access user", "why": "Needed for the employee directory, custom fields and payroll-adjacent tools." },
+    { "scope": "Time Off approval permissions", "why": "Needed for the time-off request and approval tools." },
+    { "scope": "Hiring (ATS) access", "why": "Needed for the applicant-tracking tools. A plain employee account cannot see them." }
+  ],
+  "verify": "Awwtomation shows the BambooHR connection as Connected and an employee-directory call returns your real roster rather than a 401 or 403.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key was mistyped, or the subdomain does not match the account the key belongs to.",
+      "fix": "Check the subdomain against your login URL and generate a fresh key. Keys are per-company and are not portable."
+    },
+    {
+      "problem": "403 Forbidden and it was working before",
+      "cause": "BambooHR temporarily disables access when an unknown or invalid key is retried repeatedly.",
+      "fix": "Stop calling, wait for the block to lapse, then reconnect with a valid key."
+    },
+    {
+      "problem": "Some employees or fields are missing",
+      "cause": "The key inherits the permissions of the person who generated it.",
+      "fix": "Have an admin generate a replacement key and reconnect Awwtomation with it."
+    },
+    {
+      "problem": "I closed the dialog without copying the key",
+      "cause": "BambooHR never redisplays a key value after generation.",
+      "fix": "Delete the unused key from the API Keys list and add a new one, copying it straight away."
+    },
+    {
+      "problem": "No API Keys entry in the user menu",
+      "cause": "Your BambooHR role does not include API key permission.",
+      "fix": "Ask an account owner to grant it, or to generate the key for you."
+    }
+  ],
+  "apiBaseUrl": "https://{subdomain}.bamboohr.com/api/v1",
+  "rateLimits": "BambooHR does not publish a numeric limit. It will temporarily disable access and return 403 if an unknown or invalid key is retried repeatedly.",
+  "sources": [
+    "https://documentation.bamboohr.com/docs/getting-started",
+    "https://www.bamboohr.com/product-updates/admin-api-keys-settings",
+    "https://www.bamboohr.com/product-updates/new-user-interface"
+  ]
+}

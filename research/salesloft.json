@@ -1,0 +1,226 @@
+{
+  "slug": "salesloft",
+  "credentialSummary": "You paste one value into Awwtomation: a Salesloft API key, made under Your Applications, API Keys in your Salesloft account.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Salesloft account. Salesloft's guides say a user with the Admin role should make the key, so ask an Admin if you do not see API Keys",
+    "Knowing which areas your AI should reach, because you choose the key's scopes when you make it"
+  ],
+  "console": {
+    "name": "Salesloft",
+    "entryUrl": "https://accounts.salesloft.com/api_keys/new",
+    "theme": "light",
+    "brand": "#3CCB66",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Sam Lee",
+      "actions": []
+    },
+    "nav": [
+      {
+        "label": "Your Applications",
+        "icon": "Puzzle"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in to your Salesloft account",
+      "body": "Open [accounts.salesloft.com](https://accounts.salesloft.com) and sign in with the account the AI should work as. A key can read and do what its scopes allow, so an Admin's key suits a whole team.",
+      "url": "https://accounts.salesloft.com",
+      "screen": null
+    },
+    {
+      "title": "Start a new API key",
+      "body": "Open **Your Applications**, then **API Keys**, then click **Create New**. The link above opens the new key page directly. Some accounts show the same page under Settings, Integrations, API.",
+      "url": "https://accounts.salesloft.com/api_keys/new",
+      "screen": {
+        "url": "accounts.salesloft.com/api_keys",
+        "sidebarActive": "Your Applications",
+        "breadcrumb": "Your Applications / API Keys",
+        "bodyTitle": "API Keys",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create New",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the key and tick its scopes",
+      "body": "Enter a name such as **Awwtomation**, then tick the scopes. For every tool to work, tick the groups **Buyers and companies**, **CRM**, **Sales activity**, **Team administration** and **Workflows**. For a key that can never change anything, tick only the scopes ending in **:read**. Save stays off until at least one scope is ticked. Privileged scopes, such as **email_contents:read** for email bodies, sit behind **Show**.",
+      "url": "https://accounts.salesloft.com/api_keys/new",
+      "screen": {
+        "url": "accounts.salesloft.com/api_keys/new",
+        "sidebarActive": "Your Applications",
+        "breadcrumb": "Your Applications / API Keys",
+        "bodyTitle": "New API Key",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Key details",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "mono": false
+              }
+            ],
+            "buttons": []
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Scope group",
+              "Example scopes"
+            ],
+            "rows": [
+              [
+                "Buyers and companies",
+                "people:read, accounts:read"
+              ],
+              [
+                "CRM",
+                "crm:read"
+              ],
+              [
+                "Sales activity",
+                "cadences:read, calls:read, emails:read"
+              ],
+              [
+                "Team administration",
+                "team:read"
+              ],
+              [
+                "Workflows",
+                "workflow:read"
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Save",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key",
+      "body": "The next screen shows the key. Copy it now: it starts with **ak_** or **v2_ak_**, followed by a long string of letters and numbers. Treat it like a password.",
+      "url": null,
+      "screen": {
+        "url": "accounts.salesloft.com/api_keys",
+        "sidebarActive": "Your Applications",
+        "breadcrumb": "Your Applications / API Keys",
+        "bodyTitle": "API Key",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Awwtomation",
+            "fields": [
+              {
+                "label": "Key",
+                "value": "ak_••••••••••••••••••••••••••••••••a7c4",
+                "mono": true
+              }
+            ],
+            "buttons": []
+          },
+          {
+            "kind": "note",
+            "text": "Copy the whole value. Awwtomation needs only this key."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it by asking Salesloft who it belongs to, stores it encrypted and locks the connection to your team. New connections start read-only until an owner or admin allows write actions.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Everyday selling",
+      "why": "people:read and people:write, accounts:read and accounts:write, cadences:read and cadences:write, tasks:read and tasks:write, calls:read and calls:write, emails:read, notes:read and notes:write, meetings:read, opportunities:read."
+    },
+    {
+      "scope": "conversations:read",
+      "why": "Reading recorded calls and meetings, their summaries and their transcripts."
+    },
+    {
+      "scope": "team:read",
+      "why": "Listing users, and showing your team's name on the connection. A key without it still connects."
+    },
+    {
+      "scope": "email_contents:read (privileged)",
+      "why": "Reading email bodies and subjects. Without it, emails come back without their contents. It sits behind Show."
+    },
+    {
+      "scope": "data_control:read and data_control:write (privileged)",
+      "why": "Only for privacy requests such as redaction and right to be forgotten, which erase data for good. Leave them off unless you need them."
+    },
+    {
+      "scope": "Changing scopes later",
+      "why": "You can edit a key's scopes from the API Keys list without replacing it. If a tool needs a scope the key lacks, its answer names the scope."
+    }
+  ],
+  "verify": "Awwtomation marks the Salesloft connection Verified under your team's name. Asking the AI what you have to do in Salesloft today returns your overdue and due tasks, cadence steps and meetings.",
+  "troubleshooting": [
+    {
+      "problem": "\"Salesloft did not accept this API key.\"",
+      "cause": "The key was copied incompletely, has extra text around it, or was deleted from the API Keys list.",
+      "fix": "Check the key under **Your Applications**, **API Keys**. If you no longer have its value, click **Create New** and paste the new key."
+    },
+    {
+      "problem": "\"That does not look like a Salesloft API key.\"",
+      "cause": "Something other than the key was pasted, such as a link or a password.",
+      "fix": "Paste only the key value, which starts with **ak_** or **v2_ak_**. Awwtomation never needs your Salesloft password."
+    },
+    {
+      "problem": "API Keys is not in your account",
+      "cause": "Salesloft's guides say an Admin generates keys, and your role may not show the page.",
+      "fix": "Ask a Salesloft Admin to make the key, or to give you access."
+    },
+    {
+      "problem": "A tool answers that Salesloft refused the request and names a scope",
+      "cause": "The key was made without that scope, or your Salesloft role does not allow the action.",
+      "fix": "Edit the key under **Your Applications**, **API Keys**, tick the scope and try again. If it is already ticked, ask an Admin about your role."
+    },
+    {
+      "problem": "Emails come back without a body or subject",
+      "cause": "The key lacks the privileged **email_contents:read** scope.",
+      "fix": "Edit the key, click **Show** to see the privileged scopes, and tick **email_contents:read**."
+    },
+    {
+      "problem": "\"Your Salesloft team has used its requests for this minute.\"",
+      "cause": "The limit of 600 a minute is shared by everything your team runs on the Salesloft API.",
+      "fix": "Wait a minute and try again. If it keeps happening, check which other tools your team has connected to the API."
+    }
+  ],
+  "apiBaseUrl": "https://api.salesloft.com/v2",
+  "rateLimits": "600 cost per minute, per team rather than per integration. A request costs 1, rising to 3, 8, 10 and 30 for pages past 100, 150, 250 and 500. Responses carry x-ratelimit-endpoint-cost and x-ratelimit-remaining-minute. Bulk jobs run outside the limit once started.",
+  "sources": [
+    "https://developers.salesloft.com/docs/platform/api-basics/api-key-authentication/",
+    "https://developers.salesloft.com/docs/platform/api-basics/scopes/",
+    "https://developers.salesloft.com/docs/platform/api-basics/rate-limits/",
+    "https://developers.salesloft.com/docs/platform/external-calendars/setup-api-key/",
+    "https://docs.stackone.com/connectors/salesloft/guides/link-account/api-key"
+  ]
+}

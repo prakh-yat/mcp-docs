@@ -1,0 +1,11 @@
+{
+  "title": "Get Started",
+  "pages": [
+    "introduction",
+    "quickstart",
+    "first-integration",
+    "choosing-a-client",
+    "approval-required"
+  ],
+  "icon": "Rocket"
+}

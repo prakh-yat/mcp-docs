@@ -1,0 +1,47 @@
+---
+title: Connections
+seoTitle: How connections work in Awwtomation
+description: How connections work in Awwtomation. Each one is a verified, encrypted credential for one provider in one workspace, and reconnecting keeps its settings.
+---
+
+A connection is one credential for one provider, such as a Klaviyo key or a Shopify authorization, stored in one workspace. Awwtomation checks it with the provider before it goes live, keeps it encrypted on the server, and turns it into the MCP tools your AI client uses. The app also calls it a connector.
+
+## Connection status
+
+| Status | What it means |
+| --- | --- |
+| Pending | Saved, and being checked with the provider. |
+| Verified | The provider accepted it. Its tools are live. |
+| Error | The provider rejected it. The app shows the provider's own message. |
+| Revoked | The connection was deleted. Its tools are gone. |
+
+When you save a credential, Awwtomation calls the provider straight away to confirm it works and to learn which account it belongs to. Only a **Verified** connection gets tools.
+
+## How credentials are stored
+
+Credentials are encrypted with AES-256-GCM before they are written to the database. They are decrypted only inside the request that needs them, and they are never sent back to a browser or an AI client. Secret fields in the form can be written but not read: once saved, a key is never shown again.
+
+## One sign-in, several accounts
+
+Some providers give one sign-in access to many accounts, such as Google Analytics properties, Search Console sites or Xero organisations. For those, a picker titled **Choose accounts to connect** opens after you sign in.
+
+Tick the accounts you want, then choose a workspace for each one, or type a name for a new workspace. Because a workspace holds one connection per provider, each account you pick lands in its own workspace. Later, you can bring in more accounts from the same sign-in with **Add accounts**.
+
+## One connection per provider in each workspace
+
+A workspace can hold one connection for each provider. To work with a second Klaviyo account, connect it in a second workspace. This keeps every tool call unambiguous: within a workspace, "Klaviyo" always means one account. See [organizations and workspaces](/docs/concepts/organizations-and-workspaces/).
+
+## Reconnecting
+
+Use **Reconnect** on the connection's page in **My MCP** to rotate a key or sign in again. The new credential replaces the old one in place. The connection keeps its **Allow write actions** setting, each person's access, and every AI client's grant, so nobody has to approve it again.
+
+If a tool's sign-in expires, your AI client may report that a connector needs reconnecting. Reconnect it in Awwtomation and the client picks it up on its next request. The AI client itself does not need to be touched.
+
+## Deleting a connection
+
+Owners and Admins can delete a connection with **Delete connection**. Awwtomation emails a one-time code to confirm it. Once deleted, the connection's tools disappear from every AI client on its next request.
+
+<Cards>
+  <Card title="MCP instances" href="/docs/concepts/mcp-instances/" description="The tools a verified connection exposes." />
+  <Card title="Connect your first integration" href="/docs/get-started/first-integration/" description="The three kinds of setup, step by step." />
+</Cards>

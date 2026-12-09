@@ -1,0 +1,223 @@
+{
+ "slug": "supabase",
+ "credentialSummary": "You paste one value into Awwtomation: an access token from your Supabase account. You then choose a whole organization, or one project, for the connection.",
+ "difficulty": "easy",
+ "timeEstimate": "1 min",
+ "prerequisites": [
+  "A Supabase login. Access tokens are free on every plan, including Free",
+  "To make changes, an organization role that allows them. A token can never do more than your own role allows",
+  "To reach a project's users, files and rows, a role of Owner, Administrator or Developer, because those tools use the project's secret key"
+ ],
+ "console": {
+  "name": "Supabase",
+  "entryUrl": "https://supabase.com/dashboard/account/tokens",
+  "theme": "dark",
+  "brand": "#3ECF8E",
+  "sidebarDark": true,
+  "topbar": {
+   "search": false,
+   "account": "Ada Dev",
+   "actions": [
+    "Docs"
+   ]
+  },
+  "nav": [
+   {
+    "label": "Preferences",
+    "icon": "User",
+    "section": "Account settings"
+   },
+   {
+    "label": "Access Tokens",
+    "icon": "Key",
+    "section": "Account settings"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": "Open Access Tokens in your account",
+   "body": "Sign in at supabase.com and open your account's **Access Tokens** page. Choose **Generate new token**.",
+   "url": "https://supabase.com/dashboard/account/tokens",
+   "screen": {
+    "url": "supabase.com/dashboard/account/tokens",
+    "sidebarActive": "Access Tokens",
+    "breadcrumb": "Account settings / Access Tokens",
+    "bodyTitle": "Access Tokens",
+    "bodySubtitle": "Tokens let tools use the Supabase Management API as you.",
+    "elements": [
+     {
+      "kind": "toolbar",
+      "buttons": [
+       {
+        "label": "Generate new token",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Name the token and choose what it can reach",
+   "body": "Give it a name such as Awwtomation. Supabase scopes tokens by default: choose the organizations or projects it may use and the permissions it gets. For every tool, give it read and write on them, plus Read on **Organizations** and **Projects (account-wide)** so Awwtomation can list them. To also reach users, files and rows, include **API Keys** and **API Key Secrets**. A token with full access works too, and shows a Legacy badge in the list.",
+   "url": "https://supabase.com/dashboard/account/tokens",
+   "screen": {
+    "url": "supabase.com/dashboard/account/tokens",
+    "sidebarActive": "Access Tokens",
+    "breadcrumb": "Account settings / Access Tokens",
+    "bodyTitle": "Access Tokens",
+    "bodySubtitle": "Tokens let tools use the Supabase Management API as you.",
+    "elements": [
+     {
+      "kind": "modal",
+      "title": "Generate new token",
+      "fields": [
+       {
+        "label": "Name",
+        "value": "Awwtomation",
+        "placeholder": null,
+        "mono": false
+       },
+       {
+        "label": "Organizations and projects",
+        "value": "Acme",
+        "placeholder": null,
+        "mono": false
+       },
+       {
+        "label": "Permissions",
+        "value": "Read and write",
+        "placeholder": null,
+        "mono": false
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Cancel",
+        "primary": false,
+        "mark": false
+       },
+       {
+        "label": "Generate token",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Copy the token",
+   "body": "Supabase shows the token once. It starts with **sbp_**. Copy it now: you cannot see it again later.",
+   "url": "https://supabase.com/dashboard/account/tokens",
+   "screen": {
+    "url": "supabase.com/dashboard/account/tokens",
+    "sidebarActive": "Access Tokens",
+    "breadcrumb": "Account settings / Access Tokens",
+    "bodyTitle": "Access Tokens",
+    "bodySubtitle": "Tokens let tools use the Supabase Management API as you.",
+    "elements": [
+     {
+      "kind": "banner",
+      "tone": "warn",
+      "text": "Copy your token now. You will not be able to see it again."
+     },
+     {
+      "kind": "panel",
+      "title": "Awwtomation",
+      "fields": [
+       {
+        "label": "Token",
+        "value": "sbp_8f31****************************c7a9",
+        "placeholder": null,
+        "mono": true
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Copy",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Paste the token into Awwtomation and choose what to connect",
+   "body": "In Awwtomation, paste the token into **Access token** and connect. Awwtomation lists your organizations and their projects. Choose **All projects** in an organization, or one project to keep the connection to that project and its branches. Each choice goes into its own workspace.",
+   "url": null,
+   "screen": null
+  }
+ ],
+ "scopeNotes": [
+  {
+   "scope": "Scoped or full-access token",
+   "why": "A scoped token only reaches the organizations, projects and permissions you chose, and any call outside them is refused by Supabase. A token cannot do more than your own organization role, whichever you pick."
+  },
+  {
+   "scope": "One organization or one project per connection",
+   "why": "Awwtomation refuses any project outside your choice before anything is sent. A connection to one project reaches that project and its branches, and cannot make organization-level changes such as creating projects or inviting members."
+  },
+  {
+   "scope": "API Keys and API Key Secrets",
+   "why": "Users, storage files, rows and Edge Function calls go to the project's own servers with its secret key. Awwtomation reads that key for the call and never shows it to the AI. Without this permission those tools explain what is missing, and SQL and the settings tools still work."
+  },
+  {
+   "scope": "Secrets in answers",
+   "why": "Database passwords, JWT secrets, OAuth client secrets, SMTP passwords, webhook signing secrets, Edge Function secret values and secret API keys are hidden in every answer. reveal_api_key shows one key when you ask, only on a connection allowed to make changes. Publishable keys are public, so they stay visible."
+  },
+  {
+   "scope": "Row Level Security",
+   "why": "SQL and the row, user and file tools run with admin rights, so Row Level Security does not limit them. Leave write actions off in Awwtomation to keep the AI to reading: run_read_only_sql then uses Supabase's own read-only database role."
+  }
+ ],
+ "verify": "Awwtomation marks the Supabase connection Verified with the project's or organization's name and records the region, status or plan. Asking the AI to list your tables returns them with row estimates and whether Row Level Security is on.",
+ "troubleshooting": [
+  {
+   "problem": "\"That is one of a project's API keys...\"",
+   "cause": "You copied a key from a project's API Keys page. Awwtomation needs a token from your account.",
+   "fix": "Open your account's **Access Tokens** page and generate a token. It starts with **sbp_**."
+  },
+  {
+   "problem": "\"Supabase did not accept this token...\"",
+   "cause": "It expired on the date chosen when it was made, it was deleted, or it was copied incompletely.",
+   "fix": "Generate a new token under **Access Tokens** and connect again."
+  },
+  {
+   "problem": "\"This token cannot list your organizations and projects...\"",
+   "cause": "The token was scoped without Read on **Organizations** and **Projects (account-wide)**.",
+   "fix": "Generate a new token with those two permissions added."
+  },
+  {
+   "problem": "A tool says it needs the project's secret key",
+   "cause": "The token lacks **API Keys** and **API Key Secrets** read, or your organization role cannot read them.",
+   "fix": "Generate a token with those permissions, or ask an owner for a role that has them. SQL tools keep working without it."
+  },
+  {
+   "problem": "A tool answers that the project is paused",
+   "cause": "Free projects pause after a period without use, and a paused project's database cannot be reached.",
+   "fix": "Ask the AI to restore the project, or restore it in the Supabase dashboard, then try again."
+  },
+  {
+   "problem": "\"...is outside this connection...\"",
+   "cause": "The AI named a project you did not choose when you connected.",
+   "fix": "Connect that project or its organization too, in its own workspace."
+  }
+ ],
+ "apiBaseUrl": "https://api.supabase.com",
+ "rateLimits": "120 requests a minute per user, per project or organization, per endpoint; logs and usage analytics 30 a minute; database context 10 a minute (Supabase Management API introduction). Responses carry X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset; over a limit Supabase answers 429 for the rest of the minute.",
+ "sources": [
+  "https://supabase.com/docs/reference/api/introduction",
+  "https://supabase.com/docs/guides/platform/personal-access-tokens",
+  "https://supabase.com/docs/guides/api/api-keys",
+  "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+  "https://api.supabase.com/api/v1-json",
+  "https://api.supabase.com/api/v2-json",
+  "https://supabase.com/brand-assets"
+ ]
+}

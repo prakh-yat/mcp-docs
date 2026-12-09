@@ -1,0 +1,413 @@
+{
+  "slug": "bigcommerce",
+  "credentialSummary": "You end up pasting your store hash (the id in your API path) and the Access Token from a store-level V2/V3 API account created in the BigCommerce control panel.",
+  "difficulty": "easy",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A BigCommerce store on any plan, including a sandbox",
+    "A control panel user with the Create API Accounts permission, such as Store Owner",
+    "A store-level API account rather than an account-level one, because account-level tokens are for multi-store management"
+  ],
+  "console": {
+    "name": "BigCommerce",
+    "entryUrl": "https://login.bigcommerce.com/deep-links/manage/settings-list",
+    "theme": "light",
+    "brand": "#3C64F4",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search orders, products, customers",
+      "account": "Acme Supply",
+      "actions": [
+        "View Storefront",
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Home",
+        "icon": "House"
+      },
+      {
+        "label": "Orders",
+        "icon": "ShoppingBag",
+        "badge": "12"
+      },
+      {
+        "label": "Products",
+        "icon": "Tag"
+      },
+      {
+        "label": "Customers",
+        "icon": "Users"
+      },
+      {
+        "label": "Marketing",
+        "icon": "Megaphone"
+      },
+      {
+        "label": "Content",
+        "icon": "FileText"
+      },
+      {
+        "label": "Analytics",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "Storefront",
+        "icon": "Store"
+      },
+      {
+        "label": "Apps",
+        "icon": "Puzzle"
+      },
+      {
+        "label": "Channel Manager",
+        "icon": "Layers"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Store-level API accounts",
+      "body": "In the control panel sidebar click **Settings**, then under the **API** heading click **Store-level API accounts**. Skip **Account-level API accounts** directly below it.",
+      "url": "https://login.bigcommerce.com/deep-links/manage/settings-list",
+      "screen": {
+        "url": "store-abc123.mybigcommerce.com/manage/settings/auth",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API / Store-level API accounts",
+        "bodyTitle": "Store-level API accounts",
+        "bodySubtitle": "Tokens that read and write data for this store only.",
+        "tabs": {
+          "items": [
+            "Store-level API accounts",
+            "Account-level API accounts"
+          ],
+          "active": "Store-level API accounts"
+        },
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create API Account",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Client ID",
+              "Type",
+              "Created",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Warehouse sync",
+                  "sub": "Created by owner@acme.com"
+                },
+                "abc1****xy9",
+                "V2/V3 API token",
+                "Mar 4, 2026",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "Old ERP bridge",
+                  "sub": "Created by owner@acme.com"
+                },
+                "7fd2****k41",
+                "V2/V3 API token",
+                "Nov 18, 2025",
+                {
+                  "pill": "Revoked",
+                  "tone": "danger"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Store-level and Account-level API accounts are separate lists under Settings > API."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a V2/V3 API token",
+      "body": "Click **Create API Account** and leave **Token type** on **V2/V3 API token**. Type a **Name** of at least four characters, such as `Awwtomation`.",
+      "url": null,
+      "screen": {
+        "url": "store-abc123.mybigcommerce.com/manage/settings/auth/api-account",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API / Store-level API accounts / Create",
+        "bodyTitle": "Create API Account",
+        "bodySubtitle": "Name the account, then choose what it is allowed to touch.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Account details",
+            "fields": [
+              {
+                "label": "Token type",
+                "value": "V2/V3 API token",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": "At least 4 characters",
+                "mono": false
+              },
+              {
+                "label": "API path",
+                "value": "https://api.bigcommerce.com/stores/abc123xyz9/v3/",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Save",
+                "primary": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "API path is read-only. The segment between /stores/ and /v3/ is your store hash."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Set the OAuth scopes",
+      "body": "Scroll to **OAuth scopes** and set every resource Awwtomation should use to **modify**. Leave the rest on **none**, then click **Save**.",
+      "url": null,
+      "screen": {
+        "url": "store-abc123.mybigcommerce.com/manage/settings/auth/api-account",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API / Store-level API accounts / Create",
+        "bodyTitle": "Create API Account",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "OAuth scopes cannot be changed after the account is saved."
+          },
+          {
+            "kind": "panel",
+            "title": "OAuth scopes",
+            "fields": [
+              {
+                "label": "Products",
+                "value": "modify",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Orders",
+                "value": "modify",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Customers",
+                "value": "modify",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Carts",
+                "value": "modify",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Checkouts",
+                "value": "modify",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Marketing",
+                "value": "modify",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Information & Settings",
+                "value": "read-only",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Store Payments",
+                "value": "none",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Save",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Coupons and promotions sit under Marketing, not Products."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the access token and store hash",
+      "body": "Copy the **Access Token** from the credentials window, and take the store hash out of the **API path**. In `https://api.bigcommerce.com/stores/abc123xyz9/v3/` the hash is `abc123xyz9`.",
+      "url": null,
+      "screen": {
+        "url": "store-abc123.mybigcommerce.com/manage/settings/auth/api-account",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API / Store-level API accounts / Create",
+        "bodyTitle": "Create API Account",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Awwtomation credentials",
+            "fields": [
+              {
+                "label": "Client ID",
+                "value": "abc1****xy9",
+                "mono": true
+              },
+              {
+                "label": "Client Secret",
+                "value": "e4f7****2c81",
+                "mono": true
+              },
+              {
+                "label": "Access Token",
+                "value": "kt9x****4a2f",
+                "mono": true
+              },
+              {
+                "label": "API Path",
+                "value": "https://api.bigcommerce.com/stores/abc123xyz9/v3/",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Done",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "A .txt file with these four values downloads automatically in Chrome, Edge and Firefox. The token is never shown again."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste into Awwtomation",
+      "body": "Paste the hash into **Store hash**, or paste the whole API path and let Awwtomation extract it. Paste the token into **Access token** and save.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Products: modify",
+      "why": "Needed for creating and updating products, variants and categories."
+    },
+    {
+      "scope": "Orders: modify",
+      "why": "Needed for reading, creating and updating orders and order statuses."
+    },
+    {
+      "scope": "Customers: modify",
+      "why": "Needed for the customer lookup and customer-update tools."
+    },
+    {
+      "scope": "Carts: modify",
+      "why": "Needed for the cart tools. Carts and checkouts are separate scopes."
+    },
+    {
+      "scope": "Checkouts: modify",
+      "why": "Needed for creating checkouts and applying coupons to a checkout."
+    },
+    {
+      "scope": "Marketing: modify",
+      "why": "Coupons and promotions live under the Marketing scope, not Products."
+    },
+    {
+      "scope": "Information & Settings: read-only",
+      "why": "Lets Awwtomation read store profile data such as currency and timezone so results are formatted correctly."
+    }
+  ],
+  "verify": "Awwtomation shows BigCommerce as Connected and a test call returns your store's product catalogue. The API account row appears under Settings > API > Store-level API accounts.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized on every call",
+      "cause": "The access token is wrong, or the client secret was pasted into the token field. The .txt file lists both and they look similar.",
+      "fix": "Re-open the downloaded .txt and copy the value labelled Access Token. If the file is gone, delete the API account and create a new one."
+    },
+    {
+      "problem": "403 Forbidden on some tools but not others",
+      "cause": "That resource's OAuth scope was left on none, and scopes are immutable after creation.",
+      "fix": "Create a fresh API account with the missing scope set to modify, swap the new token into Awwtomation, then delete the old account."
+    },
+    {
+      "problem": "404 on every endpoint",
+      "cause": "The store hash is wrong, often because the store's subdomain was pasted instead of the hash from the API path.",
+      "fix": "Use only the segment between /stores/ and /v3/ in the API path, or paste the entire API path and let Awwtomation parse it."
+    },
+    {
+      "problem": "The Client ID and Client Secret fields in Awwtomation are missing",
+      "cause": "A store-level token authenticates with the X-Auth-Token header alone.",
+      "fix": "Nothing to fix. Only the store hash and access token are needed."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "The 30-second request quota for your plan was exhausted.",
+      "fix": "Wait for the window in the X-Rate-Limit-Time-Reset-Ms header to elapse. Standard and Plus plans get 150 requests per 30 seconds, Pro gets 450."
+    }
+  ],
+  "apiBaseUrl": "https://api.bigcommerce.com/stores/{store_hash}/v3",
+  "rateLimits": "Quota refreshes every 30 seconds: 150 requests on Standard and Plus, 450 on Pro, and by plan and resource on Enterprise.",
+  "sources": [
+    "https://docs.bigcommerce.com/docs/start/authentication/api-accounts",
+    "https://docs.bigcommerce.com/docs/start/best-practices/api-rate-limits",
+    "https://support.bigcommerce.com/s/article/Store-API-Accounts",
+    "https://www.bigcommerce.com/blog/try-new-control-panel-navigation/"
+  ]
+}

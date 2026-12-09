@@ -1,0 +1,124 @@
+---
+title: "Selling Partner"
+description: "Connect Selling Partner to manage orders, listings, FBA inventory, pricing, fees, reports, feeds, and finances for your seller account."
+slug: "amazon"
+authKind: "oauth"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developer-docs.amazon.com/sp-api/docs/connecting-to-the-selling-partner-api"
+tagline: "Connect Selling Partner to manage orders, listings, FBA inventory, pricing, fees, reports, feeds, and finances for your seller account."
+---
+You end up with three values from your own SP-API app client in Seller Central. The LWA Client ID (amzn1.application-oa2-client.…), the LWA Client Secret (amzn1.oa2-cs.v1.…) and a self-authorization refresh token (Atzr|…), plus your region and optionally your Merchant Token.
+
+<FactRow items={[{"label":"Setup time","value":"30 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://sellingpartnerapi-na.amazon.com"},{"label":"Rate limits","value":"SP-API throttles per operation using a token bucket. Each endpoint has its own rate and burst, and exceeding it returns 429 QuotaExceeded, so retry with backoff."}]} />
+
+## What you need
+
+- A Professional selling account on Seller Central. Individual accounts cannot register for SP-API.
+- Sign in as the Primary User of the Seller Central account. Only the Primary User sees the Authorize option.
+- A completed developer registration. Amazon reviews the developer profile and commonly takes a few business days.
+- Register as a private developer if the app only ever talks to your own seller account. Public Appstore apps need a separate listing and review.
+
+## Get your Selling Partner credentials
+
+<Steps>
+
+<Step>
+
+### Open Developer Central
+
+Sign in to Seller Central and choose **Apps and Services**, then **Develop Apps**. If you have never registered, complete the developer profile and pick **private developer**.
+
+[Go to this page in Selling Partner](https://sellercentral.amazon.com/sellingpartner/developerconsole)
+
+<StepScreen console={{"name":"Amazon Seller Central","theme":"light","brand":"#FF9900","sidebarDark":true,"nav":[{"label":"Catalog","icon":"Boxes"},{"label":"Inventory","icon":"Layers"},{"label":"Pricing","icon":"Tag"},{"label":"Orders","icon":"ShoppingBag","badge":"12"},{"label":"Advertising","icon":"Megaphone"},{"label":"Stores","icon":"Store"},{"label":"Growth","icon":"ChartBar"},{"label":"Reports","icon":"FileText"},{"label":"Performance","icon":"Shield"},{"label":"Apps and Services","icon":"Puzzle"},{"label":"Brands","icon":"Award"},{"label":"B2B","icon":"Users"},{"label":"Learn","icon":"Globe"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply | Amazon.com","actions":["Messages","Help","Settings"]}}} screen={{"url":"sellercentral.amazon.com/sellingpartner/developerconsole","sidebarActive":"Apps and Services","breadcrumb":"Apps and Services / Develop Apps","bodyTitle":"Developer Central","bodySubtitle":"App clients registered to this developer profile.","elements":[{"kind":"banner","tone":"info","text":"Developer profile approved. You can now create app clients."},{"kind":"toolbar","buttons":[{"label":"Add new app client","primary":true,"mark":true}]},{"kind":"empty","text":"No app clients yet","hint":"Add one to get an LWA Client ID and Client Secret."},{"kind":"note","text":"If you see a Complete your developer profile form instead of this page, submit that first and wait for approval."}]}} />
+
+</Step>
+
+<Step>
+
+### Add a new app client
+
+Click **Add new app client**, name it `Awwtomation`, choose **SP API** from the **API Type** list and tick **Sellers**. Select the roles your tools need, then leave **OAuth Login URI** and **OAuth Redirect URI** blank and click **Save and exit**.
+
+[Go to this page in Selling Partner](https://sellercentral.amazon.com/sellingpartner/developerconsole)
+
+<StepScreen console={{"name":"Amazon Seller Central","theme":"light","brand":"#FF9900","sidebarDark":true,"nav":[{"label":"Catalog","icon":"Boxes"},{"label":"Inventory","icon":"Layers"},{"label":"Pricing","icon":"Tag"},{"label":"Orders","icon":"ShoppingBag","badge":"12"},{"label":"Advertising","icon":"Megaphone"},{"label":"Stores","icon":"Store"},{"label":"Growth","icon":"ChartBar"},{"label":"Reports","icon":"FileText"},{"label":"Performance","icon":"Shield"},{"label":"Apps and Services","icon":"Puzzle"},{"label":"Brands","icon":"Award"},{"label":"B2B","icon":"Users"},{"label":"Learn","icon":"Globe"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply | Amazon.com","actions":["Messages","Help","Settings"]}}} screen={{"url":"sellercentral.amazon.com/sellingpartner/developerconsole","sidebarActive":"Apps and Services","breadcrumb":"Apps and Services / Develop Apps / Add app client","bodyTitle":"App registration","bodySubtitle":"Roles you skip here return 403 later.","elements":[{"kind":"panel","title":"App information","fields":[{"label":"App name","value":"Awwtomation","placeholder":"Enter an app name","mono":false},{"label":"API Type","value":"SP API","placeholder":null,"mono":false},{"label":"OAuth Login URI","value":"","placeholder":"Optional for private apps","mono":true},{"label":"OAuth Redirect URI","value":"","placeholder":"Optional for private apps","mono":true}],"checks":[{"label":"Sellers","checked":true,"hint":"Selling partner type"},{"label":"Vendors","checked":false,"hint":null}],"buttons":[]},{"kind":"panel","title":"Roles","fields":[],"checks":[{"label":"Product Listing","checked":true,"hint":"Listings Items and Catalog Items"},{"label":"Inventory and Order Tracking","checked":true,"hint":"Orders and FBA inventory"},{"label":"Pricing","checked":true,"hint":null},{"label":"Amazon Fulfillment","checked":true,"hint":"FBA shipments"},{"label":"Finance and Accounting","checked":true,"hint":"Fees, finances and settlement reports"}],"buttons":[{"label":"Save and exit","primary":true,"mark":true},{"label":"Cancel","primary":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the LWA Client ID and Client Secret
+
+Find your app on the Developer Central page, choose **Edit app**, then click **View** under **LWA credentials**. Copy **Client identifier** into Awwtomation's **LWA Client ID** and **Client secret** into **LWA Client Secret**.
+
+[Go to this page in Selling Partner](https://sellercentral.amazon.com/sellingpartner/developerconsole)
+
+<StepScreen console={{"name":"Amazon Seller Central","theme":"light","brand":"#FF9900","sidebarDark":true,"nav":[{"label":"Catalog","icon":"Boxes"},{"label":"Inventory","icon":"Layers"},{"label":"Pricing","icon":"Tag"},{"label":"Orders","icon":"ShoppingBag","badge":"12"},{"label":"Advertising","icon":"Megaphone"},{"label":"Stores","icon":"Store"},{"label":"Growth","icon":"ChartBar"},{"label":"Reports","icon":"FileText"},{"label":"Performance","icon":"Shield"},{"label":"Apps and Services","icon":"Puzzle"},{"label":"Brands","icon":"Award"},{"label":"B2B","icon":"Users"},{"label":"Learn","icon":"Globe"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply | Amazon.com","actions":["Messages","Help","Settings"]}}} screen={{"url":"sellercentral.amazon.com/sellingpartner/developerconsole","sidebarActive":"Apps and Services","breadcrumb":"Apps and Services / Develop Apps","bodyTitle":"Developer Central","elements":[{"kind":"table","head":["App name","App ID","Status","Actions"],"rows":[[{"t":"Awwtomation","sub":"SP API / Seller"},"amzn1.sellerapps.app.****9f2c",{"pill":"Draft","tone":"warn"},"Edit app"]]},{"kind":"modal","title":"LWA credentials","fields":[{"label":"Client identifier","value":"amzn1.application-oa2-client.****7b18cd","mono":true},{"label":"Client secret","value":"amzn1.oa2-cs.v1.****4a2f","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Close","primary":false}]},{"kind":"note","text":"These two stay viewable here. Come back to them any time."}]}} />
+
+</Step>
+
+<Step>
+
+### Authorize the app to mint a refresh token
+
+Open the arrow next to **Edit app** and choose **Authorize**. On the **Authorize application** page click **Authorize app** for your seller account, then copy the `Atzr|` token into Awwtomation's **Refresh token**.
+
+[Go to this page in Selling Partner](https://sellercentral.amazon.com/sellingpartner/developerconsole)
+
+<StepScreen console={{"name":"Amazon Seller Central","theme":"light","brand":"#FF9900","sidebarDark":true,"nav":[{"label":"Catalog","icon":"Boxes"},{"label":"Inventory","icon":"Layers"},{"label":"Pricing","icon":"Tag"},{"label":"Orders","icon":"ShoppingBag","badge":"12"},{"label":"Advertising","icon":"Megaphone"},{"label":"Stores","icon":"Store"},{"label":"Growth","icon":"ChartBar"},{"label":"Reports","icon":"FileText"},{"label":"Performance","icon":"Shield"},{"label":"Apps and Services","icon":"Puzzle"},{"label":"Brands","icon":"Award"},{"label":"B2B","icon":"Users"},{"label":"Learn","icon":"Globe"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply | Amazon.com","actions":["Messages","Help","Settings"]}}} screen={{"url":"sellercentral.amazon.com/sellingpartner/developerconsole","sidebarActive":"Apps and Services","breadcrumb":"Apps and Services / Develop Apps / Authorize application","bodyTitle":"Authorize application","bodySubtitle":"Awwtomation (amzn1.sellerapps.app.****9f2c)","elements":[{"kind":"table","head":["Selling partner account","Marketplace","Authorization","Action"],"rows":[[{"t":"Acme Supply","sub":"Merchant A1B****XQ7Z"},"Amazon.com",{"pill":"Not authorized","tone":"neutral"},"Authorize app"]]},{"kind":"modal","title":"Login with Amazon refresh token","fields":[{"label":"Refresh token","value":"Atzr|IwEBI****Kd91","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Close","primary":false}]},{"kind":"note","text":"Each click of Authorize app issues another refresh token. Earlier tokens keep working."}]}} />
+
+</Step>
+
+<Step>
+
+### Set Region and, optionally, the Merchant Token
+
+Set **Region** to `na`, `eu` or `fe` to match your marketplace, and leave **Environment** on production. For **Selling Partner ID**, open the **Settings** menu at the top right of Seller Central, go to **Account Info**, then **Merchant Token**, and copy that value.
+
+[Go to this page in Selling Partner](https://sellercentral.amazon.com/sw/AccountInfo/MerchantToken/step/MerchantToken)
+
+</Step>
+
+</Steps>
+
+## Add Selling Partner to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Selling Partner through its own app. When the form says **One click, no setup**, click **Connect**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Selling Partner** to open **Connect Selling Partner**. When you use your own app, the form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="amazon" />
+
+<CallbackUrl slug="amazon" />
+
+**Connect.** Click **Authorize with Selling Partner**, sign in to Selling Partner and approve the request. Selling Partner signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Selling Partner; the switch then shows **Grant write access at Selling Partner**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Selling Partner while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation's Amazon Selling Partner connector shows Connected, and a request such as "list recent orders" returns real order IDs from your seller account in the region you selected.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized from the LWA token endpoint","cause":"The Client ID or Client Secret does not match, or the refresh token came from a different app client.","fix":"Re-copy all three values from the same app in Developer Central. A refresh token is only valid for the app client that issued it."},{"problem":"403 Unauthorized, access to requested resource is denied","cause":"The app is missing the role that covers that API, or the refresh token was minted before you added the role.","fix":"Edit the app to add the role, save, then run Authorize again to get a fresh refresh token."},{"problem":"No Authorize option next to Edit app","cause":"You are signed in as a secondary user, or the developer profile is still under review.","fix":"Sign in as the account's Primary User and wait until developer registration is approved."},{"problem":"You lost the refresh token","cause":"Amazon shows the token on the Authorize application page and does not keep it in a credentials panel.","fix":"Click Authorize app again to issue a new one. Existing tokens are not invalidated by this."},{"problem":"Calls return 400 or empty results for your marketplace","cause":"Wrong region. An EU marketplace queried against the na endpoint returns nothing.","fix":"Set Region to na, eu or fe to match the marketplace and reconnect."},{"problem":"429 QuotaExceeded","cause":"SP-API throttles per operation with its own rate and burst budget.","fix":"Slow the calls down and retry with backoff. The budget refills continuously and differs per endpoint."}]} />
+
+## Related links
+
+- [Selling Partner API documentation](https://developer-docs.amazon.com/sp-api/docs/connecting-to-the-selling-partner-api)
+- [Selling Partner credentials screen](https://sellercentral.amazon.com/sellingpartner/developerconsole)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

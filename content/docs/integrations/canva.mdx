@@ -1,0 +1,152 @@
+---
+title: "Canva"
+description: "Connect Canva to find, create and export designs, upload images and videos, fill brand templates with data, resize designs, and organize folders."
+slug: "canva"
+authKind: "oauth"
+category: "AI, Voice & Media"
+providerDocsUrl: "https://www.canva.dev/docs/apps/rest-apis/authentication/"
+tagline: "Connect Canva to find, create and export designs, upload images and videos, fill brand templates with data, resize designs, and organize folders."
+---
+You create a public app in the Canva Developer Portal, turn on its Canva REST APIs, tick the scopes and add Awwtomation's redirect URL, then enter the app's Client ID and a generated client secret in Awwtomation and sign in to Canva to approve access.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.canva.com/rest/v1"},{"label":"Rate limits","value":"Per user of your app and per operation: 10 to 180 requests a minute (most reads 100, creating a design 20). Exports also have a limit of 75 per 5 minutes and 500 a day per user, 75 per 5 minutes per design, and 750 per 5 minutes and 5,000 a day per app."}]} />
+
+## What you need
+
+- A Canva account on any plan. Sign in to the Developer Portal with the account you want to connect: the app you create works for your own account straight away, with no review by Canva.
+- Multi-factor authentication turned on for that Canva account (Your account, Account and security, Multi-factor authentication). Canva requires it before the REST APIs can be used, and an account that signs in with Google or Apple needs a Canva password first.
+- Awwtomation's redirect URL from the connect form: https://app.awwtomation.com/api/providers/canva/callback
+- For resizing, autofill and brand templates, a Canva Pro, Teams or Enterprise plan (free accounts get a small trial of resize and autofill). Design analytics needs Canva Enterprise. Everything else works on Canva Free.
+
+## Get your Canva credentials
+
+<Steps>
+
+<Step>
+
+### Open Your apps
+
+Go to **canva.com/developers/apps** and sign in with the Canva account you want to connect. On **Your apps**, click **Create an app**.
+
+[Go to this page in Canva](https://www.canva.com/developers/apps)
+
+<StepScreen console={{"name":"Canva Developers","theme":"light","brand":"#7D2AE7","sidebarDark":false,"nav":[{"label":"Your apps","icon":"LayoutGrid","section":"Developer Portal"},{"label":"Overview","icon":"House","section":"Awwtomation"},{"label":"Configuration","icon":"Settings","section":"Outside Canva"},{"label":"Redirect URLs","icon":"Link","section":"Outside Canva"},{"label":"App status","icon":"Rocket","section":"Release"}],"topbar":{"search":false,"account":"Northwind Studio","actions":["Help"]}}} screen={{"url":"canva.com/developers/apps","sidebarActive":"Your apps","breadcrumb":"Developer Portal / Your apps","bodyTitle":"Your apps","bodySubtitle":"Apps you have created or have access to.","elements":[{"kind":"toolbar","buttons":[{"label":"Create an app","primary":true,"mark":true}]},{"kind":"empty","text":"You have no apps yet","hint":"Create one to get a Client ID and client secret."},{"kind":"note","text":"Canva asks you to set up multi-factor authentication first if your account does not have it."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a public app
+
+Enter an **App name** of 18 characters or fewer, such as `Awwtomation`: Canva shows it when asking for access. Under **Who can use your app?** choose **Public** (Private is only for teams on Canva Enterprise, and the choice cannot be changed later). Accept the Developer Terms and click **Create app**.
+
+[Go to this page in Canva](https://www.canva.com/developers/apps)
+
+<StepScreen console={{"name":"Canva Developers","theme":"light","brand":"#7D2AE7","sidebarDark":false,"nav":[{"label":"Your apps","icon":"LayoutGrid","section":"Developer Portal"},{"label":"Overview","icon":"House","section":"Awwtomation"},{"label":"Configuration","icon":"Settings","section":"Outside Canva"},{"label":"Redirect URLs","icon":"Link","section":"Outside Canva"},{"label":"App status","icon":"Rocket","section":"Release"}],"topbar":{"search":false,"account":"Northwind Studio","actions":["Help"]}}} screen={{"url":"canva.com/developers/apps","sidebarActive":"Your apps","breadcrumb":"Developer Portal / Your apps","bodyTitle":"Your apps","elements":[{"kind":"modal","title":"Create an app","fields":[{"label":"App name","value":"Awwtomation","hint":"18 characters or fewer"}],"checks":[{"label":"Public","checked":true,"hint":"Who can use your app?"},{"label":"Private","checked":false,"hint":"Canva Enterprise teams only"},{"label":"I agree to the Canva Developer Terms","checked":true}],"buttons":[{"label":"Create app","primary":true,"mark":true},{"label":"Cancel"}]},{"kind":"note","text":"A public app works for your own account at once. Canva reviews it only if you release it to every Canva user."}]}} />
+
+</Step>
+
+<Step>
+
+### Turn on the Canva REST APIs
+
+In the app's menu open **Outside Canva** and click **Start integrating**, which creates the app's sign-in details and opens **Configuration**. Under **Integration methods**, make sure **Canva REST APIs** is on. You can leave **Canva MCP** off.
+
+[Go to this page in Canva](https://www.canva.com/developers/apps)
+
+<StepScreen console={{"name":"Canva Developers","theme":"light","brand":"#7D2AE7","sidebarDark":false,"nav":[{"label":"Your apps","icon":"LayoutGrid","section":"Developer Portal"},{"label":"Overview","icon":"House","section":"Awwtomation"},{"label":"Configuration","icon":"Settings","section":"Outside Canva"},{"label":"Redirect URLs","icon":"Link","section":"Outside Canva"},{"label":"App status","icon":"Rocket","section":"Release"}],"topbar":{"search":false,"account":"Northwind Studio","actions":["Help"]}}} screen={{"url":"canva.com/developers/apps","sidebarActive":"Configuration","breadcrumb":"Your apps / Awwtomation / Outside Canva / Configuration","bodyTitle":"Configuration","bodySubtitle":"Outside Canva","elements":[{"kind":"panel","title":"Integration methods","checks":[{"label":"Canva REST APIs","checked":true,"hint":"What Awwtomation uses"},{"label":"Canva MCP","checked":false}]},{"kind":"note","text":"Start integrating appears the first time you open Outside Canva. Until you click it, Configuration and Redirect URLs are not shown."}]}} />
+
+</Step>
+
+<Step>
+
+### Tick the scopes
+
+Still on **Configuration**, under **Scopes** tick **design:content** Read and Write, **design:meta** Read, **asset** Read and Write, **folder** Read and Write, **brandtemplate:meta** Read, **brandtemplate:content** Read and Write, **comment** Read and Write, and **profile** Read. Canva refuses a sign-in that asks for a scope the app does not have, so tick every one.
+
+[Go to this page in Canva](https://www.canva.com/developers/apps)
+
+<StepScreen console={{"name":"Canva Developers","theme":"light","brand":"#7D2AE7","sidebarDark":false,"nav":[{"label":"Your apps","icon":"LayoutGrid","section":"Developer Portal"},{"label":"Overview","icon":"House","section":"Awwtomation"},{"label":"Configuration","icon":"Settings","section":"Outside Canva"},{"label":"Redirect URLs","icon":"Link","section":"Outside Canva"},{"label":"App status","icon":"Rocket","section":"Release"}],"topbar":{"search":false,"account":"Northwind Studio","actions":["Help"]}}} screen={{"url":"canva.com/developers/apps","sidebarActive":"Configuration","breadcrumb":"Your apps / Awwtomation / Outside Canva / Configuration","bodyTitle":"Configuration","bodySubtitle":"Outside Canva","elements":[{"kind":"panel","title":"Scopes","checks":[{"label":"design:content: Read","checked":true},{"label":"design:content: Write","checked":true},{"label":"design:meta: Read","checked":true},{"label":"asset: Read","checked":true},{"label":"asset: Write","checked":true},{"label":"folder: Read","checked":true},{"label":"folder: Write","checked":true},{"label":"brandtemplate:meta: Read","checked":true},{"label":"brandtemplate:content: Read","checked":true},{"label":"brandtemplate:content: Write","checked":true},{"label":"comment: Read","checked":true},{"label":"comment: Write","checked":true},{"label":"profile: Read","checked":true}]},{"kind":"note","text":"collaboration:event and folder:permission are for webhooks; Awwtomation does not need them."}]}} />
+
+</Step>
+
+<Step>
+
+### Add Awwtomation's redirect URL
+
+Open **Outside Canva**, **Redirect URLs** and enter `https://app.awwtomation.com/api/providers/canva/callback` in **URL 1**, exactly as Awwtomation shows it.
+
+[Go to this page in Canva](https://www.canva.com/developers/apps)
+
+<StepScreen console={{"name":"Canva Developers","theme":"light","brand":"#7D2AE7","sidebarDark":false,"nav":[{"label":"Your apps","icon":"LayoutGrid","section":"Developer Portal"},{"label":"Overview","icon":"House","section":"Awwtomation"},{"label":"Configuration","icon":"Settings","section":"Outside Canva"},{"label":"Redirect URLs","icon":"Link","section":"Outside Canva"},{"label":"App status","icon":"Rocket","section":"Release"}],"topbar":{"search":false,"account":"Northwind Studio","actions":["Help"]}}} screen={{"url":"canva.com/developers/apps","sidebarActive":"Redirect URLs","breadcrumb":"Your apps / Awwtomation / Outside Canva / Redirect URLs","bodyTitle":"Redirect URLs","bodySubtitle":"Outside Canva","elements":[{"kind":"panel","title":"Redirect URLs","fields":[{"label":"URL 1","value":"https://app.awwtomation.com/api/providers/canva/callback","mono":true}]},{"kind":"note","text":"The Authorization URL generator on this page is not needed: Awwtomation builds the sign-in link itself."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and generate a secret
+
+Back on **Configuration**, under **Credentials**, copy the **Client ID**. Click **Generate secret** and copy the secret straight away: Canva shows it once, and generating another replaces it.
+
+[Go to this page in Canva](https://www.canva.com/developers/apps)
+
+<StepScreen console={{"name":"Canva Developers","theme":"light","brand":"#7D2AE7","sidebarDark":false,"nav":[{"label":"Your apps","icon":"LayoutGrid","section":"Developer Portal"},{"label":"Overview","icon":"House","section":"Awwtomation"},{"label":"Configuration","icon":"Settings","section":"Outside Canva"},{"label":"Redirect URLs","icon":"Link","section":"Outside Canva"},{"label":"App status","icon":"Rocket","section":"Release"}],"topbar":{"search":false,"account":"Northwind Studio","actions":["Help"]}}} screen={{"url":"canva.com/developers/apps","sidebarActive":"Configuration","breadcrumb":"Your apps / Awwtomation / Outside Canva / Configuration","bodyTitle":"Configuration","bodySubtitle":"Outside Canva","elements":[{"kind":"kv","title":"Credentials","rows":[["Client ID","OC-AZ1b2C3d4E5f"]]},{"kind":"panel","title":"Client secret","fields":[{"label":"Client secret","value":"cnvca****Q7xY","mono":true}],"buttons":[{"label":"Generate secret","primary":true,"mark":true}]},{"kind":"note","text":"The full secret is shown only once, right after you generate it."}]}} />
+
+</Step>
+
+<Step>
+
+### Enter both in Awwtomation and sign in
+
+Paste the Client ID into **Client ID** and the secret into **Client secret**, then click **Sign in with Canva**. Sign in with the same Canva account and click **Allow** on Canva's access page.
+
+</Step>
+
+</Steps>
+
+## Add Canva to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Canva through its own Canva app. When the form says **One click, no setup**, click **Connect Canva**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Canva** to open **Connect Canva**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="canva" />
+
+<CallbackUrl slug="canva" />
+
+**Connect.** Click **Sign in with Canva**, sign in to Canva and approve the request. Canva signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Canva; the switch then shows **Grant write access at Canva**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Canva while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Canva shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="canva" notes={[{"scope":"design:meta:read","why":"Lists and searches designs and reads each design's title, owner, page count and edit and view links. Without it canva_list_designs and canva_get_design answer missing_scope."},{"scope":"design:content:read","why":"Exports designs (PDF, PNG, JPG, GIF, PowerPoint, MP4, HTML, CSV), lists export formats, and reads pages and autofill data fields."},{"scope":"design:content:write","why":"Creates, copies, imports, resizes, merges and autofills designs, and generates designs with Canva AI."},{"scope":"asset:read","why":"Reads uploaded images and videos and the status of an upload."},{"scope":"asset:write","why":"Uploads images and videos, renames and tags them, moves them to Trash, and creates images with Canva AI."},{"scope":"folder:read","why":"Lists what is in a folder, including the top level of Projects and Uploads."},{"scope":"folder:write","why":"Creates, renames and deletes folders and moves designs, folders and images between them."},{"scope":"brandtemplate:meta:read","why":"Lists and searches the brand templates you can use."},{"scope":"brandtemplate:content:read","why":"Reads a brand template's data fields, which autofill needs."},{"scope":"brandtemplate:content:write","why":"Publishes a design as a brand template (a Canva preview feature)."},{"scope":"comment:read","why":"Reads comment threads and their replies (a Canva preview feature)."},{"scope":"comment:write","why":"Starts comment threads and replies on designs (a Canva preview feature)."},{"scope":"profile:read","why":"Reads your display name and the features your Canva plan includes, which Awwtomation shows on the connection."}]} />
+
+## Check the connection
+
+Awwtomation shows Canva as Connected under your Canva name, and canva_list_designs returns your most recent designs with their edit links.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Canva shows an error page instead of asking for access","cause":"Awwtomation's callback is not in Redirect URLs on the app, differs by a character, or the app is missing a scope Awwtomation asks for.","fix":"Under **Outside Canva**, **Redirect URLs**, set **URL 1** to `https://app.awwtomation.com/api/providers/canva/callback`. Under **Configuration**, **Scopes**, tick every scope listed in the steps. Then connect again."},{"problem":"\"Canva did not accept the app's Client ID and Client secret\"","cause":"The Client ID or secret was mistyped, or a newer secret was generated after you copied this one.","fix":"Under **Outside Canva**, **Configuration**, **Credentials**, click **Generate secret** and enter the new secret and the **Client ID** in Awwtomation again."},{"problem":"\"Canva signed in but refused to show the account\"","cause":"Canva REST APIs is turned off for the app, or a scope was left unticked.","fix":"Under **Configuration**, turn on **Canva REST APIs** in **Integration methods**, tick every scope, and connect again."},{"problem":"The Developer Portal will not let you create an app","cause":"Your Canva account does not have multi-factor authentication turned on.","fix":"In Canva open **Your account**, **Account and security** and turn on **Multi-factor authentication** with an authenticator app (set a Canva password first if you sign in with Google or Apple). Then return to **Your apps**."},{"problem":"A tool answers missing_scope","cause":"The app does not have the scope that operation needs.","fix":"Tick the scope under **Configuration**, **Scopes**, then reconnect Canva in Awwtomation so the new sign-in includes it."},{"problem":"Resize, autofill or brand template tools answer permission_denied","cause":"Those features need Canva Pro, Teams or Enterprise, and a free account's trial uses are spent.","fix":"Use an account on a paid Canva plan. canva_get_user_capabilities lists the features the connected account has."},{"problem":"429 too_many_requests","cause":"Canva limits each user per operation (for example 20 new designs a minute) and exports to 75 every 5 minutes and 500 a day.","fix":"Wait about a minute and try again. Export several pages in one call instead of one call per page."},{"problem":"\"Canva no longer accepts this connection's sign-in\"","cause":"Access was removed in Canva, the app's secret was replaced, or the app was deleted.","fix":"Reconnect Canva to sign in again."}]} />
+
+## Related links
+
+- [Canva API documentation](https://www.canva.dev/docs/apps/rest-apis/authentication/)
+- [Canva credentials screen](https://www.canva.com/developers/apps)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

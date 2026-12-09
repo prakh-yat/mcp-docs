@@ -1,0 +1,140 @@
+{
+  "slug": "descript",
+  "credentialSummary": "You paste one value into Awwtomation: a Descript API token.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Descript account on a paid plan. Descript says API access is available for all paying users",
+    "Access to the Drive your AI should use. A token has your permissions on that Drive and no others"
+  ],
+  "console": {
+    "name": "Descript",
+    "entryUrl": "https://web.descript.com/",
+    "theme": "light",
+    "brand": "#651a39",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Drive",
+      "actions": []
+    },
+    "nav": [
+      {
+        "label": "Account",
+        "icon": "User"
+      },
+      {
+        "label": "API tokens",
+        "icon": "Key"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open API tokens in Descript",
+      "body": "Sign in at **web.descript.com** and open **Settings**. Select **API tokens** from the sidebar, then click **Create token**.",
+      "url": "https://web.descript.com/",
+      "screen": null
+    },
+    {
+      "title": "Name the token, choose a Drive and copy it",
+      "body": "Give the token a name like **Awwtomation**, and select the Drive your AI should use. A token reaches only that Drive. Click **Create token** and copy it right away, because Descript will not show it again. If you lose it, create a new one.",
+      "url": "https://web.descript.com/",
+      "screen": {
+        "url": "web.descript.com",
+        "sidebarActive": "API tokens",
+        "breadcrumb": "Settings / API tokens",
+        "bodyTitle": "API tokens",
+        "bodySubtitle": "A token lets an app use the Descript API on one Drive.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Create token",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Drive",
+                "value": "Acme Drive",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "This view is a simplified sketch: the labels on your page may differ slightly. The token is shown only once."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation",
+      "body": "In Awwtomation, paste the token into **API token** and connect. Awwtomation checks it with Descript and names the connection after your Drive. New connections start read-only, so your AI can search your Drive, open projects, check jobs and read transcripts, but cannot import, edit or publish anything until an owner or admin allows write actions.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Descript API token",
+      "why": "Descript tokens have no scopes. A token reaches one Drive, and can do what you can do there. Anyone holding it could use your media minutes and AI credits, so keep it private."
+    },
+    {
+      "scope": "Read-only connection in Awwtomation",
+      "why": "The limit lives in Awwtomation. On read-only your AI can search, list and open projects, read transcripts and check jobs. Imports, edits, publishing and cancelling stay blocked, so no media minutes or AI credits are used."
+    }
+  ],
+  "verify": "Awwtomation marks the Descript connection Verified and labels it with your Drive's name. Asking the AI to list your latest projects returns real results and uses no media minutes or AI credits.",
+  "troubleshooting": [
+    {
+      "problem": "\"Descript did not accept this API token...\"",
+      "cause": "The token was copied incompletely or has been removed. API access also needs a paid Descript plan.",
+      "fix": "Check that your plan is a paid one. Then, in Descript, open Settings, go to API tokens, create a new token and copy it right away."
+    },
+    {
+      "problem": "\"This Descript token is not tied to a Drive...\"",
+      "cause": "Descript reports no Drive for this token, so it cannot reach any projects.",
+      "fix": "Create a new token in Descript under Settings, API tokens, and choose a Drive for it."
+    },
+    {
+      "problem": "A project you know exists is missing, or answers 403 or 404",
+      "cause": "A token reaches one Drive only, and that project is on another one or is not shared with you.",
+      "fix": "Ask your AI which Drive the connection is tied to. To work on another Drive, create a token for it and connect it too."
+    },
+    {
+      "problem": "An import or edit answers 402",
+      "cause": "The Drive has run out of media minutes for imports, or AI credits for edits. Nothing started.",
+      "fix": "Add more in Descript, then ask again."
+    },
+    {
+      "problem": "An import fails, or a link is refused",
+      "cause": "YouTube links do not work, and a link must open the file directly, be readable from the internet and support Range requests.",
+      "fix": "Use a direct link to the file, signed for 12 to 48 hours if it is private, or have your AI send the file itself."
+    },
+    {
+      "problem": "Your AI says it cannot import, edit or publish",
+      "cause": "New connections are read-only in Awwtomation.",
+      "fix": "An owner or admin can allow write actions for this connection in Awwtomation."
+    }
+  ],
+  "apiBaseUrl": "https://descriptapi.com/v1",
+  "rateLimits": "Descript answers 429 with a Retry-After header in seconds when you go over a limit, and does not publish one number for the whole API. It states 1000 requests an hour per user for reading published pages.",
+  "sources": [
+    "https://help.descript.com/developers",
+    "https://help.descript.com/developers/openapi.json",
+    "https://help.descript.com/api-and-mcp/api",
+    "https://www.descript.com/api"
+  ]
+}

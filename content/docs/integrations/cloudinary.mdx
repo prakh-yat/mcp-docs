@@ -1,0 +1,113 @@
+---
+title: "Cloudinary"
+description: "Connect Cloudinary to find, upload and organise images and videos, transform and share them, and check your usage and credits."
+slug: "cloudinary"
+authKind: "credentials"
+category: "AI, Voice & Media"
+providerDocsUrl: "https://cloudinary.com/documentation/admin_api"
+tagline: "Connect Cloudinary to find, upload and organise images and videos, transform and share them, and check your usage and credits."
+---
+You paste three values into Awwtomation, all from Settings, API Keys in Cloudinary: your cloud name, an API key and its API secret. A key belongs to one product environment, so the connection stays on that cloud. Managing product environments and users takes a separate account management key, which is optional.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.cloudinary.com/v1_1/{cloud_name}"},{"label":"Rate limits","value":"Admin API: 500 requests an hour on Free, from 2,000 on paid plans, resetting on the hour; 420 when spent. Upload API: no rate limit."}]} />
+
+## What you need
+
+- A Cloudinary account on any plan, the free one included
+- The Master admin, Admin or Technical admin role, which is what shows the API Keys page
+- Optional, for managing product environments, users and permissions: an account management key. Cloudinary offers that on Enterprise plans, on request
+
+## Get your Cloudinary credentials
+
+<Steps>
+
+<Step>
+
+### Open the API Keys page
+
+Sign in to [Cloudinary](https://console.cloudinary.com) and open **Settings**, then **API Keys**. The link above opens the page directly. Your **cloud name** is at the top. If you have more than one product environment, switch to the one you want to connect first.
+
+[Go to this page in Cloudinary](https://console.cloudinary.com/app/settings/api-keys)
+
+<StepScreen console={{"name":"Cloudinary","theme":"light","brand":"#3448C5","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Assets","icon":"Image"},{"label":"Image","icon":"Image"},{"label":"Video","icon":"Video"},{"label":"MediaFlows","icon":"Workflow"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"console.cloudinary.com/app/settings/api-keys","sidebarActive":"Settings","breadcrumb":"Settings / API Keys","bodyTitle":"API Keys","elements":[{"kind":"panel","title":"Product environment","fields":[{"label":"Cloud name","value":"acme-media","mono":true}]},{"kind":"table","head":["Name","API Key","API Secret","Status"],"rows":[["Root","112233445566778","••••••••••••••••","Active"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Choose a key
+
+Use a key in the list, or click **Generate New API Key** to make one just for this, which you can cancel on its own later. Give it a **Key Name** such as **Awwtomation**, choose its **Roles**, pick **AI Agent** under **How will you use this key?**, and click **Create**. Cloudinary may ask you to confirm it is you. A key can only do what its roles allow, so choose an admin role for read and write tools.
+
+[Go to this page in Cloudinary](https://console.cloudinary.com/app/settings/api-keys)
+
+<StepScreen console={{"name":"Cloudinary","theme":"light","brand":"#3448C5","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Assets","icon":"Image"},{"label":"Image","icon":"Image"},{"label":"Video","icon":"Video"},{"label":"MediaFlows","icon":"Workflow"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"console.cloudinary.com/app/settings/api-keys","sidebarActive":"Settings","breadcrumb":"Settings / API Keys","bodyTitle":"API Keys","elements":[{"kind":"toolbar","buttons":[{"label":"Generate New API Key","primary":true,"mark":true}]},{"kind":"panel","title":"Create API Key","fields":[{"label":"Key Name","value":"Awwtomation"},{"label":"Roles","value":"Admin"},{"label":"How will you use this key?","value":"AI Agent"}],"buttons":[{"label":"Create","primary":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the cloud name, key and secret
+
+Copy the **cloud name**, then the **API Key**. For the **API Secret**, click the eye icon to show it and copy it. Copy the separate values rather than the API environment variable, which Cloudinary shows with placeholders in it.
+
+[Go to this page in Cloudinary](https://console.cloudinary.com/app/settings/api-keys)
+
+<StepScreen console={{"name":"Cloudinary","theme":"light","brand":"#3448C5","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Assets","icon":"Image"},{"label":"Image","icon":"Image"},{"label":"Video","icon":"Video"},{"label":"MediaFlows","icon":"Workflow"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"console.cloudinary.com/app/settings/api-keys","sidebarActive":"Settings","breadcrumb":"Settings / API Keys","bodyTitle":"API Keys","elements":[{"kind":"banner","tone":"warn","text":"Keep your API secret private. Anyone who has it can change this product environment."},{"kind":"panel","title":"Awwtomation","fields":[{"label":"Cloud name","value":"acme-media","mono":true},{"label":"API Key","value":"112233445566778","mono":true},{"label":"API Secret","value":"••••••••••••••••••••••••••z12","mono":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the three values into Awwtomation
+
+In Awwtomation, paste them into **Cloud name**, **API key** and **API secret** and connect. Awwtomation checks them straight away, finds your data region and locks the connection to that cloud.
+
+</Step>
+
+<Step>
+
+### Optional: add account management
+
+If your account has Provisioning API access, open **Settings**, then **Account Management Keys**, and copy the **account ID**, key and secret into **More options** in Awwtomation. This adds tools for product environments, API keys, users, groups, roles and billing usage. Leave them empty if you do not need these: everything else works without them.
+
+[Go to this page in Cloudinary](https://console.cloudinary.com/app/home/dashboard)
+
+</Step>
+
+</Steps>
+
+## Add Cloudinary to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Cloudinary** to open **Connect Cloudinary**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="cloudinary" />
+
+**Check and connect.** As you paste, the form checks the credential with Cloudinary and shows the account it reached, and whether the key can make changes or is read-only. **Connect Cloudinary** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Cloudinary while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Cloudinary connection Verified with your cloud name and records its data region, folder mode and plan. Asking the AI how much of your plan you have used returns your credits, storage and bandwidth.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Cloudinary did not accept these details","cause":"","fix":"The three values must come from the same product environment, and the key must be active. Copy them again from Settings, API Keys. If you copied the API environment variable, replace it with the separate values: it shows placeholders in place of your key and secret."},{"problem":"Cloudinary refused this API key","cause":"","fix":"The key's role does not allow API access. Choose another role for it, or make a new key, in Settings, API Keys."},{"problem":"I cannot see the API Keys page","cause":"","fix":"It takes the Master admin, Admin or Technical admin role. Ask someone with one of those roles to make a key for you."},{"problem":"The AI says it has hit a rate limit","cause":"","fix":"The Admin API allows 500 requests an hour on the free plan and from 2,000 on paid plans, and resets on the hour. Uploads, tags, context, metadata, renames and deletions through the Upload API have no such limit."},{"problem":"An asset comes back as not found","cause":"","fix":"An asset is named by its type too. Video and audio are video, documents are raw, and images and videos have no file extension in their public ID. Ask the AI to use get_asset_details, which tries each type."},{"problem":"Provisioning API access is not on for this account","cause":"","fix":"Account management keys come with Enterprise plans, on request. Leave those three fields empty to connect without them."}]} />
+
+## Related links
+
+- [Cloudinary API documentation](https://cloudinary.com/documentation/admin_api)
+- [Cloudinary credentials screen](https://console.cloudinary.com/app/settings/api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

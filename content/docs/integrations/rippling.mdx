@@ -1,0 +1,135 @@
+---
+title: "Rippling"
+description: "Connect Rippling to see your people, time off, time and payroll, run saved reports and handle leave requests from one place."
+slug: "rippling"
+authKind: "credentials"
+category: "People & HR"
+providerDocsUrl: "https://developer.rippling.com/documentation/rest-api/essentials/api-tokens"
+tagline: "Connect Rippling to see your people, time off, time and payroll, run saved reports and handle leave requests from one place."
+---
+You paste one value into Awwtomation: an API token you make in Rippling under Developer, API credentials. One token belongs to one Rippling company and acts as the person who made it, within the scopes ticked on it, so there is nothing to choose afterwards.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://rest.ripplingapis.com"}]} />
+
+## What you need
+
+- A Rippling account allowed to create API tokens: the permission is called Create and manage API Tokens
+- API access on your company's Rippling plan: Rippling's documentation lists the Rippling API SKU as a requirement
+- Ideally an admin makes the token, because it can only see what the person who makes it can see
+
+## Get your Rippling credentials
+
+<Steps>
+
+<Step>
+
+### Open API credentials
+
+Sign in to Rippling, open **Developer**, and choose **API credentials**. The direct link is `app.rippling.com/api-tokens/tokens`. Then choose **New API token**.
+
+[Go to this page in Rippling](https://app.rippling.com/api-tokens/tokens)
+
+<StepScreen console={{"name":"Rippling","theme":"light","brand":"#7a005d","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"People","icon":"Users"},{"label":"Time","icon":"Calendar"},{"label":"Payroll","icon":"Wallet"},{"label":"Developer","icon":"Code"}],"topbar":{"search":true,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.rippling.com/api-tokens/tokens","sidebarActive":"Developer","breadcrumb":"Developer / API credentials","bodyTitle":"API credentials","elements":[{"kind":"panel","title":"API tokens","fields":[],"buttons":[{"label":"New API token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Name the token
+
+Give it a name such as `Awwtomation` and a unique identifier, which cannot be changed later. Leave the **API version** on the newest one offered.
+
+[Go to this page in Rippling](https://developer.rippling.com/documentation/rest-api/essentials/api-tokens)
+
+<StepScreen console={{"name":"Rippling","theme":"light","brand":"#7a005d","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"People","icon":"Users"},{"label":"Time","icon":"Calendar"},{"label":"Payroll","icon":"Wallet"},{"label":"Developer","icon":"Code"}],"topbar":{"search":true,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.rippling.com/api-tokens/tokens","sidebarActive":"Developer","breadcrumb":"Developer / API credentials","bodyTitle":"New API token","elements":[{"kind":"panel","title":"Token details","fields":[{"label":"Name","value":"Awwtomation","hint":"What the token is for","mark":true},{"label":"Unique identifier","value":"awwtomation","hint":"Cannot be changed later"},{"label":"API version","value":"Newest","hint":"The version this token uses"}],"buttons":[]}]}} />
+
+</Step>
+
+<Step>
+
+### Tick the scopes
+
+Tick the scopes for what your AI should reach. Each area has a read scope and often a read and write one, such as `leave-requests.read` and `leave-requests.read-write`. Include `companies.read` so Awwtomation can show your company's name. For read-only use, tick only the ones ending in `.read`. You can only tick what your own permissions allow.
+
+[Go to this page in Rippling](https://developer.rippling.com/documentation/rest-api/essentials/permissions)
+
+<StepScreen console={{"name":"Rippling","theme":"light","brand":"#7a005d","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"People","icon":"Users"},{"label":"Time","icon":"Calendar"},{"label":"Payroll","icon":"Wallet"},{"label":"Developer","icon":"Code"}],"topbar":{"search":true,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.rippling.com/api-tokens/tokens","sidebarActive":"Developer","breadcrumb":"Developer / API credentials","bodyTitle":"New API token","elements":[{"kind":"banner","tone":"info","text":"You can add or remove scopes later by editing the token. Only its owner can change them."},{"kind":"panel","title":"Scopes","fields":[{"label":"companies.read","value":"On","hint":"Your company's name"},{"label":"workers.read","value":"On","hint":"Employment records"},{"label":"users.read","value":"On","hint":"Names and logins"},{"label":"leave-requests.read-write","value":"On","hint":"See and decide time off"}],"buttons":[{"label":"Create","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Finish creating it and copy the token. Rippling shows it once. If you lose it, revoke it and make another. Rippling emails the owner and the company's admins whenever a token is created, so let them know.
+
+[Go to this page in Rippling](https://app.rippling.com/api-tokens/tokens)
+
+<StepScreen console={{"name":"Rippling","theme":"light","brand":"#7a005d","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"People","icon":"Users"},{"label":"Time","icon":"Calendar"},{"label":"Payroll","icon":"Wallet"},{"label":"Developer","icon":"Code"}],"topbar":{"search":true,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.rippling.com/api-tokens/tokens","sidebarActive":"Developer","breadcrumb":"Developer / API credentials","bodyTitle":"API credentials","elements":[{"kind":"banner","tone":"warn","text":"Copy this token now. You will not be able to see it again."},{"kind":"panel","title":"Your new token","fields":[{"label":"Token","value":"****************","hint":"Copy the whole value"}],"buttons":[{"label":"Copy","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+In Awwtomation open **Rippling** in the marketplace, paste the token into **Rippling API token**, and click **Connect**. Awwtomation checks it with one read of your company.
+
+[Go to this page in Rippling](https://app.awwtomation.com/marketplace)
+
+<StepScreen console={{"name":"Rippling","theme":"light","brand":"#7a005d","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"People","icon":"Users"},{"label":"Time","icon":"Calendar"},{"label":"Payroll","icon":"Wallet"},{"label":"Developer","icon":"Code"}],"topbar":{"search":true,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.awwtomation.com/marketplace","sidebarActive":"Home","breadcrumb":"Awwtomation / Marketplace / Rippling","bodyTitle":"Connect Rippling","elements":[{"kind":"panel","title":"Connect Rippling","fields":[{"label":"Rippling API token","value":"****************","hint":"From Developer, API credentials","mark":true}],"buttons":[{"label":"Connect","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Check it is connected
+
+Rippling shows as **Connected**, labelled with your company's name. Ask your AI *how many people do we have?* to try it. Connections start read-only: to let your AI make changes, allow write actions in Awwtomation and make sure the token has the read and write scopes.
+
+[Go to this page in Rippling](https://app.awwtomation.com/marketplace)
+
+<StepScreen console={{"name":"Rippling","theme":"light","brand":"#7a005d","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"People","icon":"Users"},{"label":"Time","icon":"Calendar"},{"label":"Payroll","icon":"Wallet"},{"label":"Developer","icon":"Code"}],"topbar":{"search":true,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.awwtomation.com/marketplace","sidebarActive":"Home","breadcrumb":"Awwtomation / My MCP","bodyTitle":"Rippling","elements":[{"kind":"banner","tone":"success","text":"Connected to your Rippling company."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Rippling to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Rippling through its own Rippling app. When the form says **One click, no setup**, click **Connect Rippling**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Rippling** to open **Connect Rippling**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="rippling" />
+
+**Check and connect.** As you paste, the form checks the credential with Rippling and shows the account it reached, and whether the key can make changes or is read-only. **Connect Rippling** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Rippling; the switch then shows **Grant write access at Rippling**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Rippling while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Rippling connector as Connected, labelled with your company's name, after one read of your company. If the token cannot read the company, Awwtomation tries the token owner's own record and then a simple list, and connects with what it can see.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Rippling did not accept this token","cause":"The token was copied only in part, was revoked, its owner left the company, or it went 30 days without use.","fix":"Make a new token under Developer, API credentials, copy all of it, and reconnect Rippling in Awwtomation."},{"problem":"A tool says a scope is missing","cause":"The token was made without that scope, its owner's permissions do not reach that data, or your company does not have that Rippling product.","fix":"Edit the token under Developer, API credentials and tick the scope. If you cannot tick it, ask an admin to make the token instead."},{"problem":"A field comes back empty","cause":"Rippling leaves out what the token cannot see. Awwtomation names those fields as hidden_fields in the answer.","fix":"Add the scope, or have someone with access to that data make the token. Compensation, for example, needs compensations.read and an owner who can see pay."},{"problem":"Some people are missing from a list","cause":"The token only sees people its owner can see. A manager's token reaches only their reports.","fix":"Have someone whose permission profile covers the entire company make the token."},{"problem":"A tool ending in _v1 is refused","cause":"These use Rippling's older API. A token made for the current API may not be allowed there.","fix":"Ask your AI to look for the same data with a current tool. If there is none, ask your Rippling account manager about access to the older API."}]} />
+
+## Related links
+
+- [Rippling API documentation](https://developer.rippling.com/documentation/rest-api/essentials/api-tokens)
+- [Rippling credentials screen](https://app.rippling.com/api-tokens/tokens)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

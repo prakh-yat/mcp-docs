@@ -1,0 +1,126 @@
+---
+title: "GitLab"
+description: "Connect GitLab to read and edit code, review and merge merge requests, manage issues and epics, and run and debug CI/CD pipelines."
+slug: "gitlab"
+authKind: "credentials"
+category: "Developer & Infrastructure"
+providerDocsUrl: "https://gitlab.com/-/user_settings/personal_access_tokens?name=Awwtomation&description=Lets+your+AI+assistant+work+with+GitLab+through+Awwtomation&scopes=api"
+tagline: "Connect GitLab to read and edit code, review and merge merge requests, manage issues and epics, and run and debug CI/CD pipelines."
+---
+You paste a GitLab personal access token with the api scope (it starts with glpat- on gitlab.com), plus your GitLab's address only if you run GitLab Self-Managed or Dedicated.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://gitlab.com/api/v4"},{"label":"Rate limits","value":"GitLab.com currently allows 2,000 authenticated API requests a minute per user, with tighter limits on some list endpoints (GET /projects 2,000 per 10 minutes, GET /groups 50 a minute). Throttled requests get 429 with a Retry-After header. On Self-Managed, your administrator sets the limits."}]} />
+
+## What you need
+
+- A GitLab account on gitlab.com, or on your own GitLab Self-Managed or Dedicated instance
+- Membership of the groups and projects the MCP should reach, with the role the work needs (for example Developer to push or run pipelines, Maintainer to merge into a protected branch)
+- Personal access tokens allowed for your account. An administrator can switch them off, and a group or instance can require fine-grained tokens instead of legacy ones
+- For Self-Managed: an https address that is reachable from the internet, because Awwtomation's servers call it
+
+## Get your GitLab credentials
+
+<Steps>
+
+<Step>
+
+### Open GitLab's token page from the Awwtomation form
+
+Sign in to gitlab.com, then click the link under **Personal access token** on the Awwtomation connect form. It opens a legacy personal access token form with the name `Awwtomation`, a description and the `api` scope already filled in. To get there by hand: select your avatar, **Edit profile**, then **Access** > **Personal access tokens**, and choose **Legacy token** from the **Generate token** dropdown.
+
+[Go to this page in GitLab](https://gitlab.com/-/user_settings/personal_access_tokens?name=Awwtomation&description=Lets+your+AI+assistant+work+with+GitLab+through+Awwtomation&scopes=api)
+
+<StepScreen console={{"name":"GitLab","theme":"light","brand":"#1F75CB","sidebarDark":false,"nav":[{"label":"Profile","icon":"User","section":"User settings"},{"label":"Account","icon":"CircleUser","section":"User settings"},{"label":"Applications","icon":"AppWindow","section":"User settings"},{"label":"Emails","icon":"Mail","section":"User settings"},{"label":"Notifications","icon":"Bell","section":"User settings"},{"label":"Preferences","icon":"SlidersHorizontal","section":"User settings"},{"label":"Personal access tokens","icon":"KeyRound","section":"Access"}],"topbar":{"search":true,"searchPlaceholder":"Search or go to","account":"dana.reyes","actions":["Create new","Issues","Merge requests","To-Do List"]}}} screen={{"url":"gitlab.com/-/user_settings/personal_access_tokens?name=Awwtomation&scopes=api","sidebarActive":"Personal access tokens","breadcrumb":"User settings / Access / Personal access tokens","bodyTitle":"Personal access tokens","bodySubtitle":"You can generate a personal access token for each application you use that needs access to the GitLab API.","elements":[{"kind":"toolbar","buttons":[{"label":"Generate token","primary":true,"mark":true}]},{"kind":"panel","title":"Legacy token","fields":[{"label":"Token name","value":"Awwtomation","mono":false},{"label":"Token description","value":"Lets your AI assistant work with GitLab through Awwtomation","mono":false},{"label":"Expiration date","value":"2027-10-19","hint":"Defaults to 365 days from today","mono":true}]},{"kind":"note","text":"The link fills in the name, description and api scope. You only pick the expiry date."}]}} />
+
+</Step>
+
+<Step>
+
+### Pick an expiry date and check the scope
+
+Set **Expiration date**. GitLab caps it at 365 days from today unless your administrator changed the limit, and the connection stops working on that date. Under the scopes, keep `api` ticked so every tool can work. For an AI that should only read, untick `api` and tick `read_api` instead.
+
+[Go to this page in GitLab](https://gitlab.com/-/user_settings/personal_access_tokens?name=Awwtomation&description=Lets+your+AI+assistant+work+with+GitLab+through+Awwtomation&scopes=api)
+
+<StepScreen console={{"name":"GitLab","theme":"light","brand":"#1F75CB","sidebarDark":false,"nav":[{"label":"Profile","icon":"User","section":"User settings"},{"label":"Account","icon":"CircleUser","section":"User settings"},{"label":"Applications","icon":"AppWindow","section":"User settings"},{"label":"Emails","icon":"Mail","section":"User settings"},{"label":"Notifications","icon":"Bell","section":"User settings"},{"label":"Preferences","icon":"SlidersHorizontal","section":"User settings"},{"label":"Personal access tokens","icon":"KeyRound","section":"Access"}],"topbar":{"search":true,"searchPlaceholder":"Search or go to","account":"dana.reyes","actions":["Create new","Issues","Merge requests","To-Do List"]}}} screen={{"url":"gitlab.com/-/user_settings/personal_access_tokens?name=Awwtomation&scopes=api","sidebarActive":"Personal access tokens","breadcrumb":"User settings / Access / Personal access tokens","bodyTitle":"Personal access tokens","bodySubtitle":"You can generate a personal access token for each application you use that needs access to the GitLab API.","elements":[{"kind":"panel","title":"Select scopes","checks":[{"label":"api","checked":true,"hint":"Grants complete read and write access to the API"},{"label":"read_api","checked":false,"hint":"Grants read access to the API"},{"label":"read_user","checked":false,"hint":"Read-only access to your profile through /user"},{"label":"read_repository","checked":false,"hint":"Pull access to repositories"},{"label":"write_repository","checked":false,"hint":"Pull and push access to repositories"}],"buttons":[{"label":"Generate token","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"read_user, read_repository and write_repository on their own are not enough: Awwtomation needs api or read_api to reach the API. Older GitLab versions label the button Create personal access token."}]}} />
+
+</Step>
+
+<Step>
+
+### Generate the token and copy it
+
+Click **Generate token**. GitLab shows the new token once, at the top of the page. Copy it with the copy button; on gitlab.com it starts with `glpat-`.
+
+[Go to this page in GitLab](https://gitlab.com/-/user_settings/personal_access_tokens)
+
+<StepScreen console={{"name":"GitLab","theme":"light","brand":"#1F75CB","sidebarDark":false,"nav":[{"label":"Profile","icon":"User","section":"User settings"},{"label":"Account","icon":"CircleUser","section":"User settings"},{"label":"Applications","icon":"AppWindow","section":"User settings"},{"label":"Emails","icon":"Mail","section":"User settings"},{"label":"Notifications","icon":"Bell","section":"User settings"},{"label":"Preferences","icon":"SlidersHorizontal","section":"User settings"},{"label":"Personal access tokens","icon":"KeyRound","section":"Access"}],"topbar":{"search":true,"searchPlaceholder":"Search or go to","account":"dana.reyes","actions":["Create new","Issues","Merge requests","To-Do List"]}}} screen={{"url":"gitlab.com/-/user_settings/personal_access_tokens","sidebarActive":"Personal access tokens","breadcrumb":"User settings / Access / Personal access tokens","bodyTitle":"Personal access tokens","bodySubtitle":"You can generate a personal access token for each application you use that needs access to the GitLab API.","elements":[{"kind":"banner","tone":"success","text":"Make sure you save it - you won't be able to access it again."},{"kind":"panel","title":"Your new personal access token","fields":[{"label":"Token","value":"glpat-****************Xb7Q","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true,"icon":"Copy"}]},{"kind":"table","head":["Token name","Scopes","Created","Expires"],"rows":[[{"t":"Awwtomation","sub":"Legacy token"},"api","Oct 19, 2026",{"pill":"in 1 year","tone":"neutral"}]]},{"kind":"note","text":"Lost it before copying? Revoke the token in this table and generate a new one."}]}} />
+
+</Step>
+
+<Step>
+
+### Or create a fine-grained token for chosen groups and projects
+
+GitLab 18.10 and later also offer fine-grained tokens (generally available since 19.2). From the **Generate token** dropdown choose **Fine-grained token**, fill in **Name**, **Description** and **Expiration date**, pick the groups and projects under **Group and project access**, then under **Add resource permissions** select each resource the AI should use and its permission. Click **Generate token** and copy it. Tools outside what you grant are refused by GitLab, and GitLab is still extending fine-grained support for GraphQL, so the work item and GraphQL tools may not work with one.
+
+[Go to this page in GitLab](https://gitlab.com/-/user_settings/personal_access_tokens)
+
+<StepScreen console={{"name":"GitLab","theme":"light","brand":"#1F75CB","sidebarDark":false,"nav":[{"label":"Profile","icon":"User","section":"User settings"},{"label":"Account","icon":"CircleUser","section":"User settings"},{"label":"Applications","icon":"AppWindow","section":"User settings"},{"label":"Emails","icon":"Mail","section":"User settings"},{"label":"Notifications","icon":"Bell","section":"User settings"},{"label":"Preferences","icon":"SlidersHorizontal","section":"User settings"},{"label":"Personal access tokens","icon":"KeyRound","section":"Access"}],"topbar":{"search":true,"searchPlaceholder":"Search or go to","account":"dana.reyes","actions":["Create new","Issues","Merge requests","To-Do List"]}}} screen={{"url":"gitlab.com/-/user_settings/personal_access_tokens","sidebarActive":"Personal access tokens","breadcrumb":"User settings / Access / Personal access tokens","bodyTitle":"Personal access tokens","bodySubtitle":"You can generate a personal access token for each application you use that needs access to the GitLab API.","tabs":{"items":["Group and project","User","Global"],"active":"Group and project"},"elements":[{"kind":"panel","title":"Fine-grained token","fields":[{"label":"Name","value":"Awwtomation","mono":false},{"label":"Group and project access","value":"acme-supply/storefront","mono":false}],"checks":[{"label":"Merge requests","checked":true,"hint":"Read and update"},{"label":"Issues","checked":true,"hint":"Create, read and update"},{"label":"Pipelines","checked":true,"hint":"Read"},{"label":"Repositories","checked":true,"hint":"Read"}],"buttons":[{"label":"Generate token","primary":true,"mark":true}]},{"kind":"note","text":"Every request needs both a matching token permission and a role in GitLab that allows the action."}]}} />
+
+</Step>
+
+<Step>
+
+### On GitLab Self-Managed or Dedicated, create the token on your own GitLab
+
+The form's link always opens gitlab.com. For your own instance, open your GitLab's address followed by `/-/user_settings/personal_access_tokens` and create the token there the same way. A token made on gitlab.com is not accepted by another GitLab, and the reverse.
+
+Open `https://gitlab.example.com/-/user_settings/personal_access_tokens?name=Awwtomation&scopes=api` (replace gitlab.example.com with your GitLab domain).
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+In Awwtomation, paste the token into **Personal access token**. For Self-Managed or Dedicated, also enter your instance in **GitLab address (self-managed only)**, for example `https://gitlab.example.com`; leave it empty for gitlab.com. Connect, and Awwtomation checks the token against that GitLab straight away.
+
+</Step>
+
+</Steps>
+
+## Add GitLab to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **GitLab** to open **Connect GitLab**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="gitlab" />
+
+**Check and connect.** As you paste, the form checks the credential with GitLab and shows the account it reached, and whether the key can make changes or is read-only. **Connect GitLab** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in GitLab while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the GitLab connection Verified as your username, such as @dana.reyes (followed by on gitlab.example.com for your own instance), and notes the date the token expires. Asking the AI to list your projects or your open merge requests returns real results from that GitLab.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"GitLab (gitlab.com) did not accept this token. It may have expired or been revoked, or it was created on a different GitLab.\"","cause":"The token expired, was revoked, was copied incompletely, or was created on gitlab.com while the connection points at your own instance (or the other way round).","fix":"Create a new token on the same GitLab the connection points at, and enter that GitLab's address in **GitLab address (self-managed only)** if it is not gitlab.com."},{"problem":"\"This token cannot read the API. Create a token with the api scope (or read_api for read-only use)\"","cause":"The token was created with only read_user, read_repository or another scope that does not include the API.","fix":"Create a new token from the form's link, which ticks api, or tick read_api for read-only use."},{"problem":"\"That is a deploy token, which only works for git and the registries.\"","cause":"A deploy, runner, pipeline trigger, feed or CI/CD job token was pasted. None of them can use the API.","fix":"Paste a personal access token (or a project or group access token) from **Edit profile**, **Access**, **Personal access tokens**."},{"problem":"\"No GitLab answered at gitlab.example.com. Check the address\"","cause":"The address is mistyped, the instance only serves plain http, or it sits behind a firewall or VPN that Awwtomation's servers cannot get through.","fix":"Enter the https address you open GitLab at, such as `https://gitlab.example.com`, and make sure it is reachable from the internet."},{"problem":"Reads work but writes fail with insufficient_scope","cause":"The token has read_api, not api.","fix":"Create a token with the api scope and reconnect. Awwtomation's own read-only setting still decides whether write tools run."},{"problem":"A merge, push or pipeline run fails with 403","cause":"Your GitLab role in that project does not allow the action, for example Developer to push or run pipelines, or Maintainer to merge into a protected branch.","fix":"Ask a project Maintainer or Owner for the role the work needs. The token can never do more than your account."},{"problem":"You cannot create a legacy token","cause":"Your instance or top-level group requires fine-grained personal access tokens (the Require fine-grained personal access tokens after a specific date setting), or an administrator disabled personal access tokens.","fix":"Create a fine-grained token with permissions on the groups and projects you need, or ask your administrator which kind of token is allowed."}]} />
+
+## Related links
+
+- [GitLab API documentation](https://gitlab.com/-/user_settings/personal_access_tokens?name=Awwtomation&description=Lets+your+AI+assistant+work+with+GitLab+through+Awwtomation&scopes=api)
+- [GitLab credentials screen](https://gitlab.com/-/user_settings/personal_access_tokens)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,143 @@
+---
+title: "Box"
+description: "Connect Box to find, read, upload and organize files and folders, share links, manage access, ask Box AI and send documents for signature."
+slug: "box"
+authKind: "oauth"
+category: "Productivity & Docs"
+providerDocsUrl: "https://developer.box.com/guides/authentication/oauth2/oauth2-setup"
+tagline: "Connect Box to find, read, upload and organize files and folders, share links, manage access, ask Box AI and send documents for signature."
+---
+You create a User app in the Box Developer Console, add Awwtomation's redirect URI and tick the application scopes Awwtomation uses, then enter the app's Client ID and Client Secret in Awwtomation and sign in to Box to grant access.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.box.com/2.0"},{"label":"Rate limits","value":"Per user: about 1,000 API calls a minute, 240 file uploads a minute, and 60 searches a minute (12 searches a second per company). Past that Box answers 429 with a retry-after header in seconds. Business plans also have a monthly API allowance per company, and calls from your own app count toward it. Box AI calls use AI Units, counted separately."}]} />
+
+## What you need
+
+- A Box account, free or paid. Sign in to the Developer Console with the user you want to connect. Box does not review the app before you use it.
+- Multi-factor authentication turned on for that Box account: Box shows an app's Client Secret only then.
+- Awwtomation's redirect URI from the connect form: https://app.awwtomation.com/api/providers/box/callback
+- In a company that turns off unpublished apps by default: a Box admin to enable the app, using its Client ID.
+- Only for the admin tools (users, groups, enterprise settings and retention policies): a Box admin or co-admin account.
+
+## Get your Box credentials
+
+<Steps>
+
+<Step>
+
+### Open the Developer Console
+
+Go to **app.box.com/developers/console** and sign in as the Box user you want to connect. Click **New App**.
+
+[Go to this page in Box](https://app.box.com/developers/console)
+
+<StepScreen console={{"name":"Box Developer Console","theme":"light","brand":"#0061D5","sidebarDark":false,"nav":[{"label":"My Platform Apps","icon":"LayoutGrid","section":"Developer Console"},{"label":"Configuration","icon":"Settings","section":"Awwtomation"}],"topbar":{"search":false,"account":"Ada Lovelace","actions":["Documentation"]}}} screen={{"url":"app.box.com/developers/console","sidebarActive":"My Platform Apps","breadcrumb":"Developer Console / My Platform Apps","bodyTitle":"My Platform Apps","elements":[{"kind":"toolbar","buttons":[{"label":"New App","primary":true,"mark":true}]},{"kind":"empty","text":"No apps yet","hint":"Create one to get a Client ID and Client Secret."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a User app
+
+Choose **User** as the app type, so the app signs in as a person with OAuth 2.0, and click **Create**. Box does not let you switch an app between User and Server later. Give it a name such as `Awwtomation` if Box asks.
+
+[Go to this page in Box](https://app.box.com/developers/console)
+
+<StepScreen console={{"name":"Box Developer Console","theme":"light","brand":"#0061D5","sidebarDark":false,"nav":[{"label":"My Platform Apps","icon":"LayoutGrid","section":"Developer Console"},{"label":"Configuration","icon":"Settings","section":"Awwtomation"}],"topbar":{"search":false,"account":"Ada Lovelace","actions":["Documentation"]}}} screen={{"url":"app.box.com/developers/console","sidebarActive":"My Platform Apps","breadcrumb":"My Platform Apps / New App","bodyTitle":"New App","elements":[{"kind":"panel","title":"App type","checks":[{"label":"User","checked":true,"hint":"Signs in as a person, with OAuth 2.0"},{"label":"Server","checked":false,"hint":"Acts as a service account, and needs an admin's approval"}],"buttons":[{"label":"Create","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Add Awwtomation's redirect URI
+
+On the app's **Configuration** tab, find **OAuth 2.0 Redirect URI**. Paste `https://app.awwtomation.com/api/providers/box/callback` and click **Add**. It must match exactly, or Box refuses the sign-in.
+
+[Go to this page in Box](https://app.box.com/developers/console)
+
+<StepScreen console={{"name":"Box Developer Console","theme":"light","brand":"#0061D5","sidebarDark":false,"nav":[{"label":"My Platform Apps","icon":"LayoutGrid","section":"Developer Console"},{"label":"Configuration","icon":"Settings","section":"Awwtomation"}],"topbar":{"search":false,"account":"Ada Lovelace","actions":["Documentation"]}}} screen={{"url":"app.box.com/developers/console/app/1234567/configuration","sidebarActive":"Configuration","breadcrumb":"My Platform Apps / Awwtomation / Configuration","bodyTitle":"Configuration","elements":[{"kind":"panel","title":"OAuth 2.0 Redirect URI","fields":[{"label":"Redirect URI","value":"https://app.awwtomation.com/api/providers/box/callback","mono":true}],"buttons":[{"label":"Add","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Tick the application scopes and save
+
+Under **Application Scopes** tick **Read all files and folders stored in Box**, **Write all files and folders stored in Box**, **Manage Box AI API**, **Manage signature requests**, **Manage webhooks** and **Manage Box Relay**. Box admins who want the admin tools also tick **Manage users**, **Manage groups**, **Manage enterprise properties** and **Manage retention policies**. Click **Save Changes**.
+
+Box needs the write scope to download a file's contents at all. Awwtomation's read-only switch is what keeps a new connection from changing anything.
+
+[Go to this page in Box](https://app.box.com/developers/console)
+
+<StepScreen console={{"name":"Box Developer Console","theme":"light","brand":"#0061D5","sidebarDark":false,"nav":[{"label":"My Platform Apps","icon":"LayoutGrid","section":"Developer Console"},{"label":"Configuration","icon":"Settings","section":"Awwtomation"}],"topbar":{"search":false,"account":"Ada Lovelace","actions":["Documentation"]}}} screen={{"url":"app.box.com/developers/console/app/1234567/configuration","sidebarActive":"Configuration","breadcrumb":"My Platform Apps / Awwtomation / Configuration","bodyTitle":"Application Scopes","elements":[{"kind":"panel","title":"Content Actions","checks":[{"label":"Read all files and folders stored in Box","checked":true},{"label":"Write all files and folders stored in Box","checked":true,"hint":"Box needs this to download a file's contents"}]},{"kind":"panel","title":"Developer Actions","checks":[{"label":"Manage Box AI API","checked":true},{"label":"Manage signature requests","checked":true},{"label":"Manage webhooks","checked":true},{"label":"Manage Box Relay","checked":true}],"buttons":[{"label":"Save Changes","primary":true,"mark":true}]},{"kind":"note","text":"The exact grouping of these boxes can change. The names are what matter."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Client Secret
+
+On the same tab, under **OAuth 2.0 Credentials**, copy the **Client ID** and the **Client Secret**. If Box will not show the secret, turn on multi-factor authentication for your Box account (Account Settings) and come back.
+
+[Go to this page in Box](https://app.box.com/developers/console)
+
+<StepScreen console={{"name":"Box Developer Console","theme":"light","brand":"#0061D5","sidebarDark":false,"nav":[{"label":"My Platform Apps","icon":"LayoutGrid","section":"Developer Console"},{"label":"Configuration","icon":"Settings","section":"Awwtomation"}],"topbar":{"search":false,"account":"Ada Lovelace","actions":["Documentation"]}}} screen={{"url":"app.box.com/developers/console/app/1234567/configuration","sidebarActive":"Configuration","breadcrumb":"My Platform Apps / Awwtomation / Configuration","bodyTitle":"OAuth 2.0 Credentials","elements":[{"kind":"panel","title":"OAuth 2.0 Credentials","fields":[{"label":"Client ID","value":"abc123def456ghi789jkl012mno345pq","mono":true},{"label":"Client Secret","value":"k9x2****w7qp","mono":true}]},{"kind":"note","text":"A Developer Token on this page is not needed: it expires after 60 minutes. Awwtomation signs in for you and keeps the connection working."}]}} />
+
+</Step>
+
+<Step>
+
+### Enter both in Awwtomation and sign in
+
+Enter the **Client ID** and **Client Secret** in Awwtomation, then click **Sign in with Box**. Sign in as the same Box user and click **Grant Access to Box**. If your company turns off unpublished apps, Box shows an error here instead: ask a Box admin to enable the app in the Admin Console (Platform, Platform Apps, Add) with its Client ID, then try again.
+
+</Step>
+
+</Steps>
+
+## Add Box to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Box through its own Box app. When the form says **One click, no setup**, click **Connect Box**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Box** to open **Connect Box**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="box" />
+
+<CallbackUrl slug="box" />
+
+**Connect.** Click **Sign in with Box**, sign in to Box and approve the request. Box signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Box; the switch then shows **Grant write access at Box**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Box while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Box shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="box" notes={[{"scope":"root_readwrite","why":"Downloads file contents (Box requires this scope for that), and uploads, creates folders, copies, moves, renames, deletes and restores, shares links, and manages collaborators, comments, tasks and metadata. Changes run only when writes are allowed in Awwtomation."},{"scope":"ai.readwrite","why":"Asks Box AI questions about documents and extracts fields from them, and manages AI agents."},{"scope":"sign_requests.readwrite","why":"Lists, sends, resends and cancels Box Sign requests. Your account must have Box Sign."},{"scope":"manage_webhook","why":"Creates and changes webhooks on files and folders."},{"scope":"manage_triggers","why":"Lists and starts Box Relay workflows."}]} />
+
+## Check the connection
+
+Awwtomation shows Box as Connected under your name and login, and box_list_folder_items with folder_id "0" lists the top of your Box.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Box shows redirect_uri_mismatch instead of asking for access","cause":"Awwtomation's callback is not in the app's redirect URIs, or differs by a character.","fix":"On the app's **Configuration** tab, under **OAuth 2.0 Redirect URI**, add `https://app.awwtomation.com/api/providers/box/callback`, click **Add** and **Save Changes**. Then connect again."},{"problem":"Box will not show the Client Secret","cause":"Box shows it only once the account has multi-factor authentication on.","fix":"Turn on multi-factor authentication in your Box account settings, then open the app's **Configuration** tab again."},{"problem":"\"Box did not accept the Client ID and Client Secret\"","cause":"One was mistyped, or they come from different apps.","fix":"Copy both again from **OAuth 2.0 Credentials** on the app's **Configuration** tab and enter them in Awwtomation."},{"problem":"Box shows an error about the app being disabled, or says your organization does not allow it","cause":"Your company turns off unpublished apps by default, so a Box admin has to enable this one.","fix":"Give a Box admin the app's **Client ID**. In the Admin Console they open **Platform**, then **Platform Apps**, click **Add**, and enter it. Then connect again."},{"problem":"A tool answers that the app lacks the permission it needs","cause":"That scope is not ticked on your app, or was ticked after you signed in.","fix":"Tick it under **Application Scopes**, click **Save Changes**, then disconnect Box in Awwtomation and connect again so the new sign-in includes it."},{"problem":"A tool answers 404 for a file you know exists","cause":"Box answers 404 when an id is wrong and also when the signed-in user cannot see the item.","fix":"Check the id with box_search_content or box_find_by_path, and that the item is shared with the user who connected."},{"problem":"\"Box no longer accepts this connection's sign-in\"","cause":"A Box sign-in lapses after 60 days without use, and stops if access was removed in Box or the app's secret changed.","fix":"Reconnect Box in Awwtomation and sign in again."}]} />
+
+## Related links
+
+- [Box API documentation](https://developer.box.com/guides/authentication/oauth2/oauth2-setup)
+- [Box credentials screen](https://app.box.com/developers/console)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

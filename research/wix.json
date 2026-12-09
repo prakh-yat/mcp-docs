@@ -1,0 +1,246 @@
+{
+  "slug": "wix",
+  "credentialSummary": "Three values go into Awwtomation: the API key token shown once by the Wix API Keys Manager, the Account ID on that same page, and the Site ID taken from the site dashboard URL.",
+  "difficulty": "moderate",
+  "timeEstimate": "6 min",
+  "prerequisites": [
+    "Account owner or co-owner access, because no other role can create API keys",
+    "Access to the email address on the Wix account, since a 6-digit verification code is sent there before the key is issued",
+    "The account that owns the site, because site-level calls only work with a key generated from the site owner's own account"
+  ],
+  "console": {
+    "name": "Wix account",
+    "entryUrl": "https://manage.wix.com/account/api-keys",
+    "theme": "light",
+    "brand": "#116DFF",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme Supply",
+      "actions": ["Help", "Notifications"]
+    },
+    "nav": [
+      {"label": "Sites", "icon": "LayoutGrid"},
+      {"label": "Account Settings", "icon": "Settings", "section": "Account"},
+      {"label": "Roles & Permissions", "icon": "Users", "section": "Account"},
+      {"label": "Subscriptions", "icon": "Layers", "section": "Account"},
+      {"label": "Billing & Payments", "icon": "CreditCard", "section": "Account"},
+      {"label": "Domains", "icon": "Globe", "section": "Account"},
+      {"label": "Connected Apps", "icon": "Plug", "section": "Account"},
+      {"label": "Notifications", "icon": "Bell", "section": "Account"},
+      {"label": "Security", "icon": "Shield", "section": "Account"},
+      {"label": "API Keys", "icon": "Key", "section": "Account"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API Keys Manager",
+      "body": "Go to **manage.wix.com/account/api-keys**. You can also click your **avatar** at the top right, choose **Account Settings**, then **API Keys**.",
+      "url": "https://manage.wix.com/account/api-keys",
+      "screen": {
+        "url": "manage.wix.com/account/api-keys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Account Settings / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Keys that let external clients call Wix APIs for this account.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {"label": "Generate API Key", "primary": true, "mark": true}
+            ]
+          },
+          {
+            "kind": "table",
+            "head": ["Name", "Date created", "Site access", "Permissions", ""],
+            "rows": [
+              [
+                {"t": "Zapier automation", "sub": "Created by Dana R."},
+                "Jan 22, 2026",
+                {"pill": "All sites", "tone": "warn"},
+                "Show permissions",
+                "More Actions"
+              ],
+              [
+                {"t": "Storefront sync", "sub": "Created by Dana R."},
+                "Nov 8, 2025",
+                {"pill": "1 site", "tone": "success"},
+                "Show permissions",
+                "More Actions"
+              ]
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Account ID",
+            "rows": [
+              ["Account ID", "8f31a0c2-****-****-****-6b7d09e14c55"],
+              ["Account name", "Acme Supply"]
+            ]
+          },
+          {"kind": "note", "text": "Account ID sits on this same page. Copy ID is the button beside it."}
+        ]
+      }
+    },
+    {
+      "title": "Name the key, then set permissions and site access",
+      "body": "Click **Generate API Key** and enter a name under **Key details**. Tick only the permissions Awwtomation needs, such as **Wix Stores**, **Contacts** and **Wix Bookings**, choose **Specific sites** and add the site you are connecting, then click **Generate Key**.",
+      "url": null,
+      "screen": {
+        "url": "manage.wix.com/account/api-keys/new",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Account Settings / API Keys / Generate API Key",
+        "bodyTitle": "Generate API Key",
+        "bodySubtitle": "Give the key the narrowest set of sites and permissions its integration needs.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Key details",
+            "fields": [
+              {"label": "Name", "value": "Awwtomation", "placeholder": "Enter a name", "mono": false}
+            ],
+            "checks": [],
+            "buttons": []
+          },
+          {
+            "kind": "panel",
+            "title": "Permissions",
+            "fields": [],
+            "checks": [
+              {"label": "Read site list (basic)", "checked": true, "hint": "Always on and cannot be deselected"},
+              {"label": "Wix Stores, All permissions", "checked": true, "hint": "Products, inventory, orders"},
+              {"label": "Contacts, All permissions", "checked": true, "hint": "Contacts and site members"},
+              {"label": "Wix Bookings, All permissions", "checked": true, "hint": "Services, sessions, bookings"},
+              {"label": "Wix Events", "checked": false, "hint": "Events and ticketing"},
+              {"label": "Wix Blog", "checked": false, "hint": "Posts and categories"}
+            ],
+            "buttons": []
+          },
+          {
+            "kind": "panel",
+            "title": "Site access",
+            "fields": [],
+            "checks": [
+              {"label": "All sites", "checked": false, "hint": "The key can reach every site in the account"},
+              {"label": "Specific sites", "checked": true, "hint": "Acme Store"}
+            ],
+            "buttons": [
+              {"label": "Generate Key", "primary": true, "mark": true},
+              {"label": "Cancel", "primary": false}
+            ]
+          },
+          {"kind": "banner", "tone": "warn", "text": "Most Wix permissions grant read and write together."}
+        ]
+      }
+    },
+    {
+      "title": "Confirm with the emailed 6-digit code",
+      "body": "Click **Send Code**, then take the 6-digit code from the email on your Wix account. Type it into the **Verify your account** pop-up and click **Verify & Generate Key**.",
+      "url": null
+    },
+    {
+      "title": "Copy the token before you close the pop-up",
+      "body": "Click **Copy Token & Close** in the **You generated an API key** pop-up and store the token somewhere safe.",
+      "url": null,
+      "screen": {
+        "url": "manage.wix.com/account/api-keys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": null,
+        "bodyTitle": "You generated an API key",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "You generated an API key",
+            "fields": [
+              {"label": "API key token", "value": "IST.eyJra****************************Qn9w", "mono": true}
+            ],
+            "buttons": [
+              {"label": "Copy Token & Close", "primary": true, "mark": true}
+            ]
+          },
+          {"kind": "note", "text": "Wix shows the token once. If you lose it, use More Actions, Rotate to issue a replacement for the same key."}
+        ]
+      }
+    },
+    {
+      "title": "Collect the Account ID and the Site ID",
+      "body": "Back on the **API Keys** page, click **Copy ID** under **Account ID**. Then open the site's dashboard and copy the UUID that follows `/dashboard/` in the browser URL.",
+      "url": "https://manage.wix.com/account/api-keys",
+      "screen": {
+        "url": "manage.wix.com/dashboard/3c9d51ea-****-****-****-1f70b2ad88e0/home",
+        "sidebarActive": null,
+        "breadcrumb": "Sites / Acme Store",
+        "bodyTitle": "Acme Store dashboard",
+        "bodySubtitle": "The Site ID is the UUID in this page's address.",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "IDs Awwtomation needs",
+            "rows": [
+              ["Site ID", "3c9d51ea-****-****-****-1f70b2ad88e0"],
+              ["Account ID", "8f31a0c2-****-****-****-6b7d09e14c55"]
+            ]
+          },
+          {"kind": "note", "text": "Awwtomation also accepts the whole dashboard URL and extracts the Site ID from it."}
+        ]
+      }
+    },
+    {
+      "title": "Paste all three values into Awwtomation",
+      "body": "Open the Wix connector in Awwtomation, fill **API key**, **Account ID** and **Site ID**, then save.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {"scope": "Read site list (basic)", "why": "Always enabled. Lets the key resolve which sites it may act on."},
+    {"scope": "Wix Stores", "why": "Powers the product, inventory and order tools."},
+    {"scope": "Contacts", "why": "Reads and creates contacts and site members."},
+    {"scope": "Wix Bookings", "why": "Powers the services, sessions and booking tools."},
+    {"scope": "Wix Events", "why": "Only needed for the events and ticketing tools."},
+    {"scope": "Wix Blog", "why": "Only needed for the blog post and category tools."}
+  ],
+  "verify": "Awwtomation shows Wix as Connected and a read call such as listing products or contacts returns data for the site whose Site ID you pasted.",
+  "troubleshooting": [
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key lacks the permission for that API, targets a site it cannot reach, or was created by a co-owner rather than the site's own account.",
+      "fix": "In the API Keys Manager choose More Actions, Edit to add the permission and widen site access. Check who created the key under Settings, Roles & Permissions."
+    },
+    {
+      "problem": "403 on account-level calls only",
+      "cause": "The call carried wix-site-id where the endpoint requires wix-account-id.",
+      "fix": "Fill in the Account ID field as well as the Site ID. Wix requires one header or the other depending on the endpoint."
+    },
+    {
+      "problem": "You closed the pop-up without copying the token",
+      "cause": "Wix reveals the token exactly once.",
+      "fix": "Click More Actions next to the key and choose Rotate for a new token with the same permissions, or Duplicate for a new key with the same permissions."
+    },
+    {
+      "problem": "No verification code arrives",
+      "cause": "Wix could not deliver the 2-step verification message.",
+      "fix": "Check the address on the Wix account and the spam folder, then contact Wix Support if it still does not arrive."
+    },
+    {
+      "problem": "Calls hit the wrong site",
+      "cause": "A key scoped to Specific sites was given a Site ID outside that list.",
+      "fix": "Edit the key's site access in the API Keys Manager, or paste the Site ID of a site the key already covers."
+    },
+    {
+      "problem": "Generate API Key is not visible",
+      "cause": "You are signed in with a role other than owner or co-owner.",
+      "fix": "Sign in as the account owner, or ask an owner to generate the key and send you the token securely."
+    }
+  ],
+  "apiBaseUrl": "https://www.wixapis.com",
+  "rateLimits": null,
+  "sources": [
+    "https://dev.wix.com/docs/rest/articles/getting-started/api-keys",
+    "https://dev.wix.com/docs/api-reference/articles/authentication/api-keys/about-api-keys.md",
+    "https://dev.wix.com/docs/api-reference/articles/authentication/api-keys/generate-an-api-key.md",
+    "https://dev.wix.com/docs/api-reference/articles/authentication/api-keys/make-api-calls-with-an-api-key.md",
+    "https://support.wix.com/en/article/managing-your-wix-api-keys",
+    "https://support.wix.com/en/article/about-wix-api-keys"
+  ]
+}

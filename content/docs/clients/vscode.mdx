@@ -1,0 +1,124 @@
+---
+title: VS Code
+seoTitle: Connect VS Code to Awwtomation MCP
+description: Connect VS Code and GitHub Copilot to Awwtomation with the install link or Add Server. Paste the MCP URL, trust and start the server, then sign in with OAuth.
+---
+
+VS Code uses Awwtomation through GitHub Copilot as an HTTP MCP server. Install it with one link or add it from **Chat: Open Customizations**, start the server, and sign in through your browser. You need a current VS Code with GitHub Copilot set to the Copilot harness.
+
+<FactRow
+  items={[
+    { label: "Server ID", value: "awwtomation" },
+    { label: "URL", value: "https://app.awwtomation.com/mcp" },
+    { label: "Type", value: "HTTP (HTTP or Server-Sent Events)" },
+    { label: "Config file", value: "~/.copilot/mcp-config.json" }
+  ]}
+/>
+
+<Callout type="info">
+  On Copilot Business and Enterprise, an admin has to enable the **MCP servers in Copilot** policy before any MCP server, Awwtomation included, can run.
+</Callout>
+
+## Install Awwtomation from a link
+
+- [Install in VS Code](vscode:mcp/install?%7B%22name%22%3A%22awwtomation%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.awwtomation.com%2Fmcp%22%7D)
+- [Install in VS Code Insiders](vscode-insiders:mcp/install?%7B%22name%22%3A%22awwtomation%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.awwtomation.com%2Fmcp%22%7D)
+- [Open through vscode.dev](https://vscode.dev/redirect/mcp/install?name=awwtomation&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.awwtomation.com%2Fmcp%22%7D)
+
+Each link opens VS Code on Awwtomation's server page. Review it and press **Install**. The first time the server starts, a browser window opens so you can sign in.
+
+## Connect VS Code to Awwtomation by hand
+
+<Steps>
+<Step>
+
+### Add the server
+
+<Tabs items={["From the editor", "In the config file"]}>
+<Tab value="From the editor">
+
+With the Copilot harness selected in chat, run **Chat: Open Customizations** from the Command Palette and select **MCP Servers**. Then:
+
+1. Select **Add Server** (+) in the User group.
+2. Choose **HTTP (HTTP or Server-Sent Events)**.
+3. Paste `https://app.awwtomation.com/mcp`.
+4. Enter `awwtomation` as the server ID.
+5. Select **Global → Copilot Global**.
+
+</Tab>
+<Tab value="In the config file">
+
+Add the entry to `~/.copilot/mcp-config.json`:
+
+```json
+{
+  "mcpServers": {
+    "awwtomation": {
+      "type": "http",
+      "url": "https://app.awwtomation.com/mcp",
+      "tools": [
+        "*"
+      ]
+    }
+  }
+}
+```
+
+</Tab>
+</Tabs>
+
+</Step>
+<Step>
+
+### Trust and start the server
+
+VS Code may ask whether you trust the server the first time it starts. Review it and confirm. If it does not start on its own, open **MCP Servers** in **Chat: Open Customizations**, open Awwtomation's **...** menu, and choose **Start Server**.
+
+</Step>
+<Step>
+
+### Approve the connectors
+
+A browser window opens on Awwtomation the first time the server starts. If none appears, choose **Authenticate** from Awwtomation's **...** menu. Sign in, tick the connections Copilot may reach, and press **Authorize**.
+
+</Step>
+<Step>
+
+### Confirm the tools loaded
+
+Ask Copilot to use Awwtomation to `list_connections`. Expand the tool call in the conversation and check that it ran Awwtomation's `list_connections`. A reply with no tool call does not prove the connection works.
+
+</Step>
+</Steps>
+
+## Troubleshooting
+
+<Troubleshooting
+  items={[
+    {
+      problem: "VS Code says MCP servers are disabled",
+      cause: "On Copilot Business and Enterprise, MCP servers stay off until an admin enables the MCP servers in Copilot policy.",
+      fix: "Ask your Copilot admin to enable that policy."
+    },
+    {
+      problem: "Awwtomation is added but never starts",
+      cause: "The server waits for you to start it, or to sign in.",
+      fix: "Open MCP Servers in Chat: Open Customizations (or run MCP: List Servers), open Awwtomation's ... menu and choose Start Server. If it offers Authenticate, choose that."
+    },
+    {
+      problem: "Copilot answers without calling Awwtomation",
+      cause: "The model can reply from its own knowledge without using a tool.",
+      fix: "Ask it explicitly to use Awwtomation, then expand the tool call to confirm list_connections ran."
+    },
+    {
+      problem: "Write tools are missing",
+      cause: "Your access to that connection is read only.",
+      fix: "An Owner or Admin can switch on Allow write actions on the connection's Configure page and set your access to Read and write."
+    }
+  ]}
+/>
+
+## Related
+
+- [Grok Build (formerly Cursor)](/docs/clients/cursor/) and [Cline](/docs/clients/cline/) also run inside an editor.
+- [VS Code MCP server documentation](https://code.visualstudio.com/docs/agent-customization/mcp-servers)

@@ -1,0 +1,101 @@
+---
+title: "Freshsales"
+description: "Connect Freshsales to manage contacts, sales accounts, deals, products, tasks, appointments, and sales activities. MCP setup guide for Claude and ChatGPT."
+slug: "freshsales"
+authKind: "credentials"
+category: "CRM & Sales"
+providerDocsUrl: "https://developers.freshworks.com/crm/api/"
+tagline: "Connect Freshsales to manage contacts, sales accounts, deals, products, tasks, appointments, and sales activities."
+---
+You end up pasting your Freshsales bundle alias and the API key from the API Settings tab of Profile Settings. Awwtomation sends it as an Authorization: Token token=\<key> header.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://YOUR-BUNDLE.myfreshworks.com/crm/sales/api"},{"label":"Rate limits","value":"1,000 API requests per hour per account. Going over returns HTTP 429 Too many requests."}]} />
+
+## What you need
+
+- A Freshsales or Freshworks CRM account on any plan
+- A user login that can see the records you want the AI to reach, because the key inherits that user's permissions and territory scope
+- Know whether your account sits on the newer myfreshworks.com host or the legacy freshsales.io host
+
+## Get your Freshsales credentials
+
+<Steps>
+
+<Step>
+
+### Open Profile Settings
+
+Sign in to Freshsales, click your **profile picture** in the top-right corner, and select **Profile Settings**.
+
+Open `https://YOUR-BUNDLE.myfreshworks.com/crm/sales/personal-settings` (replace YOUR-BUNDLE with your Freshsales bundle).
+
+<StepScreen console={{"name":"Freshsales","theme":"light","brand":"#2C5CC5","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Contacts","icon":"Users"},{"label":"Accounts","icon":"Building2"},{"label":"Deals","icon":"CircleDollarSign","badge":"8"},{"label":"Conversations","icon":"MessagesSquare"},{"label":"Activities","icon":"Calendar"},{"label":"Sales Sequences","icon":"Send"},{"label":"Reports","icon":"ChartBar"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Sales","actions":["Add","Help","Notifications","Admin Settings"]}}} screen={{"url":"acme.myfreshworks.com/crm/sales/contacts","sidebarActive":"Contacts","breadcrumb":null,"bodyTitle":"Contacts","bodySubtitle":"All contacts in your territory.","tabs":{"items":["All Contacts","My Contacts","Recently Modified"],"active":"All Contacts"},"elements":[{"kind":"modal","title":"Dana Okafor","fields":[],"buttons":[{"label":"Profile Settings","primary":true,"mark":true},{"label":"Switch Product","primary":false},{"label":"Logout","primary":false}]},{"kind":"note","text":"This is the personal menu, not the Admin Settings gear."}]}} />
+
+</Step>
+
+<Step>
+
+### Open the API Settings tab
+
+In Profile Settings click the **API Settings** tab. The key sits in **Your API key**, with **Bundle alias** printed directly below it.
+
+Open `https://YOUR-BUNDLE.myfreshworks.com/crm/sales/personal-settings/api-settings` (replace YOUR-BUNDLE with your Freshsales bundle).
+
+<StepScreen console={{"name":"Freshsales","theme":"light","brand":"#2C5CC5","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Contacts","icon":"Users"},{"label":"Accounts","icon":"Building2"},{"label":"Deals","icon":"CircleDollarSign","badge":"8"},{"label":"Conversations","icon":"MessagesSquare"},{"label":"Activities","icon":"Calendar"},{"label":"Sales Sequences","icon":"Send"},{"label":"Reports","icon":"ChartBar"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Sales","actions":["Add","Help","Notifications","Admin Settings"]}}} screen={{"url":"acme.myfreshworks.com/crm/sales/personal-settings/api-settings","sidebarActive":"Contacts","breadcrumb":"Profile Settings / API Settings","bodyTitle":"API Settings","bodySubtitle":"Credentials for calling the Freshsales REST API as this user.","tabs":{"items":["Personal Settings","Email Settings","Calendar Settings","API Settings"],"active":"API Settings"},"elements":[{"kind":"banner","tone":"info","text":"This key carries your own record permissions and territory scope."},{"kind":"kv","title":"Your API key","rows":[["Your API key","sfg9****t7t8"],["Bundle alias","acme.myfreshworks.com"]]},{"kind":"toolbar","buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Reset API key","primary":false}]},{"kind":"note","text":"Both values Awwtomation needs are on this one tab."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the bundle alias into the domain field
+
+Paste **Bundle alias** into Awwtomation's **Freshsales domain** field. Newer accounts read `acme.myfreshworks.com` and legacy accounts read `acme.freshsales.io`.
+
+</Step>
+
+<Step>
+
+### Paste the API key and connect
+
+Copy the value from **Your API key** into Awwtomation's **API key** field and click **Connect**.
+
+<StepScreen console={{"name":"Freshsales","theme":"light","brand":"#2C5CC5","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Contacts","icon":"Users"},{"label":"Accounts","icon":"Building2"},{"label":"Deals","icon":"CircleDollarSign","badge":"8"},{"label":"Conversations","icon":"MessagesSquare"},{"label":"Activities","icon":"Calendar"},{"label":"Sales Sequences","icon":"Send"},{"label":"Reports","icon":"ChartBar"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Sales","actions":["Add","Help","Notifications","Admin Settings"]}}} screen={{"url":"acme.myfreshworks.com/crm/sales/personal-settings/api-settings","sidebarActive":"Contacts","breadcrumb":"Profile Settings / API Settings","bodyTitle":"API Settings","tabs":{"items":["Personal Settings","Email Settings","Calendar Settings","API Settings"],"active":"API Settings"},"elements":[{"kind":"modal","title":"API key copied","fields":[{"label":"Your API key","value":"sfg9****t7t8","mono":true}],"buttons":[{"label":"Done","primary":true,"mark":true}]},{"kind":"note","text":"Resetting the key here immediately breaks any app using the old one."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Freshsales to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Freshsales** to open **Connect Freshsales**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="freshsales" />
+
+**Check and connect.** As you paste, the form checks the credential with Freshsales and shows the account it reached, and whether the key can make changes or is read-only. **Connect Freshsales** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Freshsales while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Freshsales connection as Connected against your bundle alias, and asking it to list recent contacts or open deals returns real records from your CRM.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Authentication Failure","cause":"The key was pasted with the `Token token=` prefix included, or it belongs to a different Freshworks bundle than the domain entered.","fix":"Paste only the raw key value from the API Settings tab, and confirm the domain matches the bundle alias printed under it."},{"problem":"404 on every endpoint","cause":"The domain field points at the wrong host, for example freshsales.io for an account that lives on myfreshworks.com.","fix":"Copy the bundle alias exactly as Freshsales prints it on the API Settings tab and reconnect."},{"problem":"403 Access Denied on some records","cause":"The key inherits the permissions and territory scope of the user who owns it.","fix":"Generate the key from a user with wider record access, or broaden that user's role in Admin Settings."},{"problem":"429 Too many requests","cause":"The account exceeded 1,000 API requests in the rolling hour.","fix":"Wait for the hour to reset and batch requests instead of looping record by record."}]} />
+
+## Related links
+
+- [Freshsales API documentation](https://developers.freshworks.com/crm/api/)
+- Freshsales credentials screen: `https://YOUR-BUNDLE.myfreshworks.com/crm/sales/personal-settings/api-settings` (replace YOUR-BUNDLE with your Freshsales bundle)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

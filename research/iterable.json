@@ -1,0 +1,258 @@
+{
+  "slug": "iterable",
+  "credentialSummary": "You paste one Iterable API key, made in your project under Integrations, API Keys. It works for that one project, and Awwtomation finds out whether the project is in the US or the EU for you. Keys do not expire.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "An Iterable account with the project you want to connect",
+    "To be an org admin, or a member with the Manage Integrations permission on that project. Others can't see the API Keys page.",
+    "A few features need your Iterable customer success manager to turn them on first: the single-user subscription endpoints, double opt-in, SMS phone verification and opt-in message types. Everything else works straight away."
+  ],
+  "console": {
+    "name": "Iterable",
+    "entryUrl": "https://app.iterable.com/settings/apiKeys",
+    "theme": "light",
+    "brand": "#005A72",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Production",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Campaigns",
+        "icon": "Send",
+        "section": "Messaging"
+      },
+      {
+        "label": "Journeys",
+        "icon": "Workflow",
+        "section": "Messaging"
+      },
+      {
+        "label": "Templates",
+        "icon": "FileText",
+        "section": "Content"
+      },
+      {
+        "label": "Lists",
+        "icon": "Users",
+        "section": "Audience"
+      },
+      {
+        "label": "API Keys",
+        "icon": "Key",
+        "section": "Integrations"
+      },
+      {
+        "label": "System Webhooks",
+        "icon": "Webhook",
+        "section": "Integrations"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open API Keys in your project",
+      "body": "Sign in at `app.iterable.com` (`app.eu.iterable.com` for an EU account) and pick the project you want to connect. Open **Integrations**, then **API Keys**. The page lists the project's keys without showing them in full, so an old key can't be copied from here.",
+      "url": "https://app.iterable.com/settings/apiKeys",
+      "screen": {
+        "url": "app.iterable.com/settings/apiKeys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Integrations / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Keys belong to this project only.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "New API Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Type"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Website tracking",
+                  "sub": "Used by the storefront"
+                },
+                "JavaScript"
+              ],
+              [
+                {
+                  "t": "Data warehouse sync",
+                  "sub": "Used by the nightly job"
+                },
+                "Server-side"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a Server-side key",
+      "body": "Click **New API Key**. In the **Create API Key** window, name it something you will recognise, like `Awwtomation`, and select the **Server-side** type, then click **Create**. Server-side reaches everything: users, events, catalogs, exports and sending. Choose **Read-only** instead if you only want reports on campaigns, templates, lists and journeys; Iterable does not let that type see user profiles or events. JavaScript, Mobile and Web keys won't work here.",
+      "url": "https://app.iterable.com/settings/apiKeys",
+      "screen": {
+        "url": "app.iterable.com/settings/apiKeys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Integrations / API Keys",
+        "bodyTitle": "API Keys",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create API Key",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": "Key name",
+                "mono": false
+              },
+              {
+                "label": "Type",
+                "value": "Server-side",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key",
+      "body": "The **Copy Your New API Key** window shows the key once. Copy it now: after you close the window, Iterable can't show it again, and you would need to make a new one.",
+      "url": "https://app.iterable.com/settings/apiKeys",
+      "screen": {
+        "url": "app.iterable.com/settings/apiKeys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Integrations / API Keys",
+        "bodyTitle": "API Keys",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Copy Your New API Key",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "9f3c************************a41e",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Done",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Iterable shows this key only once."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "Paste it into **Iterable API key**. Awwtomation tries the key in Iterable's US and EU data centers and remembers where it works. Under **More options**, you can add a **Project name**, which is how the connection is labelled: Iterable's API doesn't share project names.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Server-side key",
+      "why": "Reaches all 148 endpoints Awwtomation covers: users, events, lists, campaigns, journeys, templates, catalogs, experiments, messages, subscriptions, exports and GDPR requests."
+    },
+    {
+      "scope": "Read-only key",
+      "why": "Iterable limits it to 30 endpoints: campaigns, templates, lists and their sizes, journeys, experiments, channels, message types, snippets, metadata and user field names. It can't read user profiles, events, catalogs or exports. Awwtomation says so when you connect."
+    },
+    {
+      "scope": "JavaScript, Mobile and Web keys",
+      "why": "Meant for code running in apps and sites, so they can't run this connector. Awwtomation refuses them and tells you which type you pasted."
+    }
+  ],
+  "verify": "Awwtomation shows Iterable as Verified, labelled with your project name or Iterable project, and US or EU. Ask for a list of your Iterable lists: iterable_list_lists answers with their ids and names.",
+  "troubleshooting": [
+    {
+      "problem": "\"Iterable didn't recognise this key in its US or EU data center\"",
+      "cause": "The key was copied incompletely or has been deleted.",
+      "fix": "Iterable can't show a key twice, so create a new Server-side key under Integrations, API Keys and paste that."
+    },
+    {
+      "problem": "\"That is a JavaScript key\" (or Mobile, or Web)",
+      "cause": "Client-side keys only work inside apps and sites.",
+      "fix": "Create a new key and select the Server-side type."
+    },
+    {
+      "problem": "\"Iterable knows this key but refused it\"",
+      "cause": "The key was disabled in Iterable.",
+      "fix": "Check it under Integrations, API Keys, or create a new Server-side key."
+    },
+    {
+      "problem": "A tool answers that a Read-only key can't use this endpoint",
+      "cause": "Iterable limits Read-only keys to reports and setup data. User profiles and events are not included.",
+      "fix": "Create a Server-side key and connect again with it."
+    },
+    {
+      "problem": "A tool answers 429, or says the rate limit was reached",
+      "cause": "Each Iterable endpoint has its own limit. Lists of users and exports are the tightest, at 4 or 5 calls a minute per project, and your other integrations share them.",
+      "fix": "Wait as long as the answer says, then try again. For large data, start an export job."
+    },
+    {
+      "problem": "A profile or event update seems to be missing",
+      "cause": "Iterable processes updates in the background: it asks for about 60 seconds between changes to one user, and about five minutes after adding a new field.",
+      "fix": "Wait, read it again, and space out changes to the same user."
+    },
+    {
+      "problem": "A field you wrote isn't on the profile",
+      "cause": "The project is set to drop unknown fields. The answer lists them under filteredOutFields.",
+      "fix": "Add the field to the project's data schema in Iterable, or send createNewFields as true if your project allows it."
+    }
+  ],
+  "apiBaseUrl": "https://api.iterable.com (US) or https://api.eu.iterable.com (EU)",
+  "rateLimits": "Set per endpoint and applied per project, per API key or per organization: for example 500 requests a second for user updates, 10 a minute for campaign metrics, 5 a minute for list users, and 4 a minute for direct exports. Over the limit, Iterable answers HTTP 429 with the seconds until a retry can work.",
+  "sources": [
+    "https://support.iterable.com/hc/articles/360043464871",
+    "https://support.iterable.com/hc/articles/41044692130196",
+    "https://support.iterable.com/hc/articles/204780579",
+    "https://support.iterable.com/hc/articles/39629320560148",
+    "https://api.iterable.com/api/docs"
+  ]
+}

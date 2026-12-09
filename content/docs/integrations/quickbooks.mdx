@@ -1,0 +1,132 @@
+---
+title: "QuickBooks"
+description: "Connect QuickBooks to manage customers, vendors, invoices, bills, payments, the chart of accounts, and reports. MCP setup guide for Claude and ChatGPT."
+slug: "quickbooks"
+authKind: "oauth"
+category: "Finance & Billing"
+providerDocsUrl: "https://developer.intuit.com/app/developer/qbo/docs/get-started"
+tagline: "Connect QuickBooks to manage customers, vendors, invoices, bills, payments, the chart of accounts, and reports."
+---
+You paste your Intuit app's OAuth 2.0 Client ID and Client Secret into Awwtomation, plus the word "sandbox" in Environment if you are connecting an Intuit sandbox company instead of a live one.
+
+<FactRow items={[{"label":"Setup time","value":"15 min for sandbox. Production keys wait on Intuit's app assessment review."},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://quickbooks.api.intuit.com/v3/company/{realmId} (sandbox: https://sandbox-quickbooks.api.intuit.com/v3/company/{realmId})"},{"label":"Rate limits","value":"500 requests per minute per company (realmId) with at most 10 concurrent requests. The batch endpoint is throttled separately and more tightly. Over the limit returns 429 with a Retry-After header."}]} />
+
+## What you need
+
+- Free Intuit Developer account at developer.intuit.com
+- A QuickBooks Online company you administer. A free sandbox company is created for your developer account automatically.
+- For live company data you must submit Intuit's app assessment questionnaire and wait for review before production keys unlock
+- Sandbox keys work immediately and only against Intuit sandbox companies
+
+## Get your QuickBooks credentials
+
+<Steps>
+
+<Step>
+
+### Create an app in the Intuit Developer portal
+
+Sign in at **developer.intuit.com** and open **My Hub**, then **Workspaces**. Click **Create an app**, choose **QuickBooks Online and Payments**, name it, and tick the **com.intuit.quickbooks.accounting** scope.
+
+[Go to this page in QuickBooks](https://developer.intuit.com/app/developer/dashboard)
+
+<StepScreen console={{"name":"Intuit Developer","theme":"light","brand":"#2CA01C","sidebarDark":false,"nav":[{"label":"My Hub","icon":"Home"},{"label":"Workspaces","icon":"Boxes"},{"label":"Dashboard","icon":"LayoutDashboard","section":"Acme Books Sync"},{"label":"Keys & credentials","icon":"Key","section":"Acme Books Sync"},{"label":"Settings","icon":"Settings","section":"Acme Books Sync"},{"label":"Webhooks","icon":"Webhook","section":"Acme Books Sync"},{"label":"Support","icon":"LifeBuoy"}],"topbar":{"search":true,"searchPlaceholder":"Search developer docs","account":"Acme Ops","actions":["Docs","Help","Notifications"]}}} screen={{"url":"developer.intuit.com/app/developer/dashboard","sidebarActive":"Workspaces","breadcrumb":"My Hub / Workspaces","bodyTitle":"Workspaces","bodySubtitle":"Apps and sandboxes owned by your developer account.","elements":[{"kind":"banner","tone":"info","text":"A sandbox QuickBooks company has been created for this account."},{"kind":"toolbar","buttons":[{"label":"Create an app","primary":true,"mark":true},{"label":"Open Workspace","primary":false}]},{"kind":"table","head":["App name","Platform","Status","Created"],"rows":[[{"t":"Acme Books Sync","sub":"QuickBooks Online and Payments"},"Accounting",{"pill":"Development","tone":"warn"},"Mar 4, 2026"]]},{"kind":"note","text":"com.intuit.quickbooks.accounting is the only scope Awwtomation needs."}]}} />
+
+</Step>
+
+<Step>
+
+### Add Awwtomation's callback URL as a Redirect URI
+
+Open the app and click **Settings** in the left menu, then open the **Redirect URIs** tab with **Development** selected. Click **Add URI**, paste the callback URL Awwtomation shows on the connect form, and click **Save**.
+
+[Go to this page in QuickBooks](https://developer.intuit.com/app/developer/dashboard)
+
+<StepScreen console={{"name":"Intuit Developer","theme":"light","brand":"#2CA01C","sidebarDark":false,"nav":[{"label":"My Hub","icon":"Home"},{"label":"Workspaces","icon":"Boxes"},{"label":"Dashboard","icon":"LayoutDashboard","section":"Acme Books Sync"},{"label":"Keys & credentials","icon":"Key","section":"Acme Books Sync"},{"label":"Settings","icon":"Settings","section":"Acme Books Sync"},{"label":"Webhooks","icon":"Webhook","section":"Acme Books Sync"},{"label":"Support","icon":"LifeBuoy"}],"topbar":{"search":true,"searchPlaceholder":"Search developer docs","account":"Acme Ops","actions":["Docs","Help","Notifications"]}}} screen={{"url":"developer.intuit.com/app/developer/settings","sidebarActive":"Settings","breadcrumb":"Workspaces / Acme Books Sync / Settings","bodyTitle":"Settings","bodySubtitle":"Redirect URIs and app details for this app.","tabs":{"items":["Development","Production"],"active":"Development"},"elements":[{"kind":"panel","title":"Redirect URIs","fields":[{"label":"URI","value":"https://app.awwtomation.com/api/providers/quickbooks/callback","mono":true}],"checks":[],"buttons":[{"label":"Add URI","primary":false},{"label":"Save","primary":true,"mark":true}]},{"kind":"note","text":"Development and Production keep separate redirect URI lists."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the development Client ID and Client Secret
+
+Click **Keys & credentials** in the left menu with **Development** selected, toggle **Show credentials**, and copy **Client ID** and **Client Secret**. Type `sandbox` in Awwtomation's **Environment** field when you use these keys.
+
+[Go to this page in QuickBooks](https://developer.intuit.com/app/developer/dashboard)
+
+<StepScreen console={{"name":"Intuit Developer","theme":"light","brand":"#2CA01C","sidebarDark":false,"nav":[{"label":"My Hub","icon":"Home"},{"label":"Workspaces","icon":"Boxes"},{"label":"Dashboard","icon":"LayoutDashboard","section":"Acme Books Sync"},{"label":"Keys & credentials","icon":"Key","section":"Acme Books Sync"},{"label":"Settings","icon":"Settings","section":"Acme Books Sync"},{"label":"Webhooks","icon":"Webhook","section":"Acme Books Sync"},{"label":"Support","icon":"LifeBuoy"}],"topbar":{"search":true,"searchPlaceholder":"Search developer docs","account":"Acme Ops","actions":["Docs","Help","Notifications"]}}} screen={{"url":"developer.intuit.com/app/developer/keys","sidebarActive":"Keys & credentials","breadcrumb":"Workspaces / Acme Books Sync / Keys & credentials","bodyTitle":"Keys & credentials","bodySubtitle":"OAuth 2.0 keys for this app.","tabs":{"items":["Development","Production"],"active":"Development"},"elements":[{"kind":"banner","tone":"warn","text":"Development keys work only against sandbox companies."},{"kind":"kv","title":"Keys","rows":[["Client ID","ABxYd****Kq7L"],["Client Secret","9fT2****c40e"],["Environment","Sandbox"]]},{"kind":"toolbar","buttons":[{"label":"Show credentials","primary":true,"mark":true},{"label":"Reset secret","primary":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Unlock production keys
+
+Switch to the **Production** tab and complete **App details**, covering host domain, launch URL and disconnect URL. Click **Start Questionnaire**, answer every section, submit it, and wait for Intuit's review.
+
+[Go to this page in QuickBooks](https://developer.intuit.com/app/developer/dashboard)
+
+<StepScreen console={{"name":"Intuit Developer","theme":"light","brand":"#2CA01C","sidebarDark":false,"nav":[{"label":"My Hub","icon":"Home"},{"label":"Workspaces","icon":"Boxes"},{"label":"Dashboard","icon":"LayoutDashboard","section":"Acme Books Sync"},{"label":"Keys & credentials","icon":"Key","section":"Acme Books Sync"},{"label":"Settings","icon":"Settings","section":"Acme Books Sync"},{"label":"Webhooks","icon":"Webhook","section":"Acme Books Sync"},{"label":"Support","icon":"LifeBuoy"}],"topbar":{"search":true,"searchPlaceholder":"Search developer docs","account":"Acme Ops","actions":["Docs","Help","Notifications"]}}} screen={{"url":"developer.intuit.com/app/developer/keys","sidebarActive":"Keys & credentials","breadcrumb":"Workspaces / Acme Books Sync / Keys & credentials","bodyTitle":"Keys & credentials","bodySubtitle":"Finish these before production keys are issued.","tabs":{"items":["Development","Production"],"active":"Production"},"elements":[{"kind":"banner","tone":"danger","text":"Production keys are locked until the app assessment is approved."},{"kind":"panel","title":"Complete these to unlock production keys","fields":[],"checks":[{"label":"App details: host domain, launch URL, disconnect URL","checked":true,"hint":"Done"},{"label":"App assessment questionnaire","checked":false,"hint":"Not submitted"}],"buttons":[{"label":"Start Questionnaire","primary":true,"mark":true}]},{"kind":"table","head":["Section","Status"],"rows":[["General Questions",{"pill":"Complete","tone":"success"}],["App Information",{"pill":"Complete","tone":"success"}],["Authorization & Authentication",{"pill":"In progress","tone":"warn"}],["API Usage",{"pill":"Not started","tone":"neutral"}],["Accounting API",{"pill":"Not started","tone":"neutral"}],["Error Handling",{"pill":"Not started","tone":"neutral"}],["Security",{"pill":"Not started","tone":"neutral"}]]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the production keys once approved
+
+After approval, copy **Client ID** and **Client Secret** from the **Production** tab on **Keys & credentials**. Open **Settings**, then **Redirect URIs**, switch to **Production**, add the same Awwtomation callback URL and click **Save**.
+
+</Step>
+
+<Step>
+
+### Paste into Awwtomation and pick the company
+
+Enter the Client ID and Client Secret, leave **Environment** blank for a live company, and click connect. Sign in on Intuit's page and choose the QuickBooks company to authorize.
+
+</Step>
+
+</Steps>
+
+## Add QuickBooks to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **QuickBooks** to open **Connect QuickBooks**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="quickbooks" />
+
+<CallbackUrl slug="quickbooks" />
+
+**Connect.** Click **Authorize with QuickBooks**, sign in to QuickBooks and approve the request. QuickBooks signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in QuickBooks while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+QuickBooks shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="quickbooks" notes={[{"scope":"com.intuit.quickbooks.accounting","why":"The only scope Awwtomation needs. It covers customers, vendors, invoices, bills, payments, the chart of accounts and reports."}]} />
+
+## Check the connection
+
+Awwtomation shows the QuickBooks connection as Connected with the company name Intuit returned. A company-info or chart-of-accounts call returns your real accounts.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"invalid_redirect_uri on the Intuit consent screen","cause":"The callback URL is missing from this environment's Redirect URIs, or differs by a character such as a trailing slash or http instead of https.","fix":"Paste Awwtomation's callback URL into the Redirect URIs tab on the app's Settings page under the matching Development or Production tab, then Save."},{"problem":"401 Unauthorized on every API call","cause":"Development keys used against a live company, or production keys against a sandbox company.","fix":"Match the keys to the Environment field. Leave it blank for production, type sandbox for development keys."},{"problem":"Production keys are greyed out","cause":"The app assessment questionnaire has not been submitted or approved.","fix":"Complete App details and submit the questionnaire under the Production tab, then wait for Intuit's review."},{"problem":"429 Too Many Requests","cause":"Over 500 calls in a minute for that company, or more than 10 concurrent calls.","fix":"Back off and honour the Retry-After header. The batch endpoint carries its own lower limit, so spread batch calls out too."}]} />
+
+## Related links
+
+- [QuickBooks API documentation](https://developer.intuit.com/app/developer/qbo/docs/get-started)
+- [QuickBooks credentials screen](https://developer.intuit.com/app/developer/dashboard)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

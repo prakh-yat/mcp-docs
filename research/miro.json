@@ -1,0 +1,373 @@
+{
+  "slug": "miro",
+  "credentialSummary": "You end up pasting the Client ID and Client secret of a Miro app you create in your own Developer team.",
+  "difficulty": "moderate",
+  "timeEstimate": "6 min",
+  "prerequisites": [
+    "A Miro account. The Free plan is enough to create an app.",
+    "A Developer team. Miro creates one at no cost the first time you build an app.",
+    "An Enterprise plan if you need the organizations:read and organizations:teams:read scopes",
+    "Awwtomation's callback URL copied, ready to paste as the app's redirect URI"
+  ],
+  "console": {
+    "name": "Miro",
+    "entryUrl": "https://miro.com/app/settings/user-profile/apps",
+    "theme": "light",
+    "brand": "#4262FF",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search boards and apps",
+      "account": "Acme Dev team",
+      "actions": [
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Profile",
+        "icon": "User",
+        "section": "Settings"
+      },
+      {
+        "label": "Notifications",
+        "icon": "Bell",
+        "section": "Settings"
+      },
+      {
+        "label": "Your apps",
+        "icon": "Puzzle",
+        "section": "Settings",
+        "badge": "2"
+      },
+      {
+        "label": "Beta features",
+        "icon": "Zap",
+        "section": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Your apps",
+      "body": "Click your avatar in the top right, choose **Settings**, then open the **Your apps** tab. Click **+ Create new app**.",
+      "url": "https://miro.com/app/settings/user-profile/apps"
+    },
+    {
+      "title": "Name the app and enable expiring tokens",
+      "body": "In the **Create new app** modal, type `Awwtomation` in **App name** and tick **Expire user authorization token**. Click **Create app**.",
+      "url": null,
+      "screen": {
+        "url": "miro.com/app/settings/user-profile/apps",
+        "sidebarActive": "Your apps",
+        "breadcrumb": "Settings / Your apps",
+        "bodyTitle": "Your apps",
+        "bodySubtitle": "Apps you have built, grouped by Developer team.",
+        "tabs": {
+          "items": [
+            "Your apps",
+            "Installed apps"
+          ],
+          "active": "Your apps"
+        },
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "+ Create new app",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Expire user authorization token cannot be changed after the app is created."
+          },
+          {
+            "kind": "modal",
+            "title": "Create new app",
+            "fields": [
+              {
+                "label": "App name",
+                "value": "Awwtomation",
+                "placeholder": "My integration",
+                "mono": false
+              },
+              {
+                "label": "Developer team",
+                "value": "Acme Dev team",
+                "mono": false
+              }
+            ],
+            "checks": [
+              {
+                "label": "Expire user authorization token",
+                "checked": true,
+                "hint": "Access token expires in 1 hour, refresh token in 60 days."
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false
+              },
+              {
+                "label": "Create app",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Add the redirect URI",
+      "body": "On the app settings page, scroll to **Redirect URI for OAuth2.0**, paste Awwtomation's callback URL and click **Add**. The URI must match what Awwtomation sends, character for character.",
+      "url": null,
+      "screen": {
+        "url": "miro.com/app/settings/user-profile/apps/3458764591****2077",
+        "sidebarActive": "Your apps",
+        "breadcrumb": "Settings / Your apps / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Acme Dev team",
+        "tabs": {
+          "items": [
+            "App settings",
+            "App manifest",
+            "Analytics"
+          ],
+          "active": "App settings"
+        },
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Redirect URI for OAuth2.0",
+            "fields": [
+              {
+                "label": "Redirect URI",
+                "value": "https://app.awwtomation.com/api/providers/miro/callback",
+                "placeholder": "https://",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Add",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Redirect URI",
+              "Options"
+            ],
+            "rows": [
+              [
+                "https://app.awwtomation.com/api/providers/miro/callback",
+                {
+                  "pill": "Default",
+                  "tone": "neutral"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Tick the permission scopes",
+      "body": "Scroll to **Permissions** and tick `boards:read`, `boards:write`, `identity:read` and `team:read`. Leave the `organizations:*` boxes clear unless your account is on Enterprise.",
+      "url": null,
+      "screen": {
+        "url": "miro.com/app/settings/user-profile/apps/3458764591****2077",
+        "sidebarActive": "Your apps",
+        "breadcrumb": "Settings / Your apps / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "tabs": {
+          "items": [
+            "App settings",
+            "App manifest",
+            "Analytics"
+          ],
+          "active": "App settings"
+        },
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Permissions",
+            "checks": [
+              {
+                "label": "boards:read",
+                "checked": true,
+                "hint": "Retrieve boards, board members and items."
+              },
+              {
+                "label": "boards:write",
+                "checked": true,
+                "hint": "Create, update or delete boards and items."
+              },
+              {
+                "label": "identity:read",
+                "checked": true,
+                "hint": "Read the current user's profile, including email."
+              },
+              {
+                "label": "team:read",
+                "checked": true,
+                "hint": "Read current team information."
+              },
+              {
+                "label": "team:write",
+                "checked": false,
+                "hint": "Update team settings and invitations."
+              },
+              {
+                "label": "organizations:read",
+                "checked": false,
+                "hint": "Enterprise plans only."
+              },
+              {
+                "label": "organizations:teams:read",
+                "checked": false,
+                "hint": "Enterprise plans only."
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Install app and get OAuth token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Users see this scope list on the consent screen when they connect."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and Client secret",
+      "body": "Open **App Credentials** on the same page and copy **Client ID** and **Client secret** into the matching Awwtomation fields. Save, then run the connect flow.",
+      "url": "https://miro.com/app/settings/user-profile/apps",
+      "screen": {
+        "url": "miro.com/app/settings/user-profile/apps/3458764591****2077",
+        "sidebarActive": "Your apps",
+        "breadcrumb": "Settings / Your apps / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "tabs": {
+          "items": [
+            "App settings",
+            "App manifest",
+            "Analytics"
+          ],
+          "active": "App settings"
+        },
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "App Credentials",
+            "rows": [
+              [
+                "Client ID",
+                "3458764591****2077"
+              ],
+              [
+                "Client secret",
+                "kQ8xN2****d51f"
+              ],
+              [
+                "App ID",
+                "3074457360****8815"
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Both values stay readable on this page, so you can come back for them."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "boards:read",
+      "why": "Retrieve information about boards, board members and items. Every read tool depends on it."
+    },
+    {
+      "scope": "boards:write",
+      "why": "Create, update or delete boards, members and items: sticky notes, shapes, text, cards, frames and connectors."
+    },
+    {
+      "scope": "identity:read",
+      "why": "Reads the connected user's profile, including email, so Awwtomation can show whose account is attached."
+    },
+    {
+      "scope": "team:read",
+      "why": "Reads current team information, needed to list the teams a board can belong to."
+    },
+    {
+      "scope": "organizations:read",
+      "why": "Organisation name, plan, licences, settings and members. Enterprise plans only, so leave it off otherwise or authorisation fails."
+    }
+  ],
+  "verify": "After the OAuth redirect completes, Awwtomation shows the Miro connector as Connected with your Miro name attached, and asking it to list boards returns the boards in your team.",
+  "troubleshooting": [
+    {
+      "problem": "redirect_uri_mismatch during the connect flow",
+      "cause": "The redirect URI on the Miro app does not exactly match the callback URL Awwtomation sends.",
+      "fix": "Re-copy Awwtomation's callback URL and add it verbatim under Redirect URI for OAuth2.0. Scheme, host, path and any trailing slash all have to match."
+    },
+    {
+      "problem": "The connection stops working after about an hour",
+      "cause": "The app was created without Expire user authorization token ticked, so Miro never issued a refresh token.",
+      "fix": "That checkbox is fixed at creation time and cannot be edited afterwards. Create a new app with it ticked, move the redirect URI and scopes over, then reconnect."
+    },
+    {
+      "problem": "Authorisation fails when organizations scopes are requested",
+      "cause": "The organizations:read and organizations:teams:read scopes are Enterprise only.",
+      "fix": "Untick those scopes under Permissions unless your Miro account is on Enterprise, then reconnect."
+    },
+    {
+      "problem": "The app does not appear in your normal team",
+      "cause": "Apps are created inside a Developer team, which is separate from your working team.",
+      "fix": "Install the app to the team whose boards you want to reach using Install app and get OAuth token."
+    },
+    {
+      "problem": "429 Too Many Requests on bulk board edits",
+      "cause": "The app hit Miro's per-minute credit ceiling.",
+      "fix": "Slow the run down and batch item creation. Creating or updating an item is a Level 2 call at 100 credits and 1,000 per minute, and deleting one is Level 3 at 500 credits and 200 per minute."
+    }
+  ],
+  "apiBaseUrl": "https://api.miro.com/v2",
+  "rateLimits": "Credit-based and applied per user per app. A global ceiling of 100,000 credits per minute, with calls costing 50 credits (Level 1, 2,000 per minute), 100 credits (Level 2, 1,000 per minute), 500 credits (Level 3, 200 per minute) or 2,000 credits (Level 4, 50 per minute).",
+  "sources": [
+    "https://developers.miro.com/docs/getting-started-with-oauth",
+    "https://developers.miro.com/docs/rest-api-build-your-first-hello-world-app",
+    "https://developers.miro.com/docs/create-a-developer-team",
+    "https://developers.miro.com/docs/add-permission-scopes-to-your-app",
+    "https://developers.miro.com/reference/scopes",
+    "https://developers.miro.com/reference/rate-limiting",
+    "https://help.miro.com/hc/en-us/articles/4408879513874-Profile-settings"
+  ]
+}

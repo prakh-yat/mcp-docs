@@ -1,0 +1,135 @@
+---
+title: "TikTok"
+description: "Connect TikTok to post videos and photo carousels, send drafts to your inbox, track how each post performs, and read your profile and follower stats."
+slug: "tiktok"
+authKind: "oauth"
+category: "Ads & Social"
+providerDocsUrl: "https://developers.tiktok.com/doc/login-kit-web"
+tagline: "Connect TikTok to post videos and photo carousels, send drafts to your inbox, track how each post performs, and read your profile and follower stats."
+---
+You end up pasting the Client key and Client secret from the Credentials block of your app in the TikTok for Developers portal.
+
+<FactRow items={[{"label":"Setup time","value":"25 min, plus 5-10 business days for app review"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://open.tiktokapis.com/v2"},{"label":"Rate limits","value":"Six requests per minute per user access token on the video and photo publishing endpoints, and 20 per minute for the creator info query. An undisclosed daily post cap per creator also applies, returning `spam_risk_too_many_posts`, and that cap is shared across every app the creator has authorised."}]} />
+
+## What you need
+
+- A TikTok developer account created at developers.tiktok.com/signup
+- An organization to own the app, strongly recommended for real integrations
+- A public website you control, so you can verify URL ownership of your Terms of Service, Privacy Policy and web URLs
+- A demo video of the end-to-end flow (up to 5 videos, 50 MB each) for the review submission
+- App review approval before anyone outside Sandbox can connect. The Content Posting API also requires verified URL properties
+
+## Get your TikTok credentials
+
+<Steps>
+
+<Step>
+
+### Connect an app
+
+Click your **profile icon** in the main navigation bar and choose **Manage apps**. Click **Connect an app**, pick your organization under **Select the app owner**, and click **Confirm**.
+
+[Go to this page in TikTok](https://developers.tiktok.com/apps)
+
+<StepScreen console={{"name":"TikTok for Developers","theme":"light","brand":"#FE2C55","sidebarDark":false,"nav":[{"label":"App details","icon":"FileText","section":"Production"},{"label":"Products","icon":"Boxes","section":"Production","badge":"2"},{"label":"Scopes","icon":"Shield","section":"Production"},{"label":"App review","icon":"Search","section":"Production"},{"label":"URL properties","icon":"Globe"},{"label":"Changelog","icon":"Layers"}],"topbar":{"search":true,"searchPlaceholder":"Search docs","account":"Acme Supply","actions":["Products","Docs","Support","Manage apps"]}}} screen={{"url":"developers.tiktok.com/apps","sidebarActive":null,"breadcrumb":"Manage apps","bodyTitle":"Manage apps","bodySubtitle":"Apps you own or have been granted access to.","elements":[{"kind":"toolbar","buttons":[{"label":"Connect an app","primary":true,"mark":true},{"label":"Join an organization","primary":false}]},{"kind":"table","head":["App name","App ID","Owner","Status","Created"],"rows":[[{"t":"Awwtomation Publisher","sub":"Web"},"70123456784821","Acme Supply",{"pill":"Draft","tone":"neutral"},"Mar 4, 2026"],[{"t":"Acme Reporting","sub":"Web"},"70118822440913","Acme Supply",{"pill":"Live","tone":"success"},"Nov 19, 2025"]]},{"kind":"note","text":"A brand new developer account shows an empty list here."}]}} />
+
+</Step>
+
+<Step>
+
+### Fill in App details and Platforms
+
+Under **App details** open **Basic information** and set the **App icon** (1024 x 1024, up to 5 MB), **App name**, **Category** and **Description**. In **Platforms** select **Web** and enter your website URL along with the Terms of Service and Privacy Policy URLs.
+
+[Go to this page in TikTok](https://developers.tiktok.com/apps)
+
+</Step>
+
+<Step>
+
+### Add Login Kit and the Content Posting API, then the scopes
+
+In **Products** click **Add products** and add **Login Kit** and **Content Posting API**. Paste Awwtomation's callback URL into Login Kit's **Redirect URI**, then open **Scopes** and add `user.info.basic`, `user.info.profile`, `user.info.stats`, `video.list`, `video.upload` and `video.publish`.
+
+[Go to this page in TikTok](https://developers.tiktok.com/apps)
+
+<StepScreen console={{"name":"TikTok for Developers","theme":"light","brand":"#FE2C55","sidebarDark":false,"nav":[{"label":"App details","icon":"FileText","section":"Production"},{"label":"Products","icon":"Boxes","section":"Production","badge":"2"},{"label":"Scopes","icon":"Shield","section":"Production"},{"label":"App review","icon":"Search","section":"Production"},{"label":"URL properties","icon":"Globe"},{"label":"Changelog","icon":"Layers"}],"topbar":{"search":true,"searchPlaceholder":"Search docs","account":"Acme Supply","actions":["Products","Docs","Support","Manage apps"]}}} screen={{"url":"developers.tiktok.com/apps/70123456784821","sidebarActive":"Products","breadcrumb":"Manage apps / Awwtomation Publisher / Products","bodyTitle":"Products","bodySubtitle":"Each product carries its own settings block and its own review questions.","tabs":{"items":["Production","Sandbox"],"active":"Production"},"elements":[{"kind":"toolbar","buttons":[{"label":"Add products","primary":true,"mark":true},{"label":"URL properties","primary":false}]},{"kind":"table","head":["Product","Purpose","Status"],"rows":[[{"t":"Login Kit","sub":"OAuth and redirect URIs"},"Authorises the creator",{"pill":"Added","tone":"success"}],[{"t":"Content Posting API","sub":"Direct Post and inbox drafts"},"Publishes videos and photos",{"pill":"Added","tone":"success"}],[{"t":"Display API","sub":"Read public video data"},"Not required by Awwtomation",{"pill":"Not added","tone":"neutral"}]]},{"kind":"panel","title":"Login Kit","fields":[{"label":"Redirect URI","value":"https://app.awwtomation.com/api/providers/tiktok/callback","placeholder":"https://example.com/auth/callback/","mono":true}],"checks":[],"buttons":[{"label":"Add redirect URI","primary":false},{"label":"Save","primary":true,"mark":true}]},{"kind":"note","text":"Redirect URIs must be https, static and free of query strings. Login Kit accepts up to 10."}]}} />
+
+</Step>
+
+<Step>
+
+### Verify URL ownership
+
+Click **URL properties** at the top of the app page, confirm you are in **Production** mode, and click **Verify properties**. Choose **Domain** or **URL prefix**, download the signature file, and upload it to that location.
+
+[Go to this page in TikTok](https://developers.tiktok.com/apps)
+
+</Step>
+
+<Step>
+
+### Copy the Client key and Client secret
+
+Open **App details** and find the **Credentials** block. Copy the **Client key**, click **Show** to reveal the **Client secret**, and paste both into Awwtomation.
+
+[Go to this page in TikTok](https://developers.tiktok.com/apps)
+
+<StepScreen console={{"name":"TikTok for Developers","theme":"light","brand":"#FE2C55","sidebarDark":false,"nav":[{"label":"App details","icon":"FileText","section":"Production"},{"label":"Products","icon":"Boxes","section":"Production","badge":"2"},{"label":"Scopes","icon":"Shield","section":"Production"},{"label":"App review","icon":"Search","section":"Production"},{"label":"URL properties","icon":"Globe"},{"label":"Changelog","icon":"Layers"}],"topbar":{"search":true,"searchPlaceholder":"Search docs","account":"Acme Supply","actions":["Products","Docs","Support","Manage apps"]}}} screen={{"url":"developers.tiktok.com/apps/70123456784821","sidebarActive":"App details","breadcrumb":"Manage apps / Awwtomation Publisher / App details","bodyTitle":"App details","bodySubtitle":"Credentials, basic information and the platforms this app runs on.","tabs":{"items":["Production","Sandbox"],"active":"Production"},"elements":[{"kind":"banner","tone":"warn","text":"Sandbox and Production hold separate credentials. Copy the pair from the mode you intend to use."},{"kind":"kv","title":"Credentials","rows":[["Client key","aw8f****k2qd"],["Client secret","GTa9****x7Lp"],["App ID","70123456784821"],["Status","Draft"]]},{"kind":"panel","title":"Basic information","fields":[{"label":"App name","value":"Awwtomation Publisher","placeholder":null,"mono":false},{"label":"Category","value":"Productivity","placeholder":"Select a category","mono":false},{"label":"Description","value":"Schedules and publishes video content to TikTok.","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Show","primary":false,"mark":true},{"label":"Save","primary":true}]},{"kind":"note","text":"The description on this screen is shown to creators on the authorization page."}]}} />
+
+</Step>
+
+<Step>
+
+### Submit for review and go Live
+
+Fill in the **App review** section, explaining how each product and scope is used, and upload at least one demo video of the full flow. Click **Save**, then **Submit for review**.
+
+[Go to this page in TikTok](https://developers.tiktok.com/apps)
+
+</Step>
+
+</Steps>
+
+## Add TikTok to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **TikTok** to open **Connect TikTok**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="tiktok" />
+
+<CallbackUrl slug="tiktok" />
+
+**Connect.** Click **Authorize with TikTok**, sign in to TikTok and approve the request. TikTok signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in TikTok while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+TikTok shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="tiktok" notes={[{"scope":"user.info.basic","why":"Baseline identity such as open ID, display name and avatar. Required by Login Kit."},{"scope":"user.info.profile","why":"Reads profile fields such as bio, username and profile deep link."},{"scope":"user.info.stats","why":"Reads follower, following, likes and video counts for the account stats tools."},{"scope":"video.list","why":"Lists the user's published videos so Awwtomation can report per-post performance."},{"scope":"video.upload","why":"Sends a video to the creator's TikTok inbox as a draft for them to finish and post."},{"scope":"video.publish","why":"Direct Post, which publishes straight to the profile. Reviewers scrutinise this scope most and it needs verified URL properties."}]} />
+
+## Check the connection
+
+The TikTok connector opens the TikTok authorization screen. After you approve, the card shows your display name and avatar with a Connected badge, and the posting and analytics tools appear.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"redirect_uri mismatch on the authorize screen","cause":"The callback URL is not registered in the Login Kit product configuration, or it has a query string or fragment appended.","fix":"Add Awwtomation's exact callback URL as a Redirect URI under Products, Login Kit. It must be absolute, static and under 512 characters."},{"problem":"HTTP 429 with error code rate_limit_exceeded","cause":"More than six publish requests in a one-minute sliding window on the same user access token.","fix":"Space out posts. The limit is per user token, so adding more app credentials does not help."},{"problem":"Direct Post is rejected or the scope is unavailable","cause":"video.publish was not approved in review, or the app's URL properties are unverified.","fix":"Verify URL properties, then resubmit App review with a demo video that shows the posting flow on the same domain you registered."},{"problem":"Only your own account can connect","cause":"The app is still in Draft or is running in Sandbox mode.","fix":"Submit the Production revision for review and wait for the status to become Live. Review typically takes 5-10 business days."},{"problem":"Credentials stop working after an edit","cause":"Clicking Create revision on a Live app produces a Draft that is not live until it is re-approved.","fix":"Resubmit the revision for review. The previous Live configuration keeps serving until then."}]} />
+
+## Related links
+
+- [TikTok API documentation](https://developers.tiktok.com/doc/login-kit-web)
+- [TikTok credentials screen](https://developers.tiktok.com/apps)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

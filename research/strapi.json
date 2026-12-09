@@ -1,0 +1,258 @@
+{
+ "slug": "strapi",
+ "credentialSummary": "You paste two values into Awwtomation: your Strapi site address and an API token created under Settings, Global settings, API Tokens in your Strapi admin panel. An admin token is optional and adds unpublishing, folders and bulk actions.",
+ "difficulty": "easy",
+ "timeEstimate": "2 min",
+ "prerequisites": [
+  "A Strapi site on Strapi Cloud, or self-hosted on a public https address. A Strapi running only on your own computer cannot be reached",
+  "An admin panel account that can open the API Tokens settings page. Super Admins can by default",
+  "Optional: a recent Strapi 5, if you also want an admin token"
+ ],
+ "console": {
+  "name": "Strapi admin panel",
+  "entryUrl": "https://YOUR-SITE/admin/settings/api-tokens",
+  "theme": "light",
+  "brand": "#4945FF",
+  "sidebarDark": false,
+  "topbar": {
+   "search": false,
+   "account": "Acme CMS",
+   "actions": []
+  },
+  "nav": [
+   {
+    "label": "Content Manager",
+    "icon": "FileText"
+   },
+   {
+    "label": "Content-Type Builder",
+    "icon": "Database"
+   },
+   {
+    "label": "Media Library",
+    "icon": "File"
+   },
+   {
+    "label": "Settings",
+    "icon": "Settings"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": "Open API Tokens in your Strapi admin panel",
+   "body": "Sign in to your admin panel, usually your site address followed by `/admin`, for example `https://your-project.strapiapp.com/admin`. Click **Settings** in the left menu, then **API Tokens** under **Global settings**.",
+   "url": "https://YOUR-SITE/admin/settings/api-tokens",
+   "screen": null
+  },
+  {
+   "title": "Create a Full access token",
+   "body": "Click **Create new API Token**. Name it `Awwtomation`, set **Token duration** to **Unlimited** so it does not stop working later, and set **Token type** to **Full access**. Click **Save**. Choose **Read-only** only if the AI should never change anything: a read-only token also cannot read your field lists or locales.",
+   "url": "https://YOUR-SITE/admin/settings/api-tokens/create",
+   "screen": {
+    "url": "your-project.strapiapp.com/admin/settings/api-tokens/create",
+    "sidebarActive": "Settings",
+    "breadcrumb": "Settings / Global settings / API Tokens",
+    "bodyTitle": "Create new API Token",
+    "bodySubtitle": "Tokens let other tools reach your content.",
+    "elements": [
+     {
+      "kind": "panel",
+      "title": "Details",
+      "fields": [
+       {
+        "label": "Name",
+        "value": "Awwtomation",
+        "placeholder": null,
+        "mono": false
+       },
+       {
+        "label": "Token duration",
+        "value": "Unlimited",
+        "placeholder": null,
+        "mono": false
+       },
+       {
+        "label": "Token type",
+        "value": "Full access",
+        "placeholder": null,
+        "mono": false
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Save",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "A token with a 7, 30 or 90 day duration stops working on that date, and the connection then needs a new one."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Copy the token",
+   "body": "Strapi shows the new token at the top of the page with a copy button. Copy it now. Unless your project has set up token encryption, Strapi will not show it again.",
+   "url": "https://YOUR-SITE/admin/settings/api-tokens",
+   "screen": {
+    "url": "your-project.strapiapp.com/admin/settings/api-tokens/4",
+    "sidebarActive": "Settings",
+    "breadcrumb": "Settings / Global settings / API Tokens / Awwtomation",
+    "bodyTitle": "Awwtomation",
+    "bodySubtitle": "Full access",
+    "elements": [
+     {
+      "kind": "panel",
+      "title": "Your API token",
+      "fields": [
+       {
+        "label": "Token",
+        "value": "9f3c****a71e",
+        "placeholder": null,
+        "mono": true
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Copy",
+        "primary": true,
+        "mark": true
+       },
+       {
+        "label": "Regenerate",
+        "primary": false,
+        "mark": false
+       }
+      ]
+     },
+     {
+      "kind": "banner",
+      "tone": "warn",
+      "text": "Regenerating the token stops the old one working at once, including any Awwtomation connection that uses it."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Optional: create an admin token",
+   "body": "API tokens cannot unpublish, discard drafts, run bulk actions or manage folders, releases and webhooks, because Strapi's Content API has no routes for them. To add those, open **Settings**, then **Admin Tokens** under **Administration Panel**, and click **Create new Admin Token**. Tick what it may do and click **Save**. The token is shown only once, and it stops working if its owner is removed or blocked. This page exists only on recent Strapi 5 versions. Skip this step if you do not need it.",
+   "url": "https://YOUR-SITE/admin/settings/admin-tokens",
+   "screen": {
+    "url": "your-project.strapiapp.com/admin/settings/admin-tokens/create",
+    "sidebarActive": "Settings",
+    "breadcrumb": "Settings / Administration Panel / Admin Tokens",
+    "bodyTitle": "Create new Admin Token",
+    "bodySubtitle": "Optional. Scoped to what you yourself may do.",
+    "elements": [
+     {
+      "kind": "panel",
+      "title": "Details",
+      "fields": [
+       {
+        "label": "Name",
+        "value": "Awwtomation",
+        "placeholder": null,
+        "mono": false
+       },
+       {
+        "label": "Token duration",
+        "value": "Unlimited",
+        "placeholder": null,
+        "mono": false
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Save",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Paste the values into Awwtomation and connect",
+   "body": "In Awwtomation open **Strapi**, enter your site address and paste the API token. Add the admin token under **More options** if you made one. Click **Connect Strapi**. Awwtomation checks that the address is a Strapi site and that the token works, then names the connection after your site.",
+   "url": "https://app.awwtomation.com/marketplace",
+   "screen": null
+  }
+ ],
+ "scopeNotes": [
+  {
+   "scope": "Full access API token",
+   "why": "Reads and changes entries, media, locales, end users and roles, and reads your content type definitions. The simplest choice."
+  },
+  {
+   "scope": "Read-only API token",
+   "why": "Strapi allows it only actions named find and findOne: entries, media, end users and roles to read. It cannot read field lists or locales, so Awwtomation works out your content types from a role's permissions and the AI sees names without fields."
+  },
+  {
+   "scope": "Custom API token",
+   "why": "Only what you tick, per content type. Tick Content-type-builder and I18n as well so the AI can see field names and locales. When a tool is refused, its error says what to tick."
+  },
+  {
+   "scope": "Admin token (optional)",
+   "why": "Reaches the Admin API with its owner's permissions: unpublish, discard drafts, bulk actions, folders, releases, review workflows, webhooks and admin users. It is refused on the Content API, so the API token is still needed."
+  }
+ ],
+ "verify": "Awwtomation checks that your address answers as Strapi, then that it accepts the token, and marks the connection Verified under your site's address, noting whether the token can read your field lists. Asking the AI for a site overview returns your content types with how many entries each has.",
+ "troubleshooting": [
+  {
+   "problem": "\"... does not answer like a Strapi site ...\" or \"... answered, but not like Strapi ...\"",
+   "cause": "The address is not your Strapi site, or the site is offline, private to your network, or behind a firewall.",
+   "fix": "Enter the address your admin panel opens on, without `/admin`. It must be reachable from the internet over https, and a firewall in front of it has to let Awwtomation through."
+  },
+  {
+   "problem": "\"... is not a public internet address ...\"",
+   "cause": "The address points at `localhost` or a private network, which Awwtomation cannot reach.",
+   "fix": "Deploy Strapi somewhere public, such as Strapi Cloud, and connect that address."
+  },
+  {
+   "problem": "\"... runs Strapi, but its Content API is not at /api ...\"",
+   "cause": "Your project changed the REST prefix in `config/api`.",
+   "fix": "Add the prefix to the address, for example `https://cms.example.com/v1`."
+  },
+  {
+   "problem": "\"Strapi ... did not accept this API token ...\" or \"This API token has expired ...\"",
+   "cause": "The token was cut off when copied, was deleted or regenerated, or its duration ran out.",
+   "fix": "Create a new token under Settings, Global settings, API Tokens, with Unlimited duration if you do not want to renew it, and paste the whole value."
+  },
+  {
+   "problem": "\"That is an admin token ...\"",
+   "cause": "An admin token went into the API token field. Strapi refuses each kind on the other's routes.",
+   "fix": "Paste an API token in that field. The admin token goes under **More options**."
+  },
+  {
+   "problem": "A tool answers that it \"needs an admin token\"",
+   "cause": "That action exists only on Strapi's Admin API, such as unpublishing or managing folders.",
+   "fix": "Create an admin token, then reconnect Strapi in Awwtomation and paste it under **More options**."
+  },
+  {
+   "problem": "A tool answers \"This API token may not do this\"",
+   "cause": "The token is Read-only, or a Custom token without that action ticked.",
+   "fix": "Open the token in Strapi and tick what the error names, or use a Full access token."
+  },
+  {
+   "problem": "An entry you know exists comes back as not found, or a list looks empty",
+   "cause": "Reads return published versions by default, so an unpublished draft does not show.",
+   "fix": "Ask the AI to read drafts: the tools take `status: draft`."
+  }
+ ],
+ "apiBaseUrl": "https://YOUR-SITE/api/",
+ "rateLimits": "Strapi sets no request limit on the Content API by default, though your own server or Strapi Cloud plan may. List pages hold 25 entries by default and at most 100, unless your project changed that. Awwtomation sends at most 25 MB of uploads per call.",
+ "sources": [
+  "https://docs.strapi.io/cms/features/api-tokens",
+  "https://docs.strapi.io/cms/features/admin-tokens",
+  "https://docs.strapi.io/cms/api/rest",
+  "https://docs.strapi.io/cms/api/rest/status",
+  "https://docs.strapi.io/cms/api/rest/upload",
+  "https://docs.strapi.io/cms/configurations/api",
+  "https://github.com/strapi/strapi/tree/v5.60.0/packages"
+ ]
+}

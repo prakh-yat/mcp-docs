@@ -1,0 +1,101 @@
+---
+title: "Omnisend"
+description: "Connect Omnisend to manage contacts, events, and segments, and run email and SMS campaigns and automations for your store."
+slug: "omnisend"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://api-docs.omnisend.com/reference/authentication"
+tagline: "Connect Omnisend to manage contacts, events, and segments, and run email and SMS campaigns and automations for your store."
+---
+One Omnisend API key, created under Store settings, Integrations & API, API keys, with the permissions it needs ticked. Omnisend shows the key once, so copy it before closing the dialog.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.omnisend.com/api"},{"label":"Rate limits","value":"400 requests per minute per brand by default, with tighter caps on some endpoints: segment writes 15 a minute, contact tag changes 60 a minute, template rendering 40 a minute, and analytics 10 a minute or 55 per 24 hours."}]} />
+
+## What you need
+
+- An Omnisend account with a connected store, on any plan including Free
+- A user who can open Store settings. Owners and admins can, restricted seats often cannot reach the API keys screen
+- Somewhere safe to paste the key immediately, because Omnisend never shows it again
+
+## Get your Omnisend credentials
+
+<Steps>
+
+<Step>
+
+### Open the API keys screen
+
+Sign in at app.omnisend.com and click your profile in the top-right corner, then **Store settings**. Open **Integrations & API** and select **API keys**.
+
+[Go to this page in Omnisend](https://app.omnisend.com/integrations/api-keys)
+
+<StepScreen console={{"name":"Omnisend","theme":"light","brand":"#2F8481","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Campaigns","icon":"Megaphone"},{"label":"Automation","icon":"Zap"},{"label":"Forms","icon":"FileText"},{"label":"Audience","icon":"Users"},{"label":"Reports","icon":"ChartBar"},{"label":"Store settings","icon":"Settings","section":"Account"}],"topbar":{"search":false,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Upgrade","Help","Profile"]}}} screen={{"url":"app.omnisend.com/integrations/api-keys","sidebarActive":"Store settings","breadcrumb":"Store settings / Integrations & API","bodyTitle":"Integrations & API","bodySubtitle":"Connect other apps to Omnisend and manage the keys they use.","tabs":{"items":["API keys","API logs","Custom events"],"active":"API keys"},"elements":[{"kind":"toolbar","buttons":[{"label":"Create API key","primary":true,"mark":true}]},{"kind":"table","head":["Name","Key","Permissions","Created"],"rows":[[{"t":"Reporting sync","sub":"Custom integration"},"6512••••••••••••ab3d","Campaigns, Orders","Mar 4, 2026"],[{"t":"Signup form","sub":"Custom integration"},"6512••••••••••••71c9","Contacts","Jan 12, 2026"]]},{"kind":"note","text":"Existing keys stay masked. There is no reveal action, only Delete."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the key and tick its permissions
+
+Click **Create API key**, name it `Awwtomation`, then tick **Campaigns**, **Contacts**, **Orders**, **Products**, **Carts** and **Events**. Click **Create API key** to confirm.
+
+[Go to this page in Omnisend](https://app.omnisend.com/integrations/api-keys)
+
+<StepScreen console={{"name":"Omnisend","theme":"light","brand":"#2F8481","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Campaigns","icon":"Megaphone"},{"label":"Automation","icon":"Zap"},{"label":"Forms","icon":"FileText"},{"label":"Audience","icon":"Users"},{"label":"Reports","icon":"ChartBar"},{"label":"Store settings","icon":"Settings","section":"Account"}],"topbar":{"search":false,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Upgrade","Help","Profile"]}}} screen={{"url":"app.omnisend.com/integrations/api-keys","sidebarActive":"Store settings","breadcrumb":"Store settings / Integrations & API","bodyTitle":"Create API key","bodySubtitle":"Pick the data this key is allowed to reach.","tabs":{"items":["API keys","API logs","Custom events"],"active":"API keys"},"elements":[{"kind":"banner","tone":"info","text":"Naming a key after a known app, such as Zapier or Typeform, opens that app's setup wizard instead of the permission picker."},{"kind":"panel","title":"Create API key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"e.g. Custom integration","mono":false}],"checks":[{"label":"Campaigns","checked":true,"hint":"Download campaign reports and recipient lists."},{"label":"Contacts","checked":true,"hint":"Create, edit, download and delete contacts."},{"label":"Orders","checked":true,"hint":"Create, edit, download and delete orders."},{"label":"Products","checked":true,"hint":"Create, edit, download and delete products."},{"label":"Carts","checked":true,"hint":"Create, edit, download and delete carts."},{"label":"Events","checked":true,"hint":"Trigger and retrieve custom events for Automation workflows."}],"buttons":[{"label":"Cancel","primary":false},{"label":"Create API key","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key before you close the dialog
+
+Click **Copy API key** and paste it somewhere safe. Omnisend shows the full key only on this screen.
+
+<StepScreen console={{"name":"Omnisend","theme":"light","brand":"#2F8481","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Campaigns","icon":"Megaphone"},{"label":"Automation","icon":"Zap"},{"label":"Forms","icon":"FileText"},{"label":"Audience","icon":"Users"},{"label":"Reports","icon":"ChartBar"},{"label":"Store settings","icon":"Settings","section":"Account"}],"topbar":{"search":false,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Upgrade","Help","Profile"]}}} screen={{"url":"app.omnisend.com/integrations/api-keys","sidebarActive":"Store settings","breadcrumb":"Store settings / Integrations & API","bodyTitle":"Integrations & API","bodySubtitle":"Connect other apps to Omnisend and manage the keys they use.","tabs":{"items":["API keys","API logs","Custom events"],"active":"API keys"},"elements":[{"kind":"modal","title":"API key created","fields":[{"label":"API key","value":"6512••••••••••••4a2f","mono":true}],"buttons":[{"label":"Copy API key","primary":true,"mark":true},{"label":"Done","primary":false}]},{"kind":"note","text":"Omnisend's wording: \"You can't view the key again after closing this screen. If you lose it, generate a new one.\""}]}} />
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+Paste the key into Awwtomation's **API key** field and connect.
+
+</Step>
+
+</Steps>
+
+## Add Omnisend to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Omnisend** to open **Connect Omnisend**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="omnisend" />
+
+**Check and connect.** As you paste, the form checks the credential with Omnisend and shows the account it reached, and whether the key can make changes or is read-only. **Connect Omnisend** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Omnisend while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Omnisend as Connected, and asking it to look up a contact by email returns that contact's subscription status and tags instead of an authentication error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized on every call","cause":"The key was mistyped, truncated on copy, or has since been deleted in Omnisend.","fix":"Create a fresh key at app.omnisend.com/integrations/api-keys, copy it straight from the one-time dialog, and re-paste it into Awwtomation."},{"problem":"403 Forbidden on some tools while others work","cause":"The key was created without the permission that endpoint needs. Events left unticked, for example, blocks Flow triggers while contact lookups keep working.","fix":"Create a new key with every required permission ticked, paste it into Awwtomation, then delete the old key. There is no cap on how many keys you can create."},{"problem":"The name you typed opened a setup wizard instead of the permission list","cause":"Omnisend matches the key name against known apps and routes recognised names into that app's guided flow.","fix":"Back out and enter an unrecognised name such as Awwtomation to get the manual permission picker."},{"problem":"429 \"Rate limit exceeded\"","cause":"You crossed the per-brand sliding-window limit of 400 requests a minute, or a tighter per-endpoint cap.","fix":"Wait for the window to slide, honour the retryAfter value when the response includes one, and spread bulk work out rather than looping tightly over segments or analytics."},{"problem":"You cannot find API keys in the menu","cause":"Your seat does not have permission to open Store settings.","fix":"Ask the Omnisend account owner to create the key, or to raise your role, then repeat the steps."}]} />
+
+## Related links
+
+- [Omnisend API documentation](https://api-docs.omnisend.com/reference/authentication)
+- [Omnisend credentials screen](https://app.omnisend.com/integrations/api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

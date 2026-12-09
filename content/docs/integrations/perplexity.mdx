@@ -1,0 +1,129 @@
+---
+title: "Perplexity"
+description: "Connect Perplexity to get cited answers from the live web, run deep research, search pages, and batch up large research jobs."
+slug: "perplexity"
+authKind: "oauth"
+category: "AI, Voice & Media"
+providerDocsUrl: "https://docs.perplexity.ai/docs/getting-started/quickstart"
+tagline: "Connect Perplexity to get cited answers from the live web, run deep research, search pages, and batch up large research jobs."
+---
+Nothing has to be typed into Awwtomation. You click Authorize with Perplexity, sign in, choose the API organization to bill and approve Awwtomation. There is no developer app or callback URL to set up. Under More options you can paste an API key instead of signing in, and add the Enterprise Analytics and audit log keys.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.perplexity.ai"}]} />
+
+## What you need
+
+- A Perplexity account with an API organization, which you create in the API portal at console.perplexity.ai
+- To sign in: you must be an admin of that API organization
+- API credits on that organization, because every question and search is billed to them. Credits are bought in advance on the Billing page
+- Pop-up blockers must allow the Perplexity sign-in window to open
+- Only if the AI should change anything: an owner or admin in Awwtomation to allow write actions
+
+## Get your Perplexity credentials
+
+<Steps>
+
+<Step>
+
+### Make sure your API organization has credits
+
+Open the [API portal](https://console.perplexity.ai) and sign in. If you have never used the API, fill in your organization's details under **Settings**, then open **Billing**, add a card and buy some credits. Questions and searches are billed to these credits, and keys stop working when they run out. Turning on auto top-up avoids that. If your organization already has credits, skip this step.
+
+[Go to this page in Perplexity](https://console.perplexity.ai/project/billing)
+
+<StepScreen console={{"name":"Perplexity API Portal","theme":"light","brand":"#000000","sidebarDark":true,"nav":[{"icon":"Settings","label":"Settings"},{"icon":"Users","label":"Members"},{"icon":"CreditCard","label":"Billing"},{"icon":"KeyRound","label":"API keys"},{"icon":"File","label":"Files"}],"topbar":{"account":"you@example.com","actions":[],"search":false}}} screen={{"bodySubtitle":"Credits are bought in advance and used by API calls.","bodyTitle":"Billing","breadcrumb":"Project / Billing","elements":[{"kind":"kv","title":"Credit balance","rows":[["Remaining","$50.00"],["Auto top-up","On"]]},{"kind":"toolbar","buttons":[{"label":"Buy more credits","mark":true,"primary":true}]}],"sidebarActive":"Billing","url":"console.perplexity.ai/project/billing"}} />
+
+</Step>
+
+<Step>
+
+### Start the connection from Awwtomation
+
+Open the **Perplexity** connector in Awwtomation and click **Authorize with Perplexity**. There are no fields to fill in: no API key, no developer app and nothing to register.
+
+</Step>
+
+<Step>
+
+### Sign in, choose the organization and approve
+
+The sign-in window opens on **console.perplexity.ai**. Sign in with your regular Perplexity account, choose the API organization to bill, and approve Awwtomation. The connection can call the API for that organization. It cannot create API keys, see your balance or manage the organization.
+
+<StepScreen console={{"name":"Perplexity API Portal","theme":"light","brand":"#000000","sidebarDark":true,"nav":[{"icon":"Settings","label":"Settings"},{"icon":"Users","label":"Members"},{"icon":"CreditCard","label":"Billing"},{"icon":"KeyRound","label":"API keys"},{"icon":"File","label":"Files"}],"topbar":{"account":"you@example.com","actions":[],"search":false}}} screen={{"bodySubtitle":"Awwtomation is asking to use the Perplexity API.","bodyTitle":"Authorize Awwtomation","breadcrumb":null,"elements":[{"kind":"panel","title":"Organization to bill","fields":[{"label":"API organization","mono":false,"placeholder":null,"value":"Acme"}],"buttons":[{"label":"Approve","mark":true,"primary":true}],"checks":[]},{"kind":"note","text":"Awwtomation never sees your Perplexity password. Perplexity hands back a token once you approve."}],"sidebarActive":null,"url":"console.perplexity.ai/oauth/consent"}} />
+
+</Step>
+
+<Step>
+
+### Or use an API key instead
+
+Prefer not to sign in? In the API portal open **API keys** and generate a key. It starts with `pplx-` and is shown only once, so copy it straight away. In Awwtomation open **More options**, paste it and connect.
+
+[Go to this page in Perplexity](https://console.perplexity.ai/project/keys)
+
+<StepScreen console={{"name":"Perplexity API Portal","theme":"light","brand":"#000000","sidebarDark":true,"nav":[{"icon":"Settings","label":"Settings"},{"icon":"Users","label":"Members"},{"icon":"CreditCard","label":"Billing"},{"icon":"KeyRound","label":"API keys"},{"icon":"File","label":"Files"}],"topbar":{"account":"you@example.com","actions":[],"search":false}}} screen={{"bodySubtitle":"Keys for this project. A key is shown once, when it is made.","bodyTitle":"API keys","breadcrumb":"Project / API keys","elements":[{"kind":"toolbar","buttons":[{"label":"Generate API key","mark":true,"primary":true,"icon":"Plus"}]},{"kind":"panel","title":"New key","fields":[{"label":"API key","mono":true,"placeholder":null,"value":"pplx-4b71...c0d2"}],"buttons":[],"checks":[]}],"sidebarActive":"API keys","url":"console.perplexity.ai/project/keys"}} />
+
+</Step>
+
+<Step>
+
+### Add the Enterprise keys if you have them
+
+Optional, for Perplexity Enterprise organizations. To let the AI read your organization's usage, an org admin turns on **Analytics API** in the Perplexity web app under the organization's **Computer** settings, then selects **Generate key**. To let it read audit events, an org admin turns on audit logging, then creates a key under organization settings, **Enterprise APIs**, **Audit API**. Paste them in Awwtomation under **More options** before you click Authorize. Each key works only for its own data.
+
+<StepScreen console={{"name":"Perplexity API Portal","theme":"light","brand":"#000000","sidebarDark":true,"nav":[{"icon":"Settings","label":"Settings"},{"icon":"Users","label":"Members"},{"icon":"CreditCard","label":"Billing"},{"icon":"KeyRound","label":"API keys"},{"icon":"File","label":"Files"}],"topbar":{"account":"you@example.com","actions":[],"search":false}}} screen={{"bodySubtitle":"Organization settings in the Perplexity web app.","bodyTitle":"Enterprise APIs","breadcrumb":"Organization / Enterprise APIs","elements":[{"kind":"panel","title":"Audit log API keys","fields":[{"label":"Name","mono":false,"placeholder":"Awwtomation","value":null}],"buttons":[{"label":"Create key","mark":true,"primary":true}],"checks":[]}],"sidebarActive":null,"url":"perplexity.ai"}} />
+
+</Step>
+
+<Step>
+
+### Check it is connected
+
+The Perplexity card in Awwtomation reads **Connected**. Asking questions and searching work straight away, and they spend credits even on a read-only connection. New connections start read-only, so changing skills, files or batches and using connectors wait until an owner or admin allows write actions in Awwtomation.
+
+<StepScreen console={{"name":"Perplexity API Portal","theme":"light","brand":"#000000","sidebarDark":true,"nav":[{"icon":"Settings","label":"Settings"},{"icon":"Users","label":"Members"},{"icon":"CreditCard","label":"Billing"},{"icon":"KeyRound","label":"API keys"},{"icon":"File","label":"Files"}],"topbar":{"account":"you@example.com","actions":[],"search":false}}} screen={{"bodyTitle":"Perplexity","breadcrumb":"Connectors / Perplexity","elements":[{"kind":"kv","title":"Connection","rows":[["Status","Connected"],["Account","Perplexity API organization"],["Access","Read only"]]}],"sidebarActive":null,"url":"app.awwtomation.com"}} />
+
+</Step>
+
+</Steps>
+
+## Add Perplexity to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Perplexity** to open **Connect Perplexity**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Details.** Fill in the form:
+
+<ConnectFields slug="perplexity" />
+
+**Connect.** Click **Authorize with Perplexity**, sign in to Perplexity and approve the request. Perplexity signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Perplexity while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Perplexity shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="perplexity" notes={[{"scope":"perplexity_api","why":"Lets Awwtomation call the Perplexity API for the organization you choose."},{"scope":"offline_access","why":"Lets Awwtomation renew the access token, so the connection keeps working without another sign-in."}]} />
+
+## Check the connection
+
+The Perplexity card in Awwtomation shows Connected. Asking the AI for the connection profile (`perplexity_connection_profile`) shows how it signed in and which Enterprise keys are on, and listing models (`perplexity_list_models`) is free and returns model ids rather than an authorization error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The sign-in window never opens","cause":"A pop-up blocker is stopping the Perplexity sign-in window.","fix":"Allow pop-ups for Awwtomation in your browser and click Authorize with Perplexity again."},{"problem":"The sign-in page asks you to create an organization","cause":"You are not an admin of an API organization that can pay for usage.","fix":"Create one in the API portal, or ask an admin to connect, then start the connection again."},{"problem":"\"Perplexity refused this sign-in\"","cause":"Your login is not an admin of the organization you chose, or the sign-in could not be used.","fix":"Sign in as an admin, or paste an API key under More options instead."},{"problem":"\"Perplexity did not accept that API key\"","cause":"The key was copied in part or revoked, or an Analytics or audit log key was pasted in the API key field.","fix":"Generate a new key on the API keys page and paste it. Enterprise keys go in their own fields."},{"problem":"The AI says the account is out of credits","cause":"Keys are blocked once the credit balance runs out.","fix":"Buy more credits on the Billing page, and turn on auto top-up if you want this not to happen again."},{"problem":"A long research task comes back as still running","cause":"Deep research can take several minutes, longer than one tool call waits.","fix":"Nothing is wrong. Ask the AI to check again: it picks the result up by its id without starting or paying for the task again."},{"problem":"Rate limit errors while the AI checks on research","cause":"New accounts get one Agent API request a second, and checking on a task counts. Limits rise with credits purchased.","fix":"Wait a moment and ask again. Your usage tier is on the Pricing page of the API portal."},{"problem":"The AI says a connector or MCP tool needs write access","cause":"Those tools can change things in other services, so a read-only connection refuses them.","fix":"An owner or admin can allow write actions on this connection in Awwtomation."},{"problem":"Orchestrator tools answer 403","cause":"The Orchestrator API is in private preview, and your account is not in it.","fix":"Use the question and research tools instead, or ask Perplexity for access."}]} />
+
+## Related links
+
+- [Perplexity API documentation](https://docs.perplexity.ai/docs/getting-started/quickstart)
+- [Perplexity credentials screen](https://console.perplexity.ai/project/keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

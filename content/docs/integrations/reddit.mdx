@@ -1,0 +1,114 @@
+---
+title: "Reddit"
+description: "Connect Reddit to browse listings, create posts and comments, search, message, and moderate your communities. MCP setup guide for Claude and ChatGPT."
+slug: "reddit"
+authKind: "oauth"
+category: "Ads & Social"
+providerDocsUrl: "https://www.reddit.com/dev/api"
+tagline: "Connect Reddit to browse listings, create posts and comments, search, message, and moderate your communities."
+---
+You end up pasting the client id printed under your app's name on reddit.com/prefs/apps and the matching secret field from the same card.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://oauth.reddit.com"},{"label":"Rate limits","value":"Free non-commercial use is capped at roughly 100 queries per minute per OAuth client id on a rolling window. Commercial use requires an approved paid agreement with Reddit."}]} />
+
+## What you need
+
+- A Reddit account with a verified email address
+- The app must be created as a web app, because only that type supports the browser authorization flow Awwtomation uses
+- Non-commercial use only on the free tier, since commercial use needs a separate paid agreement with Reddit
+- Moderator status in a subreddit if you plan to use the mod scopes
+
+## Get your Reddit credentials
+
+<Steps>
+
+<Step>
+
+### Open your Reddit app preferences
+
+Sign in to Reddit and go to **reddit.com/prefs/apps**. Scroll past **authorized applications** to the **developed applications** section at the bottom of the page.
+
+[Go to this page in Reddit](https://www.reddit.com/prefs/apps)
+
+<StepScreen console={{"name":"Reddit preferences","theme":"light","brand":"#FF4500","sidebarDark":false,"nav":[{"label":"options","icon":"Settings"},{"label":"apps","icon":"Puzzle"},{"label":"RSS feeds","icon":"Rss"},{"label":"friends","icon":"Users"},{"label":"blocked","icon":"Shield"},{"label":"password/email","icon":"Key","section":"Account"},{"label":"deactivate","icon":"Trash2","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"search","account":"u/northwind_ops","actions":["messages","logout"]}}} screen={{"url":"www.reddit.com/prefs/apps","sidebarActive":"apps","breadcrumb":"preferences / apps","bodyTitle":"developed applications","bodySubtitle":"OAuth clients you own on this account.","elements":[{"kind":"table","head":["app","type","created"],"rows":[[{"t":"reddit-reporting","sub":"owned by u/northwind_ops"},{"pill":"script","tone":"neutral"},"12 Jan 2026"]]},{"kind":"toolbar","buttons":[{"label":"are you a developer? create an app...","primary":true,"mark":true}]},{"kind":"note","text":"This is the old-style preferences page. The create link sits under the last app card."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a web app
+
+Click **are you a developer? create an app...** and select the **web app** radio button. Type a **name** for the app.
+
+[Go to this page in Reddit](https://www.reddit.com/prefs/apps)
+
+</Step>
+
+<Step>
+
+### Fill in the description, about url and redirect uri
+
+Add a short **description**, put your product page in **about url**, and paste the callback URL from the Awwtomation connect screen into **redirect uri**. Click **create app**.
+
+[Go to this page in Reddit](https://www.reddit.com/prefs/apps)
+
+<StepScreen console={{"name":"Reddit preferences","theme":"light","brand":"#FF4500","sidebarDark":false,"nav":[{"label":"options","icon":"Settings"},{"label":"apps","icon":"Puzzle"},{"label":"RSS feeds","icon":"Rss"},{"label":"friends","icon":"Users"},{"label":"blocked","icon":"Shield"},{"label":"password/email","icon":"Key","section":"Account"},{"label":"deactivate","icon":"Trash2","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"search","account":"u/northwind_ops","actions":["messages","logout"]}}} screen={{"url":"www.reddit.com/prefs/apps","sidebarActive":"apps","breadcrumb":"preferences / apps","bodyTitle":"create application","bodySubtitle":"developed applications","elements":[{"kind":"panel","title":"create application","fields":[{"label":"name","value":"Awwtomation","placeholder":null,"mono":false},{"label":"description","value":"Reads and posts on behalf of our team via Awwtomation.","placeholder":null,"mono":false},{"label":"about url","value":"https://example.com/awwtomation","placeholder":"https://","mono":false},{"label":"redirect uri","value":"https://app.awwtomation.com/api/providers/reddit/callback","placeholder":"https://","mono":true}],"checks":[{"label":"web app","checked":true,"hint":"runs on a server you control and is issued a secret"},{"label":"installed app","checked":false,"hint":"no secret is issued"},{"label":"script","checked":false,"hint":"personal use only, no browser consent screen"}],"buttons":[{"label":"create app","primary":true,"mark":true}]},{"kind":"note","text":"Reddit stores one redirect uri per app and compares it character for character."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the client id and secret
+
+On the new card under **developed applications**, copy the **client id**, the short string printed under the app name and the words *web app*. Copy the **secret** field and paste both into Awwtomation's **Client ID** and **Client secret** fields.
+
+[Go to this page in Reddit](https://www.reddit.com/prefs/apps)
+
+<StepScreen console={{"name":"Reddit preferences","theme":"light","brand":"#FF4500","sidebarDark":false,"nav":[{"label":"options","icon":"Settings"},{"label":"apps","icon":"Puzzle"},{"label":"RSS feeds","icon":"Rss"},{"label":"friends","icon":"Users"},{"label":"blocked","icon":"Shield"},{"label":"password/email","icon":"Key","section":"Account"},{"label":"deactivate","icon":"Trash2","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"search","account":"u/northwind_ops","actions":["messages","logout"]}}} screen={{"url":"www.reddit.com/prefs/apps","sidebarActive":"apps","breadcrumb":"preferences / apps","bodyTitle":"developed applications","bodySubtitle":"Awwtomation","elements":[{"kind":"banner","tone":"danger","text":"Never share the secret. Reddit scans public repositories for leaked client secrets."},{"kind":"kv","title":"Awwtomation - web app","rows":[["client id (under the app name)","kQ2m****9xTbR1"],["secret","s7Vd****WcpZa0"],["redirect uri","https://app.awwtomation.com/api/providers/reddit/callback"],["developers","u/northwind_ops"]]},{"kind":"toolbar","buttons":[{"label":"edit","primary":false,"mark":true},{"label":"delete app"},{"label":"create another app..."}]},{"kind":"note","text":"Click edit to expand the card if the secret is not visible."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Reddit to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Reddit** to open **Connect Reddit**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="reddit" />
+
+<CallbackUrl slug="reddit" />
+
+**Connect.** Click **Authorize with Reddit**, sign in to Reddit and approve the request. Reddit signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Reddit while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Reddit shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="reddit" notes={[{"scope":"identity","why":"Reads the connected username so Awwtomation can label the connection. Always request this."},{"scope":"read","why":"Fetches listings, posts and comments."},{"scope":"submit","why":"Creates posts and comments."},{"scope":"edit","why":"Edits or deletes your own posts and comments."},{"scope":"privatemessages","why":"Reads and sends direct messages and modmail."},{"scope":"modposts","why":"Approves, removes and distinguishes posts. Only works in subreddits you actually moderate."},{"scope":"modconfig","why":"Changes subreddit settings. Skip it unless you need it, because it is the widest mod permission."},{"scope":"history","why":"Reads your own comment and submission history, including saved and hidden items."}]} />
+
+## Check the connection
+
+Awwtomation shows the Reddit connector as Connected with your u/username, and a test call returns your subscribed subreddits rather than a 403.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"invalid_grant, or the consent screen never appears","cause":"The app was created as a script type, which has no browser authorization flow.","fix":"Delete the app, create a new one with the web app radio button selected, then re-enter the new client id and secret."},{"problem":"The card shows no secret field","cause":"The app was created as an installed app, and Reddit does not issue secrets to public clients.","fix":"Recreate the app as a web app."},{"problem":"redirect_uri mismatch on authorization","cause":"Reddit stores one redirect uri per app and compares it character for character.","fix":"Click edit on the app card and paste the callback URL directly from the Awwtomation connect screen, including the protocol and any trailing slash."},{"problem":"429 Too Many Requests","cause":"The free tier caps you around 100 queries per minute per OAuth client id.","fix":"Slow the polling interval and read the x-ratelimit-remaining and x-ratelimit-reset headers. Heavier or commercial volume needs a paid agreement with Reddit."},{"problem":"403 on moderator endpoints","cause":"The mod scopes were granted but the connected account does not moderate the target subreddit.","fix":"Connect with an account that holds the relevant moderator permission in that subreddit."}]} />
+
+## Related links
+
+- [Reddit API documentation](https://www.reddit.com/dev/api)
+- [Reddit credentials screen](https://www.reddit.com/prefs/apps)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

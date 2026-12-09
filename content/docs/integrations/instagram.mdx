@@ -1,0 +1,124 @@
+---
+title: "Instagram"
+description: "Connect Instagram to Claude, ChatGPT and other MCP clients with Awwtomation. Covers app review, the OAuth app and common errors."
+slug: "instagram"
+authKind: "oauth"
+category: "Ads & Social"
+providerDocsUrl: "https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login"
+tagline: "Connect Instagram to publish posts, reels, stories and carousels, moderate and reply to comments, answer DMs and @mentions, and track account and per-post performance."
+---
+You end up pasting the Instagram app ID and Instagram app secret from the Business login settings panel, not the Meta App ID shown in App settings.
+
+<FactRow items={[{"label":"Setup time","value":"15 min (plus App Review if non-admins will connect)"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://graph.instagram.com"},{"label":"Rate limits","value":"Publishing is capped at 100 API-published posts per Instagram account within a 24-hour moving period, and a carousel counts as one post. Other calls follow Meta's business use case limit, which scales with the account's impressions over the last 24 hours."}]} />
+
+## What you need
+
+- An Instagram professional account (Business or Creator), because personal accounts cannot be connected
+- A Facebook account registered as a developer at developers.facebook.com
+- A public Privacy Policy URL, a deauthorize callback URL and a data deletion request URL
+- App Review approval for instagram_business_content_publish, manage_comments, manage_messages and manage_insights before anyone outside your app roles can connect
+
+## Get your Instagram credentials
+
+<Steps>
+
+<Step>
+
+### Create a Meta app with the Instagram use case
+
+At **My Apps** click **Create app**, name the app and click **Next**. Select the **Manage messaging and content on Instagram** use case and finish the wizard.
+
+[Go to this page in Instagram](https://developers.facebook.com/apps/create/)
+
+<StepScreen console={{"name":"Meta App Dashboard","theme":"light","brand":"#0866FF","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Use cases","icon":"Puzzle","section":"Build your app"},{"label":"Instagram","icon":"Camera","section":"Build your app"},{"label":"App settings","icon":"Settings","section":"Build your app"},{"label":"App roles","icon":"Users","section":"Build your app"},{"label":"Testing","icon":"Wrench","section":"Build your app"},{"label":"Verification","icon":"Shield","section":"Submit for review"},{"label":"Data handling questions","icon":"FileText","section":"Submit for review"},{"label":"App review","icon":"Search","section":"Submit for review"},{"label":"Go live","icon":"Zap","section":"Publish"},{"label":"Alerts","icon":"Bell","badge":"1"}],"topbar":{"search":true,"searchPlaceholder":"Search developer docs","account":"Awwtomation Social","actions":["Docs","Support","Alerts"]}}} screen={{"url":"developers.facebook.com/apps/create/","sidebarActive":null,"breadcrumb":"My Apps / Create an app","bodyTitle":"Add use cases","bodySubtitle":"Your use case decides which products, permissions and settings are added to the app.","tabs":{"items":["App details","Use cases","Business portfolio","Review"],"active":"Use cases"},"elements":[{"kind":"banner","tone":"info","text":"This use case uses Instagram Login directly, so the account does not need to be linked to a Facebook Page."},{"kind":"panel","title":"Select one or more use cases for your app","fields":[],"checks":[{"label":"Manage messaging and content on Instagram","checked":true,"hint":"Instagram API with Instagram Login."},{"label":"Manage everything on your Page","checked":false,"hint":"Facebook Pages, not Instagram."},{"label":"Authenticate and request data from users with Facebook Login","checked":false,"hint":null},{"label":"Other","checked":false,"hint":"Pick your own products manually."}],"buttons":[{"label":"Next","primary":true,"mark":true},{"label":"Back","primary":false}]},{"kind":"note","text":"Instagram appears in the left nav once the wizard finishes."}]}} />
+
+</Step>
+
+<Step>
+
+### Open API setup with Instagram business login
+
+Click **Instagram** in the left nav and open the **API setup with Instagram business login** tab. Scroll to **3. Set up Instagram business login** and click **Business login settings**.
+
+[Go to this page in Instagram](https://developers.facebook.com/apps)
+
+<StepScreen console={{"name":"Meta App Dashboard","theme":"light","brand":"#0866FF","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Use cases","icon":"Puzzle","section":"Build your app"},{"label":"Instagram","icon":"Camera","section":"Build your app"},{"label":"App settings","icon":"Settings","section":"Build your app"},{"label":"App roles","icon":"Users","section":"Build your app"},{"label":"Testing","icon":"Wrench","section":"Build your app"},{"label":"Verification","icon":"Shield","section":"Submit for review"},{"label":"Data handling questions","icon":"FileText","section":"Submit for review"},{"label":"App review","icon":"Search","section":"Submit for review"},{"label":"Go live","icon":"Zap","section":"Publish"},{"label":"Alerts","icon":"Bell","badge":"1"}],"topbar":{"search":true,"searchPlaceholder":"Search developer docs","account":"Awwtomation Social","actions":["Docs","Support","Alerts"]}}} screen={{"url":"developers.facebook.com/apps/1088123456789012/instagram-business/API-Setup-with-Instagram-login/","sidebarActive":"Instagram","breadcrumb":"Build your app / Instagram / API setup","bodyTitle":"API setup with Instagram business login","bodySubtitle":"Generate tokens, configure webhooks and set up business login for this app.","tabs":{"items":["API setup with Instagram business login","API setup with Facebook login"],"active":"API setup with Instagram business login"},"elements":[{"kind":"table","head":["Setup step","What it does","Status"],"rows":[[{"t":"1. Generate access tokens","sub":"Test token for a linked account"},"Manual testing",{"pill":"Optional","tone":"neutral"}],[{"t":"2. Configure webhooks","sub":"Comments and messages callbacks"},"Real-time updates",{"pill":"Optional","tone":"neutral"}],[{"t":"3. Set up Instagram business login","sub":"OAuth for other accounts"},"Required for Awwtomation",{"pill":"Required","tone":"warn"}]]},{"kind":"panel","title":"3. Set up Instagram business login","fields":[{"label":"Instagram app ID","value":"1088123456789012","placeholder":null,"mono":true},{"label":"Instagram app secret","value":"3f9c****b41a","placeholder":null,"mono":true}],"checks":[],"buttons":[{"label":"Business login settings","primary":true,"mark":true},{"label":"Show","primary":false}]},{"kind":"note","text":"Awwtomation needs step 3 only. Steps 1 and 2 are for manual testing and webhooks."}]}} />
+
+</Step>
+
+<Step>
+
+### Add Awwtomation's redirect URI
+
+In **Business login settings** paste Awwtomation's callback URL into **OAuth redirect URIs**. Fill in **Deauthorize callback URL** and **Data deletion request URL**, then click **Save**.
+
+[Go to this page in Instagram](https://developers.facebook.com/apps)
+
+<StepScreen console={{"name":"Meta App Dashboard","theme":"light","brand":"#0866FF","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Use cases","icon":"Puzzle","section":"Build your app"},{"label":"Instagram","icon":"Camera","section":"Build your app"},{"label":"App settings","icon":"Settings","section":"Build your app"},{"label":"App roles","icon":"Users","section":"Build your app"},{"label":"Testing","icon":"Wrench","section":"Build your app"},{"label":"Verification","icon":"Shield","section":"Submit for review"},{"label":"Data handling questions","icon":"FileText","section":"Submit for review"},{"label":"App review","icon":"Search","section":"Submit for review"},{"label":"Go live","icon":"Zap","section":"Publish"},{"label":"Alerts","icon":"Bell","badge":"1"}],"topbar":{"search":true,"searchPlaceholder":"Search developer docs","account":"Awwtomation Social","actions":["Docs","Support","Alerts"]}}} screen={{"url":"developers.facebook.com/apps/1088123456789012/instagram-business/API-Setup-with-Instagram-login/","sidebarActive":"Instagram","breadcrumb":"Build your app / Instagram / API setup","bodyTitle":"API setup with Instagram business login","bodySubtitle":"Generate tokens, configure webhooks and set up business login for this app.","tabs":{"items":["API setup with Instagram business login","API setup with Facebook login"],"active":"API setup with Instagram business login"},"elements":[{"kind":"modal","title":"Business login settings","fields":[{"label":"OAuth redirect URIs","value":"https://app.awwtomation.com/api/providers/instagram/callback","placeholder":"https://www.example.com/callback","mono":true},{"label":"Deauthorize callback URL","value":"https://app.awwtomation.com/oauth/instagram/deauthorize","placeholder":null,"mono":true},{"label":"Data deletion request URL","value":"https://app.awwtomation.com/oauth/instagram/delete","placeholder":null,"mono":true}],"buttons":[{"label":"Save","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"Meta matches the redirect URI exactly, including any trailing slash."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Instagram app ID and secret into Awwtomation
+
+Back on **API setup with Instagram business login**, copy the **Instagram app ID** and click **Show** to reveal the **Instagram app secret**. Paste both into Awwtomation.
+
+[Go to this page in Instagram](https://developers.facebook.com/apps)
+
+</Step>
+
+<Step>
+
+### Request permissions and submit for App Review
+
+Open **App review** and then **Permissions and features**, and request `instagram_business_basic`, `instagram_business_content_publish`, `instagram_business_manage_comments`, `instagram_business_manage_messages` and `instagram_business_manage_insights`. Complete **Verification** and **Data handling questions**, then submit.
+
+[Go to this page in Instagram](https://developers.facebook.com/apps)
+
+</Step>
+
+</Steps>
+
+## Add Instagram to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Instagram** to open **Connect Instagram**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="instagram" />
+
+<CallbackUrl slug="instagram" />
+
+**Connect.** Click **Authorize with Instagram**, sign in to Instagram and approve the request. Instagram signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Instagram while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Instagram shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="instagram" notes={[{"scope":"instagram_business_basic","why":"Baseline scope that reads the account profile and media. Required alongside every other Instagram scope."},{"scope":"instagram_business_content_publish","why":"Required to publish feed posts, reels, stories and carousels."},{"scope":"instagram_business_manage_comments","why":"Needed to read, reply to, hide and delete comments and @mentions."},{"scope":"instagram_business_manage_messages","why":"Powers reading and answering Instagram DMs."},{"scope":"instagram_business_manage_insights","why":"Backs the account and per-post performance tools."}]} />
+
+## Check the connection
+
+Saving the credentials opens the Instagram authorization screen. Once you approve, the connector shows your @handle and account type, and the publishing and insights tools appear.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Invalid platform app\" or the token exchange returns a client_id mismatch","cause":"The Meta App ID was pasted instead of the Instagram app ID.","fix":"Re-copy the value from Instagram, API setup with Instagram business login, Set up Instagram business login. It is a different number from the one in App settings, Basic."},{"problem":"\"Redirect URI is not supported\"","cause":"The callback URL is missing from OAuth redirect URIs or differs by a trailing slash.","fix":"Paste Awwtomation's callback URL into Business login settings exactly as shown and save."},{"problem":"OAuth succeeds but publishing returns a permission error","cause":"instagram_business_content_publish has not passed App Review and the connecting account is not in App roles.","fix":"Submit the scope for App Review, or add the Instagram account under App roles while testing."},{"problem":"\"The account is not a professional account\"","cause":"The Instagram account is still a personal account.","fix":"In the Instagram mobile app switch to a Business or Creator account, then reconnect."}]} />
+
+## Related links
+
+- [Instagram API documentation](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login)
+- [Instagram credentials screen](https://developers.facebook.com/apps)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

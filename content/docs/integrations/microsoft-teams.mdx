@@ -1,0 +1,144 @@
+---
+title: "Microsoft Teams"
+description: "Connect Microsoft Teams to catch up on chats and channels, post and reply, read meeting transcripts, find people, and manage teams and shifts."
+slug: "microsoft-teams"
+authKind: "oauth"
+category: "Support & Messaging"
+providerDocsUrl: "https://learn.microsoft.com/en-us/graph/teams-concept-overview"
+tagline: "Connect Microsoft Teams to catch up on chats and channels, post and reply, read meeting transcripts, find people, and manage teams and shifts."
+---
+You register an app in the Microsoft Entra admin center, copy its Application (client) ID and a client secret Value into Awwtomation, tick what Awwtomation may do in Teams, then sign in with your work or school Microsoft account and approve access.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://graph.microsoft.com/v1.0"},{"label":"Rate limits","value":"Teams throttles by app, by app per tenant, by team, chat or channel, and by user. Reading or posting messages is limited to 1 request a second per chat or channel, and listing chats to 1 a second per user and 20 a second per app per tenant. Microsoft answers 429 with a wait time. Awwtomation's own fair use holds a one-click connection to 120 Teams requests a minute and an account to 600."}]} />
+
+## What you need
+
+- A work or school Microsoft account on Microsoft 365 with Teams. Personal Microsoft accounts and Teams (free) cannot use Teams through Microsoft Graph.
+- A Microsoft Entra tenant you can register apps in: your organization's (members can register apps unless an admin turned that off, and the Application Developer role always can).
+- Awwtomation's Redirect URI from the connect form: https://app.awwtomation.com/api/providers/microsoft/callback
+- For channel messages and files, team management, meeting transcripts and recordings, Shifts, or apps and tabs: a Microsoft 365 administrator who approves the app once. Reading chats and meetings needs one too in organizations where Microsoft manages consent.
+
+## Get your Microsoft Teams credentials
+
+<Steps>
+
+<Step>
+
+### Open App registrations
+
+Go to **entra.microsoft.com** and sign in. If you belong to several tenants, use the **Settings** icon in the top bar to switch to the one that should own the app. Open **Entra ID** > **App registrations** and select **New registration**.
+
+[Go to this page in Microsoft Teams](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade)
+
+<StepScreen console={{"name":"Microsoft Entra admin center","theme":"light","brand":"#0078D4","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Overview","icon":"LayoutGrid","section":"Entra ID"},{"label":"Users","icon":"User","section":"Entra ID"},{"label":"Groups","icon":"Users","section":"Entra ID"},{"label":"Enterprise apps","icon":"AppWindow","section":"Entra ID"},{"label":"App registrations","icon":"LayoutGrid","section":"Entra ID"}],"topbar":{"search":true,"searchPlaceholder":"Search resources, services, and docs","account":"ada@contoso.com","actions":["Settings","Help"]}}} screen={{"url":"entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade","sidebarActive":"App registrations","breadcrumb":"Home / App registrations","bodyTitle":"App registrations","tabs":{"items":["All applications","Owned applications","Deleted applications"],"active":"Owned applications"},"elements":[{"kind":"toolbar","buttons":[{"label":"New registration","primary":true,"mark":true},{"label":"Endpoints","primary":false},{"label":"Refresh","primary":false}]},{"kind":"table","head":["Display name","Application (client) ID","Created on","Certificates & secrets"],"rows":[[{"t":"Marketing site","sub":"Single tenant only"},"4c5d****-****-****-****-****8e21","3/14/2026","Current"]]},{"kind":"note","text":"Owned applications lists the apps you registered yourself."}]}} />
+
+</Step>
+
+<Step>
+
+### Register the app
+
+Enter a **Name** people will recognize, such as `Awwtomation`: Microsoft shows it when asking for access. Under **Supported account types** pick **Multiple Entra ID tenants**, then select **Register**. Teams works only with work or school accounts, so personal accounts are not needed. **Single tenant only** works too for your own organization, but then the app's **Directory (tenant) ID** goes into Awwtomation as well.
+
+[Go to this page in Microsoft Teams](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade)
+
+<StepScreen console={{"name":"Microsoft Entra admin center","theme":"light","brand":"#0078D4","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Overview","icon":"LayoutGrid","section":"Entra ID"},{"label":"Users","icon":"User","section":"Entra ID"},{"label":"Groups","icon":"Users","section":"Entra ID"},{"label":"Enterprise apps","icon":"AppWindow","section":"Entra ID"},{"label":"App registrations","icon":"LayoutGrid","section":"Entra ID"}],"topbar":{"search":true,"searchPlaceholder":"Search resources, services, and docs","account":"ada@contoso.com","actions":["Settings","Help"]}}} screen={{"url":"entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade","sidebarActive":"App registrations","breadcrumb":"Home / App registrations","bodyTitle":"Register an application","elements":[{"kind":"panel","title":"Name","note":"The user-facing display name for this application.","fields":[{"label":"Name","value":"Awwtomation","mono":false}]},{"kind":"panel","title":"Supported account types","fields":[{"label":"Who can use this application or access this API?","value":"Multiple Entra ID tenants","hint":"Work or school accounts in any organization","mono":false}],"buttons":[{"label":"Register","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Add Awwtomation's Redirect URI
+
+On the new app, open **Authentication** under **Manage**. On the **Redirect URI configuration** tab select **Add Redirect URI**, choose the **Web** tile, enter `https://app.awwtomation.com/api/providers/microsoft/callback` exactly as Awwtomation shows it, and select **Configure**.
+
+<StepScreen console={{"name":"Microsoft Entra admin center","theme":"light","brand":"#0078D4","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Overview","icon":"LayoutGrid","section":"Entra ID"},{"label":"Users","icon":"User","section":"Entra ID"},{"label":"Groups","icon":"Users","section":"Entra ID"},{"label":"Enterprise apps","icon":"AppWindow","section":"Entra ID"},{"label":"App registrations","icon":"LayoutGrid","section":"Entra ID"}],"topbar":{"search":true,"searchPlaceholder":"Search resources, services, and docs","account":"ada@contoso.com","actions":["Settings","Help"]}}} screen={{"url":"entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Authentication","sidebarActive":"App registrations","breadcrumb":"Home / App registrations / Awwtomation","bodyTitle":"Awwtomation | Authentication","tabs":{"items":["Redirect URI configuration","Settings"],"active":"Redirect URI configuration"},"elements":[{"kind":"modal","title":"Configure Web","fields":[{"label":"Redirect URI","value":"https://app.awwtomation.com/api/providers/microsoft/callback","mono":true},{"label":"Front-channel logout URL","placeholder":"Leave empty","mono":true}],"buttons":[{"label":"Configure","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"Choose Web, not Single-page application or Mobile and desktop: the address must match character for character."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a client secret
+
+Open **Certificates & secrets**, stay on **Client secrets** and select **New client secret**. Enter a description such as `Awwtomation`, choose when it expires (24 months at most; Microsoft recommends less than 12) and select **Add**. Copy the **Value** column straight away: Microsoft never shows it again. The **Secret ID** beside it is not the secret.
+
+<StepScreen console={{"name":"Microsoft Entra admin center","theme":"light","brand":"#0078D4","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Overview","icon":"LayoutGrid","section":"Entra ID"},{"label":"Users","icon":"User","section":"Entra ID"},{"label":"Groups","icon":"Users","section":"Entra ID"},{"label":"Enterprise apps","icon":"AppWindow","section":"Entra ID"},{"label":"App registrations","icon":"LayoutGrid","section":"Entra ID"}],"topbar":{"search":true,"searchPlaceholder":"Search resources, services, and docs","account":"ada@contoso.com","actions":["Settings","Help"]}}} screen={{"url":"entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Credentials","sidebarActive":"App registrations","breadcrumb":"Home / App registrations / Awwtomation","bodyTitle":"Awwtomation | Certificates & secrets","tabs":{"items":["Certificates (0)","Client secrets (1)","Federated credentials (0)"],"active":"Client secrets (1)"},"elements":[{"kind":"toolbar","buttons":[{"label":"New client secret","primary":true}]},{"kind":"table","head":["Description","Expires","Value","Secret ID"],"rows":[["Awwtomation","4/24/2027",{"t":"Kq8~****************************3fZa","sub":"Copy this one"},"7d1e****-****-****-****-****0b9c"]]},{"kind":"banner","tone":"warn","text":"Client secret values cannot be viewed, except for immediately after creation. Be sure to save the secret when created before leaving the page."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Application (client) ID
+
+Open **Overview** and copy the **Application (client) ID**. You only need the **Directory (tenant) ID** if you chose **Single tenant only**.
+
+<StepScreen console={{"name":"Microsoft Entra admin center","theme":"light","brand":"#0078D4","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Overview","icon":"LayoutGrid","section":"Entra ID"},{"label":"Users","icon":"User","section":"Entra ID"},{"label":"Groups","icon":"Users","section":"Entra ID"},{"label":"Enterprise apps","icon":"AppWindow","section":"Entra ID"},{"label":"App registrations","icon":"LayoutGrid","section":"Entra ID"}],"topbar":{"search":true,"searchPlaceholder":"Search resources, services, and docs","account":"ada@contoso.com","actions":["Settings","Help"]}}} screen={{"url":"entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Overview","sidebarActive":"App registrations","breadcrumb":"Home / App registrations / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Overview","elements":[{"kind":"kv","title":"Essentials","rows":[["Display name","Awwtomation"],["Application (client) ID","2f6c****-****-****-****-****a91d"],["Directory (tenant) ID","72f9****-****-****-****-****1db4"],["Client credentials","0 certificate, 1 secret"],["Redirect URIs","1 web, 0 spa, 0 public client"]]},{"kind":"note","text":"The Application (client) ID is a GUID. A value with a tilde in it is a client secret."}]}} />
+
+</Step>
+
+<Step>
+
+### Get an administrator's approval (only if needed)
+
+Teams, channels, your chat list, sending messages, people and presence need no administrator. **Read chats and meetings** (ticked by default) needs one in organizations where Microsoft manages consent, and the other options always do. An administrator (Global Administrator or Cloud Application Administrator) opens **API permissions** on the app, selects **Add a permission** > **Microsoft Graph** > **Delegated permissions**, adds the permissions listed for the options you want (for example `Chat.Read`, `OnlineMeetings.Read` and `ChannelMessage.Read.All`) and selects **Grant admin consent** for the organization. Or the administrator connects Teams in Awwtomation once with those options ticked and checks **Consent on behalf of your organization** on Microsoft's page.
+
+<StepScreen console={{"name":"Microsoft Entra admin center","theme":"light","brand":"#0078D4","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Overview","icon":"LayoutGrid","section":"Entra ID"},{"label":"Users","icon":"User","section":"Entra ID"},{"label":"Groups","icon":"Users","section":"Entra ID"},{"label":"Enterprise apps","icon":"AppWindow","section":"Entra ID"},{"label":"App registrations","icon":"LayoutGrid","section":"Entra ID"}],"topbar":{"search":true,"searchPlaceholder":"Search resources, services, and docs","account":"ada@contoso.com","actions":["Settings","Help"]}}} screen={{"url":"entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/CallAnAPI","sidebarActive":"App registrations","breadcrumb":"Home / App registrations / Awwtomation","bodyTitle":"Awwtomation | API permissions","elements":[{"kind":"toolbar","buttons":[{"label":"Refresh","primary":false},{"label":"Add a permission","primary":false},{"label":"Grant admin consent for Contoso","primary":true,"mark":true}]},{"kind":"table","head":["API / Permissions name","Type","Admin consent required","Status"],"rows":[[{"t":"Microsoft Graph","sub":"User.Read"},"Delegated","No","Granted for Contoso"],[{"t":"Microsoft Graph","sub":"Chat.Read"},"Delegated","No","Not granted for Contoso"],[{"t":"Microsoft Graph","sub":"OnlineMeetings.Read"},"Delegated","No","Not granted for Contoso"],[{"t":"Microsoft Graph","sub":"ChannelMessage.Read.All"},"Delegated","Yes","Not granted for Contoso"]]},{"kind":"note","text":"Admin consent required shows Microsoft's default. Your organization's consent settings can still send a No permission to an administrator."}]}} />
+
+</Step>
+
+<Step>
+
+### Fill in Awwtomation and sign in
+
+In Awwtomation put the ID in **Application (client) ID** and the secret's Value in **Client secret Value** (the **Directory (tenant) ID** under **More options** only for a Single tenant only app). Under **What Awwtomation may do in Teams** keep **Read chats and meetings** ticked to read chats and meetings, and tick any option your administrator approved. Select **Sign in with Microsoft**, pick your work or school account and select **Accept**. If Microsoft says **Need admin approval**, untick the options marked as needing approval and sign in again, or ask your administrator first.
+
+</Step>
+
+</Steps>
+
+## Add Microsoft Teams to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Microsoft Teams through its own Microsoft app. When the form says **One click, no setup**, click **Connect Microsoft**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Microsoft Teams** to open **Connect Microsoft Teams**. When you use your own app, the form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="microsoft-teams" />
+
+<CallbackUrl slug="microsoft-teams" />
+
+**Connect.** Click **Sign in with Microsoft**, sign in to Microsoft Teams and approve the request. Microsoft Teams signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Microsoft Teams; the switch then shows **Grant write access at Microsoft Teams**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Microsoft Teams while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Choose the permissions
+
+The connect form lists Microsoft Teams's permissions as checkboxes, and Awwtomation asks for exactly the ones you tick. A tool whose permission is left out stays listed but fails when called, so keep the defaults unless you mean to narrow access.
+
+<ScopePicker slug="microsoft-teams" />
+
+## Check the connection
+
+Awwtomation shows Microsoft Teams as Connected under your sign-in address, with how many teams you are in, and teams_recent_chats lists your chats, newest first, with their latest message.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"The app's redirect URI does not match\"","cause":"Microsoft answered AADSTS50011: Awwtomation's callback is not registered as a Web redirect URI on the app, or differs by a character.","fix":"Open **Authentication**, select **Add Redirect URI**, choose **Web**, enter `https://app.awwtomation.com/api/providers/microsoft/callback` and select **Configure**, then connect again."},{"problem":"\"Microsoft did not accept the app's client secret\"","cause":"The **Secret ID** was pasted instead of the secret's **Value** (AADSTS7000215), or the Value was cut short when copying.","fix":"Under **Certificates & secrets** create a new client secret, copy its **Value** right away and paste it into Awwtomation."},{"problem":"\"The app's client secret has expired\"","cause":"Client secrets last at most 24 months (AADSTS7000222).","fix":"Create a new client secret under **Certificates & secrets** and reconnect Microsoft Teams with its Value."},{"problem":"\"Your app is registered for one organization only\"","cause":"A Single tenant only app was used without its tenant (AADSTS50194).","fix":"Copy the **Directory (tenant) ID** from the app's **Overview**, enter it under **More options** in Awwtomation and connect again."},{"problem":"Microsoft says **Need admin approval**","cause":"An option you ticked needs an administrator (Read chats and meetings where Microsoft manages consent; the other options always), or your organization lets only admins approve apps (AADSTS65001 or AADSTS90094). Microsoft's consent is all or nothing, so one such option stops the whole sign-in.","fix":"Untick the options marked as needing approval and connect again, or ask an administrator to grant admin consent for those permissions (see the approval step), then connect with them ticked."},{"problem":"\"Microsoft Teams works with work or school accounts only\"","cause":"You signed in with a personal Microsoft account (Outlook.com, Hotmail, Live or Teams free). Microsoft offers no Teams access through Microsoft Graph for those.","fix":"Connect again and sign in with the work or school account your organization gave you."},{"problem":"\"Microsoft signed in but would not list your teams\"","cause":"A permission was declined on the consent screen, your organization still has to approve the app, or the account has no Teams license.","fix":"Connect again and approve every permission, ask your administrator to approve the app, or ask them to assign a license that includes Teams."},{"problem":"A tool answers \"This needs ChannelMessage.Read.All, which comes with Read channel messages and files\"","cause":"The connection was made without that option, so Awwtomation refuses before asking Microsoft. Other tools name their own option the same way.","fix":"Reconnect Microsoft Teams with the named option ticked under **What Awwtomation may do in Teams**. Options marked as needing approval work once an administrator approves them."},{"problem":"\"Not approved yet (ask a Microsoft 365 administrator)\" on the connection","cause":"You ticked an option, but the token Microsoft issued does not carry its permissions yet.","fix":"Ask an administrator to grant admin consent for the permissions of that option, then reconnect."},{"problem":"429 Too Many Requests","cause":"Teams limits each app per tenant, per team, chat or channel, and per user: for example 1 message a second per chat or channel, and listing chats about once a second per user.","fix":"Wait the time Microsoft gives and try again. teams_recent_chats, teams_read_chat, teams_read_channel and teams_batch_read do in one call what would otherwise take many."}]} />
+
+## Related links
+
+- [Microsoft Teams API documentation](https://learn.microsoft.com/en-us/graph/teams-concept-overview)
+- [Microsoft Teams credentials screen](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,130 @@
+{
+  "slug": "pinterest",
+  "credentialSummary": "You end up pasting your Pinterest app's App ID and App secret key, both taken from the Api keys section of the Configure tab on developers.pinterest.com/apps.",
+  "difficulty": "moderate",
+  "timeEstimate": "10 min, plus up to one business day for Pinterest to approve trial access",
+  "prerequisites": [
+    "A Pinterest business account with a verified email address",
+    "Developer Terms of Service accepted on the My apps page",
+    "Trial access approved by Pinterest, which is reviewed each business day",
+    "A live privacy policy URL and a specific app description, since vague descriptions are the most common reason trial access is denied",
+    "Standard access if you need Pins and boards created through the API to be publicly visible rather than sandbox-only"
+  ],
+  "console": {
+    "name": "Pinterest Developer Platform",
+    "entryUrl": "https://developers.pinterest.com/apps/",
+    "theme": "light",
+    "brand": "#E60023",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search docs & API",
+      "account": "Northwind Supply Co.",
+      "actions": ["Help", "Log out"]
+    },
+    "nav": [
+      {"label": "Developer Platform", "icon": "Layers"},
+      {"label": "Docs", "icon": "FileText"},
+      {"label": "API reference", "icon": "Code"},
+      {"label": "My apps", "icon": "Boxes", "section": "Account"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in as a business account and accept the Developer Terms",
+      "body": "Sign in at **developers.pinterest.com** with a Pinterest **business** account and confirm the account email address. Open **My apps** in the top nav and accept the Developer Terms of Service when prompted.",
+      "url": "https://developers.pinterest.com/apps/",
+      "screen": null
+    },
+    {
+      "title": "Request trial access with Connect app",
+      "body": "On the **My apps** page click **Connect app**. Fill in the app name, the app description and your privacy policy URL, then click **Submit**.",
+      "url": "https://developers.pinterest.com/apps/",
+      "screen": {
+        "url": "developers.pinterest.com/apps",
+        "sidebarActive": "My apps",
+        "breadcrumb": "My apps",
+        "bodyTitle": "My apps",
+        "bodySubtitle": "Apps connected to your Pinterest business account.",
+        "elements": [
+          {"kind": "banner", "tone": "info", "text": "Accept the Developer Terms of Service before you connect an app."},
+          {"kind": "toolbar", "buttons": [{"label": "Connect app", "primary": true, "mark": true}]},
+          {"kind": "empty", "text": "No apps yet", "hint": "Connect an app to request trial access."},
+          {"kind": "note", "text": "Pinterest reviews trial access requests each business day and emails you the outcome."}
+        ]
+      }
+    },
+    {
+      "title": "Add the Awwtomation callback as a redirect URI",
+      "body": "Once the app is approved, click **Manage** on the app card and open the **Configure** tab. Scroll to **Redirect URIs**, paste the callback URL from the Awwtomation connect screen and click **Add**.",
+      "url": "https://developers.pinterest.com/apps/",
+      "screen": {
+        "url": "developers.pinterest.com/apps/1602314/configure",
+        "sidebarActive": "My apps",
+        "breadcrumb": "My apps / Awwtomation Integration / Configure",
+        "bodyTitle": "Awwtomation Integration",
+        "bodySubtitle": "Approved 4 Mar 2026",
+        "elements": [
+          {"kind": "table", "head": ["App", "Access tier", "Status"],
+           "rows": [[{"t": "Awwtomation Integration", "sub": "App ID 1602314"}, {"pill": "Trial access", "tone": "warn"}, {"pill": "Active", "tone": "success"}]]},
+          {"kind": "panel", "title": "Redirect URIs",
+           "fields": [{"label": "Redirect link", "value": "https://app.awwtomation.com/api/providers/pinterest/callback", "placeholder": "https://", "mono": true}],
+           "checks": [],
+           "buttons": [{"label": "Add", "primary": true, "mark": true}]},
+          {"kind": "note", "text": "Several redirect URIs are allowed. Pinterest matches each one exactly, so a trailing slash counts as a different URI."}
+        ]
+      }
+    },
+    {
+      "title": "Copy the App ID and App secret key",
+      "body": "Stay on the **Configure** tab and find the **Api keys** section. Copy the **App ID** and the **App secret key** into Awwtomation's **App ID** and **App secret** fields.",
+      "url": "https://developers.pinterest.com/apps/",
+      "screen": {
+        "url": "developers.pinterest.com/apps/1602314/configure",
+        "sidebarActive": "My apps",
+        "breadcrumb": "My apps / Awwtomation Integration / Configure",
+        "bodyTitle": "Awwtomation Integration",
+        "bodySubtitle": "Api keys and scopes",
+        "elements": [
+          {"kind": "banner", "tone": "warn", "text": "The app secret key is shown once. Copy it before you leave this page."},
+          {"kind": "kv", "title": "Api keys", "rows": [["App ID", "1602314"], ["App secret key", "pina_****4a2f"]]},
+          {"kind": "toolbar", "buttons": [{"label": "Copy", "primary": true, "mark": true}, {"label": "Reset app secret"}]},
+          {"kind": "note", "text": "Reset app secret issues a replacement and invalidates the old one immediately."}
+        ]
+      }
+    },
+    {
+      "title": "Upgrade to Standard access when you go live",
+      "body": "Open **My apps** and click **Upgrade** on the app card. Attach the screen recording of your OAuth flow when the form asks for it.",
+      "url": "https://developers.pinterest.com/docs/key-concepts/access-tiers/",
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {"scope": "boards:read", "why": "Lists the boards a Pin can be saved to."},
+    {"scope": "pins:write", "why": "Required to create, edit and delete Pins."},
+    {"scope": "boards:read_secret", "why": "Adds secret boards to the board list. Omit it if you never touch private boards."},
+    {"scope": "ads:read", "why": "Reads campaigns, ad groups and reporting for the ad tools."},
+    {"scope": "ads:write", "why": "Creates and edits campaigns. On Trial access this is throttled harder than other scopes."},
+    {"scope": "catalogs:write", "why": "Only needed if you manage product feeds. Skip it for organic publishing."}
+  ],
+  "verify": "Awwtomation shows the Pinterest connector as Connected with your Pinterest username and account type, and a test call to list boards returns your boards instead of an authorization error.",
+  "troubleshooting": [
+    {"problem": "The Api keys section is empty or there is no Manage button", "cause": "The app is still pending trial access review, so it has no Active status yet.", "fix": "Wait for the approval email, which arrives on a business-day cycle, then reload developers.pinterest.com/apps and click Manage."},
+    {"problem": "The app secret key is masked and cannot be revealed again", "cause": "Pinterest shows the secret once, at the moment it is generated.", "fix": "Open Configure, click Reset app secret, confirm with Reset, then copy the new key straight into Awwtomation."},
+    {"problem": "invalid_request: redirect_uri mismatch during authorization", "cause": "The redirect URI in the app profile differs from the callback Awwtomation sends, often by a trailing slash or http versus https.", "fix": "Copy the callback URL straight from the Awwtomation connect screen into Configure, Redirect URIs, and delete any near-duplicate entries."},
+    {"problem": "Trial access request denied", "cause": "Pinterest most often rejects a missing or unreachable privacy policy URL, or an app description too vague to review.", "fix": "Publish a real privacy policy, rewrite the description to name the endpoints you call and why, then resubmit Connect app."},
+    {"problem": "Pins created through Awwtomation are not visible on the public profile", "cause": "The app is on Trial access, where created Pins and boards are sandbox entities visible only to their creator.", "fix": "Click Upgrade on the app card in My apps and include a recording of the OAuth flow."},
+    {"problem": "429 Too Many Requests early in the day", "cause": "Trial access uses a per-app daily budget rather than a per-minute one.", "fix": "Check the x-ratelimit-remaining response header, batch your reads, and upgrade to Standard access for per-minute limits."}
+  ],
+  "apiBaseUrl": "https://api.pinterest.com/v5",
+  "rateLimits": "Trial access applies daily limits per app based on the rate limit category of each endpoint, and ads write calls sit in a lower bucket than reads. Standard access switches to per-minute limits per user per app.",
+  "sources": [
+    "https://developers.pinterest.com/docs/getting-started/set-up-authentication-and-authorization/",
+    "https://developers.pinterest.com/docs/getting-started/connect-app/",
+    "https://developers.pinterest.com/docs/key-concepts/access-tiers/",
+    "https://developers.pinterest.com/docs/reference/rate-limits/",
+    "https://developers.pinterest.com/",
+    "https://docs.withampersand.com/provider-guides/pinterest"
+  ]
+}

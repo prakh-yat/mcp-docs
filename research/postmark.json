@@ -1,0 +1,346 @@
+{
+  "slug": "postmark",
+  "credentialSummary": "You paste one Postmark API token: the Account API token to connect any of your servers (you pick them next), or one server's Server API token to connect just that server. Postmark tokens don't expire.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Postmark account with at least one server",
+    "The Account Owner or Account Admin role to see the Account API token. Server Admins can only see Server API tokens for their own servers.",
+    "A confirmed sender signature or a verified domain to send from",
+    "An approved account if the AI will email people outside your own verified domains. Postmark reviews new accounts by hand, usually in under 24 hours on weekdays."
+  ],
+  "console": {
+    "name": "Postmark",
+    "entryUrl": "https://account.postmarkapp.com/servers",
+    "theme": "light",
+    "brand": "#FFDE00",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Supply",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Servers",
+        "icon": "Server"
+      },
+      {
+        "label": "Sender Signatures",
+        "icon": "PenLine"
+      },
+      {
+        "label": "Domains",
+        "icon": "Globe"
+      },
+      {
+        "label": "Account",
+        "icon": "Building2",
+        "section": "Account"
+      },
+      {
+        "label": "API Tokens",
+        "icon": "Key",
+        "section": "Account"
+      },
+      {
+        "label": "Users",
+        "icon": "Users",
+        "section": "Account"
+      },
+      {
+        "label": "Billing",
+        "icon": "CreditCard",
+        "section": "Account"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open API Tokens in your account",
+      "body": "Sign in at `account.postmarkapp.com` as the Account Owner or an Account Admin. In the **Account** section, open **API Tokens** and copy the **Account API token**. This one token lets you connect any of your servers.",
+      "url": "https://account.postmarkapp.com/servers",
+      "screen": {
+        "url": "account.postmarkapp.com",
+        "sidebarActive": "API Tokens",
+        "breadcrumb": "Account / API Tokens",
+        "bodyTitle": "API Tokens",
+        "bodySubtitle": "The Account API token is used for account-level requests: servers, domains and sender signatures.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Account API token",
+            "fields": [
+              {
+                "label": "Token",
+                "value": "3c1f****-****-****-****-********a90e",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "neutral",
+            "text": "Only the Account Owner and Account Admins can see this token."
+          },
+          {
+            "kind": "note",
+            "text": "Postmark tokens are bare UUIDs, so the account token and a server token look alike. Awwtomation works out which one you pasted."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Or copy one server's Server API token",
+      "body": "To connect a single server only, open **Servers**, choose the server and click its **API Tokens** tab. A server can hold up to 3 tokens; copy any one of them. With a server token, the account-level tools (servers, domains, sender signatures, template push, data removals) stay unavailable.",
+      "url": "https://account.postmarkapp.com/servers",
+      "screen": {
+        "url": "account.postmarkapp.com/servers",
+        "sidebarActive": "Servers",
+        "breadcrumb": "Servers / Acme Transactional",
+        "bodyTitle": "Acme Transactional",
+        "bodySubtitle": "Live server",
+        "tabs": {
+          "items": [
+            "Message Streams",
+            "Templates",
+            "Settings",
+            "API Tokens"
+          ],
+          "active": "API Tokens"
+        },
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "Server API token",
+              "Created"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "7b2d****-****-****-****-********41fc",
+                  "sub": "Used by the production app"
+                },
+                "Jan 8, 2026"
+              ],
+              [
+                {
+                  "t": "e09a****-****-****-****-********5d13",
+                  "sub": "Spare"
+                },
+                "Aug 21, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Account Owners and Admins see every server's tokens. Server Admins see only the servers they are assigned to."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Confirm a sender you can send from",
+      "body": "Open **Sender Signatures** or **Domains** and check that the address or domain the AI should send from is confirmed or verified. Note one address if you want it as the default From.",
+      "url": "https://account.postmarkapp.com/servers",
+      "screen": {
+        "url": "account.postmarkapp.com",
+        "sidebarActive": "Sender Signatures",
+        "breadcrumb": "Sender Signatures",
+        "bodyTitle": "Sender Signatures",
+        "bodySubtitle": "Addresses and domains Postmark lets you send from.",
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "From address or domain",
+              "Type",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "hello@acme.example",
+                  "sub": "Acme Support"
+                },
+                "Sender signature",
+                {
+                  "pill": "Confirmed",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "acme.example",
+                  "sub": "DKIM and Return-Path"
+                },
+                "Domain",
+                {
+                  "pill": "Verified",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "billing@acme.example",
+                  "sub": "Acme Billing"
+                },
+                "Sender signature",
+                {
+                  "pill": "Pending",
+                  "tone": "warn"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Postmark refuses a send whose From address is neither a confirmed signature nor on a verified domain."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Request account approval if Postmark asks for it",
+      "body": "A new account is reviewed by Postmark staff before it can send to anyone outside your own verified domains. If your account shows it is pending approval, the Account Owner can request approval from inside the account. Reading, templates and test sends to your own domain work meanwhile.",
+      "url": "https://postmarkapp.com/support/article/1084-how-does-the-account-approval-process-work",
+      "screen": {
+        "url": "account.postmarkapp.com/servers",
+        "sidebarActive": "Servers",
+        "breadcrumb": "Servers",
+        "bodyTitle": "Servers",
+        "bodySubtitle": "Each server has its own message streams, templates and API tokens.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Account pending approval: until Postmark approves it, mail can only go to addresses on your verified domains."
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Server",
+              "Delivery",
+              "Sent this month"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Acme Transactional",
+                  "sub": "ID 1234567"
+                },
+                {
+                  "pill": "Live",
+                  "tone": "success"
+                },
+                "1,204"
+              ],
+              [
+                {
+                  "t": "Acme Staging",
+                  "sub": "ID 1234568"
+                },
+                {
+                  "pill": "Sandbox",
+                  "tone": "neutral"
+                },
+                "88"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Only the Account Owner can submit the approval request."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation",
+      "body": "Paste the token into **Postmark API token**. Optionally fill **Default From address (optional)** with a confirmed sender, used when the AI sends without naming one. With the Account API token, Awwtomation lists your servers next: pick each server and the workspace it belongs in.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Account API token",
+      "why": "Connects any server in the account and adds the account-level tools: servers, domains, sender signatures, template push and data removals. Awwtomation fetches each picked server's own token from it, so you paste only this one."
+    },
+    {
+      "scope": "Server API token",
+      "why": "Connects one server: sending, templates, bounces, messages, stats, message streams, suppressions, webhooks and inbound rules. Account-level tools answer that they need the Account API token."
+    },
+    {
+      "scope": "POSTMARK_API_TEST",
+      "why": "Postmark's shared test token only works for test sends, so Awwtomation refuses it. Use a real server's token."
+    }
+  ],
+  "verify": "Awwtomation shows Postmark as Verified under the server's name, one connection per server you picked. Ask how many emails bounced this week: postmark_get_bounce_counts or postmark_list_bounces answers from that server instead of an ErrorCode 10 token error.",
+  "troubleshooting": [
+    {
+      "problem": "\"Postmark didn't accept that token as a Server API token or as an Account API token\"",
+      "cause": "The token was copied incompletely, or it was removed from the server or account.",
+      "fix": "Copy it again from Account, API Tokens (account token) or Servers, your server, API Tokens (server token) and paste it on its own, with no header name or quotes."
+    },
+    {
+      "problem": "\"POSTMARK_API_TEST is Postmark's shared test token\"",
+      "cause": "The sample token from Postmark's docs was pasted.",
+      "fix": "Paste your server's own Server API token or the Account API token."
+    },
+    {
+      "problem": "A tool for servers, domains or sender signatures says it needs an Account API token",
+      "cause": "The connection was made with a Server API token, which Postmark doesn't accept on account-level endpoints (ErrorCode 10).",
+      "fix": "Reconnect with the Account API token. Every server-level tool keeps working meanwhile."
+    },
+    {
+      "problem": "Sends fail with ErrorCode 412: recipients must share the domain of the From address",
+      "cause": "The account is still pending Postmark's manual approval.",
+      "fix": "Have the Account Owner request approval in Postmark. Until then, send only to addresses on your own verified domains."
+    },
+    {
+      "problem": "Sends fail because the From address isn't a confirmed sender",
+      "cause": "The From address (or the Default From address) is not a confirmed sender signature and not on a verified domain.",
+      "fix": "Confirm the signature or verify the domain in Postmark, or change the Default From address to one that is confirmed."
+    },
+    {
+      "problem": "ErrorCode 406: inactive recipient",
+      "cause": "Postmark deactivated the address after a hard bounce, a spam complaint or an unsubscribe.",
+      "fix": "Ask the AI to run postmark_diagnose_delivery. A bounce can be reactivated with postmark_activate_bounce when its CanActivate is true; spam-complaint suppressions can only be lifted by Postmark support."
+    },
+    {
+      "problem": "ErrorCode 14 on send_bulk_email, or 614 on a stats tool",
+      "cause": "The Bulk API needs separate approval from Postmark, and the stats API is only included on some Postmark plans.",
+      "fix": "Contact Postmark support to enable bulk sending, use postmark_send_email_batch for transactional sends, or upgrade the plan for stats."
+    }
+  ],
+  "apiBaseUrl": "https://api.postmarkapp.com",
+  "rateLimits": "Postmark publishes no numeric request limit; traffic beyond acceptable use gets HTTP 429 and should slow down. Per request, a message takes at most 50 recipients and a batch call at most 500 messages.",
+  "sources": [
+    "https://postmarkapp.com/developer/api/overview",
+    "https://postmarkapp.com/support/article/1008-what-are-the-account-and-server-api-tokens",
+    "https://postmarkapp.com/support/article/1084-how-does-the-account-approval-process-work"
+  ]
+}

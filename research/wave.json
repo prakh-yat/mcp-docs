@@ -1,0 +1,142 @@
+{
+  "slug": "wave",
+  "credentialSummary": "You paste one value into Awwtomation: a Full Access Token from a small application you make in Wave's developer portal. It takes about three minutes and needs no review or paid plan. If your login has several businesses, you then pick the one to connect.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Wave account you can sign in to, with at least one business",
+    "Nothing to install. The application you make is only a place for the token to live, so any name will do",
+    "A minute to copy the token when it is created"
+  ],
+  "console": {
+    "name": "Wave Developer Portal",
+    "entryUrl": "https://developer.waveapps.com/hc/en-us/articles/50869865197460-Manage-applications",
+    "theme": "light",
+    "brand": "#0041FF",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Jordan Lee",
+      "actions": ["Help"]
+    },
+    "nav": [
+      { "label": "Manage Applications", "icon": "LayoutGrid", "section": "Developer" },
+      { "label": "API Reference", "icon": "BookOpen", "section": "Developer" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Manage Applications",
+      "body": "Sign in to Wave, open **Wave's developer portal** and choose **Manage Applications** from the left navigation. If you already have an application there, skip to the step that creates the token.",
+      "url": "https://developer.waveapps.com/hc/en-us/articles/50869865197460-Manage-applications",
+      "screen": {
+        "url": "developer.waveapps.com",
+        "sidebarActive": "Manage Applications",
+        "breadcrumb": "Developer",
+        "bodyTitle": "Manage Applications",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [{ "label": "Get started", "primary": true, "mark": true }]
+          },
+          { "kind": "empty", "text": "Your applications appear here." }
+        ]
+      }
+    },
+    {
+      "title": "Create the application",
+      "body": "Click **Get started** and complete the form. Any name works, such as **Awwtomation**. If it asks for a redirect URI, enter **https://awwtomation.com**: a Full Access Token never uses it. Accept the terms and click **Create application**. Wave then shows a Client ID and Client Secret, which you do not need here.",
+      "screen": {
+        "url": "developer.waveapps.com",
+        "sidebarActive": "Manage Applications",
+        "breadcrumb": "Manage Applications",
+        "bodyTitle": "Create an application",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Application",
+            "fields": [
+              { "label": "Name", "value": "Awwtomation", "placeholder": "", "mono": false },
+              { "label": "Redirect URI", "value": "https://awwtomation.com", "placeholder": "", "mono": true }
+            ],
+            "buttons": [{ "label": "Create application", "primary": true, "mark": true }]
+          },
+          { "kind": "note", "text": "Wave asks you to accept its terms before it creates the application. Read them: they are between you and Wave." }
+        ]
+      }
+    },
+    {
+      "title": "Create the token",
+      "body": "Open your application from **Manage Applications** and click **Create token**. Copy the token and keep it private: it acts as you, with everything your Wave login can do, in every business you own. The **Client ID** and **Client Secret** on this page are not the token.",
+      "screen": {
+        "url": "developer.waveapps.com",
+        "sidebarActive": "Manage Applications",
+        "breadcrumb": "Manage Applications",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Full Access Token",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [{ "label": "Create token", "primary": true, "mark": true }]
+          },
+          { "kind": "note", "text": "Click Revoke here at any time to stop the token. It stops working at once." }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation",
+      "body": "In Awwtomation open **Marketplace**, find **Wave**, click **Connect** and paste the token into **Full Access Token**. Awwtomation checks it against Wave and stores it encrypted."
+    },
+    {
+      "title": "Choose your business",
+      "body": "Awwtomation lists the businesses your login owns. Pick the one to connect and the workspace it belongs in. The connection stays locked to that business, even though the token could reach the others. To connect a second business, choose it for a different workspace."
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Full Access Token",
+      "why": "Wave's tokens have no scopes or read-only kind: this one can do whatever your Wave login can. Changes still wait until an owner or admin allows write actions in Awwtomation, and choosing read-only access hides every tool that changes anything."
+    },
+    {
+      "scope": "Sign in with Wave, where a deployment offers it",
+      "why": "Asks for read access to accounts, businesses, customers, invoices, products, sales taxes, your user and vendors, then for write access when write actions are allowed. Wave allows this only for a business on Pro or Wave Advisor."
+    }
+  ],
+  "verify": "Awwtomation reads your user and the business you picked, and names the connection after the business. It also notes when the business cannot email invoices yet. Asking the AI who owes you money confirms it works.",
+  "troubleshooting": [
+    {
+      "problem": "\"Wave did not accept this token. In Wave's developer portal open Manage Applications, open your application, click Create token, and paste the new token. A revoked token stops working at once.\"",
+      "cause": "Part of the token was missed when copying, the token was revoked, or the Client ID or Client Secret was pasted instead.",
+      "fix": "Create a new token on your application, copy the whole value and paste it into Awwtomation."
+    },
+    {
+      "problem": "\"Your Wave login cannot reach this business any more.\"",
+      "cause": "The business was removed, or the token belongs to a different Wave login.",
+      "fix": "Create a token while signed in to the login that owns the business, then reconnect Wave in Awwtomation."
+    },
+    {
+      "problem": "An invoice will not send",
+      "cause": "Wave sends only an approved invoice, and only if email sending is turned on for the business.",
+      "fix": "Ask the AI to approve the invoice first. If it still fails, the connection profile says whether the business can email invoices. Check that in Wave, or mark the invoice as sent and send it yourself."
+    },
+    {
+      "problem": "\"Wave refused to renew this sign-in\"",
+      "cause": "On a sign-in connection, the business no longer has an active Pro or Wave Advisor subscription.",
+      "fix": "Renew the subscription, or reconnect Wave with a Full Access Token."
+    },
+    {
+      "problem": "The AI cannot find bills, reports or past transactions",
+      "cause": "Wave's API does not offer them. It can add income and expenses but not read them back, and it reads vendors without changing them.",
+      "fix": "Do those in Wave itself."
+    }
+  ],
+  "apiBaseUrl": "https://gql.waveapps.com/graphql/public (GraphQL, Bearer token)",
+  "rateLimits": "Wave's documents, as far as we could read them, publish no fixed limit. If Wave answers that it is limiting requests, wait a minute and try again.",
+  "sources": [
+    "https://developer.waveapps.com/hc/en-us/articles/50682251860884-2-Create-an-application",
+    "https://developer.waveapps.com/hc/en-us/articles/50682277703188-3-Authentication",
+    "https://developer.waveapps.com/hc/en-us/articles/50869865197460-Manage-applications",
+    "https://developer.waveapps.com/hc/en-us/articles/360019493652-OAuth-Guide",
+    "https://developer.waveapps.com/hc/en-us/articles/360019968212-API-Reference"
+  ]
+}

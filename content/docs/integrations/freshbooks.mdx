@@ -1,0 +1,115 @@
+---
+title: "FreshBooks"
+description: "Connect FreshBooks to manage clients, invoices, estimates, expenses, payments, projects, time tracking, and reports. MCP setup for Claude and ChatGPT."
+slug: "freshbooks"
+authKind: "oauth"
+category: "Finance & Billing"
+providerDocsUrl: "https://www.freshbooks.com/api/authentication"
+tagline: "Connect FreshBooks to manage clients, invoices, estimates, expenses, payments, projects, time tracking, and reports."
+---
+You end up pasting the Client ID and Client Secret of a Private App you register in the FreshBooks Developer Portal.
+
+<FactRow items={[{"label":"Setup time","value":"6 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.freshbooks.com"},{"label":"Rate limits","value":"FreshBooks does not publish a numeric rate limit on its authentication docs. Access tokens are short-lived and Awwtomation refreshes them at https://api.freshbooks.com/auth/oauth/token."}]} />
+
+## What you need
+
+- A FreshBooks account on any plan, including a trial
+- Signed in as the account owner or an admin who can open the Developer Portal
+- The Awwtomation callback URL from the connect screen, because FreshBooks only accepts HTTPS redirect URIs with no query string
+
+## Get your FreshBooks credentials
+
+<Steps>
+
+<Step>
+
+### Copy the Awwtomation callback URL
+
+On the Awwtomation FreshBooks connect screen, copy the **Callback URL** printed above the credential fields. Paste it later exactly as Awwtomation prints it.
+
+</Step>
+
+<Step>
+
+### Open the Developer Portal
+
+Sign in at **my.freshbooks.com**, click the **cog icon** at the bottom of the left sidebar, and choose **Developer Portal**.
+
+[Go to this page in FreshBooks](https://my.freshbooks.com/#/developer)
+
+<StepScreen console={{"name":"FreshBooks","theme":"light","brand":"#0075DD","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Clients","icon":"Users"},{"label":"Invoices","icon":"FileText","badge":"3"},{"label":"Expenses","icon":"Receipt"},{"label":"Estimates","icon":"ClipboardList"},{"label":"Payments","icon":"CreditCard"},{"label":"Projects","icon":"FolderKanban"},{"label":"Time Tracking","icon":"Clock"},{"label":"Accounting","icon":"Calculator"},{"label":"Reports","icon":"ChartBar"},{"label":"My Team","icon":"UsersRound"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Studio","actions":["Help","Notifications"]}}} screen={{"url":"my.freshbooks.com/#/developer","sidebarActive":"Settings","breadcrumb":"Settings / Developer Portal","bodyTitle":"Developer Portal","bodySubtitle":"OAuth applications registered on this FreshBooks account.","tabs":{"items":["All Apps","Authorized Apps"],"active":"All Apps"},"elements":[{"kind":"toolbar","buttons":[{"label":"Create New App","primary":true,"mark":true}]},{"kind":"table","head":["Application","Type","Client ID","Created"],"rows":[[{"t":"Internal reporting","sub":"Owned by you"},{"pill":"Private App","tone":"neutral"},"a1b2****9f3c","Mar 4, 2026"]]},{"kind":"note","text":"The portal also opens directly at my.freshbooks.com/#/developer."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a Private App
+
+Click **Create New App**, type a name into **Application Name**, and set **Application Type** to **Private App**.
+
+[Go to this page in FreshBooks](https://my.freshbooks.com/#/developer)
+
+</Step>
+
+<Step>
+
+### Add the redirect URI and the scopes
+
+Paste the Awwtomation callback URL into **Redirect URIs** and click the checkmark to add it. Tick the boxes you need in the **Read Scopes** and **Write Scopes** columns, then click **Save**.
+
+[Go to this page in FreshBooks](https://my.freshbooks.com/#/developer)
+
+<StepScreen console={{"name":"FreshBooks","theme":"light","brand":"#0075DD","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Clients","icon":"Users"},{"label":"Invoices","icon":"FileText","badge":"3"},{"label":"Expenses","icon":"Receipt"},{"label":"Estimates","icon":"ClipboardList"},{"label":"Payments","icon":"CreditCard"},{"label":"Projects","icon":"FolderKanban"},{"label":"Time Tracking","icon":"Clock"},{"label":"Accounting","icon":"Calculator"},{"label":"Reports","icon":"ChartBar"},{"label":"My Team","icon":"UsersRound"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Studio","actions":["Help","Notifications"]}}} screen={{"url":"my.freshbooks.com/#/developer/new","sidebarActive":"Settings","breadcrumb":"Settings / Developer Portal / Create New App","bodyTitle":"Create New App","bodySubtitle":"The name you enter here appears on the FreshBooks authorization screen.","elements":[{"kind":"banner","tone":"info","text":"Redirect URIs must use HTTPS and cannot contain a query string. Put multiple URIs on separate lines."},{"kind":"panel","title":"Application details","fields":[{"label":"Application Name","value":"Awwtomation","placeholder":null,"mono":false},{"label":"Application Type","value":"Private App","placeholder":null,"mono":false},{"label":"Redirect URIs","value":"https://app.awwtomation.com/api/providers/freshbooks/callback","placeholder":"https://","mono":true}],"buttons":[{"label":"Save","primary":true,"mark":true}]},{"kind":"panel","title":"Scopes","checks":[{"label":"user:profile:read","checked":true,"hint":"Resolves your account and business ID."},{"label":"user:clients:read","checked":true,"hint":"Client lookup and listing tools."},{"label":"user:invoices:write","checked":true,"hint":"Create, send and update invoices."},{"label":"user:expenses:write","checked":true,"hint":"Record and categorise expenses."},{"label":"user:time_entries:write","checked":true,"hint":"Log and edit tracked time."}]},{"kind":"note","text":"Read Scopes and Write Scopes sit in two columns on this form."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Client Secret into Awwtomation
+
+Open the app from the **All Apps** list and scroll to the bottom of the page. Copy the **Client ID** and **Client Secret** into Awwtomation, click **Connect**, and approve the FreshBooks authorization screen.
+
+[Go to this page in FreshBooks](https://my.freshbooks.com/#/developer)
+
+<StepScreen console={{"name":"FreshBooks","theme":"light","brand":"#0075DD","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Clients","icon":"Users"},{"label":"Invoices","icon":"FileText","badge":"3"},{"label":"Expenses","icon":"Receipt"},{"label":"Estimates","icon":"ClipboardList"},{"label":"Payments","icon":"CreditCard"},{"label":"Projects","icon":"FolderKanban"},{"label":"Time Tracking","icon":"Clock"},{"label":"Accounting","icon":"Calculator"},{"label":"Reports","icon":"ChartBar"},{"label":"My Team","icon":"UsersRound"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Studio","actions":["Help","Notifications"]}}} screen={{"url":"my.freshbooks.com/#/developer/app/awwtomation","sidebarActive":"Settings","breadcrumb":"Settings / Developer Portal / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Private App","tabs":{"items":["All Apps","Authorized Apps"],"active":"All Apps"},"elements":[{"kind":"kv","title":"Client ID & Secret","rows":[["Client ID","b7f2****41ac"],["Client Secret","0f9c****d5e8"],["Application Type","Private App"],["Status","Active"]]},{"kind":"toolbar","buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Delete App","primary":false}]},{"kind":"note","text":"Expand the arrow next to the app name if the credential block is collapsed."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add FreshBooks to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **FreshBooks** to open **Connect FreshBooks**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="freshbooks" />
+
+<CallbackUrl slug="freshbooks" />
+
+**Connect.** Click **Authorize with FreshBooks**, sign in to FreshBooks and approve the request. FreshBooks signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in FreshBooks while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the FreshBooks connection as Connected with your business name, and asking it to list your most recent clients or invoices returns real rows from your account.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"invalid_redirect_uri when you click Connect","cause":"The redirect URI on the FreshBooks app does not match the Awwtomation callback URL exactly, or it uses http:// or carries a query string.","fix":"Re-copy the callback URL from the Awwtomation connect screen into Redirect URIs, one per line, HTTPS only, then save."},{"problem":"403 on some tools but not others","cause":"The token was issued without the matching scope. FreshBooks cannot add scopes to an already-issued access token.","fix":"Tick the missing scope on the app, disconnect in Awwtomation, then reconnect so a fresh token is issued."},{"problem":"401 Unauthorized on every tool call","cause":"The refresh token was revoked, which happens when the app is deleted or a new secret is generated.","fix":"Re-copy the Client Secret from the bottom of the app page into Awwtomation and reconnect to run the OAuth flow again."},{"problem":"The Developer Portal link is missing from the cog menu","cause":"You are signed in as a team member rather than the account owner or an admin.","fix":"Sign in as the account owner, or open my.freshbooks.com/#/developer directly with an admin login."}]} />
+
+## Related links
+
+- [FreshBooks API documentation](https://www.freshbooks.com/api/authentication)
+- [FreshBooks credentials screen](https://my.freshbooks.com/#/developer)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

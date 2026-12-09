@@ -1,0 +1,276 @@
+{
+  "slug": "partnerstack",
+  "credentialSummary": "If you run a partner program, you paste two values into Awwtomation: the public key and the secret key from Settings, Integrations in PartnerStack. If you earn as a partner, you paste one partner API key instead. A key belongs to one PartnerStack account, so there is nothing to choose afterwards.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A PartnerStack account, as a company running a program (vendor) or as a partner",
+    "Access to Settings in your PartnerStack dashboard",
+    "Nothing to apply for: the keys are already on your settings page, and no developer app or review is needed",
+    "Tracking tool only: a tracking token, made on the same Integrations page"
+  ],
+  "console": {
+    "name": "PartnerStack",
+    "entryUrl": "https://app.partnerstack.com/settings/integrations",
+    "theme": "light",
+    "brand": "#434EE1",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Sam Lee",
+      "actions": [
+        "Profile",
+        "Features",
+        "Billing",
+        "Integrations",
+        "Teammates",
+        "Import"
+      ]
+    },
+    "nav": [
+      {
+        "label": "PartnerstackJS",
+        "icon": "Code"
+      },
+      {
+        "label": "Webhooks",
+        "icon": "Webhook"
+      },
+      {
+        "label": "Partnerstack API Keys",
+        "icon": "KeyRound"
+      },
+      {
+        "label": "Testing Suite",
+        "icon": "FlaskConical"
+      },
+      {
+        "label": "Company plans",
+        "icon": "Layers"
+      },
+      {
+        "label": "Courses",
+        "icon": "BookOpen"
+      },
+      {
+        "label": "Zapier",
+        "icon": "Zap"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open your API keys",
+      "body": "Running a program? Sign in to PartnerStack, open **Settings**, then **Integrations**, then **Partnerstack API Keys**. Earning as a partner? Skip to the partner step below.",
+      "url": "https://app.partnerstack.com/settings/integrations",
+      "screen": {
+        "url": "app.partnerstack.com/settings/integrations",
+        "sidebarActive": "Partnerstack API Keys",
+        "breadcrumb": "Settings / Integrations",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "You'll need these keys to authenticate yourself with our API",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "This page shows two boxes of keys, Test and Production. Awwtomation needs both keys from one box."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the public key and secret key",
+      "body": "Copy both keys from the **Production** box for your real program. Use the **Test** box to try things safely: customers made with test keys are marked as test, and transactions for them pay no rewards. The public key starts with `pk_` and the secret key with `sk_`. Do not mix keys from the two boxes. The secret key can do a lot in your account, so do not share it anywhere else.",
+      "url": "https://app.partnerstack.com/settings/integrations",
+      "screen": {
+        "url": "app.partnerstack.com/settings/integrations",
+        "sidebarActive": "Partnerstack API Keys",
+        "breadcrumb": "Settings / Integrations",
+        "bodyTitle": "API Keys",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Test API Keys",
+            "fields": [
+              {
+                "label": "Test Public Key",
+                "value": "pk_••••••••••••••••"
+              },
+              {
+                "label": "Test Secret Key",
+                "value": "sk_••••••••••••••••"
+              }
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Production API Keys",
+            "fields": [
+              {
+                "label": "Live Public Key",
+                "value": "pk_••••••••••••••••",
+                "hint": "Copy this one"
+              },
+              {
+                "label": "Live Secret Key",
+                "value": "sk_••••••••••••••••",
+                "hint": "And this one"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "If you earn as a partner: copy your partner API key",
+      "body": "Sign in to your partner dashboard, open **Settings**, then **API**. Click **Reveal** on a key and copy it, or click **Create new key**. Partner keys are one value, and they reach the programs you have joined, your customers, transactions, rewards, payouts and the marketplace.",
+      "url": "https://docs.partnerstack.com/reference/partner-api-authentication",
+      "screen": {
+        "url": "dash.partnerstack.com/settings",
+        "sidebarActive": null,
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Create and manage the keys used for API requests.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create new key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Label",
+              "Key",
+              "Access",
+              "Created"
+            ],
+            "rows": [
+              [
+                "My key",
+                "Reveal",
+                "Read",
+                "Mar 4, 2026"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Connect in Awwtomation",
+      "body": "Open Awwtomation's PartnerStack form. Vendors paste the **Public key** and **Secret key**. Partners leave those empty, open **More options**, and paste the **Partner API key**. Click **Connect PartnerStack**. Awwtomation checks the keys with PartnerStack straight away.",
+      "url": "https://docs.partnerstack.com/reference/auth"
+    },
+    {
+      "title": "Optional: add a tracking token",
+      "body": "You only need this to record click signups from your own server. At the bottom of **Settings**, **Integrations**, find your tracking tokens and click **Create New key**. Paste it into **Tracking token** under **More options** in Awwtomation. Everything else works without it, and partner accounts do not use it.",
+      "url": "https://docs.partnerstack.com/docs/step-2-create-token-to-authorize-s2s-requests"
+    },
+    {
+      "title": "Check it is connected",
+      "body": "The PartnerStack card in Awwtomation reads **Connected**, labelled with your partner groups, or your team's name for a partner. New connections start read-only, so adding partners, paying rewards and recording transactions wait until an owner or admin allows write actions in Awwtomation.",
+      "url": null,
+      "screen": {
+        "url": "app.awwtomation.com",
+        "sidebarActive": null,
+        "breadcrumb": "Connectors / PartnerStack",
+        "bodyTitle": "PartnerStack",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Connection",
+            "rows": [
+              [
+                "Status",
+                "Connected"
+              ],
+              [
+                "Account",
+                "PartnerStack program: Affiliates, Resellers"
+              ],
+              [
+                "Access",
+                "Read only"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Vendor public and secret key",
+      "why": "PartnerStack's vendor keys have no scopes and reach the whole program. To limit the AI, keep write actions off in Awwtomation: every tool that changes something is then hidden and refused."
+    },
+    {
+      "scope": "Test or Production",
+      "why": "There is no switch: the keys you paste decide. Customers made with test keys are marked as test, and transactions for them pay no rewards. PartnerStack does not say which keys are in use, so keep track of which box you copied from."
+    },
+    {
+      "scope": "Partner API key",
+      "why": "Reaches one partner account's own programs, customers, transactions, rewards, payouts and the marketplace. Tools for running a program are refused with this key."
+    },
+    {
+      "scope": "Tracking token",
+      "why": "Optional, for vendors. Only used by the tool that credits a click signup from your server."
+    }
+  ],
+  "verify": "Awwtomation shows the PartnerStack connector as Connected, labelled with your partner groups or your partner team's name, after one read of your groups or partnerships.",
+  "troubleshooting": [
+    {
+      "problem": "PartnerStack did not accept these keys",
+      "cause": "A key was copied only in part, the two keys came from different boxes, or a partner key is in the vendor fields.",
+      "fix": "Copy both keys again from the same box under Settings, Integrations, Partnerstack API Keys, then connect again."
+    },
+    {
+      "problem": "PartnerStack did not accept this partner API key",
+      "cause": "The key was changed, or it is a vendor key.",
+      "fix": "Open Settings, API in your partner dashboard, click Reveal on a key or make a new one, and connect again. If you run a program, use the public and secret keys instead."
+    },
+    {
+      "problem": "A tool says it needs vendor keys, or a partner key",
+      "cause": "PartnerStack has separate APIs for companies running a program and for partners, and this connection has the other kind of key.",
+      "fix": "Connect PartnerStack again with the kind of key that tool needs. Payouts and the marketplace need a partner key. Groups, leads, deals, webhooks and reports need vendor keys."
+    },
+    {
+      "problem": "A transaction is refused for a test customer",
+      "cause": "Transactions for test customers have to be recorded with test keys.",
+      "fix": "Check which box the connected keys came from. Connect the Test keys to work with test customers, and the Production keys for your real program."
+    },
+    {
+      "problem": "A report export is refused for 2 hours",
+      "cause": "PartnerStack allows one export per report and person every 2 hours, and 20 per person.",
+      "fix": "Wait, or use another teammate's email. The person's email also holds the finished export."
+    },
+    {
+      "problem": "The tracking token was not accepted",
+      "cause": "It was copied only in part, or it was removed.",
+      "fix": "Make a new one at the bottom of Settings, Integrations, or leave the field empty if you do not need server-to-server tracking."
+    }
+  ],
+  "apiBaseUrl": "https://api.partnerstack.com/api",
+  "sources": [
+    "https://docs.partnerstack.com/reference/auth",
+    "https://docs.partnerstack.com/reference/partner-api-authentication",
+    "https://docs.partnerstack.com/reference/rate-limits",
+    "https://docs.partnerstack.com/docs/partnerstack-api",
+    "https://docs.partnerstack.com/docs/partner-api",
+    "https://docs.partnerstack.com/docs/step-2-create-token-to-authorize-s2s-requests",
+    "https://docs.partnerstack.com/docs/exporting-reports-via-the-partnerstack-api",
+    "https://docs.partnerstack.com/docs/partnerstack-webhooks"
+  ]
+}

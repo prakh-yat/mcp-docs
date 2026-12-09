@@ -1,0 +1,107 @@
+---
+title: "Awin"
+description: "Connect Awin to track affiliate sales and commission, find programmes, build tracking links, read offers, and approve transactions."
+slug: "awin"
+authKind: "credentials"
+category: "Ads & Social"
+providerDocsUrl: "https://help.awin.com/apidocs/api-authentication"
+tagline: "Connect Awin to track affiliate sales and commission, find programmes, build tracking links, read offers, and approve transactions."
+---
+You paste one value into Awwtomation: your personal Awin API token, from API Credentials in your user menu. If your login belongs to several publisher or advertiser accounts, you then choose which one the connection is for.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.awin.com"},{"label":"Rate limits","value":"20 API calls a minute per person, across everything using the token. Enhanced feed downloads: 5 a minute, one at a time per advertiser."}]} />
+
+## What you need
+
+- An Awin login with access to a publisher or advertiser account
+- Nothing to apply for as a publisher: your token works as soon as you show it
+- As an advertiser, the Accelerate or Advanced plan, or an Access login listed on more than one programme
+
+## Get your Awin credentials
+
+<Steps>
+
+<Step>
+
+### Open API Credentials
+
+Sign in to Awin. Open your user menu at the top right and select **API Credentials**, or go straight to ui.awin.com/awin-api. You need at least viewer access to the account you want to reach, and Awin asks for admin access to set up a token, so ask your admin if you do not see your account.
+
+[Go to this page in Awin](https://ui.awin.com/awin-api)
+
+<StepScreen console={{"name":"Awin","theme":"light","brand":"#f76300","sidebarDark":false,"nav":[{"label":"API Credentials","icon":"KeyRound"},{"label":"Create-a-Feed","icon":"Package"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"ui.awin.com/awin-api","sidebarActive":"API Credentials","breadcrumb":"User menu / API Credentials","bodyTitle":"API Credentials","elements":[{"kind":"panel","title":"Show your API token","fields":[{"label":"Password","value":"****************","hint":"The password you sign in with"}],"buttons":[{"label":"Show my API token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Show and copy your token
+
+Enter the password you use to sign in and select **Show my API token**. Awin creates the token the first time and shows it. Copy it. It works like a password and reaches every Awin account your login belongs to, so keep it out of chats and shared files.
+
+[Go to this page in Awin](https://help.awin.com/apidocs/api-authentication)
+
+<StepScreen console={{"name":"Awin","theme":"light","brand":"#f76300","sidebarDark":false,"nav":[{"label":"API Credentials","icon":"KeyRound"},{"label":"Create-a-Feed","icon":"Package"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"ui.awin.com/awin-api","sidebarActive":"API Credentials","breadcrumb":"User menu / API Credentials","bodyTitle":"API Credentials","elements":[{"kind":"panel","title":"Your API token","fields":[{"label":"API token","value":"b5d2c1e0-****-****-****-************","hint":"Copy this"}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Revoke my API token"}]},{"kind":"note","text":"Revoking stops everything that uses this token straight away, including Awwtomation. Only do it if the token has leaked."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation and choose the account
+
+In Awwtomation, paste the token into **API token** and connect. Awwtomation checks it and lists the Awin accounts your login belongs to; choose the one this connection is for (each one goes into its own Awwtomation workspace). The connection is then locked to that account. A change to your access in Awin can take up to 10 minutes to reach the API.
+
+</Step>
+
+<Step>
+
+### Optional: add a product feed key
+
+Only for publishers who want Awin's standard product feeds. Enhanced feeds need no key. In Awin, open **Toolbox**, then **Create-a-Feed**, choose a language and a feed, go through column selection, and copy the generated link. In Awwtomation, open **More options** and paste the whole link into **Product feed key**. Awwtomation takes the key out of it. This key is separate from your API token.
+
+[Go to this page in Awin](https://help.awin.com/developers/docs/downloading-feeds-using-create-a-feed)
+
+<StepScreen console={{"name":"Awin","theme":"light","brand":"#f76300","sidebarDark":false,"nav":[{"label":"API Credentials","icon":"KeyRound"},{"label":"Create-a-Feed","icon":"Package"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"ui.awin.com","sidebarActive":"Create-a-Feed","breadcrumb":"Toolbox / Create-a-Feed","bodyTitle":"Create-a-Feed","elements":[{"kind":"panel","title":"Your feed download link","fields":[{"label":"Download URL","value":"https://productdata.awin.com/datafeed/download/apikey/****...","hint":"Copy the whole link"}],"buttons":[{"label":"Copy","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Awin to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Awin** to open **Connect Awin**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="awin" />
+
+**Accounts.** The form has no workspace step: you choose the accounts to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Awin and shows the account it reached, and whether the key can make changes or is read-only. **Connect Awin** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the accounts to connect
+
+After you sign in, Awwtomation lists the accounts this login can reach under **Select accounts to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each account becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Awin while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Awin connection Verified with the account's name, and records whether it is a publisher or an advertiser and your role in it. Asking the AI how much commission is pending returns totals by currency.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Awin did not accept this token","cause":"","fix":"The token was revoked or not copied whole. Open API Credentials in Awin, enter your password, and copy it again. If it was revoked, a new one is made when you show it."},{"problem":"This token can no longer open the Awin account","cause":"","fix":"Your login lost access to that account. Ask an admin of the account to add you again. A change of access can take up to 10 minutes to reach the API."},{"problem":"Awin allows 20 API calls a minute","cause":"","fix":"The limit is per person and covers everything using your token, including any other tool you connected with it. Wait a minute and try again."},{"problem":"Advertiser tools are refused with 403","cause":"","fix":"Awin offers its advertiser APIs on the Accelerate and Advanced plans. Check your plan with your Awin contact."},{"problem":"A tracking link comes back with an unknown error","cause":"","fix":"Some advertisers do not allow the link builder, and a page outside the advertiser's valid domains is refused. Ask the AI to check the programme's details."},{"problem":"A report says region is required","cause":"","fix":"Most Awin reports cover one region at a time. Name one, such as GB, or ask for a summary across regions, which Awwtomation merges for you."},{"problem":"Standard product feeds ask for a key","cause":"","fix":"They use a separate key from Create-a-Feed. Connect Awin again and paste the download link under Product feed key. Enhanced feeds work without one."}]} />
+
+## Related links
+
+- [Awin API documentation](https://help.awin.com/apidocs/api-authentication)
+- [Awin credentials screen](https://ui.awin.com/awin-api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

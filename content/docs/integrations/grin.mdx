@@ -1,0 +1,90 @@
+---
+title: "Grin"
+description: "Connect Grin to manage creators, follow campaigns and activations, see content results and affiliate sales, and check payments and gifted orders."
+slug: "grin"
+authKind: "credentials"
+category: "Ads & Social"
+providerDocsUrl: "https://api.grin.co/docs/v1/ZG9jOjExMDcyMQ-authentication"
+tagline: "Connect Grin to manage creators, follow campaigns and activations, see content results and affiliate sales, and check payments and gifted orders."
+---
+You paste one value into Awwtomation: an API key from Account Settings, API Integration in Grin. Awwtomation reads your brand names with it.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://app.grin.co/api/rest/v1"},{"label":"Rate limits","value":"Grin answers 429 when requests come too quickly and asks for growing waits between retries. It publishes no number."}]} />
+
+## What you need
+
+- A Grin account you can sign in to at app.grin.co, with access to Account Settings
+- No app, redirect URL or review is needed
+
+## Get your Grin credentials
+
+<Steps>
+
+<Step>
+
+### Open the API Integration settings in Grin
+
+Sign in to Grin, then open [Account Settings, API Integration](https://app.grin.co/settings/account/integrations/api). If you have more than one Grin account, sign in to the one you want: each key reaches one account.
+
+[Go to this page in Grin](https://app.grin.co/settings/account/integrations/api)
+
+<StepScreen console={{"name":"Grin","theme":"light","brand":"#111111","sidebarDark":false,"nav":[{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme","actions":[]}}} screen={{"url":"app.grin.co/settings/account/integrations/api","sidebarActive":"Settings","breadcrumb":"Account Settings / API Integration","bodyTitle":"API Integration","elements":[{"kind":"panel","title":"API keys","fields":[{"label":"API key","value":"••••••••••••••••••••","placeholder":null,"mono":true}],"buttons":[]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy an API key
+
+Copy an existing key, or make a new one just for Awwtomation so you can remove it later without touching anything else. Treat it like a password: Grin says its keys carry many privileges.
+
+[Go to this page in Grin](https://app.grin.co/settings/account/integrations/api)
+
+<StepScreen console={{"name":"Grin","theme":"light","brand":"#111111","sidebarDark":false,"nav":[{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme","actions":[]}}} screen={{"url":"app.grin.co/settings/account/integrations/api","sidebarActive":"Settings","breadcrumb":"Account Settings / API Integration","bodyTitle":"API Integration","elements":[{"kind":"panel","title":"API keys","fields":[{"label":"API key","value":"••••••••••••••••••••","placeholder":null,"mono":true}],"buttons":[]},{"kind":"banner","tone":"warn","text":"Keep your API key private. Never put it in public code."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+Paste the key into **API key** in Awwtomation and click connect. Awwtomation checks it with Grin straight away and shows your brand's name. To keep the AI to reading, choose read-only access in Awwtomation: Grin's docs describe no read-only key.
+
+</Step>
+
+</Steps>
+
+## Add Grin to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Grin** to open **Connect Grin**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="grin" />
+
+**Check and connect.** As you paste, the form checks the credential with Grin and shows the account it reached, and whether the key can make changes or is read-only. **Connect Grin** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Grin while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Grin connection Verified and shows your brand's name. Ask the AI to list your campaigns or total last month's affiliate sales, and it answers from your account.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Grin did not accept this API key.\"","cause":"The key was copied in part, it was removed in Grin, or it is from another account.","fix":"Copy the key again from [Account Settings, API Integration](https://app.grin.co/settings/account/integrations/api), or make a new one."},{"problem":"The API Integration page does not open for your account","cause":"Your login may not reach account settings, or your account may be set up differently.","fix":"Ask an admin on your account, or your Grin contact, for an API key. Grin's docs say API feedback goes to your Customer Success Manager."},{"problem":"A tool says Grin is limiting requests","cause":"Grin limits requests and publishes no number.","fix":"Wait a little and try again. Asking for a summary or an overview uses fewer requests than many single lookups."},{"problem":"A filter seems to do nothing","cause":"Grin's docs say not every filter is listed, and a list may ignore one it does not have. The answer says when a filter is not in the reference.","fix":"Check the rows it sent back, or use a documented filter such as created_at."},{"problem":"The AI says it cannot tag a contact or send a payment","cause":"Grin's API has no way to do either. It can make a tag and read a contact's tags, and it can read payments.","fix":"Do these in Grin itself."}]} />
+
+## Related links
+
+- [Grin API documentation](https://api.grin.co/docs/v1/ZG9jOjExMDcyMQ-authentication)
+- [Grin credentials screen](https://app.grin.co/settings/account/integrations/api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

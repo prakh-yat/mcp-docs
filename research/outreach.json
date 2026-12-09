@@ -1,0 +1,274 @@
+{
+  "slug": "outreach",
+  "credentialSummary": "If Awwtomation shows only a Sign in with Outreach button, click it and approve. If it asks for a Client ID and secret, an Outreach org admin creates an app in the Outreach Developer Portal, adds Awwtomation's redirect URI and the scopes under API access, and enters the app's Development credentials in Awwtomation.",
+  "difficulty": "moderate",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "An Outreach login. The connection acts as the person who signs in, so their Outreach profile decides what it can do.",
+    "To create the app: an Outreach org admin, signed in at developers.outreach.io/apps. It needs no approval from Outreach.",
+    "Awwtomation's redirect URI from the connect form: https://app.awwtomation.com/api/providers/outreach/callback"
+  ],
+  "console": {
+    "name": "Outreach Developer Portal",
+    "entryUrl": "https://developers.outreach.io/apps/",
+    "theme": "light",
+    "brand": "#5951FF",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Northwind Studio",
+      "actions": []
+    },
+    "nav": [
+      {
+        "label": "Apps",
+        "icon": "LayoutGrid",
+        "section": "Developer Portal"
+      },
+      {
+        "label": "API access",
+        "icon": "KeyRound",
+        "section": "Awwtomation"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Check whether you need an app at all",
+      "body": "Open Outreach in Awwtomation. If you see only **Sign in with Outreach**, click it, sign in and approve. You are done, so skip the rest of these steps. If the form asks for a **Client ID** and **Client secret**, carry on.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Create an app",
+      "body": "As an Outreach org admin, open the **Developer Portal** at **developers.outreach.io/apps** and create an app. Enter `Awwtomation` under **App name**. The **App identifier** fills in for you and must be longer than 6 characters. Click **Create app**.",
+      "url": "https://developers.outreach.io/apps/",
+      "screen": {
+        "url": "developers.outreach.io/apps",
+        "sidebarActive": "Apps",
+        "breadcrumb": "Apps",
+        "bodyTitle": "Apps",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create app",
+            "fields": [
+              {
+                "label": "App name",
+                "value": "Awwtomation",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "App identifier",
+                "value": "awwtomation-connector",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create app",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Add Awwtomation's redirect URI and the scopes",
+      "body": "Open the app's **API access** tab. Add `https://app.awwtomation.com/api/providers/outreach/callback` as a redirect URI, exactly as written. Tick every scope the page offers, then click **Save**. Scopes must include everything Awwtomation asks for, or Outreach refuses the sign-in. Changes to Development credentials apply as soon as you save.",
+      "url": "https://developers.outreach.io/apps/",
+      "screen": {
+        "url": "developers.outreach.io/apps",
+        "sidebarActive": "API access",
+        "breadcrumb": "Awwtomation / API access",
+        "bodyTitle": "API access",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "OAuth",
+            "fields": [
+              {
+                "label": "Redirect URI",
+                "value": "https://app.awwtomation.com/api/providers/outreach/callback",
+                "placeholder": null,
+                "mono": true
+              },
+              {
+                "label": "Scopes",
+                "value": "accounts.all, prospects.all, sequences.all, tasks.all, users.all ...",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Save",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Prospects, accounts, sequences and the rest each have their own scope. Reading alone needs .read, and .all covers reading, writing and deleting."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Development credentials",
+      "body": "On the same page, copy the **Development** client ID and secret. A secret is shown only once: if you lose it, click **Regenerate**. They work right away with no approval from Outreach, for up to 10 people in your organization.",
+      "url": "https://developers.outreach.io/apps/",
+      "screen": {
+        "url": "developers.outreach.io/apps",
+        "sidebarActive": "API access",
+        "breadcrumb": "Awwtomation / API access",
+        "bodyTitle": "API access",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Development credentials",
+            "rows": [
+              [
+                "Client ID",
+                "ifamislm1dBb****"
+              ],
+              [
+                "Client secret",
+                "3aQS-HRB3596****"
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Regenerate",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "The secret is shown once, when it is generated."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Enter them in Awwtomation and sign in",
+      "body": "Enter the **Client ID** and **Client secret** in Awwtomation and click **Sign in with Outreach**. Sign in if asked and approve. Outreach warns that the app is not production ready: that is normal for Development credentials, and it is your own app. If you did not tick every scope on the app, open **More options** first and leave ticked only what you ticked there.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "If more than 10 people will connect, publish the app for your organization",
+      "body": "Open the app in the Developer Portal and click **New release**, choose **Internal**, then publish. Internal apps need no review from Outreach. Then use the app's production credentials in Awwtomation. Skip this if 10 people or fewer will connect.",
+      "url": "https://developers.outreach.io/apps/",
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "prospects.all",
+      "why": "Reads, creates, changes and deletes prospects. prospects.read only reads."
+    },
+    {
+      "scope": "accounts.all",
+      "why": "Reads, creates, changes and deletes accounts."
+    },
+    {
+      "scope": "sequences.all",
+      "why": "Reads sequences, and turns them on and off."
+    },
+    {
+      "scope": "sequenceStates.all",
+      "why": "Adds prospects to sequences, and pauses, resumes or finishes them."
+    },
+    {
+      "scope": "tasks.all",
+      "why": "Lists tasks, creates them, completes them and snoozes them."
+    },
+    {
+      "scope": "calls.all",
+      "why": "Lists calls and logs new ones."
+    },
+    {
+      "scope": "mailings.read",
+      "why": "Reads emails and whether each was delivered, opened or replied to. Scheduling an email needs mailings.all if your app's page lists it."
+    },
+    {
+      "scope": "opportunities.all",
+      "why": "Reads and changes opportunities. Needs the Opportunities add-on on your Outreach plan."
+    },
+    {
+      "scope": "users.all",
+      "why": "Lists users, whose ids are the owners of everything else, and invites new ones."
+    },
+    {
+      "scope": "batches.write",
+      "why": "Runs bulk actions. Each also needs the write scope of what it changes, such as accounts.write."
+    },
+    {
+      "scope": "webhooks.all",
+      "why": "Manages webhooks."
+    }
+  ],
+  "verify": "Awwtomation shows Outreach as Connected, and outreach_connection_profile names the person who signed in. outreach_list_prospects returns prospects.",
+  "troubleshooting": [
+    {
+      "problem": "Outreach says the requested scope is invalid",
+      "cause": "Awwtomation asked for a scope your app does not hold, and Outreach then refuses the whole sign-in.",
+      "fix": "On the app's API access page tick every scope and save. Or, in Awwtomation under More options, leave ticked only the scopes your app holds, then connect again."
+    },
+    {
+      "problem": "Outreach shows an error about the redirect URI",
+      "cause": "Awwtomation's redirect URI is not on your app, or differs by a character.",
+      "fix": "On the app's API access page add `https://app.awwtomation.com/api/providers/outreach/callback` and save, then connect again."
+    },
+    {
+      "problem": "\"Outreach did not accept the app's Client ID and Client secret\"",
+      "cause": "A value was mistyped, or the secret was regenerated. Secrets are shown only once.",
+      "fix": "Click Regenerate on the app's API access page, and enter the new secret in Awwtomation. Check that both values come from the Development credentials."
+    },
+    {
+      "problem": "A tool answers 403 and names a scope",
+      "cause": "The connection was not granted that scope.",
+      "fix": "Tick it on the app's API access page and save, then reconnect Outreach with it ticked under More options."
+    },
+    {
+      "problem": "A tool answers 403 with \"You are not authorized to perform that request\"",
+      "cause": "The connection holds the scope, but the Outreach profile of the person who signed in does not allow this.",
+      "fix": "An Outreach admin can change that person's profile, or someone with access can connect instead."
+    },
+    {
+      "problem": "\"Outreach no longer accepts this connection's sign-in\"",
+      "cause": "Nobody used the connection for 14 days, the person's access was removed, or the app's secret changed.",
+      "fix": "Reconnect Outreach and sign in again."
+    },
+    {
+      "problem": "People must sign in again every week",
+      "cause": "Development credentials used by more than 10 people in the organization, or by people in another organization.",
+      "fix": "Publish the app as Internal for your organization, which has no review, and use its production credentials."
+    }
+  ],
+  "apiBaseUrl": "https://api.outreach.io/api/v2",
+  "rateLimits": "10,000 requests an hour for each person. Kaia recordings and transcripts: 3 calls a second and 6,000 a day across the organization. Going over answers 429 with the time the limit resets.",
+  "sources": [
+    "https://developers.outreach.io/api/oauth",
+    "https://developers.outreach.io/api/getting-started",
+    "https://developers.outreach.io/api/making-requests",
+    "https://developers.outreach.io/api/bulk-api",
+    "https://developers.outreach.io/api/custom-objects",
+    "https://developers.outreach.io/guides/managing-apps",
+    "https://developers.outreach.io/guides/outreach-app",
+    "https://developers.outreach.io/client-extensions/your-first-outreach-extension",
+    "https://api.outreach.io/api/v2/schema/openapi.json"
+  ]
+}

@@ -1,0 +1,455 @@
+{
+  "slug": "cloudflare",
+  "credentialSummary": "One Cloudflare API token, prefixed cfut_ and shown once, scoped to the accounts, zones and permissions Awwtomation should manage.",
+  "difficulty": "moderate",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "Cloudflare account on any plan, including Free",
+    "Super Administrator, or a role that includes API token creation, if you want an account-owned token",
+    "Know which zones Awwtomation should touch, because token resources are fixed at creation time"
+  ],
+  "console": {
+    "name": "Cloudflare dashboard",
+    "entryUrl": "https://dash.cloudflare.com/profile/api-tokens",
+    "theme": "light",
+    "brand": "#F6821F",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search for websites, domains and more",
+      "account": "Acme Pty Ltd",
+      "actions": [
+        "Add",
+        "Support",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Profile",
+        "icon": "User",
+        "section": "My Profile"
+      },
+      {
+        "label": "Authentication",
+        "icon": "Lock",
+        "section": "My Profile"
+      },
+      {
+        "label": "API Tokens",
+        "icon": "Key",
+        "section": "My Profile"
+      },
+      {
+        "label": "Sessions",
+        "icon": "Monitor",
+        "section": "My Profile"
+      },
+      {
+        "label": "Notifications",
+        "icon": "Bell",
+        "section": "My Profile"
+      },
+      {
+        "label": "Domains",
+        "icon": "Globe",
+        "section": "Account"
+      },
+      {
+        "label": "Workers & Pages",
+        "icon": "Code",
+        "section": "Account"
+      },
+      {
+        "label": "Security",
+        "icon": "Shield",
+        "section": "Account"
+      },
+      {
+        "label": "Analytics",
+        "icon": "ChartBar",
+        "section": "Account"
+      },
+      {
+        "label": "Manage Account",
+        "icon": "Wrench",
+        "section": "Account"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API Tokens page",
+      "body": "Sign in at `dash.cloudflare.com`, click the **user icon** at the top right and choose **My Profile**, then **API Tokens**. For a token that should outlive your own account, go to **Manage Account → API Tokens** instead.",
+      "url": "https://dash.cloudflare.com/profile/api-tokens",
+      "screen": {
+        "url": "dash.cloudflare.com/profile/api-tokens",
+        "sidebarActive": "API Tokens",
+        "breadcrumb": "My Profile / API Tokens",
+        "bodyTitle": "API Tokens",
+        "bodySubtitle": "Tokens you own, scoped to the accounts, zones and permissions you grant them.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "The legacy Global API Key also lives on this page. It cannot be scoped, so do not use it."
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create Token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Token name",
+              "Permissions",
+              "Last used",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Terraform CI",
+                  "sub": "cfut_****7d31"
+                },
+                "Zone · DNS · Edit",
+                "Mar 4, 2026",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "Old purge script",
+                  "sub": "cfut_****b209"
+                },
+                "Zone · Cache Purge · Purge",
+                "Aug 9, 2025",
+                {
+                  "pill": "Expired",
+                  "tone": "danger"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Token values are never shown again after creation. Only names, permissions and last-used dates stay visible."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Pick a template or start a custom token",
+      "body": "Click **Create Token**, then pick a template such as **Edit zone DNS**, or scroll to **Create Custom Token** and click **Get started**.",
+      "url": null,
+      "screen": {
+        "url": "dash.cloudflare.com/profile/api-tokens",
+        "sidebarActive": "API Tokens",
+        "breadcrumb": "My Profile / API Tokens / Create Token",
+        "bodyTitle": "API token templates",
+        "bodySubtitle": "Start from a template, then edit it before the token is created.",
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "Template",
+              "Description",
+              ""
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Edit zone DNS",
+                  "sub": "Zone · DNS · Edit"
+                },
+                "Edit DNS records for a zone",
+                {
+                  "pill": "Use template",
+                  "tone": "neutral"
+                }
+              ],
+              [
+                {
+                  "t": "Read all resources",
+                  "sub": "Account and Zone · Read"
+                },
+                "Grant read access to all resources in your account",
+                {
+                  "pill": "Use template",
+                  "tone": "neutral"
+                }
+              ],
+              [
+                {
+                  "t": "Edit Cloudflare Workers",
+                  "sub": "Account · Workers Scripts · Edit"
+                },
+                "Edit and deploy Workers scripts",
+                {
+                  "pill": "Use template",
+                  "tone": "neutral"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Create Custom Token",
+            "fields": [],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Get started",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Use a custom token when Awwtomation needs a mix of DNS, cache, firewall and Workers access."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Set the permissions and the resources they apply to",
+      "body": "Name the token `Awwtomation` and add one permission row per group, choosing **Account**, **User** or **Zone** and then **Edit** or **Read**. Restrict **Account Resources** and **Zone Resources** to the accounts and domains Awwtomation should manage.",
+      "url": null,
+      "screen": {
+        "url": "dash.cloudflare.com/profile/api-tokens",
+        "sidebarActive": "API Tokens",
+        "breadcrumb": "My Profile / API Tokens / Create Custom Token",
+        "bodyTitle": "Create Custom Token",
+        "bodySubtitle": "Edit grants full create, read, update, delete and list. Read grants list and read only.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Token name",
+            "fields": [
+              {
+                "label": "Token name",
+                "value": "Awwtomation",
+                "placeholder": "Describe how the token is used",
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": []
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Group",
+              "Permission",
+              "Level"
+            ],
+            "rows": [
+              [
+                "Zone",
+                "Zone",
+                {
+                  "pill": "Read",
+                  "tone": "neutral"
+                }
+              ],
+              [
+                "Zone",
+                "DNS",
+                {
+                  "pill": "Edit",
+                  "tone": "success"
+                }
+              ],
+              [
+                "Zone",
+                "Cache Purge",
+                {
+                  "pill": "Purge",
+                  "tone": "success"
+                }
+              ],
+              [
+                "Account",
+                "Workers Scripts",
+                {
+                  "pill": "Edit",
+                  "tone": "success"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Resources",
+            "fields": [
+              {
+                "label": "Account Resources",
+                "value": "Include · Acme Pty Ltd",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Zone Resources",
+                "value": "Include · All zones from an account",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Client IP Address Filtering",
+                "value": "Not set",
+                "placeholder": "Optional",
+                "mono": false
+              },
+              {
+                "label": "TTL",
+                "value": "No expiry",
+                "placeholder": "Optional",
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Continue to summary",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Client IP Address Filtering and TTL sit just below the resource pickers and are both optional."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Review the summary and create the token",
+      "body": "Check the permission list on the summary screen, then click **Create Token**. Click **Edit token** first if a zone or permission is wrong.",
+      "url": null
+    },
+    {
+      "title": "Copy the token value",
+      "body": "Copy the `cfut_` value from the success screen and paste it into Awwtomation's **API token** field.",
+      "url": null,
+      "screen": {
+        "url": "dash.cloudflare.com/profile/api-tokens",
+        "sidebarActive": "API Tokens",
+        "breadcrumb": "My Profile / API Tokens / Create Token",
+        "bodyTitle": "Create API Token",
+        "bodySubtitle": "The token secret is shown once.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Your API token",
+            "fields": [
+              {
+                "label": "API token",
+                "value": "cfut_****************7d31",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Continue",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The same screen shows a curl command against /user/tokens/verify so you can test the token before pasting it."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Zone · Zone · Read",
+      "why": "Lets Awwtomation list your zones so it can resolve a domain name to a zone ID."
+    },
+    {
+      "scope": "Zone · DNS · Edit",
+      "why": "Needed for the DNS record create, update and delete tools."
+    },
+    {
+      "scope": "Zone · Cache Purge · Purge",
+      "why": "Required for the purge-cache tools."
+    },
+    {
+      "scope": "Zone · Firewall Services · Edit",
+      "why": "Needed to read and change WAF and firewall rules."
+    },
+    {
+      "scope": "Zone · SSL and Certificates · Edit",
+      "why": "Needed for the SSL and TLS settings and certificate tools."
+    },
+    {
+      "scope": "Account · Workers Scripts · Edit",
+      "why": "Needed to list, read or deploy Workers."
+    },
+    {
+      "scope": "Account · Account Analytics · Read",
+      "why": "Needed for the account-level analytics tools."
+    }
+  ],
+  "verify": "Awwtomation shows the connector as Connected and lists your zones, and the token returns \"This API Token is valid and active\" from /user/tokens/verify.",
+  "troubleshooting": [
+    {
+      "problem": "10000 Authentication error",
+      "cause": "The token was pasted with the word Bearer, surrounding quotes or a trailing newline.",
+      "fix": "Paste only the raw cfut_ value with no whitespace."
+    },
+    {
+      "problem": "9109 Unauthorized to access requested resource",
+      "cause": "The permission exists but the zone or account was not included under Zone Resources.",
+      "fix": "Edit the token and add the zone, or switch Zone Resources to All zones from an account."
+    },
+    {
+      "problem": "Tools can read but every write fails",
+      "cause": "The permission row was set to Read rather than Edit.",
+      "fix": "Edit the token, change the level to Edit and save."
+    },
+    {
+      "problem": "The token worked, then stopped",
+      "cause": "A TTL end date was set, or Client IP Address Filtering excludes Awwtomation's egress addresses.",
+      "fix": "Remove the TTL and the IP filter, or create a replacement token without them."
+    },
+    {
+      "problem": "You closed the success screen before copying",
+      "cause": "Cloudflare shows the token secret once.",
+      "fix": "Open the token from the API Tokens list, choose Roll, and copy the new value."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Cloudflare caps API traffic at 1,200 requests per five minutes per user, and dashboard activity counts toward it.",
+      "fix": "Wait five minutes and batch the work."
+    }
+  ],
+  "apiBaseUrl": "https://api.cloudflare.com/client/v4",
+  "rateLimits": "1,200 requests per five-minute period per user, counted cumulatively across the dashboard, API keys and API tokens.",
+  "sources": [
+    "https://developers.cloudflare.com/fundamentals/api/get-started/create-token/",
+    "https://developers.cloudflare.com/fundamentals/api/reference/limits/",
+    "https://developers.cloudflare.com/fundamentals/user-profiles/",
+    "https://developers.cloudflare.com/fundamentals/user-profiles/customize-account/"
+  ]
+}

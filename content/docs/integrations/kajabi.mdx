@@ -1,0 +1,113 @@
+---
+title: "Kajabi"
+description: "Connect Kajabi to manage contacts, customers, offers, products, courses, orders, purchases, and transactions. MCP setup guide for Claude and ChatGPT."
+slug: "kajabi"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://help.kajabi.com/api-reference/authentication"
+tagline: "Connect Kajabi to manage contacts, customers, offers, products, courses, orders, purchases, and transactions."
+---
+You paste the Client ID and Client Secret of a Kajabi User API Key created on Settings, Public API.
+
+<FactRow items={[{"label":"Setup time","value":"6 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.kajabi.com/v1"}]} />
+
+## What you need
+
+- Kajabi Pro plan, or the Public API add-on at $25/mo enabled by support@kajabi.com on a lower plan
+- Owner or Subowner role. Only Owners and Subowners can create API keys
+- A Kajabi account user to attach the key to. The key acts as that user
+
+## Get your Kajabi credentials
+
+<Steps>
+
+<Step>
+
+### Check that the Public API is on your plan
+
+The Public API ships with the **Pro** plan and is a **$25/mo** add-on on every other plan. Email support@kajabi.com to have it switched on.
+
+[Go to this page in Kajabi](https://help.kajabi.com/articles/api-integrations/public-api/using-kajabis-public-api)
+
+</Step>
+
+<Step>
+
+### Open Settings, then Public API
+
+Click **Settings** at the bottom of the left nav, then open **Public API**. Existing keys are listed under **User API Keys**.
+
+[Go to this page in Kajabi](https://app.kajabi.com/admin/settings/public_api)
+
+<StepScreen console={{"name":"Kajabi","theme":"light","brand":"#1F1F1E","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Products","icon":"Boxes"},{"label":"Sales","icon":"CreditCard"},{"label":"Website","icon":"Globe"},{"label":"Marketing","icon":"Megaphone"},{"label":"Contacts","icon":"Users"},{"label":"Analytics","icon":"ChartBar"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Northside Studio","actions":["View site","Help","Notifications"]}}} screen={{"url":"app.kajabi.com/admin/settings/public_api","sidebarActive":"Settings","breadcrumb":"Settings / Public API","bodyTitle":"Public API","bodySubtitle":"Create and manage the API keys other software uses to reach this Kajabi site.","tabs":{"items":["Account Details","Site Details","Users","Billing","Public API","Webhooks"],"active":"Public API"},"elements":[{"kind":"banner","tone":"info","text":"Only Owners and Subowners can create API keys."},{"kind":"toolbar","buttons":[{"label":"Create User API Key","primary":true,"mark":true}]},{"kind":"table","head":["Name","User","Created","Status"],"rows":[[{"t":"Reporting script","sub":"view: permissions only"},"Billy Hunter","Jan 12, 2026",{"pill":"Active","tone":"success"}],[{"t":"Old Zapier key","sub":"Rotated"},"Billy Hunter","Aug 2, 2025",{"pill":"Revoked","tone":"danger"}]]},{"kind":"note","text":"Each row carries a Rotate and a Delete control on the right."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a User API Key
+
+Click **Create User API Key**, name the key `Awwtomation`, and pick the **User** it acts as. Tick the permissions Awwtomation needs and click **Create**.
+
+[Go to this page in Kajabi](https://app.kajabi.com/admin/settings/public_api)
+
+<StepScreen console={{"name":"Kajabi","theme":"light","brand":"#1F1F1E","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Products","icon":"Boxes"},{"label":"Sales","icon":"CreditCard"},{"label":"Website","icon":"Globe"},{"label":"Marketing","icon":"Megaphone"},{"label":"Contacts","icon":"Users"},{"label":"Analytics","icon":"ChartBar"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Northside Studio","actions":["View site","Help","Notifications"]}}} screen={{"url":"app.kajabi.com/admin/settings/public_api","sidebarActive":"Settings","breadcrumb":"Settings / Public API","bodyTitle":"Public API","elements":[{"kind":"modal","title":"Create User API Key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"Enter a name for the key","mono":false},{"label":"User","value":"Billy Hunter (Owner)","placeholder":null,"mono":false}],"checks":[{"label":"view:contacts","checked":true,"hint":"Read contacts and tags"},{"label":"view:customers","checked":true,"hint":"Read customers and granted offers"},{"label":"view:offers","checked":true,"hint":null},{"label":"view:orders","checked":true,"hint":null},{"label":"view:transactions","checked":true,"hint":null},{"label":"create:contacts","checked":false,"hint":"Only needed for write-back"}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Create","primary":true,"mark":true}]},{"kind":"note","text":"The dialog states it will generate API credentials, a client_id and a client_secret, for the selected user."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Client Secret
+
+Find the new card headed **Awwtomation** on the **Public API** page and copy **Client ID** and **Client Secret**.
+
+[Go to this page in Kajabi](https://app.kajabi.com/admin/settings/public_api)
+
+<StepScreen console={{"name":"Kajabi","theme":"light","brand":"#1F1F1E","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Products","icon":"Boxes"},{"label":"Sales","icon":"CreditCard"},{"label":"Website","icon":"Globe"},{"label":"Marketing","icon":"Megaphone"},{"label":"Contacts","icon":"Users"},{"label":"Analytics","icon":"ChartBar"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Northside Studio","actions":["View site","Help","Notifications"]}}} screen={{"url":"app.kajabi.com/admin/settings/public_api","sidebarActive":"Settings","breadcrumb":"Settings / Public API","bodyTitle":"Public API","elements":[{"kind":"banner","tone":"warn","text":"Rotating or deleting a key invalidates every access token granted with it."},{"kind":"kv","title":"Awwtomation","rows":[["Client ID","b7f2c1****a9d4"],["Client secret","kjb_sec_****3f8e"],["User","Billy Hunter"],["Created","Mar 4, 2026"]]},{"kind":"toolbar","buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Rotate","primary":false,"mark":false},{"label":"Delete","primary":false,"mark":false}]},{"kind":"note","text":"Both values stay readable on this card, so you can come back for them."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both values into Awwtomation
+
+Put the Client ID in **Client ID** and the Client Secret in **Client Secret**, then click connect.
+
+</Step>
+
+</Steps>
+
+## Add Kajabi to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Kajabi** to open **Connect Kajabi**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="kajabi" />
+
+**Check and connect.** As you paste, the form checks the credential with Kajabi and shows the account it reached, and whether the key can make changes or is read-only. **Connect Kajabi** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Kajabi while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks Kajabi as Connected and resolves your site name. The first call it makes is GET `https://api.kajabi.com/v1/me` with the minted bearer token.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"400 or 401 from /v1/oauth/token","cause":"The pair is wrong, has been rotated, or you pasted the legacy API Key and API Secret from Settings, Account Details. That older pair is the Zapier credential and does not work against the v1 public API.","fix":"Re-copy both values from Settings, Public API. If the key was rotated, every previously issued access token is dead, so paste the new pair."},{"problem":"403 insufficient permission to access the resource","cause":"The User API Key was created without the permission checkbox that endpoint needs.","fix":"Delete the key and create a new one with the missing view: permissions ticked. Permissions on an existing key cannot be edited in place."},{"problem":"No Public API item under Settings","cause":"The account is not on Pro and has no API add-on, or you are signed in below Subowner level.","fix":"Ask an Owner to create the key, and email support@kajabi.com to add the $25/mo Public API add-on if you are not on Pro."},{"problem":"Everything breaks right after someone clicks Rotate","cause":"Rotate issues a fresh secret and invalidates every access token minted from the old pair.","fix":"Copy the new Client ID and Client Secret from the key card and re-paste them into Awwtomation."},{"problem":"Calls stop working a few hours after connecting","cause":"The access token from the client_credentials grant is short-lived and expires.","fix":"Nothing to change in Awwtomation, which re-mints tokens server-side. If it persists, the key was rotated or deleted in Kajabi."}]} />
+
+## Related links
+
+- [Kajabi API documentation](https://help.kajabi.com/api-reference/authentication)
+- [Kajabi credentials screen](https://app.kajabi.com/admin/settings/public_api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

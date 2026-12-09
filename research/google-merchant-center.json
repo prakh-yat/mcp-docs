@@ -1,0 +1,406 @@
+{
+  "slug": "google-merchant-center",
+  "credentialSummary": "You end up pasting an OAuth Client ID and Client Secret from a Google Cloud project that has the Merchant API enabled and has been registered as a developer against your Merchant Center account.",
+  "difficulty": "moderate",
+  "timeEstimate": "12 min",
+  "prerequisites": [
+    "A Google Merchant Center account with products or a feed",
+    "Admin access level in Merchant Center. Developer registration requires it",
+    "A Google Cloud project where you are Owner or Editor",
+    "The Google Account you sign in with must also be a user on the Merchant Center account"
+  ],
+  "console": {
+    "name": "Google Cloud console",
+    "entryUrl": "https://console.cloud.google.com/auth/clients",
+    "theme": "light",
+    "brand": "#0B57D0",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search (/) for resources, docs, products, and more",
+      "account": "awwtomation-merchant-482910",
+      "actions": [
+        "Cloud Shell",
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Enabled APIs & services",
+        "icon": "Layers",
+        "section": "APIs & Services"
+      },
+      {
+        "label": "Library",
+        "icon": "Boxes",
+        "section": "APIs & Services"
+      },
+      {
+        "label": "Credentials",
+        "icon": "Key",
+        "section": "APIs & Services"
+      },
+      {
+        "label": "Overview",
+        "icon": "House",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Branding",
+        "icon": "Palette",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Audience",
+        "icon": "Users",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Clients",
+        "icon": "Key",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Data access",
+        "icon": "Shield",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Verification center",
+        "icon": "BadgeCheck",
+        "section": "Google Auth Platform"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Enable the Merchant API on a dedicated Cloud project",
+      "body": "Pick or create a project of your own, open **APIs & Services -> Library**, search for **Merchant API**, and click **Enable**. Enable `merchantapi.googleapis.com`, not the legacy Content API for Shopping.",
+      "url": "https://console.cloud.google.com/apis/library/merchantapi.googleapis.com",
+      "screen": {
+        "url": "console.cloud.google.com/apis/library/merchantapi.googleapis.com",
+        "sidebarActive": "Library",
+        "breadcrumb": "APIs & Services / Library / Merchant API",
+        "bodyTitle": "Merchant API",
+        "bodySubtitle": "Programmatic access to Merchant Center products, inventory and reporting.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Merchant API",
+            "fields": [
+              {
+                "label": "Service name",
+                "value": "merchantapi.googleapis.com",
+                "placeholder": null,
+                "mono": true
+              },
+              {
+                "label": "Project",
+                "value": "awwtomation-merchant-482910",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Type",
+                "value": "Google Enterprise API",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Enable",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Related API",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Merchant API",
+                  "sub": "merchantapi.googleapis.com"
+                },
+                {
+                  "pill": "Not enabled",
+                  "tone": "neutral"
+                }
+              ],
+              [
+                {
+                  "t": "Content API for Shopping",
+                  "sub": "shoppingcontent.googleapis.com"
+                },
+                {
+                  "pill": "Legacy",
+                  "tone": "warn"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Same thing from the CLI: gcloud services enable merchantapi.googleapis.com"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Register the Cloud project as a developer on your Merchant Center account",
+      "body": "Sign in with an Admin-level Merchant Center account and call `accounts.developerRegistration.registerGcp` for that account, passing the project you just enabled. Wait about five minutes before your first API call.",
+      "url": "https://developers.google.com/merchant/api/guides/quickstart/registration",
+      "screen": null
+    },
+    {
+      "title": "Fill in the branding and publish the app",
+      "body": "Under **Google Auth Platform -> Branding** set the app name, logo, support email and your homepage, privacy policy and terms links. Then open **Audience** and click **Publish app** if Publishing status reads **Testing**.",
+      "url": "https://console.cloud.google.com/auth/audience",
+      "screen": {
+        "url": "console.cloud.google.com/auth/audience",
+        "sidebarActive": "Audience",
+        "breadcrumb": "Google Auth Platform / Audience",
+        "bodyTitle": "Audience",
+        "bodySubtitle": "The user groups that can authorize your app to access their account data.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Publishing status",
+            "fields": [
+              {
+                "label": "User type",
+                "value": "External",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Publishing status",
+                "value": "Testing",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Publish app",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Branding",
+            "rows": [
+              [
+                "App name",
+                "Awwtomation"
+              ],
+              [
+                "User support email",
+                "support@awwtomation.com"
+              ],
+              [
+                "Application home page",
+                "https://awwtomation.com/"
+              ],
+              [
+                "Privacy policy link",
+                "https://awwtomation.com/legal/privacy-policy/"
+              ]
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Testing-mode external apps get refresh tokens that Google expires after 7 days."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a Web application OAuth client",
+      "body": "Go to **Google Auth Platform -> Clients**, click **Create client**, choose Application type **Web application**, and name it `Awwtomation`. Paste the exact callback URL from the Awwtomation connect form under **Authorized redirect URIs**.",
+      "url": "https://console.cloud.google.com/auth/clients",
+      "screen": {
+        "url": "console.cloud.google.com/auth/clients/create",
+        "sidebarActive": "Clients",
+        "breadcrumb": "Google Auth Platform / Clients / Create client",
+        "bodyTitle": "Create OAuth client ID",
+        "bodySubtitle": "A client ID identifies your app to Google's OAuth 2.0 endpoint.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Merchant API rejects API keys. OAuth 2.0 is the only supported credential."
+          },
+          {
+            "kind": "panel",
+            "title": "Client details",
+            "fields": [
+              {
+                "label": "Application type",
+                "value": "Web application",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Authorized JavaScript origins",
+                "value": "",
+                "placeholder": "https://www.example.com",
+                "mono": true
+              },
+              {
+                "label": "Authorized redirect URIs",
+                "value": "copy the exact callback URL from the Awwtomation connect form",
+                "placeholder": "https://example.com/oauth/callback",
+                "mono": true
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and Client Secret straight away",
+      "body": "Copy both values out of the **OAuth client created** dialog into Awwtomation's **OAuth Client ID** and **OAuth Client Secret** fields. If the dialog is gone, open the client and click **Add secret**.",
+      "url": null,
+      "screen": {
+        "url": "console.cloud.google.com/auth/clients",
+        "sidebarActive": "Clients",
+        "breadcrumb": "Google Auth Platform / Clients",
+        "bodyTitle": "Clients",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "OAuth client created",
+            "fields": [
+              {
+                "label": "Client ID",
+                "value": "4829****-p9q8r7s6t5u4.apps.googleusercontent.com",
+                "mono": true
+              },
+              {
+                "label": "Client secret",
+                "value": "GOCSPX-****-****zN3d",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Download JSON",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "OK",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Type",
+              "Client ID",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Awwtomation",
+                  "sub": "1 secret"
+                },
+                "Web application",
+                "4829****googleusercontent.com",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "After this dialog the console keeps only the last four characters of the secret."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "https://www.googleapis.com/auth/content",
+      "why": "The single Merchant API scope. It covers product feeds and listings, data sources, local and regional inventory, promotions, return policies, account settings and performance reports."
+    }
+  ],
+  "verify": "Awwtomation opens Google's consent screen. Approve it and the connector flips to Connected with your Merchant Center account id shown. Ask the assistant to list a handful of products. Real titles coming back means the API is enabled, the scope is granted, and developer registration went through.",
+  "troubleshooting": [
+    {
+      "problem": "401 \"GCP project with id ... is not registered with the merchant account\"",
+      "cause": "Developer registration was never run for this Cloud project. There is no Merchant Center UI for it, the registerGcp API call is the only way.",
+      "fix": "Run accounts.developerRegistration.registerGcp with an Admin Merchant Center login, then retry after about 5 minutes."
+    },
+    {
+      "problem": "Authentication errors when using an API key",
+      "cause": "Merchant API does not support API keys at all.",
+      "fix": "Use the OAuth client ID and secret. That is what Awwtomation's two fields are for."
+    },
+    {
+      "problem": "Consent succeeds but no products are visible",
+      "cause": "The Google Account that signed in is not a user on the Merchant Center account, or is on a different sub-account.",
+      "fix": "Add that email on the Merchant Center Access and services page with at least Standard access, Admin for registration, then reconnect."
+    },
+    {
+      "problem": "Connection stops working after about a week",
+      "cause": "The OAuth app is still in Testing status, so the refresh token expires in 7 days.",
+      "fix": "Google Auth Platform -> Audience -> Publish app, then reconnect in Awwtomation."
+    },
+    {
+      "problem": "403 SERVICE_DISABLED for merchantapi.googleapis.com",
+      "cause": "The Merchant API is enabled on a different project than the one the OAuth client belongs to.",
+      "fix": "Confirm the project picker matches, then enable Merchant API in APIs & Services -> Library on that project."
+    }
+  ],
+  "apiBaseUrl": "https://merchantapi.googleapis.com",
+  "rateLimits": null,
+  "sources": [
+    "https://developers.google.com/merchant/api",
+    "https://developers.google.com/merchant/api/guides/quickstart",
+    "https://developers.google.com/merchant/api/guides/quickstart/create-project",
+    "https://developers.google.com/merchant/api/guides/quickstart/authentication",
+    "https://developers.google.com/merchant/api/guides/quickstart/registration",
+    "https://developers.google.com/merchant/api/guides/authorization/overview",
+    "https://support.google.com/cloud/answer/15544987",
+    "https://support.google.com/cloud/answer/6158849"
+  ]
+}

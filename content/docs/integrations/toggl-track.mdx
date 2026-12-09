@@ -1,0 +1,105 @@
+---
+title: "Toggl Track"
+description: "Connect Toggl Track to start timers, log time, manage projects, clients and tasks, approve timesheets, and report on hours by client or person."
+slug: "toggl-track"
+authKind: "credentials"
+category: "Productivity & Docs"
+providerDocsUrl: "https://engineering.toggl.com/docs/track/authentication/"
+tagline: "Connect Toggl Track to start timers, log time, manage projects, clients and tasks, approve timesheets, and report on hours by client or person."
+---
+You paste one value into Awwtomation: the API token at the bottom of your Toggl Track profile. Awwtomation then lists the workspaces it reaches and you pick the one this connection is for.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.track.toggl.com/api/v9"},{"label":"Rate limits","value":"Per user per organization, over a sliding hour: Free 30 requests, Starter 240, Premium 600, Enterprise custom, with HTTP 402 past the limit and X-Toggl-Quota-Remaining and X-Toggl-Quota-Resets-In on answers. Requests about your own user data, such as /me, have a limit of 30 an hour. About one request a second is safe; bursts answer 429."}]} />
+
+## What you need
+
+- A Toggl Track account, on any plan including the free one
+- No OAuth app, redirect URL or review is needed: the token is the whole setup
+- This guide is for Toggl Track at track.toggl.com. The newer Toggl 2.0 app has separate accounts and keys, and its keys do not work here
+
+## Get your Toggl Track credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to Toggl Track
+
+Open [track.toggl.com](https://track.toggl.com) and sign in with the account the AI should work as. The token carries your own permissions, so use an admin's account if the AI should manage members, workspace settings or billing.
+
+[Go to this page in Toggl Track](https://track.toggl.com/timer)
+
+</Step>
+
+<Step>
+
+### Open your profile
+
+Click your **profile icon** in the lower left corner of Toggl Track and open your profile. The link above goes straight there.
+
+[Go to this page in Toggl Track](https://track.toggl.com/profile)
+
+<StepScreen console={{"name":"Toggl Track","theme":"light","brand":"#E57CD8","sidebarDark":true,"nav":[{"label":"Timer","icon":"Clock"},{"label":"Reports","icon":"ChartBar"},{"label":"Projects","icon":"Layers"},{"label":"Clients","icon":"Briefcase"},{"label":"Members","icon":"Users"},{"label":"Tags","icon":"Tag"},{"label":"Settings","icon":"Settings"},{"label":"Profile","icon":"CircleUser"}],"topbar":{"search":false,"account":"Sam Lee","actions":[]}}} screen={{"url":"track.toggl.com/profile","sidebarActive":"Profile","breadcrumb":"Profile","bodyTitle":"Profile","elements":[{"kind":"kv","title":"Your details","rows":[["Name","Sam Lee"],["Email","sam@example.com"],["Timezone","Europe/Tallinn"]]},{"kind":"note","text":"The API token is at the very bottom of this page, so scroll all the way down."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy your API token
+
+Scroll to the bottom of the page to **API Token**. Reveal it and copy the whole token, one long string of letters and digits. Do not reset it unless you mean to: resetting stops everything that uses the old token.
+
+[Go to this page in Toggl Track](https://track.toggl.com/profile)
+
+<StepScreen console={{"name":"Toggl Track","theme":"light","brand":"#E57CD8","sidebarDark":true,"nav":[{"label":"Timer","icon":"Clock"},{"label":"Reports","icon":"ChartBar"},{"label":"Projects","icon":"Layers"},{"label":"Clients","icon":"Briefcase"},{"label":"Members","icon":"Users"},{"label":"Tags","icon":"Tag"},{"label":"Settings","icon":"Settings"},{"label":"Profile","icon":"CircleUser"}],"topbar":{"search":false,"account":"Sam Lee","actions":[]}}} screen={{"url":"track.toggl.com/profile","sidebarActive":"Profile","breadcrumb":"Profile","bodyTitle":"Profile","elements":[{"kind":"panel","title":"API Token","note":"Use this token to connect Toggl Track to other apps. Anyone holding it can act as you.","fields":[{"label":"API Token","value":"••••••••••••••••••••••••••••d212","mono":true}],"buttons":[{"label":"Reset","primary":false,"mark":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation and pick the workspace
+
+In Awwtomation, paste the token into **API token** and connect. Awwtomation checks it, then lists every workspace it reaches. Choose the workspace for this connection; to connect another one too, put it in a Awwtomation workspace of its own.
+
+</Step>
+
+</Steps>
+
+## Add Toggl Track to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Toggl Track** to open **Connect Toggl Track**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="toggl-track" />
+
+**Accounts.** The form has no workspace step: you choose the workspaces to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Toggl Track and shows the account it reached, and whether the key can make changes or is read-only. **Connect Toggl Track** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the workspaces to connect
+
+After you sign in, Awwtomation lists the workspaces this login can reach under **Select workspaces to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each workspace becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Toggl Track while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Toggl Track connection Verified with the workspace's name. Asking the AI what timer is running, or how many hours were tracked last week by project, returns them from that workspace.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Toggl Track did not accept this API token. Copy it again from the bottom of your Toggl Track Profile page. If you reset it there, the old one stopped working.\"","cause":"The token was copied only in part, or it was reset on the profile page.","fix":"Open your profile, copy the whole token again and paste it."},{"problem":"\"That is a Toggl 2.0 key. This connector is for Toggl Track: copy the API token from the bottom of your Toggl Track Profile page.\"","cause":"A key starting toggl_sk_ belongs to the separate Toggl 2.0 app.","fix":"Sign in at track.toggl.com and copy the API token from your profile there."},{"problem":"\"Toggl Track's hourly request limit for your account has been reached.\"","cause":"This account has used its requests for the hour, often through another integration using the same token.","fix":"Try again once the hour's count clears. A higher Toggl plan raises the limit."},{"problem":"\"This API token no longer reaches the workspace chosen for this connection.\"","cause":"You were removed from the workspace, or it was deleted.","fix":"Check your membership in Toggl Track, then connect again and pick a workspace you can reach."},{"problem":"The AI says a request was refused because of the plan, with status 402","cause":"Toggl uses 402 both for a used-up hourly limit and for a feature your plan does not include.","fix":"Ask the AI to check the API quota. If there is room left, the feature needs a higher Toggl plan."},{"problem":"Member, workspace or billing changes are refused with status 403","cause":"These need a workspace or organization admin, and the token belongs to a member.","fix":"Have an admin make the change, or connect with an admin's token."}]} />
+
+## Related links
+
+- [Toggl Track API documentation](https://engineering.toggl.com/docs/track/authentication/)
+- [Toggl Track credentials screen](https://track.toggl.com/profile)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

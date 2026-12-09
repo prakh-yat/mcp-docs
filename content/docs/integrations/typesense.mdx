@@ -1,0 +1,113 @@
+---
+title: "Typesense"
+description: "Connect Typesense to search your collections, add and update documents, tune results with synonyms and curation, and manage your clusters."
+slug: "typesense"
+authKind: "credentials"
+category: "Developer & Infrastructure"
+providerDocsUrl: "https://typesense.org/docs/latest/api/api-keys.html"
+tagline: "Connect Typesense to search your collections, add and update documents, tune results with synonyms and curation, and manage your clusters."
+---
+You paste two values into Awwtomation: your Typesense server's address and an API key. On Typesense Cloud both come from the Generate API Keys button on your cluster's page. A Cluster Management API key is optional and adds clusters, backups, logs and billing.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://YOUR-HOST/"},{"label":"Rate limits","value":"Typesense has no HTTP rate limits on its server API by default, though rate limit rules set on your own server can add them. The Typesense Cloud Cluster Management API allows 30 requests a minute per key."}]} />
+
+## What you need
+
+- A Typesense Cloud cluster, or a self-hosted Typesense server reachable from the internet over https. A server on plain http, on a private network or only on your own computer cannot be reached
+- On Typesense Cloud, access to the cluster. On a team account, your role has to allow managing keys
+- Optional: a Cluster Management API key, if you also want the AI to manage clusters, backups and billing
+
+## Get your Typesense credentials
+
+<Steps>
+
+<Step>
+
+### Open your cluster on Typesense Cloud
+
+Sign in at **cloud.typesense.org** and open the cluster you want to connect. If you run Typesense yourself, skip to the step about self-hosted servers.
+
+[Go to this page in Typesense](https://cloud.typesense.org/clusters)
+
+</Step>
+
+<Step>
+
+### Press Generate API Keys
+
+On the cluster's page, click **Generate API Keys**. It gives you the cluster's hostnames, an admin key and a search-only key. A cluster has to have finished starting up first. Use the admin key if the AI should read and change data, and the search-only key if it should only search. Copy the hostname too: it looks like `abc123.a1.typesense.net`. On a cluster with several nodes, use the one without a number after the id.
+
+[Go to this page in Typesense](https://cloud.typesense.org/clusters)
+
+<StepScreen console={{"name":"Typesense Cloud","theme":"light","brand":"#789D37","sidebarDark":false,"nav":[{"label":"Clusters","icon":"Database"},{"label":"Account","icon":"Settings"}],"topbar":{"search":false,"account":"Acme","actions":[]}}} screen={{"url":"cloud.typesense.org/clusters/abc123","sidebarActive":"Clusters","breadcrumb":"Clusters / abc123","bodyTitle":"abc123","bodySubtitle":"In service","elements":[{"kind":"panel","title":"Connect to this cluster","fields":[{"label":"Hostname","value":"abc123.a1.typesense.net","placeholder":null,"mono":true},{"label":"Admin key","value":"cBKq****9Rprk","placeholder":null,"mono":true},{"label":"Search-only key","value":"y7CF****Ki0kL","placeholder":null,"mono":true}],"buttons":[{"label":"Generate API Keys","primary":true,"mark":true}]},{"kind":"banner","tone":"warn","text":"The admin key can do everything on this cluster, including deleting collections. Keep it private."}]}} />
+
+</Step>
+
+<Step>
+
+### Self-hosted: find your address and key
+
+Your address is where the server answers over https, with its port if that is not 443, such as `https://search.example.com:8108`. The admin key is the `--api-key` the server was started with. On a package install, it is in the config file at `/etc/typesense/typesense-server.ini`. Check that `https://your-address/health` opens in a browser and shows `{"ok":true}`.
+
+[Go to this page in Typesense](https://typesense.org/docs/guide/install-typesense.html)
+
+</Step>
+
+<Step>
+
+### Optional: make a Cluster Management API key
+
+Skip this unless the AI should manage clusters, backups, logs or billing. On Typesense Cloud open your **Account** page, scroll to the bottom and click **Read More** next to the question about programmatic access. Pick the key's capabilities, starting with `clusters:read` and `metrics:read`, and click **New Cluster Management API Key**. Copy it now, because it is shown only once.
+
+[Go to this page in Typesense](https://cloud.typesense.org/account/management-api-keys)
+
+<StepScreen console={{"name":"Typesense Cloud","theme":"light","brand":"#789D37","sidebarDark":false,"nav":[{"label":"Clusters","icon":"Database"},{"label":"Account","icon":"Settings"}],"topbar":{"search":false,"account":"Acme","actions":[]}}} screen={{"url":"cloud.typesense.org/account/management-api-keys","sidebarActive":"Account","breadcrumb":"Account / Cluster Management API Keys","bodyTitle":"Cluster Management API Keys","bodySubtitle":"Choose what this key may do.","elements":[{"kind":"panel","title":"Capabilities","fields":[{"label":"Clusters","value":"clusters:read","placeholder":null,"mono":true},{"label":"Metrics","value":"metrics:read","placeholder":null,"mono":true}],"buttons":[{"label":"New Cluster Management API Key","primary":true,"mark":true}]},{"kind":"note","text":"A key's capabilities are chosen when it is made. To change them, make a new key."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the values into Awwtomation and connect
+
+In Awwtomation open **Typesense**, enter the server address and paste the API key. Add the management key under **More options** if you made one. If your key only reaches some collections, name one of them there too. Click **Connect Typesense**. Awwtomation checks that the address is a Typesense server, then that the key works, and names the connection after your server.
+
+[Go to this page in Typesense](https://app.awwtomation.com/marketplace)
+
+</Step>
+
+</Steps>
+
+## Add Typesense to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Typesense** to open **Connect Typesense**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="typesense" />
+
+**Check and connect.** As you paste, the form checks the credential with Typesense and shows the account it reached, and whether the key can make changes or is read-only. **Connect Typesense** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Typesense while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation checks that your address answers as Typesense before it sends the key, then tries the key and marks the connection Verified under your server's address. It notes when the key can only search, when the server is older than version 30, and whether the management key was accepted.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"... does not answer like a Typesense server ...\"","cause":"The address is not your Typesense server, or something else answers there.","fix":"On Typesense Cloud, use the hostname from your cluster's page. On your own server, include the port, and check that `/health` shows `{\"ok\":true}`."},{"problem":"\"We could not reach ... over HTTPS ...\"","cause":"The server is down, the port is wrong, or it only speaks plain http. Typesense serves plain http unless it is given a certificate.","fix":"Give the server a TLS certificate or put an https proxy in front of it, then connect that address. Awwtomation does not send keys over plain http."},{"problem":"\"... is not a public internet address ...\"","cause":"The address points at `localhost` or a private network, which Awwtomation cannot reach.","fix":"Run Typesense somewhere public, such as Typesense Cloud, and connect that address."},{"problem":"\"... refused the connection ...\"","cause":"An IP allowlist or a firewall in front of the cluster blocked the request.","fix":"Allow Awwtomation through it, or remove the restriction, then connect again."},{"problem":"\"Typesense ... did not accept this API key ...\"","cause":"The key is wrong or revoked, or it only reaches named collections, which cannot be checked without one of their names.","fix":"Copy the key again. For a key limited to named collections, enter one of them under **More options**."},{"problem":"\"That is a Cluster Management API key ...\"","cause":"The management key was pasted in the API key field.","fix":"Paste a cluster's admin key in that field, from **Generate API Keys**, and put the management key under **More options**."},{"problem":"A tool answers 401 after connecting","cause":"Typesense uses 401 both for a bad key and for a key that lacks the action. The message names the action the tool needs.","fix":"Reconnect with a key that has it, such as the admin key. If every tool fails this way, the key was revoked."},{"problem":"Synonym or curation tools answer 404","cause":"Version 30 replaced per-collection synonyms and overrides with synonym sets and curation sets, so the tool may be for another version.","fix":"The message names the tool for the other kind. `typesense_overview` shows your server's version."}]} />
+
+## Related links
+
+- [Typesense API documentation](https://typesense.org/docs/latest/api/api-keys.html)
+- [Typesense credentials screen](https://cloud.typesense.org/clusters)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

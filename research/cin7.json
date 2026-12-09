@@ -1,0 +1,153 @@
+{
+  "slug": "cin7",
+  "credentialSummary": "You end up with your Cin7 Omni API Username and the API Key of one API v1 connection, which Awwtomation sends together as HTTP Basic auth.",
+  "difficulty": "moderate",
+  "timeEstimate": "6 min",
+  "prerequisites": [
+    "A Cin7 Omni account. This is the legacy Omni product, not Cin7 Core (formerly DEAR), which uses different credentials",
+    "An administrator user. The Integrations & API settings are admin-only",
+    "A free API connection slot. Cin7 caps how many connections a site may have and only support can raise it"
+  ],
+  "console": {
+    "name": "Cin7 Omni",
+    "entryUrl": "https://go.cin7.com/Cloud/",
+    "theme": "light",
+    "brand": "#0052CC",
+    "sidebarDark": true,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search orders, products, contacts",
+      "account": "Acme Trading Co",
+      "actions": ["Help", "Notifications", "Settings"]
+    },
+    "nav": [
+      {"label": "Dashboard", "icon": "House"},
+      {"label": "Sales", "icon": "ShoppingBag", "badge": "27"},
+      {"label": "Purchases", "icon": "Truck"},
+      {"label": "Production", "icon": "Wrench"},
+      {"label": "Stock", "icon": "Boxes"},
+      {"label": "Products", "icon": "Tag"},
+      {"label": "Contacts", "icon": "Users"},
+      {"label": "Reports", "icon": "ChartBar"},
+      {"label": "Integrations & API", "icon": "Plug", "section": "Settings"},
+      {"label": "Settings", "icon": "Settings", "section": "Settings"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in to Cin7 Omni as an administrator",
+      "body": "Sign in at **go.cin7.com** with an administrator account.",
+      "url": "https://go.cin7.com/Cloud/"
+    },
+    {
+      "title": "Open Settings, then Integrations & API, then API v1",
+      "body": "Open **Settings** from the user menu in the top navigation, then under **Integrations & API** select **API v1**. Copy the **API Username** printed at the top of the page.",
+      "url": null,
+      "screen": {
+        "url": "go.cin7.com/Cloud/ApiSetup",
+        "sidebarActive": "Integrations & API",
+        "breadcrumb": "Settings / Integrations & API / API v1",
+        "bodyTitle": "API v1",
+        "bodySubtitle": "Basic-auth connections into this Cin7 Omni account.",
+        "tabs": {"items": ["API Connections", "Permissions", "API Logs"], "active": "API Connections"},
+        "elements": [
+          {"kind": "kv", "title": "API Setup", "rows": [["API Username", "AcmeTradingCoAPI"], ["Connections used", "2 of 5"]]},
+          {"kind": "toolbar", "buttons": [{"label": "Add New API Connection", "primary": true, "mark": true}]},
+          {"kind": "table", "head": ["App Name", "API Key", "Status", "Created"],
+           "rows": [
+             [{"t": "Warehouse sync", "sub": "3PL bridge"}, "3a91c204-****-****-****-********77e2", {"pill": "Active", "tone": "success"}, "Mar 4, 2026"],
+             [{"t": "Old storefront", "sub": "retired"}, "b7e05f19-****-****-****-********31c4", {"pill": "Disabled", "tone": "neutral"}, "Jun 9, 2025"]
+           ]},
+          {"kind": "note", "text": "The API Username is shared by every connection on the account. Each connection has its own key."}
+        ]
+      }
+    },
+    {
+      "title": "Add a new API connection and copy the key",
+      "body": "Click **Add New API Connection**, enter an **App Name** such as `Awwtomation`, and save. Copy the **API Key** from the confirmation before you close it.",
+      "url": null,
+      "screen": {
+        "url": "go.cin7.com/Cloud/ApiSetup",
+        "sidebarActive": "Integrations & API",
+        "breadcrumb": "Settings / Integrations & API / API v1",
+        "bodyTitle": "Add New API Connection",
+        "tabs": {"items": ["API Connections", "Permissions", "API Logs"], "active": "API Connections"},
+        "elements": [
+          {"kind": "panel", "title": "New API connection",
+           "fields": [{"label": "App Name", "value": "Awwtomation", "placeholder": "e.g. Awwtomation", "mono": false}],
+           "checks": [],
+           "buttons": [{"label": "Cancel", "primary": false}, {"label": "Save", "primary": true, "mark": true}]},
+          {"kind": "modal", "title": "API Key for Awwtomation",
+           "fields": [{"label": "API Key", "value": "8f2c1a90-****-****-****-********20ab", "mono": true}],
+           "buttons": [{"label": "Copy", "primary": true, "mark": true}, {"label": "Close", "primary": false}]},
+          {"kind": "note", "text": "The key is shown once. Lose it and you must use Regenerate Key, which invalidates the old value."}
+        ]
+      }
+    },
+    {
+      "title": "Tick the permissions the connection needs",
+      "body": "Open **Permissions** under the API Connections list, tick read and write for every module the AI should touch, then click **Save**.",
+      "url": null,
+      "screen": {
+        "url": "go.cin7.com/Cloud/ApiSetup",
+        "sidebarActive": "Integrations & API",
+        "breadcrumb": "Settings / Integrations & API / API v1",
+        "bodyTitle": "Permissions",
+        "bodySubtitle": "Awwtomation",
+        "tabs": {"items": ["API Connections", "Permissions", "API Logs"], "active": "Permissions"},
+        "elements": [
+          {"kind": "banner", "tone": "info", "text": "An unticked module returns HTTP 403 naming that resource."},
+          {"kind": "panel", "title": "Awwtomation permissions",
+           "fields": [],
+           "checks": [
+             {"label": "Products (read/write)", "checked": true, "hint": "Products, variants and pricing tools."},
+             {"label": "Stock (read/write)", "checked": true, "hint": "Stock on hand and level adjustments."},
+             {"label": "Sales Orders (read/write)", "checked": true, "hint": null},
+             {"label": "Purchase Orders (read/write)", "checked": true, "hint": null},
+             {"label": "Branches (read)", "checked": true, "hint": "Warehouse and location lookups."},
+             {"label": "Contacts (read/write)", "checked": false, "hint": "Tick this to let the AI read or edit customers."}
+           ],
+           "buttons": [{"label": "Save", "primary": true, "mark": true}]}
+        ]
+      }
+    },
+    {
+      "title": "Paste both values into Awwtomation",
+      "body": "Enter the **API Username** from step 2 and the **API Key** from step 3 into Awwtomation.",
+      "url": null,
+      "screen": {
+        "url": "go.cin7.com/Cloud/ApiSetup",
+        "sidebarActive": "Integrations & API",
+        "breadcrumb": null,
+        "bodyTitle": "API v1",
+        "elements": [
+          {"kind": "kv", "title": "What Awwtomation needs", "rows": [["API Username", "AcmeTradingCoAPI"], ["API Key", "8f2c1a90-****-****-****-********20ab"], ["Auth", "Authorization: Basic against https://api.cin7.com/api/v1"]]}
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {"scope": "Products (read/write)", "why": "Backs the product, variant and pricing tools."},
+    {"scope": "Stock (read/write)", "why": "Needed to read stock on hand and adjust levels per warehouse."},
+    {"scope": "Purchase Orders (read/write)", "why": "Needed to create and update purchase orders."},
+    {"scope": "Branches (read)", "why": "Warehouse and location lookups fail with a 403 mentioning Branches if this is unticked."}
+  ],
+  "verify": "Awwtomation shows the Cin7 Omni connection as Connected and a product or stock listing tool returns items from your Cin7 catalogue.",
+  "troubleshooting": [
+    {"problem": "401 Unauthorized", "cause": "The API Username and API Key are mismatched, or the key was regenerated after you copied it.", "fix": "Recheck the username on the API v1 page and regenerate the connection key, then reconnect with the fresh pair."},
+    {"problem": "403 mentioning a resource such as Branches", "cause": "That module is unticked in the connection's Permissions.", "fix": "Open Permissions under API Connections, tick the module, click Save, and retry."},
+    {"problem": "\"Unable to create more than X API connections\"", "cause": "The account has used all of its allotted connection slots.", "fix": "Delete an unused connection, or ask Cin7 Omni support to add the new one for you."},
+    {"problem": "Credentials rejected and your account looks nothing like the screens above", "cause": "You are on Cin7 Core, formerly DEAR, which uses an Account ID and Application Key instead.", "fix": "Use the Cin7 Core connector, not this one."},
+    {"problem": "429 Too Many Requests", "cause": "You exceeded 3 calls a second, 60 a minute or 5,000 a day.", "fix": "Slow the tool calls down and prefer filtered queries on modified date instead of full listings."}
+  ],
+  "apiBaseUrl": "https://api.cin7.com/api/v1",
+  "rateLimits": "Three calls a second, 60 a minute and 5,000 a day. Anything beyond returns HTTP 429.",
+  "sources": [
+    "https://help.omni.cin7.com/hc/en-us/articles/10015165519503-Set-up-a-Cin7-Omni-API-connection",
+    "https://help.omni.cin7.com/hc/en-us/articles/10015173233295-Test-a-Cin7-Omni-API-connection",
+    "https://api.cin7.com/api",
+    "https://docs.prospect365.com/en/articles/4210894-setting-up-integration-to-cin7-omni",
+    "https://support.getdropstream.com/hc/en-us/articles/21880141916563-Cin7-Omni-Gather-API-Credentials",
+    "https://go.cin7.com/Cloud/Login.aspx"
+  ]
+}

@@ -1,0 +1,104 @@
+---
+title: "Rewardful"
+description: "Connect Rewardful to see your top affiliates, track referrals and commissions, manage campaigns and links, and record payouts."
+slug: "rewardful"
+authKind: "credentials"
+category: "Ads & Social"
+providerDocsUrl: "https://developers.rewardful.com/rest-api/overview"
+tagline: "Connect Rewardful to see your top affiliates, track referrals and commissions, manage campaigns and links, and record payouts."
+---
+You paste one value into Awwtomation: the API Secret from Company settings in Rewardful. One secret belongs to one Rewardful company, so there is nothing to choose afterwards.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.getrewardful.com/v1"}]} />
+
+## What you need
+
+- A Rewardful account on any plan: Rewardful lists REST API access on Starter, Growth and Enterprise
+- Access to Company settings in your Rewardful dashboard
+- Nothing to apply for: the secret works straight away
+- More than one campaign, invite-only campaigns, extra affiliate links and a Stripe coupon on a campaign may need a Growth or Enterprise plan
+
+## Get your Rewardful credentials
+
+<Steps>
+
+<Step>
+
+### Open Company settings
+
+Sign in to Rewardful and open **Company settings**. The direct link is `app.getrewardful.com/company/edit`.
+
+[Go to this page in Rewardful](https://app.getrewardful.com/company/edit)
+
+<StepScreen console={{"name":"Rewardful","theme":"light","brand":"#1884FF","sidebarDark":false,"nav":[{"label":"Campaigns","icon":"Megaphone"},{"label":"Affiliates","icon":"Users"},{"label":"Referrals","icon":"UserPlus"},{"label":"Commissions","icon":"Coins"},{"label":"Payouts","icon":"Wallet"},{"label":"Company settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.getrewardful.com/company/edit","sidebarActive":"Company settings","breadcrumb":"Company settings","bodyTitle":"Company settings","elements":[{"kind":"banner","tone":"info","text":"This page shows two values. Awwtomation needs the API Secret."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the API Secret
+
+Copy the **API Secret**. The page also shows an **API Key**: that one is only for the tracking script on your website, and the API refuses it. The secret gives full access to your Rewardful account, so do not share it anywhere else.
+
+[Go to this page in Rewardful](https://app.getrewardful.com/company/edit)
+
+<StepScreen console={{"name":"Rewardful","theme":"light","brand":"#1884FF","sidebarDark":false,"nav":[{"label":"Campaigns","icon":"Megaphone"},{"label":"Affiliates","icon":"Users"},{"label":"Referrals","icon":"UserPlus"},{"label":"Commissions","icon":"Coins"},{"label":"Payouts","icon":"Wallet"},{"label":"Company settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.getrewardful.com/company/edit","sidebarActive":"Company settings","breadcrumb":"Company settings","bodyTitle":"Company settings","elements":[{"kind":"panel","title":"API","fields":[{"label":"API Key","value":"abc123","hint":"For the tracking script. Not this one."},{"label":"API Secret","value":"****************","hint":"Copy this one"}],"buttons":[{"label":"Copy API Secret","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+Paste the **API Secret** into Awwtomation's Rewardful form and click **Connect**. Awwtomation checks it with Rewardful and labels the connection with your default campaign's name.
+
+[Go to this page in Rewardful](https://developers.rewardful.com/rest-api/overview)
+
+</Step>
+
+<Step>
+
+### Check it is connected
+
+The Rewardful card in Awwtomation reads **Connected**, with your default campaign's name. New connections start read-only, so adding affiliates, recording sales and marking payouts as paid wait until an owner or admin allows write actions in Awwtomation.
+
+<StepScreen console={{"name":"Rewardful","theme":"light","brand":"#1884FF","sidebarDark":false,"nav":[{"label":"Campaigns","icon":"Megaphone"},{"label":"Affiliates","icon":"Users"},{"label":"Referrals","icon":"UserPlus"},{"label":"Commissions","icon":"Coins"},{"label":"Payouts","icon":"Wallet"},{"label":"Company settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.awwtomation.com","sidebarActive":null,"breadcrumb":"Connectors / Rewardful","bodyTitle":"Rewardful","elements":[{"kind":"kv","title":"Connection","rows":[["Status","Connected"],["Account","Friends of Acme"],["Access","Read only"]]}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Rewardful to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Rewardful** to open **Connect Rewardful**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="rewardful" />
+
+**Check and connect.** As you paste, the form checks the credential with Rewardful and shows the account it reached, and whether the key can make changes or is read-only. **Connect Rewardful** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Rewardful while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Rewardful connector as Connected, labelled with your default campaign's name, after one read of your campaigns.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Rewardful did not accept this","cause":"The API Key was copied instead of the API Secret, or the secret was copied only in part, or it has been rotated.","fix":"Open Company settings in Rewardful and copy the API Secret in full, then connect again."},{"problem":"Rewardful is limiting requests","cause":"Rewardful allows about 45 requests per 30 seconds, shared by everything using this secret.","fix":"Wait a minute and try again. If your own scripts use the same secret, space them out."},{"problem":"Creating an extra affiliate link is refused","cause":"Rewardful's API docs limit extra links to Growth and Enterprise plans, or the code is already in use.","fix":"Check your plan in Rewardful, or try another code. Codes can hold only letters, numbers and dashes."},{"problem":"Creating a campaign is refused","cause":"Rewardful's Starter plan allows one campaign and no invite-only campaigns, and its API docs limit a Stripe coupon on a campaign to Growth and Enterprise.","fix":"Check your plan in Rewardful, or change the existing campaign instead."},{"problem":"Creating an affiliate coupon is refused","cause":"The affiliate's campaign has no campaign coupon yet.","fix":"Add a coupon to the campaign in the Rewardful dashboard. The code you assign must match the one in Stripe exactly."},{"problem":"A sale cannot be changed","cause":"Sales from a payment processor such as Stripe or Paddle cannot be changed by hand.","fix":"Refund it at the processor. Only sales you recorded yourself can be edited."},{"problem":"A payout says processing after marking it paid","cause":"This is normal. Rewardful queues the change.","fix":"Read the payout again shortly. It moves to paid on its own."},{"problem":"You think the API Secret has leaked","cause":"Rewardful rotates the secret on request.","fix":"Contact Rewardful to rotate it, then connect again in Awwtomation with the new one."}]} />
+
+## Related links
+
+- [Rewardful API documentation](https://developers.rewardful.com/rest-api/overview)
+- [Rewardful credentials screen](https://app.getrewardful.com/company/edit)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

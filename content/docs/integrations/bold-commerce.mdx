@@ -1,0 +1,103 @@
+---
+title: "Bold Commerce"
+description: "Connect Bold Commerce to manage subscriptions, checkout orders and refunds, price rules and discount codes, products and customers."
+slug: "bold-commerce"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developer.boldcommerce.com/guides/checkout/quick-start"
+tagline: "Connect Bold Commerce to manage subscriptions, checkout orders and refunds, price rules and discount codes, products and customers."
+---
+You paste one API access token from Bold Account Center into Awwtomation. Bold gives each store its own token, so Awwtomation reads the shop from the token and the connection is locked to that shop.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.boldcommerce.com"},{"label":"Rate limits","value":"About 10 requests a second per API, per user. Over that, Bold answers 429 and asks you to wait one second. The store's platform can set its own limits too."}]} />
+
+## What you need
+
+- A Bold Account Center login for the organization the shop belongs to. Sign up at account.boldcommerce.com if you do not have one.
+- The Bold products you want the AI to use already set up on the shop. A tool for a product the shop does not have answers that nothing was found.
+- A decision on what the AI may change: View scopes for a look-only connection, Manage scopes for the areas it should edit.
+
+## Get your Bold Commerce credentials
+
+<Steps>
+
+<Step>
+
+### Open API access tokens
+
+Sign in to [Bold Account Center](https://account.boldcommerce.com/), choose **API access tokens** in the left-hand menu, then click **Create API access token**.
+
+[Go to this page in Bold Commerce](https://account.boldcommerce.com/)
+
+<StepScreen console={{"name":"Bold Account Center","theme":"light","brand":"#E60046","sidebarDark":false,"nav":[{"label":"API access tokens","icon":"KeyRound"}],"topbar":{"search":false,"searchPlaceholder":null,"account":"Acme Coffee Co.","actions":["Help"]}}} screen={{"url":"account.boldcommerce.com","sidebarActive":"API access tokens","breadcrumb":"API access tokens","bodyTitle":"API access tokens","bodySubtitle":"Tokens for your own integrations with this store.","elements":[{"kind":"toolbar","buttons":[{"label":"Create API access token","primary":true,"mark":true}]},{"kind":"note","text":"This view is a simplified sketch: the labels on your page may differ slightly."}]}} />
+
+</Step>
+
+<Step>
+
+### Name it and tick the scopes
+
+Enter a name such as `Awwtomation` in **API access token name**, then tick the scopes. For every tool to work, tick all of them under Core, Checkout, Subscriptions and Price Rules. For a look-only connection, tick only the View scopes. Always include **Shops** read, because it tells Awwtomation which shop the token is for. Click **Create**.
+
+[Go to this page in Bold Commerce](https://account.boldcommerce.com/)
+
+<StepScreen console={{"name":"Bold Account Center","theme":"light","brand":"#E60046","sidebarDark":false,"nav":[{"label":"API access tokens","icon":"KeyRound"}],"topbar":{"search":false,"searchPlaceholder":null,"account":"Acme Coffee Co.","actions":["Help"]}}} screen={{"url":"account.boldcommerce.com","sidebarActive":"API access tokens","breadcrumb":"API access tokens / Create API access token","bodyTitle":"Create API access token","bodySubtitle":"Name the token, then choose what it may do.","elements":[{"kind":"panel","title":"Token","fields":[{"label":"API access token name","value":"Awwtomation","mono":false},{"label":"Core","value":"Shops read, Products, Customers, Orders, Shop settings","mono":false},{"label":"Checkout","value":"Payments","mono":false},{"label":"Subscriptions","value":"Subscriptions, Subscription groups","mono":false},{"label":"Price Rules","value":"Rulesets, Order conditions, Discount codes","mono":false}],"buttons":[{"label":"Create","primary":true,"mark":true}]},{"kind":"note","text":"Give Awwtomation its own token so you can remove it without breaking other integrations."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the API access token
+
+A dialog shows a shared secret and the API access token. Copy the **API access token**. Awwtomation does not need the shared secret. Both disappear when you close the dialog, so copy the token before you click **Done**.
+
+[Go to this page in Bold Commerce](https://account.boldcommerce.com/)
+
+<StepScreen console={{"name":"Bold Account Center","theme":"light","brand":"#E60046","sidebarDark":false,"nav":[{"label":"API access tokens","icon":"KeyRound"}],"topbar":{"search":false,"searchPlaceholder":null,"account":"Acme Coffee Co.","actions":["Help"]}}} screen={{"url":"account.boldcommerce.com","sidebarActive":"API access tokens","breadcrumb":"API access tokens / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Your new token","elements":[{"kind":"banner","tone":"warn","text":"Bold shows these once. Copy the token before closing this dialog."},{"kind":"kv","title":"Credentials","rows":[["Shared secret","****************************a91f"],["API access token","****************************7c1e"]]},{"kind":"toolbar","buttons":[{"label":"Done","primary":true,"mark":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+In Awwtomation, paste the token into **API access token** and click **Connect Bold Commerce**. Awwtomation asks Bold which shop the token belongs to and shows the connection under that shop's name.
+
+</Step>
+
+</Steps>
+
+## Add Bold Commerce to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Bold Commerce** to open **Connect Bold Commerce**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="bold-commerce" />
+
+**Check and connect.** As you paste, the form checks the credential with Bold Commerce and shows the account it reached, and whether the key can make changes or is read-only. **Connect Bold Commerce** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Bold Commerce while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Bold Commerce as Verified under your shop's name. Asking the AI which shop it is connected to, or how many subscriptions are active, returns real answers.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Bold did not accept this API access token","cause":"Bold answered 401: the token was copied incompletely, or it has been deleted.","fix":"Make a new token in Bold Account Center under API access tokens, since Bold shows each one only once, and paste it again."},{"problem":"Bold refused this token","cause":"Bold answered 403 when Awwtomation asked which shop the token belongs to. The token most likely has no Shops read scope.","fix":"Make a new token that includes Shops read, and connect again."},{"problem":"Bold could not find a shop for this token","cause":"Bold answered 404 for the token's shop.","fix":"Check in Bold Account Center that the shop is connected to your organization, then make the token again."},{"problem":"A tool answers that the token probably lacks a scope","cause":"The token was made without that scope. Awwtomation names the scope in the answer.","fix":"Make a new token with that scope added, then reconnect Bold Commerce with it."},{"problem":"A tool says Bold found nothing with that id","cause":"The id belongs to another list, or the shop does not have that Bold product. Bold keeps separate customer lists with different ids for the shop and for Subscriptions.","fix":"Get the id from the matching list tool, such as bold_list_subscription_customers for subscription tools."},{"problem":"Bold would not open a checkout order","cause":"Bold refused to open that order by its public id, which may be wrong.","fix":"Check the public_order_id, which comes from bold_initialize_order or the store order's bold_cashier_public_order_id note attribute."}]} />
+
+## Related links
+
+- [Bold Commerce API documentation](https://developer.boldcommerce.com/guides/checkout/quick-start)
+- [Bold Commerce credentials screen](https://account.boldcommerce.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

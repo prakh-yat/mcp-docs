@@ -1,0 +1,113 @@
+---
+title: Codex
+seoTitle: Connect Codex to Awwtomation MCP
+description: Connect Codex to Awwtomation with codex mcp add or config.toml, sign in with codex mcp login, and use it in the Codex CLI, IDE extension and desktop app.
+---
+
+Codex adds Awwtomation with one command or a short block in `~/.codex/config.toml`. You then sign in once, Codex stores the token itself, and the same setup works in the Codex CLI, the IDE extension and the ChatGPT desktop app.
+
+<FactRow
+  items={[
+    { label: "Server name", value: "awwtomation" },
+    { label: "URL", value: "https://app.awwtomation.com/mcp" },
+    { label: "Config file", value: "~/.codex/config.toml" },
+    { label: "Sign-in", value: "codex mcp login awwtomation" }
+  ]}
+/>
+
+## Connect Codex to Awwtomation
+
+<Steps>
+<Step>
+
+### Add the server
+
+<Tabs items={["Command", "config.toml"]}>
+<Tab value="Command">
+
+```bash
+codex mcp add awwtomation --url https://app.awwtomation.com/mcp
+```
+
+</Tab>
+<Tab value="config.toml">
+
+Add this block to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.awwtomation]
+url = "https://app.awwtomation.com/mcp"
+```
+
+</Tab>
+</Tabs>
+
+</Step>
+<Step>
+
+### Sign in
+
+```bash
+codex mcp login awwtomation
+```
+
+Codex registers itself with Awwtomation and opens the consent screen in your browser. In the desktop app or the IDE extension, press **Authenticate** on the server instead.
+
+</Step>
+<Step>
+
+### Approve the connectors
+
+Sign in to Awwtomation if you are not already, tick the connections Codex may reach, and press **Authorize**. Codex keeps the token, so you do not copy anything back.
+
+</Step>
+<Step>
+
+### Confirm
+
+List the configured servers and check awwtomation is there:
+
+```bash
+codex mcp list
+```
+
+Inside Codex, `/mcp` shows the same thing. Ask Codex to `list_connections` to see what it was granted.
+
+</Step>
+</Steps>
+
+<Callout type="warn">
+  ChatGPT on the web does not read the Codex configuration. To use Awwtomation there, follow the [ChatGPT guide](/docs/clients/chatgpt/).
+</Callout>
+
+## Troubleshooting
+
+<Troubleshooting
+  items={[
+    {
+      problem: "The desktop app or IDE extension does not show Awwtomation",
+      cause: "Both read the same config as the CLI, but only after a restart.",
+      fix: "Press Restart in the app (Restart extension in the IDE), then press Authenticate on the server."
+    },
+    {
+      problem: "Awwtomation is in Codex but not in ChatGPT on the web",
+      cause: "ChatGPT on the web keeps its own list of MCP servers.",
+      fix: "Add Awwtomation there separately with the ChatGPT steps."
+    },
+    {
+      problem: "The wrong workspace shows up",
+      cause: "The consent screen decides which workspaces Codex sees.",
+      fix: "Remove awwtomation from Codex, add it again, sign in and tick the right workspace. Sign out of any other Awwtomation account in that browser first."
+    },
+    {
+      problem: "A connector says it needs reconnecting",
+      cause: "The tool's own sign-in lapsed inside Awwtomation.",
+      fix: "Reconnect the connector in Awwtomation. Codex picks it up again on its next request."
+    }
+  ]}
+/>
+
+## Related
+
+- [OpenCode](/docs/clients/opencode/) and [Claude Code](/docs/clients/claude-code/) are other terminal agents that work the same way.
+- [OpenAI's Codex MCP documentation](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)

@@ -1,0 +1,49 @@
+---
+title: Awwtomation documentation
+seoTitle: "Awwtomation Docs: connect {count} business tools to AI clients"
+description: Connect your business tools to Claude, ChatGPT, Codex and other MCP clients through one hosted URL, with a step-by-step setup guide for each integration.
+hero: true
+---
+
+<Hero
+  title="Give your AI clients your business tools."
+  subtitle="Awwtomation turns the SaaS you already pay for into Model Context Protocol tools. Bring your own credentials, keep them encrypted, and reach every connected tool from Claude, ChatGPT, Codex, OpenCode or any spec-compliant MCP client."
+  primary={{ label: "Quickstart", href: "/docs/get-started/quickstart" }}
+  secondary={{ label: "Browse integrations", href: "/docs/integrations" }}
+/>
+
+## Start here
+
+<FeatureGrid items={[
+  { icon: "Rocket", title: "Quickstart", description: "Connect your first tool and call it from Claude in about five minutes.", href: "/docs/get-started/quickstart" },
+  { icon: "Plug", title: "Browse integrations", description: "Step-by-step credential setup for every connector.", href: "/docs/integrations" },
+  { icon: "Boxes", title: "Core concepts", description: "Organizations, workspaces, connections and MCP instances.", href: "/docs/concepts/organizations-and-workspaces" },
+  { icon: "MonitorSmartphone", title: "Connect an AI client", description: "Point Claude, ChatGPT, Codex or OpenCode at your gateway.", href: "/docs/clients/claude-desktop" }
+]} />
+
+## Supported tools
+
+<LogoWall count={48} />
+
+## How it fits together
+
+Every connection is scoped to a workspace, authenticates with your own provider
+credentials, and reaches an AI client only after an explicit OAuth consent step. Access is
+re-resolved from the database on every request, so revoking a connector takes effect on the
+next call rather than when a token expires.
+
+<Callout type="info">
+  Provider credentials are encrypted with AES-256-GCM and never leave the server. Your AI
+  client receives tool results, never the underlying API key.
+</Callout>
+
+## Before you commit to a date
+
+More than 100 connectors are gated behind vendor approval. Gmail needs restricted-scope
+verification plus an annual security assessment. A new Google Ads developer token usually gets
+Explorer Access, which reaches live accounts but caps them at 2,880 operations a day until
+Basic Access is granted.
+
+<Cards>
+  <Card title="Connectors that need approval" href="/docs/get-started/approval-required" description="Which integrations require developer registration or app review, and how long each takes." />
+</Cards>

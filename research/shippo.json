@@ -1,0 +1,307 @@
+{
+  "slug": "shippo",
+  "credentialSummary": "You end up pasting a single Shippo API token into Awwtomation, either shippo_live_… for real postage or shippo_test_… for mock labels.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Shippo account. The free pay-as-you-go tier is enough.",
+    "An account role that can see API Configuration. Shippo hides Developer keys from restricted users.",
+    "A funded Shippo account if you want a live key, because a live token buys real postage.",
+    "A free slot. Shippo allows two active live tokens and two active test tokens per account."
+  ],
+  "console": {
+    "name": "Shippo",
+    "entryUrl": "https://portal.goshippo.com/api-config/api",
+    "theme": "light",
+    "brand": "#1F7A54",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "searchPlaceholder": "Search shipments",
+      "account": "Acme Supply Co.",
+      "actions": [
+        "Help",
+        "Account"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Overview",
+        "icon": "Package",
+        "section": "Activity"
+      },
+      {
+        "label": "Labels",
+        "icon": "FileText",
+        "section": "Activity"
+      },
+      {
+        "label": "Status",
+        "icon": "Activity",
+        "section": "Activity"
+      },
+      {
+        "label": "Carrier accounts",
+        "icon": "Truck",
+        "section": "Settings"
+      },
+      {
+        "label": "Labels",
+        "icon": "Tag",
+        "section": "Settings"
+      },
+      {
+        "label": "Parcel templates",
+        "icon": "Boxes",
+        "section": "Settings"
+      },
+      {
+        "label": "Webhooks",
+        "icon": "Webhook",
+        "section": "API Configuration"
+      },
+      {
+        "label": "Developer keys",
+        "icon": "Key",
+        "section": "API Configuration"
+      },
+      {
+        "label": "Billing",
+        "icon": "CreditCard",
+        "section": "Account"
+      },
+      {
+        "label": "Invoices",
+        "icon": "Receipt",
+        "section": "Account"
+      },
+      {
+        "label": "Plan",
+        "icon": "BadgeCheck",
+        "section": "Account"
+      },
+      {
+        "label": "Profile",
+        "icon": "User",
+        "section": "Account"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in to the Shippo API portal",
+      "body": "Open **portal.goshippo.com/api-config/api** and sign in with your Shippo credentials. The app also answers on **apps.goshippo.com**.",
+      "url": "https://portal.goshippo.com/api-config/api",
+      "screen": null
+    },
+    {
+      "title": "Open API Configuration and Developer keys",
+      "body": "In the **API Configuration** menu select **Developer keys**. The page splits into **Live keys** and **Test keys**.",
+      "url": "https://portal.goshippo.com/api-config/api",
+      "screen": {
+        "url": "portal.goshippo.com/api-config/api",
+        "sidebarActive": "Developer keys",
+        "breadcrumb": "API Configuration / Developer keys",
+        "bodyTitle": "Developer keys",
+        "bodySubtitle": "Tokens that authenticate your calls to the Shippo API.",
+        "elements": [
+          {
+            "kind": "note",
+            "text": "Live keys allow you to authenticate API requests in your production environment. You can create a maximum of two live keys."
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create new live key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Key",
+              "Created",
+              "Actions"
+            ],
+            "rows": [
+              [
+                "••••••••19ba",
+                "29 Nov 2023, 10:42 am GMT",
+                "Delete"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Test keys allow you to authenticate API requests in your test environment. You can create a maximum of two test keys."
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create new test key",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Key",
+              "Created",
+              "Actions"
+            ],
+            "rows": [
+              [
+                "••••••••f853",
+                "18 Nov 2022, 0:08 pm GMT",
+                "Delete"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Live and test keys are separate credentials and their data never mixes. Shippo does not name keys, so the last four characters are how you tell them apart."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create the key",
+      "body": "Click **Create new live key** for production, or **Create new test key** for mock labels.",
+      "url": "https://portal.goshippo.com/api-config/api",
+      "screen": {
+        "url": "portal.goshippo.com/api-config/api",
+        "sidebarActive": "Developer keys",
+        "breadcrumb": "API Configuration / Developer keys",
+        "bodyTitle": "Developer keys",
+        "bodySubtitle": "Tokens that authenticate your calls to the Shippo API.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Shippo creates the key as soon as you click. There is no name or scope to fill in first."
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create new live key",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Create new test key",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Once two keys of that type exist the button greys out and the page reads 'A maximum of two tokens have been created.' Delete an old key to free a slot."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token before closing the dialog",
+      "body": "Copy the full token from the dialog, then click **Close**.",
+      "url": null,
+      "screen": {
+        "url": "portal.goshippo.com/api-config/api",
+        "sidebarActive": "Developer keys",
+        "breadcrumb": "API Configuration / Developer keys",
+        "bodyTitle": "Developer keys",
+        "bodySubtitle": "Tokens that authenticate your calls to the Shippo API.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Copy your API key",
+            "fields": [
+              {
+                "label": "Live token",
+                "value": "shippo_live_****9c31",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Close",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "danger",
+            "text": "You can only see your full API key once. Store it in a secure place."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation",
+      "body": "Put the value in Awwtomation's **API Token** field and save. Paste the raw token only, starting with `shippo_live_` or `shippo_test_`.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Live vs test mode",
+      "why": "A shippo_live_ token buys real postage and charges the account. A shippo_test_ token creates mock labels only, and the two modes share no data."
+    },
+    {
+      "scope": "Full account access",
+      "why": "A Shippo token is unscoped. It can rate-shop, purchase and refund labels, and read every shipment and address on the account."
+    },
+    {
+      "scope": "Two tokens per mode",
+      "why": "Shippo caps each account at two active live tokens and two active test tokens, which is what makes rotation possible without downtime."
+    }
+  ],
+  "verify": "Awwtomation shows the Shippo connector as Connected and a test call such as listing addresses returns JSON instead of \"Authentication credentials were not provided.\"",
+  "troubleshooting": [
+    {
+      "problem": "\"Authentication credentials were not provided\" or 401",
+      "cause": "The token was pasted with the ShippoToken prefix attached, or it was truncated on copy.",
+      "fix": "Paste only the raw token starting with shippo_live_ or shippo_test_. Awwtomation adds the ShippoToken prefix itself."
+    },
+    {
+      "problem": "Labels come back as mock labels with no tracking",
+      "cause": "A test token is connected.",
+      "fix": "Create a live key under Developer keys and re-save the connection with the shippo_live_ token."
+    },
+    {
+      "problem": "The token was never copied before the dialog closed",
+      "cause": "Shippo displays the full key only at creation time and masks it afterwards.",
+      "fix": "Delete that key from Developer keys and create a new one, copying it before you click Close."
+    },
+    {
+      "problem": "The create button is greyed out and the page reads \"A maximum of two tokens have been created\"",
+      "cause": "The account already holds two active tokens of that type.",
+      "fix": "Delete a key you no longer use from the Key list under Developer keys, then create the new one."
+    }
+  ],
+  "apiBaseUrl": "https://api.goshippo.com",
+  "rateLimits": "Per-endpoint and per-minute, quoted as live / test. Most objects (Address, Parcel, Shipment, Rate, Transaction, Customs, Refund, Manifest, Carrier Account) allow 500 / 50 POST, 4000 / 400 GET single, 50 / 10 GET multiple and 500 / 50 PUT. Batch is 50 / 10 POST and Tracking 750 / 50. Exceeding a limit returns HTTP 429.",
+  "sources": [
+    "https://docs.goshippo.com/docs/guides_general/authentication/",
+    "https://docs.goshippo.com/api-concepts/rate-limits",
+    "https://support.goshippo.com/hc/en-us/articles/360026412791-Managing-Your-API-Tokens-in-Shippo",
+    "https://apps.goshippo.com/",
+    "https://portal.goshippo.com/api-config/api"
+  ]
+}

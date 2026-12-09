@@ -1,0 +1,556 @@
+{
+  "slug": "tiktok-ads",
+  "credentialSummary": "You end up pasting the App ID and App Secret of an approved developer app, read from My Apps > App Detail > Basic Information in the TikTok API for Business portal.",
+  "difficulty": "advanced",
+  "timeEstimate": "30 min of forms, then up to 6 business days of TikTok review",
+  "prerequisites": [
+    "A TikTok For Business account",
+    "An approved developer profile. Registration is reviewed within three business days and requires a verified company-domain email, since personal and temporary emails are rejected",
+    "A public, fully built company website on a domain you own that matches your email domain. TikTok does not onboard individual developers",
+    "Developer app review, which takes two to three business days. Each developer may hold up to five apps",
+    "At least one advertiser redirect URL you control (up to 10 per app, localhost allowed)"
+  ],
+  "console": {
+    "name": "TikTok API for Business",
+    "entryUrl": "https://business-api.tiktok.com/portal",
+    "theme": "light",
+    "brand": "#FE2C55",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search docs",
+      "account": "Acme Supply",
+      "actions": [
+        "Support",
+        "My Apps"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Discover API Products",
+        "icon": "Boxes"
+      },
+      {
+        "label": "Solutions",
+        "icon": "Layers"
+      },
+      {
+        "label": "Docs",
+        "icon": "FileText"
+      },
+      {
+        "label": "Support",
+        "icon": "LifeBuoy"
+      },
+      {
+        "label": "Blog",
+        "icon": "Megaphone"
+      },
+      {
+        "label": "Become a Developer",
+        "icon": "Shield",
+        "section": "Developer"
+      },
+      {
+        "label": "My Apps",
+        "icon": "Puzzle",
+        "section": "Developer",
+        "badge": "2"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Register as a developer",
+      "body": "Click **Become a Developer**, fill in your name and a company-domain communication email, click **Send Code**, then paste the code into **Verification Code**. Select your user type, enter your company name and company website, choose your **Primary Developer Location**, and click **Submit**.",
+      "url": "https://business-api.tiktok.com/portal",
+      "screen": {
+        "url": "business-api.tiktok.com/portal/register",
+        "sidebarActive": "Become a Developer",
+        "breadcrumb": "Developer / Become a Developer",
+        "bodyTitle": "Become a Developer",
+        "bodySubtitle": "Register your company before you create an app.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "A personal or temporary email address gets the registration rejected."
+          },
+          {
+            "kind": "panel",
+            "title": "Developer registration",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Alex Rivera",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Communication email",
+                "value": "developers+tiktok@example.com",
+                "placeholder": "you@yourcompany.com",
+                "mono": false
+              },
+              {
+                "label": "Verification Code",
+                "value": "",
+                "placeholder": "6-digit code",
+                "mono": true
+              },
+              {
+                "label": "Company name",
+                "value": "Acme Supply Pty Ltd",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Company website",
+                "value": "https://www.example.com",
+                "placeholder": null,
+                "mono": true
+              },
+              {
+                "label": "Primary Developer Location",
+                "value": "Australia",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [
+              {
+                "label": "Technology Company",
+                "checked": true,
+                "hint": "Must match the details you provide"
+              },
+              {
+                "label": "Direct Advertiser",
+                "checked": false,
+                "hint": null
+              },
+              {
+                "label": "Agency",
+                "checked": false,
+                "hint": null
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Send Code",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Submit",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "TikTok returns a decision within three business days."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a developer app",
+      "body": "Click **Create an App** and give it a descriptive name such as `Awwtomation Ads Connector`. Fill in **App description** with your intended uses and access controls, then add an **advertiser redirect URL**.",
+      "url": "https://business-api.tiktok.com/portal",
+      "screen": {
+        "url": "business-api.tiktok.com/portal/apps/create",
+        "sidebarActive": "My Apps",
+        "breadcrumb": "My Apps / Create an App",
+        "bodyTitle": "Create an App",
+        "bodySubtitle": "Step 1 of 2. App details.",
+        "tabs": {
+          "items": [
+            "App details",
+            "Scope of permission"
+          ],
+          "active": "App details"
+        },
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "App details",
+            "fields": [
+              {
+                "label": "App name",
+                "value": "Awwtomation Ads Connector",
+                "placeholder": "e.g. TikTok Media Buy Platform",
+                "mono": false
+              },
+              {
+                "label": "App description",
+                "value": "In-house ad ops tool: campaign creation, creative upload and reporting. Access limited to our internal user acquisition team.",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Advertiser redirect URL",
+                "value": "https://app.awwtomation.com/api/providers/tiktok-ads/callback",
+                "placeholder": "https://",
+                "mono": true
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Next",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Save draft",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Up to 10 redirect URLs per app, localhost included."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Select the scope of permission and submit",
+      "body": "Under **Scope of permission**, tick every permission group the connector needs. Click **Confirm** to submit the app for review.",
+      "url": null,
+      "screen": {
+        "url": "business-api.tiktok.com/portal/apps/create",
+        "sidebarActive": "My Apps",
+        "breadcrumb": "My Apps / Create an App",
+        "bodyTitle": "Scope of permission",
+        "bodySubtitle": "Step 2 of 2. Permissions decide which endpoints the app can call.",
+        "tabs": {
+          "items": [
+            "App details",
+            "Scope of permission"
+          ],
+          "active": "Scope of permission"
+        },
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Selected scopes must match the app description or the review is rejected."
+          },
+          {
+            "kind": "panel",
+            "title": "Scope of permission",
+            "fields": [],
+            "checks": [
+              {
+                "label": "Ad Account Management",
+                "checked": true,
+                "hint": "Read advertiser account details"
+              },
+              {
+                "label": "Ads Management",
+                "checked": true,
+                "hint": "Create and edit campaigns, ad groups and ads"
+              },
+              {
+                "label": "Audience Management",
+                "checked": true,
+                "hint": "Custom and lookalike audiences"
+              },
+              {
+                "label": "Creative Management",
+                "checked": true,
+                "hint": "Upload videos and images"
+              },
+              {
+                "label": "Reporting",
+                "checked": true,
+                "hint": "Synchronous and async reports"
+              },
+              {
+                "label": "Comment Management",
+                "checked": true,
+                "hint": "Read and moderate ad comments"
+              },
+              {
+                "label": "Lead Generation",
+                "checked": true,
+                "hint": "Pull instant form leads"
+              },
+              {
+                "label": "Business Center Management",
+                "checked": true,
+                "hint": "Assets, members and billing groups"
+              },
+              {
+                "label": "Catalog Management",
+                "checked": true,
+                "hint": "Catalogs, feeds and product sets"
+              },
+              {
+                "label": "Event Management",
+                "checked": true,
+                "hint": "Pixels and conversion events"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Confirm",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Back",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Scopes can be edited later from My Apps > your app > Scope of permission, with the same review."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Wait for Verification Status to turn approved",
+      "body": "Click the red button in the top right and open **My Apps**. Check the **Verification Status** column, and click the app name to open **App Detail**.",
+      "url": "https://business-api.tiktok.com/portal",
+      "screen": {
+        "url": "business-api.tiktok.com/portal/apps",
+        "sidebarActive": "My Apps",
+        "breadcrumb": "My Apps",
+        "bodyTitle": "My Apps",
+        "bodySubtitle": "Each developer can hold up to five apps.",
+        "tabs": {
+          "items": [
+            "All",
+            "Approved",
+            "Under review",
+            "Rejected"
+          ],
+          "active": "All"
+        },
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create App",
+                "primary": true,
+                "mark": false
+              },
+              {
+                "label": "Filter",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "App name",
+              "App ID",
+              "Verification Status",
+              "Created"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Awwtomation Ads Connector",
+                  "sub": "10 permission groups"
+                },
+                "72****9481",
+                {
+                  "pill": "Approved",
+                  "tone": "success"
+                },
+                "Mar 4, 2026"
+              ],
+              [
+                {
+                  "t": "Reporting Sandbox",
+                  "sub": "2 permission groups"
+                },
+                "72****1130",
+                {
+                  "pill": "Under review",
+                  "tone": "warn"
+                },
+                "Mar 6, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "A rejected app can be edited and submitted again."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the App ID and App Secret",
+      "body": "Open **My Apps > App Detail > Basic Information**. Copy **App ID** into Awwtomation's **App ID** field and **App Secret** into **App Secret**.",
+      "url": null,
+      "screen": {
+        "url": "business-api.tiktok.com/portal/apps/detail",
+        "sidebarActive": "My Apps",
+        "breadcrumb": "My Apps / Awwtomation Ads Connector",
+        "bodyTitle": "Awwtomation Ads Connector",
+        "bodySubtitle": "Approved on Mar 4, 2026.",
+        "tabs": {
+          "items": [
+            "Basic Information",
+            "Scope of permission",
+            "Authorization",
+            "Sandbox"
+          ],
+          "active": "Basic Information"
+        },
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Basic Information",
+            "rows": [
+              [
+                "App ID",
+                "72****9481"
+              ],
+              [
+                "App Secret",
+                "a1b2****f7e0"
+              ],
+              [
+                "Advertiser redirect URL",
+                "https://app.awwtomation.com/api/providers/tiktok-ads/callback"
+              ],
+              [
+                "Rate limit level",
+                "Basic"
+              ]
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Advertiser authorization URL",
+            "fields": [
+              {
+                "label": "URL",
+                "value": "https://business-api.tiktok.com/portal/auth?app_id=72****9481&state=your_custom_params&redirect_uri=...",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Regenerate",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Send the authorization URL to each advertiser you want Awwtomation to manage."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Ad Account Management",
+      "why": "Lists the advertiser accounts the connector can act on and reads their settings."
+    },
+    {
+      "scope": "Ads Management",
+      "why": "Creating and editing campaigns, ad groups and ads."
+    },
+    {
+      "scope": "Audience Management",
+      "why": "Custom and lookalike audience tools plus targeting."
+    },
+    {
+      "scope": "Creative Management",
+      "why": "Uploading videos and images and reading creative assets."
+    },
+    {
+      "scope": "Reporting",
+      "why": "Synchronous and asynchronous performance reports."
+    },
+    {
+      "scope": "Comment Management",
+      "why": "Reading and moderating comments on ads."
+    },
+    {
+      "scope": "Lead Generation",
+      "why": "Pulling lead form submissions."
+    },
+    {
+      "scope": "Business Center Management",
+      "why": "Working across assets, members and billing groups in a Business Center."
+    },
+    {
+      "scope": "Catalog Management",
+      "why": "Product catalogs, feeds and product sets for catalog ads."
+    },
+    {
+      "scope": "Event Management",
+      "why": "Pixels, web, app and offline events and conversion tracking."
+    }
+  ],
+  "verify": "Awwtomation shows TikTok Ads as Connected. After the advertiser opens the authorization URL, agrees to the Platform Service Agreement, clicks Send Code and enters the emailed verification code, the ad account appears in the connector's account picker and the campaign and reporting tools are listed.",
+  "troubleshooting": [
+    {
+      "problem": "An error appears as soon as you try to create an app",
+      "cause": "Your developer profile has not been approved yet.",
+      "fix": "Wait for the registration decision, which takes up to three business days, and re-check that the communication email is on a verified company domain."
+    },
+    {
+      "problem": "The advertiser authorization link fails or shows a generic failure toast",
+      "cause": "TikTok flagged the request as abnormal, or the advertiser is authorizing a different app than one they were recently verified for.",
+      "fix": "Retry later. The advertiser must complete the Send Code email verification again for a new developer app, because a previous verification stays valid for only 48 hours and only for the same app."
+    },
+    {
+      "problem": "Token exchange returns an invalid auth_code error",
+      "cause": "The auth_code is valid for one hour and can be used only once.",
+      "fix": "Have the advertiser open the authorization URL again and complete the connect flow in Awwtomation promptly."
+    },
+    {
+      "problem": "A tool returns code 40100",
+      "cause": "You hit the app's global QPS, QPM or QPD rate limit.",
+      "fix": "Back off. QPM limits clear after 5 minutes and QPD limits reset at 00:00 UTC. Apply for a higher level through My Apps > App Detail > Authorization. TikTok raises limits one level at a time."
+    },
+    {
+      "problem": "Calls to an endpoint return a permission error even though the app is approved",
+      "cause": "The endpoint needs a scope you did not select.",
+      "fix": "Go to My Apps > your app > Scope of permission, click the edit icon, add the scope with a justification and submit. It is reviewed in two to three business days."
+    },
+    {
+      "problem": "The registration form rejects your company website",
+      "cause": "TikTok requires a publicly accessible, fully built site on a domain your company owns that matches the email domain.",
+      "fix": "Use the real company domain rather than a shortened link, a social profile or a marketplace storefront, and make sure product and company information loads without a login."
+    }
+  ],
+  "apiBaseUrl": "https://business-api.tiktok.com/open_api/v1.3",
+  "rateLimits": "Every new app starts at the Basic level: 10 queries per second, 600 per minute and 864,000 per day across all endpoints, with tighter per-endpoint caps. Advanced, Premium and Ultimate levels are granted one step at a time on request.",
+  "sources": [
+    "https://business-api.tiktok.com/portal/docs?id=1738373141733378",
+    "https://business-api.tiktok.com/portal/docs?id=1738855242728450",
+    "https://business-api.tiktok.com/portal/docs?id=1738855176671234",
+    "https://business-api.tiktok.com/portal/docs/rate-limits/v1.3",
+    "https://business-api.tiktok.com/portal/docs/app-permissions/v1.3",
+    "https://business-api.tiktok.com/portal/docs?id=1739965703387137",
+    "https://business-api.tiktok.com/portal"
+  ]
+}

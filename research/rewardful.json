@@ -1,0 +1,162 @@
+{
+  "slug": "rewardful",
+  "credentialSummary": "You paste one value into Awwtomation: the API Secret from Company settings in Rewardful. One secret belongs to one Rewardful company, so there is nothing to choose afterwards.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Rewardful account on any plan: Rewardful lists REST API access on Starter, Growth and Enterprise",
+    "Access to Company settings in your Rewardful dashboard",
+    "Nothing to apply for: the secret works straight away",
+    "More than one campaign, invite-only campaigns, extra affiliate links and a Stripe coupon on a campaign may need a Growth or Enterprise plan"
+  ],
+  "console": {
+    "name": "Rewardful",
+    "entryUrl": "https://app.getrewardful.com/company/edit",
+    "theme": "light",
+    "brand": "#1884FF",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Sam Lee",
+      "actions": ["Help"]
+    },
+    "nav": [
+      { "label": "Campaigns", "icon": "Megaphone" },
+      { "label": "Affiliates", "icon": "Users" },
+      { "label": "Referrals", "icon": "UserPlus" },
+      { "label": "Commissions", "icon": "Coins" },
+      { "label": "Payouts", "icon": "Wallet" },
+      { "label": "Company settings", "icon": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Company settings",
+      "body": "Sign in to Rewardful and open **Company settings**. The direct link is `app.getrewardful.com/company/edit`.",
+      "url": "https://app.getrewardful.com/company/edit",
+      "screen": {
+        "url": "app.getrewardful.com/company/edit",
+        "sidebarActive": "Company settings",
+        "breadcrumb": "Company settings",
+        "bodyTitle": "Company settings",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "This page shows two values. Awwtomation needs the API Secret."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the API Secret",
+      "body": "Copy the **API Secret**. The page also shows an **API Key**: that one is only for the tracking script on your website, and the API refuses it. The secret gives full access to your Rewardful account, so do not share it anywhere else.",
+      "url": "https://app.getrewardful.com/company/edit",
+      "screen": {
+        "url": "app.getrewardful.com/company/edit",
+        "sidebarActive": "Company settings",
+        "breadcrumb": "Company settings",
+        "bodyTitle": "Company settings",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API",
+            "fields": [
+              { "label": "API Key", "value": "abc123", "hint": "For the tracking script. Not this one." },
+              { "label": "API Secret", "value": "****************", "hint": "Copy this one" }
+            ],
+            "buttons": [
+              { "label": "Copy API Secret", "primary": true, "mark": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Connect in Awwtomation",
+      "body": "Paste the **API Secret** into Awwtomation's Rewardful form and click **Connect**. Awwtomation checks it with Rewardful and labels the connection with your default campaign's name.",
+      "url": "https://developers.rewardful.com/rest-api/overview"
+    },
+    {
+      "title": "Check it is connected",
+      "body": "The Rewardful card in Awwtomation reads **Connected**, with your default campaign's name. New connections start read-only, so adding affiliates, recording sales and marking payouts as paid wait until an owner or admin allows write actions in Awwtomation.",
+      "url": null,
+      "screen": {
+        "url": "app.awwtomation.com",
+        "sidebarActive": null,
+        "breadcrumb": "Connectors / Rewardful",
+        "bodyTitle": "Rewardful",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Connection",
+            "rows": [
+              ["Status", "Connected"],
+              ["Account", "Friends of Acme"],
+              ["Access", "Read only"]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "API Secret",
+      "why": "Rewardful has one kind of secret, with full access to the account and no scopes to choose. To limit the AI, keep write actions off in Awwtomation: every tool that changes something is then hidden and refused."
+    }
+  ],
+  "verify": "Awwtomation shows the Rewardful connector as Connected, labelled with your default campaign's name, after one read of your campaigns.",
+  "troubleshooting": [
+    {
+      "problem": "Rewardful did not accept this",
+      "cause": "The API Key was copied instead of the API Secret, or the secret was copied only in part, or it has been rotated.",
+      "fix": "Open Company settings in Rewardful and copy the API Secret in full, then connect again."
+    },
+    {
+      "problem": "Rewardful is limiting requests",
+      "cause": "Rewardful allows about 45 requests per 30 seconds, shared by everything using this secret.",
+      "fix": "Wait a minute and try again. If your own scripts use the same secret, space them out."
+    },
+    {
+      "problem": "Creating an extra affiliate link is refused",
+      "cause": "Rewardful's API docs limit extra links to Growth and Enterprise plans, or the code is already in use.",
+      "fix": "Check your plan in Rewardful, or try another code. Codes can hold only letters, numbers and dashes."
+    },
+    {
+      "problem": "Creating a campaign is refused",
+      "cause": "Rewardful's Starter plan allows one campaign and no invite-only campaigns, and its API docs limit a Stripe coupon on a campaign to Growth and Enterprise.",
+      "fix": "Check your plan in Rewardful, or change the existing campaign instead."
+    },
+    {
+      "problem": "Creating an affiliate coupon is refused",
+      "cause": "The affiliate's campaign has no campaign coupon yet.",
+      "fix": "Add a coupon to the campaign in the Rewardful dashboard. The code you assign must match the one in Stripe exactly."
+    },
+    {
+      "problem": "A sale cannot be changed",
+      "cause": "Sales from a payment processor such as Stripe or Paddle cannot be changed by hand.",
+      "fix": "Refund it at the processor. Only sales you recorded yourself can be edited."
+    },
+    {
+      "problem": "A payout says processing after marking it paid",
+      "cause": "This is normal. Rewardful queues the change.",
+      "fix": "Read the payout again shortly. It moves to paid on its own."
+    },
+    {
+      "problem": "You think the API Secret has leaked",
+      "cause": "Rewardful rotates the secret on request.",
+      "fix": "Contact Rewardful to rotate it, then connect again in Awwtomation with the new one."
+    }
+  ],
+  "apiBaseUrl": "https://api.getrewardful.com/v1",
+  "sources": [
+    "https://developers.rewardful.com/rest-api/overview",
+    "https://developers.rewardful.com/javascript-api/overview",
+    "https://developers.rewardful.com/rest-api/affiliate-links/create",
+    "https://developers.rewardful.com/rest-api/affiliate-coupons/create-affiliate-coupon",
+    "https://developers.rewardful.com/rest-api/sales/update-sale",
+    "https://developers.rewardful.com/rest-api/payouts/mark-a-payout-as-paid",
+    "https://www.rewardful.com/pricing"
+  ]
+}

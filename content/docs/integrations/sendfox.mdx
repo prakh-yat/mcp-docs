@@ -1,0 +1,100 @@
+---
+title: "SendFox"
+description: "Connect SendFox to manage contacts and lists, send campaigns, build automations, and track email marketing stats. MCP setup guide for Claude and ChatGPT."
+slug: "sendfox"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://help.sendfox.com/category/270-api-integrations"
+tagline: "Connect SendFox to manage contacts and lists, send campaigns, build automations, and track email marketing stats."
+---
+A SendFox personal access token created under Settings > Connections > API tokens, shown once, pasted into Awwtomation's Personal access token field.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.sendfox.com"}]} />
+
+## What you need
+
+- A paid SendFox plan. The API answers HTTP 402 on free accounts.
+- Login to the SendFox account that owns the lists, emails and automations Awwtomation should manage
+
+## Get your SendFox credentials
+
+<Steps>
+
+<Step>
+
+### Open the API tokens screen
+
+Click your **account dropdown** in the top-right corner, then go to **Settings**, **Connections**, **API tokens**. The direct link is `sendfox.com/account/oauth`.
+
+[Go to this page in SendFox](https://sendfox.com/account/oauth)
+
+<StepScreen console={{"name":"SendFox","theme":"light","brand":"#FF644D","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Audience","icon":"Users"},{"label":"Emails","icon":"Mail"},{"label":"Automations","icon":"Zap"},{"label":"Growth","icon":"Megaphone"},{"label":"Profile","icon":"User","section":"Settings"},{"label":"Plan & billing","icon":"CreditCard","section":"Settings"},{"label":"Sending","icon":"Globe","section":"Settings"},{"label":"Connections","icon":"Plug","section":"Settings"},{"label":"Account","icon":"Settings","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search contacts","account":"Acme Creator","actions":["Upgrade","Help"]}}} screen={{"url":"sendfox.com/account/oauth","sidebarActive":"Connections","breadcrumb":"Settings / Connections","bodyTitle":"Connections","bodySubtitle":"Tokens and OAuth clients that can reach your SendFox account.","tabs":{"items":["API tokens","OAuth Clients","Integrations"],"active":"API tokens"},"elements":[{"kind":"banner","tone":"warn","text":"API access requires a paid plan. Free accounts get HTTP 402 on every request."},{"kind":"toolbar","buttons":[{"label":"Create New Token","primary":true,"mark":true}]},{"kind":"table","head":["Name","Created","Status",""],"rows":[[{"t":"Zapier","sub":"Personal access token"},"Mar 4, 2026",{"pill":"Active","tone":"success"},"Delete"]]},{"kind":"note","text":"Personal Access Tokens sit above the OAuth Clients section on this page."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a personal access token
+
+Under **Personal Access Tokens** click **Create New Token**, type `Awwtomation` in the **Name** field, and click **Create**.
+
+[Go to this page in SendFox](https://sendfox.com/account/oauth)
+
+<StepScreen console={{"name":"SendFox","theme":"light","brand":"#FF644D","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Audience","icon":"Users"},{"label":"Emails","icon":"Mail"},{"label":"Automations","icon":"Zap"},{"label":"Growth","icon":"Megaphone"},{"label":"Profile","icon":"User","section":"Settings"},{"label":"Plan & billing","icon":"CreditCard","section":"Settings"},{"label":"Sending","icon":"Globe","section":"Settings"},{"label":"Connections","icon":"Plug","section":"Settings"},{"label":"Account","icon":"Settings","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search contacts","account":"Acme Creator","actions":["Upgrade","Help"]}}} screen={{"url":"sendfox.com/account/oauth","sidebarActive":"Connections","breadcrumb":"Settings / Connections","bodyTitle":"Connections","tabs":{"items":["API tokens","OAuth Clients","Integrations"],"active":"API tokens"},"elements":[{"kind":"panel","title":"Create Token","fields":[{"label":"Name","value":"Awwtomation","placeholder":"e.g. My website","mono":false}],"checks":[],"buttons":[{"label":"Create","primary":true,"mark":true}]},{"kind":"note","text":"SendFox tokens are not scoped. The name is only a label."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token before closing the dialog
+
+Click **Copy** and paste the token straight into Awwtomation. It is a long Laravel Passport string starting `eyJ`, so check the whole value came across.
+
+<StepScreen console={{"name":"SendFox","theme":"light","brand":"#FF644D","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Audience","icon":"Users"},{"label":"Emails","icon":"Mail"},{"label":"Automations","icon":"Zap"},{"label":"Growth","icon":"Megaphone"},{"label":"Profile","icon":"User","section":"Settings"},{"label":"Plan & billing","icon":"CreditCard","section":"Settings"},{"label":"Sending","icon":"Globe","section":"Settings"},{"label":"Connections","icon":"Plug","section":"Settings"},{"label":"Account","icon":"Settings","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search contacts","account":"Acme Creator","actions":["Upgrade","Help"]}}} screen={{"url":"sendfox.com/account/oauth","sidebarActive":"Connections","breadcrumb":"Settings / Connections","bodyTitle":"Connections","tabs":{"items":["API tokens","OAuth Clients","Integrations"],"active":"API tokens"},"elements":[{"kind":"modal","title":"Personal Access Token","fields":[{"label":"Token","value":"eyJ0eXAi****d41f","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Close","primary":false}]},{"kind":"note","text":"Shown once. A closed dialog cannot be reopened."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+Paste the token into Awwtomation's **Personal access token** field and click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add SendFox to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **SendFox** to open **Connect SendFox**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="sendfox" />
+
+**Check and connect.** As you paste, the form checks the credential with SendFox and shows the account it reached, and whether the key can make changes or is read-only. **Connect SendFox** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in SendFox while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows SendFox as Connected. Asking for your lists or recent emails returns real names instead of a 401 or 402 error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The token was truncated on paste, or it was deleted from the API tokens page. These tokens run to well over a thousand characters, so a partial copy is easy.","fix":"Return to sendfox.com/account/oauth, click Create New Token, and paste the entire string with no whitespace or line breaks."},{"problem":"402 Payment Required","cause":"The account is on the SendFox free plan, where the API is unavailable.","fix":"Upgrade to a paid SendFox plan, then reconnect with the same token."},{"problem":"The token was never copied","cause":"SendFox displays the value only at creation and cannot show it again.","fix":"Delete that token on the API tokens page and click Create New Token again."},{"problem":"Errors come back as HTML instead of a readable message","cause":"The request is missing an Accept header, which SendFox uses to decide the error format.","fix":"Nothing to change in Awwtomation, which already sends Accept: application/json. If you are testing by hand in curl, add that header."}]} />
+
+## Related links
+
+- [SendFox API documentation](https://help.sendfox.com/category/270-api-integrations)
+- [SendFox credentials screen](https://sendfox.com/account/oauth)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

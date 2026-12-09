@@ -1,0 +1,268 @@
+{
+  "slug": "setmore",
+  "credentialSummary": "You end up pasting a single long-lived Setmore refresh token, issued to your account by Setmore's API team, into Awwtomation.",
+  "difficulty": "moderate",
+  "timeEstimate": "5 min, plus 1-2 business days for Setmore to reply",
+  "prerequisites": [
+    "A Setmore Pro subscription. The API is not available on the Free plan.",
+    "Access to the mailbox of the email address the Setmore account is registered under",
+    "Patience for Setmore's API team to reply. There is no self-serve key screen."
+  ],
+  "console": {
+    "name": "Setmore",
+    "entryUrl": "https://go.setmore.com",
+    "theme": "light",
+    "brand": "#1D90F5",
+    "sidebarDark": true,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search customers",
+      "account": "Bright Studio",
+      "actions": [
+        "Get Pro",
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Calendar",
+        "icon": "Calendar"
+      },
+      {
+        "label": "Customers",
+        "icon": "Users"
+      },
+      {
+        "label": "Services & classes",
+        "icon": "Tag"
+      },
+      {
+        "label": "Apps & Integrations",
+        "icon": "Puzzle"
+      },
+      {
+        "label": "Connect",
+        "icon": "MessageSquare"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings",
+        "section": "Account"
+      },
+      {
+        "label": "Help & support",
+        "icon": "LifeBuoy",
+        "section": "Account"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Confirm the account is on Setmore Pro",
+      "body": "Sign in at **go.setmore.com** and open **Settings → Billing**. Confirm the current plan reads **Setmore Pro** or higher.",
+      "url": "https://go.setmore.com",
+      "screen": {
+        "url": "go.setmore.com/settings/billing",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Billing",
+        "bodyTitle": "Billing",
+        "bodySubtitle": "Your subscription, invoices and payment method.",
+        "tabs": {
+          "items": [
+            "Plan",
+            "Invoices",
+            "Payment method"
+          ],
+          "active": "Plan"
+        },
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Your plan",
+            "fields": [
+              {
+                "label": "Current plan",
+                "value": "Setmore Pro",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Billing cycle",
+                "value": "Annual",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Renews",
+                "value": "Mar 4, 2027",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Seats",
+                "value": "4 of 5 used",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Manage plan",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Compare plans",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Account",
+            "rows": [
+              [
+                "Registered email",
+                "owner@brightstudio.com"
+              ],
+              [
+                "Account owner",
+                "Dana Reyes"
+              ],
+              [
+                "Time zone",
+                "Australia/Sydney"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Setmore has no in-app API key screen. Billing only confirms the plan, and the registered email is the address Setmore will accept an API request from."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Note the registered login email",
+      "body": "Open **Settings → Your profile** and copy the email address shown there. Setmore answers API requests only when they come from that address.",
+      "url": "https://go.setmore.com",
+      "screen": null
+    },
+    {
+      "title": "Request API access",
+      "body": "Open **setmore.com/developers** and click **Request API access**. Email **api@setmore.com** from the registered address with your name, that email address, and a short description of how you will use the API.",
+      "url": "https://www.setmore.com/developers",
+      "screen": {
+        "url": "setmore.com/developers",
+        "sidebarActive": null,
+        "breadcrumb": "Developers",
+        "bodyTitle": "Setmore API",
+        "bodySubtitle": "Build with the Setmore API. You'll need a Pro account.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Email api@setmore.com with your name, registered email, and a short description of how you'll use the API."
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Request API access",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Read the docs",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "What you get back",
+            "rows": [
+              [
+                "Credential",
+                "Refresh token"
+              ],
+              [
+                "Plan required",
+                "Setmore Pro"
+              ],
+              [
+                "Typical reply time",
+                "1-2 business days"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "There is no button anywhere in the Setmore app that mints a token."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the refresh token out of Setmore's reply",
+      "body": "Open the reply from Setmore and copy the **refresh token** it contains. Take the whole string with no surrounding spaces or line breaks.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Paste the refresh token into Awwtomation",
+      "body": "Paste the value into the **Refresh token** field in the Awwtomation connect form and save.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Full account access",
+      "why": "The Setmore refresh token is not scoped. It grants the same access as your account across appointments, services, staff and customers."
+    },
+    {
+      "scope": "Long-lived by design",
+      "why": "The refresh token does not expire on its own. Awwtomation exchanges it server-side for short-lived access tokens and renews them for you."
+    },
+    {
+      "scope": "Live data only",
+      "why": "Setmore has no sandbox. Every call hits the live calendar, so create a separate Setmore account if you want to test safely."
+    }
+  ],
+  "verify": "Awwtomation shows the Setmore connector as Connected and a test call such as listing services returns your real service list instead of an unauthorized_request error.",
+  "troubleshooting": [
+    {
+      "problem": "invalid_refresh_token or \"no token found for this refresh token\"",
+      "cause": "The token was mistyped, truncated on copy, or Setmore regenerated it for the account.",
+      "fix": "Re-copy the whole string from Setmore's email with no surrounding spaces or line breaks. If it still fails, reply to api@setmore.com and ask for the current token."
+    },
+    {
+      "problem": "401 unauthorized_request on every call",
+      "cause": "The access token minted from the refresh token expired and was not renewed, or the token belongs to a different Setmore account than the data you are querying.",
+      "fix": "Reconnect the connector in Awwtomation so it mints a fresh access token, then confirm the token was issued for the account that owns the calendar."
+    },
+    {
+      "problem": "Setmore replies that API access is unavailable",
+      "cause": "The account is on the Free plan, or the request came from an address that is not the registered account email.",
+      "fix": "Upgrade to Pro and resend the request from the registered login email shown on Settings → Your profile."
+    },
+    {
+      "problem": "You want to invalidate the token later",
+      "cause": "The token stays valid indefinitely unless Setmore regenerates it.",
+      "fix": "Email api@setmore.com and ask for the token to be regenerated, then re-save the new value in Awwtomation."
+    }
+  ],
+  "apiBaseUrl": "https://developer.setmore.com/api/v1",
+  "rateLimits": "Setmore says the developer documentation covers rate limits but publishes no figures publicly.",
+  "sources": [
+    "https://www.setmore.com/developers",
+    "https://setmore.docs.apiary.io/",
+    "https://support.setmore.com/en/",
+    "https://support.setmore.com/en/articles/4475815-setmore-pro-web-desktop",
+    "https://support.setmore.com/en/articles/490957-add-edit-or-delete-team-members"
+  ]
+}

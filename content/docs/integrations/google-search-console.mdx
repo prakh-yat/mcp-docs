@@ -1,0 +1,126 @@
+---
+title: "Google Search Console"
+description: "Connect Google Search Console to review search analytics, inspect pages, manage sitemaps, and track query performance. MCP setup for Claude and ChatGPT."
+slug: "google-search-console"
+authKind: "oauth"
+category: "Analytics & SEO"
+providerDocsUrl: "https://developers.google.com/webmaster-tools/v1/api_reference_index"
+tagline: "Connect Google Search Console to review search analytics, inspect pages, manage sitemaps, and track query performance."
+---
+You end up with two values from one Google Cloud OAuth client, the Client ID (…apps.googleusercontent.com) and the Client secret (GOCSPX-…), which you paste into Awwtomation's OAuth Client ID and OAuth Client Secret fields.
+
+<FactRow items={[{"label":"Setup time","value":"10 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://searchconsole.googleapis.com/webmasters/v3"},{"label":"Rate limits","value":"Search Analytics allows 1,200 queries per minute per site and 1,200 per minute per user, with 30,000,000 queries per day per Cloud project."}]} />
+
+## What you need
+
+- A Google account that is a verified owner or a delegated user on the Search Console property
+- A Google Cloud project you can edit. The Search Console API is free
+- The Awwtomation callback URL, copied from the connector screen before you start
+- Editor or Owner on the Cloud project, so you can enable APIs and create OAuth clients
+
+## Get your Google Search Console credentials
+
+<Steps>
+
+<Step>
+
+### Enable the Google Search Console API
+
+Pick your project in the **project picker** in the top bar, then go to **APIs & Services → Library**. Search for **Google Search Console API** and click **Enable**.
+
+[Go to this page in Google Search Console](https://console.cloud.google.com/apis/library/searchconsole.googleapis.com)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Page usage agreements","icon":"FileText","section":"APIs & Services"},{"label":"Domain verification","icon":"Globe","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Key","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"awwtomation-search","actions":["Gemini","Cloud Shell","Notifications","Help","Support"]}}} screen={{"url":"console.cloud.google.com/apis/library/searchconsole.googleapis.com","sidebarActive":"Library","breadcrumb":"APIs & Services / Library / Product details","bodyTitle":"Google Search Console API","bodySubtitle":"View Google Search Console data for your verified sites.","elements":[{"kind":"toolbar","buttons":[{"label":"Enable","primary":true,"mark":true},{"label":"Try this API","primary":false,"mark":false}]},{"kind":"kv","title":"Additional details","rows":[["Type","APIs & services"],["Provider","Google Enterprise API"],["Category","Google Enterprise APIs, Marketing"],["Service name","searchconsole.googleapis.com"]]},{"kind":"note","text":"One API covers Search Analytics, Sites, Sitemaps and URL Inspection. There is no second API to turn on."}]}} />
+
+</Step>
+
+<Step>
+
+### Fill in Branding, then publish the app
+
+Open **Google Auth Platform → Branding** and enter the **App name** and **User support email**. Open **Audience**, set **User type** to **External**, and click **Publish app**.
+
+[Go to this page in Google Search Console](https://console.cloud.google.com/auth/audience)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Page usage agreements","icon":"FileText","section":"APIs & Services"},{"label":"Domain verification","icon":"Globe","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Key","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"awwtomation-search","actions":["Gemini","Cloud Shell","Notifications","Help","Support"]}}} screen={{"url":"console.cloud.google.com/auth/audience","sidebarActive":"Audience","breadcrumb":"Google Auth Platform / Audience","bodyTitle":"Audience","bodySubtitle":"Choose who can access your app and manage your test users.","elements":[{"kind":"banner","tone":"warn","text":"Your app is in Testing. Refresh tokens issued to test users expire after 7 days."},{"kind":"kv","title":"Publishing status","rows":[["User type","External"],["Publishing status","Testing"],["Test users","1 of 100"]]},{"kind":"toolbar","buttons":[{"label":"Publish app","primary":true,"mark":true},{"label":"Back to testing","primary":false,"mark":false}]},{"kind":"note","text":"Under Data access you can add the webmasters scope so the consent screen names it explicitly."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a Web application OAuth client
+
+Go to **Google Auth Platform → Clients** and click **Create client**. Choose **Application type → Web application**, name it `Awwtomation`, then click **Add URI** under **Authorized redirect URIs** and paste the callback URL copied from Awwtomation.
+
+[Go to this page in Google Search Console](https://console.cloud.google.com/auth/clients/create)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Page usage agreements","icon":"FileText","section":"APIs & Services"},{"label":"Domain verification","icon":"Globe","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Key","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"awwtomation-search","actions":["Gemini","Cloud Shell","Notifications","Help","Support"]}}} screen={{"url":"console.cloud.google.com/auth/clients/create","sidebarActive":"Clients","breadcrumb":"Google Auth Platform / Clients / Create client","bodyTitle":"Create OAuth client ID","bodySubtitle":"A client ID is used to identify a single app to Google's OAuth servers.","elements":[{"kind":"panel","title":"Client details","fields":[{"label":"Application type","value":"Web application","placeholder":null,"mono":false},{"label":"Name","value":"Awwtomation","placeholder":null,"mono":false},{"label":"Authorized JavaScript origins","value":"","placeholder":"https://www.example.com","mono":true},{"label":"Authorized redirect URIs","value":"https://app.awwtomation.com/api/providers/google/callback","placeholder":"https://","mono":true}],"checks":[],"buttons":[{"label":"Add URI","primary":false,"mark":false},{"label":"Create","primary":true,"mark":true}]},{"kind":"note","text":"Google Auth Platform replaced the old APIs & Services → Credentials → OAuth consent screen pages. The client list is the same object."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and secret into Awwtomation
+
+Copy both values from the **OAuth client created** dialog before you close it. Paste them into Awwtomation's **OAuth Client ID** and **OAuth Client Secret** fields, click **Connect**, and choose the Google account that owns your Search Console property.
+
+[Go to this page in Google Search Console](https://console.cloud.google.com/auth/clients)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Page usage agreements","icon":"FileText","section":"APIs & Services"},{"label":"Domain verification","icon":"Globe","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"Key","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"awwtomation-search","actions":["Gemini","Cloud Shell","Notifications","Help","Support"]}}} screen={{"url":"console.cloud.google.com/auth/clients","sidebarActive":"Clients","breadcrumb":"Google Auth Platform / Clients","bodyTitle":"Clients","bodySubtitle":"OAuth clients that can request tokens for this project.","elements":[{"kind":"modal","title":"OAuth client created","fields":[{"label":"Client ID","value":"418***-k3m9d****.apps.googleusercontent.com","mono":true},{"label":"Client secret","value":"GOCSPX-****************7b4a","mono":true}],"buttons":[{"label":"Download JSON","primary":false,"mark":false},{"label":"OK","primary":true,"mark":true}]},{"kind":"table","head":["Name","Type","Client ID","Status","Creation date"],"rows":[[{"t":"Awwtomation","sub":"Web application"},"Web application","418***-k3m9d****",{"pill":"Enabled","tone":"success"},"Mar 4, 2026"]]},{"kind":"note","text":"If the dialog is gone, open the client and click Add secret to mint a new one."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Google Search Console to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Google Search Console through its own Google app. When the form says **One click, no setup**, click **Connect Google**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+One Google sign-in can cover several Google connectors: tick the others under **Also connect with this sign-in** and each one becomes its own connection.
+
+In the Awwtomation app, open **Marketplace** and pick **Google Search Console** to open **Connect Google Search Console**.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="google-search-console" />
+
+<CallbackUrl slug="google-search-console" />
+
+**Accounts.** The form has no workspace step: you choose the properties to connect, and the workspace each one goes in, after you sign in.
+
+**Connect.** Click **Authorize with Google**, sign in to Google Search Console and approve the request. Google Search Console signs in with OAuth, so an Owner or Admin has to connect it.
+
+### Choose the properties to connect
+
+After you sign in, Awwtomation lists the properties this login can reach under **Select properties to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each property becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Google Search Console; the switch then shows **Grant write access at Google Search Console**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Google Search Console while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Google Search Console shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="google-search-console" notes={[{"scope":"https://www.googleapis.com/auth/webmasters","why":"Full read and write access: search analytics queries, URL inspection, listing sites, and submitting or deleting sitemaps. The read-only variant webmasters.readonly would block sitemap submission, so Awwtomation asks for the full scope."}]} />
+
+## Check the connection
+
+After consenting, Awwtomation lists your verified Search Console properties, and a query for last month's top queries returns the same clicks and impressions you see in the Performance report.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Error 400: redirect_uri_mismatch","cause":"The Authorized redirect URI on the client differs from the callback Awwtomation sends, often by a trailing slash or http versus https.","fix":"Copy the callback out of Awwtomation and paste it into Google Auth Platform → Clients → your client → Authorized redirect URIs, save, wait a minute, then retry."},{"problem":"invalid_grant about a week after connecting","cause":"The OAuth app was left in Testing, so Google expired the refresh token after 7 days.","fix":"Google Auth Platform → Audience → Publish app, then reconnect once in Awwtomation. Publishing needs no Google review and only adds a one-time unverified-app screen."},{"problem":"403 User does not have sufficient permission for site","cause":"The Google account you consented with is not a verified owner or user of that property.","fix":"In Search Console → Settings → Users and permissions, add that account with Full or Owner for sitemap writes, then reconnect."},{"problem":"Property list is empty, or a domain property is missing","cause":"Domain properties are addressed as sc-domain:example.com and only appear if that exact property is verified for the account.","fix":"Verify the domain property in Search Console, or connect using the URL-prefix property you already own."},{"problem":"429 or quota exceeded during bulk query pulls","cause":"Search Analytics is capped at 1,200 queries per minute per site and per user.","fix":"Batch fewer date ranges at once and let Awwtomation back off. The per-minute bucket resets on its own."}]} />
+
+## Related links
+
+- [Google Search Console API documentation](https://developers.google.com/webmaster-tools/v1/api_reference_index)
+- [Google Search Console credentials screen](https://console.cloud.google.com/auth/clients)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

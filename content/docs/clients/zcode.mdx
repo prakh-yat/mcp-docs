@@ -1,0 +1,84 @@
+---
+title: ZCode
+seoTitle: Connect ZCode to Awwtomation MCP
+description: Connect the ZCode desktop app to Awwtomation as an HTTP MCP server from Settings, MCP Servers. Pick a scope, leave headers empty and press Open authorization.
+---
+
+In Z.ai's ZCode desktop app, Awwtomation is added as an HTTP server under **Settings → MCP Servers**. You leave headers and environment variables empty, then press **Open authorization** to sign in, because ZCode never opens a browser on its own.
+
+<FactRow
+  items={[
+    { label: "Name", value: "Awwtomation" },
+    { label: "Type", value: "HTTP" },
+    { label: "URL", value: "https://app.awwtomation.com/mcp" },
+    { label: "Scope", value: "User for every project, or Workspace for this project only" }
+  ]}
+/>
+
+## Connect ZCode to Awwtomation
+
+<Steps>
+<Step>
+
+### Open the MCP settings
+
+In ZCode, go to **Settings → MCP Servers** and click **New**.
+
+</Step>
+<Step>
+
+### Fill in the server
+
+On the **Form** tab, enter the name, scope, type and URL from the table above. The name and scope cannot be changed after saving, so pick the scope with care.
+
+Leave **Headers** and **Environment variables** empty. Awwtomation signs in with OAuth, not a static key.
+
+Prefer JSON? Switch to the **JSON** tab and paste the server block into **Full configuration** instead.
+
+</Step>
+<Step>
+
+### Enable it
+
+Click **Save**, then make sure the switch on the Awwtomation row under **Installed** is on. With **Workspace** scope, press **Trust** on the row first.
+
+</Step>
+<Step>
+
+### Authorize
+
+Press **Open authorization** on the row. ZCode opens Awwtomation's consent screen: sign in if needed, tick the connectors ZCode should reach, and press **Authorize**. Then ask it to `list_connections` to confirm what it was granted.
+
+</Step>
+</Steps>
+
+<Callout type="info">
+  A task that was already open before you added the server will not see it yet. Type `/reload` in that task's input box to pick it up.
+</Callout>
+
+## Troubleshooting
+
+<Troubleshooting
+  items={[
+    {
+      problem: "Nothing happens after adding the server",
+      cause: "ZCode does not open a browser window by itself.",
+      fix: "Find Awwtomation under Installed and press Open authorization. In a task that was already open, type /reload."
+    },
+    {
+      problem: "The server row stays disabled",
+      cause: "Workspace-scoped servers need to be trusted before they run.",
+      fix: "Press Trust on the Awwtomation row, then switch it on."
+    },
+    {
+      problem: "Unsure what goes in Headers or Environment variables",
+      cause: "Those fields are for servers that use a static key. Awwtomation signs in with OAuth instead.",
+      fix: "Leave both empty and sign in with Open authorization."
+    }
+  ]}
+/>
+
+## Related
+
+- [OpenCode](/docs/clients/opencode/) is another coding agent configured from a file.
+- [ZCode MCP documentation](https://zcode.z.ai/en/docs/mcp-services)

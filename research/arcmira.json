@@ -1,0 +1,355 @@
+{
+  "slug": "arcmira",
+  "credentialSummary": "Nothing is typed into Awwtomation. You click Authorize with Arcmira, sign in to Arcmira and approve Awwtomation on Arcmira's consent screen. Awwtomation is already a registered Arcmira client, so there is no API key, developer app or callback URL to set up. A free Arcmira account works. If you prefer a key, an arc_sk_ key from Dashboard, API keys can be pasted under More options instead.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "An Arcmira account. The Free plan works: it includes 1,000 credits a month and leaves out media from the newest 30 days. Sign up at arcmira.com/sign-up if you have none",
+    "If you belong to an Arcmira team: which account's credits the AI should use (your own or the team's)",
+    "Pop-up blockers must allow the Arcmira sign-in window to open",
+    "Only if the AI should create or change monitors: an owner or admin in Awwtomation to allow write actions"
+  ],
+  "console": {
+    "brand": "#000000",
+    "entryUrl": "https://arcmira.com/sign-in",
+    "name": "Arcmira",
+    "nav": [
+      {
+        "icon": "MessageSquare",
+        "label": "Chat"
+      },
+      {
+        "icon": "Bell",
+        "label": "Monitors"
+      },
+      {
+        "icon": "LayoutDashboard",
+        "label": "Dashboard"
+      },
+      {
+        "icon": "KeyRound",
+        "label": "API keys"
+      },
+      {
+        "icon": "Plug",
+        "label": "Integrations"
+      },
+      {
+        "icon": "CircleDollarSign",
+        "label": "Spending"
+      },
+      {
+        "icon": "Users",
+        "label": "Team"
+      }
+    ],
+    "sidebarDark": false,
+    "theme": "light",
+    "topbar": {
+      "account": "you@example.com",
+      "actions": [
+        "Help"
+      ],
+      "search": false
+    }
+  },
+  "steps": [
+    {
+      "body": "Open the **Arcmira** connector in Awwtomation and click **Authorize with Arcmira**. There are no fields to fill in: no API key, no developer app and nothing to register. To keep the connection strictly read-only, open **More options** first and untick **Create and change monitors**.",
+      "screen": null,
+      "title": "Start the connection from Awwtomation",
+      "url": null
+    },
+    {
+      "body": "The sign-in window opens on **arcmira.com**. Sign in with the Arcmira account the AI should search with. A new Free account works too.",
+      "screen": {
+        "bodySubtitle": "Search the spoken web.",
+        "bodyTitle": "Sign in to Arcmira",
+        "breadcrumb": null,
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Sign in",
+            "fields": [
+              {
+                "label": "Email",
+                "mono": false,
+                "placeholder": "you@example.com",
+                "value": "you@example.com"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Continue",
+                "mark": true,
+                "primary": true
+              }
+            ],
+            "checks": []
+          },
+          {
+            "kind": "note",
+            "text": "Awwtomation never sees your Arcmira password. Arcmira hands back a token once you approve."
+          }
+        ],
+        "sidebarActive": null,
+        "url": "arcmira.com/sign-in"
+      },
+      "title": "Sign in to Arcmira in the pop-up",
+      "url": null
+    },
+    {
+      "body": "Arcmira shows a consent screen naming **Awwtomation**: read access and, unless you unticked it, monitor changes, which cover creating, changing, pausing and deleting monitors and trackers. Awwtomation holds every one of those until an owner or admin allows write actions, and new connections start read-only. If you are in a team, pick under **Uses the credits of** which account pays for what the AI reads. Click **Allow**.",
+      "screen": {
+        "bodySubtitle": "Awwtomation is asking to use your Arcmira account.",
+        "bodyTitle": "Authorize Awwtomation",
+        "breadcrumb": null,
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Awwtomation would like to",
+            "checks": [
+              {
+                "checked": true,
+                "label": "Read searches, mentions, sponsors and transcripts",
+                "hint": "Reads use the credits of the account below."
+              },
+              {
+                "checked": true,
+                "label": "Create and change monitors",
+                "hint": "Includes deleting them, only once write actions are allowed in Awwtomation."
+              }
+            ],
+            "fields": [
+              {
+                "label": "Uses the credits of",
+                "mono": false,
+                "placeholder": null,
+                "value": "Your account"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Allow",
+                "mark": true,
+                "primary": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "You can revoke Awwtomation later under Dashboard, Integrations in Arcmira."
+          }
+        ],
+        "sidebarActive": null,
+        "url": "arcmira.com"
+      },
+      "title": "Approve Awwtomation on Arcmira's consent screen",
+      "url": null
+    },
+    {
+      "body": "Prefer a key? Instead of signing in, open **Dashboard → API keys** in Arcmira, click **Create key** and copy it (it is shown once and starts with `arc_sk_`). In Awwtomation open **More options**, paste it into **Arcmira API key** and connect. A key never expires and carries every scope.",
+      "screen": {
+        "bodySubtitle": "Keys act in this account and use its credits.",
+        "bodyTitle": "API keys",
+        "breadcrumb": "Dashboard / API keys",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create key",
+                "mark": true,
+                "primary": true,
+                "icon": "Plus"
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Created by",
+              "Last used"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Awwtomation",
+                  "sub": "arc_sk_4b71...c0d2"
+                },
+                "you@example.com",
+                "Never"
+              ]
+            ]
+          }
+        ],
+        "sidebarActive": "API keys",
+        "url": "arcmira.com/dashboard/api"
+      },
+      "title": "Or paste an API key instead",
+      "url": "https://arcmira.com/dashboard/api"
+    },
+    {
+      "body": "The Arcmira card in Awwtomation reads **Connected**, with the account name, plan and credits left. Every Arcmira endpoint is a tool, plus `arcmira_find_clips`, which returns passages with timestamped links and the transcript around each in one call. Monitor changes wait until an owner or admin allows write actions in Awwtomation.",
+      "screen": {
+        "bodyTitle": "Arcmira",
+        "breadcrumb": "Connectors / Arcmira",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Connection",
+            "rows": [
+              [
+                "Status",
+                "Connected"
+              ],
+              [
+                "Account",
+                "Acme research"
+              ],
+              [
+                "Plan",
+                "Free"
+              ],
+              [
+                "Access",
+                "Read only until write actions are allowed"
+              ]
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Area",
+              "Example tool",
+              "Access"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Search",
+                  "sub": "Quotes with timestamps"
+                },
+                "arcmira_find_clips",
+                {
+                  "pill": "Read",
+                  "tone": "neutral"
+                }
+              ],
+              [
+                {
+                  "t": "Mentions",
+                  "sub": "People, companies, topics"
+                },
+                "arcmira_list_mentions",
+                {
+                  "pill": "Read",
+                  "tone": "neutral"
+                }
+              ],
+              [
+                {
+                  "t": "Sponsors",
+                  "sub": "Who sponsors a show"
+                },
+                "arcmira_list_channel_sponsors",
+                {
+                  "pill": "Read",
+                  "tone": "neutral"
+                }
+              ],
+              [
+                {
+                  "t": "Transcripts",
+                  "sub": "Captions and Premium"
+                },
+                "arcmira_get_transcript",
+                {
+                  "pill": "Read",
+                  "tone": "neutral"
+                }
+              ],
+              [
+                {
+                  "t": "Monitors",
+                  "sub": "Alerts on new mentions"
+                },
+                "arcmira_create_monitor",
+                {
+                  "pill": "Write",
+                  "tone": "warn"
+                }
+              ]
+            ]
+          }
+        ],
+        "sidebarActive": null,
+        "url": "app.awwtomation.com/connectors/arcmira"
+      },
+      "title": "Check the connection in Awwtomation",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "read",
+      "why": "Every read: transcript search, mentions and appearances, momentum, channel coverage and episodes, transcripts, and your monitors, trackers and alerts. Reads spend the account's credits; resolving names, coverage and the account check are free."
+    },
+    {
+      "scope": "recommendations:read",
+      "why": "Sponsor and recommendation rows. Every credential has it; the plan decides what comes back (the full lists need Pro+)."
+    },
+    {
+      "scope": "monitors:write",
+      "why": "Create, change, pause and delete monitors. Asked for unless you untick Create and change monitors under Permissions; Awwtomation only uses it once write actions are allowed."
+    },
+    {
+      "scope": "trackers:write",
+      "why": "Follow people, companies, products, topics and shows in a monitor, and change, pause or delete trackers. Asked for together with monitors:write."
+    },
+    {
+      "scope": "offline_access",
+      "why": "Lets Awwtomation refresh the hour-long access token, so the connection keeps working while it is used at least once every 30 days."
+    },
+    {
+      "scope": "openid, profile, email",
+      "why": "Identify the account you signed in with, the same way Arcmira's own MCP sign-in does."
+    }
+  ],
+  "verify": "The Arcmira card in Awwtomation shows Connected with the account name, plan and credits. Asking the AI for the connection profile (`arcmira_connection_profile`) names the account and scopes, and asking it to find quotes on a topic (`arcmira_find_clips`) returns passages with timestamped links rather than an authorization error.",
+  "troubleshooting": [
+    {
+      "cause": "A pop-up blocker is stopping the Arcmira sign-in window.",
+      "fix": "Allow pop-ups for Awwtomation in your browser and click Authorize with Arcmira again.",
+      "problem": "The sign-in window never opens"
+    },
+    {
+      "cause": "The sign-in was not used for 30 days, or Awwtomation was revoked under Dashboard, Integrations in Arcmira.",
+      "fix": "Reconnect Arcmira in Awwtomation: one click on Authorize with Arcmira and Allow. Or connect with an API key, which never expires.",
+      "problem": "\"Your Arcmira sign-in has ended...\""
+    },
+    {
+      "cause": "The key was copied in part, or it was disabled under Dashboard, API keys.",
+      "fix": "Create a new key under Dashboard, API keys, copy all of it (it starts with arc_sk_) and paste it again.",
+      "problem": "\"Arcmira did not accept that API key\""
+    },
+    {
+      "cause": "Arcmira's plan and credit gates: Premium transcripts, sponsor rows, the newest 30 days of media and the before filter need a paid plan, and every plan has a monthly credit allowance.",
+      "fix": "The answer names the limit and links the plan that lifts it. arcmira_get_account shows the credits left; Dashboard, Spending in Arcmira sets an on-demand budget.",
+      "problem": "A read answers 402 or 403 with a plan or credit message"
+    },
+    {
+      "cause": "The sign-in was made with Create and change monitors unticked, or the key came from the API sign-up (read only).",
+      "fix": "Reconnect Arcmira with Create and change monitors ticked, or use a key from Dashboard, API keys. An owner or admin must also allow write actions in Awwtomation.",
+      "problem": "Creating a monitor answers insufficient_scope"
+    }
+  ],
+  "apiBaseUrl": "https://api.arcmira.com/v1",
+  "sources": [
+    "https://arcmira.com/docs/authentication",
+    "https://arcmira.com/docs/mcp-server",
+    "https://api.arcmira.com/v1/openapi.json",
+    "https://arcmira.com/docs/usage-and-billing"
+  ]
+}

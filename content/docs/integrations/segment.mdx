@@ -1,0 +1,116 @@
+---
+title: "Segment"
+description: "Connect Segment to manage sources, destinations, tracking plans and audiences, check event volume and delivery, and send customer events."
+slug: "segment"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://docs.segmentapis.com/tag/Getting-Started#section/Get-an-API-token"
+tagline: "Connect Segment to manage sources, destinations, tracking plans and audiences, check event volume and delivery, and send customer events."
+---
+You paste one Segment Public API token, created by a Workspace Owner, that covers one Segment workspace. An optional Profile API token adds one-customer profile lookups.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.segmentapis.com (EU workspaces: https://eu1.api.segmentapis.com)"},{"label":"Rate limits","value":"Public API limits are worked out from the sender IP, the token and request complexity, and reported in X-RateLimit-Remaining and X-RateLimit-Reset; a 429 may carry Retry-After. The Tracking API asks you to stay under 1,000 requests per second per workspace, 32 KB per event and 500 KB per batch request (up to 2,500 events). The Profile API allows 100 requests per second per space."}]} />
+
+## What you need
+
+- A Segment workspace on the Team or Business plan. The Free plan has no Public API access.
+- The Workspace Owner role, because only Workspace Owners can create Public API tokens
+- For the optional Profile API token: Unify, which needs a Business tier account (it is included with Engage)
+- One Awwtomation workspace per Segment workspace, since each token belongs to exactly one Segment workspace
+
+## Get your Segment credentials
+
+<Steps>
+
+<Step>
+
+### Open Tokens under Access Management
+
+Sign in at `app.segment.com` and pick the workspace you want to connect. Click **Settings** in the left menu, then **Workspace settings**, open the **Access Management** tab and click **Tokens**.
+
+[Go to this page in Segment](https://app.segment.com/)
+
+<StepScreen console={{"name":"Segment","theme":"light","brand":"#52BD94","sidebarDark":true,"nav":[{"label":"Home","icon":"House"},{"label":"Connections","icon":"Cable"},{"label":"Reverse ETL","icon":"ArrowLeftRight"},{"label":"Protocols","icon":"ShieldCheck"},{"label":"Unify","icon":"UserRound"},{"label":"Engage","icon":"Megaphone"},{"label":"Privacy","icon":"Lock"},{"label":"Monitor","icon":"Activity"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.segment.com/acme-supply/settings","sidebarActive":"Settings","breadcrumb":"Settings / Workspace settings / Access Management","bodyTitle":"Access Management","bodySubtitle":"People, roles and API tokens for this workspace.","tabs":{"items":["Users","Tokens"],"active":"Tokens"},"elements":[{"kind":"toolbar","buttons":[{"label":"+ Create Token","primary":true,"mark":true}]},{"kind":"table","head":["Description","Type","Access","Created"],"rows":[[{"t":"Terraform","sub":"Created by Sam Okoye"},"Public API",{"pill":"Workspace Owner","tone":"brand"},"Feb 11, 2026"],[{"t":"Old dashboard sync","sub":"Created by Dana Reyes"},"Config API",{"pill":"Workspace Member","tone":"neutral"},"Jun 3, 2024"]]},{"kind":"note","text":"Each workspace needs its own token. A token never reaches another workspace."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a Public API token with Workspace Owner access
+
+Click **+ Create Token**. Enter a description such as `Awwtomation`, make sure it is a **Public API** token (not a Config API token), and assign **Workspace Owner** access so every tool works. **Workspace Member** also connects, limited to what that role can reach. Click **Create**.
+
+[Go to this page in Segment](https://app.segment.com/)
+
+<StepScreen console={{"name":"Segment","theme":"light","brand":"#52BD94","sidebarDark":true,"nav":[{"label":"Home","icon":"House"},{"label":"Connections","icon":"Cable"},{"label":"Reverse ETL","icon":"ArrowLeftRight"},{"label":"Protocols","icon":"ShieldCheck"},{"label":"Unify","icon":"UserRound"},{"label":"Engage","icon":"Megaphone"},{"label":"Privacy","icon":"Lock"},{"label":"Monitor","icon":"Activity"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.segment.com/acme-supply/settings","sidebarActive":"Settings","breadcrumb":"Settings / Workspace settings / Access Management","bodyTitle":"Access Management","bodySubtitle":"People, roles and API tokens for this workspace.","tabs":{"items":["Users","Tokens"],"active":"Tokens"},"elements":[{"kind":"modal","title":"Create Token","fields":[{"label":"Description","value":"Awwtomation","placeholder":"What is this token for?","mono":false},{"label":"Token type","value":"Public API","placeholder":null,"mono":false}],"checks":[{"label":"Workspace Owner","checked":true,"hint":"Every resource in the workspace"},{"label":"Workspace Member","checked":false,"hint":"Only the resources and roles you grant"}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Create","primary":true,"mark":true}]},{"kind":"note","text":"A Config API token or a source write key will not connect. Awwtomation needs a Public API token."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token, then click Done
+
+Copy the token (it starts with `sgp_`) into a password manager before you click **Done**, and treat it like a password.
+
+[Go to this page in Segment](https://app.segment.com/)
+
+<StepScreen console={{"name":"Segment","theme":"light","brand":"#52BD94","sidebarDark":true,"nav":[{"label":"Home","icon":"House"},{"label":"Connections","icon":"Cable"},{"label":"Reverse ETL","icon":"ArrowLeftRight"},{"label":"Protocols","icon":"ShieldCheck"},{"label":"Unify","icon":"UserRound"},{"label":"Engage","icon":"Megaphone"},{"label":"Privacy","icon":"Lock"},{"label":"Monitor","icon":"Activity"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.segment.com/acme-supply/settings","sidebarActive":"Settings","breadcrumb":"Settings / Workspace settings / Access Management","bodyTitle":"Access Management","bodySubtitle":"People, roles and API tokens for this workspace.","tabs":{"items":["Users","Tokens"],"active":"Tokens"},"elements":[{"kind":"modal","title":"Token created","fields":[{"label":"Public API token","value":"sgp_****************************Lm2x","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":false,"mark":true},{"label":"Done","primary":true,"mark":false}]},{"kind":"note","text":"Copy the token before closing this dialog. If you lose it, create a new token and remove the old one."}]}} />
+
+</Step>
+
+<Step>
+
+### Optional: generate a Profile API token
+
+Only needed to look up one customer's traits and recent events, and only if your workspace has Unify. Go to **Unify**, then **Unify settings**, then **API access**. Name the token, click **Generate token** and copy it. Segment shows it once.
+
+[Go to this page in Segment](https://app.segment.com/)
+
+<StepScreen console={{"name":"Segment","theme":"light","brand":"#52BD94","sidebarDark":true,"nav":[{"label":"Home","icon":"House"},{"label":"Connections","icon":"Cable"},{"label":"Reverse ETL","icon":"ArrowLeftRight"},{"label":"Protocols","icon":"ShieldCheck"},{"label":"Unify","icon":"UserRound"},{"label":"Engage","icon":"Megaphone"},{"label":"Privacy","icon":"Lock"},{"label":"Monitor","icon":"Activity"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.segment.com/acme-supply/unify","sidebarActive":"Unify","breadcrumb":"Unify / Unify settings / API access","bodyTitle":"API access","bodySubtitle":"Access tokens for the Profile API in this space.","elements":[{"kind":"panel","title":"Create an access token","fields":[{"label":"Token name","value":"Awwtomation","placeholder":"e.g. testing/development","mono":false}],"checks":[],"buttons":[{"label":"Generate token","primary":true,"mark":true}]},{"kind":"note","text":"This token is a different secret from the Public API token. Awwtomation finds the space it belongs to, so you don't need the space ID."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the tokens into Awwtomation
+
+Paste the Public API token into **Public API token** and, if you made one, the Profile token into **Profile API token (optional)**. You don't pick a region: Awwtomation tries Segment's US and EU hosts and keeps the one that recognises the token.
+
+</Step>
+
+</Steps>
+
+## Add Segment to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Segment** to open **Connect Segment**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="segment" />
+
+**Check and connect.** As you paste, the form checks the credential with Segment and shows the account it reached, and whether the key can make changes or is read-only. **Connect Segment** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Segment while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Segment as Verified, labelled with your workspace name, such as `Segment · Acme Production`, with (EU) added for an EU workspace. Ask for your sources: segment_list_sources returns them instead of a 403.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Segment didn't accept this token in its US or EU region\" (Segment answers 403, not 401)","cause":"It is a Config API token or a source write key, the token was revoked, or the workspace is on the Free plan, which has no Public API.","fix":"Create a Public API token under Settings, Workspace settings, Access Management, Tokens on a Team or Business workspace, and paste it whole."},{"problem":"Most tools work but some answer 403","cause":"The token has Workspace Member access without the resources those tools touch.","fix":"Create a new Public API token with Workspace Owner access and reconnect with it."},{"problem":"\"Segment rejected the Profile API token for every Unify space in this workspace\"","cause":"The Profile field holds the wrong secret (often the Public API token again) or a token from another workspace.","fix":"Generate a new token in Unify, Unify settings, API access, or leave the field blank."},{"problem":"\"Segment has no Unify space this connection can see\"","cause":"Unify isn't enabled for this workspace, or the Public API token's role can't read spaces.","fix":"Leave the Profile API token blank, or connect with a Workspace Owner token on a workspace that has Unify."},{"problem":"A tracking call says the Source is disabled or has no write key","cause":"Segment drops data sent to a disabled Source, and a Source without a write key can't receive events at all.","fix":"Enable the Source with segment_update_source, or create a write key with segment_create_write_key_for_source, then send again."},{"problem":"Events were accepted but never appear in Segment","cause":"Segment's Tracking API answers 200 and then drops some invalid events, such as batches over the event limit.","fix":"Ask the AI to check segment_get_delivery_overview_ingress_failed for that Source; Awwtomation already rejects calls with no user id, no event name, or a payload over 32 KB before sending."},{"problem":"429 Too Many Requests","cause":"The Public API limits requests per token, sender IP and request complexity.","fix":"Wait for the Retry-After seconds when the response carries one, then retry with smaller pages."}]} />
+
+## Related links
+
+- [Segment API documentation](https://docs.segmentapis.com/tag/Getting-Started#section/Get-an-API-token)
+- [Segment credentials screen](https://app.segment.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,103 @@
+---
+title: "OtterlyAI"
+description: "Connect OtterlyAI to track how your brand shows up in AI search, see which pages get cited, read the answers themselves, and audit your site."
+slug: "otterly"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://docs.otterly.ai/authentication"
+tagline: "Connect OtterlyAI to track how your brand shows up in AI search, see which pages get cited, read the answers themselves, and audit your site."
+---
+You end up with a single OtterlyAI API key, prefixed oai_live_, that you paste into Awwtomation's API key field.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://data.otterly.ai/v1"},{"label":"Rate limits","value":"OtterlyAI meters Public API requests against your plan's per-period allowance and returns 429 once you exceed it. The account endpoint and the Usage tab report current consumption and limits."}]} />
+
+## What you need
+
+- OtterlyAI account on a paid plan or an active free trial
+- The Admin role on the OtterlyAI account. Only admins can create, rotate or revoke API keys
+- Access to the workspaces whose brand reports you want Awwtomation to read
+
+## Get your OtterlyAI credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to the OtterlyAI dashboard
+
+Go to **app.otterly.ai** and sign in with an account that holds the **Admin** role.
+
+[Go to this page in OtterlyAI](https://app.otterly.ai)
+
+</Step>
+
+<Step>
+
+### Open Admin → API Keys
+
+In the left menu open **Admin** and click **API Keys**. The direct link is **app.otterly.ai/api-keys**.
+
+[Go to this page in OtterlyAI](https://app.otterly.ai/api-keys)
+
+<StepScreen console={{"name":"OtterlyAI","theme":"light","brand":"#E40072","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Prompt Research","icon":"Search"},{"label":"Brand Reports","icon":"ChartBar"},{"label":"Citations","icon":"Link"},{"label":"Agent Analytics","icon":"Zap"},{"label":"GEO Audit","icon":"Shield"},{"label":"Recommendations","icon":"Lightbulb"},{"label":"Workspaces","icon":"Layers"},{"label":"API Keys","icon":"Key","section":"Admin"},{"label":"Members","icon":"Users","section":"Admin"},{"label":"Billing","icon":"CreditCard","section":"Admin"}],"topbar":{"search":false,"searchPlaceholder":"Search prompts","account":"Acme Brand","actions":["Help","Notifications"]}}} screen={{"url":"app.otterly.ai/api-keys","sidebarActive":"API Keys","breadcrumb":"Admin / API Keys","bodyTitle":"API Keys","bodySubtitle":"Create, rotate and revoke keys for the OtterlyAI Public API.","tabs":{"items":["Keys","Usage"],"active":"Keys"},"elements":[{"kind":"banner","tone":"info","text":"Only account admins can create or revoke API keys."},{"kind":"toolbar","buttons":[{"label":"Create API key","primary":true,"mark":true}]},{"kind":"table","head":["Name","Key","Workspaces","Access","Status","Created"],"rows":[[{"t":"Looker export","sub":"dana@acme.com"},"oai_live_****9f21","Acme Brand",{"pill":"Read","tone":"neutral"},{"pill":"Active","tone":"success"},"Mar 4, 2026"],[{"t":"Old Zap key","sub":"sam@acme.com"},"oai_live_****1c07","Acme DACH",{"pill":"Read & write","tone":"warn"},{"pill":"Revoked","tone":"danger"},"Jan 11, 2026"]]},{"kind":"note","text":"API Keys sits under Admin in the left menu."}]}} />
+
+</Step>
+
+<Step>
+
+### Create the key and pick its workspaces
+
+Click **Create API key**, name it `Awwtomation`, tick every workspace Awwtomation should read and set the access level to **Read**. Click **Create key**.
+
+[Go to this page in OtterlyAI](https://app.otterly.ai/api-keys)
+
+<StepScreen console={{"name":"OtterlyAI","theme":"light","brand":"#E40072","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Prompt Research","icon":"Search"},{"label":"Brand Reports","icon":"ChartBar"},{"label":"Citations","icon":"Link"},{"label":"Agent Analytics","icon":"Zap"},{"label":"GEO Audit","icon":"Shield"},{"label":"Recommendations","icon":"Lightbulb"},{"label":"Workspaces","icon":"Layers"},{"label":"API Keys","icon":"Key","section":"Admin"},{"label":"Members","icon":"Users","section":"Admin"},{"label":"Billing","icon":"CreditCard","section":"Admin"}],"topbar":{"search":false,"searchPlaceholder":"Search prompts","account":"Acme Brand","actions":["Help","Notifications"]}}} screen={{"url":"app.otterly.ai/api-keys","sidebarActive":"API Keys","breadcrumb":"Admin / API Keys","bodyTitle":"API Keys","bodySubtitle":"Create, rotate and revoke keys for the OtterlyAI Public API.","tabs":{"items":["Keys","Usage"],"active":"Keys"},"elements":[{"kind":"modal","title":"Create API key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"e.g. Reporting integration","mono":false}],"checks":[{"label":"Acme Brand","checked":true,"hint":"Brand reports, prompts and citations"},{"label":"Acme DACH","checked":false,"hint":"Not granted to this key"},{"label":"Read","checked":true,"hint":"Every report endpoint Awwtomation calls"},{"label":"Read & write","checked":false,"hint":"Also creates prompts, tags and GEO audits"}],"buttons":[{"label":"Create key","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"A key with no workspace ticked returns 403 on every report endpoint."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key into Awwtomation
+
+Click **Copy** and paste the value into Awwtomation's **API key** field before you close the dialog.
+
+<StepScreen console={{"name":"OtterlyAI","theme":"light","brand":"#E40072","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Prompt Research","icon":"Search"},{"label":"Brand Reports","icon":"ChartBar"},{"label":"Citations","icon":"Link"},{"label":"Agent Analytics","icon":"Zap"},{"label":"GEO Audit","icon":"Shield"},{"label":"Recommendations","icon":"Lightbulb"},{"label":"Workspaces","icon":"Layers"},{"label":"API Keys","icon":"Key","section":"Admin"},{"label":"Members","icon":"Users","section":"Admin"},{"label":"Billing","icon":"CreditCard","section":"Admin"}],"topbar":{"search":false,"searchPlaceholder":"Search prompts","account":"Acme Brand","actions":["Help","Notifications"]}}} screen={{"url":"app.otterly.ai/api-keys","sidebarActive":"API Keys","breadcrumb":"Admin / API Keys","bodyTitle":"API Keys","bodySubtitle":"Create, rotate and revoke keys for the OtterlyAI Public API.","elements":[{"kind":"modal","title":"Copy your API key","fields":[{"label":"API key","value":"oai_live_****9f21","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Done","primary":false}]},{"kind":"banner","tone":"warn","text":"This is the only time OtterlyAI displays the full key."},{"kind":"note","text":"Lose the key and you rotate or revoke it, there is no way to reveal it again."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add OtterlyAI to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **OtterlyAI** to open **Connect OtterlyAI**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="otterly" />
+
+**Check and connect.** As you paste, the form checks the credential with OtterlyAI and shows the account it reached, and whether the key can make changes or is read-only. **Connect OtterlyAI** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in OtterlyAI while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the connection as Connected and the workspace picker lists the OtterlyAI workspaces you granted. Asking for your brand reports returns real report names rather than an empty list.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The key was mistyped, truncated on paste, or revoked in OtterlyAI.","fix":"Re-copy the key, checking it starts with oai_live_, or create a new one at app.otterly.ai/api-keys."},{"problem":"The key is no longer on screen","cause":"OtterlyAI shows the full secret once, at creation.","fix":"Rotate or revoke the key on the API Keys page and create a replacement, then paste the new value into Awwtomation."},{"problem":"403 Forbidden","cause":"The access level is too low, or the workspace you are querying was not ticked when the key was created.","fix":"Create a new key with Read access and every workspace Awwtomation needs selected."},{"problem":"The API Keys page is missing","cause":"You are signed in as a workspace member rather than an account admin.","fix":"Ask an OtterlyAI account admin to create the key, or have them grant you the Admin role."},{"problem":"429 Too Many Requests","cause":"Your plan's Public API allowance for the current period is used up, or requests are arriving too fast.","fix":"Wait and retry. Check the Usage tab on the API Keys page for current-period consumption and upgrade the plan if you keep hitting the ceiling."},{"problem":"Reports come back empty","cause":"The key is valid but scoped to a different workspace than the brand you are asking about.","fix":"Check the Workspaces column on the API Keys page and create a replacement key that covers the right one."}]} />
+
+## Related links
+
+- [OtterlyAI API documentation](https://docs.otterly.ai/authentication)
+- [OtterlyAI credentials screen](https://app.otterly.ai/api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

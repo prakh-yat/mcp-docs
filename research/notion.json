@@ -1,0 +1,458 @@
+{
+  "slug": "notion",
+  "credentialSummary": "A single Notion internal connection token that starts with ntn_ (older ones start with secret_), pasted into Awwtomation's Internal Integration Secret field.",
+  "difficulty": "moderate",
+  "timeEstimate": "6 min",
+  "prerequisites": [
+    "Notion account on any plan, including Free",
+    "Workspace owner role, because only owners can create internal connections",
+    "At least one page or database you are willing to share with the connection"
+  ],
+  "console": {
+    "name": "Notion Developer portal",
+    "entryUrl": "https://www.notion.so/developers/connections",
+    "theme": "light",
+    "brand": "#2383E2",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme HQ",
+      "actions": [
+        "Docs",
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Overview",
+        "icon": "House"
+      },
+      {
+        "label": "Internal connections",
+        "icon": "Plug",
+        "section": "Build"
+      },
+      {
+        "label": "Public connections",
+        "icon": "Globe",
+        "section": "Build"
+      },
+      {
+        "label": "Workers",
+        "icon": "Zap",
+        "section": "Build"
+      },
+      {
+        "label": "Personal access tokens",
+        "icon": "Key",
+        "section": "Settings"
+      },
+      {
+        "label": "Workspace settings",
+        "icon": "Settings",
+        "section": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the Notion Developer portal",
+      "body": "Go to **notion.so/developers/connections**. In the sidebar, under **Build**, select **Internal connections**.",
+      "url": "https://www.notion.so/developers/connections",
+      "screen": {
+        "url": "www.notion.so/developers/connections",
+        "sidebarActive": "Internal connections",
+        "breadcrumb": "Build / Internal connections",
+        "bodyTitle": "Internal connections",
+        "bodySubtitle": "Connections that can only be installed in the workspace you choose.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create a new connection",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Associated workspace",
+              "Type",
+              "Created"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Acme reporting bot",
+                  "sub": "Internal integration"
+                },
+                "Acme HQ",
+                {
+                  "pill": "Internal",
+                  "tone": "neutral"
+                },
+                "Mar 4, 2026"
+              ],
+              [
+                {
+                  "t": "Roadmap sync",
+                  "sub": "Internal integration"
+                },
+                "Acme HQ",
+                {
+                  "pill": "Internal",
+                  "tone": "neutral"
+                },
+                "Jan 22, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "An internal connection is locked to one workspace. Reaching a second workspace means creating a second connection."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create the internal connection",
+      "body": "Click **Create a new connection**. Enter a **Name** such as `Awwtomation`, choose the **Associated workspace**, then click **Save**.",
+      "url": null,
+      "screen": {
+        "url": "www.notion.so/developers/connections/new",
+        "sidebarActive": "Internal connections",
+        "breadcrumb": "Internal connections / New connection",
+        "bodyTitle": "Create a new connection",
+        "bodySubtitle": "Name it and pick the workspace it can be installed in.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Connection details",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": "e.g. My integration",
+                "mono": false
+              },
+              {
+                "label": "Associated workspace",
+                "value": "Acme HQ",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Logo",
+                "value": "",
+                "placeholder": "Optional. PNG or JPG, 512x512",
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Save",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Turn on the capabilities you need",
+      "body": "Open the connection's **Configuration** tab and tick **Read content**, **Update content** and **Insert content** under **Content Capabilities**. Under **User Capabilities**, pick a read option only if you need people properties or comment authors.",
+      "url": null,
+      "screen": {
+        "url": "www.notion.so/developers/connections/awwtomation",
+        "sidebarActive": "Internal connections",
+        "breadcrumb": "Internal connections / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Internal connection in Acme HQ.",
+        "tabs": {
+          "items": [
+            "Configuration",
+            "Content access"
+          ],
+          "active": "Configuration"
+        },
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Content Capabilities",
+            "fields": [],
+            "checks": [
+              {
+                "label": "Read content",
+                "checked": true,
+                "hint": "Required for search, page reads and database queries"
+              },
+              {
+                "label": "Update content",
+                "checked": true,
+                "hint": "Edit page properties and existing blocks"
+              },
+              {
+                "label": "Insert content",
+                "checked": true,
+                "hint": "Create pages, append blocks and add rows"
+              }
+            ],
+            "buttons": []
+          },
+          {
+            "kind": "panel",
+            "title": "User Capabilities",
+            "fields": [],
+            "checks": [
+              {
+                "label": "No user information",
+                "checked": false,
+                "hint": null
+              },
+              {
+                "label": "Read user information without email addresses",
+                "checked": true,
+                "hint": "Enough for people properties and mentions"
+              },
+              {
+                "label": "Read user information including email addresses",
+                "checked": false,
+                "hint": null
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Save changes",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "A capability left off makes the matching Awwtomation tools fail at call time, not at connect time."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the internal integration secret",
+      "body": "Stay on **Configuration** and find the token field, labelled **Internal Integration Secret** in the classic view and **Installation access token** in the new portal. Click **Show**, then **Copy**.",
+      "url": null,
+      "screen": {
+        "url": "www.notion.so/developers/connections/awwtomation",
+        "sidebarActive": "Internal connections",
+        "breadcrumb": "Internal connections / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Internal connection in Acme HQ.",
+        "tabs": {
+          "items": [
+            "Configuration",
+            "Content access"
+          ],
+          "active": "Configuration"
+        },
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Internal Integration Secret",
+            "fields": [
+              {
+                "label": "Installation access token",
+                "value": "ntn_****************9f3a",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Show",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Connection summary",
+            "rows": [
+              [
+                "Associated workspace",
+                "Acme HQ"
+              ],
+              [
+                "Type",
+                "Internal"
+              ],
+              [
+                "Token prefix",
+                "ntn_"
+              ],
+              [
+                "Created",
+                "Mar 4, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Notion lets you re-open this token later, so losing it is recoverable."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Share the pages the connection may read",
+      "body": "Open the **Content access** tab and click **Edit access**, then pick the pages to share. You can also do it from Notion itself: open a page, click **•••** at the top right, choose **Connections**, then **Add connections** and select your connection.",
+      "url": null,
+      "screen": {
+        "url": "www.notion.so/developers/connections/awwtomation/access",
+        "sidebarActive": "Internal connections",
+        "breadcrumb": "Internal connections / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Internal connection in Acme HQ.",
+        "tabs": {
+          "items": [
+            "Configuration",
+            "Content access"
+          ],
+          "active": "Content access"
+        },
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Your connection needs page access to make API requests."
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Edit access",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Page",
+              "Access",
+              "Added"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Acme Wiki",
+                  "sub": "Includes every nested page"
+                },
+                {
+                  "pill": "Full access",
+                  "tone": "success"
+                },
+                "Mar 4, 2026"
+              ],
+              [
+                {
+                  "t": "Product Roadmap",
+                  "sub": "Database"
+                },
+                {
+                  "pill": "Full access",
+                  "tone": "success"
+                },
+                "Mar 4, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Sharing a parent page shares everything nested under it, so share one top-level page rather than fifty."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Read content",
+      "why": "Powers search, page reads, block reads and database queries."
+    },
+    {
+      "scope": "Update content",
+      "why": "Needed to edit page properties and existing blocks."
+    },
+    {
+      "scope": "Insert content",
+      "why": "Needed to create pages, append blocks and add database rows."
+    },
+    {
+      "scope": "Read user information",
+      "why": "Only required for people properties, mentions and comment authors."
+    }
+  ],
+  "verify": "Awwtomation marks the Notion connector Connected, and a search tool call returns the pages you shared with the connection rather than an empty list.",
+  "troubleshooting": [
+    {
+      "problem": "401 unauthorized, \"API token is invalid\"",
+      "cause": "The token was retyped, truncated, or pasted with the word Bearer in front of it.",
+      "fix": "Re-open Configuration, click Show then Copy, and paste only the ntn_ string into Awwtomation."
+    },
+    {
+      "problem": "The token starts with secret_ instead of ntn_",
+      "cause": "Connections created before 25 September 2024 were issued secret_ tokens.",
+      "fix": "Nothing to do. Older secret_ tokens still authenticate and Awwtomation accepts both prefixes."
+    },
+    {
+      "problem": "object_not_found on a page you can clearly see in Notion",
+      "cause": "The page was never shared with the connection. Notion hides unshared content rather than returning 403.",
+      "fix": "Open the page, click ••• then Connections then Add connections, select your connection, and retry."
+    },
+    {
+      "problem": "Writes fail while reads work",
+      "cause": "Update content and Insert content are switched off in Content Capabilities.",
+      "fix": "Open the Configuration tab, tick the missing capability, and click Save changes. The token does not change."
+    },
+    {
+      "problem": "No Internal connections item in the developer sidebar",
+      "cause": "You are a member or admin, not a workspace owner.",
+      "fix": "Ask a workspace owner to create the connection and send you the token."
+    },
+    {
+      "problem": "429 rate_limited",
+      "cause": "More than roughly three requests per second on that connection.",
+      "fix": "Let Awwtomation back off and retry. Batch large reads rather than looping page by page."
+    }
+  ],
+  "apiBaseUrl": "https://api.notion.com/v1",
+  "rateLimits": "About three requests per second per connection on average with short bursts allowed. Over that Notion returns HTTP 429 with a rate_limited code, and payloads are capped at 1000 blocks or 500KB.",
+  "sources": [
+    "https://developers.notion.com/guides/get-started/internal-connections",
+    "https://developers.notion.com/guides/get-started/authorization",
+    "https://developers.notion.com/docs/authorization",
+    "https://developers.notion.com/reference/request-limits",
+    "https://www.notion.com/help/create-integrations-with-the-notion-api",
+    "https://www.notion.com/help/add-and-manage-connections-with-the-api",
+    "https://www.notion.com/releases/2026-08-19"
+  ]
+}

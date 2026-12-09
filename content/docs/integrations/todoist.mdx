@@ -1,0 +1,104 @@
+---
+title: "Todoist"
+description: "Connect Todoist to plan your day, add and complete tasks, organize projects, sections and labels, and review what got done."
+slug: "todoist"
+authKind: "credentials"
+category: "Productivity & Docs"
+providerDocsUrl: "https://www.todoist.com/help/articles/find-your-api-token-Jpzx9IIlB"
+tagline: "Connect Todoist to plan your day, add and complete tasks, organize projects, sections and labels, and review what got done."
+---
+You paste one value into Awwtomation: your Todoist API token, copied from Settings, Integrations, Developer in Todoist.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.todoist.com/api/v1"},{"label":"Rate limits","value":"Per Todoist user: 1,000 partial and 100 full Sync requests every 15 minutes, with a batch of up to 100 commands counting as one request. Request bodies up to 1 MiB, 15 seconds per request (5 minutes for uploads). Over a limit Todoist answers 429 with a retry_after."}]} />
+
+## What you need
+
+- A Todoist account on any plan, the free one included
+- Todoist on the web (app.todoist.com) or the desktop app, where Settings, Integrations, Developer shows your API token
+
+## Get your Todoist credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to Todoist on the web or the desktop app
+
+Open [app.todoist.com](https://app.todoist.com) and sign in with the account whose tasks the AI should work with. Any plan works, including the free one.
+
+[Go to this page in Todoist](https://app.todoist.com/app)
+
+</Step>
+
+<Step>
+
+### Open Settings, Integrations, Developer
+
+Click your **avatar** at the top left and choose **Settings**. Open **Integrations**, then the **Developer** tab at the top. The link above opens that page directly.
+
+[Go to this page in Todoist](https://app.todoist.com/app/settings/integrations/developer)
+
+<StepScreen console={{"name":"Todoist","theme":"light","brand":"#E44332","sidebarDark":false,"nav":[{"label":"Account","icon":"CircleUser"},{"label":"General","icon":"Settings"},{"label":"Advanced","icon":"SlidersHorizontal"},{"label":"Subscription","icon":"CreditCard"},{"label":"Theme","icon":"Palette"},{"label":"Sidebar","icon":"PanelLeft"},{"label":"Quick Add","icon":"Plus"},{"label":"Productivity","icon":"ChartBar"},{"label":"Reminders","icon":"Bell"},{"label":"Notifications","icon":"MessageSquare"},{"label":"Backups","icon":"History"},{"label":"Integrations","icon":"Puzzle"},{"label":"Calendars","icon":"Calendar"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.todoist.com/app/settings/integrations/developer","sidebarActive":"Integrations","breadcrumb":"Settings / Integrations","bodyTitle":"Integrations","bodySubtitle":"Connect Todoist with the apps you use, or build your own.","tabs":{"items":["Browse","Connected","Developer"],"active":"Developer"},"elements":[{"kind":"panel","title":"API token","note":"Use this token to connect Todoist to other apps and scripts. It has full access to your account.","fields":[{"label":"API token","value":"••••••••••••••••••••••••••••••••a7c4","mono":true}],"buttons":[{"label":"Copy API token","primary":true,"mark":true},{"label":"Issue a new API token","primary":false,"mark":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy your API token
+
+Click **Copy API token**. The token is copied to your clipboard; it is 40 letters and numbers. Do not click **Issue a new API token** unless you mean to replace it: that signs you out of Todoist on every device and stops every app that uses the old token.
+
+[Go to this page in Todoist](https://app.todoist.com/app/settings/integrations/developer)
+
+<StepScreen console={{"name":"Todoist","theme":"light","brand":"#E44332","sidebarDark":false,"nav":[{"label":"Account","icon":"CircleUser"},{"label":"General","icon":"Settings"},{"label":"Advanced","icon":"SlidersHorizontal"},{"label":"Subscription","icon":"CreditCard"},{"label":"Theme","icon":"Palette"},{"label":"Sidebar","icon":"PanelLeft"},{"label":"Quick Add","icon":"Plus"},{"label":"Productivity","icon":"ChartBar"},{"label":"Reminders","icon":"Bell"},{"label":"Notifications","icon":"MessageSquare"},{"label":"Backups","icon":"History"},{"label":"Integrations","icon":"Puzzle"},{"label":"Calendars","icon":"Calendar"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.todoist.com/app/settings/integrations/developer","sidebarActive":"Integrations","breadcrumb":"Settings / Integrations","bodyTitle":"Integrations","tabs":{"items":["Browse","Connected","Developer"],"active":"Developer"},"elements":[{"kind":"banner","tone":"success","text":"API token copied to clipboard."},{"kind":"note","text":"Keep the token private: anyone with it can read and change everything in your Todoist."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+In Awwtomation, paste the token into **API token** and connect. Awwtomation checks whose account it is by asking Todoist for your profile, stores the token encrypted and locks the connection to your account. New connections start read-only until an owner or admin allows write actions.
+
+</Step>
+
+</Steps>
+
+## Add Todoist to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Todoist through its own Todoist app. When the form says **One click, no setup**, click **Connect Todoist**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Todoist** to open **Connect Todoist**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="todoist" />
+
+**Check and connect.** As you paste, the form checks the credential with Todoist and shows the account it reached, and whether the key can make changes or is read-only. **Connect Todoist** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Todoist; the switch then shows **Grant write access at Todoist**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Todoist while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Todoist connection Verified under your Todoist name and records your time zone. Asking the AI what is overdue or due today returns your tasks grouped by project.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Todoist did not accept this API token. In Todoist open Settings, Integrations, Developer, click Copy API token and paste it again (all 40 characters).\"","cause":"The token was copied incompletely, has extra text around it, or was replaced when someone clicked Issue a new API token.","fix":"Open **Settings**, **Integrations**, **Developer**, click **Copy API token** and paste it again into Awwtomation."},{"problem":"\"That does not look like a Todoist API token.\"","cause":"Something other than the token was pasted, such as a link, an email address or a password.","fix":"Paste only the token from **Copy API token**. Awwtomation never needs your Todoist password."},{"problem":"A tool answers that it needs a paid Todoist plan or is over the plan's limit","cause":"The feature (for example reminders) or the number of projects, filters or labels is limited on your Todoist plan.","fix":"Ask the AI to run todoist_get_user_plan_limits to see what your plan allows, or upgrade in Todoist under **Settings**, **Subscription**."},{"problem":"Tools fail with 429","cause":"Todoist limits each user to about 1,000 requests every 15 minutes.","fix":"Wait the number of seconds the error gives. For many changes at once, ask the AI to use todoist_add_tasks, todoist_complete_tasks or todoist_sync_commands, which do up to 100 changes in one request."},{"problem":"The AI says a change was not sent because the connection is read-only","cause":"New connections start read-only, so tasks cannot be added, completed or changed yet.","fix":"An owner or admin can allow write actions for the Todoist connection in Awwtomation."},{"problem":"The connection stopped working after a new token was issued","cause":"Issuing a new API token in Todoist turns the old one off.","fix":"Copy the new token from **Settings**, **Integrations**, **Developer** and paste it into Awwtomation to reconnect."}]} />
+
+## Related links
+
+- [Todoist API documentation](https://www.todoist.com/help/articles/find-your-api-token-Jpzx9IIlB)
+- [Todoist credentials screen](https://app.todoist.com/app/settings/integrations/developer)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

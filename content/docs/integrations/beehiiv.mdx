@@ -1,0 +1,108 @@
+---
+title: "beehiiv"
+description: "Connect beehiiv to grow and manage subscribers, draft and schedule newsletter posts, track opens and clicks, and run segments and automations."
+slug: "beehiiv"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://developers.beehiiv.com/welcome/create-an-api-key"
+tagline: "Connect beehiiv to grow and manage subscribers, draft and schedule newsletter posts, track opens and clicks, and run segments and automations."
+---
+You paste one beehiiv workspace API key into Awwtomation, then pick which publications to connect and the Awwtomation workspace each one goes into.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.beehiiv.com/v2"},{"label":"Rate limits","value":"Per API key, in fixed 60-second windows: 30 requests a minute on Free, 180 on Lite, 500 on Pro and 800 on Enterprise. A key's first request after it has been idle is held to 180. Calls over the limit get 429, and every response carries RateLimit-Limit, RateLimit-Remaining and RateLimit-Reset headers."}]} />
+
+## What you need
+
+- The Owner or Admin role in your beehiiv workspace. Only they can create API keys.
+- Any beehiiv plan for subscribers, segments, automations and stats. Creating or updating posts through the API needs the Pro or Enterprise plan (Pro was called Max before beehiiv renamed its plans).
+- Time for a quick identity check: beehiiv may ask you to verify your identity with Stripe when you create the key.
+- If the key should reach only some publications, know which ones. You restrict it while creating or editing the key.
+
+## Get your beehiiv credentials
+
+<Steps>
+
+<Step>
+
+### Open the API page in Workspace Settings
+
+Sign in at app.beehiiv.com, click **Settings**, then click **API** under the **Workspace Settings** section.
+
+[Go to this page in beehiiv](https://app.beehiiv.com/)
+
+<StepScreen console={{"name":"beehiiv","theme":"light","brand":"#784DC9","sidebarDark":false,"nav":[{"label":"Posts","icon":"Newspaper"},{"label":"Audience","icon":"Users"},{"label":"Grow","icon":"Rocket"},{"label":"Monetize","icon":"DollarSign"},{"label":"Settings","icon":"Settings"},{"label":"API","icon":"Code","section":"Workspace Settings"}],"topbar":{"search":false,"account":"The Weekly Brief","actions":["Help","Notifications"]}}} screen={{"url":"app.beehiiv.com/settings","sidebarActive":"API","breadcrumb":"Settings / Workspace Settings / API","bodyTitle":"API","bodySubtitle":"Workspace API keys. A key reaches every publication unless you restrict it.","elements":[{"kind":"toolbar","buttons":[{"label":"Create New API Key","primary":true,"mark":true}]},{"kind":"table","head":["Name","Publications","Created"],"rows":[[{"t":"Zapier","sub":"Created by Dana Reyes"},"All publications","Feb 11, 2026"],[{"t":"Signup form","sub":"Created by Sam Okoye"},"The Weekly Brief","Jul 30, 2026"]]},{"kind":"note","text":"If you do not see Workspace Settings, ask a workspace Owner or Admin to create the key."}]}} />
+
+</Step>
+
+<Step>
+
+### Create the key and choose its publications
+
+Click **Create New API Key** and name it, for example `Awwtomation`. Leave publication access open so the key reaches every publication in the workspace, or restrict it to the publications Awwtomation should see. Complete the Stripe identity check if beehiiv asks for it.
+
+[Go to this page in beehiiv](https://app.beehiiv.com/)
+
+<StepScreen console={{"name":"beehiiv","theme":"light","brand":"#784DC9","sidebarDark":false,"nav":[{"label":"Posts","icon":"Newspaper"},{"label":"Audience","icon":"Users"},{"label":"Grow","icon":"Rocket"},{"label":"Monetize","icon":"DollarSign"},{"label":"Settings","icon":"Settings"},{"label":"API","icon":"Code","section":"Workspace Settings"}],"topbar":{"search":false,"account":"The Weekly Brief","actions":["Help","Notifications"]}}} screen={{"url":"app.beehiiv.com/settings","sidebarActive":"API","breadcrumb":"Settings / Workspace Settings / API","bodyTitle":"API","bodySubtitle":"Workspace API keys. A key reaches every publication unless you restrict it.","elements":[{"kind":"panel","title":"New API key","fields":[{"label":"Name","value":"Awwtomation","mono":false}],"checks":[{"label":"The Weekly Brief","checked":true,"hint":"Publication"},{"label":"Pro Tips","checked":true,"hint":"Publication"}]},{"kind":"note","text":"A restricted key answers 404 for publications outside its list, exactly as if they did not exist."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key before leaving the page
+
+Copy the key straight away. beehiiv makes it inaccessible once you leave the page, so a lost key means creating a new one.
+
+[Go to this page in beehiiv](https://app.beehiiv.com/)
+
+<StepScreen console={{"name":"beehiiv","theme":"light","brand":"#784DC9","sidebarDark":false,"nav":[{"label":"Posts","icon":"Newspaper"},{"label":"Audience","icon":"Users"},{"label":"Grow","icon":"Rocket"},{"label":"Monetize","icon":"DollarSign"},{"label":"Settings","icon":"Settings"},{"label":"API","icon":"Code","section":"Workspace Settings"}],"topbar":{"search":false,"account":"The Weekly Brief","actions":["Help","Notifications"]}}} screen={{"url":"app.beehiiv.com/settings","sidebarActive":"API","breadcrumb":"Settings / Workspace Settings / API","bodyTitle":"API","bodySubtitle":"Workspace API keys. A key reaches every publication unless you restrict it.","elements":[{"kind":"panel","title":"Awwtomation","fields":[{"label":"API key","value":"************************************9b2c","mono":true,"hint":"Inaccessible after you leave this page"}],"buttons":[{"label":"Copy","icon":"Copy","primary":true,"mark":true}]},{"kind":"note","text":"The key is a Bearer token for the whole workspace (or its chosen publications). Treat it like a password."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation and pick publications
+
+In Awwtomation, paste the key into **API key** and click **Connect beehiiv**. Awwtomation lists every publication the key can reach. Tick the ones to connect, choose the Awwtomation workspace for each, and click the **Connect** button under the list.
+
+</Step>
+
+</Steps>
+
+## Add beehiiv to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **beehiiv** to open **Connect beehiiv**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="beehiiv" />
+
+**Accounts.** The form has no workspace step: you choose the publications to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with beehiiv and shows the account it reached, and whether the key can make changes or is read-only. **Connect beehiiv** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the publications to connect
+
+After you sign in, Awwtomation lists the publications this login can reach under **Select publications to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each publication becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in beehiiv while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows each publication as its own Verified connection labelled `beehiiv · <publication name>`. Asking the AI for the publication's subscriber count and average open rate returns real numbers.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 `The api key is not valid` (code INVALID_API_KEY)","cause":"The key was copied incompletely, or it was deleted in beehiiv.","fix":"Create a new key under Settings, Workspace Settings, API, copy it before leaving the page, and reconnect."},{"problem":"A publication is missing from Awwtomation's picker","cause":"The key is restricted to other publications. A restricted key cannot see the rest at all.","fix":"Edit the key in beehiiv to include that publication, or create an unrestricted key, then open the picker again."},{"problem":"This beehiiv API key can no longer reach the connected publication","cause":"The key's publication list changed, or the publication was removed, so beehiiv answers 403 or 404 for it.","fix":"Reconnect beehiiv with a key that includes the publication."},{"problem":"Creating or updating a post fails while other tools work","cause":"beehiiv only allows post creation through the API on the Pro and Enterprise plans.","fix":"Upgrade the publication to Pro or Enterprise, or draft the post in the beehiiv editor."},{"problem":"get_post returns 202 or nothing right after create_post","cause":"beehiiv creates posts asynchronously, so the post can take a few seconds to appear. 404 POST_CREATION_FAILED means it will never exist.","fix":"Wait a few seconds and read it again. On POST_CREATION_FAILED, check the content and create it again."},{"problem":"Data deletion or export tools are refused","cause":"beehiiv support has to enable exports and data deletion for your account, and a publication-restricted key gets 403 on data deletion.","fix":"Ask beehiiv support to enable the feature, and use an unrestricted key for workspace-wide deletion requests."},{"problem":"429 Too Many Requests","cause":"The key went over its per-minute allowance, which depends on your plan (30 a minute on Free).","fix":"Wait for the 60-second window to reset and retry. Bulk subscriber work goes faster on a higher plan."}]} />
+
+## Related links
+
+- [beehiiv API documentation](https://developers.beehiiv.com/welcome/create-an-api-key)
+- [beehiiv credentials screen](https://app.beehiiv.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,335 @@
+{
+  "slug": "redo",
+  "credentialSummary": "Two values from one Redo page: the 24-character Store ID, and the API secret created by adding an API client, which is shown only once.",
+  "difficulty": "easy",
+  "timeEstimate": "4 min",
+  "prerequisites": [
+    "A Redo merchant account with dashboard access at app.getredo.com",
+    "A role that carries the Manage team development permission, since Settings then Developer is hidden without it",
+    "The dashboard and API still live on getredo.com even though Redo's marketing site is now redo.com"
+  ],
+  "console": {
+    "name": "Redo",
+    "entryUrl": "https://app.getredo.com/",
+    "theme": "light",
+    "brand": "#FF4405",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search orders, returns, customers",
+      "account": "Acme Outfitters",
+      "actions": [
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Summary",
+        "icon": "LayoutDashboard"
+      },
+      {
+        "label": "Returns",
+        "icon": "PackageOpen",
+        "badge": "7"
+      },
+      {
+        "label": "Orders",
+        "icon": "ShoppingBag"
+      },
+      {
+        "label": "Support",
+        "icon": "LifeBuoy"
+      },
+      {
+        "label": "Marketing",
+        "icon": "Megaphone"
+      },
+      {
+        "label": "Analytics",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings",
+        "section": "Workspace"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Settings then Developer",
+      "body": "Sign in at **app.getredo.com** and click **Settings** in the left sidebar. Open **Developer**.",
+      "url": "https://app.getredo.com/",
+      "screen": {
+        "url": "app.getredo.com/stores/<storeId>/settings/developer",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Developer",
+        "bodyTitle": "Developer",
+        "bodySubtitle": "API clients and webhooks for this store.",
+        "tabs": {
+          "items": [
+            "API clients",
+            "Webhooks"
+          ],
+          "active": "API clients"
+        },
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "General",
+            "rows": [
+              [
+                "Store ID",
+                "6a2f91c4****4ac4e9"
+              ],
+              [
+                "API base URL",
+                "https://api.getredo.com/v2.2"
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Add API Client",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Secret",
+              "Scopes",
+              "Created",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Storefront sync",
+                  "sub": "API client"
+                },
+                "****4a2f",
+                "returns_read, orders_read",
+                "Mar 4, 2026",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Store ID sits in General. API clients are listed underneath it."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Store ID",
+      "body": "Copy the 24-character **Store ID** from the **General** section at the top of the page. If you cannot see it, copy any dashboard URL containing `/stores/<id>/` and paste that instead.",
+      "url": null
+    },
+    {
+      "title": "Add an API client",
+      "body": "Click **Add API Client**, name it something you will recognise such as `Awwtomation`, and tick the scopes you need. Click **Create**.",
+      "url": "https://app.getredo.com/",
+      "screen": {
+        "url": "app.getredo.com/stores/<storeId>/settings/developer",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Developer",
+        "bodyTitle": "Developer",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Add API client",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": "e.g. Warehouse sync",
+                "mono": false
+              }
+            ],
+            "checks": [
+              {
+                "label": "returns_read",
+                "checked": true,
+                "hint": "List and retrieve returns and return tags"
+              },
+              {
+                "label": "returns_write",
+                "checked": true,
+                "hint": "Create, update, and process returns"
+              },
+              {
+                "label": "orders_read",
+                "checked": true,
+                "hint": "Retrieve orders"
+              },
+              {
+                "label": "customers_read",
+                "checked": true,
+                "hint": "Retrieve customers"
+              },
+              {
+                "label": "inventory_read",
+                "checked": false,
+                "hint": "List inventory items and levels"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Scopes can be changed later without reissuing the token."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the API secret while it is on screen",
+      "body": "Copy the secret from the confirmation dialog and store it somewhere safe. Dismiss the dialog only once you have it.",
+      "url": null,
+      "screen": {
+        "url": "app.getredo.com/stores/<storeId>/settings/developer",
+        "sidebarActive": "Settings",
+        "breadcrumb": null,
+        "bodyTitle": "Developer",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "API client created",
+            "fields": [
+              {
+                "label": "API secret",
+                "value": "redo_sk_****4a2f",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy secret",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Done",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Store your API secret securely. It will only be shown once when created."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste both values into Awwtomation",
+      "body": "Open the Redo connector in Awwtomation. Paste the id into **Store ID** and the secret into **API Secret**, then click **Connect**.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "returns_read",
+      "why": "List and retrieve returns and return tags, the core of the connector."
+    },
+    {
+      "scope": "returns_write",
+      "why": "Create, update and process returns, and manage return tags."
+    },
+    {
+      "scope": "orders_read",
+      "why": "Retrieve the orders a return is raised against."
+    },
+    {
+      "scope": "orders_write",
+      "why": "Create, update and delete orders and manage fulfillments."
+    },
+    {
+      "scope": "customers_read",
+      "why": "Retrieve the customers behind each return."
+    },
+    {
+      "scope": "customers_write",
+      "why": "Create and update customers and subscriptions, including package protection."
+    },
+    {
+      "scope": "products_write",
+      "why": "Bulk upload products."
+    },
+    {
+      "scope": "inventory_read",
+      "why": "List inventory items and levels for exchange availability."
+    },
+    {
+      "scope": "inbound_shipments_read",
+      "why": "List and retrieve inbound shipments on their way back."
+    },
+    {
+      "scope": "invoices_read",
+      "why": "List Redo billing invoices."
+    },
+    {
+      "scope": "webhooks_read",
+      "why": "List and retrieve webhooks."
+    },
+    {
+      "scope": "webhooks_write",
+      "why": "Create, update, delete and replay webhooks."
+    }
+  ],
+  "verify": "Awwtomation marks the Redo connector Connected and echoes the store it resolved. Asking for recent returns lists real return ids from that store rather than an empty array.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The API secret was truncated on paste, or the API client was deleted under Settings then Developer.",
+      "fix": "Create a new API client and paste the full secret. The old one cannot be revealed again."
+    },
+    {
+      "problem": "404 on every call even though the secret is valid",
+      "cause": "The Store ID is wrong. Redo paths are store scoped, so a bad id fails before auth is checked.",
+      "fix": "Re-copy the 24-character id from the General section, or paste a dashboard URL containing /stores/<id>/ and let Awwtomation pull it out."
+    },
+    {
+      "problem": "403 Forbidden on some tools only",
+      "cause": "The API client is missing the scope that endpoint needs. The response names the missing scope.",
+      "fix": "Edit the client's scopes under Settings then Developer. Redo applies the change without reissuing the token."
+    },
+    {
+      "problem": "Developer does not appear under Settings",
+      "cause": "Your seat lacks the Manage team development permission, or you are on redo.com rather than the dashboard.",
+      "fix": "Ask a Redo store admin to create the client, and sign in at app.getredo.com."
+    }
+  ],
+  "apiBaseUrl": "https://api.getredo.com/v2.2",
+  "rateLimits": null,
+  "sources": [
+    "https://developers.redo.com/docs/api-reference/authentication",
+    "https://developers.redo.com/docs/api-reference/introduction",
+    "https://developers.redo.com/docs/api-reference/scopes.md",
+    "https://developers.redo.com/llms.txt",
+    "https://app.getredo.com/",
+    "https://help.getredo.com/en/articles/8546711-redo-self-serve-onboarding"
+  ]
+}

@@ -1,0 +1,90 @@
+---
+title: "Tidio"
+description: "Connect Tidio to answer and assign tickets, look up contacts and chats, teach Lyro, and report on your support. MCP setup guide for Claude and ChatGPT."
+slug: "tidio"
+authKind: "credentials"
+category: "Support & Messaging"
+providerDocsUrl: "https://developers.tidio.com/docs/openapi-authorization"
+tagline: "Connect Tidio to answer and assign tickets, look up contacts and chats, teach Lyro, and report on your support."
+---
+You paste a Client ID and a Client Secret from your Tidio panel. The same pair works for live records and for analytics, and Awwtomation finds your project from them.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"Live records: https://api.tidio.com. Analytics: https://taa.data.tidio.com. Awwtomation picks the right one for each tool."},{"label":"Rate limits","value":"Live records, per project: 60 requests a minute on Plus, 120 on Premium, and 10 on plans with product uploads only. Over a limit Tidio answers HTTP 429. Analytics: 50 requests a second shared by all its users, and 25 seconds per query."}]} />
+
+## What you need
+
+- A Tidio project on the Plus or Premium plan, which is what Tidio's API needs. On a paid Lyro plan alone, only product uploads for Lyro work.
+- To be an owner or admin of the project. Only they can open the page that makes the keys.
+
+## Get your Tidio credentials
+
+<Steps>
+
+<Step>
+
+### Open the OpenAPI page
+
+Sign in to the Tidio panel. Open **Settings**, then **Developer**, then **OpenAPI**. You need to be an owner or admin of the project to see it.
+
+[Go to this page in Tidio](https://www.tidio.com/panel/settings/developer)
+
+<StepScreen console={{"name":"Tidio panel","theme":"light","brand":"#0566FF","sidebarDark":false,"nav":[{"label":"Contact Properties","icon":"Users","section":"General"},{"label":"Project data","icon":"Code","section":"Developer"},{"label":"OpenAPI","icon":"Key","section":"Developer"},{"label":"Webhooks","icon":"Webhook","section":"Developer"}],"topbar":{"search":false,"account":"Acme Store","actions":["Help"]}}} screen={{"url":"tidio.com/panel/settings/developer","sidebarActive":"OpenAPI","breadcrumb":"Settings / Developer / OpenAPI","bodyTitle":"Tidio OpenAPI","bodySubtitle":"Generate the keys below to authorize requests. You can generate up to 5 API key pairs.","elements":[{"kind":"toolbar","buttons":[{"label":"Generate OpenAPI key","primary":true,"mark":true}]},{"kind":"table","head":["Client ID","Date created"],"rows":[["ci_1e76275f56dd42ca...","03/20/2026"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Generate a key pair and copy both values
+
+Select **Generate OpenAPI key**. Tidio shows a **Client ID**, starting `ci_`, and a **Client Secret**, starting `cs_`. Copy both now: the Client Secret is only shown once. A new pair just for Awwtomation is the safest choice, because you can delete it on its own.
+
+[Go to this page in Tidio](https://www.tidio.com/panel/settings/developer)
+
+<StepScreen console={{"name":"Tidio panel","theme":"light","brand":"#0566FF","sidebarDark":false,"nav":[{"label":"Contact Properties","icon":"Users","section":"General"},{"label":"Project data","icon":"Code","section":"Developer"},{"label":"OpenAPI","icon":"Key","section":"Developer"},{"label":"Webhooks","icon":"Webhook","section":"Developer"}],"topbar":{"search":false,"account":"Acme Store","actions":["Help"]}}} screen={{"url":"tidio.com/panel/settings/developer","sidebarActive":"OpenAPI","breadcrumb":"Settings / Developer / OpenAPI","bodyTitle":"Tidio OpenAPI","elements":[{"kind":"modal","title":"OpenAPI Key","fields":[{"label":"Client ID","value":"ci_f7f0b40bc395...","placeholder":null,"mono":true},{"label":"Client Secret","value":"cs_829b02e7a1d4...","placeholder":null,"mono":true}],"buttons":[{"label":"Ok, got it!","primary":true,"mark":true}]},{"kind":"banner","tone":"warn","text":"Make a note of your Client Secret because it is only displayed once."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste them into Awwtomation
+
+Open **Tidio** in Awwtomation, paste the **Client ID** and the **Client Secret**, and connect. Awwtomation checks the pair with Tidio and names the connection after your project. There is nothing else to fill in. New connections start read-only, and an owner or admin can allow writes.
+
+</Step>
+
+</Steps>
+
+## Add Tidio to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Tidio** to open **Connect Tidio**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="tidio" />
+
+**Check and connect.** As you paste, the form checks the credential with Tidio and shows the account it reached, and whether the key can make changes or is read-only. **Connect Tidio** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Tidio while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Tidio as Verified, named with your project id. Ask for an overview: tidio_project_overview answers with your team, departments, ticket tags, custom fields and contact properties.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Tidio did not accept these keys\"","cause":"A value was copied incompletely, or the pair was deleted in Tidio. The Client Secret cannot be shown again.","fix":"Generate a new pair under Settings, Developer, OpenAPI, and paste both values."},{"problem":"Awwtomation says only the Lyro product tools can work","cause":"The keys are real, but Tidio says this project's plan does not include its full API.","fix":"Move the project to the Plus or Premium plan, then reconnect. Product uploads for Lyro work on a paid Lyro plan."},{"problem":"A tool says there have been too many requests","cause":"Tidio limits each project per minute: 60 requests on Plus and 120 on Premium.","fix":"Wait a minute and ask again. Asking for fewer pages at once helps."},{"problem":"Analytics come back empty for today or yesterday","cause":"Tidio loads analytics once a day. Yesterday's data arrives at about 10:00 UTC, and today's is never complete.","fix":"Ask about a range that ends earlier. Live tools such as tidio_list_tickets show what is happening now."},{"problem":"An analytics question times out","cause":"Tidio gives each query 25 seconds, and some of its tables are large.","fix":"Ask about a shorter date range or fewer columns."},{"problem":"The AI cannot answer a live chat","cause":"Tidio's API has no way to send an operator's live chat reply. It can read those conversations and reply to tickets.","fix":"Answer live chats in Tidio, or use tickets for replies the AI should send."}]} />
+
+## Related links
+
+- [Tidio API documentation](https://developers.tidio.com/docs/openapi-authorization)
+- [Tidio credentials screen](https://www.tidio.com/panel/settings/developer)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

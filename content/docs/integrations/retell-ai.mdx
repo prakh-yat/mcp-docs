@@ -1,0 +1,101 @@
+---
+title: "Retell AI"
+description: "Connect Retell AI to place and monitor voice and chat calls, build AI agents, and read transcripts, recordings, and analysis."
+slug: "retell-ai"
+authKind: "credentials"
+category: "AI, Voice & Media"
+providerDocsUrl: "https://docs.retellai.com/accounts/api-keys-overview"
+tagline: "Connect Retell AI to place and monitor voice and chat calls, build AI agents, and read transcripts, recordings, and analysis."
+---
+One workspace API key, created under Settings > API Keys in the Retell dashboard, pasted into Awwtomation's single API key field and sent as an Authorization: Bearer header.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.retellai.com"},{"label":"Rate limits","value":"Retell publishes no REST request-per-second cap. The limits that bite are per workspace: concurrency, which defaults to 20 simultaneous calls on Pay-As-You-Go, and CPS, the rate at which new calls can start, set per telephony path. Both are adjustable on the Settings > Limits page."}]} />
+
+## What you need
+
+- A Retell AI account with at least one workspace at dashboard.retellai.com
+- Admin or Developer access to that workspace, because API keys are issued per workspace
+- The workspace that owns the agents, phone numbers and call history Awwtomation should read
+
+## Get your Retell AI credentials
+
+<Steps>
+
+<Step>
+
+### Sign in and pick the workspace
+
+Open **dashboard.retellai.com** and sign in. Use the workspace switcher in the top-left corner to select the workspace that owns the agents and phone numbers Awwtomation should reach.
+
+[Go to this page in Retell AI](https://dashboard.retellai.com)
+
+</Step>
+
+<Step>
+
+### Open Settings, then the API Keys tab
+
+Click **Settings** in the sidebar under **System**, then open the **API Keys** tab. Leave the key flagged **Set as Webhook Key** alone and create a separate one for Awwtomation.
+
+[Go to this page in Retell AI](https://dashboard.retellai.com/settings/api-keys)
+
+<StepScreen console={{"name":"Retell AI","theme":"light","brand":"#3E6AEF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Conductor","icon":"Zap","section":"Build"},{"label":"Agents","icon":"Bot","section":"Build","badge":"6"},{"label":"Knowledge Base","icon":"BookOpen","section":"Build"},{"label":"Testing","icon":"FlaskConical","section":"Test"},{"label":"Phone Numbers","icon":"Phone","section":"Deploy"},{"label":"Batch Call","icon":"PhoneCall","section":"Deploy"},{"label":"Call History","icon":"History","section":"Monitor"},{"label":"Contacts","icon":"Contact","section":"Monitor"},{"label":"Analytics","icon":"ChartBar","section":"Monitor"},{"label":"Billing","icon":"CreditCard","section":"System"},{"label":"Settings","icon":"Settings","section":"System"}],"topbar":{"search":true,"searchPlaceholder":"Search agents, calls, numbers","account":"Acme Support","actions":["Docs","Help","Notifications"]}}} screen={{"url":"dashboard.retellai.com/settings/api-keys","sidebarActive":"Settings","breadcrumb":"Settings / API Keys","bodyTitle":"API Keys","bodySubtitle":"Keys authenticate REST requests for this workspace only.","tabs":{"items":["General","Users","API Keys","Limits","Privacy"],"active":"API Keys"},"elements":[{"kind":"banner","tone":"info","text":"Keys are scoped to Acme Support. A key from another workspace returns 401."},{"kind":"toolbar","buttons":[{"label":"Add","primary":true,"mark":true}]},{"kind":"table","head":["Name","Key","Permissions","Webhook","Created"],"rows":[[{"t":"Default","sub":"Auto-generated"},"key_****11ab",{"pill":"Full access","tone":"neutral"},{"pill":"Webhook key","tone":"success"},"Jan 12, 2026"],[{"t":"Zapier","sub":"Restricted"},"key_****7d40",{"pill":"History: Read","tone":"warn"},"","Mar 4, 2026"]]},{"kind":"note","text":"The auto-generated webhook key cannot be deleted."}]}} />
+
+</Step>
+
+<Step>
+
+### Add a key named Awwtomation
+
+Click **Add**, type `Awwtomation` in the **Name** field, and click **Create**. Leave **Restrict permissions** switched off so the key keeps full access.
+
+<StepScreen console={{"name":"Retell AI","theme":"light","brand":"#3E6AEF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Conductor","icon":"Zap","section":"Build"},{"label":"Agents","icon":"Bot","section":"Build","badge":"6"},{"label":"Knowledge Base","icon":"BookOpen","section":"Build"},{"label":"Testing","icon":"FlaskConical","section":"Test"},{"label":"Phone Numbers","icon":"Phone","section":"Deploy"},{"label":"Batch Call","icon":"PhoneCall","section":"Deploy"},{"label":"Call History","icon":"History","section":"Monitor"},{"label":"Contacts","icon":"Contact","section":"Monitor"},{"label":"Analytics","icon":"ChartBar","section":"Monitor"},{"label":"Billing","icon":"CreditCard","section":"System"},{"label":"Settings","icon":"Settings","section":"System"}],"topbar":{"search":true,"searchPlaceholder":"Search agents, calls, numbers","account":"Acme Support","actions":["Docs","Help","Notifications"]}}} screen={{"url":"dashboard.retellai.com/settings/api-keys","sidebarActive":"Settings","breadcrumb":"Settings / API Keys","bodyTitle":"API Keys","tabs":{"items":["General","Users","API Keys","Limits","Privacy"],"active":"API Keys"},"elements":[{"kind":"modal","title":"Add API key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"e.g. production backend","mono":false}],"checks":[{"label":"Restrict permissions","checked":false,"hint":"Off gives the key full access to every endpoint"}],"buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"table","head":["Group","Permission","No Access","Read","Edit"],"rows":[["Build","Agent","","","x"],["Build","Testing","","","x"],["Monitor","History","","","x"],["Monitor","Export","","-","x"],["Deploy","Call","","-","x"],["Deploy","Phone","","","x"]]},{"kind":"note","text":"The permission grid appears only when Restrict permissions is switched on."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key into Awwtomation
+
+Click **Copy** in the dialog and paste the `key_...` value into Awwtomation's **API key** field, then connect.
+
+<StepScreen console={{"name":"Retell AI","theme":"light","brand":"#3E6AEF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Conductor","icon":"Zap","section":"Build"},{"label":"Agents","icon":"Bot","section":"Build","badge":"6"},{"label":"Knowledge Base","icon":"BookOpen","section":"Build"},{"label":"Testing","icon":"FlaskConical","section":"Test"},{"label":"Phone Numbers","icon":"Phone","section":"Deploy"},{"label":"Batch Call","icon":"PhoneCall","section":"Deploy"},{"label":"Call History","icon":"History","section":"Monitor"},{"label":"Contacts","icon":"Contact","section":"Monitor"},{"label":"Analytics","icon":"ChartBar","section":"Monitor"},{"label":"Billing","icon":"CreditCard","section":"System"},{"label":"Settings","icon":"Settings","section":"System"}],"topbar":{"search":true,"searchPlaceholder":"Search agents, calls, numbers","account":"Acme Support","actions":["Docs","Help","Notifications"]}}} screen={{"url":"dashboard.retellai.com/settings/api-keys","sidebarActive":"Settings","breadcrumb":"Settings / API Keys","bodyTitle":"API Keys","tabs":{"items":["General","Users","API Keys","Limits","Privacy"],"active":"API Keys"},"elements":[{"kind":"modal","title":"API key created","fields":[{"label":"API key","value":"key_****9f3c","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Done","primary":false}]},{"kind":"note","text":"Retell shows the full value only once."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Retell AI to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Retell AI** to open **Connect Retell AI**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="retell-ai" />
+
+**Check and connect.** As you paste, the form checks the credential with Retell AI and shows the account it reached, and whether the key can make changes or is read-only. **Connect Retell AI** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Retell AI while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Retell connector as Connected and names your workspace. Asking for recent calls or the list of agents returns real rows instead of an auth error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized on every call","cause":"The key was mistyped, truncated on paste, or has since been deleted or rotated in the dashboard.","fix":"Open Settings > API Keys, delete the stale entry, click Add to mint a fresh key, and paste the whole key_ string with no surrounding spaces. The full value is shown only at creation, so a lost key has to be replaced rather than recovered."},{"problem":"Some tools work but calls or agent edits return 403","cause":"The key was created with Restrict permissions on and the relevant permission left at No Access or Read.","fix":"Edit the key in Settings > API Keys. Raise Call to Edit for outbound calls and Agent to Edit for agent changes, or switch Restrict permissions off entirely."},{"problem":"Awwtomation sees no agents even though the connection succeeded","cause":"The key belongs to a different Retell workspace than the one holding your agents.","fix":"Switch workspaces with the top-left switcher, mint a key there, and reconnect."},{"problem":"Outbound calls are rejected with a concurrency error","cause":"The workspace has hit its simultaneous-call quota, which defaults to 20 on Pay-As-You-Go.","fix":"Open Settings > Limits and click Adjust Concurrency on the Concurrent Calls Limit card, or enable concurrency burst, then retry."}]} />
+
+## Related links
+
+- [Retell AI API documentation](https://docs.retellai.com/accounts/api-keys-overview)
+- [Retell AI credentials screen](https://dashboard.retellai.com/settings/api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

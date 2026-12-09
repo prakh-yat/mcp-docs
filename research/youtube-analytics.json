@@ -1,0 +1,384 @@
+{
+  "slug": "youtube-analytics",
+  "credentialSummary": "You paste the Client ID and Client secret of a Web application OAuth client from your own Google Cloud project, with the YouTube Analytics API and YouTube Data API v3 enabled and the app published.",
+  "difficulty": "moderate",
+  "timeEstimate": "10 min",
+  "prerequisites": [
+    "A Google account that owns or manages the YouTube channel you want to report on",
+    "A Google Cloud project you can edit. Creating one is free and takes a minute",
+    "Permission to publish the OAuth app under Google Auth Platform, Audience. An app left in Testing gets a refresh token Google expires after 7 days",
+    "Only for revenue metrics: the channel must be in the YouTube Partner Program and you must sign in as an owner"
+  ],
+  "console": {
+    "name": "Google Cloud console",
+    "entryUrl": "https://console.cloud.google.com/auth/clients",
+    "theme": "light",
+    "brand": "#0B57D0",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search (/) for resources, docs, products, and more",
+      "account": "awwtomation-youtube",
+      "actions": [
+        "Gemini",
+        "Cloud Shell",
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Enabled APIs & services",
+        "icon": "Layers",
+        "section": "APIs & Services"
+      },
+      {
+        "label": "Library",
+        "icon": "Boxes",
+        "section": "APIs & Services"
+      },
+      {
+        "label": "Credentials",
+        "icon": "Key",
+        "section": "APIs & Services"
+      },
+      {
+        "label": "Overview",
+        "icon": "House",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Branding",
+        "icon": "Paintbrush",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Audience",
+        "icon": "Users",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Clients",
+        "icon": "Plug",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Data access",
+        "icon": "Shield",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Verification center",
+        "icon": "BadgeCheck",
+        "section": "Google Auth Platform"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Create the project and enable both YouTube APIs",
+      "body": "Use the project picker in the top bar to create a project named `Awwtomation YouTube`. Inside it go to **APIs & Services**, then **Library**, and enable both **YouTube Analytics API** and **YouTube Data API v3**.",
+      "url": "https://console.cloud.google.com/apis/library"
+    },
+    {
+      "title": "Fill in Branding and set the audience",
+      "body": "Open **Google Auth Platform**, then **Branding**, and enter the app name, user support email and developer contact email. Open **Audience** and set **User type** to **External**.",
+      "url": "https://console.cloud.google.com/auth/branding"
+    },
+    {
+      "title": "Add the three YouTube scopes",
+      "body": "Go to **Data access** and click **Add or remove scopes**. Paste each YouTube scope into the manual-entry box, click **Add to table**, then **Update** and **Save**.",
+      "url": "https://console.cloud.google.com/auth/scopes",
+      "screen": {
+        "url": "console.cloud.google.com/auth/scopes",
+        "sidebarActive": "Data access",
+        "breadcrumb": "Google Auth Platform / Data access",
+        "bodyTitle": "Data access",
+        "bodySubtitle": "Scopes define the data your app can request from a user's Google Account.",
+        "tabs": {
+          "items": [
+            "Non-sensitive scopes",
+            "Sensitive scopes",
+            "Restricted scopes"
+          ],
+          "active": "Sensitive scopes"
+        },
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Add or remove scopes",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Scope",
+              "User-facing description",
+              "Type"
+            ],
+            "rows": [
+              [
+                {
+                  "t": ".../auth/yt-analytics.readonly",
+                  "sub": "YouTube Analytics API"
+                },
+                "View YouTube Analytics reports for your YouTube content",
+                {
+                  "pill": "Sensitive",
+                  "tone": "warn"
+                }
+              ],
+              [
+                {
+                  "t": ".../auth/yt-analytics-monetary.readonly",
+                  "sub": "YouTube Analytics API"
+                },
+                "View monetary reports for your YouTube content",
+                {
+                  "pill": "Sensitive",
+                  "tone": "warn"
+                }
+              ],
+              [
+                {
+                  "t": ".../auth/youtube.readonly",
+                  "sub": "YouTube Data API v3"
+                },
+                "View your YouTube account",
+                {
+                  "pill": "Sensitive",
+                  "tone": "warn"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Drop the monetary scope if the channel is not monetised."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Publish the app",
+      "body": "Open **Audience**, find **Publishing status: Testing** and click **Publish app**, then click **Confirm**.",
+      "url": "https://console.cloud.google.com/auth/audience",
+      "screen": {
+        "url": "console.cloud.google.com/auth/audience",
+        "sidebarActive": "Audience",
+        "breadcrumb": "Google Auth Platform / Audience",
+        "bodyTitle": "Audience",
+        "bodySubtitle": "Control who can access your app while it is in testing or production.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "While publishing status is Testing, refresh tokens expire after 7 days."
+          },
+          {
+            "kind": "kv",
+            "title": "Publishing",
+            "rows": [
+              [
+                "User type",
+                "External"
+              ],
+              [
+                "Publishing status",
+                "Testing"
+              ],
+              [
+                "Verification status",
+                "Not submitted"
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Publish app",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Go to Verification center",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "After confirming, Publishing status reads In production."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create the Web application OAuth client",
+      "body": "Open **Clients** and click **Create client**. Set **Application type** to **Web application**, name it `Awwtomation`, click **Add URI** under **Authorized redirect URIs** and paste the callback URL from the Awwtomation connect screen, then click **Create**.",
+      "url": "https://console.cloud.google.com/auth/clients",
+      "screen": {
+        "url": "console.cloud.google.com/auth/clients",
+        "sidebarActive": "Clients",
+        "breadcrumb": "Google Auth Platform / Clients",
+        "bodyTitle": "Create OAuth client ID",
+        "bodySubtitle": "A client ID identifies a single app to Google's OAuth servers.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Create OAuth client ID",
+            "fields": [
+              {
+                "label": "Application type",
+                "value": "Web application",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Authorized redirect URIs",
+                "value": "https://app.awwtomation.com/api/providers/google/callback",
+                "placeholder": "https://",
+                "mono": true
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Add URI",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The redirect URI must match the one Awwtomation shows character for character."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the client ID and secret into Awwtomation",
+      "body": "Copy **Client ID** and **Client secret** from the confirmation dialog into Awwtomation, click connect, and approve the consent screen with the account that manages the channel.",
+      "url": "https://console.cloud.google.com/auth/clients",
+      "screen": {
+        "url": "console.cloud.google.com/auth/clients",
+        "sidebarActive": "Clients",
+        "breadcrumb": "Google Auth Platform / Clients",
+        "bodyTitle": "OAuth client created",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "OAuth client created",
+            "fields": [
+              {
+                "label": "Client ID",
+                "value": "8140****-a1b2c3.apps.googleusercontent.com",
+                "mono": true
+              },
+              {
+                "label": "Client secret",
+                "value": "GOCSPX-****************9f2k",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Download JSON",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "OK",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "The client secret is shown in full only once."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "https://www.googleapis.com/auth/yt-analytics.readonly",
+      "why": "The core read scope for view counts, watch time, traffic sources, demographics and subscriber gains."
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/yt-analytics-monetary.readonly",
+      "why": "Adds estimated revenue and ad performance metrics. Only returns data for channels in the YouTube Partner Program."
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/youtube.readonly",
+      "why": "Required by reports.query and used to list your channels and video titles so reports read as names rather than raw IDs. Served by the YouTube Data API v3, which is why that API must also be enabled."
+    }
+  ],
+  "verify": "Awwtomation marks YouTube Analytics as Connected and names the channel you approved. Asking for views and watch time over the last 28 days returns numbers that match the Analytics tab in YouTube Studio.",
+  "troubleshooting": [
+    {
+      "problem": "Error 400: redirect_uri_mismatch",
+      "cause": "The Authorized redirect URI on the OAuth client is not byte-identical to the callback Awwtomation sends.",
+      "fix": "Copy the callback URL straight from the Awwtomation connect screen into Google Auth Platform, Clients, your client, Authorized redirect URIs. Save and wait a minute before retrying."
+    },
+    {
+      "problem": "The connection works for a week and then fails with invalid_grant",
+      "cause": "The OAuth app is still in Testing, so Google expired the refresh token after 7 days.",
+      "fix": "Go to Google Auth Platform, Audience, click Publish app so the status reads In production, then reconnect in Awwtomation to mint a fresh token."
+    },
+    {
+      "problem": "403 accessNotConfigured, or 'YouTube Analytics API has not been used in project ...'",
+      "cause": "Only one of the two APIs was enabled, or the OAuth client lives in a different project from the enabled APIs.",
+      "fix": "Confirm both YouTube Analytics API and YouTube Data API v3 appear under APIs & Services, Enabled APIs & services for the project that owns the OAuth client."
+    },
+    {
+      "problem": "Revenue metrics come back empty or 403 while view metrics work",
+      "cause": "The channel is not monetised, or the Google account that approved consent is a manager rather than an owner.",
+      "fix": "Re-approve with the channel owner account. If the channel is not in the YouTube Partner Program, drop the monetary scope and use the non-revenue reports."
+    },
+    {
+      "problem": "'Access blocked: this app has not completed the Google verification process'",
+      "cause": "The app is External and still in Testing, and the signing-in account is not on the test users list.",
+      "fix": "Publish the app under Google Auth Platform, Audience instead of managing test users. The app stays unverified, so click Advanced and then 'Go to Awwtomation (unsafe)' to continue with your own account."
+    },
+    {
+      "problem": "You want to hand the connector to a wider team",
+      "cause": "These YouTube scopes are classed as sensitive, so an unverified published app is capped at 100 consenting accounts.",
+      "fix": "Submit the app from Google Auth Platform, Verification center. Verification is not needed for your own channel."
+    }
+  ],
+  "apiBaseUrl": "https://youtubeanalytics.googleapis.com/v2",
+  "rateLimits": "Quota is per Cloud project. The YouTube Data API v3 gives 10,000 units per day by default, and the YouTube Analytics API has its own per-project query quota on the console Quotas page.",
+  "sources": [
+    "https://developers.google.com/youtube/analytics/reference/reports/query",
+    "https://developers.google.com/youtube/analytics/registering_an_application",
+    "https://developers.google.com/youtube/analytics/data_model",
+    "https://developers.google.com/youtube/v3/getting-started",
+    "https://developers.google.com/workspace/guides/create-credentials",
+    "https://developers.google.com/identity/protocols/oauth2",
+    "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+    "https://support.google.com/cloud/answer/15544987"
+  ]
+}

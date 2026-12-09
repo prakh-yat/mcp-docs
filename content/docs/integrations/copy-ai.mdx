@@ -1,0 +1,106 @@
+---
+title: "Copy.ai"
+description: "Connect Copy.ai to run your GTM workflows and get their output, review past runs and the credits they used, and manage webhooks."
+slug: "copy-ai"
+authKind: "credentials"
+category: "AI, Voice & Media"
+providerDocsUrl: "https://support.fullcast.com/apidocs/quick-start-guide"
+tagline: "Connect Copy.ai to run your GTM workflows and get their output, review past runs and the credits they used, and manage webhooks."
+---
+You paste one value into Awwtomation: a Copy.ai API key, from Configuration, then View API Keys, in your workspace.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.copy.ai/api"},{"label":"Rate limits","value":"Copy.ai does not publish a rate limit for this API. Runs are asynchronous: starting one returns an id, and the output follows when the status reaches COMPLETE. The run tools check every few seconds, and each call stops after a fixed number of requests."}]} />
+
+## What you need
+
+- A Copy.ai workspace with API access. Copy.ai's pricing page lists API access on its Enterprise plan
+- At least one workflow built in Copy.ai, because the API runs workflows and cannot create them
+- The id of each workflow you want to run: open the workflow, then its API tab. The API cannot list workflows, so your AI will ask you for it
+- Enough workflow credits for what you plan to run. Each run spends credits, and the amount depends on the workflow's steps
+
+## Get your Copy.ai credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to Copy.ai and open Configuration
+
+Sign in at app.copy.ai and click **Configuration** in the left sidebar. A key reaches one workspace, so if you have more than one, open the right one first. You can connect another later with its own key.
+
+[Go to this page in Copy.ai](https://app.copy.ai/login)
+
+</Step>
+
+<Step>
+
+### Open API Keys and click Create
+
+Click **View API Keys**, then **Create** at the top right of the page. If you do not see API Keys, your workspace may not have API access: ask your Copy.ai contact.
+
+[Go to this page in Copy.ai](https://app.copy.ai/login)
+
+<StepScreen console={{"name":"Copy.ai","theme":"light","brand":"#171717","sidebarDark":false,"nav":[{"label":"Workflows","icon":"Workflow"},{"label":"Configuration","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Inc","actions":[]}}} screen={{"url":"app.copy.ai","sidebarActive":"Configuration","breadcrumb":"Configuration / API Keys","bodyTitle":"API Keys","bodySubtitle":"Keys that let other tools run this workspace's workflows.","elements":[{"kind":"panel","title":"Create your API Key","fields":[{"label":"Key Name","value":"Awwtomation","placeholder":null,"mono":false},{"label":"User","value":"you@example.com","placeholder":null,"mono":false},{"label":"Expiry Date","value":"Never","placeholder":null,"mono":false}],"buttons":[{"label":"Create","primary":true,"mark":true}]},{"kind":"note","text":"This view is a simplified sketch: the labels on your page may differ slightly. Expiry Date offers Never or 12 Months. A key made to expire stops working after that, and you would then make a new one."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key straight away
+
+Name the key something you will recognise, like Awwtomation, choose a user and an expiry, then click **Create**. Copy the key now and keep it somewhere safe: Copy.ai does not show it again.
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it by reading the workspace's webhooks, which spends no credits. New connections start read-only, so your AI can read runs and webhooks but cannot run a workflow or spend credits until an owner or admin allows write actions.
+
+</Step>
+
+<Step>
+
+### Give your AI a workflow id
+
+Copy.ai's API cannot list workflows, so tell your AI which one to use. Open the workflow in Copy.ai, click its **API** tab, and copy the link in **API ENDPOINT**. The id is the part at the end, starting with letters like WCFG-. Pasting the whole link works too.
+
+</Step>
+
+</Steps>
+
+## Add Copy.ai to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Copy.ai** to open **Connect Copy.ai**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="copy-ai" />
+
+**Check and connect.** As you paste, the form checks the credential with Copy.ai and shows the account it reached, and whether the key can make changes or is read-only. **Connect Copy.ai** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Copy.ai while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Copy.ai connection Verified and labels it Copy.ai workspace, since Copy.ai's API does not report a workspace name. Giving the AI a workflow id and asking for the inputs its earlier runs used returns those names, and a wrong id comes back as not found.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Copy.ai did not accept this API key...\"","cause":"The key was copied incompletely, has expired or was deleted. Copy.ai shows a key only once, so it cannot be copied again.","fix":"In Copy.ai click **Configuration**, then **View API Keys**, make a new key and paste it into Awwtomation."},{"problem":"\"That is a workflow or run id...\"","cause":"A workflow id or run id was pasted in place of the key. These start with letters like WCFG- or WRUN-.","fix":"Paste the key from **View API Keys**. Give workflow ids to your AI in the chat instead."},{"problem":"There is no API Keys option under Configuration","cause":"Copy.ai's pricing page lists API access on its Enterprise plan, so the workspace may not have it.","fix":"Ask your Copy.ai contact about API access for the workspace."},{"problem":"The AI says a workflow was not found","cause":"The id is mistyped or belongs to another workspace. A key only reaches its own workspace.","fix":"Copy the id again from the workflow's **API** tab, or connect that workspace with its own key."},{"problem":"The AI says the credit limit has been reached","cause":"Copy.ai answered WORKFLOW_CREDIT_LIMIT_REACHED, so no run was started.","fix":"Add credits in Copy.ai or wait for your plan's credits to renew. Trying again will not help until then."},{"problem":"The output looks wrong or empty","cause":"An input name may not match the workflow. Copy.ai's API does not describe a workflow's inputs, so Awwtomation can only compare them with earlier runs.","fix":"Look at input_check in the AI's result, and at the workflow's inputs in Copy.ai, then run it with the right names. Another run spends credits, so check first."},{"problem":"A run says done is false","cause":"The workflow is still running. Runs can outlast the wait of up to 45 seconds.","fix":"Ask the AI to keep waiting, which uses wait_for_workflow_run and spends nothing. Do not start the workflow again, because that would spend credits twice."}]} />
+
+## Related links
+
+- [Copy.ai API documentation](https://support.fullcast.com/apidocs/quick-start-guide)
+- [Copy.ai credentials screen](https://app.copy.ai/login)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

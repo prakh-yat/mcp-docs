@@ -1,0 +1,194 @@
+{
+  "slug": "runway",
+  "credentialSummary": "You paste one value into Awwtomation: a Runway API key, which starts with key_.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Runway developer account at dev.runway.com, with a project. You are asked to create a project after signing up",
+    "Credits on that project, if your AI will generate anything. The Billing tab takes payment, and Runway's setup guide asks for a first payment of at least $10, at $0.01 per credit",
+    "The Admin or Developer role on the project, to create a key. Adding credits needs the Admin or Billing admin role"
+  ],
+  "console": {
+    "name": "Runway",
+    "entryUrl": "https://dev.runway.com/",
+    "theme": "light",
+    "brand": "#000000",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme project",
+      "actions": []
+    },
+    "nav": [
+      {
+        "label": "API Keys",
+        "icon": "Key"
+      },
+      {
+        "label": "Billing",
+        "icon": "CreditCard"
+      },
+      {
+        "label": "Usage",
+        "icon": "BarChart"
+      },
+      {
+        "label": "Members",
+        "icon": "Users"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open your project in the developer portal",
+      "body": "Sign in at **dev.runway.com** and open the project you want your AI to use. If you just signed up, create a project when asked. A project holds its own keys and credits, so choose the right one now. You can connect another later with its own key.",
+      "url": "https://dev.runway.com/",
+      "screen": null
+    },
+    {
+      "title": "Create an API key and copy it",
+      "body": "Open the **API Keys** tab and create a new key. Give it a name like **Awwtomation**, so you can disable this one later without touching your other apps. Runway shows the key only once, so copy it right away. If you lose it, disable it and create a new one.",
+      "url": "https://dev.runway.com/",
+      "screen": {
+        "url": "dev.runway.com",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Acme project / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Keys let your apps call Runway's API for this project.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Create a new key",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create key",
+                "primary": true,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Awwtomation",
+            "fields": [
+              {
+                "label": "Key",
+                "value": "key_********************************",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "This view is a simplified sketch: the labels on your page may differ slightly. The key starts with key_ and is shown only once."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Add credits if the project has none",
+      "body": "Open the **Billing** tab and add credits. Generations spend them, and uploading files also needs a project that has bought credits. You can do this later, but your AI cannot generate anything until you do.",
+      "url": "https://dev.runway.com/",
+      "screen": null
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it by reading your credit balance from Runway. New connections start read-only, so your AI can read your balance, list models and check tasks but cannot generate anything or spend credits until an owner or admin allows write actions.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Runway API key",
+      "why": "Runway keys have no scopes. A key reaches everything in one project: generations, avatars, voices, documents, routers, workflows and the credits they spend."
+    },
+    {
+      "scope": "Read-only connection in Awwtomation",
+      "why": "The limit lives in Awwtomation. On read-only your AI can read your balance and usage, list models, check tasks and preview which model a saved router would pick. Generations, workflow runs, uploads, changes and deletes stay blocked, so no credits are spent."
+    }
+  ],
+  "verify": "Awwtomation marks the Runway connection Verified, labels it with the last four characters of your key, and shows the project's credit balance. Asking the AI for your credit balance, then for the video models it can use, returns real results at no cost.",
+  "troubleshooting": [
+    {
+      "problem": "\"Runway did not accept this API key...\"",
+      "cause": "The key was copied incompletely or has been disabled.",
+      "fix": "Open your project at dev.runway.com, go to API Keys and create a new key. Runway shows a key only once, so copy it right away."
+    },
+    {
+      "problem": "\"This project has no credits yet...\"",
+      "cause": "The project has not bought any credits. The connection still saves.",
+      "fix": "Add credits on the Billing tab at dev.runway.com. This needs the Admin or Billing admin role."
+    },
+    {
+      "problem": "The AI says it cannot generate anything",
+      "cause": "The connection is read-only, which is how every new connection starts. Generating spends credits, so it counts as a write.",
+      "fix": "Have an owner or admin allow write actions on the connection in Awwtomation."
+    },
+    {
+      "problem": "\"Nothing was started and nothing was spent...\"",
+      "cause": "A field does not fit the model. Ratio, duration and other fields change from model to model.",
+      "fix": "The message lists what that model takes. The AI can correct the request and try again."
+    },
+    {
+      "problem": "A task ends as FAILED with a SAFETY code",
+      "cause": "Runway's content moderation refused the input or the result. It is a failed task rather than an error, and a refusal of the input is not refunded.",
+      "fix": "Change the prompt or the media rather than retrying as it is. Repeated refusals can suspend an account."
+    },
+    {
+      "problem": "A task sits at THROTTLED",
+      "cause": "The project is running as many tasks as its usage tier allows, so this one is queued. It is not an error.",
+      "fix": "Wait. It starts on its own, and starting it again would pay twice."
+    },
+    {
+      "problem": "A request is refused with a 429",
+      "cause": "The project reached its daily number of generations for that model, counted over the last 24 hours.",
+      "fix": "Wait for the window to move on, or use another model. The AI can read the limits per model. Runway raises them as a project's spending grows."
+    },
+    {
+      "problem": "An output link no longer opens",
+      "cause": "Runway's output links expire within 24 to 48 hours.",
+      "fix": "Save what you want to keep as soon as a task ends. Past that, generate it again."
+    },
+    {
+      "problem": "A workflow is not found",
+      "cause": "A key only reaches workflows published to its own project.",
+      "fix": "Publish the workflow to this project, or connect the project it belongs to with that project's key."
+    },
+    {
+      "problem": "The workspace usage or audit log reports answer that the key is not accepted",
+      "cause": "These reports need an enterprise plan and a Runway web app workspace linked under Manage, Connections.",
+      "fix": "Link the workspace in the developer portal, which needs the Admin or Billing admin role, or leave these reports aside. Everything else works without them."
+    }
+  ],
+  "apiBaseUrl": "https://api.dev.runwayml.com/v1",
+  "rateLimits": "Runway sets limits per model and per project, from the project's usage tier. Going over the number running at once only queues tasks as THROTTLED. Going over the daily number of generations answers 429, counted over a rolling 24 hours. There is no limit on requests per minute, apart from the workspace reports, which allow 10 calls every 10 seconds.",
+  "sources": [
+    "https://docs.dev.runwayml.com/guides/setup",
+    "https://docs.dev.runwayml.com/ai-context",
+    "https://docs.dev.runwayml.com/openapi.json",
+    "https://docs.dev.runwayml.com/usage/tiers",
+    "https://docs.dev.runwayml.com/usage/organizations-and-roles",
+    "https://docs.dev.runwayml.com/errors/errors",
+    "https://docs.dev.runwayml.com/errors/task-failures",
+    "https://docs.dev.runwayml.com/assets/inputs",
+    "https://docs.dev.runwayml.com/assets/uploads",
+    "https://docs.dev.runwayml.com/assets/outputs"
+  ]
+}

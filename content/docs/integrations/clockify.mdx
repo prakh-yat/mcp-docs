@@ -1,0 +1,107 @@
+---
+title: "Clockify"
+description: "Connect Clockify to start timers, log and review time, report hours by project or person, and manage projects, invoices and time off."
+slug: "clockify"
+authKind: "credentials"
+category: "Productivity & Docs"
+providerDocsUrl: "https://docs.clockify.me/"
+tagline: "Connect Clockify to start timers, log and review time, report hours by project or person, and manage projects, invoices and time off."
+---
+You paste one value into Awwtomation: a Clockify API key, made under Profile settings, Preferences, Advanced, Manage API keys. If your login belongs to several workspaces, you then choose which one the connection is for.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.clockify.me/api/v1"},{"label":"Rate limits","value":"Per workspace with an API key: 30 requests an hour on Free; 20 a second on Trial, Basic, Standard and Pro; 50 a second on Enterprise."}]} />
+
+## What you need
+
+- A Clockify account on any plan, the free one included. Every user can make an API key
+- To manage webhooks, a workspace owner or admin role
+- If your workspace has its own subdomain, sign in on that subdomain when you make the key: Clockify gives that workspace its own key
+
+## Get your Clockify credentials
+
+<Steps>
+
+<Step>
+
+### Open Preferences in your profile settings
+
+Sign in to [Clockify](https://app.clockify.me), click your **profile picture** at the top right and choose **Profile settings**, then open **Preferences** and the **Advanced** tab. If your workspace has its own subdomain, sign in there first.
+
+[Go to this page in Clockify](https://app.clockify.me)
+
+<StepScreen console={{"name":"Clockify","theme":"light","brand":"#03A9F4","sidebarDark":false,"nav":[{"label":"Time Tracker","icon":"Clock"},{"label":"Calendar","icon":"Calendar"},{"label":"Timesheet","icon":"Table"},{"label":"Reports","icon":"ChartBar"},{"label":"Projects","icon":"FileText"},{"label":"Team","icon":"Users"},{"label":"Clients","icon":"CircleUser"},{"label":"Tags","icon":"Tag"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.clockify.me","sidebarActive":"Settings","breadcrumb":"Profile settings / Preferences","bodyTitle":"Preferences","tabs":{"items":["General","Advanced"],"active":"Advanced"},"elements":[{"kind":"toolbar","buttons":[{"label":"Manage API keys","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Generate a new key
+
+Click **Manage API keys**, then **Generate new** at the top right. The link above opens that page directly.
+
+[Go to this page in Clockify](https://app.clockify.me/manage-api-keys)
+
+<StepScreen console={{"name":"Clockify","theme":"light","brand":"#03A9F4","sidebarDark":false,"nav":[{"label":"Time Tracker","icon":"Clock"},{"label":"Calendar","icon":"Calendar"},{"label":"Timesheet","icon":"Table"},{"label":"Reports","icon":"ChartBar"},{"label":"Projects","icon":"FileText"},{"label":"Team","icon":"Users"},{"label":"Clients","icon":"CircleUser"},{"label":"Tags","icon":"Tag"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.clockify.me/manage-api-keys","sidebarActive":"Settings","breadcrumb":"Profile settings / Manage API keys","bodyTitle":"Manage API keys","elements":[{"kind":"toolbar","buttons":[{"label":"Generate new","primary":true,"mark":true}]},{"kind":"empty","text":"No API keys yet","hint":"Generate a key to use the Clockify API."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the key and copy it
+
+Enter a name such as **Awwtomation**, click **Generate**, then **Copy**. Do this now: Clockify shows the key only once, and you cannot view it again after closing the window.
+
+[Go to this page in Clockify](https://app.clockify.me/manage-api-keys)
+
+<StepScreen console={{"name":"Clockify","theme":"light","brand":"#03A9F4","sidebarDark":false,"nav":[{"label":"Time Tracker","icon":"Clock"},{"label":"Calendar","icon":"Calendar"},{"label":"Timesheet","icon":"Table"},{"label":"Reports","icon":"ChartBar"},{"label":"Projects","icon":"FileText"},{"label":"Team","icon":"Users"},{"label":"Clients","icon":"CircleUser"},{"label":"Tags","icon":"Tag"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"app.clockify.me/manage-api-keys","sidebarActive":"Settings","breadcrumb":"Profile settings / Manage API keys","bodyTitle":"Manage API keys","elements":[{"kind":"banner","tone":"warn","text":"Copy your key now. You can no longer view it after it is generated."},{"kind":"panel","title":"Awwtomation","fields":[{"label":"API key","value":"••••••••••••••••••••••••••••••••••••••••a7c4","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation and choose the workspace
+
+In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it, finds your data region and lists the Clockify workspaces your login belongs to; choose the workspace this connection is for (each one goes into its own Awwtomation workspace). The connection is then locked to it.
+
+</Step>
+
+</Steps>
+
+## Add Clockify to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Clockify** to open **Connect Clockify**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="clockify" />
+
+**Accounts.** The form has no workspace step: you choose the workspaces to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Clockify and shows the account it reached, and whether the key can make changes or is read-only. **Connect Clockify** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the workspaces to connect
+
+After you sign in, Awwtomation lists the workspaces this login can reach under **Select workspaces to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each workspace becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Clockify while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Clockify connection Verified with your workspace's name and records your name, email, the workspace's plan and its data region. Asking the AI how many hours were logged this week returns totals by project.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Clockify did not accept this API key","cause":"","fix":"The key was deleted, or was not copied whole. Keys cannot be viewed twice, so generate a new one under Manage API keys and paste that."},{"problem":"Clockify refused this API key for that workspace","cause":"","fix":"The workspace has its own subdomain and needs its own key. Sign in on the subdomain, then generate the key there."},{"problem":"Clockify is limiting requests","cause":"","fix":"The free plan allows 30 API requests an hour per workspace. Wait for the hour to pass, or move the workspace to a paid plan, which allows 20 a second."},{"problem":"A report says the date range is too long","cause":"","fix":"On the free plan a report covers at most 31 days. Ask for a shorter range, or for several ranges one after another."},{"problem":"A time entry is refused for a missing field","cause":"","fix":"Your workspace can require a project, task, tag, description or custom field. Ask the AI to include it, or change the rule in the workspace settings."},{"problem":"The audit log report fails on a regional workspace","cause":"","fix":"Clockify documents the audit log on one global address only, so it may not reach a workspace in a regional data center. The other reports do."}]} />
+
+## Related links
+
+- [Clockify API documentation](https://docs.clockify.me/)
+- [Clockify credentials screen](https://app.clockify.me/manage-api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

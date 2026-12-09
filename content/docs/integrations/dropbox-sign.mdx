@@ -1,0 +1,99 @@
+---
+title: "Dropbox Sign"
+description: "Connect Dropbox Sign to send documents for signature, track and manage requests, download signed PDFs, and use templates."
+slug: "dropbox-sign"
+authKind: "credentials"
+category: "Developer & Infrastructure"
+providerDocsUrl: "https://developers.hellosign.com/api/reference/"
+tagline: "Connect Dropbox Sign to send documents for signature, track and manage requests, download signed PDFs, and use templates."
+---
+You paste one Dropbox Sign API key into Awwtomation, plus the word "test" in the Key type box if it came from a free test-mode API account.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.hellosign.com/v3"}]} />
+
+## What you need
+
+- Dropbox Sign account. Sign up free at app.sign.dropbox.com.
+- Account owner or an admin who can see the API tab. Ordinary team members cannot reveal keys.
+- A paid API plan (Essentials or above) if you need real, legally binding signature requests. The free API tier is test mode only.
+
+## Get your Dropbox Sign credentials
+
+<Steps>
+
+<Step>
+
+### Open your API settings
+
+Sign in at `app.sign.dropbox.com`, then click **API** in the left sidebar. The API settings page opens at `app.hellosign.com/home/myAccount#api`.
+
+[Go to this page in Dropbox Sign](https://app.hellosign.com/home/myAccount#api)
+
+<StepScreen console={{"name":"Dropbox Sign","theme":"light","brand":"#0061FF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Templates","icon":"Layers"},{"label":"Documents","icon":"FileText"},{"label":"Integrations","icon":"Puzzle"},{"label":"API","icon":"Code"}],"topbar":{"search":true,"searchPlaceholder":"Search documents","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.hellosign.com/home/myAccount#api","sidebarActive":"API","breadcrumb":"Settings / API","bodyTitle":"Settings","bodySubtitle":"Keys, apps, callbacks and usage for your integrations.","tabs":{"items":["Standard Features","Profile","Integrations","API","Billing"],"active":"API"},"elements":[{"kind":"toolbar","buttons":[{"label":"View API Dashboard","primary":false}]},{"kind":"table","head":["Name","Value","Created (UTC)","Last used (UTC)","Primary key"],"rows":[[{"t":"Untitled Key","sub":"Owner: ops@acme.com"},"a1b2••••••••••••••••4a2f","Mar 4, 2026, 7:37 PM","11:05 AM",{"pill":"Yes","tone":"success"}]]},{"kind":"note","text":"You sign in at app.sign.dropbox.com, but the API settings page itself is served from app.hellosign.com."}]}} />
+
+</Step>
+
+<Step>
+
+### Create or reveal your API key
+
+Under **API key**, click **Create Key** for a new key, or **Reveal Key** to show an existing one.
+
+<StepScreen console={{"name":"Dropbox Sign","theme":"light","brand":"#0061FF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Templates","icon":"Layers"},{"label":"Documents","icon":"FileText"},{"label":"Integrations","icon":"Puzzle"},{"label":"API","icon":"Code"}],"topbar":{"search":true,"searchPlaceholder":"Search documents","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.hellosign.com/home/myAccount#api","sidebarActive":"API","breadcrumb":"Settings / API","bodyTitle":"API key","tabs":{"items":["Standard Features","Profile","Integrations","API","Billing"],"active":"API"},"elements":[{"kind":"banner","tone":"info","text":"Your plan is Free (test mode). Signature requests are watermarked and are not legally binding."},{"kind":"toolbar","buttons":[{"label":"Create Key","primary":true,"mark":true},{"label":"Reveal Key","primary":false}]},{"kind":"table","head":["Name","Value","Created (UTC)","Last used (UTC)","Primary key"],"rows":[[{"t":"Awwtomation","sub":"Owner: ops@acme.com"},"a1b2••••••••••••••••4a2f","Mar 4, 2026, 7:37 PM","Never",{"pill":"Yes","tone":"success"}]]},{"kind":"note","text":"Create a key dedicated to Awwtomation so you can revoke it without breaking other integrations."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key into Awwtomation
+
+Click **Reveal Key**, copy the full string, and paste it into Awwtomation's **API key** field.
+
+<StepScreen console={{"name":"Dropbox Sign","theme":"light","brand":"#0061FF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Templates","icon":"Layers"},{"label":"Documents","icon":"FileText"},{"label":"Integrations","icon":"Puzzle"},{"label":"API","icon":"Code"}],"topbar":{"search":true,"searchPlaceholder":"Search documents","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.hellosign.com/home/myAccount#api","sidebarActive":"API","breadcrumb":"Settings / API","bodyTitle":"API keys","elements":[{"kind":"modal","title":"Your API key","fields":[{"label":"API key","value":"a1b2••••••••••••••••4a2f","mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Close","primary":false}]},{"kind":"note","text":"Awwtomation sends the key as the HTTP Basic username with an empty password."}],"tabs":{"items":["Standard Features","Profile","Integrations","API","Billing"],"active":"API"}}} />
+
+</Step>
+
+<Step>
+
+### Set the Key type
+
+Type `test` in Awwtomation's **Key type** field if the account is on the free API tier. Leave it blank, or type `live`, on a paid Essentials, Standard or Premium API plan.
+
+</Step>
+
+</Steps>
+
+## Add Dropbox Sign to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Dropbox Sign** to open **Connect Dropbox Sign**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="dropbox-sign" />
+
+**Check and connect.** As you paste, the form checks the credential with Dropbox Sign and shows the account it reached, and whether the key can make changes or is read-only. **Connect Dropbox Sign** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Dropbox Sign while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Dropbox Sign connector as Connected with your account email. Listing signature requests returns real request IDs, and anything created on a test key comes back flagged as test mode.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The key was mistyped or truncated, or it was deleted from Settings, API.","fix":"Reveal the key again in Settings, API, and paste the whole string. If it is gone, click Create Key and use the new one."},{"problem":"Upgrade required, or non-test requests rejected","cause":"The account is on the free API tier, which can only create test signature requests that are not legally binding.","fix":"Enter \"test\" as the Key type so Awwtomation sends everything in test mode, or upgrade to an Essentials or higher API plan."},{"problem":"Documents arrive watermarked as a test and cannot be legally signed","cause":"Key type is still set to \"test\" on a paid plan.","fix":"Clear the Key type field, or set it to \"live\", and reconnect."},{"problem":"You cannot see the API tab at all","cause":"You are signed in as a team member rather than the account owner or an admin.","fix":"Ask the account owner to reveal the key, or to grant you admin rights on the Dropbox Sign team."},{"problem":"Revoking a key broke other tools","cause":"Keys never expire and cannot be moved between accounts, so a shared key is often reused across integrations.","fix":"Issue a separate key per integration and rotate them one at a time."}]} />
+
+## Related links
+
+- [Dropbox Sign API documentation](https://developers.hellosign.com/api/reference/)
+- [Dropbox Sign credentials screen](https://app.hellosign.com/home/myAccount#api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

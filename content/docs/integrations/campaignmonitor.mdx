@@ -1,0 +1,108 @@
+---
+title: "Campaign Monitor"
+description: "Connect Campaign Monitor to manage lists, subscribers and segments, build and send campaigns, track opens and clicks, and send transactional email."
+slug: "campaignmonitor"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://help.campaignmonitor.com/s/article/api-keys"
+tagline: "Connect Campaign Monitor to manage lists, subscribers and segments, build and send campaigns, track opens and clicks, and send transactional email."
+---
+You paste your Campaign Monitor account API key, then pick the client (brand) each Awwtomation workspace works with. One client's own API key also works if you add its Client ID.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.createsend.com/api/v3.3"},{"label":"Rate limits","value":"Campaign Monitor documents rate limiting only for its transactional endpoints and publishes no fixed number. Responses carry X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers, and calls over the limit get 429 `Rate limit exceeded`."}]} />
+
+## What you need
+
+- A Campaign Monitor user with full access. Campaign Monitor only shows the API keys page to full-access users.
+- A verified email address on that login. The API key stays hidden until the address is verified.
+- At least one client in the account. Awwtomation pins every connection to one client and stops with an error on an account that has none.
+- Only if you use a client's own API key instead of the account key: that client's Client ID, listed on the same API keys page
+
+## Get your Campaign Monitor credentials
+
+<Steps>
+
+<Step>
+
+### Open Account settings
+
+Sign in to Campaign Monitor. Click your profile picture in the top right corner and choose **Account settings**.
+
+Open `https://YOUR-ACCOUNT.createsend.com/login` (replace YOUR-ACCOUNT with your Campaign Monitor account).
+
+<StepScreen console={{"name":"Campaign Monitor","theme":"light","brand":"#7856FD","sidebarDark":false,"nav":[{"label":"Campaigns","icon":"Send"},{"label":"Lists & subscribers","icon":"Users"},{"label":"Account settings","icon":"Settings","section":"Account"},{"label":"API keys","icon":"Key","section":"Account"}],"topbar":{"search":false,"account":"Acme Supply","actions":["Help"]}}} screen={{"url":"acme.createsend.com","sidebarActive":"Account settings","breadcrumb":"Profile menu","bodyTitle":"Acme Supply","bodySubtitle":"Your profile picture menu, top right of every page.","elements":[{"kind":"panel","title":"Signed in as dana@acmesupply.com","fields":[],"buttons":[{"label":"Account settings","primary":false,"mark":true}]},{"kind":"note","text":"Account settings is only useful to a full-access user: others cannot open the API keys page."}]}} />
+
+</Step>
+
+<Step>
+
+### Open API keys and reveal the key
+
+Select **API keys**. Click **Show API key**, or **Generate API key** if the account has never had one. The same page lists each client's Client ID.
+
+Open `https://YOUR-ACCOUNT.createsend.com/login` (replace YOUR-ACCOUNT with your Campaign Monitor account).
+
+<StepScreen console={{"name":"Campaign Monitor","theme":"light","brand":"#7856FD","sidebarDark":false,"nav":[{"label":"Campaigns","icon":"Send"},{"label":"Lists & subscribers","icon":"Users"},{"label":"Account settings","icon":"Settings","section":"Account"},{"label":"API keys","icon":"Key","section":"Account"}],"topbar":{"search":false,"account":"Acme Supply","actions":["Help"]}}} screen={{"url":"acme.createsend.com","sidebarActive":"API keys","breadcrumb":"Account settings / API keys","bodyTitle":"API keys","bodySubtitle":"Your account API key and the IDs of your clients.","elements":[{"kind":"panel","title":"Account API key","fields":[{"label":"API key","value":"********************************","mono":true}],"buttons":[{"label":"Show API key","primary":true,"mark":true},{"label":"Generate a new API key","primary":false}]},{"kind":"kv","title":"Client IDs","rows":[["Acme Supply","5a1d********************8c2e"],["Northwind Coffee","c93b********************04fa"]]},{"kind":"note","text":"Generate a new API key only to rotate: the old key keeps working for 24 hours, then stops."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the account API key
+
+Copy the revealed key in full. Leave the Client IDs alone unless you are connecting with a single client's own API key.
+
+Open `https://YOUR-ACCOUNT.createsend.com/login` (replace YOUR-ACCOUNT with your Campaign Monitor account).
+
+<StepScreen console={{"name":"Campaign Monitor","theme":"light","brand":"#7856FD","sidebarDark":false,"nav":[{"label":"Campaigns","icon":"Send"},{"label":"Lists & subscribers","icon":"Users"},{"label":"Account settings","icon":"Settings","section":"Account"},{"label":"API keys","icon":"Key","section":"Account"}],"topbar":{"search":false,"account":"Acme Supply","actions":["Help"]}}} screen={{"url":"acme.createsend.com","sidebarActive":"API keys","breadcrumb":"Account settings / API keys","bodyTitle":"API keys","bodySubtitle":"Your account API key and the IDs of your clients.","elements":[{"kind":"panel","title":"Account API key","fields":[{"label":"API key","value":"************************************a7f2","mono":true,"hint":"Reaches every client in this account"}],"buttons":[]},{"kind":"note","text":"The account key does not expire. Awwtomation sends it as the Basic-auth username on every call."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation and pick the client
+
+In Awwtomation, paste the key into **Campaign Monitor API key** and leave **Client ID (only for a client API key)** blank. Click **Connect Campaign Monitor**, choose the client for each Awwtomation workspace, and confirm. If you pasted one client's own API key instead, fill in that client's ID in **Client ID (only for a client API key)** before connecting.
+
+</Step>
+
+</Steps>
+
+## Add Campaign Monitor to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Campaign Monitor** to open **Connect Campaign Monitor**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="campaignmonitor" />
+
+**Accounts.** The form has no workspace step: you choose the clients to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Campaign Monitor and shows the account it reached, and whether the key can make changes or is read-only. **Connect Campaign Monitor** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the clients to connect
+
+After you sign in, Awwtomation lists the clients this login can reach under **Select clients to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each client becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Campaign Monitor while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the connection as Verified under the client's company name, and asking the AI to list your lists returns that client's real subscriber lists. The connection profile also shows the client's time zone, which Campaign Monitor uses for campaign send dates.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 `{\"Code\":100,\"Message\":\"Invalid API Key\"}`","cause":"The key was copied incompletely, or it is an old key more than 24 hours after a new one was generated.","fix":"Click Show API key again, copy the current value in full, and reconnect."},{"problem":"Campaign Monitor didn't accept that API key","cause":"You pasted one client's own API key and left the Client ID blank. A client key cannot list clients, so Awwtomation had nothing to pick from.","fix":"Either paste the account API key, or keep the client key and fill in that client's ID in Client ID (only for a client API key)."},{"problem":"There is no Show API key or Generate API key button","cause":"Your user does not have full access, or the email address on your login is not verified yet.","fix":"Verify your email address, or ask an account administrator with full access to copy the key for you."},{"problem":"This Campaign Monitor account has no clients yet","cause":"Awwtomation connects one client per workspace and the account has none.","fix":"Create a client in Campaign Monitor, then connect again."},{"problem":"Client isn't reachable with this API key any more","cause":"The pinned client was deleted, or the key changed so it no longer reaches that client (Campaign Monitor error 102, invalid ClientID).","fix":"Reconnect Campaign Monitor in Awwtomation and choose a client from the fresh list."},{"problem":"Integrations broke a day after you generated a new key","cause":"After Generate a new API key, the previous key keeps working for 24 hours and then stops.","fix":"Reconnect Awwtomation with the new key within that window, along with every other integration that used the old one."},{"problem":"429 `{\"Code\": 429, \"Message\": \"Rate limit exceeded\"}` on transactional tools","cause":"Campaign Monitor rate-limits the transactional endpoints. The X-RateLimit-Reset header says how many seconds remain.","fix":"Wait for the reset and retry, and send transactional email in fewer, larger batches (up to 25 recipients per call)."}]} />
+
+## Related links
+
+- [Campaign Monitor API documentation](https://help.campaignmonitor.com/s/article/api-keys)
+- Campaign Monitor credentials screen: `https://YOUR-ACCOUNT.createsend.com/login` (replace YOUR-ACCOUNT with your Campaign Monitor account)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,101 @@
+---
+title: "Apify"
+description: "Connect Apify to run web scraping actors and tasks, control runs, and read datasets, stores, and request queues. MCP setup guide for Claude and ChatGPT."
+slug: "apify"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://docs.apify.com/api/v2"
+tagline: "Connect Apify to run web scraping actors and tasks, control runs, and read datasets, stores, and request queues."
+---
+You end up with one Apify API token that starts with `apify_api_`. Paste it into Awwtomation's API token field.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.apify.com/v2"},{"label":"Rate limits","value":"Most endpoints allow 60 requests per second per resource. Actor runs, dataset pushes and request-queue operations allow 400 per second, key-value store CRUD allows 200 per second, and the account-wide cap is 250,000 requests per minute."}]} />
+
+## What you need
+
+- An Apify account. The free plan is enough to mint a token.
+- If your Actors belong to an Apify organisation, switch to that account in the Console first. Tokens are per account, so a personal token cannot see organisation Actors.
+- Owner access, or the Manage access tokens permission, on an organisation account.
+
+## Get your Apify credentials
+
+<Steps>
+
+<Step>
+
+### Open Settings, then API & Integrations
+
+Sign in at console.apify.com and click **Settings** at the foot of the left sidebar. Open the **API & Integrations** tab.
+
+[Go to this page in Apify](https://console.apify.com/settings/integrations)
+
+<StepScreen console={{"name":"Apify Console","theme":"light","brand":"#246DFF","sidebarDark":false,"nav":[{"label":"Apify Store","icon":"Store"},{"label":"Dashboard","icon":"House"},{"label":"Actors","icon":"Boxes"},{"label":"Runs","icon":"Zap"},{"label":"Saved tasks","icon":"Layers"},{"label":"Integrations","icon":"Plug"},{"label":"Schedules","icon":"Calendar"},{"label":"Development","icon":"Code"},{"label":"Proxy","icon":"Globe"},{"label":"Storage","icon":"Database"},{"label":"Billing","icon":"CreditCard"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search Actors, tasks and runs","account":"acme-supply","actions":["Help","Notifications","Upgrade"]}}} screen={{"url":"console.apify.com/settings/integrations","sidebarActive":"Settings","breadcrumb":"Settings / API & Integrations","bodyTitle":"API & Integrations","bodySubtitle":"Manage the API tokens and third-party connections on this account.","tabs":{"items":["Account","Login & Privacy","API & Integrations","Organizations","Notifications","Referrals"],"active":"API & Integrations"},"elements":[{"kind":"toolbar","buttons":[{"label":"Create new token","primary":true,"mark":true}]},{"kind":"table","head":["Name","Token","Permissions","Created","Expires"],"rows":[[{"t":"Personal API token","sub":"Default token"},"apify_api_****7q3d",{"pill":"Full access","tone":"neutral"},"Jan 9, 2026","Never"],[{"t":"CI runner","sub":"Scoped to 2 Actors"},"apify_api_****b18f",{"pill":"Limited","tone":"warn"},"Mar 4, 2026","Sep 1, 2026"]]},{"kind":"note","text":"The default Personal API token is already listed. Create a separate one for Awwtomation rather than reusing it."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a token for Awwtomation
+
+Click **Create new token** and name it `Awwtomation`. Leave **Limit token permissions** switched off and click **Save**.
+
+[Go to this page in Apify](https://console.apify.com/settings/integrations)
+
+<StepScreen console={{"name":"Apify Console","theme":"light","brand":"#246DFF","sidebarDark":false,"nav":[{"label":"Apify Store","icon":"Store"},{"label":"Dashboard","icon":"House"},{"label":"Actors","icon":"Boxes"},{"label":"Runs","icon":"Zap"},{"label":"Saved tasks","icon":"Layers"},{"label":"Integrations","icon":"Plug"},{"label":"Schedules","icon":"Calendar"},{"label":"Development","icon":"Code"},{"label":"Proxy","icon":"Globe"},{"label":"Storage","icon":"Database"},{"label":"Billing","icon":"CreditCard"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search Actors, tasks and runs","account":"acme-supply","actions":["Help","Notifications","Upgrade"]}}} screen={{"url":"console.apify.com/settings/integrations","sidebarActive":"Settings","breadcrumb":"Settings / API & Integrations","bodyTitle":"API & Integrations","tabs":{"items":["Account","Login & Privacy","API & Integrations","Organizations","Notifications","Referrals"],"active":"API & Integrations"},"elements":[{"kind":"modal","title":"Create new token","fields":[{"label":"Token name","value":"Awwtomation","placeholder":"e.g. My integration","mono":false},{"label":"Expiration","value":"Never","placeholder":null,"mono":false}],"checks":[{"label":"Limit token permissions","checked":false,"hint":"Switch on to pick individual Actors, tasks and storages"}],"buttons":[{"label":"Save","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"Turning on Limit token permissions reveals Actors, Tasks and Storages pickers plus an Allow this token to access default run storages toggle."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token value
+
+Click the copy icon next to the new token to copy the full `apify_api_…` string.
+
+<StepScreen console={{"name":"Apify Console","theme":"light","brand":"#246DFF","sidebarDark":false,"nav":[{"label":"Apify Store","icon":"Store"},{"label":"Dashboard","icon":"House"},{"label":"Actors","icon":"Boxes"},{"label":"Runs","icon":"Zap"},{"label":"Saved tasks","icon":"Layers"},{"label":"Integrations","icon":"Plug"},{"label":"Schedules","icon":"Calendar"},{"label":"Development","icon":"Code"},{"label":"Proxy","icon":"Globe"},{"label":"Storage","icon":"Database"},{"label":"Billing","icon":"CreditCard"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search Actors, tasks and runs","account":"acme-supply","actions":["Help","Notifications","Upgrade"]}}} screen={{"url":"console.apify.com/settings/integrations","sidebarActive":"Settings","breadcrumb":"Settings / API & Integrations","bodyTitle":"Token created","elements":[{"kind":"kv","title":"Awwtomation","rows":[["API token","apify_api_****7q3d"],["Permissions","Full access"],["Expires","Never"]]},{"kind":"toolbar","buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Done","primary":false}]},{"kind":"note","text":"A full-access token can do everything your Apify user can do. Store it the way you would store a password."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, paste the value into **API token** and save.
+
+</Step>
+
+</Steps>
+
+## Add Apify to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Apify** to open **Connect Apify**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="apify" />
+
+**Check and connect.** As you paste, the form checks the credential with Apify and shows the account it reached, and whether the key can make changes or is read-only. **Connect Apify** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Apify while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation's Apify connector shows Connected with your account username, and listing your Actors returns the same ones you see in the Console.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized on every call","cause":"The token was truncated on paste, or it was rotated or expired in the Console.","fix":"Open Settings, then API & Integrations, create a fresh token, and paste the whole apify_api_ string with no surrounding spaces."},{"problem":"You cannot find the token value again","cause":"Apify shows the complete value at creation and masks it in the list afterwards.","fix":"Delete the token and create a replacement rather than guessing at a partial value."},{"problem":"403 Forbidden on one Actor or dataset","cause":"Limit token permissions is on and the scope does not cover that resource.","fix":"Edit the token to include the Actor and its default dataset, or replace it with a full-access token."},{"problem":"The connector works but sees none of your team's Actors","cause":"The token belongs to your personal account rather than the organisation.","fix":"Switch to the organisation in the Console account switcher, then mint the token from that account's API & Integrations tab."},{"problem":"429 Too Many Requests","cause":"More than 60 requests per second against a single resource, or many parallel runs.","fix":"Retry with exponential backoff. The limit applies per resource, not per token."}]} />
+
+## Related links
+
+- [Apify API documentation](https://docs.apify.com/api/v2)
+- [Apify credentials screen](https://console.apify.com/settings/integrations)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

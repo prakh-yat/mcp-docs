@@ -1,0 +1,97 @@
+---
+title: "Loox"
+description: "Connect Loox to read product and store reviews, customer photos and videos, ratings per product, and reviewer details for your Shopify store."
+slug: "loox"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developers.loox.app/documentation/"
+tagline: "Connect Loox to read product and store reviews, customer photos and videos, ratings per product, and reviewer details for your Shopify store."
+---
+You paste two values into Awwtomation from one page in the Loox admin: your Public Store ID and an API key. Loox says its API is available on the Convert and Unlimited plans.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.loox.io/api/v1"},{"label":"Rate limits","value":"Loox allows 120 requests a minute per API key on its Merchant API, then answers 429. Wait a minute and try again."}]} />
+
+## What you need
+
+- A Shopify store using Loox on the Convert or Unlimited plan, which Loox says the API needs
+- Access to the Loox admin for that store
+- No app, redirect URL or review is needed
+
+## Get your Loox credentials
+
+<Steps>
+
+<Step>
+
+### Open API Keys in Loox
+
+Open your Loox admin and go to **Settings**, then **API Keys**.
+
+<StepScreen console={{"name":"Loox","theme":"light","brand":"#05523C","sidebarDark":false,"nav":[{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Store","actions":[]}}} screen={{"url":"Loox admin","sidebarActive":"Settings","breadcrumb":"Settings / API Keys","bodyTitle":"API Keys","elements":[{"kind":"panel","title":"API Keys","fields":[{"label":"publicStoreId","value":"4JG3Fn92E.37d12ab29c4d...","placeholder":null,"mono":true}],"buttons":[{"label":"Generate","primary":false,"mark":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy your Public Store ID
+
+The ID is shown at the top of the page, where Loox calls it `publicStoreId`. Copy all of it, including the part after the dot, and paste it into **Public Store ID** in Awwtomation. It is safe to share: Loox says it unlocks no private data on its own.
+
+<StepScreen console={{"name":"Loox","theme":"light","brand":"#05523C","sidebarDark":false,"nav":[{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Store","actions":[]}}} screen={{"url":"Loox admin","sidebarActive":"Settings","breadcrumb":"Settings / API Keys","bodyTitle":"API Keys","elements":[{"kind":"panel","title":"API Keys","fields":[{"label":"publicStoreId","value":"4JG3Fn92E.37d12ab29c4d...","placeholder":null,"mono":true}],"buttons":[]}]}} />
+
+</Step>
+
+<Step>
+
+### Make an API key
+
+Click **Generate** and copy the new key straight away, because Loox shows it in full only once. If Loox asks for a name, call it Awwtomation. Paste the key into **API key** in Awwtomation. A store can have up to five keys, and the button is disabled at the limit, so revoke an old one first if you need to.
+
+<StepScreen console={{"name":"Loox","theme":"light","brand":"#05523C","sidebarDark":false,"nav":[{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Store","actions":[]}}} screen={{"url":"Loox admin","sidebarActive":"Settings","breadcrumb":"Settings / API Keys","bodyTitle":"API Keys","elements":[{"kind":"panel","title":"API Keys","fields":[{"label":"New key","value":"••••••••••••••••••••••••••••","placeholder":null,"mono":true}],"buttons":[{"label":"Generate","primary":true,"mark":true}]},{"kind":"banner","tone":"warn","text":"Copy the key now. Loox shows it only once. It can read customer emails and order ids, so keep it private."}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+Click connect. Awwtomation tries your Public Store ID and key straight away by reading one review, and tells you which of the two Loox did not accept.
+
+</Step>
+
+</Steps>
+
+## Add Loox to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Loox** to open **Connect Loox**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="loox" />
+
+**Check and connect.** As you paste, the form checks the credential with Loox and shows the account it reached, and whether the key can make changes or is read-only. **Connect Loox** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Loox while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Loox connection Verified, and names it after your store once a review shows its address. Ask the AI for your average rating last month or your latest reviews, and it answers from your store.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Loox did not accept this API key.\"","cause":"The key was copied in part or has been revoked, or the store's plan does not include the API.","fix":"Click **Generate** under **Settings**, **API Keys** in the Loox admin and paste the new key. Loox says the API is available on the Convert and Unlimited plans."},{"problem":"\"Loox did not recognize this Public Store ID\"","cause":"The ID was copied in part, or the store is not active in Loox.","fix":"Copy all of the ID at the top of **Settings**, **API Keys** again, including the part after the dot."},{"problem":"\"That is your Public Store ID\" or \"That is an API key\"","cause":"The two values went into each other's fields.","fix":"The Public Store ID has a dot in the middle. The key is what Loox shows you after you click **Generate**."},{"problem":"A tool with published in its name, or a rating summary, says Loox refused it because of where the request came from","cause":"Loox's Storefront API checks where a request comes from, and is built for your own store's pages.","fix":"Nothing is wrong with your connection. Ask for the same reviews through the merchant tools. loox_get_rating_breakdown works out the same counts and average."},{"problem":"Asking the AI to reply to, publish or hide a review does nothing","cause":"Loox says its API is read-only. Reviews can only be changed in the Loox admin.","fix":"Do it in the Loox admin. The AI can draft a reply for you to paste in."},{"problem":"A review the AI cannot see","cause":"Lists show published reviews unless told otherwise.","fix":"Ask for pending reviews, or for reviews of every status."},{"problem":"Sorting by AI score fails","cause":"That sort needs Smart Visual Sorting, which Loox places on its Convert plan.","fix":"Sort by date, rating or featured instead."}]} />
+
+## Related links
+
+- [Loox API documentation](https://developers.loox.app/documentation/)
+- [Loox credentials screen](https://help.loox.io/support/solutions/articles/501000356871-loox-reviews-api-and-webhooks)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,103 @@
+---
+title: "ActiveCampaign"
+description: "Connect ActiveCampaign to manage contacts, tags, lists, and deals, and run campaigns, automations, and segments. MCP setup guide for Claude and ChatGPT."
+slug: "activecampaign"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://developers.activecampaign.com/reference/authentication"
+tagline: "Connect ActiveCampaign to manage contacts, tags, lists, and deals, and run campaigns, automations, and segments."
+---
+You end up pasting two values that sit one above the other on a single ActiveCampaign page: your account's API URL, which looks like `https://your-account.api-us1.com`, and the API Key beneath it.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://your-account.api-us1.com/api/3"},{"label":"Rate limits","value":"5 requests per second per account. Over the limit returns 429 with Retry-After, RateLimit-Limit and RateLimit-Remaining headers."}]} />
+
+## What you need
+
+- ActiveCampaign account on any plan
+- A user login that can open Settings. The key shown is per user, so the connection inherits that user's permissions.
+- Admin rights if you want to create a dedicated integration user instead of using your own key
+
+## Get your ActiveCampaign credentials
+
+<Steps>
+
+<Step>
+
+### Open Settings
+
+Sign in to ActiveCampaign and click **Settings**, the gear icon at the bottom of the left sidebar above your name.
+
+[Go to this page in ActiveCampaign](https://youraccount.activehosted.com/app/settings)
+
+<StepScreen console={{"name":"ActiveCampaign","theme":"light","brand":"#004CFF","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Contacts","icon":"Users"},{"label":"Campaigns","icon":"Mail"},{"label":"Automations","icon":"Zap"},{"label":"Deals","icon":"Briefcase"},{"label":"Website","icon":"Globe"},{"label":"Conversations","icon":"MessageSquare"},{"label":"Reports","icon":"ChartBar"},{"label":"Apps","icon":"Puzzle"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Co.","actions":["Create","Help","Notifications"]}}} screen={{"url":"acme.activehosted.com/app/settings/account","sidebarActive":"Settings","breadcrumb":"Settings / Account","bodyTitle":"Settings","bodySubtitle":"Account-wide configuration for Acme Co.","tabs":{"items":["Account","Users","Tracking","Deals","Developer","Advanced"],"active":"Account"},"elements":[{"kind":"kv","title":"Account","rows":[["Account name","Acme Co."],["Account URL","acme.activehosted.com"],["Plan","Professional"],["Time zone","Australia/Sydney"]]},{"kind":"note","text":"The Settings sub-navigation runs across the top of this page. Developer is the tab you need."}]}} />
+
+</Step>
+
+<Step>
+
+### Go to the Developer tab
+
+Click **Developer** in the Settings sub-navigation. The direct address is `https://youraccount.activehosted.com/app/settings/developer`, where `youraccount` is your ActiveCampaign subdomain.
+
+[Go to this page in ActiveCampaign](https://youraccount.activehosted.com/app/settings/developer)
+
+<StepScreen console={{"name":"ActiveCampaign","theme":"light","brand":"#004CFF","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Contacts","icon":"Users"},{"label":"Campaigns","icon":"Mail"},{"label":"Automations","icon":"Zap"},{"label":"Deals","icon":"Briefcase"},{"label":"Website","icon":"Globe"},{"label":"Conversations","icon":"MessageSquare"},{"label":"Reports","icon":"ChartBar"},{"label":"Apps","icon":"Puzzle"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Co.","actions":["Create","Help","Notifications"]}}} screen={{"url":"acme.activehosted.com/app/settings/developer","sidebarActive":"Settings","breadcrumb":"Settings / Developer","bodyTitle":"Developer Settings","bodySubtitle":"API access, webhooks and integration credentials.","tabs":{"items":["Account","Users","Tracking","Deals","Developer","Advanced"],"active":"Developer"},"elements":[{"kind":"banner","tone":"info","text":"Each user in this account has their own API Key. The key below belongs to the signed-in user."},{"kind":"kv","title":"API Access","rows":[["URL","https://acme.api-us1.com"],["Key","8f31c7a94b2e****d0a6"]]},{"kind":"table","head":["Webhook","Events","Status"],"rows":[[{"t":"Contact sync","sub":"https://hooks.acme.com/ac"},"subscribe, update",{"pill":"Active","tone":"success"}]]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the URL and the Key
+
+Under **API Access**, click **Copy** beside **URL** and paste it into the Awwtomation **API URL** field, then copy **Key** into the Awwtomation **API Key** field. Copy the URL exactly, because the region segment is not always `api-us1`.
+
+[Go to this page in ActiveCampaign](https://youraccount.activehosted.com/app/settings/developer)
+
+<StepScreen console={{"name":"ActiveCampaign","theme":"light","brand":"#004CFF","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Contacts","icon":"Users"},{"label":"Campaigns","icon":"Mail"},{"label":"Automations","icon":"Zap"},{"label":"Deals","icon":"Briefcase"},{"label":"Website","icon":"Globe"},{"label":"Conversations","icon":"MessageSquare"},{"label":"Reports","icon":"ChartBar"},{"label":"Apps","icon":"Puzzle"},{"label":"Settings","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Co.","actions":["Create","Help","Notifications"]}}} screen={{"url":"acme.activehosted.com/app/settings/developer","sidebarActive":"Settings","breadcrumb":"Settings / Developer","bodyTitle":"Developer Settings","bodySubtitle":"API access, webhooks and integration credentials.","tabs":{"items":["Account","Users","Tracking","Deals","Developer","Advanced"],"active":"Developer"},"elements":[{"kind":"panel","title":"API Access","fields":[{"label":"URL","value":"https://acme.api-us1.com","placeholder":null,"mono":true},{"label":"Key","value":"8f31c7a94b2e****d0a6","placeholder":null,"mono":true}],"buttons":[{"label":"Copy URL","primary":false,"mark":true},{"label":"Copy Key","primary":true,"mark":true}]},{"kind":"note","text":"The Developer tab value is the source of truth for that user's base URL."}]}} />
+
+</Step>
+
+<Step>
+
+### Save the connection in Awwtomation
+
+Check both fields are filled in Awwtomation and click **Save**. Awwtomation sends the key as the `Api-Token` header against `<your API URL>/api/3/`.
+
+</Step>
+
+</Steps>
+
+## Add ActiveCampaign to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **ActiveCampaign** to open **Connect ActiveCampaign**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="activecampaign" />
+
+**Check and connect.** As you paste, the form checks the credential with ActiveCampaign and shows the account it reached, and whether the key can make changes or is read-only. **Connect ActiveCampaign** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in ActiveCampaign while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the ActiveCampaign connector as Connected and reports the account it is locked to. Asking for your lists or a contact count returns real data from that account.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"403 Forbidden, \"You do not have permission to access this resource\"","cause":"The API Key is correct but the API URL points at a different account, or the key belongs to a user without access.","fix":"Re-copy the URL and the Key together from **Settings** then **Developer** while signed in as the intended user."},{"problem":"Requests 404 or the connection never validates","cause":"You pasted the app URL ending in activehosted.com, or you assumed api-us1 when the account sits in another region.","fix":"Use the exact URL shown under **API Access** on the Developer tab. Awwtomation converts an app URL for you, but the Developer value is authoritative."},{"problem":"The key stops working after a staff change","cause":"The key belonged to a user who was deactivated or deleted.","fix":"Create a dedicated integration user, take that user's Developer key and reconnect."},{"problem":"429 Too Many Requests","cause":"More than 5 requests per second on the account.","fix":"Back off for the number of seconds in the Retry-After header and watch RateLimit-Remaining to stay under the cap."}]} />
+
+## Related links
+
+- [ActiveCampaign API documentation](https://developers.activecampaign.com/reference/authentication)
+- [ActiveCampaign credentials screen](https://youraccount.activehosted.com/app/settings/developer)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

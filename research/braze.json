@@ -1,0 +1,234 @@
+{
+  "slug": "braze",
+  "credentialSummary": "You paste one Braze REST API key, made in your workspace under Settings, APIs and Identifiers. It works for that one workspace, holds only the permissions you tick, and Awwtomation finds your Braze instance for you. You need a Braze customer account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Braze customer account. Braze has no free plan, and access comes through its sales team.",
+    "A Braze role that lets you open Settings, APIs and Identifiers in the workspace you want to connect. If you can't see it, ask a teammate who can to make the key.",
+    "A few features need Braze to turn them on first: Transactional Email, data objects (Accounts), and the limited betas of users track bulk and sync. Everything else works straight away."
+  ],
+  "console": {
+    "name": "Braze",
+    "entryUrl": "https://www.braze.com/docs/api/basics#creating-rest-api-keys",
+    "theme": "light",
+    "brand": "#801ED7",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Production",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Campaigns",
+        "icon": "Send",
+        "section": "Messaging"
+      },
+      {
+        "label": "Canvas",
+        "icon": "Workflow",
+        "section": "Messaging"
+      },
+      {
+        "label": "Segments",
+        "icon": "Users",
+        "section": "Audience"
+      },
+      {
+        "label": "Catalogs",
+        "icon": "FileText",
+        "section": "Data"
+      },
+      {
+        "label": "APIs and Identifiers",
+        "icon": "Key",
+        "section": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open APIs and Identifiers",
+      "body": "Sign in to the Braze dashboard, using the address you normally use, and switch to the workspace you want to connect. Open **Settings**, then **APIs and Identifiers**, and stay on the **API Keys** tab. A key belongs to one workspace, so check the workspace name first.",
+      "url": null,
+      "screen": {
+        "url": "dashboard-01.braze.com",
+        "sidebarActive": "APIs and Identifiers",
+        "breadcrumb": "Settings / APIs and Identifiers",
+        "bodyTitle": "APIs and Identifiers",
+        "bodySubtitle": "Keys belong to this workspace only.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create API Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "API Key Name",
+              "Created By"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Website events",
+                  "sub": "Used by the backend"
+                },
+                "dev@acme.example"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a key and tick its permissions",
+      "body": "Choose **Create API Key** and name it something you will recognise, like `Awwtomation`. Tick every permission you want the AI to use, because **Braze keys can't be edited later**: adding one means making a new key and reconnecting. For reports only, tick the list, details and data series permissions for campaigns, Canvases and segments, plus `events.list` and the `kpi` ones. To update users, add `users.track` and `users.export.ids`. To send, add `messages.send`, `campaigns.trigger.send` and `canvas.trigger.send`. Leave the IP allowlist empty, or Awwtomation's calls will be refused.",
+      "url": null,
+      "screen": {
+        "url": "dashboard-01.braze.com",
+        "sidebarActive": "APIs and Identifiers",
+        "breadcrumb": "Settings / APIs and Identifiers",
+        "bodyTitle": "Create API Key",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create API Key",
+            "fields": [
+              {
+                "label": "API Key Name",
+                "value": "Awwtomation",
+                "placeholder": "Key name",
+                "mono": false
+              },
+              {
+                "label": "Whitelist IPs",
+                "value": "",
+                "placeholder": "Leave empty",
+                "mono": false
+              },
+              {
+                "label": "Permissions",
+                "value": "campaigns.list, campaigns.details, campaigns.data_series, users.track, ...",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create API Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "You can't change a key's permissions after creating it."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Identifier",
+      "body": "Back on the **API Keys** tab, find your new key. The value in the **Identifier** column is the REST API key. Copy it. Don't use the app identifiers or SDK keys on the same page: those won't connect.",
+      "url": null,
+      "screen": {
+        "url": "dashboard-01.braze.com",
+        "sidebarActive": "APIs and Identifiers",
+        "breadcrumb": "Settings / APIs and Identifiers",
+        "bodyTitle": "APIs and Identifiers",
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "API Key Name",
+              "Identifier"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Awwtomation",
+                  "sub": "Created just now"
+                },
+                "9f3c****-****-****-****-********a41e"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "Paste it into **Braze REST API key**. Awwtomation tries the key on Braze's instances, remembers where it works, and tells you what it could read. Under **More options**, you can add a **Workspace name**, which is how the connection is labelled, since Braze's API doesn't share workspace names. Connecting fails only if Braze refuses the key everywhere. If you're sure the key is right, enter your dashboard address there too.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Permissions ticked on the key",
+      "why": "Each Braze endpoint needs its own permission, such as `campaigns.list` or `users.track`. A tool whose permission you left off is refused, and the answer names what to tick on a new key."
+    },
+    {
+      "scope": "Reports only",
+      "why": "`campaigns.list`, `campaigns.details`, `campaigns.data_series`, `canvas.list`, `canvas.details`, `canvas.data_summary`, `segments.list`, `segments.details`, `segments.data_series`, `events.list` and the `kpi` permissions read results and change nothing."
+    },
+    {
+      "scope": "SCIM token (optional)",
+      "why": "The five dashboard user tools manage your team's Braze logins, and use a separate token and service origin from Settings, Admin Settings, SCIM Provisioning. Add both under More options. Everything else works without them."
+    }
+  ],
+  "verify": "Awwtomation shows Braze as Verified, labelled with your workspace name or Braze workspace, and the instance such as US-01. Ask for a map of your workspace: braze_get_workspace_overview answers with your newest campaigns, Canvases and segments, and names any permission the key lacks.",
+  "troubleshooting": [
+    {
+      "problem": "\"Braze did not accept this key on any of its instances\"",
+      "cause": "The key was copied incompletely, is an SDK key, has allowed IP addresses set, or holds none of the permissions Awwtomation reads first.",
+      "fix": "Copy the Identifier again. If it still fails, make a new REST API key with `campaigns.list` ticked and the IP allowlist empty."
+    },
+    {
+      "problem": "\"We don't recognise that Braze address\"",
+      "cause": "Awwtomation only accepts Braze's own dashboard addresses and instance names.",
+      "fix": "Copy the address from your browser while signed in to Braze, such as `dashboard-01.braze.com`, use a name like `US-01`, or leave the field empty."
+    },
+    {
+      "problem": "A tool answers that the key may not have a permission",
+      "cause": "Keys hold only what was ticked when they were made, and a key made before a feature launched doesn't get it automatically.",
+      "fix": "Make a new key with that permission ticked, then reconnect Braze in Awwtomation."
+    },
+    {
+      "problem": "A tool answers 429, or says the rate limit is used up",
+      "cause": "Braze limits each endpoint per workspace, and your other integrations share the limit. Some limits depend on your contract.",
+      "fix": "Wait as long as the answer says. Batching uses the limit less, because most endpoints take 50 ids in one call."
+    },
+    {
+      "problem": "A send says success, but nobody got the message",
+      "cause": "Success means Braze accepted the request. Delivery still depends on the user existing, their subscription state and the channel.",
+      "fix": "Check the campaign's numbers with braze_get_campaign_overview, and the person's profile with braze_find_user. Allow a few minutes after creating a user before an API-only send."
+    },
+    {
+      "problem": "A dashboard user tool says it needs a SCIM token",
+      "cause": "A REST API key can't manage dashboard users.",
+      "fix": "Make a token and service origin under Settings, Admin Settings, SCIM Provisioning, then reconnect Braze with both under More options. If you can't see that page, ask your Braze account manager about your edition."
+    }
+  ],
+  "apiBaseUrl": "One per instance, such as https://rest.iad-01.braze.com (US-01) or https://rest.fra-01.braze.eu (EU-01). Awwtomation finds yours.",
+  "rateLimits": "Set per endpoint and applied per workspace, and some depend on your contract: for example 250,000 requests an hour shared across many endpoints, 50 a minute for catalog management, and 100 a day for creating send ids. Over the limit, Braze answers HTTP 429 and its headers say when to retry, which Awwtomation passes on.",
+  "sources": [
+    "https://www.braze.com/docs/api/basics",
+    "https://www.braze.com/docs/api/errors",
+    "https://www.braze.com/docs/api/api_limits",
+    "https://www.braze.com/docs/api/endpoints/scim",
+    "https://www.braze.com/docs/user_guide/administrative/app_settings/company_settings/automated_user_provisioning/"
+  ]
+}

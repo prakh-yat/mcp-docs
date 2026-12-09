@@ -1,0 +1,242 @@
+{
+  "slug": "help-scout",
+  "credentialSummary": "You paste the App ID and App Secret of a Help Scout My App (the OAuth2 client_id and client_secret) into Awwtomation, plus an optional Docs API key if you want the knowledge-base tools.",
+  "difficulty": "moderate",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A Help Scout account on a paid plan. The free plan has no API access. Standard allows 200 calls per minute, Plus 400, Pro 800.",
+    "An active, invited Help Scout user. Credentials must belong to one or the token endpoint returns 401.",
+    "For the optional Docs key only, access to the Docs API Keys tab on your Authentication page."
+  ],
+  "console": {
+    "name": "Help Scout",
+    "entryUrl": "https://secure.helpscout.net/apps/",
+    "theme": "light",
+    "brand": "#1033DC",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search conversations and customers",
+      "account": "Acme Supply",
+      "actions": ["Inbox", "Docs", "Reports", "Manage"]
+    },
+    "nav": [
+      {"label": "Profile", "icon": "User", "section": "Your Profile"},
+      {"label": "Preferences", "icon": "SlidersHorizontal", "section": "Your Profile"},
+      {"label": "Authentication", "icon": "Shield", "section": "Your Profile"},
+      {"label": "Notifications", "icon": "Bell", "section": "Your Profile"},
+      {"label": "Auto Bcc", "icon": "Mail", "section": "Your Profile"},
+      {"label": "My Apps", "icon": "Puzzle", "section": "Your Profile"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Your Profile, then My Apps",
+      "body": "Sign in at **secure.helpscout.net**, click your avatar in the top right and choose **Your Profile**. Click **My Apps** in the left menu.",
+      "url": "https://secure.helpscout.net/apps/",
+      "screen": {
+        "url": "secure.helpscout.net/apps",
+        "sidebarActive": "My Apps",
+        "breadcrumb": "Your Profile / My Apps",
+        "bodyTitle": "My Apps",
+        "bodySubtitle": "OAuth2 applications you have created on this account.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {"label": "Create My App", "primary": true, "mark": true}
+            ]
+          },
+          {
+            "kind": "table",
+            "head": ["App Name", "App ID", "Status", "Created"],
+            "rows": [
+              [
+                {"t": "Reporting export", "sub": "Client Credentials"},
+                "8f31****c0a4",
+                {"pill": "Active", "tone": "success"},
+                "Mar 4, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "An empty list is normal. Most accounts have never created a My App."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create the app",
+      "body": "Click **Create My App**, name it **Awwtomation**, and put any URL into **Redirection URL**. Click **Create**.",
+      "url": "https://secure.helpscout.net/apps/",
+      "screen": {
+        "url": "secure.helpscout.net/apps/new",
+        "sidebarActive": "My Apps",
+        "breadcrumb": "Your Profile / My Apps / Create My App",
+        "bodyTitle": "Create My App",
+        "bodySubtitle": "Help Scout issues an App ID and App Secret once the app is created.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create My App",
+            "fields": [
+              {"label": "App Name", "value": "Awwtomation", "placeholder": "My integration", "mono": false},
+              {"label": "Redirection URL", "value": "https://www.google.com", "placeholder": "https://", "mono": true}
+            ],
+            "buttons": [
+              {"label": "Create", "primary": true, "mark": true},
+              {"label": "Cancel", "primary": false}
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The redirection URL is only used by the Authorization Code flow, which Awwtomation does not use."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the App ID and App Secret",
+      "body": "Open the new app and copy the **App ID** and the **App Secret**. These are the OAuth2 `client_id` and `client_secret`.",
+      "url": "https://secure.helpscout.net/apps/",
+      "screen": {
+        "url": "secure.helpscout.net/apps/awwtomation",
+        "sidebarActive": "My Apps",
+        "breadcrumb": "Your Profile / My Apps / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Client credentials for the Inbox API.",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "App credentials",
+            "rows": [
+              ["App ID", "8f31a27d****c0a4"],
+              ["App Secret", "hsSec_****9b12"],
+              ["Token endpoint", "https://api.helpscout.net/v2/oauth2/token"],
+              ["Token lifetime", "172800 seconds"]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {"label": "Copy App Secret", "primary": true, "mark": true},
+              {"label": "Regenerate", "primary": false},
+              {"label": "Delete", "primary": false}
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Treat the App Secret like a password. It reaches every inbox on the account."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Optional: copy a Docs API key",
+      "body": "Only needed for the knowledge-base tools. Open **Your Profile**, click **Authentication** in the left menu, select the **Docs API Keys** tab and copy a key.",
+      "url": "https://secure.helpscout.net/users/",
+      "screen": {
+        "url": "secure.helpscout.net/users/authentication",
+        "sidebarActive": "Authentication",
+        "breadcrumb": "Your Profile / Authentication",
+        "bodyTitle": "Authentication",
+        "bodySubtitle": "Two-factor authentication, API keys, authorized apps and active sessions.",
+        "tabs": {
+          "items": ["Security", "Docs API Keys", "Authorized Apps", "Active Sessions"],
+          "active": "Docs API Keys"
+        },
+        "elements": [
+          {
+            "kind": "table",
+            "head": ["Key", "Site", "Status", "Created"],
+            "rows": [
+              [
+                "d0c5****71ae",
+                {"t": "Acme Help", "sub": "docs.acme-supply.com"},
+                {"pill": "Active", "tone": "success"},
+                "Mar 4, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {"label": "Create API Key", "primary": true, "mark": true}
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Leave the Awwtomation field blank if you do not use Help Scout Docs."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the values into Awwtomation",
+      "body": "Enter the **App ID**, the **App Secret** and, if you have one, the **Docs API Key** in Awwtomation's Help Scout form, then save.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "client_credentials grant",
+      "why": "Awwtomation mints its own two-day access token from the App ID and App Secret, so there is no consent screen and the redirect URL is never called."
+    },
+    {
+      "scope": "Account-wide inbox access",
+      "why": "A Help Scout My App is not scoped per inbox. The token can read and write every conversation on the account."
+    },
+    {
+      "scope": "Tied to a user",
+      "why": "Credentials must belong to an active, invited Help Scout user. Removing that user invalidates the app."
+    },
+    {
+      "scope": "Docs API key",
+      "why": "A separate credential on a separate host, docsapi.helpscout.net, needed only for the knowledge-base tools."
+    }
+  ],
+  "verify": "Awwtomation shows Help Scout as Connected and a first tool call returns your inboxes. If you supplied a Docs key, the knowledge-base tools list your Docs collections too.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized on every call",
+      "cause": "App ID and App Secret do not match, the app was deleted, or the user who owns it is no longer active on the account.",
+      "fix": "Re-open Your Profile, My Apps, confirm the app still exists, and re-copy both values into Awwtomation."
+    },
+    {
+      "problem": "invalid_client from the token endpoint",
+      "cause": "A space or newline was pasted with the App Secret.",
+      "fix": "Re-copy the secret with the copy button instead of selecting the text by hand."
+    },
+    {
+      "problem": "403 on Inbox API endpoints",
+      "cause": "The account is on the free plan, which has no API access.",
+      "fix": "Move to Standard or above, or connect a different Help Scout account."
+    },
+    {
+      "problem": "Reporting endpoints return 403 while everything else works",
+      "cause": "Reporting endpoints are excluded on the Standard plan.",
+      "fix": "Upgrade to Plus or Pro."
+    },
+    {
+      "problem": "Docs tools fail while everything else works",
+      "cause": "Missing or wrong Docs API key. It is a different credential from the App ID and App Secret.",
+      "fix": "Copy a key from Your Profile, Authentication, Docs API Keys and paste it into the optional field."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "The plan rate limit was reached. Write requests count as two calls.",
+      "fix": "Wait the number of seconds in X-RateLimit-Retry-After, or move to a higher Help Scout plan."
+    }
+  ],
+  "apiBaseUrl": "https://api.helpscout.net/v2",
+  "rateLimits": "Per minute across the whole account and set by plan. Standard 200 calls with no reporting endpoints, Plus 400, Pro 800. POST, PUT, PATCH and DELETE each count as two calls. The Docs API is separate at 2,000 to 4,000 requests per 10 minutes depending on site count.",
+  "sources": [
+    "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+    "https://developer.helpscout.com/mailbox-api/",
+    "https://developer.helpscout.com/mailbox-api/overview/rate-limiting/",
+    "https://developer.helpscout.com/docs-api/",
+    "https://docs.helpscout.com/article/1140-mailbox-api",
+    "https://docs.helpscout.com/article/499-manage-your-user-profile"
+  ]
+}

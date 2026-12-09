@@ -1,0 +1,88 @@
+---
+title: "Stability AI"
+description: "Connect Stability AI to make and edit images, upscale them, and create music and 3D models with your credits. MCP setup guide for Claude and ChatGPT."
+slug: "stability-ai"
+authKind: "credentials"
+category: "AI, Voice & Media"
+providerDocsUrl: "https://docs.stability.ai/getting-started"
+tagline: "Connect Stability AI to make and edit images, upscale them, and create music and 3D models with your credits."
+---
+You paste one value into Awwtomation: a Stability AI API key.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.stability.ai"},{"label":"Rate limits","value":"Stability AI allows 150 requests in any 10 seconds. Over that it answers 429 and blocks the key for 60 seconds. Results of longer jobs should be checked at most once every 10 seconds, which Awwtomation does for you."}]} />
+
+## What you need
+
+- A Stability AI account. Signing up with a Google account gives you 25 free credits
+- Credits on the account, if your AI will make anything. One credit is one US cent, and you buy them on the Billing page. Checking your balance needs no credits
+
+## Get your Stability AI credentials
+
+<Steps>
+
+<Step>
+
+### Open your API keys in Stability AI
+
+Sign in to Stability AI and open **platform.stability.ai/dashboard/api-keys**. A key reaches everything on its account and has no permission options, so sign in to the account whose credits you want to spend.
+
+[Go to this page in Stability AI](https://platform.stability.ai/dashboard/api-keys)
+
+</Step>
+
+<Step>
+
+### Create a key for Awwtomation and copy it
+
+You could copy a key you already have. A new one is better, because you can later delete it without touching your other apps. Create a key, then copy it rather than retyping it, since some characters look alike.
+
+[Go to this page in Stability AI](https://platform.stability.ai/dashboard/api-keys)
+
+<StepScreen console={{"name":"Stability AI","theme":"light","brand":"#7b5fd6","sidebarDark":false,"nav":[{"label":"API keys","icon":"Key"},{"label":"Billing","icon":"CreditCard"}],"topbar":{"search":false,"account":"acme","actions":[]}}} screen={{"url":"platform.stability.ai/dashboard/api-keys","sidebarActive":"API keys","breadcrumb":"Dashboard / API keys","bodyTitle":"API keys","bodySubtitle":"Keys authenticate your requests to the Stability AI API.","elements":[{"kind":"panel","title":"Your key","fields":[{"label":"Key","value":"sk-*****************************************","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]},{"kind":"note","text":"This view is a simplified sketch: the labels on your page may differ slightly."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it by reading your account and credit balance from Stability AI, which costs nothing. New connections start read-only, so your AI can check your balance and fetch finished results, but cannot make anything or spend credits until an owner or admin allows write actions.
+
+</Step>
+
+</Steps>
+
+## Add Stability AI to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Stability AI** to open **Connect Stability AI**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="stability-ai" />
+
+**Check and connect.** As you paste, the form checks the credential with Stability AI and shows the account it reached, and whether the key can make changes or is read-only. **Connect Stability AI** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Stability AI while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Stability AI connection Verified, labels it with your account email and shows your credit balance. Asking the AI how many Stability AI credits you have returns the real number at no cost.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Stability AI did not accept this API key...\"","cause":"The key was copied incompletely or has been deleted.","fix":"Open platform.stability.ai/dashboard/api-keys and copy a key that is still active, or create a new one."},{"problem":"The AI says it cannot make an image","cause":"The connection is read-only, which is how new connections start.","fix":"An owner or admin can allow write actions on the connection in Awwtomation."},{"problem":"The AI says the account is out of credits","cause":"Stability AI answered 402, because the balance is too low for that call. Nothing was charged.","fix":"Buy credits at platform.stability.ai/dashboard/billing, then try again."},{"problem":"A download link says the file has expired","cause":"Awwtomation keeps each finished file for one hour, then deletes it.","fix":"Save files when you get them. A job that gave a generation id can be fetched again for 24 hours. Anything else needs to be made again, which spends credits."},{"problem":"The AI says it cannot read a file on my computer","cause":"Awwtomation runs on a server, so a path on your computer means nothing to it.","fix":"Give your AI a public link to the file, a download link from an earlier result, or the file as base64. Files can be up to 10 MiB."},{"problem":"The result came back blurred","cause":"Stability AI's content moderation filtered the result. The answer shows finish_reason CONTENT_FILTERED.","fix":"Change the prompt and try again."}]} />
+
+## Related links
+
+- [Stability AI API documentation](https://docs.stability.ai/getting-started)
+- [Stability AI credentials screen](https://platform.stability.ai/dashboard/api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,128 @@
+---
+title: "Bill.com"
+description: "Connect Bill.com to review what you owe and are owed, prepare and pay bills, send invoices, and track card spend and budgets."
+slug: "bill-com"
+authKind: "credentials"
+category: "Finance & Billing"
+providerDocsUrl: "https://developer.bill.com/docs/get-started-in-production"
+tagline: "Connect Bill.com to review what you owe and are owed, prepare and pay bills, send invoices, and track card spend and budgets."
+---
+For bills, payments and invoices you end up pasting four things: a developer key and an Organization ID from one page in BILL, and the username and password of a BILL user. For card spend you paste one Spend & Expense API token. Either works alone.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://gateway.prod.bill.com/connect"},{"label":"Rate limits","value":"BILL allows 20,000 calls an hour, 200 sign-ins an hour and 3 calls at once for each developer key and organization, and 5 text messages a minute. Spend & Expense allows 60 calls a minute for each token. Awwtomation keeps one session and repeats a call refused for too many at once."}]} />
+
+## What you need
+
+- A BILL account for your organization, with a user who can open Settings
+- Best practice: a separate BILL user just for Awwtomation, so your own password is not used. Administrator reaches everything, Payer can pay bills, and Auditor only reads
+- For payments on production: a phone number registered in BILL, because BILL texts a code before the first payment
+- For card spend: BILL Spend & Expense, and an Admin to make the API token
+
+## Get your Bill.com credentials
+
+<Steps>
+
+<Step>
+
+### Open Manage Developer Keys
+
+Sign in to the BILL web app, click **Settings**, then under **Sync & Integrations** click **Manage Developer Keys**. Testing first? Use the sandbox at login.stage.us.bill.com instead: sandbox keys only work there, and Awwtomation works out which one you gave it.
+
+[Go to this page in Bill.com](https://login.us.bill.com/neo/login)
+
+<StepScreen console={{"name":"BILL","theme":"light","brand":"#ff5a0a","sidebarDark":false,"nav":[{"label":"Bills","icon":"ReceiptText"},{"label":"Payments","icon":"Landmark"},{"label":"Invoices","icon":"FileText"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"login.us.bill.com/neo/settings","sidebarActive":"Settings","breadcrumb":"Settings / Sync & Integrations","bodyTitle":"Sync & Integrations","bodySubtitle":"Connect BILL to other tools.","elements":[{"kind":"kv","title":"Sync & Integrations","rows":[["Manage Developer Keys","Keys for the BILL API"],["Tokens","Sync tokens"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Generate the developer key
+
+Click **Generate developer key**, read and accept BILL's terms, then click **Generate key**. It can take up to a minute: click **Reload page** to see it. Copy the key, and copy the **Organization ID** at the bottom of the same page. It begins with 008.
+
+[Go to this page in Bill.com](https://developer.bill.com/docs/get-started-in-production)
+
+<StepScreen console={{"name":"BILL","theme":"light","brand":"#ff5a0a","sidebarDark":false,"nav":[{"label":"Bills","icon":"ReceiptText"},{"label":"Payments","icon":"Landmark"},{"label":"Invoices","icon":"FileText"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"login.us.bill.com/neo/settings","sidebarActive":"Settings","breadcrumb":"Settings / Sync & Integrations / Manage Developer Keys","bodyTitle":"Manage Developer Keys","bodySubtitle":"Keys for working with the BILL API.","elements":[{"kind":"toolbar","buttons":[{"label":"Generate developer key","primary":true,"mark":true}]},{"kind":"kv","title":"Your key","rows":[["Developer key","0123****WXYZ"],["Organization ID","00801****ABCD"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Choose who Awwtomation signs in as
+
+BILL's API signs in as a user and has no sign-in button for other apps, so it needs a username and password. Add a separate BILL user just for this, with the role it needs: **Administrator** reaches everything, **Payer** can pay bills, **Auditor** only reads. Or use a sync token: under **Sync & Integrations**, click **Tokens**, then **NEW**, and enter a name. The name is your username and the token is your password, though a sync token cannot pay, send invoices or approve.
+
+[Go to this page in Bill.com](https://developer.bill.com/docs/token-based-sign-in)
+
+<StepScreen console={{"name":"BILL","theme":"light","brand":"#ff5a0a","sidebarDark":false,"nav":[{"label":"Bills","icon":"ReceiptText"},{"label":"Payments","icon":"Landmark"},{"label":"Invoices","icon":"FileText"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"login.us.bill.com/neo/settings","sidebarActive":"Settings","breadcrumb":"Settings / Users","bodyTitle":"Add a user","bodySubtitle":"A separate user for Awwtomation keeps your own password yours.","elements":[{"kind":"kv","title":"New user","rows":[["Email","api-user@acme.com"],["Role","Payer"]]},{"kind":"banner","tone":"warn","text":"On production, a user who can pay moves real money. Pick the smallest role that does the job."}]}} />
+
+</Step>
+
+<Step>
+
+### Optional: make a Spend & Expense API token
+
+For cards, budgets, transactions and reimbursements, open **BILL Spend & Expense** as an Admin. Open **My account**, find **API tokens**, click **Generate new token**, enter a name and click **Generate Token**. Copy it straight away: it is shown once. This token can also connect on its own, with nothing in the other fields.
+
+[Go to this page in Bill.com](https://help.bill.com/direct/s/article/6633616)
+
+<StepScreen console={{"name":"BILL","theme":"light","brand":"#ff5a0a","sidebarDark":false,"nav":[{"label":"Bills","icon":"ReceiptText"},{"label":"Payments","icon":"Landmark"},{"label":"Invoices","icon":"FileText"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"login.us.bill.com/neo/spend","sidebarActive":"Settings","breadcrumb":"My account / API tokens","bodyTitle":"API tokens","bodySubtitle":"Tokens for the Spend & Expense API.","elements":[{"kind":"toolbar","buttons":[{"label":"Generate new token","primary":true,"mark":true}]},{"kind":"note","text":"Copy the token now. It is only shown once."}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+Paste the developer key, Organization ID, username and password into Awwtomation's Bill.com form, add the Spend & Expense token if you made one, and click **Connect Bill.com**. Awwtomation signs in, shows your organization's name, and says whether it is your live account or the sandbox.
+
+[Go to this page in Bill.com](https://developer.bill.com/docs/bill-keys-tokens)
+
+</Step>
+
+<Step>
+
+### Before the first payment: confirm a text code
+
+On production, BILL asks for a code before a payment, a new bank account or vendor auto-pay. There is nothing to do in advance. The first time, the AI asks BILL to text the phone on your account and asks you for the code. Awwtomation keeps the result for 30 days, so you are not asked again until then. If no phone is registered, the AI can add one, or you can add it in BILL.
+
+[Go to this page in Bill.com](https://developer.bill.com/reference/setup)
+
+</Step>
+
+</Steps>
+
+## Add Bill.com to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Bill.com** to open **Connect Bill.com**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="bill-com" />
+
+**Check and connect.** As you paste, the form checks the credential with Bill.com and shows the account it reached, and whether the key can make changes or is read-only. **Connect Bill.com** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Bill.com while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Bill.com connector as Connected with your organization's name, and says whether it is your live account, where payments use real money, or the sandbox. With a Spend & Expense token alone, it shows the name of the person who made the token.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"BILL did not accept this username and password","cause":"A typing slip, or the password was changed, or the login belongs to the sandbox while the key belongs to production. The two share nothing.","fix":"Sign in at login.us.bill.com with the same details to check them. With a sync token, the username is the token's name and the password is the token."},{"problem":"BILL did not accept this developer key","cause":"The key was cut short, or it is from a different system.","fix":"Copy it again from Settings, Sync & Integrations, Manage Developer Keys."},{"problem":"BILL refused this sign-in, and mentions the Organization ID","cause":"The Organization ID is wrong, or the developer key was made in a different organization.","fix":"Copy the ID from the bottom of Manage Developer Keys, in the organization you want to connect. It begins with 008."},{"problem":"The connection stopped working after a password change","cause":"Awwtomation signs in with the password you gave it.","fix":"Connect Bill.com again with the new password."},{"problem":"A payment says it needs a session trusted with a text code","cause":"BILL asks for a code on production, and the last one was more than 30 days ago.","fix":"Let the AI ask BILL to send a code, and give it the code you receive. If no phone is registered, one is added first."},{"problem":"A tool says it needs a Spend & Expense API token, or the BILL sign-in","cause":"BILL keeps the two apart, and this connection has only one of them.","fix":"Connect Bill.com again and fill in the part that is missing."},{"problem":"A payment says this user cannot pay online","cause":"BILL's bank setup is not finished, or the user is not an Administrator or Payer, or is not allowed on that bank account.","fix":"Finish the bank setup in the BILL web app and check the user's role and bank account access."},{"problem":"A payment was refused as a duplicate","cause":"The same payment went to BILL in the last 15 minutes, and Awwtomation stopped the second one so nothing is paid twice.","fix":"Check the payments list first. If you really want a second identical payment, tell the AI so: it sends it with a new key."}]} />
+
+## Related links
+
+- [Bill.com API documentation](https://developer.bill.com/docs/get-started-in-production)
+- [Bill.com credentials screen](https://login.us.bill.com/neo/login)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,222 @@
+{
+  "slug": "hotjar",
+  "credentialSummary": "You paste two values into Awwtomation: the client ID and client secret of a Hotjar API key, which an organization admin makes under Settings, then API. You can also add your site ID and organization ID, because Hotjar's API cannot look them up. A key belongs to one organization and stops working after one year.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Hotjar Scale plan: Ask Scale for surveys and user lookup, or Observe Scale for user lookup only",
+    "An Admin role in the Hotjar organization, because only admins can make API keys",
+    "Nothing to apply for: the key works as soon as it is made"
+  ],
+  "console": {
+    "name": "Hotjar",
+    "entryUrl": "https://insights.hotjar.com/settings/api",
+    "theme": "light",
+    "brand": "#FF3C00",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Inc",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Sites & Organizations",
+        "icon": "Building2"
+      },
+      {
+        "label": "API",
+        "icon": "KeyRound"
+      },
+      {
+        "label": "User Lookup",
+        "icon": "Users"
+      },
+      {
+        "label": "Integrations",
+        "icon": "Plug"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API page",
+      "body": "Sign in to Hotjar as an organization admin. Open **Settings**, then click **API**. The API page lists any keys made before.",
+      "url": "https://insights.hotjar.com/settings/api",
+      "screen": null
+    },
+    {
+      "title": "Generate a key",
+      "body": "Select the **Organization** for the key and enter a **Credential name** such as `Awwtomation`. Under **Scope**, select everything offered so surveys and user lookup both work, or only what you want your AI to reach. Click **Generate credentials**.",
+      "url": "https://insights.hotjar.com/settings/api",
+      "screen": {
+        "url": "insights.hotjar.com/settings/api",
+        "sidebarActive": "API",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Credentials for your organization.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Generate API credentials",
+            "fields": [
+              {
+                "label": "Organization",
+                "value": "Acme Inc",
+                "placeholder": null
+              },
+              {
+                "label": "Credential name",
+                "value": "Awwtomation",
+                "placeholder": "A name for this key"
+              },
+              {
+                "label": "Scope",
+                "value": "Select every scope offered",
+                "placeholder": null
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Generate credentials",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "This view is a simplified sketch: the labels on your page may differ slightly."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the client ID and client secret",
+      "body": "Copy the **client ID** and the **client secret** of the new key. Keep them somewhere safe until you have pasted them into Awwtomation. Hotjar keys **stop working one year after they are made** and cannot be extended.",
+      "url": "https://insights.hotjar.com/settings/api",
+      "screen": {
+        "url": "insights.hotjar.com/settings/api",
+        "sidebarActive": "API",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "API",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Awwtomation",
+            "fields": [
+              {
+                "label": "Client ID",
+                "value": "a1b2****e5f6",
+                "placeholder": null,
+                "mono": true
+              },
+              {
+                "label": "Client secret",
+                "value": "****************",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Delete credentials",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "API keys expire after one year."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Find your site ID",
+      "body": "Open **Sites & Organizations**. Each site shows its **site ID**, a number, and the **organization ID** is next to the organization. Note the site ID for surveys. You need the organization ID only for looking up or deleting a visitor's data. Hotjar's API cannot list these, so this is the one place to read them.",
+      "url": "https://insights.hotjar.com/site/list",
+      "screen": {
+        "url": "insights.hotjar.com/site/list",
+        "sidebarActive": "Sites & Organizations",
+        "breadcrumb": "Settings / Sites & Organizations",
+        "bodyTitle": "Sites & Organizations",
+        "elements": [
+          {
+            "kind": "kv",
+            "rows": [
+              ["Organization", "Acme Inc (123456)"],
+              ["Site", "shop.example.com (1234567)"]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "This view is a simplified sketch: the labels on your page may differ slightly."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Connect in Awwtomation",
+      "body": "Paste the **Client ID** and **Client secret** into Awwtomation's Hotjar form, add the **Site ID** if you have it, and click **Connect**. Add several site IDs with commas. Your AI then works with those sites only. Leave it empty and your AI will ask you for a site ID when it needs one. The **Organization ID** is under **More options**.",
+      "url": "https://help.hotjar.com/hc/en-us/articles/36819965653009-How-to-Set-Up-the-Hotjar-API",
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Survey responses",
+      "why": "Lists surveys and reads their responses. Needs the Ask Scale plan. All the summary, search and export tools rely on it."
+    },
+    {
+      "scope": "User lookup",
+      "why": "Finds or deletes the data Hotjar holds on one person. Needs Observe Scale or Ask Scale. A lookup emails that person, and a deletion is permanent. In Awwtomation both count as writes, so they stay off until an owner or admin allows write actions."
+    }
+  ],
+  "verify": "Awwtomation shows the Hotjar connector as Connected, named after your site. It gets a token from Hotjar and reads one survey from each site you gave. If this key cannot read surveys on a site, a note says so and the connection stays, because user lookup may still work.",
+  "troubleshooting": [
+    {
+      "problem": "Hotjar did not accept this client ID and secret",
+      "cause": "A value was copied with something extra or cut short, the key was deleted, it is more than a year old, or the account is not on a Scale plan.",
+      "fix": "Copy both values again from Settings, then API, or make a new key and connect again."
+    },
+    {
+      "problem": "This key could not read surveys on a site",
+      "cause": "The plan is Observe Scale, the key's scope leaves out survey responses, or the site belongs to another organization.",
+      "fix": "Check the plan and the site's organization, then make a new key that includes survey responses. User lookup can still work on Observe Scale."
+    },
+    {
+      "problem": "Hotjar cannot find a site",
+      "cause": "The site ID is mistyped. The organization ID is a different number and will not work here.",
+      "fix": "Copy the site's number from the Sites & Organizations page, or leave the field empty."
+    },
+    {
+      "problem": "The connection worked and now every tool is refused",
+      "cause": "Hotjar keys expire one year after they are made and cannot be extended.",
+      "fix": "Make a new key under Settings, then API, and connect Hotjar again."
+    },
+    {
+      "problem": "My AI says it cannot see recordings or heatmaps",
+      "cause": "Hotjar's API has no endpoint for them, on any plan.",
+      "fix": "Open them in Hotjar. A survey response can carry a link to its recording."
+    },
+    {
+      "problem": "A survey id is not found",
+      "cause": "The number in a Hotjar page address is not the id the API uses. API ids look like survey_f5937a53-674a-43d1-b4b7-ada420568ebf.",
+      "fix": "Ask your AI to find the survey by name. It will look up the right id."
+    }
+  ],
+  "apiBaseUrl": "https://api.hotjar.io/v1",
+  "rateLimits": "Hotjar allows 3000 requests per minute per source address and answers 429 when that is passed. Awwtomation reuses each token for about an hour and reads pages of a survey one at a time.",
+  "sources": [
+    "https://help.hotjar.com/hc/en-us/articles/36820005914001-Hotjar-API-Reference",
+    "https://help.hotjar.com/hc/en-us/articles/36819965653009-How-to-Set-Up-the-Hotjar-API",
+    "https://help.hotjar.com/hc/en-us/articles/36820022422673-What-Is-the-Hotjar-API",
+    "https://help.hotjar.com/hc/en-us/articles/36820033755281-Webhooks-Reference",
+    "https://help.hotjar.com/hc/en-us/articles/36820022769425-Understanding-the-User-Lookup-Tool",
+    "https://support.contentsquare.com/hc/en-us/articles/37271834923665"
+  ]
+}

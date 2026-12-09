@@ -1,0 +1,280 @@
+{
+ "slug": "ghost",
+ "credentialSummary": "You paste two values into Awwtomation: your Ghost site's API URL and the Admin API key of a custom integration, both copied from Settings, Integrations in Ghost Admin. The Content API key on the same screen is optional.",
+ "difficulty": "easy",
+ "timeEstimate": "2 min",
+ "prerequisites": [
+  "A Ghost(Pro) site on the Publisher, Business or Custom plan, or a self-hosted Ghost 5 or 6 site reachable over https. Ghost(Pro) Starter does not include custom integrations",
+  "An Administrator or Owner account on the site: only they can add custom integrations",
+  "Optional: your own staff access token, if you want analytics, newsletter email reports, snippets and settings changes as well"
+ ],
+ "console": {
+  "name": "Ghost Admin",
+  "entryUrl": "https://YOUR-SITE/ghost/#/settings/integrations",
+  "theme": "light",
+  "brand": "#15171A",
+  "sidebarDark": false,
+  "topbar": {
+   "search": true,
+   "account": "Acme Journal",
+   "actions": [
+    "View site"
+   ]
+  },
+  "nav": [
+   {
+    "label": "Analytics",
+    "icon": "ChartBar"
+   },
+   {
+    "label": "Posts",
+    "icon": "FileText"
+   },
+   {
+    "label": "Pages",
+    "icon": "File"
+   },
+   {
+    "label": "Tags",
+    "icon": "Tag"
+   },
+   {
+    "label": "Members",
+    "icon": "Users"
+   },
+   {
+    "label": "Settings",
+    "icon": "Settings"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": "Open Settings in Ghost Admin",
+   "body": "Sign in to Ghost Admin at your site address followed by `/ghost`, for example `https://yoursite.ghost.io/ghost`, as an Administrator or the Owner. Click the **Settings** gear at the bottom left.",
+   "url": "https://YOUR-SITE/ghost/#/settings",
+   "screen": null
+  },
+  {
+   "title": "Add a custom integration",
+   "body": "In Settings, go to **Advanced** and open **Integrations**. On the **Custom** tab, click **Add custom integration**, name it `Awwtomation` and click **Add**. On Ghost(Pro) Starter the button asks you to upgrade: custom integrations start on the Publisher plan.",
+   "url": "https://YOUR-SITE/ghost/#/settings/integrations",
+   "screen": {
+    "url": "yoursite.ghost.io/ghost/#/settings/integrations",
+    "sidebarActive": "Settings",
+    "breadcrumb": "Settings / Advanced / Integrations",
+    "bodyTitle": "Integrations",
+    "bodySubtitle": "Make Ghost work with apps and tools.",
+    "elements": [
+     {
+      "kind": "toolbar",
+      "buttons": [
+       {
+        "label": "Built-in",
+        "primary": false
+       },
+       {
+        "label": "Custom",
+        "primary": false,
+        "mark": true
+       },
+       {
+        "label": "Add custom integration",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     },
+     {
+      "kind": "modal",
+      "title": "Add integration",
+      "fields": [
+       {
+        "label": "Name",
+        "value": "Awwtomation",
+        "placeholder": "Custom integration",
+        "mono": false
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Cancel",
+        "primary": false,
+        "mark": false
+       },
+       {
+        "label": "Add",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Copy the API URL and the Admin API key",
+   "body": "The new integration shows three values. Copy **API URL** into the API URL field in Awwtomation and **Admin API key** (24 characters, a colon, then 64 characters) into the Admin API key field. If you also want the optional Content API tools, copy the **Content API key**; it goes under **More options** in Awwtomation. Click **Save** in Ghost.",
+   "url": "https://YOUR-SITE/ghost/#/settings/integrations",
+   "screen": {
+    "url": "yoursite.ghost.io/ghost/#/settings/integrations/awwtomation",
+    "sidebarActive": "Settings",
+    "breadcrumb": "Settings / Advanced / Integrations / Awwtomation",
+    "bodyTitle": "Awwtomation",
+    "bodySubtitle": "Custom integration",
+    "elements": [
+     {
+      "kind": "panel",
+      "title": "API keys",
+      "fields": [
+       {
+        "label": "Content API key",
+        "value": "22444f78447824223cefc48062",
+        "placeholder": null,
+        "mono": true
+       },
+       {
+        "label": "Admin API key",
+        "value": "6489f2a1c3b4d5e6f7a8b9c0:2f1e****8b7a",
+        "placeholder": null,
+        "mono": true
+       },
+       {
+        "label": "API URL",
+        "value": "https://yoursite.ghost.io",
+        "placeholder": null,
+        "mono": true
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Copy Admin API key",
+        "primary": true,
+        "mark": true
+       },
+       {
+        "label": "Copy API URL",
+        "primary": false,
+        "mark": true
+       },
+       {
+        "label": "Save",
+        "primary": false,
+        "mark": false
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "Anyone with the Admin API key can manage your posts and members. Regenerate it here if it is ever exposed; the connection then needs the new key."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Optional: use your staff access token instead",
+   "body": "Integration keys cannot read analytics, newsletter email reports or snippets, or change site settings. For those, click your avatar at the bottom left of Ghost Admin and choose **Your profile** (or open **Settings**, **Staff** and click your own name). Near the bottom, under **Staff access token**, copy the token and paste it into the Admin API key field instead. It has the same shape and acts as you, with your role.",
+   "url": "https://YOUR-SITE/ghost/#/settings/staff",
+   "screen": {
+    "url": "yoursite.ghost.io/ghost/#/settings/staff/you",
+    "sidebarActive": "Settings",
+    "breadcrumb": "Settings / Staff / Your profile",
+    "bodyTitle": "Your profile",
+    "bodySubtitle": "Administrator",
+    "elements": [
+     {
+      "kind": "panel",
+      "title": "Staff access token",
+      "fields": [
+       {
+        "label": "Token",
+        "value": "65a1c9e2f3b4a5d6e7f80912:7c3d****e01f",
+        "placeholder": null,
+        "mono": true
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Copy",
+        "primary": true,
+        "mark": true
+       },
+       {
+        "label": "Regenerate",
+        "primary": false,
+        "mark": false
+       }
+      ]
+     },
+     {
+      "kind": "banner",
+      "tone": "warn",
+      "text": "Regenerating the token stops the old one working at once, including any Awwtomation connection that uses it."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Paste the values into Awwtomation and connect",
+   "body": "In Awwtomation open **Ghost**, paste the API URL and the Admin API key (or your staff access token), add the Content API key under **More options** if you copied it, and click **Connect Ghost**. Awwtomation checks that the address is a Ghost site and that the key works, then names the connection after your site.",
+   "url": "https://app.awwtomation.com/marketplace",
+   "screen": null
+  }
+ ],
+ "scopeNotes": [
+  {
+   "scope": "Custom integration Admin API key",
+   "why": "Posts and pages, tags, members and labels, newsletters, tiers, offers, comments, staff and roles to read, staff invitations, image, media and file uploads, theme upload and activation, webhooks and reading settings. Ghost refuses everything else for integration keys, and Awwtomation says so before sending."
+  },
+  {
+   "scope": "Staff access token",
+   "why": "Acts as that staff user with their role. An Administrator's token adds analytics, newsletter email reports, snippets, settings changes, integrations, the theme list, recommendations and staff management."
+  },
+  {
+   "scope": "Content API key (optional)",
+   "why": "Read-only access to published content exactly as visitors see it, for the Content API tools. Ghost treats it as public, and the Admin API tools read the same content."
+  },
+  {
+   "scope": "Ghost(Pro) plan",
+   "why": "Starter has no custom integrations, Admin API or webhooks. Publisher, Business and Custom include them, and so does every self-hosted site."
+  }
+ ],
+ "verify": "Awwtomation checks that the address answers as a Ghost site, then that Ghost accepts the key, and marks the connection Verified under your site title, noting whether it uses an integration key or a staff token and whose. Asking the AI for a site overview returns your published, draft and scheduled post counts and your members.",
+ "troubleshooting": [
+  {
+   "problem": "\"... does not answer like a Ghost site ...\"",
+   "cause": "The address is not your Ghost site or admin domain, or the site is offline or private to your network.",
+   "fix": "Copy the **API URL** from your integration in Ghost Admin (Settings, Integrations) and paste exactly that. The site must be reachable from the internet over https."
+  },
+  {
+   "problem": "\"Ghost at ... rejected this Admin API key ...\"",
+   "cause": "The key was cut off when copied, the integration was deleted, or the key or staff token was regenerated.",
+   "fix": "Copy the Admin API key again from the integration, or the staff access token from your profile, and paste the whole value."
+  },
+  {
+   "problem": "\"That is the Content API key ...\"",
+   "cause": "The shorter Content API key went into the Admin API key field.",
+   "fix": "Paste the Admin API key, the longer one with a colon, into that field. The Content API key goes under More options."
+  },
+  {
+   "problem": "A tool answers that it is not open to Custom Integration keys",
+   "cause": "Ghost lets integration keys reach only some areas. Analytics, newsletter email reports, snippets and settings changes need a staff user.",
+   "fix": "Edit the connection and paste your staff access token (Your profile, Staff access token) in place of the integration key."
+  },
+  {
+   "problem": "Add custom integration asks you to upgrade",
+   "cause": "Ghost(Pro) Starter does not include custom integrations or the Admin API.",
+   "fix": "Upgrade to Publisher or higher under Settings, Billing in Ghost Admin, or connect a self-hosted Ghost site."
+  }
+ ],
+ "apiBaseUrl": "https://YOUR-SITE/ghost/api/admin/",
+ "rateLimits": "Ghost publishes no request limits for the Admin or Content API. Ghost(Pro) can answer 429 under heavy use, which Awwtomation retries automatically. Upload size follows the plan (100 MB per file on Publisher, 250 MB on Business) and Awwtomation sends at most 25 MB per call.",
+ "sources": [
+  "https://docs.ghost.org/admin-api",
+  "https://docs.ghost.org/content-api",
+  "https://docs.ghost.org/webhooks",
+  "https://docs.ghost.org/logos",
+  "https://ghost.org/pricing/",
+  "https://github.com/TryGhost/Ghost/tree/v6.72.0/ghost/core/server/web/api/endpoints"
+ ]
+}

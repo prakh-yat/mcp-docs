@@ -1,0 +1,117 @@
+---
+title: "Slack"
+description: "Connect Slack to post, edit, and schedule messages, and manage channels, users, reactions, files, and search. MCP setup guide for Claude and ChatGPT."
+slug: "slack"
+authKind: "credentials"
+category: "Support & Messaging"
+providerDocsUrl: "https://api.slack.com/methods"
+tagline: "Connect Slack to post, edit, and schedule messages, and manage channels, users, reactions, files, and search."
+---
+A Bot User OAuth Token starting with xoxb- from your Slack app's OAuth & Permissions page, plus the User OAuth Token starting with xoxp- if you need search, reminders or admin methods.
+
+<FactRow items={[{"label":"Setup time","value":"8 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://slack.com/api"},{"label":"Rate limits","value":"Per-method tiers of roughly 1, 20, 50 or 100+ requests per minute. chat.postMessage is about one message per second per channel, and conversations.history and conversations.replies drop to 1 request per minute returning at most 15 objects for apps distributed outside the Slack Marketplace, effective 29 May 2025. Internal workspace apps keep the 50+/min, 1000-object tier."}]} />
+
+## What you need
+
+- A Slack workspace you can install apps into, free plans included
+- Permission to install apps, since many workspaces route installs through an admin as "Request to Install"
+- Nothing paid and no Slack Marketplace review for an internal app
+
+## Get your Slack credentials
+
+<Steps>
+
+<Step>
+
+### Create a Slack app
+
+Go to **api.slack.com/apps** and click **Create New App**. Choose **From a manifest** if you have a scope list to paste, otherwise **From scratch**, then name the app `Awwtomation` and pick the workspace it will live in.
+
+[Go to this page in Slack](https://api.slack.com/apps)
+
+<StepScreen console={{"name":"Slack API - Your Apps","theme":"light","brand":"#007A5A","sidebarDark":false,"nav":[{"label":"Basic Information","icon":"FileText","section":"Settings"},{"label":"Collaborators","icon":"Users","section":"Settings"},{"label":"Socket Mode","icon":"Plug","section":"Settings"},{"label":"Install App","icon":"Boxes","section":"Settings"},{"label":"Manage Distribution","icon":"Globe","section":"Settings"},{"label":"App Manifest","icon":"Code","section":"Features"},{"label":"App Home","icon":"House","section":"Features"},{"label":"OAuth & Permissions","icon":"Shield","section":"Features"},{"label":"Event Subscriptions","icon":"Bell","section":"Features"},{"label":"Interactivity & Shortcuts","icon":"Zap","section":"Features"},{"label":"Slash Commands","icon":"Terminal","section":"Features"},{"label":"Incoming Webhooks","icon":"Webhook","section":"Features"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme HQ","actions":["Documentation","Tutorials","Your Apps"]}}} screen={{"url":"api.slack.com/apps","sidebarActive":null,"breadcrumb":null,"bodyTitle":"Your Apps","bodySubtitle":"Apps you have built or been added to as a collaborator.","elements":[{"kind":"toolbar","buttons":[{"label":"Create New App","primary":true,"mark":true}]},{"kind":"table","head":["App Name","Workspace","Distribution","Created"],"rows":[[{"t":"Acme Standup Bot","sub":"A04KJ****K2"},"Acme HQ",{"pill":"Not distributed","tone":"neutral"},"Mar 4, 2026"],[{"t":"Deploy Notifier","sub":"A02RQ****9L"},"Acme HQ",{"pill":"Not distributed","tone":"neutral"},"Nov 11, 2025"]]},{"kind":"note","text":"Leave the app undistributed. Internal workspace apps keep the higher API rate-limit tiers."}]}} />
+
+</Step>
+
+<Step>
+
+### Add Bot Token Scopes
+
+In the sidebar under **Features**, open **OAuth & Permissions** and scroll to **Scopes**. Under **Bot Token Scopes**, click **Add an OAuth Scope** once for each permission you want.
+
+<StepScreen console={{"name":"Slack API - Your Apps","theme":"light","brand":"#007A5A","sidebarDark":false,"nav":[{"label":"Basic Information","icon":"FileText","section":"Settings"},{"label":"Collaborators","icon":"Users","section":"Settings"},{"label":"Socket Mode","icon":"Plug","section":"Settings"},{"label":"Install App","icon":"Boxes","section":"Settings"},{"label":"Manage Distribution","icon":"Globe","section":"Settings"},{"label":"App Manifest","icon":"Code","section":"Features"},{"label":"App Home","icon":"House","section":"Features"},{"label":"OAuth & Permissions","icon":"Shield","section":"Features"},{"label":"Event Subscriptions","icon":"Bell","section":"Features"},{"label":"Interactivity & Shortcuts","icon":"Zap","section":"Features"},{"label":"Slash Commands","icon":"Terminal","section":"Features"},{"label":"Incoming Webhooks","icon":"Webhook","section":"Features"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme HQ","actions":["Documentation","Tutorials","Your Apps"]}}} screen={{"url":"api.slack.com/apps/A04KJ****K2/oauth","sidebarActive":"OAuth & Permissions","breadcrumb":"Your Apps / Awwtomation / OAuth & Permissions","bodyTitle":"Scopes","bodySubtitle":"A Slack app's capabilities and permissions are governed by the scopes it requests.","elements":[{"kind":"banner","tone":"warn","text":"You changed the permission scopes for your app. Please reinstall your app for these changes to take effect."},{"kind":"table","head":["OAuth Scope","Description","Status"],"rows":[["chat:write","Send messages as @Awwtomation",{"pill":"Added","tone":"success"}],["channels:read","View basic information about public channels",{"pill":"Added","tone":"success"}],["channels:history","View messages in public channels @Awwtomation is in",{"pill":"Added","tone":"success"}],["users:read","View people in the workspace",{"pill":"Added","tone":"success"}],["files:read","View files shared in channels @Awwtomation is in",{"pill":"Pending install","tone":"warn"}]]},{"kind":"toolbar","buttons":[{"label":"Add an OAuth Scope","primary":true,"mark":true}]},{"kind":"note","text":"Bot Token Scopes sits above User Token Scopes on the same page. Do not mix them up."}]}} />
+
+</Step>
+
+<Step>
+
+### Add User Token Scopes only if you need them
+
+On the same page, use **User Token Scopes** for the optional `xoxp-` token. Add `search:read` there if you want message and file search, and skip this step otherwise.
+
+</Step>
+
+<Step>
+
+### Install the app to your workspace
+
+Under **Settings**, open **Install App** and click **Install to Workspace**. Review the consent screen and click **Allow**.
+
+<StepScreen console={{"name":"Slack API - Your Apps","theme":"light","brand":"#007A5A","sidebarDark":false,"nav":[{"label":"Basic Information","icon":"FileText","section":"Settings"},{"label":"Collaborators","icon":"Users","section":"Settings"},{"label":"Socket Mode","icon":"Plug","section":"Settings"},{"label":"Install App","icon":"Boxes","section":"Settings"},{"label":"Manage Distribution","icon":"Globe","section":"Settings"},{"label":"App Manifest","icon":"Code","section":"Features"},{"label":"App Home","icon":"House","section":"Features"},{"label":"OAuth & Permissions","icon":"Shield","section":"Features"},{"label":"Event Subscriptions","icon":"Bell","section":"Features"},{"label":"Interactivity & Shortcuts","icon":"Zap","section":"Features"},{"label":"Slash Commands","icon":"Terminal","section":"Features"},{"label":"Incoming Webhooks","icon":"Webhook","section":"Features"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme HQ","actions":["Documentation","Tutorials","Your Apps"]}}} screen={{"url":"api.slack.com/apps/A04KJ****K2/install-on-team","sidebarActive":"Install App","breadcrumb":"Your Apps / Awwtomation / Install App","bodyTitle":"OAuth Tokens","bodySubtitle":"Install this app to generate the tokens it needs to call the Slack API.","elements":[{"kind":"banner","tone":"info","text":"This workspace requires admin approval. The button reads Request to Install until an admin approves."},{"kind":"toolbar","buttons":[{"label":"Install to Workspace","primary":true,"mark":true},{"label":"Reinstall to Workspace","primary":false,"mark":false}]},{"kind":"kv","title":"Installed app settings","rows":[["Workspace","Acme HQ"],["Bot user","@Awwtomation"],["Bot Token Scopes","5 granted"],["User Token Scopes","1 granted"]]},{"kind":"note","text":"Change a scope and you must return here and reinstall, or the new scope is not on the token."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Bot User OAuth Token
+
+Return to **OAuth & Permissions** and find the **OAuth Tokens for Your Workspace** panel. Copy the **Bot User OAuth Token** starting with `xoxb-` into Awwtomation, and copy the **User OAuth Token** starting with `xoxp-` into the optional second field if you added user scopes.
+
+<StepScreen console={{"name":"Slack API - Your Apps","theme":"light","brand":"#007A5A","sidebarDark":false,"nav":[{"label":"Basic Information","icon":"FileText","section":"Settings"},{"label":"Collaborators","icon":"Users","section":"Settings"},{"label":"Socket Mode","icon":"Plug","section":"Settings"},{"label":"Install App","icon":"Boxes","section":"Settings"},{"label":"Manage Distribution","icon":"Globe","section":"Settings"},{"label":"App Manifest","icon":"Code","section":"Features"},{"label":"App Home","icon":"House","section":"Features"},{"label":"OAuth & Permissions","icon":"Shield","section":"Features"},{"label":"Event Subscriptions","icon":"Bell","section":"Features"},{"label":"Interactivity & Shortcuts","icon":"Zap","section":"Features"},{"label":"Slash Commands","icon":"Terminal","section":"Features"},{"label":"Incoming Webhooks","icon":"Webhook","section":"Features"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme HQ","actions":["Documentation","Tutorials","Your Apps"]}}} screen={{"url":"api.slack.com/apps/A04KJ****K2/oauth","sidebarActive":"OAuth & Permissions","breadcrumb":"Your Apps / Awwtomation / OAuth & Permissions","bodyTitle":"OAuth Tokens for Your Workspace","bodySubtitle":"These tokens were automatically generated when you installed the app to your team.","elements":[{"kind":"panel","title":"OAuth Tokens for Your Workspace","fields":[{"label":"Bot User OAuth Token","value":"xoxb-2****-6****-****9f3a","placeholder":null,"mono":true},{"label":"User OAuth Token","value":"xoxp-2****-4****-****1c8d","placeholder":null,"mono":true}],"checks":[],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Revoke All OAuth Tokens","primary":false,"mark":false}]},{"kind":"note","text":"Reinstalling the app mints a new xoxb- token and invalidates the old one."}]}} />
+
+</Step>
+
+<Step>
+
+### Invite the bot to the channels it should see
+
+In Slack, type `/invite @Awwtomation` in every channel Awwtomation should reach. Do this for private channels too, since the bot must be a member to read them.
+
+</Step>
+
+</Steps>
+
+## Add Slack to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Slack** to open **Connect Slack**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="slack" />
+
+**Check and connect.** As you paste, the form checks the credential with Slack and shows the account it reached, and whether the key can make changes or is read-only. **Connect Slack** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Slack while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Slack as Connected and names your workspace, and a channel-listing tool call returns the real channels the bot can see.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"invalid_auth or not_authed","cause":"The token was truncated, pasted with whitespace, or the app was reinstalled so the old xoxb- was revoked.","fix":"Re-copy the current Bot User OAuth Token from OAuth & Permissions and save it again in Awwtomation."},{"problem":"missing_scope","cause":"A scope was ticked in the config but the app was never reinstalled, so the live token predates the change.","fix":"Add the scope, then open Settings then Install App then Reinstall to Workspace, then paste the newly issued token."},{"problem":"not_in_channel or channel_not_found on a channel that exists","cause":"The bot user is not a member of that channel, or the channel is private.","fix":"Run /invite @Awwtomation in the channel and retry."},{"problem":"search tools fail while posting works","cause":"Search is a user-token-only API. A bot token can never call it.","fix":"Add search:read under User Token Scopes, reinstall, and paste the xoxp- token into Awwtomation's optional User OAuth Token field."},{"problem":"ratelimited on message history, only 15 messages returned","cause":"Since 29 May 2025, conversations.history and conversations.replies are capped at 1 request per minute and 15 objects for apps distributed outside the Slack Marketplace.","fix":"Keep the app internal and undistributed. Custom workspace apps retain the higher tier."},{"problem":"The install button reads Request to Install","cause":"The workspace routes app installs through an admin for approval.","fix":"Click it, then ask a workspace admin to approve the request before returning for the token."}]} />
+
+## Related links
+
+- [Slack API documentation](https://api.slack.com/methods)
+- [Slack credentials screen](https://api.slack.com/apps)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

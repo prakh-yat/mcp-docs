@@ -1,0 +1,133 @@
+---
+title: "Sponsored Ads"
+description: "Connect Sponsored Ads to Claude, ChatGPT and other MCP clients with Awwtomation. Covers developer account approval, the OAuth app and common errors."
+slug: "amazon-ads"
+authKind: "oauth"
+category: "Ads & Social"
+providerDocsUrl: "https://advertising.amazon.com/API/docs/en-us/guides/onboarding/overview"
+tagline: "Connect Sponsored Ads to run Sponsored Products, Sponsored Brands, Sponsored Display, Sponsored TV and DSP campaigns, adjust bids, and pull performance reports."
+---
+You end up pasting the Client ID and Client Secret of a Login with Amazon security profile that Amazon has approved for the Ads API, read from the profile's Web Settings at developer.amazon.com. Then you sign in and pick the ad account from a list.
+
+<FactRow items={[{"label":"Setup time","value":"20 min of forms, then up to 1 business day of Amazon review"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://advertising-api.amazon.com (North America), https://advertising-api-eu.amazon.com (Europe), https://advertising-api-fe.amazon.com (Far East)"},{"label":"Rate limits","value":"Amazon publishes no fixed numbers: limits change with its load. A throttled call answers 429 with a Retry-After header. Report creation has lower limits when the report queue is long, as low as one report at a time per client ID."}]} />
+
+## What you need
+
+- An Amazon Developer account at developer.amazon.com. Use an email your company shares: Amazon says the link between the login and your Ads API access cannot be changed once it is set
+- An Amazon user with View and Edit access to the advertising accounts you want to connect
+- A public privacy policy URL for the security profile
+- A new Login with Amazon security profile. Amazon says to create a new one even if you already have one for the Selling Partner API
+- Amazon's approval for the Ads API. Amazon says review may take up to 1 business day
+
+## Get your Sponsored Ads credentials
+
+<Steps>
+
+<Step>
+
+### Create a Login with Amazon security profile
+
+Sign in at **developer.amazon.com**, open **Developer Console**, then **Login with Amazon** on the menu bar. Click **Create a New Security Profile**, fill in **Security Profile Name**, **Security Profile Description** and **Consent Privacy Notice URL**, and click **Save**.
+
+[Go to this page in Sponsored Ads](https://developer.amazon.com/loginwithamazon/console/site/lwa/overview.html)
+
+<StepScreen console={{"name":"Amazon Developer Console","theme":"light","brand":"#232F3E","sidebarDark":false,"nav":[{"label":"Login with Amazon","icon":"KeyRound"},{"label":"Apply for API access","icon":"FileText","section":"Amazon Ads"},{"label":"Assign API access","icon":"Shield","section":"Amazon Ads"}],"topbar":{"search":false,"searchPlaceholder":"","account":"Acme Supply","actions":["Docs","Support"]}}} screen={{"url":"developer.amazon.com/loginwithamazon/console/site/lwa/create-security-profile.html","sidebarActive":"Login with Amazon","breadcrumb":"Login with Amazon / Security Profile Management","bodyTitle":"Security Profile Management","bodySubtitle":"Create a new security profile for the Ads API.","elements":[{"kind":"banner","tone":"warn","text":"Create a new profile even if you already have one for the Selling Partner API."},{"kind":"panel","title":"Security profile","fields":[{"label":"Security Profile Name","value":"Awwtomation Ads Connector","placeholder":null,"mono":false},{"label":"Security Profile Description","value":"Connects our advertising account to Awwtomation.","placeholder":null,"mono":false},{"label":"Consent Privacy Notice URL","value":"https://www.example.com/privacy","placeholder":null,"mono":true}],"checks":[],"buttons":[{"label":"Save","primary":true,"mark":true},{"label":"Cancel","primary":false,"mark":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Apply for Ads API access
+
+A direct advertiser opens **advertising.amazon.com/about-api**, selects **Request API Access**, and chooses **Direct Advertiser**. An agency or tool provider applies from the Amazon Ads Partner Network, under **API Applications**. Sign in with the same email as the developer account, complete the form and select **Submit for review**.
+
+[Go to this page in Sponsored Ads](https://advertising.amazon.com/about-api)
+
+<StepScreen console={{"name":"Amazon Developer Console","theme":"light","brand":"#232F3E","sidebarDark":false,"nav":[{"label":"Login with Amazon","icon":"KeyRound"},{"label":"Apply for API access","icon":"FileText","section":"Amazon Ads"},{"label":"Assign API access","icon":"Shield","section":"Amazon Ads"}],"topbar":{"search":false,"searchPlaceholder":"","account":"Acme Supply","actions":["Docs","Support"]}}} screen={{"url":"advertising.amazon.com/partner-network/register-api","sidebarActive":"Apply for API access","breadcrumb":"Amazon Ads / Apply for API access","bodyTitle":"Request API access","bodySubtitle":"You will get an email once the application is reviewed.","elements":[{"kind":"banner","tone":"warn","text":"Check the profile shown at the top right. You must apply with the same email as your developer account."},{"kind":"panel","title":"Your business","fields":[{"label":"Company name","value":"Acme Supply Pty Ltd","placeholder":null,"mono":false},{"label":"Email","value":"developers@example.com","placeholder":null,"mono":false}],"checks":[{"label":"Direct Advertiser","checked":true,"hint":"You advertise your own products"},{"label":"Partner","checked":false,"hint":"You build tools or manage ads for others"}],"buttons":[{"label":"Submit for review","primary":true,"mark":true}]},{"kind":"note","text":"Amazon says review may take up to 1 business day."}]}} />
+
+</Step>
+
+<Step>
+
+### Assign the access to your security profile
+
+Log out of every other Amazon account first, then open the link in Amazon's approval email. Click **Continue**, select the security profile from step 1, and click **Submit**. The next page shows your **client ID** and the scopes it can use.
+
+<StepScreen console={{"name":"Amazon Developer Console","theme":"light","brand":"#232F3E","sidebarDark":false,"nav":[{"label":"Login with Amazon","icon":"KeyRound"},{"label":"Apply for API access","icon":"FileText","section":"Amazon Ads"},{"label":"Assign API access","icon":"Shield","section":"Amazon Ads"}],"topbar":{"search":false,"searchPlaceholder":"","account":"Acme Supply","actions":["Docs","Support"]}}} screen={{"url":"advertising.amazon.com/developer/assign-access","sidebarActive":"Assign API access","breadcrumb":"Amazon Ads / Assign API access","bodyTitle":"Assign API access","bodySubtitle":"Choose the Login with Amazon application for this access.","elements":[{"kind":"banner","tone":"danger","text":"This cannot be changed once it is set. Opening the link while signed in to the wrong Amazon account spends it, and Amazon's support team has to reset it."},{"kind":"table","head":["Application","Client ID"],"rows":[["Awwtomation Ads Connector","amzn1.application-oa2-client.8f2c****"]]},{"kind":"toolbar","buttons":[{"label":"Submit","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Add Awwtomation's return URL and copy your credentials
+
+Back in **Login with Amazon**, hover over the gear under **Manage** for your profile and select **Web Settings**. Click **Edit**, paste the callback URL from Awwtomation's connect form into **Allowed Return URLs**, and click **Save**. Then, in the Login with Amazon list, click **Show Client ID and Client Secret** and copy both into Awwtomation.
+
+[Go to this page in Sponsored Ads](https://developer.amazon.com/loginwithamazon/console/site/lwa/overview.html)
+
+<StepScreen console={{"name":"Amazon Developer Console","theme":"light","brand":"#232F3E","sidebarDark":false,"nav":[{"label":"Login with Amazon","icon":"KeyRound"},{"label":"Apply for API access","icon":"FileText","section":"Amazon Ads"},{"label":"Assign API access","icon":"Shield","section":"Amazon Ads"}],"topbar":{"search":false,"searchPlaceholder":"","account":"Acme Supply","actions":["Docs","Support"]}}} screen={{"url":"developer.amazon.com/loginwithamazon/console/site/lwa/overview.html","sidebarActive":"Login with Amazon","breadcrumb":"Login with Amazon / Awwtomation Ads Connector / Web Settings","bodyTitle":"Awwtomation Ads Connector","bodySubtitle":"Web Settings","elements":[{"kind":"kv","title":"Security credentials","rows":[["Client ID","amzn1.application-oa2-client.8f2c****"],["Client Secret","amzn1.oa2-cs.v1.a1b2****"]]},{"kind":"panel","title":"Web Settings","fields":[{"label":"Allowed Origins","value":"","placeholder":null,"mono":true},{"label":"Allowed Return URLs","value":"https://app.awwtomation.com/api/providers/amazon-ads/callback","placeholder":null,"mono":true}],"checks":[],"buttons":[{"label":"Save","primary":true,"mark":true},{"label":"Cancel","primary":false,"mark":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Sign in and pick your ad account
+
+In Awwtomation paste **Client ID** and **Client secret**, and set **Amazon region** if your account is outside North America (**EU** or **FE**). Click **Sign in with Amazon**, sign in with the user who manages your ads, and click **Allow**. Awwtomation then lists the accounts that user can reach, in every region. Pick one.
+
+<StepScreen console={{"name":"Amazon Developer Console","theme":"light","brand":"#232F3E","sidebarDark":false,"nav":[{"label":"Login with Amazon","icon":"KeyRound"},{"label":"Apply for API access","icon":"FileText","section":"Amazon Ads"},{"label":"Assign API access","icon":"Shield","section":"Amazon Ads"}],"topbar":{"search":false,"searchPlaceholder":"","account":"Acme Supply","actions":["Docs","Support"]}}} screen={{"url":"www.amazon.com/ap/oa","sidebarActive":"Login with Amazon","breadcrumb":"Login with Amazon / Consent","bodyTitle":"Awwtomation Ads Connector would like to access","bodySubtitle":"Sign in with the Amazon user who manages your ads.","elements":[{"kind":"note","text":"Advertising campaign management: view and change your advertising data."},{"kind":"toolbar","buttons":[{"label":"Allow","primary":true,"mark":true},{"label":"Cancel","primary":false,"mark":false}]},{"kind":"banner","tone":"info","text":"Each connection is one ad account in one marketplace. Connect another one to work on another account."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Sponsored Ads to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Sponsored Ads through its own app. When the form says **One click, no setup**, click **Connect**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Sponsored Ads** to open **Connect Sponsored Ads**. When you use your own app, the form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="amazon-ads" />
+
+<CallbackUrl slug="amazon-ads" />
+
+**Accounts.** The form has no workspace step: you choose the ad accounts to connect, and the workspace each one goes in, after you sign in.
+
+**Connect.** Click **Sign in with Amazon**, sign in to Sponsored Ads and approve the request. Sponsored Ads signs in with OAuth, so an Owner or Admin has to connect it.
+
+### Choose the ad accounts to connect
+
+After you sign in, Awwtomation lists the ad accounts this login can reach under **Select ad accounts to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each ad account becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Sponsored Ads; the switch then shows **Grant write access at Sponsored Ads**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Sponsored Ads while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Sponsored Ads shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="amazon-ads" notes={[{"scope":"advertising::campaign_management","why":"The one scope Awwtomation asks for. It covers reading and changing campaigns, reports and account data for Sponsored Products, Sponsored Brands, Sponsored Display, Sponsored TV and Amazon DSP."}]} />
+
+## Check the connection
+
+Awwtomation shows Amazon Ads as Connected with your account name and marketplace, for example Acme Supply (US). Ask your AI to run amazon_ads_run_report for the last 7 days: rows come back per campaign.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The Amazon page says the redirect URI is not allowed","cause":"Awwtomation's callback URL is not in Allowed Return URLs on the security profile, or differs by a character.","fix":"Open Web Settings, choose Edit, and paste the exact URL shown on Awwtomation's connect form."},{"problem":"Awwtomation says Amazon refused the Ads API for this app","cause":"Amazon has not approved the application, or the access was assigned to a different security profile.","fix":"Finish steps 2 and 3, and make sure the Client ID in Awwtomation belongs to the profile you assigned the access to."},{"problem":"Awwtomation says this Amazon user has no advertising account","cause":"The user has no View and Edit access to an ad account, or signed in on the wrong regional Amazon site.","fix":"Sign in with the user who manages your ads. If your account is in Europe or the Far East, set Amazon region to EU or FE and connect again."},{"problem":"A connection that worked stops, and Awwtomation asks you to reconnect","cause":"Amazon ends authorizations 365 days after consent, for those given since July 30, 2026, and when the user revokes access.","fix":"Connect Amazon Ads again and choose Allow."},{"problem":"An Amazon DSP call answers 403","cause":"The connected account has no Amazon DSP advertiser, or Amazon has not opened that endpoint to your app.","fix":"Connect the Amazon DSP advertiser from the account list. Closed beta endpoints need Amazon's approval first."}]} />
+
+## Related links
+
+- [Sponsored Ads API documentation](https://advertising.amazon.com/API/docs/en-us/guides/onboarding/overview)
+- [Sponsored Ads credentials screen](https://developer.amazon.com/loginwithamazon/console/site/lwa/overview.html)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

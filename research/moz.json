@@ -1,0 +1,186 @@
+{
+  "slug": "moz",
+  "credentialSummary": "One Moz API token, created on the API Tokens & Quotas tab of the Moz API dashboard and pasted into Awwtomation's API token field. Awwtomation sends it as the x-moz-token header.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Moz account signed in at moz.com",
+    "A Moz API subscription. The Moz API is billed separately from Moz Pro, and even the free tier of 50 rows a month needs a valid, non-expired credit card on file",
+    "Room for another token. An account can hold at most 5 active API tokens at a time"
+  ],
+  "console": {
+    "name": "Moz API Dashboard",
+    "entryUrl": "https://moz.com/api/dashboard",
+    "theme": "light",
+    "brand": "#002F50",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme Supply",
+      "actions": ["Moz Pro", "Moz Local", "Help Hub"]
+    },
+    "nav": [
+      {"label": "Subscriptions", "icon": "Layers", "section": "Account Settings"},
+      {"label": "API Tokens", "icon": "Key", "section": "Account Settings", "badge": "2"},
+      {"label": "Billing Info", "icon": "CreditCard", "section": "Account Settings"},
+      {"label": "Manage Seats", "icon": "Users", "section": "Account Settings"},
+      {"label": "Email Settings", "icon": "Mail", "section": "Account Settings"},
+      {"label": "Login Settings", "icon": "Shield", "section": "Account Settings"},
+      {"label": "Help", "icon": "CircleHelp", "section": "Account Settings"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the Moz API dashboard",
+      "body": "Sign in at moz.com and open **moz.com/api/dashboard**. The page lands on the **API Tokens & Quotas** tab, under the breadcrumb **Home / Subscriptions API / Tokens & Quotas**.",
+      "url": "https://moz.com/api/dashboard",
+      "screen": {
+        "url": "moz.com/api/dashboard",
+        "sidebarActive": "API Tokens",
+        "breadcrumb": "Home / Subscriptions API / Tokens & Quotas",
+        "bodyTitle": "Moz API",
+        "bodySubtitle": "Power your SEO strategy and AI models with Moz's APIs.",
+        "tabs": {"items": ["API Tokens & Quotas", "Usage Reporting"], "active": "API Tokens & Quotas"},
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {"label": "+ Add Token", "primary": true, "mark": true},
+              {"label": "How to use this page", "primary": false}
+            ]
+          },
+          {
+            "kind": "table",
+            "head": ["Description", "Token", "Created", "Status"],
+            "rows": [
+              [
+                {"t": "Reporting script", "sub": "Links and Keywords"},
+                "eyJhbGciOi••••••••7c1e",
+                "Mar 4, 2026",
+                {"pill": "Active", "tone": "success"}
+              ],
+              [
+                {"t": "Looker Studio", "sub": "Read only dashboard"},
+                "eyJhbGciOi••••••••9d02",
+                "Jan 22, 2026",
+                {"pill": "Active", "tone": "success"}
+              ]
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Quota",
+            "rows": [
+              ["Rows used this period", "12,480 of 50,000"],
+              ["Active tokens", "2 of 5"],
+              ["Endpoint", "https://api.moz.com/jsonrpc"]
+            ]
+          },
+          {"kind": "note", "text": "The second tab, Usage Reporting, breaks the same rows down by token."}
+        ]
+      }
+    },
+    {
+      "title": "Add a token",
+      "body": "Click **+ Add Token**, type a description such as `Awwtomation`, then click **Create**.",
+      "url": "https://moz.com/api/dashboard",
+      "screen": {
+        "url": "moz.com/api/dashboard",
+        "sidebarActive": "API Tokens",
+        "breadcrumb": "Home / Subscriptions API / Tokens & Quotas",
+        "bodyTitle": "Moz API",
+        "bodySubtitle": "Power your SEO strategy and AI models with Moz's APIs.",
+        "tabs": {"items": ["API Tokens & Quotas", "Usage Reporting"], "active": "API Tokens & Quotas"},
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Add Token",
+            "fields": [
+              {"label": "Description", "value": "Awwtomation", "placeholder": "e.g. Reporting script", "mono": false}
+            ],
+            "buttons": [
+              {"label": "Cancel", "primary": false},
+              {"label": "Create", "primary": true, "mark": true}
+            ]
+          },
+          {"kind": "note", "text": "The description is the only field. Moz tokens carry no per-endpoint scopes."}
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "Copy the whole token from the new row with its copy control rather than selecting the text by hand.",
+      "url": null,
+      "screen": {
+        "url": "moz.com/api/dashboard",
+        "sidebarActive": "API Tokens",
+        "breadcrumb": "Home / Subscriptions API / Tokens & Quotas",
+        "bodyTitle": "Moz API",
+        "bodySubtitle": "Power your SEO strategy and AI models with Moz's APIs.",
+        "tabs": {"items": ["API Tokens & Quotas", "Usage Reporting"], "active": "API Tokens & Quotas"},
+        "elements": [
+          {"kind": "banner", "tone": "success", "text": "Token created."},
+          {
+            "kind": "panel",
+            "title": "Awwtomation",
+            "fields": [
+              {"label": "API token", "value": "eyJhbGciOi••••••••4a2f", "placeholder": null, "mono": true}
+            ],
+            "checks": [],
+            "buttons": [
+              {"label": "Copy", "primary": true, "mark": true},
+              {"label": "Delete", "primary": false}
+            ]
+          },
+          {"kind": "note", "text": "Moz keeps tokens readable on this page, so you can return for the value later."}
+        ]
+      }
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "Paste the token into Awwtomation's **API token** field and connect.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Account-wide token",
+      "why": "Moz API tokens carry no per-endpoint scopes. One token reaches every JSON-RPC method your plan covers, and all usage is metered against the same plan quota. Issue a dedicated token for Awwtomation so you can revoke it on its own."
+    }
+  ],
+  "verify": "Awwtomation marks Moz as Connected, and asking it for the Domain Authority of a domain you know returns a DA and Spam Score rather than an authentication error.",
+  "troubleshooting": [
+    {
+      "problem": "\"Missing or invalid authentication\" (JSON-RPC error -32651, HTTP 401)",
+      "cause": "The token was truncated on copy, has been deleted in the Moz dashboard, or belongs to a different Moz account.",
+      "fix": "Re-open moz.com/api/dashboard, view the token there, copy the whole string with the copy control, then re-paste it into Awwtomation. Generate a fresh token if the old one is gone."
+    },
+    {
+      "problem": "Calls authenticate but every metric comes back empty or zero",
+      "cause": "The Moz account has no API rows left, or the plan never included API access. Authentication and quota are separate checks.",
+      "fix": "Open the Usage Reporting tab on the API dashboard, then top up or upgrade the API plan before retrying."
+    },
+    {
+      "problem": "The + Add Token button will not create another token",
+      "cause": "The account already holds the maximum of 5 active tokens.",
+      "fix": "Delete a token you no longer use, after confirming nothing else depends on it, then create the new one. Deletion is immediate and breaks anything still calling with that token."
+    },
+    {
+      "problem": "You want to rotate the token without downtime",
+      "cause": "Deleting a token takes effect straight away.",
+      "fix": "Create the replacement first, paste it into Awwtomation, confirm the connection still works, then delete the old token."
+    }
+  ],
+  "apiBaseUrl": "https://api.moz.com/jsonrpc",
+  "rateLimits": "No published per-second quota. Sending more than 50 requests that return a 4xx error within a 5-minute window throttles the account to 50 requests per 5 minutes, lifted after 30 seconds with no further 4xx responses. Data volume is capped by your plan's monthly row quota instead.",
+  "sources": [
+    "https://moz.com/api/dashboard",
+    "https://moz.com/api/docs/guides/authentication",
+    "https://moz.com/api/docs/guides/getting-started",
+    "https://moz.com/api/docs/guides/error-handling",
+    "https://moz.com/help/moz-api/getting-started",
+    "https://api.moz.com/jsonrpc"
+  ]
+}

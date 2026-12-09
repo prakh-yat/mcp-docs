@@ -1,0 +1,181 @@
+{
+  "slug": "the-iconic",
+  "credentialSummary": "You paste the Application ID and Application Secret of an OAuth application you make in your own THE ICONIC Seller Center. There is nothing to request from anyone once you have a seller login.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A THE ICONIC marketplace seller account, with a login to Seller Center. This is for brands selling on THE ICONIC, not for shoppers.",
+    "A Seller Center user with the Seller Full Access role. THE ICONIC's API guide asks that the application is made by a user with that role."
+  ],
+  "console": {
+    "name": "THE ICONIC Seller Center",
+    "entryUrl": "https://sellercenter.theiconic.com.au/new/settings/integration-management/oauths",
+    "theme": "light",
+    "brand": "#222222",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Label",
+      "actions": [
+        "Settings"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Products",
+        "icon": "Boxes"
+      },
+      {
+        "label": "Orders",
+        "icon": "FileText"
+      },
+      {
+        "label": "OAuth Applications",
+        "icon": "KeyRound"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open OAuth Applications",
+      "body": "Sign in to Seller Center at `sellercenter.theiconic.com.au` with a user that has the **Seller Full Access** role. Open **Settings**, then **OAuth Applications**.",
+      "url": "https://sellercenter.theiconic.com.au/new/settings/integration-management/oauths",
+      "screen": {
+        "url": "sellercenter.theiconic.com.au/new/settings/integration-management/oauths",
+        "sidebarActive": "OAuth Applications",
+        "breadcrumb": "Settings / OAuth Applications",
+        "bodyTitle": "OAuth Applications",
+        "elements": [
+          {
+            "kind": "note",
+            "text": "Applications you make here can call the Seller Center API as your seller."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Add an application for Awwtomation",
+      "body": "Add a new application and name it `Awwtomation`. Seller Center keeps a redirect address with each application. If it asks for one, enter `https://app.awwtomation.com`: this kind of connection never uses it.",
+      "url": "https://sellercenter.theiconic.com.au/new/settings/integration-management/oauths",
+      "screen": {
+        "url": "sellercenter.theiconic.com.au/new/settings/integration-management/oauths",
+        "sidebarActive": "OAuth Applications",
+        "breadcrumb": "Settings / OAuth Applications",
+        "bodyTitle": "OAuth Applications",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "New application",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": "My Application"
+              },
+              {
+                "label": "Redirect address",
+                "value": "https://app.awwtomation.com",
+                "hint": "Not used by this connection"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Save",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Application ID and Application Secret",
+      "body": "Seller Center generates an **Application ID** and an **Application Secret** for the new application. Copy both.",
+      "url": "https://sellercenter.theiconic.com.au/new/settings/integration-management/oauths",
+      "screen": {
+        "url": "sellercenter.theiconic.com.au/new/settings/integration-management/oauths",
+        "sidebarActive": "OAuth Applications",
+        "breadcrumb": "Settings / OAuth Applications",
+        "bodyTitle": "OAuth Applications",
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Application ID"
+            ],
+            "rows": [
+              [
+                "Awwtomation",
+                "1234****be97"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Keep the Application Secret private. Anyone holding it can act as your seller."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste both into Awwtomation",
+      "body": "In Awwtomation, open **The Iconic**, paste the **Application ID** and **Application Secret**, and connect. Awwtomation gets an access token with them and reads your seller's name, so you can see straight away that it is the right account."
+    },
+    {
+      "title": "Allow changes when you are ready",
+      "body": "New connections start read-only, so the AI can read products, orders and statements and nothing else. Applications have no read-only setting of their own. When you want the AI to change stock or prices or move orders along, an owner or admin can allow writes in Awwtomation."
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "No scopes",
+      "why": "An application has no scopes to tick. It reaches what the user who made it can reach, which is why THE ICONIC's guide asks for the Seller Full Access role. To limit what the AI can do, leave the connection read-only in Awwtomation, which is how new connections start."
+    },
+    {
+      "scope": "Features switched on per seller",
+      "why": "Some calls only work when the feature is on for your seller, such as manifests. Until then they answer that you are not allowed. Your THE ICONIC contact can tell you what is on for your account."
+    }
+  ],
+  "verify": "Awwtomation shows The Iconic as Verified, named after your seller. Ask for your order counts: the_iconic_get_order_counters answers with how many orders sit in each status.",
+  "troubleshooting": [
+    {
+      "problem": "\"Seller Center did not accept this Application ID and Application Secret\"",
+      "cause": "One of the values was copied incompletely, they come from different applications, or the application was deleted.",
+      "fix": "Copy both again from Settings, OAuth Applications, or add a new application."
+    },
+    {
+      "problem": "\"Seller Center accepted the application but refused to show its seller\"",
+      "cause": "The application was made by a user without enough access.",
+      "fix": "Sign in as a user with the Seller Full Access role, add a new application and connect with that one."
+    },
+    {
+      "problem": "That is an email address",
+      "cause": "You pasted the User ID of Seller Center's older API, which sits with its API key in the API Explorer section.",
+      "fix": "Awwtomation uses an OAuth application instead. Add one under Settings, OAuth Applications and paste its Application ID."
+    },
+    {
+      "problem": "A bulk import was accepted but the products did not change",
+      "cause": "Imports run in the background, and errors for each row only appear on the feed.",
+      "fix": "Ask the AI to call the_iconic_wait_for_feed with the feedUuid from the answer and read the errors."
+    },
+    {
+      "problem": "A status change is refused",
+      "cause": "Order items only move along a set path, and the items in one call must be from one order. Setting delivered is for dropship orders only.",
+      "fix": "Ask the AI to read the order with the_iconic_order_overview and use the next status for each item."
+    }
+  ],
+  "apiBaseUrl": "https://sellercenter-api.theiconic.com.au/. Access tokens come from https://sellercenter.theiconic.com.au/oauth/client-credentials and last one hour; Awwtomation renews them for you.",
+  "rateLimits": "30 requests per second per seller, shared by all your applications. Over that Seller Center answers HTTP 429. Bulk background operations are limited each day to 50,000 rows plus 5 rows for each product you have.",
+  "sources": [
+    "https://sellercenter-api.theiconic.com.au/doc",
+    "https://sellercenter-api.theiconic.com.au/doc/authorization",
+    "https://sellercenter-api.theiconic.com.au/doc/auth",
+    "https://sellercenter-api.theiconic.com.au/doc/rate-limit",
+    "https://sellercenter-api.theiconic.com.au/doc/webhooks",
+    "https://sellercenter-api.theiconic.com.au/doc/imports",
+    "https://sellercenter-api.theiconic.com.au/doc/orders/statuses",
+    "https://www.theiconic.com.au/sell-with-us/"
+  ]
+}

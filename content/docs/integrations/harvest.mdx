@@ -1,0 +1,124 @@
+---
+title: "Harvest"
+description: "Connect Harvest to log time, run timers, manage projects and clients, send invoices and estimates, track expenses, and report on budgets."
+slug: "harvest"
+authKind: "oauth"
+category: "Productivity & Docs"
+providerDocsUrl: "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/"
+tagline: "Connect Harvest to log time, run timers, manage projects and clients, send invoices and estimates, track expenses, and report on budgets."
+---
+Nothing is typed into Awwtomation. You click Connect Harvest, sign in to Harvest and approve Awwtomation, then choose which Harvest account to connect if your login has several. Awwtomation is already registered with Harvest ID, so there is no developer app, callback URL or Account ID to deal with. If you prefer a token, a personal access token from id.getharvest.com/developers can be pasted under More options instead.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.harvestapp.com/v2"}]} />
+
+## What you need
+
+- A Harvest account. A login that only has Forecast cannot be used: this connector needs a Harvest account
+- Your role in Harvest decides what the AI can reach: Administrators reach everything, Managers what they manage, Members their own time and expenses
+- Pop-up blockers must allow the Harvest sign-in window to open
+- Only if the AI should log time or change anything: an owner or admin in Awwtomation to allow write actions
+
+## Get your Harvest credentials
+
+<Steps>
+
+<Step>
+
+### Start the connection from Awwtomation
+
+Open the **Harvest** connector in Awwtomation and click **Connect Harvest**. There are no fields to fill in: no token, no Account ID and no developer app.
+
+</Step>
+
+<Step>
+
+### Sign in to Harvest in the pop-up
+
+The sign-in window opens on **id.getharvest.com**. Sign in with the Harvest login the AI should work as. What it can reach follows that login's role in Harvest.
+
+<StepScreen console={{"name":"Harvest ID","theme":"light","brand":"#FA5D00","sidebarDark":false,"nav":[{"icon":"UserRound","label":"Accounts"},{"icon":"KeyRound","label":"Developers"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"url":"id.getharvest.com/sessions/new","sidebarActive":null,"breadcrumb":null,"bodyTitle":"Sign in to Harvest","bodySubtitle":null,"elements":[{"kind":"panel","title":"Sign in","fields":[{"label":"Email","mono":false,"placeholder":"you@example.com","value":"you@example.com"},{"label":"Password","mono":false,"placeholder":null,"value":"••••••••"}],"buttons":[{"label":"Sign in","primary":true,"mark":true}],"checks":[]},{"kind":"note","text":"Awwtomation never sees your Harvest password. Harvest hands back a token once you approve."}]}} />
+
+</Step>
+
+<Step>
+
+### Approve Awwtomation
+
+Harvest asks you to authorize **Awwtomation** and which account or accounts it may use. Approve it. Forecast accounts can be left out: this connector only works with Harvest accounts.
+
+<StepScreen console={{"name":"Harvest ID","theme":"light","brand":"#FA5D00","sidebarDark":false,"nav":[{"icon":"UserRound","label":"Accounts"},{"icon":"KeyRound","label":"Developers"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"url":"id.getharvest.com/oauth2/authorize","sidebarActive":null,"breadcrumb":null,"bodyTitle":"Authorize Awwtomation","bodySubtitle":"Awwtomation is asking to use your Harvest account.","elements":[{"kind":"panel","title":"Choose what Awwtomation can use","checks":[{"checked":true,"label":"Sterling Cooper","hint":"Harvest"}],"fields":[],"buttons":[{"label":"Authorize","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Choose the Harvest account in Awwtomation
+
+Back in Awwtomation, pick the Harvest account this connection is for. With one account there is just one row to choose. The connection is locked to it, and every request goes to that account. To work with another account, connect it as a second connection.
+
+<StepScreen console={{"name":"Harvest ID","theme":"light","brand":"#FA5D00","sidebarDark":false,"nav":[{"icon":"UserRound","label":"Accounts"},{"icon":"KeyRound","label":"Developers"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"url":"app.awwtomation.com/connectors/harvest","sidebarActive":null,"breadcrumb":"Connectors / Harvest","bodyTitle":"Choose an account","bodySubtitle":"Your Harvest login reaches these accounts.","elements":[{"kind":"panel","title":"Accounts","checks":[{"checked":true,"label":"Sterling Cooper","hint":"Account 10254"},{"checked":false,"label":"Cooper Studio","hint":"Account 20498"}],"fields":[],"buttons":[{"label":"Connect","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Or paste a personal access token instead
+
+Prefer a token? Open **Developers** at **id.getharvest.com**, click **Create new personal access token**, give it any name, and copy the **Your Token** value. In Awwtomation open **More options**, paste it into **Personal access token** and connect. Leave the Account ID where it is: Awwtomation finds your accounts by itself. A token lasts until you revoke it, and it reaches every account your login can, so the same account step follows.
+
+[Go to this page in Harvest](https://id.getharvest.com/developers)
+
+<StepScreen console={{"name":"Harvest ID","theme":"light","brand":"#FA5D00","sidebarDark":false,"nav":[{"icon":"UserRound","label":"Accounts"},{"icon":"KeyRound","label":"Developers"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"url":"id.getharvest.com/developers","sidebarActive":"Developers","breadcrumb":"Harvest ID / Developers","bodyTitle":"Personal access tokens","bodySubtitle":"For your own scripts and tools. Each one reaches everything your login can.","elements":[{"kind":"toolbar","buttons":[{"label":"Create new personal access token","primary":true,"mark":true,"icon":"Plus"}]},{"kind":"modal","title":"Awwtomation","fields":[{"label":"Your Token","mono":true,"value":"1234567.pt.AbCdEfGh****************"},{"label":"Account ID","mono":true,"value":"10254"}],"buttons":[{"label":"Close","primary":false}]},{"kind":"note","text":"Copy Your Token, not the Account ID."}]}} />
+
+</Step>
+
+<Step>
+
+### Check the connection in Awwtomation
+
+The Harvest card in Awwtomation reads **Connected**, with the company name. The everyday tools load at once, and the whole API is one search away. Logging time and every other change wait until an owner or admin allows write actions in Awwtomation.
+
+<StepScreen console={{"name":"Harvest ID","theme":"light","brand":"#FA5D00","sidebarDark":false,"nav":[{"icon":"UserRound","label":"Accounts"},{"icon":"KeyRound","label":"Developers"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"url":"app.awwtomation.com/connectors/harvest","sidebarActive":null,"breadcrumb":"Connectors / Harvest","bodyTitle":"Harvest","bodySubtitle":null,"elements":[{"kind":"kv","title":"Connection","rows":[["Status","Connected"],["Account","Sterling Cooper"],["Access","Read only until write actions are allowed"]]},{"kind":"table","head":["Area","Example tool","Access"],"rows":[[{"t":"Time totals","sub":"By project, client or person"},"harvest_get_time_summary",{"pill":"Read","tone":"neutral"}],[{"t":"Unbilled work","sub":"Tracked and not invoiced"},"harvest_get_uninvoiced_report",{"pill":"Read","tone":"neutral"}],[{"t":"Find by name","sub":"Clients, projects, people"},"harvest_find_records",{"pill":"Read","tone":"neutral"}],[{"t":"Log time","sub":"From a project and task name"},"harvest_log_time",{"pill":"Write","tone":"warn"}],[{"t":"Invoices","sub":"From tracked time"},"harvest_create_invoice_from_tracked_time",{"pill":"Write","tone":"warn"}]]}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Harvest to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Harvest** to open **Connect Harvest**.
+
+**Details.** Fill in the form:
+
+<ConnectFields slug="harvest" />
+
+**Accounts.** The form has no workspace step: you choose the accounts to connect, and the workspace each one goes in, after you sign in.
+
+**Connect.** Click **Connect Harvest**, sign in to Harvest and approve the request. Harvest signs in with OAuth, so an Owner or Admin has to connect it.
+
+### Choose the accounts to connect
+
+After you sign in, Awwtomation lists the accounts this login can reach under **Select accounts to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each account becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Harvest while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+The Harvest card in Awwtomation shows Connected with the company name. Asking the AI for the connection profile (`harvest_connection_profile`) names the account and whether it tracks time by duration or by start and end time, and asking how many hours you logged this week (`harvest_get_time_summary`) returns totals rather than an authorization error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The sign-in window never opens","cause":"A pop-up blocker is stopping the Harvest sign-in window.","fix":"Allow pop-ups for Awwtomation in your browser and click Connect Harvest again."},{"problem":"\"This login has no Harvest account that Awwtomation can use\"","cause":"The login only has Forecast accounts, or no Harvest account was ticked on Harvest's approval page.","fix":"Connect again and tick a Harvest account, or sign in with a login that has one."},{"problem":"\"Harvest did not accept this token\"","cause":"The token was copied in part, was revoked, or the Account ID was pasted by mistake.","fix":"At id.getharvest.com/developers copy the Your Token value of a personal access token, or create a new one, and paste it again."},{"problem":"\"Your Harvest login cannot reach this account any more\"","cause":"The login was removed from the Harvest account after connecting.","fix":"Reconnect with a login that belongs to the account, or choose another account."},{"problem":"The AI gets a 403 on projects, invoices or reports","cause":"Harvest limits data by role: Members see only their own time and expenses, and Managers see what they manage. Some areas also need a feature on the account, such as approvals or Time Off.","fix":"Connect with an Administrator's login, or raise the person's role in Harvest."},{"problem":"\"This account tracks time by start and end time\" or \"by duration\"","cause":"Harvest accounts use one way of tracking time, and the other fields would not be used.","fix":"Nothing to change: the AI retries with the right fields. harvest_log_time handles this by itself."},{"problem":"A report answers 429","cause":"Harvest allows only 100 report requests per 15 minutes for the whole account, far fewer than its other requests.","fix":"Wait a few minutes. For plain time totals, harvest_get_time_summary does not use this limit."}]} />
+
+## Related links
+
+- [Harvest API documentation](https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/)
+- [Harvest credentials screen](https://id.getharvest.com/developers)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

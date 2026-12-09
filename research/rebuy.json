@@ -1,0 +1,127 @@
+{
+  "slug": "rebuy",
+  "credentialSummary": "You paste one value into Awwtomation: an API key from Settings, API Keys, in the Rebuy admin. Awwtomation finds your store from it.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Rebuy account for your Shopify store",
+    "Access to the Rebuy admin at rebuyengine.com",
+    "No app, redirect URL or review is needed: the key is the whole setup"
+  ],
+  "console": {
+    "name": "Rebuy admin",
+    "entryUrl": "https://rebuyengine.com/account/keys",
+    "theme": "light",
+    "brand": "#6747CB",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Store",
+      "actions": []
+    },
+    "nav": [
+      { "label": "Widgets", "icon": "LayoutGrid" },
+      { "label": "Data Sources", "icon": "Database" },
+      { "label": "Settings", "icon": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open API Keys in the Rebuy admin",
+      "body": "Sign in to Rebuy, then open **Settings** and **API Keys**. If you have more than one store, make sure you are in the right one first: a key belongs to one store.",
+      "url": "https://rebuyengine.com/account/keys",
+      "screen": {
+        "url": "rebuyengine.com/account/keys",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API Keys",
+        "bodyTitle": "API Keys",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API Keys",
+            "fields": [
+              { "label": "API key", "value": "••••••••••••••••", "placeholder": null, "mono": true }
+            ],
+            "buttons": [
+              { "label": "Create new API Key", "primary": true, "mark": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy a key",
+      "body": "Copy an existing key. If the list is empty, click **Create new API Key** and copy the new one. Rebuy keys have no access levels, so any key works.",
+      "url": "https://rebuyengine.com/account/keys",
+      "screen": null
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, paste it into **API key** and connect. Awwtomation checks it with Rebuy, finds your store from it and shows the store's name. If it shows **Rebuy store** with no name, open **More options** and add your store's myshopify domain, such as example-brand.myshopify.com. Product tools work either way: Smart Cart and Smart Flows tools need the store.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "API key",
+      "why": "Rebuy keys have no permission settings. The key can read what Rebuy's API offers and record analytics events. Turn off write actions in Awwtomation to keep the AI read-only."
+    },
+    {
+      "scope": "This store",
+      "why": "A key belongs to one store, and Awwtomation keeps the connection to it. Asking for another store's setup is refused."
+    },
+    {
+      "scope": "Analytics events",
+      "why": "These are the only tools that write. An event joins the store's real data and feeds recently viewed lists, so send only events that happened."
+    },
+    {
+      "scope": "Smart Search and Smart Collections",
+      "why": "These tools only work if the store has those features on. Ask the AI to read the store's Rebuy setup to see which are on."
+    },
+    {
+      "scope": "Meta Shops key (optional)",
+      "why": "Rebuy's Meta Shops calls ask for a private key, added under More options. You only need it for those three tools."
+    },
+    {
+      "scope": "What Rebuy's API does not do",
+      "why": "It has no calls for orders or sales reports, or for changing widgets, data sources or the Smart Cart. Those stay in the Rebuy admin."
+    }
+  ],
+  "verify": "Awwtomation marks the Rebuy connection Verified with your store's name. Asking the AI for your top sellers returns your products with their links and prices.",
+  "troubleshooting": [
+    {
+      "problem": "Rebuy did not accept that API key",
+      "fix": "The key was not copied whole or was removed. Copy it again from Settings, API Keys, in the Rebuy admin."
+    },
+    {
+      "problem": "The connection shows Rebuy store with no name",
+      "fix": "Awwtomation could not work out the store from the key, which can happen with a store that has no products yet. Connect again and add the myshopify domain under More options."
+    },
+    {
+      "problem": "Rebuy does not know the store",
+      "fix": "Use the myshopify domain, such as example-brand.myshopify.com, not your store's own web address. It is on the Domains page in Shopify."
+    },
+    {
+      "problem": "Smart Search or Smart Collections tools fail",
+      "fix": "Those features may be off for your store. Ask the AI to read your store's Rebuy setup, which shows whether each one is on, and turn them on in the Rebuy admin."
+    },
+    {
+      "problem": "Meta Shops tools are refused",
+      "fix": "They ask for a private key. Add it under More options, and ask Rebuy for it if you do not have one."
+    },
+    {
+      "problem": "A recently viewed list comes back empty",
+      "fix": "Rebuy only has views it was told about. The list needs the shopper's customer ID or the same session ID sent with their events."
+    }
+  ],
+  "apiBaseUrl": "https://rebuyengine.com/api/v1",
+  "rateLimits": "Rebuy does not publish a rate limit. If it starts refusing requests, wait a few seconds and try again.",
+  "sources": [
+    "https://developers.rebuyengine.com/guides/getting-started/",
+    "https://developers.rebuyengine.com/reference/recommended/",
+    "https://developers.rebuyengine.com/reference/rebuy-analytic-v2-endpoints/",
+    "https://developers.rebuyengine.com/reference/smart-search/",
+    "https://docs.getmesa.com/apps/rebuy"
+  ]
+}

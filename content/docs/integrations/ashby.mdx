@@ -1,0 +1,119 @@
+---
+title: "Ashby"
+description: "Connect Ashby to find candidates, move them through interview stages, manage jobs, feedback and offers, and see each hiring pipeline."
+slug: "ashby"
+authKind: "credentials"
+category: "People & HR"
+providerDocsUrl: "https://docs.ashbyhq.com/how-do-i-generate-an-api-key"
+tagline: "Connect Ashby to find candidates, move them through interview stages, manage jobs, feedback and offers, and see each hiring pipeline."
+---
+You paste one value into Awwtomation: an API key that an Organization Admin makes under Admin, Integrations, API Credentials, with the permissions you tick. A key belongs to one Ashby organization, so there is nothing to choose afterwards.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.ashbyhq.com"},{"label":"Rate limits","value":"Ashby does not publish a number. Its responses show X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset, which read 1000 requests a minute when we checked, and it answers 429 when a key goes over. Awwtomation retries a brief 429 by itself."}]} />
+
+## What you need
+
+- An Ashby account. Ashby lists API keys on its Foundations, Legacy Plus, Plus and Enterprise plans
+- An Organization Admin login: only admins can make API keys
+- Nothing to apply for: the key works as soon as it is made and has permissions
+- Audit log only: Ashby's audit log API is in a closed beta
+- Interview transcripts only: Ashby's AI Notetaker add-on
+
+## Get your Ashby credentials
+
+<Steps>
+
+<Step>
+
+### Open API Credentials
+
+Sign in to Ashby as an Organization Admin. Open **Admin**, then under **Integrations** choose **API Credentials**. Click **+ New**.
+
+[Go to this page in Ashby](https://app.ashbyhq.com/admin/api/credentials)
+
+<StepScreen console={{"name":"Ashby","theme":"light","brand":"#473BCE","sidebarDark":false,"nav":[{"label":"Organization Setup","icon":"Settings"},{"label":"API Credentials","icon":"KeyRound"},{"label":"Webhooks","icon":"Webhook"},{"label":"Users","icon":"Users"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Sam Lee","actions":["Help","Admin"]}}} screen={{"url":"app.ashbyhq.com/admin/api/credentials","sidebarActive":"API Credentials","breadcrumb":"Admin / Integrations / API Credentials","bodyTitle":"API Credentials","bodySubtitle":"Keys for your organization's integrations.","elements":[{"kind":"toolbar","buttons":[{"label":"+ New","primary":true,"mark":true}]},{"kind":"empty","text":"Your API keys are listed here","hint":"Make a new one just for Awwtomation, so you can change its permissions on its own."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the key
+
+Enter a name such as `Awwtomation`. Leave the version on the one Ashby suggests, and leave **Integration Partner** empty. Click **Create API Key**.
+
+[Go to this page in Ashby](https://app.ashbyhq.com/admin/api/credentials)
+
+<StepScreen console={{"name":"Ashby","theme":"light","brand":"#473BCE","sidebarDark":false,"nav":[{"label":"Organization Setup","icon":"Settings"},{"label":"API Credentials","icon":"KeyRound"},{"label":"Webhooks","icon":"Webhook"},{"label":"Users","icon":"Users"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Sam Lee","actions":["Help","Admin"]}}} screen={{"url":"app.ashbyhq.com/admin/api/credentials","sidebarActive":"API Credentials","breadcrumb":"Admin / Integrations / API Credentials","bodyTitle":"API Credentials","elements":[{"kind":"modal","title":"New API key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"What this key is for"},{"label":"Version","value":"2026-01-01"},{"label":"Integration Partner","value":"","placeholder":"Optional","hint":"Leave this empty"}],"buttons":[{"label":"Create API Key","primary":true,"mark":true},{"label":"Cancel","primary":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Tick what the AI may do
+
+A new key has **no permissions**, so this step matters. For reading, tick read on **Candidates**, **Jobs**, **Interviews**, **Hiring Process** and **Organization**. Add Offers, Reports and others if you want them, and write only where the AI should change things. Under **Other Permissions** you can allow confidential jobs and projects, non-offer private fields, and on-behalf-of requests. Click **Save and Continue**. You can change these any time without connecting again.
+
+[Go to this page in Ashby](https://app.ashbyhq.com/admin/api/credentials)
+
+<StepScreen console={{"name":"Ashby","theme":"light","brand":"#473BCE","sidebarDark":false,"nav":[{"label":"Organization Setup","icon":"Settings"},{"label":"API Credentials","icon":"KeyRound"},{"label":"Webhooks","icon":"Webhook"},{"label":"Users","icon":"Users"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Sam Lee","actions":["Help","Admin"]}}} screen={{"url":"app.ashbyhq.com/admin/api/credentials","sidebarActive":"API Credentials","breadcrumb":"Admin / Integrations / API Credentials / Awwtomation","bodyTitle":"Endpoint permissions","bodySubtitle":"Awwtomation","elements":[{"kind":"panel","title":"Modules","note":"Choose which modules this key can read or write.","checks":[{"label":"Candidates: read","checked":true},{"label":"Jobs: read","checked":true},{"label":"Interviews: read","checked":true},{"label":"Hiring Process: read","checked":true},{"label":"Organization: read","checked":true},{"label":"Candidates: write","checked":false,"hint":"Only if the AI should move candidates or add notes"}],"buttons":[{"label":"Save and Continue","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key
+
+Ashby shows the key on the last step. Copy it now: **you cannot see it again after closing this screen**. If you lose it, make a new key.
+
+[Go to this page in Ashby](https://app.ashbyhq.com/admin/api/credentials)
+
+<StepScreen console={{"name":"Ashby","theme":"light","brand":"#473BCE","sidebarDark":false,"nav":[{"label":"Organization Setup","icon":"Settings"},{"label":"API Credentials","icon":"KeyRound"},{"label":"Webhooks","icon":"Webhook"},{"label":"Users","icon":"Users"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Sam Lee","actions":["Help","Admin"]}}} screen={{"url":"app.ashbyhq.com/admin/api/credentials","sidebarActive":"API Credentials","breadcrumb":"Admin / Integrations / API Credentials","bodyTitle":"API Credentials","elements":[{"kind":"modal","title":"Your API key","fields":[{"label":"API key","value":"****************","hint":"Shown only once"}],"buttons":[{"label":"Copy","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+Paste the **API key** into Awwtomation's Ashby form and click **Connect**. Awwtomation checks the key with Ashby, shows your organization's name when the key can read it, and tells you if Candidates or Jobs are not ticked. Under **More options** you can name a person for changes to appear under. Most people leave it empty.
+
+[Go to this page in Ashby](https://docs.ashbyhq.com/how-do-i-generate-an-api-key)
+
+</Step>
+
+</Steps>
+
+## Add Ashby to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Ashby** to open **Connect Ashby**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="ashby" />
+
+**Check and connect.** As you paste, the form checks the credential with Ashby and shows the account it reached, and whether the key can make changes or is read-only. **Connect Ashby** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Ashby while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Ashby connector as Connected with your organization's name or the key's name, and notes when Candidates or Jobs are not ticked or when only read permissions are on.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Ashby did not accept this API key","cause":"The key was copied with something extra or cut short, or it was disabled.","fix":"Ashby cannot show a key again. Make a new one under Admin, Integrations, API Credentials, then connect again."},{"problem":"This API key has no permissions yet","cause":"Ashby keys start with nothing ticked.","fix":"Open the key under API Credentials, tick what the AI may do, save, then connect again."},{"problem":"A tool says the key does not have a permission turned on","cause":"That module is not ticked on the key.","fix":"An Organization Admin can tick it on the key in Ashby and save. There is no need to connect again: the next call picks it up."},{"problem":"A job or candidate you can see in Ashby does not come back","cause":"It is on a confidential job or project, or the field is private. API keys cannot see those by default.","fix":"Tick Allow access to confidential jobs and projects, or Allow access to non-offer private fields, on the key."},{"problem":"Acting as a person is refused","cause":"The key does not allow on-behalf-of requests, or the user is disabled or in another organization.","fix":"Tick Allow on-behalf-of requests on the key, and check the person is active in this organization."},{"problem":"The AI says a cursor or sync token expired","cause":"Ashby's cursors and sync tokens last 14 days.","fix":"Nothing to change on your side. The AI starts the list again from the beginning."},{"problem":"An interview transcript is refused","cause":"Transcripts need Ashby's AI Notetaker add-on, and free-tier transcripts expire.","fix":"Check the add-on with your Ashby contact, and tick Notetaker read on the key."}]} />
+
+## Related links
+
+- [Ashby API documentation](https://docs.ashbyhq.com/how-do-i-generate-an-api-key)
+- [Ashby credentials screen](https://app.ashbyhq.com/admin/api/credentials)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

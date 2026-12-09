@@ -1,0 +1,156 @@
+{
+  "slug": "meltwater",
+  "credentialSummary": "You paste one value into Awwtomation: an API token made under Account, then Meltwater API, in your Meltwater account.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Meltwater package with API access. Meltwater's usage limits guide lists MI Advanced, Social Essentials, Social Advanced, Essentials Suite and Advanced Suite as including it. If you are unsure, ask your Meltwater account manager",
+    "Admin level for the Meltwater API permission, which is what making a token takes"
+  ],
+  "console": {
+    "name": "Meltwater",
+    "entryUrl": "https://app.meltwater.com",
+    "theme": "light",
+    "brand": "#28BBBB",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Inc",
+      "actions": ["Help"]
+    },
+    "nav": [
+      { "label": "Account", "icon": "Settings" },
+      { "label": "Meltwater API", "icon": "FileText" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the Meltwater API page",
+      "body": "Sign in to [Meltwater](https://app.meltwater.com). In the left-hand menu open **Account**, then **Meltwater API**.",
+      "url": "https://app.meltwater.com",
+      "screen": {
+        "url": "app.meltwater.com",
+        "sidebarActive": "Meltwater API",
+        "breadcrumb": "Account / Meltwater API",
+        "bodyTitle": "Meltwater API",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [{ "label": "Create Token", "primary": true, "mark": true }]
+          },
+          {
+            "kind": "empty",
+            "text": "No API tokens yet",
+            "hint": "Create a token to use the Meltwater API."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a token",
+      "body": "Click **Create Token**. Name it Awwtomation so you can find it later, then click **OK**. Meltwater tokens have no permission settings, so there is nothing else to choose.",
+      "url": "https://app.meltwater.com",
+      "screen": {
+        "url": "app.meltwater.com",
+        "sidebarActive": "Meltwater API",
+        "breadcrumb": "Account / Meltwater API",
+        "bodyTitle": "Create Token",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Create Token",
+            "fields": [{ "label": "Name", "value": "Awwtomation", "mark": true }]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [{ "label": "OK", "primary": true, "mark": true }]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "Copy the token as soon as it appears. Meltwater shows it only once. If you lose it, revoke it and make a new one.",
+      "url": "https://app.meltwater.com",
+      "screen": {
+        "url": "app.meltwater.com",
+        "sidebarActive": "Meltwater API",
+        "breadcrumb": "Account / Meltwater API",
+        "bodyTitle": "Meltwater API",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Awwtomation",
+            "fields": [
+              { "label": "API token", "value": "••••••••••••••••••••••••a7c4", "mono": true, "mark": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste it into Awwtomation and choose the company",
+      "body": "In Awwtomation, paste the token into **API token** and connect. Awwtomation checks it with Meltwater and lists the companies it reaches. Choose the company and the workspace it belongs in.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "API token",
+      "why": "Meltwater tokens have no permission settings. To keep the AI from changing anything or starting exports, leave the connection read-only in Awwtomation."
+    },
+    {
+      "scope": "Companies",
+      "why": "A token belongs to one default company and can reach others you have access to. If it reaches several, the connection is held to the company you choose. Exports, data streams, usage and influencer tools have no company setting at Meltwater, so they show everything the token can see."
+    },
+    {
+      "scope": "What your package includes",
+      "why": "Listening, Explore+, owned social, AI Visibility, Mira and influencer campaigns are separate Meltwater products. A tool for one your package lacks answers with an error, and the AI can check what you have with the account overview tool."
+    },
+    {
+      "scope": "Monthly and daily allowances",
+      "why": "Searches, exports and data streams all use your Meltwater allowances. Awwtomation's export tool samples 1,000 documents unless you ask for more, and the AI can read your usage first."
+    }
+  ],
+  "verify": "Awwtomation marks the Meltwater connection Verified with your company name. Asking the AI to show your account overview returns your companies, saved searches and connected social accounts.",
+  "troubleshooting": [
+    {
+      "problem": "Meltwater did not accept this API token",
+      "fix": "Tokens are shown only once and can be revoked. Make a new one under Account, then Meltwater API, and paste the whole token."
+    },
+    {
+      "problem": "You cannot find Meltwater API under Account, or cannot create a token",
+      "fix": "Making a token takes Admin level for the Meltwater API permission, and the package needs API access. Ask your Meltwater administrator or account manager."
+    },
+    {
+      "problem": "Meltwater accepted the token but refused the request",
+      "fix": "The package may not include API access. Ask your Meltwater account manager."
+    },
+    {
+      "problem": "One product's tools answer 403 and the others work",
+      "fix": "That product is not in your package, or you lack access to that company or item. Explore+, Mira, data streams and influencer campaigns each need to be part of your contract."
+    },
+    {
+      "problem": "Analytics or search stops working partway through the day",
+      "fix": "The daily allowance of search and analytics calls is used up, and Meltwater answers 403 or 429 until it resets. The window starts with your first call after a reset. Ask the AI for your usage summary."
+    },
+    {
+      "problem": "An export is still PENDING",
+      "fix": "Meltwater runs one export at a time, and a large one can take up to an hour. Ask again later, and do not start it again, because each export counts toward the month."
+    },
+    {
+      "problem": "Explore+ answers 404 for a search you can see",
+      "fix": "Explore+ looks in the workspace you name, and the company space by default, so give the AI the workspace. Meltwater also answers 404 for a search in a hidden folder."
+    }
+  ],
+  "apiBaseUrl": "https://api.meltwater.com",
+  "rateLimits": "Most endpoints 100 calls a minute. Earned analytics 5 a second and 100 a minute. Explore+ search and analytics 10 a minute. Export and data stream creation 20 a minute. Mira 60 a minute. On plans with included API access: 30,000 documents and 50 exports a month, and 50 search and analytics calls a day. A contract can set others.",
+  "sources": [
+    "https://developer.meltwater.com/guides/getting-started/api-credentials",
+    "https://developer.meltwater.com/guides/getting-started/usage-limits",
+    "https://developer.meltwater.com/guides/getting-started/multiple-companies",
+    "https://developer.meltwater.com/api-reference/api-reference-overview",
+    "https://developer.meltwater.com/help/faqs"
+  ]
+}

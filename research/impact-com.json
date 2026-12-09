@@ -1,0 +1,305 @@
+{
+  "slug": "impact-com",
+  "credentialSummary": "You paste two values into Awwtomation: the Account SID and the Auth Token of an access token you create in impact.com. Awwtomation works out whether the account is a brand, a partner or an agency. An agency then chooses the whole agency or one brand it manages.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "An impact.com brand, partner or agency account",
+    "Access to Settings, Technical, API in that account",
+    "Nothing to apply for: a token works as soon as you create it"
+  ],
+  "console": {
+    "name": "impact.com",
+    "entryUrl": "https://app.impact.com/",
+    "theme": "light",
+    "brand": "#fb2828",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Sam Lee",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "API",
+        "icon": "KeyRound"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API settings",
+      "body": "Sign in to impact.com. On a brand or partner account, select your user profile at the top, then **Settings**. On an agency account, open the menu on the left, then **Settings**. In the settings list, go to *Technical* and select **API**.",
+      "url": "https://app.impact.com/",
+      "screen": {
+        "url": "app.impact.com/secure/advertiser/api/fr/api-access-tokens-ui.ihtml",
+        "sidebarActive": "API",
+        "breadcrumb": "Settings / Technical / API",
+        "bodyTitle": "API",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create Access Token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Older accounts may also show a Legacy Account Tokens card. Those tokens work too, but a new access token lets you choose its scopes."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create an access token",
+      "body": "Select **Create Access Token**. Give it a name such as Awwtomation and a short description, and leave **API Version** on the latest one, which is the default. Select **Next**, choose a **Primary Contact**, and select **Next** again.",
+      "url": "https://integrations.impact.com/rest-apis/api-quick-start/create-an-api-key",
+      "screen": {
+        "url": "app.impact.com/secure/advertiser/api/fr/api-access-tokens-ui.ihtml",
+        "sidebarActive": "API",
+        "breadcrumb": "Settings / Technical / API",
+        "bodyTitle": "API",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create Access Token",
+            "fields": [
+              {
+                "label": "Token Name",
+                "value": "Awwtomation",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Description",
+                "value": "Used by my AI assistant through Awwtomation",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "API Version",
+                "value": "Latest",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Next",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Choose what the token can do",
+      "body": "Switch on the API categories and access scopes you want this token to have, then select **Create**. For everything to work, turn on read and write in each area. For reports and lookups only, choose read. Keep read access to company information on if you can: Awwtomation uses it to find your account's name.",
+      "url": "https://integrations.impact.com/rest-apis/api-quick-start/create-an-api-key",
+      "screen": {
+        "url": "app.impact.com/secure/advertiser/api/fr/api-access-tokens-ui.ihtml",
+        "sidebarActive": "API",
+        "breadcrumb": "Settings / Technical / API",
+        "bodyTitle": "API",
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "API category",
+              "Access"
+            ],
+            "rows": [
+              [
+                "Company Information",
+                {
+                  "pill": "Read",
+                  "tone": "success"
+                }
+              ],
+              [
+                "Actions",
+                {
+                  "pill": "Read and write",
+                  "tone": "success"
+                }
+              ],
+              [
+                "Reports",
+                {
+                  "pill": "Read",
+                  "tone": "success"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Account SID and Auth Token",
+      "body": "Select your new token's card, then **API Credentials** on the left. Copy the **Account SID** and the **Auth Token**. The Auth Token works like a password, so keep it out of chats and shared files.",
+      "url": "https://integrations.impact.com/rest-apis/api-quick-start/create-an-api-key",
+      "screen": {
+        "url": "app.impact.com/secure/advertiser/api/fr/api-access-tokens-ui.ihtml",
+        "sidebarActive": "API",
+        "breadcrumb": "Settings / Technical / API / Awwtomation",
+        "bodyTitle": "API Credentials",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API Credentials",
+            "fields": [
+              {
+                "label": "Account SID",
+                "value": "IRxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx1",
+                "hint": "Copy this"
+              },
+              {
+                "label": "Auth Token",
+                "value": "****************",
+                "hint": "And this"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Connect in Awwtomation",
+      "body": "Open the Impact.com card in Awwtomation, paste the **Account SID** and the **Auth Token**, and select **Connect**. Awwtomation checks them with impact.com and finds out what kind of account this is. Then choose the account to connect. An agency sees **Whole agency** and each brand it manages: choosing a brand keeps this connection on that one brand.",
+      "url": null,
+      "screen": {
+        "url": "app.awwtomation.com",
+        "sidebarActive": null,
+        "breadcrumb": "Connectors / Impact.com",
+        "bodyTitle": "Choose an account",
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "Account",
+              "Type"
+            ],
+            "rows": [
+              [
+                "Nutt Agency (whole agency)",
+                "Agency tools, plus every brand you manage"
+              ],
+              [
+                "Nutt Outdoors",
+                "Brand 1048291"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Check it is connected",
+      "body": "The Impact.com card in Awwtomation reads **Connected**, with your company's name. New connections start read-only, so reversing actions, submitting conversions and other changes wait until an owner or admin allows write actions in Awwtomation.",
+      "url": null,
+      "screen": {
+        "url": "app.awwtomation.com",
+        "sidebarActive": null,
+        "breadcrumb": "Connectors / Impact.com",
+        "bodyTitle": "Impact.com",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Connection",
+            "rows": [
+              [
+                "Status",
+                "Connected"
+              ],
+              [
+                "Account",
+                "Acme Outdoors"
+              ],
+              [
+                "Access",
+                "Read only"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Read and write in each API category",
+      "why": "Every tool works. To limit the AI, keep write actions off in Awwtomation: every tool that changes something is then hidden and refused."
+    },
+    {
+      "scope": "Read only in each API category",
+      "why": "Enough for reports, actions, programs and lookups. impact.com itself refuses any change, whatever Awwtomation allows."
+    },
+    {
+      "scope": "A category switched off",
+      "why": "Tools in that area answer that the token is not allowed. Open the token under Settings, Technical, API, and switch the category on: no reconnect is needed."
+    }
+  ],
+  "verify": "Awwtomation shows the Impact.com connector as Connected, labelled with your company's name, after one read of your company information.",
+  "troubleshooting": [
+    {
+      "problem": "impact.com did not accept that Account SID and Auth Token",
+      "cause": "One was copied only in part, or the token was reset, disabled or deleted. Resetting a token keeps the Account SID but replaces the Auth Token.",
+      "fix": "Copy both again from the token's API Credentials page, then connect again."
+    },
+    {
+      "problem": "Awwtomation says it could not tell what kind of account this is",
+      "cause": "The token works, but none of the areas Awwtomation checks are switched on for it.",
+      "fix": "Turn on read access for company information on the token, or type brand, partner or agency under More options on the form."
+    },
+    {
+      "problem": "A tool says the token is not allowed",
+      "cause": "That API category is off for this token, or the token is disabled.",
+      "fix": "Under Settings, Technical, API, open the token and switch on the matching scope."
+    },
+    {
+      "problem": "A report or click export is refused for today",
+      "cause": "impact.com allows 100 report exports and 10 click exports a day, and about 1,000 other calls an hour, with fewer for partner actions, clicks and reports.",
+      "fix": "Wait for the limit to reset. Asking for the same export again returns the same job, so check the earlier job rather than starting a new one."
+    },
+    {
+      "problem": "A list of actions is refused",
+      "cause": "impact.com needs both ends of a date range, at most 45 days apart and no more than three years back.",
+      "fix": "Ask for a shorter period. The AI can use the tool that splits a longer one for you, impact_list_actions_range."
+    }
+  ],
+  "apiBaseUrl": "https://api.impact.com",
+  "sources": [
+    "https://integrations.impact.com/rest-apis/api-quick-start",
+    "https://integrations.impact.com/rest-apis/api-quick-start/create-an-api-key",
+    "https://integrations.impact.com/brand-api-reference/readme/pagination",
+    "https://integrations.impact.com/brand-api-reference/readme/rate-limits",
+    "https://integrations.impact.com/partner-api-reference/readme/rate-limits",
+    "https://integrations.impact.com/agency-v3/readme/passthrough"
+  ]
+}

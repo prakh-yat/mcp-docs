@@ -1,0 +1,106 @@
+{
+  "slug": "buzzsumo",
+  "credentialSummary": "One BuzzSumo API key, generated in Settings on the API tab and pasted into Awwtomation's API key field. The same key works for BuzzSumo's Search API and Account API.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A BuzzSumo account you can sign in to",
+    "A paid BuzzSumo plan, since BuzzSumo says API access comes with paid plans. Without one, you can apply for a trial key through the form linked from BuzzSumo's API docs, and BuzzSumo approves those case by case"
+  ],
+  "console": {
+    "name": "BuzzSumo",
+    "entryUrl": "https://app.buzzsumo.com/settings/api",
+    "theme": "light",
+    "brand": "#3B79CC",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Inc",
+      "actions": ["Help"]
+    },
+    "nav": [
+      { "label": "API", "icon": "KeyRound", "section": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API tab",
+      "body": "Sign in to BuzzSumo, open **Settings**, and click the **API** tab. The link below takes you there, and asks you to sign in first if you have not.",
+      "url": "https://app.buzzsumo.com/settings/api",
+      "screen": null
+    },
+    {
+      "title": "Generate your key",
+      "body": "Click **Generate API key** if there is no key yet, then copy the key. Every paid account can make one this way, with nothing to apply for.",
+      "url": "https://app.buzzsumo.com/settings/api",
+      "screen": {
+        "url": "app.buzzsumo.com/settings/api",
+        "sidebarActive": "API",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "API",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Your API key",
+            "fields": [
+              { "label": "API key", "value": "a1b2****e5f6", "placeholder": null, "mono": true }
+            ],
+            "buttons": [
+              { "label": "Generate API key", "primary": true, "mark": true }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "This view is a simplified sketch: the labels on your page may differ slightly."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "Paste the key into Awwtomation's **API key** field and connect. Awwtomation checks it on BuzzSumo's Account API, so connecting spends none of your searches.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Account-wide key",
+      "why": "BuzzSumo keys have no permission choices. One key reaches everything the API offers on your account. To block changes, choose read-only access for this connection in Awwtomation."
+    }
+  ],
+  "verify": "Awwtomation marks BuzzSumo as Connected, and asking it to list your BuzzSumo Projects returns them rather than an authentication error.",
+  "troubleshooting": [
+    {
+      "problem": "\"Invalid API Key\" or \"You are not authorized!\" (HTTP 401)",
+      "cause": "The key was cut short on copy, or it has been replaced by a newer key.",
+      "fix": "Open Settings, then the API tab, copy the whole key again and paste it into Awwtomation."
+    },
+    {
+      "problem": "Searches fail after working earlier in the month",
+      "cause": "The Search API allowance has run out. BuzzSumo's docs give paid web plans 100 Search API calls a month.",
+      "fix": "Ask your AI for the quota on its last answer. Wait for the new month, or apply for more through the form linked from BuzzSumo's API docs. Alerts and Projects count against the Account API, so they can still work."
+    },
+    {
+      "problem": "HTTP 420 or 429",
+      "cause": "More than 10 calls in 10 seconds, or more than 3 in 10 seconds for backlinks.",
+      "fix": "Wait 10 seconds and send the same request once."
+    },
+    {
+      "problem": "The backlinks tool answers 403 or 404",
+      "cause": "BuzzSumo describes its Backlinks API as a private beta, so your account may not have it yet.",
+      "fix": "Ask BuzzSumo about access. Every other tool works without it."
+    }
+  ],
+  "apiBaseUrl": "https://api.buzzsumo.com and https://account-api.buzzsumo.com",
+  "rateLimits": "10 calls in every 10 seconds on the Search API (answered with HTTP 420) and on the Account API (answered with HTTP 429), and 3 calls in 10 seconds for backlinks. BuzzSumo's docs give paid web plans 100 Search API calls a month. For the Account API its pages give both 100,000 and 100 a month.",
+  "sources": [
+    "https://developers.buzzsumo.com/reference",
+    "https://developers.buzzsumo.com/reference/getting-an-api-key",
+    "https://developers.buzzsumo.com/reference/pricing",
+    "https://developers.buzzsumo.com/reference/rate-limits",
+    "https://developers.buzzsumo.com/reference/rate-limiting",
+    "https://help.buzzsumo.com/en/articles/3883145-api-access-for-paid-web-app-subscriptions",
+    "https://help.buzzsumo.com/en/articles/1633314-does-buzzsumo-have-an-api"
+  ]
+}

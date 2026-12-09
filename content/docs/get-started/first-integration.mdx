@@ -1,0 +1,97 @@
+---
+title: Connect your first integration
+seoTitle: Connect your first integration in Awwtomation
+description: "How to connect your first integration in Awwtomation: one click, a pasted API key or your own developer app, plus the callback URL and the account picker."
+---
+
+To connect an integration, open the **Marketplace**, pick a connector, and follow its form. Each connector shows a setup badge that tells you up front how much work it is: **One click**, **Paste a key**, or **Needs your own developer app**. Awwtomation checks the credential with the provider before the connection goes live.
+
+## Who can connect
+
+Owners and Admins connect integrations directly. A Member sends a request instead, which an owner or admin approves. Members can only request connectors that use a pasted key; anything that signs in with OAuth has to be connected by an owner or admin. See [approvals](/docs/concepts/approvals/).
+
+The connection lands in the workspace you have selected, and each workspace holds one connection per provider. To connect a second account of the same tool, use another workspace. [Organizations and workspaces](/docs/concepts/organizations-and-workspaces/) explains why.
+
+## The three kinds of setup
+
+<Tabs items={["One click", "Paste a key", "Your own developer app"]}>
+<Tab value="One click">
+
+You sign in with the provider and approve access on its own consent screen. Awwtomation's own app is used behind the scenes, so there is nothing to register and no key to copy. Facebook, Instagram, LinkedIn, Pinterest and TikTok are examples.
+
+If you would rather use an app you control, open **Advanced: use your own app** in the form and enter its details instead.
+
+</Tab>
+<Tab value="Paste a key">
+
+You create an API key or token in the provider's dashboard and paste it into the form. There is no callback URL to register. Klaviyo and Stripe work this way.
+
+Give the key only the scopes you want the AI to have, and copy it while the provider still shows it.
+
+</Tab>
+<Tab value="Your own developer app">
+
+You register an application in the provider's developer console, add Awwtomation's callback URL to it, then paste its client ID and secret into the form and authorize. Shopify and Xero are examples.
+
+The badge carries a rough time estimate, such as "~12 min", so you know what you are signing up for.
+
+</Tab>
+</Tabs>
+
+## Connect an integration step by step
+
+<Steps>
+<Step>
+
+### Find the connector
+
+Open **Marketplace** in the app and search for the tool. The **Setup** filter narrows the list by badge if you only want one-click connectors.
+
+</Step>
+<Step>
+
+### Read any warning first
+
+Some connectors carry a second badge: **Needs vendor approval** or **Needs paid plan**. For those, the form opens with a **Before you start** note showing the typical wait and cost, with a link to the guide. Press **Continue anyway** when you are ready. The full list is on [connectors that need approval](/docs/get-started/approval-required/).
+
+</Step>
+<Step>
+
+### Fill in the form
+
+Follow the fields for that connector. Every integration has its own page in the [integrations directory](/docs/integrations/) with the exact values to enter.
+
+</Step>
+<Step>
+
+### Verify and pick accounts
+
+Awwtomation calls the provider to check the credential. A connection that passes shows as **Verified** and gets MCP tools. One that fails shows **Error** with the provider's own message.
+
+If one sign-in can reach several accounts, a picker titled **Choose accounts to connect** opens. Tick the accounts you want and choose a workspace for each, or name a new workspace on the spot.
+
+</Step>
+</Steps>
+
+## The callback URL
+
+Connectors that use your own developer app show a **Callback URL** in the form. Some vendors call it a redirect URI. Add it to your provider app before you authorize. It must match character for character, or the provider rejects the sign-in.
+
+A typical one looks like this:
+
+```text
+https://app.awwtomation.com/api/providers/xero/callback
+```
+
+Copy the exact value from the form or the connector's integration page rather than typing it.
+
+## Let someone else do the setup
+
+Not the person holding the keys? The form has a **Set it up with my AI** panel. It gives you a prompt for an AI browser agent to walk through the provider's console, and a one-time **Link for a colleague** who can fill in the form themselves. Secrets never go into the prompt.
+
+Your AI client can start the same thing. Ask it to set up a connector and it calls `setup_connector`, which answers with the setup steps and a one-time link to the form. Keys are never passed as tool arguments.
+
+<Cards>
+  <Card title="Browse all integrations" href="/docs/integrations/" description="Setup steps and values for every connector." />
+  <Card title="Connections" href="/docs/concepts/connections/" description="What happens to a credential after you connect it." />
+</Cards>

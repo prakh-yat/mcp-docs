@@ -1,0 +1,187 @@
+{
+  "slug": "attentive",
+  "credentialSummary": "You end up with one Attentive API key, minted by a custom app you create, that you paste into Awwtomation's API Key field.",
+  "difficulty": "easy",
+  "timeEstimate": "4 min",
+  "prerequisites": [
+    "Attentive account with access to ui.attentivemobile.com",
+    "Permission to create custom apps for your Attentive company",
+    "A contact email Attentive can reach you on, which the app form requires"
+  ],
+  "console": {
+    "name": "Attentive",
+    "entryUrl": "https://ui.attentivemobile.com/integrations/custom-app/management",
+    "theme": "light",
+    "brand": "#1E1C1C",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme Supply",
+      "actions": ["Help", "Notifications"]
+    },
+    "nav": [
+      { "label": "Home", "icon": "House" },
+      { "label": "Journeys", "icon": "Workflow" },
+      { "label": "Campaigns", "icon": "Megaphone" },
+      { "label": "Concierge", "icon": "MessageSquare" },
+      { "label": "Segments", "icon": "Users" },
+      { "label": "Sign-Up Units", "icon": "Smartphone" },
+      { "label": "Offers", "icon": "Tag" },
+      { "label": "Reporting", "icon": "ChartBar" },
+      { "label": "Integrations", "icon": "Plug", "badge": "1" },
+      { "label": "Settings", "icon": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the custom app manager",
+      "body": "Sign in to Attentive and go to **Integrations**, then open the **Built by you** tab on the App Marketplace. You can also jump straight to ui.attentivemobile.com/integrations/custom-app/management.",
+      "url": "https://ui.attentivemobile.com/integrations/custom-app/management",
+      "screen": {
+        "url": "ui.attentivemobile.com/integrations/custom-app/management",
+        "sidebarActive": "Integrations",
+        "breadcrumb": "Integrations / App Marketplace",
+        "bodyTitle": "App Marketplace",
+        "bodySubtitle": "Install partner apps, or build your own against the Attentive API.",
+        "tabs": { "items": ["All apps", "Installed", "Built by you"], "active": "Built by you" },
+        "elements": [
+          { "kind": "toolbar", "buttons": [{ "label": "+ Create App", "primary": true, "mark": true }] },
+          {
+            "kind": "table",
+            "head": ["App", "Visibility", "Created", "Status"],
+            "rows": [
+              [
+                { "t": "Warehouse sync", "sub": "Custom app" },
+                { "pill": "Private", "tone": "neutral" },
+                "Mar 4, 2026",
+                { "pill": "Active", "tone": "success" }
+              ]
+            ]
+          },
+          { "kind": "note", "text": "The + Create App button sits in the top-right corner of this page." }
+        ]
+      }
+    },
+    {
+      "title": "Name the app and add a contact email",
+      "body": "Enter a unique **App name** such as `Awwtomation` and a **Contact email** Attentive can write to about the integration.",
+      "url": null,
+      "screen": {
+        "url": "ui.attentivemobile.com/integrations/custom-app/management",
+        "sidebarActive": "Integrations",
+        "breadcrumb": "Integrations / App Marketplace / Create App",
+        "bodyTitle": "Create App",
+        "bodySubtitle": "Private apps authenticate with an API key sent as a Bearer token.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "App details",
+            "fields": [
+              { "label": "App name", "value": "Awwtomation", "placeholder": "Must be unique", "mono": false },
+              { "label": "Contact email", "value": "ops@example.com", "placeholder": "you@company.com", "mono": false }
+            ],
+            "checks": [],
+            "buttons": [{ "label": "Create", "primary": true, "mark": false }]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Set each API to Write, then click Create",
+      "body": "Every API starts at **No Access**. Switch the ones Awwtomation needs to **Write**, then click **Create**.",
+      "url": null,
+      "screen": {
+        "url": "ui.attentivemobile.com/integrations/custom-app/management",
+        "sidebarActive": "Integrations",
+        "breadcrumb": "Integrations / App Marketplace / Create App",
+        "bodyTitle": "Create App",
+        "elements": [
+          { "kind": "banner", "tone": "info", "text": "All six APIs default to No Access." },
+          {
+            "kind": "panel",
+            "title": "Permissions",
+            "fields": [],
+            "checks": [
+              { "label": "Custom Attributes API: Write", "checked": true, "hint": "Set and read subscriber attributes." },
+              { "label": "Custom Events API: Write", "checked": true, "hint": null },
+              { "label": "eCommerce API: Write", "checked": true, "hint": "Product view, add to cart, purchase." },
+              { "label": "Privacy Request API: No Access", "checked": false, "hint": "Only needed for the data-deletion tools." },
+              { "label": "Product Catalog API: Write", "checked": true, "hint": null },
+              { "label": "Subscribers API: Write", "checked": true, "hint": "Subscribe and unsubscribe users." }
+            ],
+            "buttons": [
+              { "label": "Cancel", "primary": false, "mark": false },
+              { "label": "Create", "primary": true, "mark": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the API key from the modal",
+      "body": "Click **Copy** in the **Copy API key** modal, then close it with **X**. Paste the value into Awwtomation's **API Key** field.",
+      "url": null,
+      "screen": {
+        "url": "ui.attentivemobile.com/integrations/custom-app/management",
+        "sidebarActive": "Integrations",
+        "breadcrumb": null,
+        "bodyTitle": "App Marketplace",
+        "tabs": { "items": ["All apps", "Installed", "Built by you"], "active": "Built by you" },
+        "elements": [
+          { "kind": "banner", "tone": "danger", "text": "Important! This is the only time you will be able to copy this API key." },
+          {
+            "kind": "modal",
+            "title": "Copy API key",
+            "fields": [{ "label": "API key", "value": "****************7f3b", "mono": true }],
+            "buttons": [{ "label": "Copy", "primary": true, "mark": true }]
+          },
+          { "kind": "note", "text": "The finished app appears on the App Marketplace page under Built by you." }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    { "scope": "Subscribers API (Write)", "why": "Needed for the subscribe and unsubscribe tools." },
+    { "scope": "Custom Events API (Write)", "why": "Needed to record custom events against a subscriber." },
+    { "scope": "Custom Attributes API (Write)", "why": "Needed to set and read subscriber attributes." },
+    { "scope": "eCommerce API (Write)", "why": "Needed for product-view, add-to-cart and purchase events." },
+    { "scope": "Product Catalog API (Write)", "why": "Needed for the catalog upload and management tools." },
+    { "scope": "Privacy Request API (Write)", "why": "Only needed for the data-deletion and privacy tools." }
+  ],
+  "verify": "Awwtomation shows the Attentive connection as Connected and a first call returns your own company's subscriber or catalog data rather than a 401.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key is wrong or truncated, or the custom app was deleted.",
+      "fix": "Create a fresh custom app and copy the new key from the modal. Old keys cannot be re-displayed."
+    },
+    {
+      "problem": "403 on some tools but not others",
+      "cause": "That API was left at No Access when the app was created.",
+      "fix": "Open the app under Integrations, Built by you, set the missing API to Write, and reconnect."
+    },
+    {
+      "problem": "I closed the modal without copying the key",
+      "cause": "Attentive shows the key exactly once and never again.",
+      "fix": "Delete the half-finished app, create a new one, and copy the key straight away."
+    },
+    {
+      "problem": "Calls hit the wrong company's data",
+      "cause": "The key is bound to the Attentive company that created the app.",
+      "fix": "Sign in to the correct company at ui.attentivemobile.com and create the app there."
+    },
+    {
+      "problem": "No Integrations entry in the sidebar",
+      "cause": "Your Attentive role does not include custom app management.",
+      "fix": "Ask an Attentive admin to create the app, or email api-tokens@attentivemobile.com."
+    }
+  ],
+  "apiBaseUrl": "https://api.attentivemobile.com/v1",
+  "rateLimits": null,
+  "sources": [
+    "https://docs.attentive.com/docs/create-and-manage-custom-apps",
+    "https://docs.attentive.com/pages/authentication/",
+    "https://help.attentive.com/hc/en-us/articles/360051737612-Attentive-platform-tour"
+  ]
+}

@@ -1,0 +1,112 @@
+---
+title: "GoHighLevel"
+description: "Connect GoHighLevel to manage contacts, conversations, pipelines, calendars, invoices, and marketing for your sub-account."
+slug: "go-high-level"
+authKind: "credentials"
+category: "CRM & Sales"
+providerDocsUrl: "https://marketplace.gohighlevel.com/docs/"
+tagline: "Connect GoHighLevel to manage contacts, conversations, pipelines, calendars, invoices, and marketing for your sub-account."
+---
+You end up pasting two things into Awwtomation: a Private Integration Token (a one-time-visible string starting with pit-) and the Location ID of the sub-account it should control.
+
+<FactRow items={[{"label":"Setup time","value":"6 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://services.leadconnectorhq.com"},{"label":"Rate limits","value":"HighLevel API 2.0 allows roughly 100 requests per 10 seconds in burst and 200,000 requests per day, counted per resource."}]} />
+
+## What you need
+
+- A HighLevel (GoHighLevel) sub-account you can open
+- Admin user on that sub-account, or agency access to it
+- Private Integrations visible under Settings. On older accounts you may have to switch it on under Settings -> Labs first
+- A free slot for a new token. Each location holds at most 5 Private Integration Tokens
+
+## Get your GoHighLevel credentials
+
+<Steps>
+
+<Step>
+
+### Open the sub-account and copy its Location ID
+
+Switch into the sub-account Awwtomation should control and open **Settings -> Business Profile**. Copy the `/location/<id>/` segment out of the address bar.
+
+[Go to this page in GoHighLevel](https://app.gohighlevel.com/)
+
+<StepScreen console={{"name":"HighLevel","theme":"light","brand":"#188BF6","sidebarDark":false,"nav":[{"label":"Launchpad","icon":"Rocket"},{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Conversations","icon":"MessageSquare","badge":"12"},{"label":"Calendars","icon":"Calendar"},{"label":"Contacts","icon":"Users"},{"label":"Opportunities","icon":"Filter"},{"label":"Payments","icon":"CreditCard"},{"label":"Marketing","icon":"Megaphone"},{"label":"Automation","icon":"Zap"},{"label":"Sites","icon":"Globe"},{"label":"Memberships","icon":"GraduationCap"},{"label":"Media Storage","icon":"Boxes"},{"label":"Reputation","icon":"Star"},{"label":"Reporting","icon":"ChartBar"},{"label":"App Marketplace","icon":"Puzzle"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Northwind Dental","actions":["Help","Notifications"]}}} screen={{"url":"app.gohighlevel.com/v2/location/aB3xQ9kLmN2pR7tV/settings/business_info","sidebarActive":"Settings","breadcrumb":"Settings / Business Profile","bodyTitle":"Business Profile","bodySubtitle":"Details, address and preferences for this sub-account.","elements":[{"kind":"panel","title":"General Information","fields":[{"label":"Friendly Business Name","value":"Northwind Dental","placeholder":null,"mono":false},{"label":"Business Email","value":"front-desk@northwind-dental.com","placeholder":null,"mono":false},{"label":"Business Phone","value":"+1 415 555 0142","placeholder":null,"mono":false},{"label":"API Key","value":"eyJhbGciOi****","placeholder":null,"mono":true}],"checks":[],"buttons":[{"label":"Update Information","primary":true,"mark":false}]},{"kind":"kv","title":"From the address bar","rows":[["URL","app.gohighlevel.com/v2/location/aB3xQ9kLmN2pR7tV/settings/business_info"],["Location ID","aB3xQ9kLmN2pR7tV"]]},{"kind":"note","text":"Awwtomation accepts the bare id or any sub-account URL that contains it."}]}} />
+
+</Step>
+
+<Step>
+
+### Go to Settings -> Private Integrations
+
+In the sub-account left nav click **Settings**, then **Private Integrations** in the settings list. If the item is missing, switch it on under **Settings -> Labs** and reload.
+
+[Go to this page in GoHighLevel](https://app.gohighlevel.com/)
+
+<StepScreen console={{"name":"HighLevel","theme":"light","brand":"#188BF6","sidebarDark":false,"nav":[{"label":"Launchpad","icon":"Rocket"},{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Conversations","icon":"MessageSquare","badge":"12"},{"label":"Calendars","icon":"Calendar"},{"label":"Contacts","icon":"Users"},{"label":"Opportunities","icon":"Filter"},{"label":"Payments","icon":"CreditCard"},{"label":"Marketing","icon":"Megaphone"},{"label":"Automation","icon":"Zap"},{"label":"Sites","icon":"Globe"},{"label":"Memberships","icon":"GraduationCap"},{"label":"Media Storage","icon":"Boxes"},{"label":"Reputation","icon":"Star"},{"label":"Reporting","icon":"ChartBar"},{"label":"App Marketplace","icon":"Puzzle"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Northwind Dental","actions":["Help","Notifications"]}}} screen={{"url":"app.gohighlevel.com/v2/location/aB3xQ9kLmN2pR7tV/settings/private-integrations","sidebarActive":"Settings","breadcrumb":"Settings / Private Integrations","bodyTitle":"Private Integrations","bodySubtitle":"Tokens that let your own tools call the HighLevel API for this sub-account.","elements":[{"kind":"toolbar","buttons":[{"label":"Create new Integration","primary":true,"mark":true}]},{"kind":"table","head":["Name","Token","Scopes","Status","Created"],"rows":[[{"t":"Reporting sync","sub":"Nightly export to Looker"},"pit-****9c41","3 scopes",{"pill":"Active","tone":"success"},"Mar 4, 2026"],[{"t":"Zapier bridge","sub":"Lead handoff"},"pit-****02d7","6 scopes",{"pill":"Expiring","tone":"warn"},"Feb 18, 2026"]]},{"kind":"note","text":"The row menu offers Update, Delete, and two rotate options."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the integration and tick the scopes
+
+Click **Create new Integration**, name it `Awwtomation`, and write a one-line description. Tick **View/Edit Contacts**, **View/Edit Conversations**, **View/Edit Opportunities**, **View Calendars** and **Edit Calendar Events**, plus the invoice scopes if you bill through HighLevel.
+
+<StepScreen console={{"name":"HighLevel","theme":"light","brand":"#188BF6","sidebarDark":false,"nav":[{"label":"Launchpad","icon":"Rocket"},{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Conversations","icon":"MessageSquare","badge":"12"},{"label":"Calendars","icon":"Calendar"},{"label":"Contacts","icon":"Users"},{"label":"Opportunities","icon":"Filter"},{"label":"Payments","icon":"CreditCard"},{"label":"Marketing","icon":"Megaphone"},{"label":"Automation","icon":"Zap"},{"label":"Sites","icon":"Globe"},{"label":"Memberships","icon":"GraduationCap"},{"label":"Media Storage","icon":"Boxes"},{"label":"Reputation","icon":"Star"},{"label":"Reporting","icon":"ChartBar"},{"label":"App Marketplace","icon":"Puzzle"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Northwind Dental","actions":["Help","Notifications"]}}} screen={{"url":"app.gohighlevel.com/v2/location/aB3xQ9kLmN2pR7tV/settings/private-integrations","sidebarActive":"Settings","breadcrumb":"Settings / Private Integrations / Create new Integration","bodyTitle":"Create new Integration","bodySubtitle":"Give your Private Integration a name and description, then pick its scopes.","elements":[{"kind":"banner","tone":"info","text":"Select only the scopes you need. A call to an ungranted scope is rejected."},{"kind":"panel","title":"Integration details","fields":[{"label":"Name","value":"Awwtomation","placeholder":"Integration name","mono":false},{"label":"Description","value":"AI assistant access via Awwtomation","placeholder":"What is this for?","mono":false}],"checks":[{"label":"View Contacts / Edit Contacts","checked":true,"hint":"contacts.readonly, contacts.write"},{"label":"View Conversations / Edit Conversations","checked":true,"hint":"conversations.readonly, conversations.write"},{"label":"View Opportunities / Edit Opportunities","checked":true,"hint":"opportunities.readonly, opportunities.write"},{"label":"View Calendars / Edit Calendar Events","checked":true,"hint":"calendars.readonly, calendars/events.write"},{"label":"View Invoices / Edit Invoices","checked":false,"hint":"Tick only if you use HighLevel invoicing"}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Create","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token before you close the dialog
+
+Click **Copy token** on the `pit-...` value in the confirmation dialog. If you lose it, delete the integration and create a new one.
+
+<StepScreen console={{"name":"HighLevel","theme":"light","brand":"#188BF6","sidebarDark":false,"nav":[{"label":"Launchpad","icon":"Rocket"},{"label":"Dashboard","icon":"LayoutDashboard"},{"label":"Conversations","icon":"MessageSquare","badge":"12"},{"label":"Calendars","icon":"Calendar"},{"label":"Contacts","icon":"Users"},{"label":"Opportunities","icon":"Filter"},{"label":"Payments","icon":"CreditCard"},{"label":"Marketing","icon":"Megaphone"},{"label":"Automation","icon":"Zap"},{"label":"Sites","icon":"Globe"},{"label":"Memberships","icon":"GraduationCap"},{"label":"Media Storage","icon":"Boxes"},{"label":"Reputation","icon":"Star"},{"label":"Reporting","icon":"ChartBar"},{"label":"App Marketplace","icon":"Puzzle"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Northwind Dental","actions":["Help","Notifications"]}}} screen={{"url":"app.gohighlevel.com/v2/location/aB3xQ9kLmN2pR7tV/settings/private-integrations","sidebarActive":"Settings","breadcrumb":"Settings / Private Integrations","bodyTitle":"Private Integrations","elements":[{"kind":"modal","title":"Integration created","fields":[{"label":"Private Integration Token","value":"pit-7f2c****-****-****-****-********e1b8","mono":true}],"buttons":[{"label":"Copy token","primary":true,"mark":true},{"label":"Done","primary":false,"mark":false}]},{"kind":"banner","tone":"warn","text":"Don't forget to copy the token generated as you won't be able to do it again later."},{"kind":"note","text":"Rotating a token later keeps the old one alive for a 7-day grace period. Rotating it now expires the old one immediately."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token and Location ID into Awwtomation
+
+Put the `pit-...` string in **Private Integration Token** and the sub-account id in **Location ID (sub-account)**, then click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add GoHighLevel to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **GoHighLevel** to open **Connect GoHighLevel**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="go-high-level" />
+
+**Check and connect.** As you paste, the form checks the credential with GoHighLevel and shows the account it reached, and whether the key can make changes or is read-only. **Connect GoHighLevel** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in GoHighLevel while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the connector as Connected and names the sub-account (for example "Northwind Dental") next to it. Ask the assistant to list a few recent contacts. If that returns rows, both the token and the Location ID are right.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized on every call","cause":"The token was copied with trailing whitespace, was rotated or deleted, or you pasted an agency-level token while asking for sub-account data.","fix":"Create a fresh Private Integration inside the sub-account itself and paste the new pit- token."},{"problem":"403 Forbidden on some tools only","cause":"That endpoint's scope was not ticked when the integration was created. A call to an ungranted scope is rejected outright.","fix":"Open Settings -> Private Integrations, use the row menu to Edit the integration, add the missing scope, then reconnect in Awwtomation."},{"problem":"Connection saves but returns data for the wrong business","cause":"The Location ID came from a different sub-account, or from an agency-level URL.","fix":"Switch into the correct sub-account, re-copy the /location/<id>/ segment from the URL, and update the Location ID field."},{"problem":"Private Integrations is missing from the Settings list","cause":"The feature has not been switched on for the account.","fix":"Go to Settings -> Labs, enable Private Integrations, reload, and the menu item appears."},{"problem":"\"Cannot create more integrations\"","cause":"The location already holds the maximum of 5 Private Integration Tokens.","fix":"Delete an unused integration, then create the Awwtomation one."},{"problem":"The token stops working after a scheduled rotation","cause":"Someone used \"Rotate and expire this token later\" on the row menu, which retires the old value.","fix":"Copy the new token from the rotation dialog and paste it into Awwtomation before the old one expires."}]} />
+
+## Related links
+
+- [GoHighLevel API documentation](https://marketplace.gohighlevel.com/docs/)
+- [GoHighLevel credentials screen](https://app.gohighlevel.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

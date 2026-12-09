@@ -1,0 +1,104 @@
+---
+title: "tawk.to"
+description: "Connect tawk.to to manage live chat agents, chats, tickets, members, chat widgets, and knowledge base articles. MCP setup guide for Claude and ChatGPT."
+slug: "tawk"
+authKind: "credentials"
+category: "Support & Messaging"
+providerDocsUrl: "https://help.tawk.to/article/rest-api"
+tagline: "Connect tawk.to to manage live chat agents, chats, tickets, members, chat widgets, and knowledge base articles."
+---
+You end up pasting a single tawk.to REST API key, created under your profile's REST API Keys tab once tawk.to approves your beta access request.
+
+<FactRow items={[{"label":"Setup time","value":"5 min, after tawk.to approves your access request"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.tawk.to/v1"},{"label":"Rate limits","value":"tawk.to does not publish REST API rate limits. Their guidance is to plan for retries with backoff in case of temporary errors."}]} />
+
+## What you need
+
+- A tawk.to account (the REST API is free, but gated)
+- REST API beta access approved by tawk.to. You submit a request form and wait for a manual approval email
+- Desktop or laptop browser. tawk.to says the REST API Keys screen is not available in the mobile apps
+- The tawk.to email address of the user who will hold the key (asked for on the request form)
+
+## Get your tawk.to credentials
+
+<Steps>
+
+<Step>
+
+### Request REST API beta access
+
+Open the **REST API Access Request Form** and fill in the **tawk.to email address of the user requiring access**. Pick **Internal purposes** or **To build a publicly available integration**, then click **Request access**.
+
+[Go to this page in tawk.to](https://www.tawk.to/rest-api-beta-access-request/)
+
+<StepScreen console={{"name":"tawk.to","theme":"light","brand":"#03A84E","sidebarDark":false,"nav":[{"label":"Monitoring","icon":"Activity"},{"label":"Chats","icon":"MessageSquare","badge":"3"},{"label":"Inbox","icon":"Inbox"},{"label":"Tickets","icon":"Ticket"},{"label":"Contacts","icon":"Users"},{"label":"Knowledge Base","icon":"BookOpen"},{"label":"AI Assist","icon":"Sparkles"},{"label":"Lead Capture","icon":"UserPlus"},{"label":"Reporting","icon":"ChartBar"},{"label":"Administration","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"acme-supply.com","actions":["Help","Notifications"]}}} screen={{"url":"www.tawk.to/rest-api-beta-access-request/","sidebarActive":null,"breadcrumb":null,"bodyTitle":"REST API Beta","bodySubtitle":"Request access to the tawk.to REST API.","elements":[{"kind":"banner","tone":"warn","text":"The REST API is off by default. tawk.to reviews every request by hand."},{"kind":"panel","title":"Access request","fields":[{"label":"Name","value":"Alex Rivera","placeholder":null,"mono":false},{"label":"Email","value":"alex@example.com","placeholder":null,"mono":false},{"label":"tawk.to email address of the user requiring access","value":"alex@example.com","placeholder":null,"mono":false},{"label":"What are you looking to achieve using our REST API?","value":"Sync chats and tickets into our internal tooling.","placeholder":"Tell us about your integration","mono":false}],"checks":[{"label":"Internal purposes","checked":true,"hint":"Used only inside your own company"},{"label":"To build a publicly available integration","checked":false,"hint":"Distributed to other tawk.to accounts"}],"buttons":[{"label":"Request access","primary":true,"mark":true},{"label":"Cancel","primary":false,"mark":false}]},{"kind":"note","text":"Approval arrives by email with a username, a password and a link to the REST API documentation."}]}} />
+
+</Step>
+
+<Step>
+
+### Open Edit Profile in the dashboard
+
+Sign in at **dashboard.tawk.to** and click your **profile image** in the lower-left corner. Click **Edit Profile**.
+
+[Go to this page in tawk.to](https://dashboard.tawk.to/)
+
+<StepScreen console={{"name":"tawk.to","theme":"light","brand":"#03A84E","sidebarDark":false,"nav":[{"label":"Monitoring","icon":"Activity"},{"label":"Chats","icon":"MessageSquare","badge":"3"},{"label":"Inbox","icon":"Inbox"},{"label":"Tickets","icon":"Ticket"},{"label":"Contacts","icon":"Users"},{"label":"Knowledge Base","icon":"BookOpen"},{"label":"AI Assist","icon":"Sparkles"},{"label":"Lead Capture","icon":"UserPlus"},{"label":"Reporting","icon":"ChartBar"},{"label":"Administration","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"acme-supply.com","actions":["Help","Notifications"]}}} screen={{"url":"dashboard.tawk.to","sidebarActive":"Monitoring","breadcrumb":null,"bodyTitle":"Monitoring","bodySubtitle":"Live visitors on acme-supply.com.","elements":[{"kind":"table","head":["Visitor","Page","Status","Time on site"],"rows":[[{"t":"Visitor 4821","sub":"Sydney, AU"},"/pricing",{"pill":"Chatting","tone":"success"},"4m 12s"],[{"t":"Visitor 4822","sub":"Auckland, NZ"},"/docs/api",{"pill":"Browsing","tone":"neutral"},"1m 03s"]]},{"kind":"panel","title":"Alex Rivera","fields":[{"label":"Signed in as","value":"alex@example.com","placeholder":null,"mono":false},{"label":"Status","value":"Online","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Edit Profile","primary":true,"mark":true},{"label":"Sign Out","primary":false,"mark":false}]},{"kind":"note","text":"The avatar menu opens upward from the bottom-left corner of the dashboard."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a key under REST API Keys
+
+In Account Settings, click **REST API Keys** in the left menu. Click **Create Key**.
+
+<StepScreen console={{"name":"tawk.to","theme":"light","brand":"#03A84E","sidebarDark":false,"nav":[{"label":"Monitoring","icon":"Activity"},{"label":"Chats","icon":"MessageSquare","badge":"3"},{"label":"Inbox","icon":"Inbox"},{"label":"Tickets","icon":"Ticket"},{"label":"Contacts","icon":"Users"},{"label":"Knowledge Base","icon":"BookOpen"},{"label":"AI Assist","icon":"Sparkles"},{"label":"Lead Capture","icon":"UserPlus"},{"label":"Reporting","icon":"ChartBar"},{"label":"Administration","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"acme-supply.com","actions":["Help","Notifications"]}}} screen={{"url":"dashboard.tawk.to/#/profile/rest-api-keys","sidebarActive":"Administration","breadcrumb":"Account Settings / REST API Keys","bodyTitle":"REST API Keys","bodySubtitle":"Keys that authenticate REST calls as this agent.","tabs":{"items":["Profile","Appearance","Notifications","Settings","REST API Keys"],"active":"REST API Keys"},"elements":[{"kind":"banner","tone":"info","text":"This tab only appears on accounts with approved REST API access."},{"kind":"toolbar","buttons":[{"label":"Create Key","primary":true,"mark":true},{"label":"Delete","primary":false,"mark":false}]},{"kind":"table","head":["Key","Created","Last used","Status"],"rows":[[{"t":"3f2a****9c14","sub":"Created by Alex Rivera"},"Mar 4, 2026","Mar 6, 2026",{"pill":"Active","tone":"success"}],[{"t":"b71d****04ae","sub":"Created by Dana R."},"Nov 18, 2025","Never",{"pill":"Unused","tone":"neutral"}]]},{"kind":"note","text":"Select a key and click Delete to revoke it."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key into Awwtomation
+
+Copy the new key from the list. Paste it into the **REST API key** field on the Awwtomation tawk.to connect form.
+
+<StepScreen console={{"name":"tawk.to","theme":"light","brand":"#03A84E","sidebarDark":false,"nav":[{"label":"Monitoring","icon":"Activity"},{"label":"Chats","icon":"MessageSquare","badge":"3"},{"label":"Inbox","icon":"Inbox"},{"label":"Tickets","icon":"Ticket"},{"label":"Contacts","icon":"Users"},{"label":"Knowledge Base","icon":"BookOpen"},{"label":"AI Assist","icon":"Sparkles"},{"label":"Lead Capture","icon":"UserPlus"},{"label":"Reporting","icon":"ChartBar"},{"label":"Administration","icon":"Settings","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"acme-supply.com","actions":["Help","Notifications"]}}} screen={{"url":"dashboard.tawk.to/#/profile/rest-api-keys","sidebarActive":"Administration","breadcrumb":"Account Settings / REST API Keys","bodyTitle":"REST API Keys","tabs":{"items":["Profile","Appearance","Notifications","Settings","REST API Keys"],"active":"REST API Keys"},"elements":[{"kind":"modal","title":"Your new API key","fields":[{"label":"API key","value":"3f2a****9c14","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Done","primary":false,"mark":false}]},{"kind":"kv","title":"How Awwtomation sends it","rows":[["Auth scheme","HTTP Basic"],["Username","3f2a****9c14"],["Password","(empty)"],["Base URL","https://api.tawk.to/v1/"]]},{"kind":"note","text":"There is no client id and no secret. tawk.to issues one value."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add tawk.to to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **tawk.to** to open **Connect tawk.to**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="tawk" />
+
+**Check and connect.** As you paste, the form checks the credential with tawk.to and shows the account it reached, and whether the key can make changes or is read-only. **Connect tawk.to** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in tawk.to while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows tawk.to as Connected and the agent, chat, ticket, property-member, widget and Knowledge Base tools appear. Under the hood Awwtomation calls POST `https://api.tawk.to/v1/agent.me` and gets back your agent record.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"There is no REST API Keys tab in Account Settings","cause":"Your account has not been granted REST API beta access, or you are signed in as a different tawk.to user than the one named on the request form.","fix":"Re-check the approval email, sign in as the exact tawk.to email you listed on the request form, or submit the REST API Access Request Form again at https://www.tawk.to/rest-api-beta-access-request/."},{"problem":"401 Unauthorized on every call","cause":"The key was deleted, or it is being sent as a bearer token instead of HTTP Basic with the key as the username.","fix":"Confirm the key still exists in REST API Keys and re-paste it into Awwtomation. Awwtomation handles the Basic auth encoding, so paste the raw key with no 'Bearer' prefix and no trailing spaces."},{"problem":"Calls work for one website but not another","cause":"tawk.to scopes data by property, and the key inherits the properties of the agent who created it.","fix":"Add that agent as a Property Member on the missing property, or create the key from an account that is a member of every property you need."},{"problem":"The REST API Keys screen will not open on mobile","cause":"tawk.to documents the REST API key flow as desktop and laptop only.","fix":"Open dashboard.tawk.to in a desktop browser."},{"problem":"The key stops working after an agent leaves","cause":"A key inherits the permissions of the agent who created it, so removing that agent removes the key's access.","fix":"Create the key from a long-lived admin account rather than an individual agent's account, then re-paste the new key into Awwtomation."}]} />
+
+## Related links
+
+- [tawk.to API documentation](https://help.tawk.to/article/rest-api)
+- [tawk.to credentials screen](https://dashboard.tawk.to/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

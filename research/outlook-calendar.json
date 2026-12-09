@@ -1,0 +1,448 @@
+{
+ "slug": "outlook-calendar",
+ "credentialSummary": "You register an app in the Microsoft Entra admin center, copy its Application (client) ID and a client secret Value into Awwtomation, then sign in with Microsoft and approve access.",
+ "difficulty": "moderate",
+ "timeEstimate": "5 min",
+ "prerequisites": [
+  "A Microsoft account with an Outlook calendar: a work or school account on Microsoft 365 (Exchange Online), or a personal Outlook.com, Hotmail or Live account.",
+  "A Microsoft Entra tenant you can register apps in: your organization's (members can register apps unless an admin turned that off, and the Application Developer role always can), or, with only a personal account, a tenant of your own such as the Default Directory of an Azure account.",
+  "Awwtomation's Redirect URI from the connect form: https://app.awwtomation.com/api/providers/microsoft/callback",
+  "For someone else's calendar: that person shares it with you (or makes you their delegate) in Outlook and you accept. Work or school accounts only.",
+  "For Rooms and places: a work or school account and an administrator who approves the Place.Read.All permission."
+ ],
+ "console": {
+  "name": "Microsoft Entra admin center",
+  "entryUrl": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+  "theme": "light",
+  "brand": "#0078D4",
+  "sidebarDark": false,
+  "topbar": {
+   "search": true,
+   "searchPlaceholder": "Search resources, services, and docs",
+   "account": "ada@contoso.com",
+   "actions": [
+    "Settings",
+    "Help"
+   ]
+  },
+  "nav": [
+   {
+    "label": "Home",
+    "icon": "Home"
+   },
+   {
+    "label": "Overview",
+    "icon": "LayoutGrid",
+    "section": "Entra ID"
+   },
+   {
+    "label": "Users",
+    "icon": "User",
+    "section": "Entra ID"
+   },
+   {
+    "label": "Groups",
+    "icon": "Users",
+    "section": "Entra ID"
+   },
+   {
+    "label": "Enterprise apps",
+    "icon": "AppWindow",
+    "section": "Entra ID"
+   },
+   {
+    "label": "App registrations",
+    "icon": "LayoutGrid",
+    "section": "Entra ID"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": "Open App registrations",
+   "body": "Go to **entra.microsoft.com** and sign in. If you belong to several tenants, use the **Settings** icon in the top bar to switch to the one that should own the app. Open **Entra ID** > **App registrations** and select **New registration**.",
+   "url": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+   "screen": {
+    "url": "entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+    "sidebarActive": "App registrations",
+    "breadcrumb": "Home / App registrations",
+    "bodyTitle": "App registrations",
+    "tabs": {
+     "items": [
+      "All applications",
+      "Owned applications",
+      "Deleted applications"
+     ],
+     "active": "Owned applications"
+    },
+    "elements": [
+     {
+      "kind": "toolbar",
+      "buttons": [
+       {
+        "label": "New registration",
+        "primary": true,
+        "mark": true
+       },
+       {
+        "label": "Endpoints",
+        "primary": false
+       },
+       {
+        "label": "Refresh",
+        "primary": false
+       }
+      ]
+     },
+     {
+      "kind": "table",
+      "head": [
+       "Display name",
+       "Application (client) ID",
+       "Created on",
+       "Certificates & secrets"
+      ],
+      "rows": [
+       [
+        {
+         "t": "Marketing site",
+         "sub": "Single tenant only"
+        },
+        "4c5d****-****-****-****-****8e21",
+        "3/14/2026",
+        "Current"
+       ]
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "Owned applications lists the apps you registered yourself."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Register the app",
+   "body": "Enter a **Name** people will recognize, such as `Awwtomation`: Microsoft shows it when asking for access. Under **Supported account types** pick **Any Entra ID Tenant + Personal Microsoft accounts**, so work, school and personal Outlook.com accounts can all sign in, then select **Register**. **Single tenant only** works too for your organization's calendars, but then the app's **Directory (tenant) ID** goes into Awwtomation as well.",
+   "url": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+   "screen": {
+    "url": "entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade",
+    "sidebarActive": "App registrations",
+    "breadcrumb": "Home / App registrations",
+    "bodyTitle": "Register an application",
+    "elements": [
+     {
+      "kind": "panel",
+      "title": "Name",
+      "note": "The user-facing display name for this application.",
+      "fields": [
+       {
+        "label": "Name",
+        "value": "Awwtomation",
+        "mono": false
+       }
+      ]
+     },
+     {
+      "kind": "panel",
+      "title": "Supported account types",
+      "fields": [
+       {
+        "label": "Who can use this application or access this API?",
+        "value": "Any Entra ID Tenant + Personal Microsoft accounts",
+        "hint": "Work, school and personal Outlook.com accounts",
+        "mono": false
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Register",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Add Awwtomation's Redirect URI",
+   "body": "On the new app, open **Authentication** under **Manage**. On the **Redirect URI configuration** tab select **Add Redirect URI**, choose the **Web** tile, enter `https://app.awwtomation.com/api/providers/microsoft/callback` exactly as Awwtomation shows it, and select **Configure**.",
+   "url": null,
+   "screen": {
+    "url": "entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Authentication",
+    "sidebarActive": "App registrations",
+    "breadcrumb": "Home / App registrations / Awwtomation",
+    "bodyTitle": "Awwtomation | Authentication",
+    "tabs": {
+     "items": [
+      "Redirect URI configuration",
+      "Settings"
+     ],
+     "active": "Redirect URI configuration"
+    },
+    "elements": [
+     {
+      "kind": "modal",
+      "title": "Configure Web",
+      "fields": [
+       {
+        "label": "Redirect URI",
+        "value": "https://app.awwtomation.com/api/providers/microsoft/callback",
+        "mono": true
+       },
+       {
+        "label": "Front-channel logout URL",
+        "placeholder": "Leave empty",
+        "mono": true
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Configure",
+        "primary": true,
+        "mark": true
+       },
+       {
+        "label": "Cancel",
+        "primary": false
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "Choose Web, not Single-page application or Mobile and desktop: the address must match character for character."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Create a client secret",
+   "body": "Open **Certificates & secrets**, stay on **Client secrets** and select **New client secret**. Enter a description such as `Awwtomation`, choose when it expires (24 months at most; Microsoft recommends less than 12) and select **Add**. Copy the **Value** column straight away: Microsoft never shows it again. The **Secret ID** beside it is not the secret.",
+   "url": null,
+   "screen": {
+    "url": "entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Credentials",
+    "sidebarActive": "App registrations",
+    "breadcrumb": "Home / App registrations / Awwtomation",
+    "bodyTitle": "Awwtomation | Certificates & secrets",
+    "tabs": {
+     "items": [
+      "Certificates (0)",
+      "Client secrets (1)",
+      "Federated credentials (0)"
+     ],
+     "active": "Client secrets (1)"
+    },
+    "elements": [
+     {
+      "kind": "toolbar",
+      "buttons": [
+       {
+        "label": "New client secret",
+        "primary": true
+       }
+      ]
+     },
+     {
+      "kind": "table",
+      "head": [
+       "Description",
+       "Expires",
+       "Value",
+       "Secret ID"
+      ],
+      "rows": [
+       [
+        "Awwtomation",
+        "4/24/2027",
+        {
+         "t": "Kq8~****************************3fZa",
+         "sub": "Copy this one"
+        },
+        "7d1e****-****-****-****-****0b9c"
+       ]
+      ]
+     },
+     {
+      "kind": "banner",
+      "tone": "warn",
+      "text": "Client secret values cannot be viewed, except for immediately after creation. Be sure to save the secret when created before leaving the page."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Copy the Application (client) ID",
+   "body": "Open **Overview** and copy the **Application (client) ID**. You only need the **Directory (tenant) ID** if you chose **Single tenant only**.",
+   "url": null,
+   "screen": {
+    "url": "entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Overview",
+    "sidebarActive": "App registrations",
+    "breadcrumb": "Home / App registrations / Awwtomation",
+    "bodyTitle": "Awwtomation",
+    "bodySubtitle": "Overview",
+    "elements": [
+     {
+      "kind": "kv",
+      "title": "Essentials",
+      "rows": [
+       [
+        "Display name",
+        "Awwtomation"
+       ],
+       [
+        "Application (client) ID",
+        "2f6c****-****-****-****-****a91d"
+       ],
+       [
+        "Directory (tenant) ID",
+        "72f9****-****-****-****-****1db4"
+       ],
+       [
+        "Client credentials",
+        "0 certificate, 1 secret"
+       ],
+       [
+        "Redirect URIs",
+        "1 web, 0 spa, 0 public client"
+       ]
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "The Application (client) ID is a GUID. A value with a tilde in it is a client secret."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Paste both into Awwtomation and sign in",
+   "body": "In Awwtomation put the ID in **Application (client) ID** and the secret's Value in **Client secret Value** (the **Directory (tenant) ID** under **More options** only for a Single tenant only app). Also under **More options**: enter an address in **Someone else's calendar** to connect a calendar that person shared with you, or tick **Shared and delegated calendars** or **Rooms and places** under **Extra access**. Select **Sign in with Microsoft**, pick the account whose calendar you want, and select **Accept**.",
+   "url": null,
+   "screen": null
+  }
+ ],
+ "scopeNotes": [
+  {
+   "scope": "User.Read",
+   "why": "Reads your profile (name, address and account id) when you connect, so the connection is labeled with the right account."
+  },
+  {
+   "scope": "Calendars.Read.Shared",
+   "why": "Reads calendars other people shared with you or delegated to you, and lets find_meeting_times work. Every account can approve it."
+  },
+  {
+   "scope": "Calendars.ReadWrite",
+   "why": "Reads and changes your calendars and events: create, move, cancel and delete events, answer invitations, add attachments, share calendars and read reminders. Without it every calendar tool answers 403."
+  },
+  {
+   "scope": "MailboxSettings.ReadWrite",
+   "why": "Reads and changes your time zone and working hours, and the color categories events use. Awwtomation reads your time zone so times come back in it."
+  },
+  {
+   "scope": "Calendars.ReadWrite.Shared",
+   "why": "Only with Shared and delegated calendars ticked, or someone else's calendar entered: creates and changes events on calendars other people shared with you. Work or school accounts only."
+  },
+  {
+   "scope": "Place.Read.All",
+   "why": "Only with Rooms and places ticked: lists meeting rooms, room lists, workspaces and buildings so find_available_rooms can check which are free. An administrator must approve it."
+  },
+  {
+   "scope": "Place.ReadWrite.All",
+   "why": "Only with Manage buildings, rooms and desks ticked: creates and changes places and building maps in Microsoft Places. For Exchange administrators; an administrator must approve it."
+  },
+  {
+   "scope": "offline_access",
+   "why": "Makes Microsoft issue a refresh token, so the connection keeps working after the access token expires within about an hour."
+  },
+  {
+   "scope": "openid",
+   "why": "Sign-in: tells Awwtomation which Microsoft account approved access."
+  },
+  {
+   "scope": "profile",
+   "why": "Sign-in: the account's name and tenant, used to label the connection and to send renewals to the right organization."
+  },
+  {
+   "scope": "email",
+   "why": "Sign-in: the account's address, used to recognize your own calendar when a tool names it."
+  }
+ ],
+ "verify": "Awwtomation shows Outlook Calendar as Connected under your account's address, and outlook_calendar_get_agenda lists today's events from every calendar, in your Outlook time zone.",
+ "troubleshooting": [
+  {
+   "problem": "\"The app's redirect URI does not match\"",
+   "cause": "Microsoft answered AADSTS50011: Awwtomation's callback is not registered as a Web redirect URI on the app, or differs by a character.",
+   "fix": "Open **Authentication**, select **Add Redirect URI**, choose **Web**, enter `https://app.awwtomation.com/api/providers/microsoft/callback` and select **Configure**, then connect again."
+  },
+  {
+   "problem": "\"Microsoft did not accept the app's client secret\"",
+   "cause": "The **Secret ID** was pasted instead of the secret's **Value** (AADSTS7000215), or the Value was cut short when copying.",
+   "fix": "Under **Certificates & secrets** create a new client secret, copy its **Value** right away and paste it into Awwtomation."
+  },
+  {
+   "problem": "\"The app's client secret has expired\"",
+   "cause": "Client secrets last at most 24 months (AADSTS7000222).",
+   "fix": "Create a new client secret under **Certificates & secrets** and reconnect Outlook Calendar with its Value."
+  },
+  {
+   "problem": "\"This app does not accept the kind of Microsoft account you signed in with\"",
+   "cause": "The app's **Supported account types** leaves out the account you signed in with, typically a personal Outlook.com account on an organization-only app.",
+   "fix": "Register the app with **Any Entra ID Tenant + Personal Microsoft accounts**, or sign in with an account from the app's own organization."
+  },
+  {
+   "problem": "\"Your app is registered for one organization only\"",
+   "cause": "A Single tenant only app was used without its tenant (AADSTS50194).",
+   "fix": "Copy the **Directory (tenant) ID** from the app's **Overview**, enter it under **More options** in Awwtomation and connect again."
+  },
+  {
+   "problem": "\"Your organization needs an administrator to approve this app\"",
+   "cause": "Your organization lets only admins approve apps, or only apps from verified publishers (AADSTS65001 or AADSTS90094).",
+   "fix": "An admin opens the app in the Microsoft Entra admin center, **API permissions**, and selects **Grant admin consent** for the organization. Then connect again."
+  },
+  {
+   "problem": "\"This Microsoft account has no Exchange Online mailbox, so it has no Outlook calendar Microsoft Graph can reach\"",
+   "cause": "The account has no Microsoft 365 mailbox license, its mailbox is on an on-premises Exchange server, or it is a personal account without Outlook.com.",
+   "fix": "Sign in with the account that has the calendar, or ask your Microsoft 365 admin to assign an Exchange Online license."
+  },
+  {
+   "problem": "\"The signed-in account cannot open manager@contoso.com's calendar\"",
+   "cause": "The person has not shared their calendar with you or made you a delegate, you have not accepted their sharing invitation yet, or the address is wrong.",
+   "fix": "Ask them to share the calendar with you in Outlook (Share calendar, then your address), accept the invitation, and connect again."
+  },
+  {
+   "problem": "\"Connecting someone else's calendar needs a work or school account\"",
+   "cause": "Microsoft Graph does not open other people's calendars for personal Microsoft accounts.",
+   "fix": "Leave **Someone else's calendar** empty. A calendar someone shared with your personal account still appears in outlook_calendar_list_calendars and works by its id."
+  },
+  {
+   "problem": "\"Rooms and places need the Place.Read.All permission, which an administrator must approve\"",
+   "cause": "Room finding was used without the **Rooms and places** option, or an administrator has not approved Place.Read.All yet.",
+   "fix": "Reconnect with **Rooms and places** ticked under **More options**, and ask an administrator to grant admin consent for the app. Inviting a room by its address works without it."
+  },
+  {
+   "problem": "\"Microsoft offers this only to work or school accounts (Microsoft 365)\"",
+   "cause": "Free/busy of other people (get_schedule, find_meeting_times), rooms and Microsoft Places work only for work or school accounts.",
+   "fix": "Use outlook_calendar_find_free_time without attendees to find your own free time, or connect a work or school account."
+  },
+  {
+   "problem": "429 with ApplicationThrottled or MailboxConcurrency",
+   "cause": "Outlook allows 10,000 requests per 10 minutes and 4 at a time per app per mailbox, shared by calendar and mail.",
+   "fix": "Wait the time Microsoft gives and try again. outlook_calendar_get_agenda, outlook_calendar_search_events and outlook_calendar_batch_read do in one call what would otherwise take many."
+  }
+ ],
+ "apiBaseUrl": "https://graph.microsoft.com/v1.0",
+ "rateLimits": "Outlook allows 10,000 requests per 10 minutes and 4 at a time per app per mailbox, shared by calendar and mail. All of Microsoft Graph allows 130,000 requests per 10 seconds per app across every tenant. A 429 says how long to wait in Retry-After.",
+ "sources": [
+  "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app",
+  "https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-redirect-uri",
+  "https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials",
+  "https://learn.microsoft.com/en-us/graph/api/resources/calendar-overview?view=graph-rest-1.0",
+  "https://learn.microsoft.com/en-us/graph/outlook-get-shared-events-calendars",
+  "https://learn.microsoft.com/en-us/graph/findmeetingtimes-example",
+  "https://learn.microsoft.com/en-us/graph/api/resources/places-api-overview?view=graph-rest-1.0",
+  "https://learn.microsoft.com/en-us/graph/permissions-reference",
+  "https://learn.microsoft.com/en-us/graph/throttling-limits",
+  "https://learn.microsoft.com/en-us/entra/identity-platform/reference-error-codes"
+ ]
+}

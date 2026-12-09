@@ -1,0 +1,116 @@
+---
+title: "SendGrid"
+description: "Connect SendGrid to send email with templates, track delivery stats and bounces, manage suppressions, and run marketing contacts, lists and Single Sends."
+slug: "sendgrid"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://www.twilio.com/docs/sendgrid/ui/account-and-settings/api-keys"
+tagline: "Connect SendGrid to send email with templates, track delivery stats and bounces, manage suppressions, and run marketing contacts, lists and Single Sends."
+---
+You paste one SendGrid API key that starts with SG., shown once when you create it. Two optional fields take a separate Email Address Validation key and, for EU data-residency subusers only, the region eu.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.sendgrid.com/v3 (EU data-residency subusers: https://api.eu.sendgrid.com/v3)"},{"label":"Rate limits","value":"Each endpoint has its own request quota per refresh period, reported in the X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers; going over returns 429 until the period resets. One Mail Send request carries at most 1,000 recipients and 30 MB including attachments, and send_at schedules no more than 72 hours ahead."}]} />
+
+## What you need
+
+- A Twilio SendGrid account on the free trial or a paid plan. A key acts only as the account that created it, so for a subuser, sign in as that subuser and create the key there.
+- A SendGrid login that can open Settings, API Keys and create keys there. An account can hold up to 100 API keys.
+- A verified sender or an authenticated domain if the AI will send mail. SendGrid answers 403 to a from address it does not recognise.
+- Optional: a Pro or Premier plan for Email Address Validation, and the paid Email Activity add-on if you want per-message activity lookups.
+
+## Get your SendGrid credentials
+
+<Steps>
+
+<Step>
+
+### Open API Keys in Settings
+
+Sign in at `app.sendgrid.com`. In the left menu open **Settings** and click **API Keys**. Connecting a subuser? Sign in as that subuser first, because a key only ever acts as the account that created it.
+
+[Go to this page in SendGrid](https://app.sendgrid.com/settings/api_keys)
+
+<StepScreen console={{"name":"SendGrid","theme":"light","brand":"#1A82E2","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Marketing","icon":"Megaphone"},{"label":"Email API","icon":"Mail"},{"label":"Stats","icon":"ChartBar"},{"label":"Activity","icon":"Activity"},{"label":"Suppressions","icon":"Ban"},{"label":"Account Details","icon":"User","section":"Settings"},{"label":"API Keys","icon":"Key","section":"Settings"},{"label":"Sender Authentication","icon":"ShieldCheck","section":"Settings"},{"label":"Subuser Management","icon":"Users","section":"Settings"},{"label":"Teammates","icon":"UserPlus","section":"Settings"},{"label":"Mail Settings","icon":"Settings","section":"Settings"},{"label":"Tracking","icon":"MousePointerClick","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.sendgrid.com/settings/api_keys","sidebarActive":"API Keys","breadcrumb":"Settings / API Keys","bodyTitle":"API Keys","bodySubtitle":"Keys that let applications call the SendGrid Web API v3 on behalf of this account.","elements":[{"kind":"toolbar","buttons":[{"label":"Create API Key","primary":true,"mark":true}]},{"kind":"table","head":["Name","API Key ID","Action"],"rows":[[{"t":"Website contact form","sub":"Restricted Access"},"kL9x****Qw2A","Edit / Delete"],[{"t":"Billing export","sub":"Billing Access"},"Pz31****mN8e","Edit / Delete"]]},{"kind":"note","text":"The list shows each key's API Key ID, not the key itself. SendGrid never displays a key's value again after creation."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the key and choose Full Access
+
+Click **Create API Key**. Type `Awwtomation` in **API Key Name**, choose **Full Access** so every tool works, then click **Create & View**. A narrower key, **Restricted Access** (Twilio's current docs call it **Custom Access**), also connects: tools outside the areas you allow answer 403.
+
+[Go to this page in SendGrid](https://app.sendgrid.com/settings/api_keys)
+
+<StepScreen console={{"name":"SendGrid","theme":"light","brand":"#1A82E2","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Marketing","icon":"Megaphone"},{"label":"Email API","icon":"Mail"},{"label":"Stats","icon":"ChartBar"},{"label":"Activity","icon":"Activity"},{"label":"Suppressions","icon":"Ban"},{"label":"Account Details","icon":"User","section":"Settings"},{"label":"API Keys","icon":"Key","section":"Settings"},{"label":"Sender Authentication","icon":"ShieldCheck","section":"Settings"},{"label":"Subuser Management","icon":"Users","section":"Settings"},{"label":"Teammates","icon":"UserPlus","section":"Settings"},{"label":"Mail Settings","icon":"Settings","section":"Settings"},{"label":"Tracking","icon":"MousePointerClick","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.sendgrid.com/settings/api_keys","sidebarActive":"API Keys","breadcrumb":"Settings / API Keys / Create API Key","bodyTitle":"Create API Key","bodySubtitle":"Give the key a name and choose what it can reach.","elements":[{"kind":"panel","title":"Create API Key","fields":[{"label":"API Key Name","value":"Awwtomation","placeholder":"My API Key","mono":false}],"checks":[{"label":"Full Access","checked":true,"hint":"Every Web API v3 endpoint except billing and email validation"},{"label":"Restricted Access","checked":false,"hint":"Choose No Access, Read Access or Full Access per area"},{"label":"Billing Access","checked":false,"hint":"Billing endpoints only"},{"label":"Email Address Validation Access","checked":false,"hint":"Validation endpoints only"}],"buttons":[{"label":"Create & View","primary":true,"mark":true},{"label":"Cancel","primary":false,"mark":false}]},{"kind":"note","text":"Full Access is the simplest choice. A restricted key needs Mail Send set to Full Access before send_mail can work."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key from the API Key Created page
+
+Click the key to copy it. It starts with `SG.` and is about 69 characters long. SendGrid shows it only on this page and cannot recover it later, so store it before you leave.
+
+[Go to this page in SendGrid](https://app.sendgrid.com/settings/api_keys)
+
+<StepScreen console={{"name":"SendGrid","theme":"light","brand":"#1A82E2","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Marketing","icon":"Megaphone"},{"label":"Email API","icon":"Mail"},{"label":"Stats","icon":"ChartBar"},{"label":"Activity","icon":"Activity"},{"label":"Suppressions","icon":"Ban"},{"label":"Account Details","icon":"User","section":"Settings"},{"label":"API Keys","icon":"Key","section":"Settings"},{"label":"Sender Authentication","icon":"ShieldCheck","section":"Settings"},{"label":"Subuser Management","icon":"Users","section":"Settings"},{"label":"Teammates","icon":"UserPlus","section":"Settings"},{"label":"Mail Settings","icon":"Settings","section":"Settings"},{"label":"Tracking","icon":"MousePointerClick","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.sendgrid.com/settings/api_keys","sidebarActive":"API Keys","breadcrumb":"Settings / API Keys / API Key Created","bodyTitle":"API Key Created","bodySubtitle":"Copy this key and keep it somewhere safe.","elements":[{"kind":"banner","tone":"warn","text":"SendGrid shows this key only once. Copy it before you leave the page."},{"kind":"panel","title":"Awwtomation","fields":[{"label":"API key","value":"SG.****************.********************************xQ4","placeholder":null,"mono":true}],"checks":[],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Done","primary":false,"mark":false}]},{"kind":"note","text":"A lost or deleted key can only be replaced, never restored."}]}} />
+
+</Step>
+
+<Step>
+
+### Optional: create an Email Address Validation key
+
+Skip this unless you want the AI to validate addresses (Pro and Premier plans). SendGrid issues that access only as its own key: click **Create API Key** again, name it `Awwtomation validation`, choose **Email Address Validation Access**, click **Create & View** and copy it.
+
+[Go to this page in SendGrid](https://app.sendgrid.com/settings/api_keys)
+
+<StepScreen console={{"name":"SendGrid","theme":"light","brand":"#1A82E2","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Marketing","icon":"Megaphone"},{"label":"Email API","icon":"Mail"},{"label":"Stats","icon":"ChartBar"},{"label":"Activity","icon":"Activity"},{"label":"Suppressions","icon":"Ban"},{"label":"Account Details","icon":"User","section":"Settings"},{"label":"API Keys","icon":"Key","section":"Settings"},{"label":"Sender Authentication","icon":"ShieldCheck","section":"Settings"},{"label":"Subuser Management","icon":"Users","section":"Settings"},{"label":"Teammates","icon":"UserPlus","section":"Settings"},{"label":"Mail Settings","icon":"Settings","section":"Settings"},{"label":"Tracking","icon":"MousePointerClick","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.sendgrid.com/settings/api_keys","sidebarActive":"API Keys","breadcrumb":"Settings / API Keys / Create API Key","bodyTitle":"Create API Key","bodySubtitle":"Give the key a name and choose what it can reach.","elements":[{"kind":"panel","title":"Create API Key","fields":[{"label":"API Key Name","value":"Awwtomation validation","placeholder":"My API Key","mono":false}],"checks":[{"label":"Full Access","checked":false},{"label":"Restricted Access","checked":false},{"label":"Billing Access","checked":false},{"label":"Email Address Validation Access","checked":true,"hint":"Read access to the reporting console, full access to validation endpoints"}],"buttons":[{"label":"Create & View","primary":true,"mark":true}]},{"kind":"note","text":"A Full Access key does not include validation. Awwtomation uses this second key only for the validation tools."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+Paste the main key into **API key**. Put the validation key, if you made one, into **Email Address Validation key (optional)**. Leave **Data residency (optional)** blank unless the key belongs to an EU data-residency subuser, in which case type `eu`.
+
+</Step>
+
+</Steps>
+
+## Add SendGrid to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **SendGrid** to open **Connect SendGrid**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="sendgrid" />
+
+**Check and connect.** As you paste, the form checks the credential with SendGrid and shows the account it reached, and whether the key can make changes or is read-only. **Connect SendGrid** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in SendGrid while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows SendGrid as Verified, labelled with your company or username, plus (EU) for an EU data-residency subuser. Ask for last week's sending stats: sendgrid_get_global_stats returns daily requests, delivered and opens instead of a 401 or 403.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 `{\"errors\":[{\"field\":null,\"message\":\"unauthorized\"}]}`, or a 403, when connecting","cause":"The key was mistyped, cut short or deleted, or SendGrid temporarily blocked it after repeated failed requests.","fix":"Create a new key under Settings, API Keys, Create API Key and paste the whole value, including the SG. prefix."},{"problem":"Awwtomation says the value doesn't look like a SendGrid key because it doesn't start with SG.","cause":"The API Key ID from the key list was copied instead of the key itself. The list never shows key values.","fix":"Create a new key and copy it from the API Key Created page while it is on screen."},{"problem":"Some tools answer 403 while others work","cause":"The key uses Restricted Access and does not include that area, for example Mail Send, Marketing or Suppressions.","fix":"On API Keys open the key's action menu, choose Edit API Key, raise the missing area and click Update, or create a Full Access key and reconnect."},{"problem":"send_mail answers 403 about the from address","cause":"The from address is not a verified single sender and is not on an authenticated domain.","fix":"Verify the sender (sendgrid_create_verified_sender emails a confirmation link) or authenticate the domain under Settings, Sender Authentication, then send again."},{"problem":"Sends fail with `User is not authorized to send mail based on their regional attribute`","cause":"The key belongs to an EU data-residency subuser but the connection is calling the global host.","fix":"Reconnect with eu in the Data residency (optional) field so calls go to api.eu.sendgrid.com."},{"problem":"Marketing Campaigns, Email Activity or validation tools say they aren't available to EU data-residency subusers","cause":"SendGrid serves those APIs from its global region only.","fix":"Use a global (non-EU) SendGrid account for those tools. Sending, templates, stats and suppressions keep working on the EU connection."},{"problem":"sendgrid_list_email_activity answers 403 with a Full Access key","cause":"The account has not bought SendGrid's Email Activity add-on, which the activity API needs.","fix":"Add the Email Activity add-on in SendGrid, or check the bounce, block, spam report and global unsubscribe lists instead."}]} />
+
+## Related links
+
+- [SendGrid API documentation](https://www.twilio.com/docs/sendgrid/ui/account-and-settings/api-keys)
+- [SendGrid credentials screen](https://app.sendgrid.com/settings/api_keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

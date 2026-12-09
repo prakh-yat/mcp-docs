@@ -1,0 +1,99 @@
+---
+title: "Postscript"
+description: "Connect Postscript to manage SMS subscribers, send text messages, trigger Flows with custom events, run compliance opt-outs, and manage webhooks."
+slug: "postscript"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://developers.postscript.io/docs/api-authentication"
+tagline: "Connect Postscript to manage SMS subscribers, send text messages, trigger Flows with custom events, run compliance opt-outs, and manage webhooks."
+---
+You end up with the Private Key half of a Postscript API security key pair, an sk_ string that you paste into Awwtomation's API key field.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.postscript.io/api/v2"},{"label":"Rate limits","value":"Up to 15 requests per second per token. Beyond that the API returns 429 \"Rate limit exceeded\"."}]} />
+
+## What you need
+
+- A Postscript account with the shop you want to connect already selected.
+- A role that can open the shop menu and reach **API**, such as shop owner or admin.
+- Partners only: a Partner API key issued by Postscript to approved Integration Partners. There is no self-serve way to create one, so request it from your Postscript contact.
+
+## Get your Postscript credentials
+
+<Steps>
+
+<Step>
+
+### Open the API page for your shop
+
+Sign in at **app.postscript.io** and select your **Shop Name** in the side menu, then select **API**. If you manage several shops, switch to the right one first with **Select Shop**.
+
+[Go to this page in Postscript](https://app.postscript.io/account/api)
+
+<StepScreen console={{"name":"Postscript","theme":"light","brand":"#5724E9","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Messaging","icon":"MessageSquare"},{"label":"Acquisition","icon":"Megaphone"},{"label":"Data & Insights","icon":"ChartBar"},{"label":"Brand Center","icon":"Palette"},{"label":"Integrations","icon":"Puzzle"},{"label":"Select Shop","icon":"ArrowLeftRight","section":"Northwind Supply"},{"label":"Shop Settings","icon":"Settings","section":"Northwind Supply"},{"label":"Billing","icon":"CreditCard","section":"Northwind Supply"},{"label":"API","icon":"Key","section":"Northwind Supply"}],"topbar":{"search":false,"searchPlaceholder":"Search","account":"Northwind Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.postscript.io/account/api","sidebarActive":"API","breadcrumb":"Northwind Supply / API","bodyTitle":"API Keys","bodySubtitle":"Security key pairs that authenticate API requests for this shop.","elements":[{"kind":"banner","tone":"info","text":"Keys are bound to the shop that is active when you create them."},{"kind":"toolbar","buttons":[{"label":"Create Security Key Pair","primary":true,"mark":true}]},{"kind":"table","head":["Label","Public Key","Private Key","Enabled","Created On"],"rows":[[{"t":"Zapier","sub":"Used by the ops team"},"pk_****9c31","Show",{"pill":"Enabled","tone":"success"},"Mar 4, 2026"],[{"t":"Old export script","sub":"Retired"},"pk_****41a7","Show",{"pill":"Disabled","tone":"neutral"},"Nov 18, 2025"]]},{"kind":"empty","text":"No key pairs yet","hint":"Create one to start calling the Postscript API."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a security key pair
+
+Select **Create Security Key Pair** on the right of the page, then confirm with **Yes**.
+
+<StepScreen console={{"name":"Postscript","theme":"light","brand":"#5724E9","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Messaging","icon":"MessageSquare"},{"label":"Acquisition","icon":"Megaphone"},{"label":"Data & Insights","icon":"ChartBar"},{"label":"Brand Center","icon":"Palette"},{"label":"Integrations","icon":"Puzzle"},{"label":"Select Shop","icon":"ArrowLeftRight","section":"Northwind Supply"},{"label":"Shop Settings","icon":"Settings","section":"Northwind Supply"},{"label":"Billing","icon":"CreditCard","section":"Northwind Supply"},{"label":"API","icon":"Key","section":"Northwind Supply"}],"topbar":{"search":false,"searchPlaceholder":"Search","account":"Northwind Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.postscript.io/account/api","sidebarActive":"API","breadcrumb":"Northwind Supply / API","bodyTitle":"API Keys","bodySubtitle":"Security key pairs that authenticate API requests for this shop.","elements":[{"kind":"modal","title":"Creating Key Pair","fields":[{"label":"Are you sure you want to create a new API Security Key Pair?","value":"","mono":false}],"buttons":[{"label":"Cancel","primary":false},{"label":"Yes","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Label the pair and reveal the private key
+
+Type a label such as **Awwtomation** in the **Label** column so you can track where the key is used. Select **Show** in the **Private Key** column and copy the `sk_` value.
+
+<StepScreen console={{"name":"Postscript","theme":"light","brand":"#5724E9","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Messaging","icon":"MessageSquare"},{"label":"Acquisition","icon":"Megaphone"},{"label":"Data & Insights","icon":"ChartBar"},{"label":"Brand Center","icon":"Palette"},{"label":"Integrations","icon":"Puzzle"},{"label":"Select Shop","icon":"ArrowLeftRight","section":"Northwind Supply"},{"label":"Shop Settings","icon":"Settings","section":"Northwind Supply"},{"label":"Billing","icon":"CreditCard","section":"Northwind Supply"},{"label":"API","icon":"Key","section":"Northwind Supply"}],"topbar":{"search":false,"searchPlaceholder":"Search","account":"Northwind Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.postscript.io/account/api","sidebarActive":"API","breadcrumb":"Northwind Supply / API","bodyTitle":"API Keys","bodySubtitle":"Security key pairs that authenticate API requests for this shop.","elements":[{"kind":"table","head":["Label","Public Key","Private Key","Enabled","Created On"],"rows":[[{"t":"Awwtomation","sub":"New"},"pk_****9c31","sk_****************4a2f",{"pill":"Enabled","tone":"success"},"Mar 4, 2026"]]},{"kind":"note","text":"Take the Private Key. The API rejects the Public Key."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+Put the private key in Awwtomation's **API key** field and leave **Shop token** blank.
+
+</Step>
+
+</Steps>
+
+## Add Postscript to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Postscript** to open **Connect Postscript**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="postscript" />
+
+**Check and connect.** As you paste, the form checks the credential with Postscript and shows the account it reached, and whether the key can make changes or is read-only. **Connect Postscript** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Postscript while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+The Postscript connector in Awwtomation shows Connected and a read call such as listing subscribers returns rows from the shop whose key you pasted.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized on every call","cause":"The Public Key was pasted instead of the Private Key, or the pair was disabled or deleted.","fix":"Open the shop menu, select API, check the row shows Enabled, and use Show in the Private Key column to copy the correct value."},{"problem":"Calls return data for the wrong store","cause":"A different shop was active when the key pair was created. Keys are bound to one shop.","fix":"Use Select Shop to switch to the right shop, create a key pair there, and reconnect Awwtomation with it."},{"problem":"429 with \"Rate limit exceeded\"","cause":"More than 15 requests per second on that token.","fix":"Space the calls out and retry. The limit is per token, so a partner key paired with a shop token shares one bucket."},{"problem":"Partner key returns 403 for a shop","cause":"The shop token header is missing or holds the shop's public key.","fix":"Put the partner key in API key and the shop's private key in Shop token."}]} />
+
+## Related links
+
+- [Postscript API documentation](https://developers.postscript.io/docs/api-authentication)
+- [Postscript credentials screen](https://app.postscript.io/account/api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

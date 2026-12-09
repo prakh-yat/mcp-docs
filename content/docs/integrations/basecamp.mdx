@@ -1,0 +1,139 @@
+---
+title: "Basecamp"
+description: "Connect Basecamp to run projects, to-dos, message boards, card tables, schedules, documents and Campfire chats, and see what is on your plate."
+slug: "basecamp"
+authKind: "oauth"
+category: "Productivity & Docs"
+providerDocsUrl: "https://github.com/basecamp/bc-api"
+tagline: "Connect Basecamp to run projects, to-dos, message boards, card tables, schedules, documents and Campfire chats, and see what is on your plate."
+---
+Nothing is typed into Awwtomation. You click Authorize with Basecamp, sign in, pick your account and approve Awwtomation on Basecamp's page. Awwtomation is already a registered Basecamp client, so there is no developer app, API key or callback URL to set up. If your account offers personal access tokens, one can go under More options instead, and a company that wants its own app can register one at Launchpad.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://3.basecampapi.com"}]} />
+
+## What you need
+
+- A Basecamp account on any plan. Basecamp 3, 4 and 5 all work; Basecamp 2 and Basecamp Classic do not
+- Pop-up blockers must allow the Basecamp sign-in window to open
+- Only if the AI should change anything: an owner or admin in Awwtomation to allow write actions
+
+## Get your Basecamp credentials
+
+<Steps>
+
+<Step>
+
+### Start the connection from Awwtomation
+
+Open the **Basecamp** connector in Awwtomation and click **Authorize with Basecamp**. There are no fields to fill in: no API key, no developer app and nothing to register. To keep the connection strictly read-only, open **More options** first and untick **Allow changes**.
+
+</Step>
+
+<Step>
+
+### Sign in to Basecamp in the pop-up
+
+The window opens on Basecamp's sign-in page. Sign in with the Basecamp login the AI should act as: it sees and does only what that person can in Basecamp.
+
+<StepScreen console={{"name":"Basecamp","theme":"light","brand":"#3ea552","sidebarDark":false,"nav":[{"icon":"LayoutDashboard","label":"Home"},{"icon":"Inbox","label":"Hey!"},{"icon":"Clock","label":"Activity"},{"icon":"User","label":"My Stuff"},{"icon":"Search","label":"Find"}],"topbar":{"account":"you@example.com","actions":[],"search":false}}} screen={{"bodySubtitle":"Sign in to continue to Awwtomation.","bodyTitle":"Sign in to Basecamp","breadcrumb":null,"elements":[{"kind":"panel","title":"Sign in","fields":[{"label":"Email address","mono":false,"placeholder":"you@example.com","value":"you@example.com"}],"buttons":[{"label":"Next","mark":true,"primary":true}],"checks":[]},{"kind":"note","text":"Awwtomation never sees your Basecamp password. Basecamp hands back a token once you approve."}],"sidebarActive":null,"url":"launchpad.37signals.com/signin"}} />
+
+</Step>
+
+<Step>
+
+### Pick your account and approve Awwtomation
+
+Basecamp names **Awwtomation** and asks for two things. Pick the **account** to connect, then choose **Full access** so the AI can add and change things once write actions are allowed, or **Read-only access** so it can look around but never change anything. Approve.
+
+<StepScreen console={{"name":"Basecamp","theme":"light","brand":"#3ea552","sidebarDark":false,"nav":[{"icon":"LayoutDashboard","label":"Home"},{"icon":"Inbox","label":"Hey!"},{"icon":"Clock","label":"Activity"},{"icon":"User","label":"My Stuff"},{"icon":"Search","label":"Find"}],"topbar":{"account":"you@example.com","actions":[],"search":false}}} screen={{"bodySubtitle":"Awwtomation is asking to use your Basecamp account.","bodyTitle":"Connect Awwtomation to Basecamp","breadcrumb":null,"elements":[{"kind":"panel","title":"Choose what Awwtomation can reach","fields":[{"label":"Account","mono":false,"placeholder":null,"value":"Acme"}],"checks":[{"checked":true,"label":"Full access","hint":"Can make changes, such as adding to-dos or moving cards."},{"checked":false,"label":"Read-only access","hint":"Can look around but cannot change a thing."}],"buttons":[{"label":"Approve","mark":true,"primary":true}]},{"kind":"note","text":"Awwtomation sees only what you can see in Basecamp, and does only what you can do."}],"sidebarActive":null,"url":"app.basecamp.com/oauth/authorizations/new"}} />
+
+</Step>
+
+<Step>
+
+### Confirm the account in Awwtomation
+
+Back in Awwtomation, if your login reaches more than one account, tick the one this connection is for and choose its workspace. Each Awwtomation workspace holds one Basecamp account, and a call aimed at another account is refused.
+
+</Step>
+
+<Step>
+
+### Or use a personal access token instead
+
+Prefer a token? Where your account offers them, open **app.basecamp.com/my/access_tokens** in Basecamp and make one. In Awwtomation open **More options**, paste it into **Personal access token** and connect: the sign-in step is skipped. A token has no refresh step, so when it ends or is revoked, make a new one and reconnect.
+
+[Go to this page in Basecamp](https://app.basecamp.com/my/access_tokens)
+
+<StepScreen console={{"name":"Basecamp","theme":"light","brand":"#3ea552","sidebarDark":false,"nav":[{"icon":"LayoutDashboard","label":"Home"},{"icon":"Inbox","label":"Hey!"},{"icon":"Clock","label":"Activity"},{"icon":"User","label":"My Stuff"},{"icon":"Search","label":"Find"}],"topbar":{"account":"you@example.com","actions":[],"search":false}}} screen={{"bodySubtitle":"Tokens act as you, with your access.","bodyTitle":"Access tokens","breadcrumb":"My Stuff / Access tokens","elements":[{"kind":"panel","title":"New access token","fields":[{"label":"Name","mono":false,"placeholder":null,"value":"Awwtomation"}],"buttons":[{"label":"Create token","mark":true,"primary":true}],"checks":[]},{"kind":"note","text":"Not every account offers tokens. If you do not see this page, sign in instead: it needs nothing else."}],"sidebarActive":"My Stuff","url":"app.basecamp.com/my/access_tokens"}} />
+
+</Step>
+
+<Step>
+
+### Or register your own app (optional)
+
+Company rules ask for your own app? Open **launchpad.37signals.com/integrations**, click **Register another application**, name it, tick **Basecamp** under products and set the redirect URI to `https://app.awwtomation.com/api/providers/basecamp/callback`. Copy its **Client ID** and **Client Secret** into **More options** in Awwtomation and click Authorize. Most people never need this.
+
+[Go to this page in Basecamp](https://launchpad.37signals.com/integrations)
+
+<StepScreen console={{"name":"Basecamp","theme":"light","brand":"#3ea552","sidebarDark":false,"nav":[{"icon":"LayoutDashboard","label":"Home"},{"icon":"Inbox","label":"Hey!"},{"icon":"Clock","label":"Activity"},{"icon":"User","label":"My Stuff"},{"icon":"Search","label":"Find"}],"topbar":{"account":"you@example.com","actions":[],"search":false}}} screen={{"bodySubtitle":"An app of your own, instead of Awwtomation's sign-in.","bodyTitle":"Register your application","breadcrumb":"Integrations / New","elements":[{"kind":"panel","title":"Your application","fields":[{"label":"Name of your application","mono":false,"placeholder":null,"value":"Acme Awwtomation"},{"label":"Redirect URI","mono":true,"placeholder":null,"value":"https://app.awwtomation.com/api/providers/basecamp/callback"}],"checks":[{"checked":true,"label":"Basecamp","hint":null}],"buttons":[{"label":"Register this app","mark":true,"primary":true}]}],"sidebarActive":null,"url":"launchpad.37signals.com/integrations/new"}} />
+
+</Step>
+
+<Step>
+
+### Check that Basecamp is connected
+
+The Basecamp card in Awwtomation reads **Connected**, with the account name and who signed in. Every Basecamp endpoint is a tool, plus one-call jobs such as `basecamp_get_project_overview` and `basecamp_add_todo` that take a project's name. Adding, editing, moving and trashing wait until an owner or admin allows write actions in Awwtomation.
+
+<StepScreen console={{"name":"Basecamp","theme":"light","brand":"#3ea552","sidebarDark":false,"nav":[{"icon":"LayoutDashboard","label":"Home"},{"icon":"Inbox","label":"Hey!"},{"icon":"Clock","label":"Activity"},{"icon":"User","label":"My Stuff"},{"icon":"Search","label":"Find"}],"topbar":{"account":"you@example.com","actions":[],"search":false}}} screen={{"bodyTitle":"Basecamp","breadcrumb":"Connectors / Basecamp","elements":[{"kind":"kv","title":"Connection","rows":[["Status","Connected"],["Account","Acme"],["Signed in as","You"],["Access","Read only until write actions are allowed"]]}],"sidebarActive":null,"url":"app.awwtomation.com"}} />
+
+</Step>
+
+</Steps>
+
+## Add Basecamp to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Basecamp** to open **Connect Basecamp**.
+
+**Details.** Fill in the form:
+
+<ConnectFields slug="basecamp" />
+
+**Accounts.** The form has no workspace step: you choose the Basecamp accounts to connect, and the workspace each one goes in, after you sign in.
+
+**Connect.** Click **Authorize with Basecamp**, sign in to Basecamp and approve the request. Basecamp signs in with OAuth, so an Owner or Admin has to connect it.
+
+### Choose the Basecamp accounts to connect
+
+After you sign in, Awwtomation lists the Basecamp accounts this login can reach under **Select Basecamp accounts to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each Basecamp account becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Basecamp while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Choose the permissions
+
+The connect form lists Basecamp's permissions as checkboxes, and Awwtomation asks for exactly the ones you tick. A tool whose permission is left out stays listed but fails when called, so keep the defaults unless you mean to narrow access.
+
+<ScopePicker slug="basecamp" />
+
+## Check the connection
+
+The Basecamp card in Awwtomation shows Connected with the account name. Asking the AI for the connection profile (`basecamp_connection_profile`) names the account and the person, and asking for your projects (`basecamp_list_projects`) lists them rather than an authorization error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The sign-in window never opens","cause":"A pop-up blocker is stopping the Basecamp sign-in window.","fix":"Allow pop-ups for Awwtomation in your browser and click Authorize with Basecamp again."},{"problem":"\"Your Basecamp sign-in has ended...\"","cause":"Awwtomation was disconnected in Basecamp, or Basecamp signed the login out after seeing an old sign-in used again.","fix":"Reconnect Basecamp in Awwtomation: one click on Authorize with Basecamp and approve."},{"problem":"\"Basecamp did not accept that token\"","cause":"The token was copied in part, was revoked, or has passed its expiry.","fix":"Make a new token at app.basecamp.com/my/access_tokens, copy all of it and connect again, or sign in instead."},{"problem":"\"That Basecamp login has no Basecamp accounts it can reach\"","cause":"The login signed in has no Basecamp account: it belongs only to another 37signals product, or the person was removed.","fix":"Sign in with the Basecamp ID that belongs to your account, or ask an admin to add you."},{"problem":"\"Basecamp could not find this account for this login\"","cause":"The account's trial or subscription has ended, or this person was removed from it. Basecamp answers 404 for all of these.","fix":"Check the account in Basecamp, then connect again."},{"problem":"A change answers 403","cause":"Either Read-only access was chosen on Basecamp's page or Allow changes was unticked, or the person may not do this in Basecamp (some changes are for admins, owners or the item's creator).","fix":"Reconnect Basecamp and choose Full access, or ask someone who is allowed. An owner or admin must also allow write actions in Awwtomation."},{"problem":"An item you can see in Basecamp answers 404","cause":"Basecamp hides what a person cannot see: a 404 means deleted, a wrong id, or not on that project.","fix":"Check the person is on the project in Basecamp. basecamp_search finds items by their words."},{"problem":"Launchpad refuses the redirect for your own app","cause":"A company's own app was registered with a different redirect URI.","fix":"At launchpad.37signals.com/integrations set the redirect URI to exactly https://app.awwtomation.com/api/providers/basecamp/callback, or leave the client fields empty and sign in with one click."}]} />
+
+## Related links
+
+- [Basecamp API documentation](https://github.com/basecamp/bc-api)
+- [Basecamp credentials screen](https://launchpad.37signals.com/signin)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,278 @@
+{
+  "slug": "algolia",
+  "credentialSummary": "You paste two values into Awwtomation: your Algolia Application ID and an API key (the Admin API key, the Write API key or a key you create), both copied from the API Keys page of the Algolia dashboard.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "An Algolia account with at least one application. Any plan works, including the free Build plan",
+    "Access to the application's API keys: the owner and admins see the Admin API key; other team members see the keys their role allows",
+    "Search analytics, A/B testing, the Usage API and infrastructure monitoring need a plan that includes them (Premium or Elevate for most)"
+  ],
+  "console": {
+    "name": "Algolia",
+    "entryUrl": "https://dashboard.algolia.com/account/api-keys",
+    "theme": "light",
+    "brand": "#003DFF",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "account": "Acme Store (ABCDE12345)",
+      "actions": [
+        "Docs",
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Home",
+        "icon": "Home"
+      },
+      {
+        "label": "Search",
+        "icon": "Search"
+      },
+      {
+        "label": "Data sources",
+        "icon": "Database"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in and pick the application",
+      "body": "Sign in at dashboard.algolia.com. If you have several applications, choose the one the AI should work on from the application menu at the top. One Awwtomation connection works on one application; connect again for another one.",
+      "url": "https://dashboard.algolia.com",
+      "screen": null
+    },
+    {
+      "title": "Open API Keys and copy the Application ID and a key",
+      "body": "Open **Settings**, then **API Keys**. Copy the **Application ID** at the top. Then copy the **Admin API key** to let the AI do everything, including managing API keys and A/B tests, or the **Write API key** for records, settings, synonyms, rules and analytics. The **Search API key** only searches.",
+      "url": "https://dashboard.algolia.com/account/api-keys",
+      "screen": {
+        "url": "dashboard.algolia.com/account/api-keys",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Use these keys to call Algolia's APIs. Keep the Admin API key secret.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Your API Keys",
+            "fields": [
+              {
+                "label": "Application ID",
+                "value": "ABCDE12345",
+                "placeholder": null,
+                "mono": true
+              },
+              {
+                "label": "Search API Key",
+                "value": "9f1c********************e2a7",
+                "placeholder": null,
+                "mono": true
+              },
+              {
+                "label": "Write API Key",
+                "value": "c41b********************07d3",
+                "placeholder": null,
+                "mono": true
+              },
+              {
+                "label": "Admin API Key",
+                "value": "e8a2********************5b10",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy Application ID",
+                "primary": false,
+                "mark": true
+              },
+              {
+                "label": "Copy Admin API Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Copy the Application ID and the key from the same page: a key only works with its own application."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Optional: create a key with fewer permissions",
+      "body": "To limit what the AI can do, click **All API Keys**, then create a new API key. Give it a description such as Awwtomation, tick the permissions (ACL) it should have, for example search, browse, listIndexes, settings, analytics and logs for read-only work, optionally limit it to some indices, and click **Create**. Paste that key into Awwtomation instead of the Admin API key.",
+      "url": "https://dashboard.algolia.com/account/api-keys",
+      "screen": {
+        "url": "dashboard.algolia.com/account/api-keys",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API Keys / All API Keys",
+        "bodyTitle": "All API Keys",
+        "bodySubtitle": "Create keys with their own permissions, indices and limits.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create API key",
+            "fields": [
+              {
+                "label": "Description",
+                "value": "Awwtomation",
+                "placeholder": "What this key is for",
+                "mono": false
+              },
+              {
+                "label": "ACL",
+                "value": "search, browse, listIndexes, settings, analytics, logs",
+                "placeholder": "Choose permissions",
+                "mono": false
+              },
+              {
+                "label": "Indices",
+                "value": "",
+                "placeholder": "All indices",
+                "mono": false
+              },
+              {
+                "label": "Max API calls/IP/hour",
+                "value": "",
+                "placeholder": "Unlimited",
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "A key without addObject, deleteObject, deleteIndex or editSettings cannot change your data, whatever the AI asks."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Optional: copy the Crawler credentials",
+      "body": "Only if the AI should manage the Algolia Crawler. On the left sidebar select **Data sources**, then **Crawler**, and open its **Settings** page. Copy the **Crawler user ID** and the **Crawler API key**: the Crawler has its own credentials, separate from the application's keys.",
+      "url": "https://dashboard.algolia.com/crawler/settings",
+      "screen": {
+        "url": "dashboard.algolia.com/crawler/settings",
+        "sidebarActive": "Data sources",
+        "breadcrumb": "Data sources / Crawler / Settings",
+        "bodyTitle": "Crawler settings",
+        "bodySubtitle": "Credentials for the Crawler API.",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Crawler API",
+            "rows": [
+              [
+                "Crawler user ID",
+                "3f9b2c1e-****-****-****-8a41d7e2c0b5"
+              ],
+              [
+                "Crawler API key",
+                "a7d0********************91ce"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste them into Awwtomation",
+      "body": "In Awwtomation, paste the **Application ID** and the **API key** and connect. Leave the analytics region blank: Awwtomation finds it. Crawler credentials and the Premium **Usage API key** and **Monitoring API key** go under **More options** when you need them. Awwtomation checks the key by reading its own permissions.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Admin API key",
+      "why": "Every permission, including managing API keys, the Admin key's IP allowlist and multi-cluster calls. Choose it when the AI should be able to do anything in the application."
+    },
+    {
+      "scope": "Write API key",
+      "why": "Records, indices, settings, synonyms, rules and analytics, but not API keys or security settings. A good default for day-to-day work."
+    },
+    {
+      "scope": "Search API key",
+      "why": "Searching only. It is public by design (it ships in websites), so it cannot change anything or read analytics."
+    },
+    {
+      "scope": "A key you create (ACL)",
+      "why": "Pick exactly the permissions the AI needs: search, browse, listIndexes, settings and logs to read; addObject, deleteObject, deleteIndex and editSettings to change data; analytics for search analytics and A/B tests; recommendation for Personalization; usage for usage statistics."
+    },
+    {
+      "scope": "Crawler user ID and API key",
+      "why": "Optional. The Crawler API uses its own Basic credentials from the Crawler's Settings page."
+    },
+    {
+      "scope": "Usage and Monitoring API keys",
+      "why": "Optional, Premium plans. Usage statistics and infrastructure metrics each use their own key from the API Keys page."
+    }
+  ],
+  "verify": "Awwtomation marks the connection Verified as Algolia app ABCDE12345 and notes the key's kind and permissions and the application's analytics region. Asking the AI to list your indices, or to search one, shows your data.",
+  "troubleshooting": [
+    {
+      "problem": "\"Algolia did not accept this Application ID and API key together.\"",
+      "cause": "The key belongs to another application, was copied incompletely, or was deleted.",
+      "fix": "Copy the Application ID and the key again from the same API Keys page and paste only the values."
+    },
+    {
+      "problem": "\"Algolia has no application with the Application ID ...\"",
+      "cause": "The Application ID is mistyped, or a key was pasted into the Application ID box.",
+      "fix": "Copy the Application ID from the top of the API Keys page: it is about ten capital letters and digits, like ABCDE12345."
+    },
+    {
+      "problem": "A tool answers 403 \"Invalid Application-ID or API key\" although the connection is verified",
+      "cause": "Algolia gives this answer when the key lacks the permission a call needs. The error from Awwtomation names the missing permission.",
+      "fix": "Reconnect with the Admin API key, or with a key that has that permission, or ask for something the current key can do."
+    },
+    {
+      "problem": "Analytics or A/B testing tools answer 401 or 402",
+      "cause": "The key lacks the analytics permission, or the plan does not include the Analytics or A/B testing API.",
+      "fix": "Use the Admin or Write API key or a key with the analytics permission; check the plan on the Billing page."
+    },
+    {
+      "problem": "\"The log processing region does not match\"",
+      "cause": "The application's analytics data lives in the other region (US or Europe).",
+      "fix": "Awwtomation retries the other region by itself. If it keeps happening, set Analytics region to us or eu under More options; the dashboard shows it on the Infrastructure page (dashboard.algolia.com/account/infrastructure/analytics)."
+    },
+    {
+      "problem": "\"The Crawler API uses its own credentials\"",
+      "cause": "A Crawler tool was used without the Crawler user ID and API key on the connection.",
+      "fix": "Copy both from Data sources, Crawler, Settings and add them under More options."
+    }
+  ],
+  "apiBaseUrl": "https://{APPLICATION_ID}.algolia.net",
+  "rateLimits": "Search and indexing scale with the plan and are not capped per minute for normal use, though indexing has per-application rate limits and keys can carry their own per-IP limit. The Analytics and A/B testing APIs allow 100 requests a minute per application. Agent Studio returns 429 with Retry-After when limited.",
+  "sources": [
+    "https://www.algolia.com/doc/rest-api/search",
+    "https://www.algolia.com/doc/rest-api/search/get-api-key",
+    "https://www.algolia.com/doc/rest-api/analytics",
+    "https://www.algolia.com/doc/rest-api/crawler",
+    "https://www.algolia.com/doc/rest-api/usage",
+    "https://www.algolia.com/doc/guides/security/api-keys",
+    "https://www.algolia.com/doc/guides/security/api-keys/in-depth/api-key-restrictions",
+    "https://www.algolia.com/doc/tools/crawler/getting-started/create-crawler",
+    "https://github.com/algolia/api-clients-automation/tree/main/specs"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "slug": "ecwid",
+  "credentialSummary": "You end up pasting your numeric Ecwid store ID and the secret token from your custom app's Details page into Awwtomation.",
+  "difficulty": "moderate",
+  "timeEstimate": "6 min",
+  "prerequisites": [
+    "A paid Ecwid plan. The REST API is not available on the Free plan",
+    "Store owner access, or a staff account with full control panel access",
+    "A custom app on the store. Ecwid creates one automatically the first time you open the app dashboard at my.ecwid.com/#develop-apps",
+    "For anything beyond the default permissions, a scope request emailed to Ecwid API support before the extra scopes appear on the app"
+  ],
+  "console": {
+    "name": "Ecwid by Lightspeed",
+    "entryUrl": "https://my.ecwid.com/#develop-apps",
+    "theme": "light",
+    "brand": "#0075FF",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search products, orders, settings",
+      "account": "Acme Supply Co",
+      "actions": ["Help", "Notifications"]
+    },
+    "nav": [
+      {"label": "Dashboard", "icon": "House", "section": "Store"},
+      {"label": "My Sales", "icon": "ShoppingBag", "section": "Store", "badge": "8"},
+      {"label": "Catalog", "icon": "Boxes", "section": "Store"},
+      {"label": "Marketing", "icon": "Megaphone", "section": "Store"},
+      {"label": "Reports", "icon": "ChartBar", "section": "Store"},
+      {"label": "Website", "icon": "Globe", "section": "Configuration"},
+      {"label": "Sales Channels", "icon": "Store", "section": "Configuration"},
+      {"label": "Apps", "icon": "Puzzle", "section": "Configuration"},
+      {"label": "Settings", "icon": "Settings", "section": "Configuration"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the app dashboard",
+      "body": "Sign in to the Ecwid control panel and open **Apps → Develop apps**, or go straight to **my.ecwid.com/#develop-apps**.",
+      "url": "https://my.ecwid.com/#develop-apps",
+      "screen": {
+        "url": "my.ecwid.com/#develop-apps",
+        "sidebarActive": "Apps",
+        "breadcrumb": "Apps / Develop apps",
+        "bodyTitle": "Develop apps",
+        "bodySubtitle": "Custom apps that give this store API access.",
+        "tabs": {"items": ["My apps", "App Market"], "active": "My apps"},
+        "elements": [
+          {"kind": "table", "head": ["Application", "Type", "Status", "Created"],
+           "rows": [
+             [{"t": "Acme Supply Co custom app", "sub": "custom-app-****-3f9a"}, "Custom", {"pill": "Installed", "tone": "success"}, "Mar 4, 2026"]
+           ]},
+          {"kind": "note", "text": "Ecwid generates your first custom app automatically the first time this page loads."}
+        ]
+      }
+    },
+    {
+      "title": "Open the app's Details page",
+      "body": "Click the custom app and open its **Details** page. Click **Install** first if the app is not installed on this store.",
+      "url": "https://my.ecwid.com/#develop-apps",
+      "screen": {
+        "url": "my.ecwid.com/#develop-apps",
+        "sidebarActive": "Apps",
+        "breadcrumb": "Apps / Develop apps / Acme Supply Co custom app",
+        "bodyTitle": "Details",
+        "bodySubtitle": "All settings on this page are read-only.",
+        "elements": [
+          {"kind": "banner", "tone": "info", "text": "This app is not installed on your store. Install it to generate access tokens."},
+          {"kind": "kv", "title": "Application keys", "rows": [
+            ["client_id", "custom-app-****-3f9a"],
+            ["client_secret", "****"],
+            ["Store ID", "10012345"]
+          ]},
+          {"kind": "toolbar", "buttons": [{"label": "Install", "primary": true, "mark": true}]},
+          {"kind": "note", "text": "Reinstalling the app issues new tokens and invalidates the old ones."}
+        ]
+      }
+    },
+    {
+      "title": "Copy the secret token",
+      "body": "In the **Access tokens** section copy the value next to **Secret token**. Ignore **Public token**, it only reads public storefront data.",
+      "url": "https://my.ecwid.com/#develop-apps",
+      "screen": {
+        "url": "my.ecwid.com/#develop-apps",
+        "sidebarActive": "Apps",
+        "breadcrumb": "Apps / Develop apps / Acme Supply Co custom app",
+        "bodyTitle": "Details",
+        "bodySubtitle": "All settings on this page are read-only.",
+        "elements": [
+          {"kind": "kv", "title": "Access tokens", "rows": [
+            ["Public token", "public_9dQ****WsGg"],
+            ["Secret token", "secret_EZWi****NBBM"]
+          ]},
+          {"kind": "panel", "title": "List of access scopes",
+           "fields": [],
+           "checks": [
+             {"label": "read_catalog", "checked": true, "hint": "Products, variations and categories."},
+             {"label": "update_catalog", "checked": true, "hint": null},
+             {"label": "read_orders", "checked": true, "hint": null},
+             {"label": "update_orders", "checked": true, "hint": null},
+             {"label": "read_store_profile", "checked": true, "hint": null},
+             {"label": "read_customers", "checked": false, "hint": "Email Ecwid API support to add missing scopes."}
+           ],
+           "buttons": []},
+          {"kind": "note", "text": "Access tokens do not expire and are tied to this one store."}
+        ]
+      }
+    },
+    {
+      "title": "Read your store ID",
+      "body": "Take the numeric **Store ID** from the footer of any Ecwid admin page, or from an admin URL such as `my.ecwid.com/store/10012345`.",
+      "url": "https://my.ecwid.com/"
+    },
+    {
+      "title": "Paste both values into Awwtomation",
+      "body": "In Awwtomation put the number into **Store ID** and the `secret_` value into **Secret token**, then click **Connect**.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {"scope": "read_catalog / update_catalog", "why": "Products, variations and categories."},
+    {"scope": "read_orders / update_orders", "why": "Order listing, status changes and fulfilment."},
+    {"scope": "read_customers / update_customers", "why": "Customer records."},
+    {"scope": "read_discount_coupons / update_discount_coupons", "why": "Discount coupon tools."},
+    {"scope": "read_store_profile / update_store_profile", "why": "Store settings and profile reads."}
+  ],
+  "verify": "The Ecwid card in Awwtomation flips to Connected, and a test call such as 'list products' returns items from your catalog.",
+  "troubleshooting": [
+    {"problem": "401 Unauthorized", "cause": "You used the public token, or the token belongs to a different store.", "fix": "Copy the Secret token from the Details page of the app installed on this exact store. Tokens are per store."},
+    {"problem": "403 Forbidden on a specific call", "cause": "The custom app does not hold that access scope.", "fix": "Email Ecwid API support to add the scope, reinstall the app, then reconnect with the newly issued secret token."},
+    {"problem": "Token stopped working suddenly", "cause": "The app was uninstalled and reinstalled, which regenerates both tokens.", "fix": "Copy the new secret token from the Details page and update the Awwtomation connection."},
+    {"problem": "'Store not found' or 404", "cause": "Wrong store ID.", "fix": "Re-read the store ID from the admin page footer, or paste an admin URL and let Awwtomation extract the number."},
+    {"problem": "The Develop apps page offers no API access", "cause": "The store is on the Free plan.", "fix": "Upgrade to any paid Ecwid plan, then reopen the app dashboard."}
+  ],
+  "apiBaseUrl": "https://app.ecwid.com/api/v3/{storeId}",
+  "rateLimits": null,
+  "sources": [
+    "https://docs.ecwid.com/get-started/make-your-first-api-request",
+    "https://docs.ecwid.com/get-started/set-up-your-dev-environment-in-ecwid",
+    "https://docs.ecwid.com/develop-apps/app-settings",
+    "https://docs.ecwid.com/develop-apps/app-dashboard",
+    "https://docs.ecwid.com/launch-apps/native-and-external-apps/access-store-data-from-the-app"
+  ]
+}

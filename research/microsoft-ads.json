@@ -1,0 +1,402 @@
+{
+ "slug": "microsoft-ads",
+ "credentialSummary": "You register an app in the Microsoft Entra admin center, request a developer token in Microsoft Advertising, copy the app's Application (client) ID, a client secret Value and the developer token into Awwtomation, then sign in with Microsoft and pick your ad account.",
+ "difficulty": "advanced",
+ "timeEstimate": "8 min",
+ "prerequisites": [
+  "A Microsoft Advertising account and the Microsoft account you sign in to it with (work, school or personal). Agency users: your login must reach the client accounts through your manager account.",
+  "The Super Admin role on that Microsoft Advertising account, or a Super Admin who will request the developer token for you.",
+  "A Microsoft Entra tenant you can register apps in: your organization's (members can register apps unless an admin turned that off), or, with only a personal account, a tenant of your own such as the Default Directory of an Azure account.",
+  "Awwtomation's Redirect URI from the connect form: https://app.awwtomation.com/api/providers/microsoft/callback"
+ ],
+ "console": {
+  "name": "Microsoft Entra admin center",
+  "entryUrl": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+  "theme": "light",
+  "brand": "#0078D4",
+  "sidebarDark": false,
+  "topbar": {
+   "search": true,
+   "searchPlaceholder": "Search resources, services, and docs",
+   "account": "ada@contoso.com",
+   "actions": [
+    "Settings",
+    "Help"
+   ]
+  },
+  "nav": [
+   {
+    "label": "Home",
+    "icon": "Home"
+   },
+   {
+    "label": "Overview",
+    "icon": "LayoutGrid",
+    "section": "Entra ID"
+   },
+   {
+    "label": "Users",
+    "icon": "User",
+    "section": "Entra ID"
+   },
+   {
+    "label": "Groups",
+    "icon": "Users",
+    "section": "Entra ID"
+   },
+   {
+    "label": "Enterprise apps",
+    "icon": "AppWindow",
+    "section": "Entra ID"
+   },
+   {
+    "label": "App registrations",
+    "icon": "LayoutGrid",
+    "section": "Entra ID"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": "Open App registrations",
+   "body": "Go to **entra.microsoft.com** and sign in. If you belong to several tenants, use the **Settings** icon in the top bar to switch to the one that should own the app. Open **Entra ID** > **App registrations** and select **New registration**.",
+   "url": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+   "screen": {
+    "url": "entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+    "sidebarActive": "App registrations",
+    "breadcrumb": "Home / App registrations",
+    "bodyTitle": "App registrations",
+    "tabs": {
+     "items": [
+      "All applications",
+      "Owned applications",
+      "Deleted applications"
+     ],
+     "active": "Owned applications"
+    },
+    "elements": [
+     {
+      "kind": "toolbar",
+      "buttons": [
+       {
+        "label": "New registration",
+        "primary": true,
+        "mark": true
+       },
+       {
+        "label": "Endpoints",
+        "primary": false
+       },
+       {
+        "label": "Refresh",
+        "primary": false
+       }
+      ]
+     },
+     {
+      "kind": "table",
+      "head": [
+       "Display name",
+       "Application (client) ID",
+       "Created on",
+       "Certificates & secrets"
+      ],
+      "rows": [
+       [
+        {
+         "t": "Marketing site",
+         "sub": "Single tenant only"
+        },
+        "4c5d****-****-****-****-****8e21",
+        "3/14/2026",
+        "Current"
+       ]
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "Owned applications lists the apps you registered yourself."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Register the app",
+   "body": "Enter a **Name** people will recognize, such as `Awwtomation`: Microsoft shows it when asking for access. Under **Supported account types** pick **Any Entra ID Tenant + Personal Microsoft accounts**, so whichever Microsoft account you use at ui.ads.microsoft.com can sign in, then select **Register**. **Single tenant only** works too for your organization's accounts, but then the app's **Directory (tenant) ID** goes into Awwtomation as well. No **API permissions** need adding: Microsoft Advertising's permission is asked for when you sign in.",
+   "url": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+   "screen": {
+    "url": "entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade",
+    "sidebarActive": "App registrations",
+    "breadcrumb": "Home / App registrations",
+    "bodyTitle": "Register an application",
+    "elements": [
+     {
+      "kind": "panel",
+      "title": "Name",
+      "note": "The user-facing display name for this application.",
+      "fields": [
+       {
+        "label": "Name",
+        "value": "Awwtomation",
+        "mono": false
+       }
+      ]
+     },
+     {
+      "kind": "panel",
+      "title": "Supported account types",
+      "fields": [
+       {
+        "label": "Who can use this application or access this API?",
+        "value": "Any Entra ID Tenant + Personal Microsoft accounts",
+        "hint": "Work, school and personal Microsoft accounts",
+        "mono": false
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Register",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Add Awwtomation's Redirect URI",
+   "body": "On the new app, open **Authentication** under **Manage**. On the **Redirect URI configuration** tab select **Add Redirect URI**, choose the **Web** tile, enter `https://app.awwtomation.com/api/providers/microsoft/callback` exactly as Awwtomation shows it, and select **Configure**.",
+   "url": null,
+   "screen": {
+    "url": "entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Authentication",
+    "sidebarActive": "App registrations",
+    "breadcrumb": "Home / App registrations / Awwtomation",
+    "bodyTitle": "Awwtomation | Authentication",
+    "tabs": {
+     "items": [
+      "Redirect URI configuration",
+      "Settings"
+     ],
+     "active": "Redirect URI configuration"
+    },
+    "elements": [
+     {
+      "kind": "modal",
+      "title": "Configure Web",
+      "fields": [
+       {
+        "label": "Redirect URI",
+        "value": "https://app.awwtomation.com/api/providers/microsoft/callback",
+        "mono": true
+       },
+       {
+        "label": "Front-channel logout URL",
+        "placeholder": "Leave empty",
+        "mono": true
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Configure",
+        "primary": true,
+        "mark": true
+       },
+       {
+        "label": "Cancel",
+        "primary": false
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "Choose Web, not Single-page application or Mobile and desktop: the address must match character for character."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Create a client secret",
+   "body": "Open **Certificates & secrets**, stay on **Client secrets** and select **New client secret**. Enter a description such as `Awwtomation`, choose when it expires (24 months at most; Microsoft recommends less than 12) and select **Add**. Copy the **Value** column straight away: Microsoft never shows it again. The **Secret ID** beside it is not the secret.",
+   "url": null,
+   "screen": {
+    "url": "entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Credentials",
+    "sidebarActive": "App registrations",
+    "breadcrumb": "Home / App registrations / Awwtomation",
+    "bodyTitle": "Awwtomation | Certificates & secrets",
+    "tabs": {
+     "items": [
+      "Certificates (0)",
+      "Client secrets (1)",
+      "Federated credentials (0)"
+     ],
+     "active": "Client secrets (1)"
+    },
+    "elements": [
+     {
+      "kind": "toolbar",
+      "buttons": [
+       {
+        "label": "New client secret",
+        "primary": true
+       }
+      ]
+     },
+     {
+      "kind": "table",
+      "head": [
+       "Description",
+       "Expires",
+       "Value",
+       "Secret ID"
+      ],
+      "rows": [
+       [
+        "Awwtomation",
+        "4/24/2027",
+        {
+         "t": "Kq8~****************************3fZa",
+         "sub": "Copy this one"
+        },
+        "7d1e****-****-****-****-****0b9c"
+       ]
+      ]
+     },
+     {
+      "kind": "banner",
+      "tone": "warn",
+      "text": "Client secret values cannot be viewed, except for immediately after creation. Be sure to save the secret when created before leaving the page."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Copy the Application (client) ID",
+   "body": "Open **Overview** and copy the **Application (client) ID**. You only need the **Directory (tenant) ID** if you chose **Single tenant only**.",
+   "url": null,
+   "screen": {
+    "url": "entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Overview",
+    "sidebarActive": "App registrations",
+    "breadcrumb": "Home / App registrations / Awwtomation",
+    "bodyTitle": "Awwtomation",
+    "bodySubtitle": "Overview",
+    "elements": [
+     {
+      "kind": "kv",
+      "title": "Essentials",
+      "rows": [
+       [
+        "Display name",
+        "Awwtomation"
+       ],
+       [
+        "Application (client) ID",
+        "2f6c****-****-****-****-****a91d"
+       ],
+       [
+        "Directory (tenant) ID",
+        "72f9****-****-****-****-****1db4"
+       ],
+       [
+        "Client credentials",
+        "0 certificate, 1 secret"
+       ],
+       [
+        "Redirect URIs",
+        "1 web, 0 spa, 0 public client"
+       ]
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "The Application (client) ID is a GUID. A value with a tilde in it is a client secret."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Request a developer token in Microsoft Advertising",
+   "body": "Microsoft Advertising wants a developer token on every call as well as your sign-in. Sign in at **ui.ads.microsoft.com** as a **Super Admin**, open **Settings** in the left rail, then **Developer settings**. Choose yourself under **Select user**, read the **Microsoft Developer Services Agreement** and select **Request Developer Token**. It is usually issued at once; copy the value shown under **Developer token**. Not a Super Admin? Ask one on your account to request it for you.",
+   "url": "https://ads.microsoft.com/cc/Settings/DevSettings",
+   "screen": null
+  },
+  {
+   "title": "Fill in Awwtomation and sign in",
+   "body": "In Awwtomation put the ID in **Application (client) ID**, the secret's Value in **Client secret Value** and the token in **Developer token** (the **Directory (tenant) ID** under **More options** only for a Single tenant only app). Select **Sign in with Microsoft**, pick the account you use for Microsoft Advertising and select **Accept**. Awwtomation then lists every ad account that login reaches, including client accounts linked to your manager account: tick the ones to connect and the workspace each goes in.",
+   "url": null,
+   "screen": null
+  }
+ ],
+ "scopeNotes": [
+  {
+   "scope": "https://ads.microsoft.com/msads.manage",
+   "why": "Microsoft Advertising's one permission: read and manage the ad accounts your login can open (campaigns, reports, keyword research, billing). It grants nothing your login cannot already do at ui.ads.microsoft.com."
+  },
+  {
+   "scope": "offline_access",
+   "why": "Makes Microsoft issue a refresh token, so the connection keeps working after the access token expires within about an hour."
+  },
+  {
+   "scope": "openid",
+   "why": "Sign-in: tells Awwtomation which Microsoft account approved access."
+  },
+  {
+   "scope": "profile",
+   "why": "Sign-in: the account's name and tenant, used to label the connection and to send renewals to the right organization."
+  },
+  {
+   "scope": "email",
+   "why": "Sign-in: the account's address, shown on the connection."
+  }
+ ],
+ "verify": "Awwtomation shows Microsoft Ads as Connected under the ad account's name and number, and microsoft_ads_account_overview returns the account's currency, time zone and campaigns.",
+ "troubleshooting": [
+  {
+   "problem": "\"Microsoft Advertising did not accept the sign-in or the developer token\"",
+   "cause": "Error 105 (InvalidCredentials): the developer token is the sandbox one (BBD37VB98) or not active yet, or you signed in with a Microsoft account that has no Microsoft Advertising access.",
+   "fix": "Copy the production token from **Settings** > **Developer settings** at ui.ads.microsoft.com, check it shows as active, and sign in with the account you use there."
+  },
+  {
+   "problem": "\"The app needs access to a service that your organization has not subscribed to or enabled\"",
+   "cause": "Microsoft answered AADSTS650052: the Microsoft Advertising app is not set up in your organization's Entra tenant.",
+   "fix": "An Entra admin adds it once with Microsoft Graph: `POST https://graph.microsoft.com/v1.0/servicePrincipals` with body `{\"appId\": \"d42ffc93-c136-491d-b4fd-6f18168c68fd\"}`, as Microsoft's Advertising docs describe. Then connect again."
+  },
+  {
+   "problem": "\"The app's redirect URI does not match\"",
+   "cause": "Microsoft answered AADSTS50011: Awwtomation's callback is not registered as a Web redirect URI on the app, or differs by a character.",
+   "fix": "Open **Authentication**, select **Add Redirect URI**, choose **Web**, enter `https://app.awwtomation.com/api/providers/microsoft/callback` and select **Configure**, then connect again."
+  },
+  {
+   "problem": "\"Microsoft did not accept the app's client secret\"",
+   "cause": "The **Secret ID** went in instead of the secret's **Value** (AADSTS7000215), or the secret expired (AADSTS7000222).",
+   "fix": "Under **Certificates & secrets** create a new client secret, copy its **Value** right away and connect again with it."
+  },
+  {
+   "problem": "No ad accounts in the list",
+   "cause": "The Microsoft account you signed in with is not a user on any Microsoft Advertising account, or every account it reaches is closed.",
+   "fix": "Sign in at ui.ads.microsoft.com with the same account to check what it can open, then connect again with the right one."
+  },
+  {
+   "problem": "\"Microsoft Advertising would not reach this ad account through the manager account it was listed under\"",
+   "cause": "Error 1029 or 1490: the account link to your manager account changed after you connected.",
+   "fix": "Reconnect Microsoft Ads and pick the account again, so Awwtomation records the manager account you reach it through."
+  },
+  {
+   "problem": "\"Microsoft Advertising is limiting calls for this user\"",
+   "cause": "Error 117 (CallRateExceeded): too many calls in a minute.",
+   "fix": "Wait a minute and try again. Ask for many ids in one call, and use reports instead of one call per item."
+  }
+ ],
+ "apiBaseUrl": "https://campaign.api.bingads.microsoft.com/CampaignManagement/v13",
+ "rateLimits": "Microsoft throttles per user and per customer in a sliding 60-second window (error 117: wait 60 seconds), limits reports in flight per account (error 207) and bulk downloads and uploads per account per period (error 4204: wait up to 15 minutes). The exact numbers are not published.",
+ "sources": [
+  "https://learn.microsoft.com/en-us/advertising/guides/get-started",
+  "https://learn.microsoft.com/en-us/advertising/guides/authentication-oauth-register",
+  "https://learn.microsoft.com/en-us/advertising/guides/authentication-oauth-consent",
+  "https://learn.microsoft.com/en-us/advertising/guides/authentication-oauth-get-tokens",
+  "https://learn.microsoft.com/en-us/advertising/guides/services-protocol",
+  "https://learn.microsoft.com/en-us/advertising/guides/handle-service-errors-exceptions",
+  "https://learn.microsoft.com/en-us/advertising/guides/migrate-to-rest",
+  "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+ ]
+}

@@ -1,0 +1,105 @@
+---
+title: "Buffer"
+description: "Connect Buffer to schedule and publish posts across your social channels, run the full post lifecycle, and track performance."
+slug: "buffer"
+authKind: "credentials"
+category: "Ads & Social"
+providerDocsUrl: "https://developers.buffer.com"
+tagline: "Connect Buffer to schedule and publish posts across your social channels, run the full post lifecycle, and track performance."
+---
+One Buffer personal API key, the Bearer token you paste into Awwtomation's Personal API key field.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.buffer.com"},{"label":"Rate limits","value":"Per client: 100 requests per 15 minutes on every plan, 250 requests per 24 hours (500 on Team), and 3,000 / 7,500 / 15,000 requests per 30 days on Free / Essentials / Team."}]} />
+
+## What you need
+
+- A Buffer account. Free works, and allows 1 personal key, Essentials 3, Team 5
+- The key acts on your own Buffer account and reaches every organization and channel in it
+- Personal keys always carry an expiry, so plan to reconnect when it lapses
+
+## Get your Buffer credentials
+
+<Steps>
+
+<Step>
+
+### Open Buffer's API settings
+
+Click the **profile icon** in the lower-left corner of the dashboard and choose **API**.
+
+[Go to this page in Buffer](https://publish.buffer.com/settings/api)
+
+<StepScreen console={{"name":"Buffer","theme":"light","brand":"#2C4BFF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Create","icon":"SquarePen"},{"label":"Publish","icon":"CalendarDays"},{"label":"Community","icon":"MessagesSquare"},{"label":"Analytics","icon":"ChartBar"},{"label":"Start Page","icon":"Link"},{"label":"Connect more channels","icon":"Plus","section":"Channels"}],"topbar":{"search":false,"searchPlaceholder":null,"account":"Acme Studio","actions":["Notifications","Help"]}}} screen={{"url":"publish.buffer.com","sidebarActive":"Publish","breadcrumb":null,"bodyTitle":"Queue","bodySubtitle":"Posts scheduled across your connected channels.","tabs":{"items":["Queue","Drafts","Sent","Approvals"],"active":"Queue"},"elements":[{"kind":"panel","title":"vikas@acme.com","fields":[],"checks":[],"buttons":[{"label":"Switch organization","primary":false},{"label":"Channels","primary":false},{"label":"Plans and Billing","primary":false},{"label":"Settings","primary":false},{"label":"API","primary":false,"mark":true},{"label":"Log out","primary":false}]},{"kind":"note","text":"The account menu sits behind the avatar at the bottom of the left rail."}]}} />
+
+</Step>
+
+<Step>
+
+### Start a new personal key
+
+Open the **Personal Access** tab and click **+ New Key** in the **Keys** section.
+
+[Go to this page in Buffer](https://publish.buffer.com/settings/api)
+
+<StepScreen console={{"name":"Buffer","theme":"light","brand":"#2C4BFF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Create","icon":"SquarePen"},{"label":"Publish","icon":"CalendarDays"},{"label":"Community","icon":"MessagesSquare"},{"label":"Analytics","icon":"ChartBar"},{"label":"Start Page","icon":"Link"},{"label":"Connect more channels","icon":"Plus","section":"Channels"}],"topbar":{"search":false,"searchPlaceholder":null,"account":"Acme Studio","actions":["Notifications","Help"]}}} screen={{"url":"publish.buffer.com/settings/api","sidebarActive":"Publish","breadcrumb":"Settings / API","bodyTitle":"API","bodySubtitle":"Personal keys and OAuth clients for this Buffer account.","tabs":{"items":["Personal Access","App Clients"],"active":"Personal Access"},"elements":[{"kind":"banner","tone":"info","text":"API usage: 412 of 3,000 requests in the current 30 day window. Keys and Active Integrations share this limit."},{"kind":"toolbar","buttons":[{"label":"+ New Key","primary":true,"mark":true}]},{"kind":"table","head":["Name","Key","Permissions","Status","Expires"],"rows":[[{"t":"Zapier","sub":"Personal key"},"****91be","All",{"pill":"Active","tone":"success"},"Nov 2, 2026"],[{"t":"n8n workflow","sub":"Personal key"},"****3d70","All",{"pill":"Expiring","tone":"warn"},"Sep 14, 2026"]]},{"kind":"note","text":"Free allows 1 personal key, Essentials 3, Team 5."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the key, keep the permissions, pick an expiry
+
+Name the key `Awwtomation` and leave every box under **Permissions** ticked. Set the expiry to **1 year**, then click **Generate API Key**.
+
+[Go to this page in Buffer](https://publish.buffer.com/settings/api)
+
+<StepScreen console={{"name":"Buffer","theme":"light","brand":"#2C4BFF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Create","icon":"SquarePen"},{"label":"Publish","icon":"CalendarDays"},{"label":"Community","icon":"MessagesSquare"},{"label":"Analytics","icon":"ChartBar"},{"label":"Start Page","icon":"Link"},{"label":"Connect more channels","icon":"Plus","section":"Channels"}],"topbar":{"search":false,"searchPlaceholder":null,"account":"Acme Studio","actions":["Notifications","Help"]}}} screen={{"url":"publish.buffer.com/settings/api","sidebarActive":"Publish","breadcrumb":"Settings / API","bodyTitle":"API","bodySubtitle":"Personal keys and OAuth clients for this Buffer account.","tabs":{"items":["Personal Access","App Clients"],"active":"Personal Access"},"elements":[{"kind":"modal","title":"Create a Personal Key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"e.g. n8n workflow","mono":false},{"label":"Expiration","value":"1 year","placeholder":"7 days, 30 days, 60 days, 90 days, 1 year","mono":false}],"checks":[{"label":"postsRead / postsWrite","checked":true,"hint":"Read, schedule, update and delete posts."},{"label":"ideasRead / ideasWrite","checked":true,"hint":"Read and write ideas in the content pool."},{"label":"accountRead / accountWrite","checked":true,"hint":"Organizations and channels."},{"label":"insightsRead","checked":true,"hint":"Post and channel performance."}],"buttons":[{"label":"Cancel","primary":false},{"label":"Generate API Key","primary":true,"mark":true}]},{"kind":"note","text":"All permissions are ticked by default."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key into Awwtomation
+
+Click **Copy key** in the dialog. Paste the token into Awwtomation's **Personal API key** field and save.
+
+<StepScreen console={{"name":"Buffer","theme":"light","brand":"#2C4BFF","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Create","icon":"SquarePen"},{"label":"Publish","icon":"CalendarDays"},{"label":"Community","icon":"MessagesSquare"},{"label":"Analytics","icon":"ChartBar"},{"label":"Start Page","icon":"Link"},{"label":"Connect more channels","icon":"Plus","section":"Channels"}],"topbar":{"search":false,"searchPlaceholder":null,"account":"Acme Studio","actions":["Notifications","Help"]}}} screen={{"url":"publish.buffer.com/settings/api","sidebarActive":"Publish","breadcrumb":"Settings / API","bodyTitle":"API","bodySubtitle":"Personal keys and OAuth clients for this Buffer account.","elements":[{"kind":"banner","tone":"warn","text":"Buffer will not show this token again."},{"kind":"modal","title":"Your new personal key","fields":[{"label":"API key","value":"****4a2f","mono":true}],"buttons":[{"label":"Copy key","primary":true,"mark":true},{"label":"Done","primary":false}]},{"kind":"note","text":"The value is masked on screen. Copy key still copies the whole token."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Buffer to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Buffer** to open **Connect Buffer**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="buffer" />
+
+**Check and connect.** As you paste, the form checks the credential with Buffer and shows the account it reached, and whether the key can make changes or is read-only. **Connect Buffer** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Buffer while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+The Buffer connector in Awwtomation shows Connected. Asking it to list your channels returns the social accounts you have linked in Buffer.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The key expired, was revoked, or the Authorization header lost the token.","fix":"Create a fresh personal key on Settings then API, and reconnect in Awwtomation."},{"problem":"429 Too Many Requests","cause":"You crossed one of Buffer's three windows: 15 minute, 24 hour or 30 day.","fix":"The 429 body names the window that was exhausted. Wait it out, or ask Buffer developer support for a higher limit."},{"problem":"Buffer refuses to create another key","cause":"Your plan's key allowance is used up: 1 on Free, 3 on Essentials, 5 on Team.","fix":"Delete a key you no longer use, or upgrade the plan."},{"problem":"Posts land on the wrong brand","cause":"The personal key spans every organization on the account.","fix":"Name the channel or organization explicitly in your prompt. The credential cannot be narrowed."},{"problem":"You want to revoke access later","cause":"Keys and connected clients are managed in two places on the same tab.","fix":"Delete the key under Keys, or remove the entry under Active Integrations, which revokes access straight away."}]} />
+
+## Related links
+
+- [Buffer API documentation](https://developers.buffer.com)
+- [Buffer credentials screen](https://publish.buffer.com/settings/api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

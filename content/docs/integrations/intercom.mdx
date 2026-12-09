@@ -1,0 +1,103 @@
+---
+title: "Intercom"
+description: "Connect Intercom to manage conversations, tickets, contacts, and companies, and publish help center articles and news. MCP setup for Claude and ChatGPT."
+slug: "intercom"
+authKind: "credentials"
+category: "Support & Messaging"
+providerDocsUrl: "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication"
+tagline: "Connect Intercom to manage conversations, tickets, contacts, and companies, and publish help center articles and news."
+---
+You paste the Access Token that Intercom's Developer Hub issues for a private app installed on your workspace, plus the one-word data region (us, eu or au) that workspace is hosted in.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.intercom.io"},{"label":"Rate limits","value":"Private apps get 10,000 API calls per minute per app and 25,000 per minute across the whole workspace, refilled in 10-second windows."}]} />
+
+## What you need
+
+- An Intercom workspace on any plan. The Developer Hub is free.
+- A teammate account that can create apps in that workspace (Owner or Admin).
+- Knowing which region hosts your workspace: US, EU or Australia.
+
+## Get your Intercom credentials
+
+<Steps>
+
+<Step>
+
+### Open the Intercom Developer Hub
+
+Sign in to Intercom and go to **app.intercom.com/a/apps/_/developer-hub**. Click **Your apps** in the sidebar.
+
+[Go to this page in Intercom](https://app.intercom.com/a/apps/_/developer-hub/app-packages)
+
+<StepScreen console={{"name":"Intercom Developer Hub","theme":"light","brand":"#000CE1","sidebarDark":false,"nav":[{"label":"Your apps","icon":"Boxes"},{"label":"Basic information","icon":"FileText","section":"Configure"},{"label":"Authentication","icon":"Key","section":"Configure"},{"label":"Canvas Kit","icon":"Layers","section":"Configure"},{"label":"Webhooks","icon":"Zap","section":"Configure"},{"label":"Your workspaces","icon":"Building2","section":"Test and publish"},{"label":"App Store listing","icon":"Store","section":"Test and publish"},{"label":"Submit for review","icon":"Shield","section":"Test and publish"}],"topbar":{"search":false,"account":"Acme Support","actions":["Documentation","Help"]}}} screen={{"url":"app.intercom.com/a/apps/_/developer-hub/app-packages","sidebarActive":"Your apps","breadcrumb":null,"bodyTitle":"Your apps","bodySubtitle":"Apps you have built on the Intercom platform.","elements":[{"kind":"toolbar","buttons":[{"label":"New app","primary":true,"mark":true}]},{"kind":"table","head":["App","Workspace","Type","Status"],"rows":[[{"t":"Reporting sync","sub":"Created Mar 4, 2026"},"Acme Support","Private",{"pill":"Installed","tone":"success"}],[{"t":"Billing lookup","sub":"Created Jan 9, 2026"},"Acme Support","Private",{"pill":"Not installed","tone":"neutral"}]]},{"kind":"note","text":"Click New app to start a fresh one for Awwtomation."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a private app for Awwtomation
+
+Click **New app**, type `Awwtomation` in the name field, and pick your workspace from the **Workspace** dropdown. Click **Create app**.
+
+[Go to this page in Intercom](https://app.intercom.com/a/apps/_/developer-hub/app-packages)
+
+<StepScreen console={{"name":"Intercom Developer Hub","theme":"light","brand":"#000CE1","sidebarDark":false,"nav":[{"label":"Your apps","icon":"Boxes"},{"label":"Basic information","icon":"FileText","section":"Configure"},{"label":"Authentication","icon":"Key","section":"Configure"},{"label":"Canvas Kit","icon":"Layers","section":"Configure"},{"label":"Webhooks","icon":"Zap","section":"Configure"},{"label":"Your workspaces","icon":"Building2","section":"Test and publish"},{"label":"App Store listing","icon":"Store","section":"Test and publish"},{"label":"Submit for review","icon":"Shield","section":"Test and publish"}],"topbar":{"search":false,"account":"Acme Support","actions":["Documentation","Help"]}}} screen={{"url":"app.intercom.com/a/apps/_/developer-hub/app-packages","sidebarActive":"Your apps","breadcrumb":null,"bodyTitle":"Your apps","bodySubtitle":"Apps you have built on the Intercom platform.","elements":[{"kind":"modal","title":"New app","fields":[{"label":"App name","value":"Awwtomation","mono":false},{"label":"Workspace","value":"Acme Support","mono":false}],"buttons":[{"label":"Cancel","primary":false},{"label":"Create app","primary":true,"mark":true}]},{"kind":"note","text":"One app installs on one workspace. Create a second app for a second workspace."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Access Token
+
+In the app sidebar open **Configure → Authentication**. Copy the value shown under **Access Token**.
+
+[Go to this page in Intercom](https://app.intercom.com/a/apps/_/developer-hub/app-packages)
+
+<StepScreen console={{"name":"Intercom Developer Hub","theme":"light","brand":"#000CE1","sidebarDark":false,"nav":[{"label":"Your apps","icon":"Boxes"},{"label":"Basic information","icon":"FileText","section":"Configure"},{"label":"Authentication","icon":"Key","section":"Configure"},{"label":"Canvas Kit","icon":"Layers","section":"Configure"},{"label":"Webhooks","icon":"Zap","section":"Configure"},{"label":"Your workspaces","icon":"Building2","section":"Test and publish"},{"label":"App Store listing","icon":"Store","section":"Test and publish"},{"label":"Submit for review","icon":"Shield","section":"Test and publish"}],"topbar":{"search":false,"account":"Acme Support","actions":["Documentation","Help"]}}} screen={{"url":"app.intercom.com/a/apps/_/developer-hub/tc9x4k2p/authentication","sidebarActive":"Authentication","breadcrumb":"Your apps / Awwtomation / Configure","bodyTitle":"Authentication","bodySubtitle":"How this app proves who it is when it calls the Intercom API.","elements":[{"kind":"banner","tone":"info","text":"Awwtomation is installed on Acme Support. The token below reads and writes that workspace."},{"kind":"panel","title":"Access Token","fields":[{"label":"Access Token","value":"dG9rOmFiYzEyM****4f2c","placeholder":null,"mono":true}],"checks":[{"label":"Use OAuth","checked":false,"hint":"Leave off. A private app authenticates with the Access Token above."}],"buttons":[{"label":"Regenerate token","primary":false},{"label":"Copy","primary":true,"mark":true}]},{"kind":"kv","title":"App details","rows":[["App ID","tc9x****"],["Type","Private"],["Installed on","Acme Support"]]},{"kind":"note","text":"The same token is repeated under Test and publish → Your workspaces."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token and region into Awwtomation
+
+Paste the token into **Access token**, then set **Data region** to `us`, `eu` or `au` to match your workspace. Leave the region blank for US.
+
+</Step>
+
+</Steps>
+
+## Add Intercom to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Intercom** to open **Connect Intercom**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="intercom" />
+
+**Check and connect.** As you paste, the form checks the credential with Intercom and shows the account it reached, and whether the key can make changes or is read-only. **Connect Intercom** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Intercom while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+The Intercom connection flips to Connected in Awwtomation and its tools appear. Listing recent conversations returns real records from that workspace.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized on every call","cause":"The token belongs to a workspace in a different data region than the one selected, or it was truncated when copied.","fix":"Re-copy the whole Access Token from Configure → Authentication, then set Data region to us, eu or au to match your workspace. Each region has its own host: api.intercom.io, api.eu.intercom.io, api.au.intercom.io."},{"problem":"403 Forbidden on some endpoints only","cause":"The app does not hold the permission that endpoint requires.","fix":"Open the app in the Developer Hub, tick the missing read and write permissions, save, then reconnect in Awwtomation."},{"problem":"No Access Token shown on the Authentication page","cause":"The app was never installed on a workspace.","fix":"Go to Test and publish → Your workspaces and click Install app next to the workspace you want. The token then appears beside it."},{"problem":"The connection stopped working after someone clicked Regenerate token","cause":"Regenerating issues a new Access Token and invalidates the old one.","fix":"Copy the new token from Configure → Authentication and update the Awwtomation connection."}]} />
+
+## Related links
+
+- [Intercom API documentation](https://developers.intercom.com/docs/build-an-integration/learn-more/authentication)
+- [Intercom credentials screen](https://app.intercom.com/a/apps/_/developer-hub/app-packages)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,196 @@
+{
+  "slug": "sentry",
+  "credentialSummary": "You paste one value into Awwtomation: a Sentry personal token, made under Settings, Account, Personal Tokens. If you belong to several organizations, you then choose which one the connection is for.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Sentry account on any plan, the free Developer plan included",
+    "To change settings or delete things, a role in the organization that allows it: a token can only do what the person who made it can",
+    "For a self-hosted Sentry, its address, reachable from the internet over https"
+  ],
+  "console": {
+    "name": "Sentry",
+    "entryUrl": "https://sentry.io/settings/account/api/auth-tokens/",
+    "theme": "light",
+    "brand": "#362D59",
+    "sidebarDark": true,
+    "topbar": {
+      "search": false,
+      "account": "Sam Lee",
+      "actions": ["Help"]
+    },
+    "nav": [
+      { "label": "Issues", "icon": "Bug" },
+      { "label": "Explore", "icon": "Search" },
+      { "label": "Dashboards", "icon": "LayoutDashboard" },
+      { "label": "Insights", "icon": "Gauge" },
+      { "label": "Settings", "icon": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Personal Tokens",
+      "body": "Sign in to [Sentry](https://sentry.io), click your **name** at the top of the sidebar and choose **User settings**, then **Personal Tokens** under API. The link above opens the page directly. Click **Create New Token**.",
+      "url": "https://sentry.io/settings/account/api/auth-tokens/",
+      "screen": {
+        "url": "sentry.io/settings/account/api/auth-tokens",
+        "sidebarActive": "Settings",
+        "breadcrumb": "User settings / Personal Tokens",
+        "bodyTitle": "Personal Tokens",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              { "label": "Create New Token", "primary": true, "mark": true }
+            ]
+          },
+          {
+            "kind": "empty",
+            "text": "You haven't created any authentication tokens yet.",
+            "hint": "Personal tokens let you use the Sentry API as yourself."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the token and choose its permissions",
+      "body": "Enter a name such as **Awwtomation**. For reading only, set **Project**, **Team**, **Issue & Event**, **Organization**, **Member** and **Alerts** to **Read**. So the AI can also resolve issues and make releases, set them to **Admin**, **Release** to **Admin** and **Alerts** to **Read & Write**. Sentry does not let you edit a personal token later. Click **Create Token**.",
+      "url": "https://sentry.io/settings/account/api/auth-tokens/new-token/",
+      "screen": {
+        "url": "sentry.io/settings/account/api/auth-tokens/new-token",
+        "sidebarActive": "Settings",
+        "breadcrumb": "User settings / Personal Tokens / New",
+        "bodyTitle": "Create New Personal Token",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "General",
+            "fields": [
+              { "label": "Name", "value": "Awwtomation" }
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Permissions",
+            "fields": [
+              { "label": "Project", "value": "Admin" },
+              { "label": "Team", "value": "Admin" },
+              { "label": "Release", "value": "Admin" },
+              { "label": "Issue & Event", "value": "Admin" },
+              { "label": "Organization", "value": "Admin" },
+              { "label": "Member", "value": "Admin" },
+              { "label": "Alerts", "value": "Read & Write" }
+            ],
+            "buttons": [
+              { "label": "Create Token", "primary": true, "mark": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "Copy the token now. It starts with **sntryu_**, and Sentry shows it only once.",
+      "url": "https://sentry.io/settings/account/api/auth-tokens/",
+      "screen": {
+        "url": "sentry.io/settings/account/api/auth-tokens",
+        "sidebarActive": "Settings",
+        "breadcrumb": "User settings / Personal Tokens",
+        "bodyTitle": "Your new Personal Token",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "For security, this token is only shown once. Copy it now."
+          },
+          {
+            "kind": "panel",
+            "title": "Generated token",
+            "fields": [
+              { "label": "Token", "value": "sntryu_••••••••••••••••••••••••••••••••a7c4", "mono": true }
+            ],
+            "buttons": [
+              { "label": "Copy", "primary": true, "mark": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation and choose the organization",
+      "body": "In Awwtomation, paste the token into **Personal token** and connect. Awwtomation checks it and lists your organizations from Sentry's US and EU regions. Choose the organization this connection is for (each one goes into its own Awwtomation workspace). The connection is then locked to it. For a self-hosted Sentry, make the token there and enter the address under **More options** first.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Organization: Read",
+      "why": "Needed to connect at all: it is how Awwtomation lists your organizations. Admin adds changing settings and managing integrations."
+    },
+    {
+      "scope": "Issue & Event",
+      "why": "Read lets the AI look into errors and their stack traces. Read & Write adds resolving, assigning and starting Seer. Admin adds deleting issues."
+    },
+    {
+      "scope": "Project",
+      "why": "Read lists projects, client keys and settings. Read & Write changes them. Admin adds deleting projects and service hooks."
+    },
+    {
+      "scope": "Team and Member",
+      "why": "Read lists who is in the organization, which assigning an issue relies on. Higher levels manage teams and invitations."
+    },
+    {
+      "scope": "Release",
+      "why": "Admin is the only level above no access: it lets the AI create releases and deploys and upload files. Reading releases works with Project: Read."
+    },
+    {
+      "scope": "Alerts",
+      "why": "Read lists alerts and monitors. Read & Write creates and changes them."
+    },
+    {
+      "scope": "One organization per connection",
+      "why": "Awwtomation fills in the organization on every call and refuses another one before anything is sent, even by a link, so an AI working for one client cannot read or change another."
+    },
+    {
+      "scope": "Your role",
+      "why": "A token can do only what the person who made it can. Sentry refuses anything above that role, whatever the token's permissions say."
+    }
+  ],
+  "verify": "Awwtomation marks the Sentry connection Verified with your organization's name and records its region, your name, and the permissions the token holds. Asking the AI what is going wrong in Sentry today returns your most frequent unresolved issues.",
+  "troubleshooting": [
+    {
+      "problem": "Sentry did not accept this token",
+      "fix": "The token was revoked, or was not copied whole. Sentry shows a token only once, so make a new one under Personal Tokens and paste that."
+    },
+    {
+      "problem": "That is a DSN",
+      "fix": "A DSN looks like a link and only sends errors to Sentry. Make a personal token under Personal Tokens instead."
+    },
+    {
+      "problem": "That is an organization token",
+      "fix": "Tokens starting with sntrys_ only work for uploading releases and source maps. Make a personal token instead. Tokens from an internal integration also work, and last when the person who made them leaves."
+    },
+    {
+      "problem": "This token cannot read organizations",
+      "fix": "Make a new token with Organization set to Read or higher: personal tokens cannot be edited."
+    },
+    {
+      "problem": "A call answers that it needs a permission",
+      "fix": "The answer names the permission. Make a new token with it, then reconnect in Awwtomation. If the token already has it, your role, your plan or single sign-on is the reason."
+    },
+    {
+      "problem": "Your own Sentry cannot be reached",
+      "fix": "Awwtomation connects from the internet over https, so a self-hosted Sentry must be reachable from outside with a valid certificate. Addresses on a private network are refused."
+    }
+  ],
+  "apiBaseUrl": "https://us.sentry.io/api/0 and https://de.sentry.io/api/0, chosen by your organization's data region. Some integration routes are on https://sentry.io/api/0.",
+  "rateLimits": "Per caller and per endpoint, in fixed windows of a few seconds, plus a limit on requests in progress at once. Sentry reports them in the X-Sentry-Rate-Limit headers and says extra tokens do not get around them.",
+  "sources": [
+    "https://docs.sentry.io/api/auth/",
+    "https://docs.sentry.io/api/permissions/",
+    "https://docs.sentry.io/api/pagination/",
+    "https://docs.sentry.io/api/ratelimits/",
+    "https://github.com/getsentry/sentry-api-schema"
+  ]
+}

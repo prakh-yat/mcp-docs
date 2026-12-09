@@ -1,0 +1,144 @@
+{
+  "slug": "loyaltylion",
+  "credentialSummary": "You paste one value into Awwtomation: an API key made under Manage, API keys in LoyaltyLion.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A LoyaltyLion account with the Admin role in the program you want to connect",
+    "The Classic plan or above for program setup, analytics and the Headless tools",
+    "No app, redirect URL or review is needed: the key is the whole setup"
+  ],
+  "console": {
+    "name": "LoyaltyLion",
+    "entryUrl": "https://app.loyaltylion.com/go/manage/settings/",
+    "theme": "light",
+    "brand": "#7533F2",
+    "sidebarDark": false,
+    "topbar": { "search": false, "account": "Acme Store", "actions": [] },
+    "nav": [
+      { "label": "Settings", "icon": "Settings" },
+      { "label": "API keys", "icon": "Key" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open API keys in LoyaltyLion",
+      "body": "Sign in to LoyaltyLion and go to **Manage**, then **API keys**. If you run more than one program, switch to the program you want to connect first: a key belongs to one program. Ignore the **token** and **secret** in Settings: LoyaltyLion is retiring them on January 10, 2027, and Awwtomation does not accept them.",
+      "url": "https://app.loyaltylion.com/go/manage/settings/",
+      "screen": {
+        "url": "app.loyaltylion.com/go/manage",
+        "sidebarActive": "API keys",
+        "breadcrumb": "Manage / API keys",
+        "bodyTitle": "API keys",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API keys",
+            "fields": [],
+            "buttons": [{ "label": "Create API key", "primary": true, "mark": true }]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create the key and tick its permissions",
+      "body": "Click **Create API key** and follow the steps. Call it **Awwtomation** if it asks for a name. Tick every read and write permission so all the tools work: `read_customers`, `write_customers`, `read_orders`, `write_orders`, `read_reviews`, `write_reviews`, `read_unsubscribes` and `write_unsubscribes`. Add `write_configuration` only if your AI may turn rewards on and off. For a key that can only look, tick just the ones starting with `read_`. You can change these later without reconnecting.",
+      "url": "https://app.loyaltylion.com/go/manage/settings/",
+      "screen": {
+        "url": "app.loyaltylion.com/go/manage",
+        "sidebarActive": "API keys",
+        "breadcrumb": "Manage / API keys",
+        "bodyTitle": "API keys",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create API key",
+            "fields": [
+              { "label": "Name", "value": "Awwtomation", "placeholder": null, "mono": false },
+              { "label": "Permissions", "value": "read_customers, write_customers, read_orders, ...", "placeholder": null, "mono": true }
+            ],
+            "buttons": [{ "label": "Create API key", "primary": true, "mark": true }]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "LoyaltyLion shows the new token, which starts with `pat_`. Copy it now: you cannot see it again. If you lose it, make a new key and delete the old one.",
+      "url": "https://app.loyaltylion.com/go/manage/settings/",
+      "screen": {
+        "url": "app.loyaltylion.com/go/manage",
+        "sidebarActive": "API keys",
+        "breadcrumb": "Manage / API keys",
+        "bodyTitle": "API keys",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "API key created",
+            "fields": [{ "label": "Token", "value": "pat_e1c752f1b5cd8b743148a586e573b679", "placeholder": null, "mono": true }],
+            "buttons": [{ "label": "Copy", "primary": true, "mark": true }]
+          },
+          { "kind": "banner", "tone": "warn", "text": "This is the only time the token is shown." }
+        ]
+      }
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "Paste the token into the **API key** field in Awwtomation and connect. Awwtomation checks it straight away, names the connection after your store and tells you which permissions the key does not have.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    { "scope": "read_customers", "why": "Find customers, read their points, tier and rewards, and export them." },
+    { "scope": "write_customers", "why": "Add and remove points, redeem and refund rewards, record activities, and enroll customers." },
+    { "scope": "read_orders and write_orders", "why": "See orders, and report or update orders from a custom store. A customer's points history needs read_orders as well as read_customers." },
+    { "scope": "read_reviews and write_reviews", "why": "Report reviews from your own reviews app so review rules can award points." },
+    { "scope": "read_unsubscribes and write_unsubscribes", "why": "See who opted out of loyalty emails, and add an address to the list." },
+    { "scope": "write_configuration", "why": "Turn rewards on and off. It is the only program setting the API can change. Leave it off unless your AI needs it." },
+    { "scope": "No permission at all", "why": "Program setup and analytics work with any key on the Classic plan or above, so a key with nothing ticked can still answer questions about the program." },
+    { "scope": "Read-only connections", "why": "To stop every change, tick only read permissions on the key, or choose read-only access for the connection in Awwtomation." }
+  ],
+  "verify": "Awwtomation marks the LoyaltyLion connection Verified under your store's name, and lists any permissions the key does not have. Ask the AI how your program is set up, or for a customer's points balance, and it answers from your account.",
+  "troubleshooting": [
+    {
+      "problem": "\"LoyaltyLion did not accept that API key.\"",
+      "cause": "The token was copied only in part, the key was disabled or deleted, or it is the older token from Settings.",
+      "fix": "Make a new key under **Manage**, **API keys**, copy the whole token, which starts with `pat_`, and connect again."
+    },
+    {
+      "problem": "\"That looks like the older token and secret\"",
+      "cause": "You pasted the token and secret from Settings. LoyaltyLion is retiring them and they do not reach the whole API.",
+      "fix": "Use **Create API key** under **Manage**, **API keys** instead."
+    },
+    {
+      "problem": "A tool fails with a 403 that names a permission",
+      "cause": "The key was made without it.",
+      "fix": "Add it to the key under **Manage**, **API keys**. There is no need to reconnect."
+    },
+    {
+      "problem": "Program setup, analytics or a Headless tool says it was refused",
+      "cause": "These need the Classic plan or above. LoyaltyLion can also add the Headless API to a lower plan.",
+      "fix": "Check your plan in LoyaltyLion, or ask LoyaltyLion about the add-on."
+    },
+    {
+      "problem": "A tool asks for site_id",
+      "cause": "Your program has more than one site, so the AI has to say which.",
+      "fix": "Nothing to do: the AI gets the id from `loyaltylion_list_sites`. If you added a site recently, Awwtomation notices the next time it checks the connection."
+    },
+    {
+      "problem": "A customer is not found by id",
+      "cause": "LoyaltyLion looks customers up by their id in your store, such as the Shopify customer id, not its own id.",
+      "fix": "Ask by email, or use the `merchant_id` that `loyaltylion_list_customers` shows."
+    }
+  ],
+  "apiBaseUrl": "https://api.loyaltylion.com",
+  "rateLimits": "20 requests a second for all endpoints, unless a page says otherwise. A 429 means wait a few seconds.",
+  "sources": [
+    "https://developers.loyaltylion.com/api-reference/authentication/api-keys",
+    "https://developers.loyaltylion.com/api-reference/authentication/token-secret",
+    "https://developers.loyaltylion.com/api-reference/introduction",
+    "https://developers.loyaltylion.com/docs/mcp/overview",
+    "https://developers.loyaltylion.com/headless-api/introduction"
+  ]
+}

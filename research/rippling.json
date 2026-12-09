@@ -1,0 +1,205 @@
+{
+  "slug": "rippling",
+  "credentialSummary": "You paste one value into Awwtomation: an API token you make in Rippling under Developer, API credentials. One token belongs to one Rippling company and acts as the person who made it, within the scopes ticked on it, so there is nothing to choose afterwards.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Rippling account allowed to create API tokens: the permission is called Create and manage API Tokens",
+    "API access on your company's Rippling plan: Rippling's documentation lists the Rippling API SKU as a requirement",
+    "Ideally an admin makes the token, because it can only see what the person who makes it can see"
+  ],
+  "console": {
+    "name": "Rippling",
+    "entryUrl": "https://app.rippling.com/api-tokens/tokens",
+    "theme": "light",
+    "brand": "#7a005d",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "account": "Sam Lee",
+      "actions": ["Help"]
+    },
+    "nav": [
+      { "label": "Home", "icon": "Home" },
+      { "label": "People", "icon": "Users" },
+      { "label": "Time", "icon": "Calendar" },
+      { "label": "Payroll", "icon": "Wallet" },
+      { "label": "Developer", "icon": "Code" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open API credentials",
+      "body": "Sign in to Rippling, open **Developer**, and choose **API credentials**. The direct link is `app.rippling.com/api-tokens/tokens`. Then choose **New API token**.",
+      "url": "https://app.rippling.com/api-tokens/tokens",
+      "screen": {
+        "url": "app.rippling.com/api-tokens/tokens",
+        "sidebarActive": "Developer",
+        "breadcrumb": "Developer / API credentials",
+        "bodyTitle": "API credentials",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API tokens",
+            "fields": [],
+            "buttons": [{ "label": "New API token", "primary": true, "mark": true }]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the token",
+      "body": "Give it a name such as `Awwtomation` and a unique identifier, which cannot be changed later. Leave the **API version** on the newest one offered.",
+      "url": "https://developer.rippling.com/documentation/rest-api/essentials/api-tokens",
+      "screen": {
+        "url": "app.rippling.com/api-tokens/tokens",
+        "sidebarActive": "Developer",
+        "breadcrumb": "Developer / API credentials",
+        "bodyTitle": "New API token",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Token details",
+            "fields": [
+              { "label": "Name", "value": "Awwtomation", "hint": "What the token is for", "mark": true },
+              { "label": "Unique identifier", "value": "awwtomation", "hint": "Cannot be changed later" },
+              { "label": "API version", "value": "Newest", "hint": "The version this token uses" }
+            ],
+            "buttons": []
+          }
+        ]
+      }
+    },
+    {
+      "title": "Tick the scopes",
+      "body": "Tick the scopes for what your AI should reach. Each area has a read scope and often a read and write one, such as `leave-requests.read` and `leave-requests.read-write`. Include `companies.read` so Awwtomation can show your company's name. For read-only use, tick only the ones ending in `.read`. You can only tick what your own permissions allow.",
+      "url": "https://developer.rippling.com/documentation/rest-api/essentials/permissions",
+      "screen": {
+        "url": "app.rippling.com/api-tokens/tokens",
+        "sidebarActive": "Developer",
+        "breadcrumb": "Developer / API credentials",
+        "bodyTitle": "New API token",
+        "elements": [
+          { "kind": "banner", "tone": "info", "text": "You can add or remove scopes later by editing the token. Only its owner can change them." },
+          {
+            "kind": "panel",
+            "title": "Scopes",
+            "fields": [
+              { "label": "companies.read", "value": "On", "hint": "Your company's name" },
+              { "label": "workers.read", "value": "On", "hint": "Employment records" },
+              { "label": "users.read", "value": "On", "hint": "Names and logins" },
+              { "label": "leave-requests.read-write", "value": "On", "hint": "See and decide time off" }
+            ],
+            "buttons": [{ "label": "Create", "primary": true, "mark": true }]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "Finish creating it and copy the token. Rippling shows it once. If you lose it, revoke it and make another. Rippling emails the owner and the company's admins whenever a token is created, so let them know.",
+      "url": "https://app.rippling.com/api-tokens/tokens",
+      "screen": {
+        "url": "app.rippling.com/api-tokens/tokens",
+        "sidebarActive": "Developer",
+        "breadcrumb": "Developer / API credentials",
+        "bodyTitle": "API credentials",
+        "elements": [
+          { "kind": "banner", "tone": "warn", "text": "Copy this token now. You will not be able to see it again." },
+          {
+            "kind": "panel",
+            "title": "Your new token",
+            "fields": [{ "label": "Token", "value": "****************", "hint": "Copy the whole value" }],
+            "buttons": [{ "label": "Copy", "primary": true, "mark": true }]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Connect in Awwtomation",
+      "body": "In Awwtomation open **Rippling** in the marketplace, paste the token into **Rippling API token**, and click **Connect**. Awwtomation checks it with one read of your company.",
+      "url": "https://app.awwtomation.com/marketplace",
+      "screen": {
+        "url": "app.awwtomation.com/marketplace",
+        "sidebarActive": "Home",
+        "breadcrumb": "Awwtomation / Marketplace / Rippling",
+        "bodyTitle": "Connect Rippling",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Connect Rippling",
+            "fields": [{ "label": "Rippling API token", "value": "****************", "hint": "From Developer, API credentials", "mark": true }],
+            "buttons": [{ "label": "Connect", "primary": true, "mark": true }]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Check it is connected",
+      "body": "Rippling shows as **Connected**, labelled with your company's name. Ask your AI *how many people do we have?* to try it. Connections start read-only: to let your AI make changes, allow write actions in Awwtomation and make sure the token has the read and write scopes.",
+      "url": "https://app.awwtomation.com/marketplace",
+      "screen": {
+        "url": "app.awwtomation.com/marketplace",
+        "sidebarActive": "Home",
+        "breadcrumb": "Awwtomation / My MCP",
+        "bodyTitle": "Rippling",
+        "elements": [
+          { "kind": "banner", "tone": "success", "text": "Connected to your Rippling company." }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Read scopes such as companies.read, workers.read, users.read, departments.read, leave-requests.read, time-entries.read",
+      "why": "They let your AI look things up. Tick the areas you want and leave out the rest. A tool outside them says which scope it needs."
+    },
+    {
+      "scope": "Read and write scopes such as leave-requests.read-write, time-entries.read-write, draft-hires.read-write",
+      "why": "They let your AI change things, including deciding time off and creating draft hires. Awwtomation also needs write actions allowed on the connection, which is off by default."
+    },
+    {
+      "scope": "compensations.read and payroll-runs.read",
+      "why": "Pay data. Tick them only if your AI should see pay, and only someone who can see pay in Rippling can use them."
+    },
+    {
+      "scope": "workers.sensitive.personal.read",
+      "why": "Needed for SSNs and similar ids, which Awwtomation masks anyway. Most people should leave it off."
+    }
+  ],
+  "verify": "Awwtomation shows the Rippling connector as Connected, labelled with your company's name, after one read of your company. If the token cannot read the company, Awwtomation tries the token owner's own record and then a simple list, and connects with what it can see.",
+  "troubleshooting": [
+    {
+      "problem": "Rippling did not accept this token",
+      "cause": "The token was copied only in part, was revoked, its owner left the company, or it went 30 days without use.",
+      "fix": "Make a new token under Developer, API credentials, copy all of it, and reconnect Rippling in Awwtomation."
+    },
+    {
+      "problem": "A tool says a scope is missing",
+      "cause": "The token was made without that scope, its owner's permissions do not reach that data, or your company does not have that Rippling product.",
+      "fix": "Edit the token under Developer, API credentials and tick the scope. If you cannot tick it, ask an admin to make the token instead."
+    },
+    {
+      "problem": "A field comes back empty",
+      "cause": "Rippling leaves out what the token cannot see. Awwtomation names those fields as hidden_fields in the answer.",
+      "fix": "Add the scope, or have someone with access to that data make the token. Compensation, for example, needs compensations.read and an owner who can see pay."
+    },
+    {
+      "problem": "Some people are missing from a list",
+      "cause": "The token only sees people its owner can see. A manager's token reaches only their reports.",
+      "fix": "Have someone whose permission profile covers the entire company make the token."
+    },
+    {
+      "problem": "A tool ending in _v1 is refused",
+      "cause": "These use Rippling's older API. A token made for the current API may not be allowed there.",
+      "fix": "Ask your AI to look for the same data with a current tool. If there is none, ask your Rippling account manager about access to the older API."
+    }
+  ],
+  "apiBaseUrl": "https://rest.ripplingapis.com",
+  "sources": [
+    "https://developer.rippling.com/documentation/rest-api/essentials/api-tokens",
+    "https://developer.rippling.com/documentation/rest-api/essentials/permissions",
+    "https://developer.rippling.com/documentation/rest-api/guides/worker-field-access",
+    "https://developer.rippling.com/documentation/rest-api/essentials/data-models"
+  ]
+}

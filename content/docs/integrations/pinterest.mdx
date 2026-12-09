@@ -1,0 +1,125 @@
+---
+title: "Pinterest"
+description: "Connect Pinterest to create and schedule Pins, organise boards, track Pin and profile performance, research trends, and run your ad campaigns."
+slug: "pinterest"
+authKind: "oauth"
+category: "Ads & Social"
+providerDocsUrl: "https://developers.pinterest.com/docs/getting-started/set-up-authentication-and-authorization/"
+tagline: "Connect Pinterest to create and schedule Pins, organise boards, track Pin and profile performance, research trends, and run your ad campaigns."
+---
+You end up pasting your Pinterest app's App ID and App secret key, both taken from the Api keys section of the Configure tab on developers.pinterest.com/apps.
+
+<FactRow items={[{"label":"Setup time","value":"10 min, plus up to one business day for Pinterest to approve trial access"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.pinterest.com/v5"},{"label":"Rate limits","value":"Trial access applies daily limits per app based on the rate limit category of each endpoint, and ads write calls sit in a lower bucket than reads. Standard access switches to per-minute limits per user per app."}]} />
+
+## What you need
+
+- A Pinterest business account with a verified email address
+- Developer Terms of Service accepted on the My apps page
+- Trial access approved by Pinterest, which is reviewed each business day
+- A live privacy policy URL and a specific app description, since vague descriptions are the most common reason trial access is denied
+- Standard access if you need Pins and boards created through the API to be publicly visible rather than sandbox-only
+
+## Get your Pinterest credentials
+
+<Steps>
+
+<Step>
+
+### Sign in as a business account and accept the Developer Terms
+
+Sign in at **developers.pinterest.com** with a Pinterest **business** account and confirm the account email address. Open **My apps** in the top nav and accept the Developer Terms of Service when prompted.
+
+[Go to this page in Pinterest](https://developers.pinterest.com/apps/)
+
+</Step>
+
+<Step>
+
+### Request trial access with Connect app
+
+On the **My apps** page click **Connect app**. Fill in the app name, the app description and your privacy policy URL, then click **Submit**.
+
+[Go to this page in Pinterest](https://developers.pinterest.com/apps/)
+
+<StepScreen console={{"name":"Pinterest Developer Platform","theme":"light","brand":"#E60023","sidebarDark":false,"nav":[{"label":"Developer Platform","icon":"Layers"},{"label":"Docs","icon":"FileText"},{"label":"API reference","icon":"Code"},{"label":"My apps","icon":"Boxes","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search docs & API","account":"Northwind Supply Co.","actions":["Help","Log out"]}}} screen={{"url":"developers.pinterest.com/apps","sidebarActive":"My apps","breadcrumb":"My apps","bodyTitle":"My apps","bodySubtitle":"Apps connected to your Pinterest business account.","elements":[{"kind":"banner","tone":"info","text":"Accept the Developer Terms of Service before you connect an app."},{"kind":"toolbar","buttons":[{"label":"Connect app","primary":true,"mark":true}]},{"kind":"empty","text":"No apps yet","hint":"Connect an app to request trial access."},{"kind":"note","text":"Pinterest reviews trial access requests each business day and emails you the outcome."}]}} />
+
+</Step>
+
+<Step>
+
+### Add the Awwtomation callback as a redirect URI
+
+Once the app is approved, click **Manage** on the app card and open the **Configure** tab. Scroll to **Redirect URIs**, paste the callback URL from the Awwtomation connect screen and click **Add**.
+
+[Go to this page in Pinterest](https://developers.pinterest.com/apps/)
+
+<StepScreen console={{"name":"Pinterest Developer Platform","theme":"light","brand":"#E60023","sidebarDark":false,"nav":[{"label":"Developer Platform","icon":"Layers"},{"label":"Docs","icon":"FileText"},{"label":"API reference","icon":"Code"},{"label":"My apps","icon":"Boxes","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search docs & API","account":"Northwind Supply Co.","actions":["Help","Log out"]}}} screen={{"url":"developers.pinterest.com/apps/1602314/configure","sidebarActive":"My apps","breadcrumb":"My apps / Awwtomation Integration / Configure","bodyTitle":"Awwtomation Integration","bodySubtitle":"Approved 4 Mar 2026","elements":[{"kind":"table","head":["App","Access tier","Status"],"rows":[[{"t":"Awwtomation Integration","sub":"App ID 1602314"},{"pill":"Trial access","tone":"warn"},{"pill":"Active","tone":"success"}]]},{"kind":"panel","title":"Redirect URIs","fields":[{"label":"Redirect link","value":"https://app.awwtomation.com/api/providers/pinterest/callback","placeholder":"https://","mono":true}],"checks":[],"buttons":[{"label":"Add","primary":true,"mark":true}]},{"kind":"note","text":"Several redirect URIs are allowed. Pinterest matches each one exactly, so a trailing slash counts as a different URI."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the App ID and App secret key
+
+Stay on the **Configure** tab and find the **Api keys** section. Copy the **App ID** and the **App secret key** into Awwtomation's **App ID** and **App secret** fields.
+
+[Go to this page in Pinterest](https://developers.pinterest.com/apps/)
+
+<StepScreen console={{"name":"Pinterest Developer Platform","theme":"light","brand":"#E60023","sidebarDark":false,"nav":[{"label":"Developer Platform","icon":"Layers"},{"label":"Docs","icon":"FileText"},{"label":"API reference","icon":"Code"},{"label":"My apps","icon":"Boxes","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search docs & API","account":"Northwind Supply Co.","actions":["Help","Log out"]}}} screen={{"url":"developers.pinterest.com/apps/1602314/configure","sidebarActive":"My apps","breadcrumb":"My apps / Awwtomation Integration / Configure","bodyTitle":"Awwtomation Integration","bodySubtitle":"Api keys and scopes","elements":[{"kind":"banner","tone":"warn","text":"The app secret key is shown once. Copy it before you leave this page."},{"kind":"kv","title":"Api keys","rows":[["App ID","1602314"],["App secret key","pina_****4a2f"]]},{"kind":"toolbar","buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Reset app secret"}]},{"kind":"note","text":"Reset app secret issues a replacement and invalidates the old one immediately."}]}} />
+
+</Step>
+
+<Step>
+
+### Upgrade to Standard access when you go live
+
+Open **My apps** and click **Upgrade** on the app card. Attach the screen recording of your OAuth flow when the form asks for it.
+
+[Go to this page in Pinterest](https://developers.pinterest.com/docs/key-concepts/access-tiers/)
+
+</Step>
+
+</Steps>
+
+## Add Pinterest to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Pinterest** to open **Connect Pinterest**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="pinterest" />
+
+<CallbackUrl slug="pinterest" />
+
+**Connect.** Click **Authorize with Pinterest**, sign in to Pinterest and approve the request. Pinterest signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Pinterest while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Pinterest shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="pinterest" notes={[{"scope":"boards:read","why":"Lists the boards a Pin can be saved to."},{"scope":"pins:write","why":"Required to create, edit and delete Pins."},{"scope":"boards:read_secret","why":"Adds secret boards to the board list. Omit it if you never touch private boards."},{"scope":"ads:read","why":"Reads campaigns, ad groups and reporting for the ad tools."},{"scope":"ads:write","why":"Creates and edits campaigns. On Trial access this is throttled harder than other scopes."},{"scope":"catalogs:write","why":"Only needed if you manage product feeds. Skip it for organic publishing."}]} />
+
+## Check the connection
+
+Awwtomation shows the Pinterest connector as Connected with your Pinterest username and account type, and a test call to list boards returns your boards instead of an authorization error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The Api keys section is empty or there is no Manage button","cause":"The app is still pending trial access review, so it has no Active status yet.","fix":"Wait for the approval email, which arrives on a business-day cycle, then reload developers.pinterest.com/apps and click Manage."},{"problem":"The app secret key is masked and cannot be revealed again","cause":"Pinterest shows the secret once, at the moment it is generated.","fix":"Open Configure, click Reset app secret, confirm with Reset, then copy the new key straight into Awwtomation."},{"problem":"invalid_request: redirect_uri mismatch during authorization","cause":"The redirect URI in the app profile differs from the callback Awwtomation sends, often by a trailing slash or http versus https.","fix":"Copy the callback URL straight from the Awwtomation connect screen into Configure, Redirect URIs, and delete any near-duplicate entries."},{"problem":"Trial access request denied","cause":"Pinterest most often rejects a missing or unreachable privacy policy URL, or an app description too vague to review.","fix":"Publish a real privacy policy, rewrite the description to name the endpoints you call and why, then resubmit Connect app."},{"problem":"Pins created through Awwtomation are not visible on the public profile","cause":"The app is on Trial access, where created Pins and boards are sandbox entities visible only to their creator.","fix":"Click Upgrade on the app card in My apps and include a recording of the OAuth flow."},{"problem":"429 Too Many Requests early in the day","cause":"Trial access uses a per-app daily budget rather than a per-minute one.","fix":"Check the x-ratelimit-remaining response header, batch your reads, and upgrade to Standard access for per-minute limits."}]} />
+
+## Related links
+
+- [Pinterest API documentation](https://developers.pinterest.com/docs/getting-started/set-up-authentication-and-authorization/)
+- [Pinterest credentials screen](https://developers.pinterest.com/apps/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

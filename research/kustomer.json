@@ -1,0 +1,230 @@
+{
+  "slug": "kustomer",
+  "credentialSummary": "You paste one Kustomer API key, made under Settings, Security, API Keys. It works for one organization, and Awwtomation finds out whether that organization is in the US or EU region for you. The key's roles decide what it can do, and they cannot be changed later.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Kustomer organization you can sign in to",
+    "To be an admin, or to have Security permissions. Others can't make API keys."
+  ],
+  "console": {
+    "name": "Kustomer",
+    "entryUrl": "https://help.kustomer.com/api-keys-SJs5YTIWX",
+    "theme": "light",
+    "brand": "#292929",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "API Keys",
+        "icon": "Key",
+        "section": "Security"
+      },
+      {
+        "label": "Users",
+        "icon": "Users",
+        "section": "Administration"
+      },
+      {
+        "label": "Teams",
+        "icon": "Users",
+        "section": "Administration"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open API Keys in Kustomer",
+      "body": "Sign in at your own Kustomer address, such as `acme.kustomerapp.com`. Open **Settings**, then **Security**, then **API Keys**, and select **Add API Key**.",
+      "url": null,
+      "screen": {
+        "url": "acme.kustomerapp.com/app/settings/api_keys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Settings / Security / API Keys",
+        "bodyTitle": "API Keys",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Add API Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Roles"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Data warehouse sync",
+                  "sub": "Used by the nightly job"
+                },
+                "org.permission.customer.read"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the key and choose its roles",
+      "body": "Under **Name**, enter something you will recognise, like `Awwtomation`. Under **Roles**, choose `org.admin` and `org.user` to reach every tool, or only the roles you want, such as `org.user.customer.write`. For look-ups only, choose read roles such as `org.permission.customer.read`, `org.permission.conversation.read` and `org.permission.message.read`, plus `org.permission.search.create` for search. Roles can't be changed after the key is made. Under **Expires**, choose how many days the key should last. Leave **CIDR IP Restriction** empty, then select **Create**.",
+      "url": null,
+      "screen": {
+        "url": "acme.kustomerapp.com/app/settings/api_keys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Settings / Security / API Keys",
+        "bodyTitle": "API Keys",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Add API Key",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": "Key name",
+                "mono": false
+              },
+              {
+                "label": "Roles",
+                "value": "org.admin, org.user",
+                "placeholder": null,
+                "mono": true
+              },
+              {
+                "label": "Expires",
+                "value": "365 days",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "CIDR IP Restriction",
+                "value": null,
+                "placeholder": "Optional",
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key",
+      "body": "Select **Copy Token** on the confirmation screen. This is your only chance: Kustomer shows a key once, so if you lose it you need to make a new one.",
+      "url": null,
+      "screen": {
+        "url": "acme.kustomerapp.com/app/settings/api_keys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Settings / Security / API Keys",
+        "bodyTitle": "API Keys",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "API Key Created",
+            "fields": [
+              {
+                "label": "Token",
+                "value": "eyJh************************3Rk",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy Token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "This is your only chance to copy the key."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "Paste it into **Kustomer API key**. Awwtomation tries the key in Kustomer's US and EU regions and remembers where it works. It usually finds your organization's name too. If it says it couldn't, reconnect and add the name under **More options**: it is the first part of your Kustomer address, and only the public help center tools need it.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "org.admin and org.user",
+      "why": "Reach the tools for customers, conversations, messages, custom objects, knowledge base, routing, workflows and settings. Sending and deleting are included, so choose them only if you want the AI to be able to do that."
+    },
+    {
+      "scope": "org.permission.*.read",
+      "why": "Look-ups only. When every role on a key ends in .read, Awwtomation tells you the key can't change anything."
+    },
+    {
+      "scope": "org.permission.search.create",
+      "why": "Needed for the search tools, even on a key that only reads. Kustomer treats running a search as creating one."
+    },
+    {
+      "scope": "org.admin.security",
+      "why": "Only needed to list the organization's other API keys."
+    }
+  ],
+  "verify": "Awwtomation shows Kustomer as Verified, labelled with your organization's name, with (EU) added for an organization in the EU region. Ask for your teams: kustomer_list_teams answers with their ids and names.",
+  "troubleshooting": [
+    {
+      "problem": "\"Kustomer didn't accept this API key in its US or EU region\"",
+      "cause": "The key was copied incompletely, has been deleted, or has an IP restriction.",
+      "fix": "Kustomer can't show a key twice, so make a new one under Settings, Security, API Keys without a CIDR IP Restriction, and paste that."
+    },
+    {
+      "problem": "\"This Kustomer API key expired\"",
+      "cause": "The number of days chosen under Expires has passed.",
+      "fix": "Make a new key and reconnect."
+    },
+    {
+      "problem": "A tool answers that Kustomer refused this key and names roles",
+      "cause": "The key doesn't have a role that tool needs. Kustomer can also answer this way when your plan lacks the feature.",
+      "fix": "Roles can't be changed on an existing key, so make a new key with the role and reconnect."
+    },
+    {
+      "problem": "A public help center tool asks for your organization name",
+      "cause": "Awwtomation couldn't find the name from the key.",
+      "fix": "Reconnect and enter it under More options, or use the kustomer_list_kb_articles and kustomer_search_kb_articles tools, which don't need it."
+    }
+  ],
+  "apiBaseUrl": "https://api.kustomerapp.com (US) or https://api.prod2.kustomerapp.com (EU)",
+  "rateLimits": "Depends on your plan: 300 to 2,000 requests a minute across all API keys, with search limited separately to 100 a minute. One record can be updated 100 times in 10 minutes (customers 600), and a single user can update one record 50 times in 10 minutes. Over the limit, Kustomer answers HTTP 429.",
+  "sources": [
+    "https://developer.kustomer.com/kustomer-api-docs/reference/authentication",
+    "https://help.kustomer.com/api-keys-SJs5YTIWX",
+    "https://developer.kustomer.com/kustomer-api-docs/reference/rate-limiting",
+    "https://developer.kustomer.com/kustomer-api-docs/reference/errors",
+    "https://developer.kustomer.com/kustomer-api-docs/reference/pagination"
+  ]
+}

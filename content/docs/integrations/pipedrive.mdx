@@ -1,0 +1,111 @@
+---
+title: "Pipedrive"
+description: "Connect Pipedrive to manage deals, leads, persons, organizations, products, activities, notes, and pipelines. MCP setup guide for Claude and ChatGPT."
+slug: "pipedrive"
+authKind: "credentials"
+category: "CRM & Sales"
+providerDocsUrl: "https://pipedrive.readme.io/docs/core-api-concepts-authentication"
+tagline: "Connect Pipedrive to manage deals, leads, persons, organizations, products, activities, notes, and pipelines."
+---
+You end up with your personal Pipedrive API token, copied from Settings, Personal preferences, API, plus optionally your company subdomain from the Pipedrive URL.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://{company-domain}.pipedrive.com/api/v2"},{"label":"Rate limits","value":"Pipedrive uses a token-based budget. Each request spends from a daily allowance of roughly 30,000 tokens multiplied by your plan and seat count, on top of a per-2-second burst limit that also depends on your plan."}]} />
+
+## What you need
+
+- A Pipedrive user account in the company whose data Awwtomation should see
+- The "Access their own API token" permission enabled for your permission set, under Settings, Manage users, Permission sets, Tools and setup
+- Awareness that the token inherits your own visibility. Awwtomation sees exactly the deals, contacts and pipelines you can see
+
+## Get your Pipedrive credentials
+
+<Steps>
+
+<Step>
+
+### Open your Pipedrive settings
+
+Sign in at **app.pipedrive.com**, click your **account name** in the top-right corner and choose **Company settings**.
+
+[Go to this page in Pipedrive](https://app.pipedrive.com)
+
+</Step>
+
+<Step>
+
+### Go to Personal preferences → API
+
+In the settings sidebar open **Personal preferences** and click **API**. The direct link is **app.pipedrive.com/settings/api**.
+
+[Go to this page in Pipedrive](https://app.pipedrive.com/settings/api)
+
+<StepScreen console={{"name":"Pipedrive","theme":"light","brand":"#017737","sidebarDark":false,"nav":[{"label":"General","icon":"Settings","section":"Company settings"},{"label":"Manage users","icon":"Users","section":"Company settings"},{"label":"Tools and apps","icon":"Puzzle","section":"Company settings"},{"label":"Data","icon":"Database","section":"Company settings"},{"label":"Billing","icon":"CreditCard","section":"Company settings"},{"label":"Account","icon":"CircleUser","section":"Personal preferences"},{"label":"Your companies","icon":"Building2","section":"Personal preferences"},{"label":"API","icon":"Key","section":"Personal preferences"},{"label":"Notifications","icon":"Bell","section":"Personal preferences"},{"label":"Interface preferences","icon":"Wrench","section":"Personal preferences"}],"topbar":{"search":true,"searchPlaceholder":"Search Pipedrive","account":"Acme Sales","actions":["Add","Notifications","Help"]}}} screen={{"url":"app.pipedrive.com/settings/api","sidebarActive":"API","breadcrumb":"Settings / Personal preferences / API","bodyTitle":"API","bodySubtitle":"Your personal API token for the company Acme Sales.","elements":[{"kind":"banner","tone":"info","text":"Your token grants everything your user can see. Do not share it."},{"kind":"table","head":["Company","Token","Status","Last used"],"rows":[[{"t":"Acme Sales","sub":"acme-sales.pipedrive.com"},"a1b2c3d4****9f21",{"pill":"Active","tone":"success"},"Mar 4, 2026"]]},{"kind":"note","text":"If API is missing from Personal preferences, your permission set does not allow it."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Click **Copy** next to **Your personal API token**. Do not click **Generate new token** unless you are ready to update every integration using the old one.
+
+[Go to this page in Pipedrive](https://app.pipedrive.com/settings/api)
+
+<StepScreen console={{"name":"Pipedrive","theme":"light","brand":"#017737","sidebarDark":false,"nav":[{"label":"General","icon":"Settings","section":"Company settings"},{"label":"Manage users","icon":"Users","section":"Company settings"},{"label":"Tools and apps","icon":"Puzzle","section":"Company settings"},{"label":"Data","icon":"Database","section":"Company settings"},{"label":"Billing","icon":"CreditCard","section":"Company settings"},{"label":"Account","icon":"CircleUser","section":"Personal preferences"},{"label":"Your companies","icon":"Building2","section":"Personal preferences"},{"label":"API","icon":"Key","section":"Personal preferences"},{"label":"Notifications","icon":"Bell","section":"Personal preferences"},{"label":"Interface preferences","icon":"Wrench","section":"Personal preferences"}],"topbar":{"search":true,"searchPlaceholder":"Search Pipedrive","account":"Acme Sales","actions":["Add","Notifications","Help"]}}} screen={{"url":"app.pipedrive.com/settings/api","sidebarActive":"API","breadcrumb":"Settings / Personal preferences / API","bodyTitle":"API","bodySubtitle":"Your personal API token for the company Acme Sales.","elements":[{"kind":"panel","title":"Your personal API token","fields":[{"label":"API token","value":"a1b2c3d4****9f21","placeholder":null,"mono":true}],"checks":[],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Generate new token","primary":false}]},{"kind":"banner","tone":"warn","text":"Only one token is active per user, per company. Generating a new one revokes the old one immediately."}]}} />
+
+</Step>
+
+<Step>
+
+### Note your company domain
+
+Read the subdomain from your browser address bar at **`https://your-company.pipedrive.com`**. Copy just the subdomain, for example `acme-sales`.
+
+<StepScreen console={{"name":"Pipedrive","theme":"light","brand":"#017737","sidebarDark":false,"nav":[{"label":"General","icon":"Settings","section":"Company settings"},{"label":"Manage users","icon":"Users","section":"Company settings"},{"label":"Tools and apps","icon":"Puzzle","section":"Company settings"},{"label":"Data","icon":"Database","section":"Company settings"},{"label":"Billing","icon":"CreditCard","section":"Company settings"},{"label":"Account","icon":"CircleUser","section":"Personal preferences"},{"label":"Your companies","icon":"Building2","section":"Personal preferences"},{"label":"API","icon":"Key","section":"Personal preferences"},{"label":"Notifications","icon":"Bell","section":"Personal preferences"},{"label":"Interface preferences","icon":"Wrench","section":"Personal preferences"}],"topbar":{"search":true,"searchPlaceholder":"Search Pipedrive","account":"Acme Sales","actions":["Add","Notifications","Help"]}}} screen={{"url":"acme-sales.pipedrive.com/settings/api","sidebarActive":"API","breadcrumb":"Settings / Personal preferences / API","bodyTitle":"API","elements":[{"kind":"kv","title":"Company domain","rows":[["Your Pipedrive URL","https://acme-sales.pipedrive.com"],["Company domain","acme-sales"],["Awwtomation calls","https://acme-sales.pipedrive.com/api/v2/deals"]]},{"kind":"note","text":"This field is optional. Awwtomation resolves the domain from the token when you leave it blank."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the values into Awwtomation
+
+Paste the token into Awwtomation's **API token** field. Leave **Company domain** blank, or paste the subdomain from the previous step.
+
+</Step>
+
+</Steps>
+
+## Add Pipedrive to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Pipedrive** to open **Connect Pipedrive**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="pipedrive" />
+
+**Check and connect.** As you paste, the form checks the credential with Pipedrive and shows the account it reached, and whether the key can make changes or is read-only. **Connect Pipedrive** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Pipedrive while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the connection as Connected and reports your Pipedrive company name. Asking for your pipelines or open deals returns real records from that account.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The token was mistyped or truncated, or it was regenerated in Pipedrive after you connected.","fix":"Re-copy the current token from Settings, Personal preferences, API and paste it into Awwtomation again."},{"problem":"The API page is not in Personal preferences","cause":"Your permission set does not allow access to your own API token.","fix":"Ask an admin to open Settings, Manage users, Permission sets, select your set and tick \"Access their own API token\" under Tools and setup."},{"problem":"Requests hit the wrong company","cause":"You belong to several Pipedrive companies and pasted a token from a different one, or typed the wrong subdomain.","fix":"Leave Company domain blank so Awwtomation resolves it from the token, or copy the subdomain exactly from the browser URL while logged in to the right company."},{"problem":"An integration suddenly stopped working","cause":"The token was regenerated. Only one token is active per user at a time.","fix":"Copy the new token into every integration, including Awwtomation."},{"problem":"429 Too Many Requests","cause":"You exceeded the short burst window or exhausted the daily token budget for your plan and seat count.","fix":"Space out requests and retry. Heavy usage may need a higher Pipedrive plan or more seats, which raises the daily budget."}]} />
+
+## Related links
+
+- [Pipedrive API documentation](https://pipedrive.readme.io/docs/core-api-concepts-authentication)
+- [Pipedrive credentials screen](https://app.pipedrive.com/settings/api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

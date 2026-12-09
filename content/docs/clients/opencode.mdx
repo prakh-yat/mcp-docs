@@ -1,0 +1,101 @@
+---
+title: OpenCode
+seoTitle: Connect OpenCode to Awwtomation MCP
+description: Connect OpenCode to Awwtomation as a remote MCP server in opencode.json, for one project or globally, then sign in with OAuth from /mcps or opencode mcp auth.
+---
+
+OpenCode connects to Awwtomation as a remote MCP server declared in `opencode.json`. There are no headers and no API key: OpenCode runs the OAuth sign-in for you, and you approve on Awwtomation which connectors it may reach.
+
+<FactRow
+  items={[
+    { label: "Server name", value: "awwtomation" },
+    { label: "URL", value: "https://app.awwtomation.com/mcp" },
+    { label: "Type", value: "remote" },
+    { label: "Global config", value: "~/.config/opencode/opencode.json" }
+  ]}
+/>
+
+## Connect OpenCode to Awwtomation
+
+<Steps>
+<Step>
+
+### Add Awwtomation to your config
+
+Put the entry under the `mcp` key. Use `opencode.json` in a project root to scope it to that repository, or `~/.config/opencode/opencode.json` to have it everywhere. If the file already has an `mcp` block, add `awwtomation` beside the existing entries instead of replacing them.
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "awwtomation": {
+      "type": "remote",
+      "url": "https://app.awwtomation.com/mcp",
+      "enabled": true
+    }
+  }
+}
+```
+
+OpenCode V2 still reads this format. Its own newer format nests servers under `mcp.servers` and drops the `enabled` key.
+
+</Step>
+<Step>
+
+### Start OpenCode and sign in
+
+Start OpenCode. If your browser does not open on Awwtomation, run `/mcps` and select awwtomation, or start the sign-in from the shell:
+
+```bash
+opencode mcp auth awwtomation
+```
+
+</Step>
+<Step>
+
+### Approve the connectors
+
+On the consent screen, sign in if needed, tick the connections OpenCode may reach, and press **Authorize**.
+
+</Step>
+<Step>
+
+### Confirm
+
+Check that the server is listed:
+
+```bash
+opencode mcp list
+```
+
+Then ask OpenCode to `list_connections` to see what it received.
+
+</Step>
+</Steps>
+
+## Troubleshooting
+
+<Troubleshooting
+  items={[
+    {
+      problem: "OpenCode tries to run Awwtomation as a local command",
+      cause: "The entry is missing \"type\": \"remote\", which tells OpenCode the server is hosted.",
+      fix: "Add \"type\": \"remote\" back. Do not add a headers block or an API key: Awwtomation signs in with OAuth only."
+    },
+    {
+      problem: "The browser never opens",
+      cause: "OpenCode only starts the sign-in when it first needs the server.",
+      fix: "Run /mcps and select awwtomation, or run opencode mcp auth awwtomation."
+    },
+    {
+      problem: "The wrong workspace shows up",
+      cause: "The consent screen decides which workspaces OpenCode sees.",
+      fix: "Remove the entry, add it again and tick the right workspace on the consent screen."
+    }
+  ]}
+/>
+
+## Related
+
+- [ZCode](/docs/clients/zcode/) and [Claude Code](/docs/clients/claude-code/) for other coding agents.
+- [OpenCode MCP server documentation](https://opencode.ai/docs/mcp-servers/)

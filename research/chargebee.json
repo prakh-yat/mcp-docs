@@ -1,0 +1,129 @@
+{
+  "slug": "chargebee",
+  "credentialSummary": "You end up with two values: your Chargebee site name (the part before .chargebee.com) and a full-access API key that starts with live_ or test_.",
+  "difficulty": "easy",
+  "timeEstimate": "4 min",
+  "prerequisites": [
+    "A Chargebee Billing site, live or test",
+    "An Admin or Owner user. The API Keys screen is hidden from users without configuration rights",
+    "Decide up front whether you are connecting the live site or the test site. Keys never work across the two"
+  ],
+  "console": {
+    "name": "Chargebee",
+    "entryUrl": "https://app.chargebee.com/login",
+    "theme": "light",
+    "brand": "#FF3300",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search customers, subscriptions, invoices",
+      "account": "acme-test.chargebee.com",
+      "actions": ["Test Site", "Help", "Notifications"]
+    },
+    "nav": [
+      {"label": "Home", "icon": "House"},
+      {"label": "Customers", "icon": "Users"},
+      {"label": "Subscriptions", "icon": "Repeat", "badge": "412"},
+      {"label": "Invoices", "icon": "FileText"},
+      {"label": "Credit Notes", "icon": "Receipt"},
+      {"label": "Transactions", "icon": "CreditCard"},
+      {"label": "Quotes", "icon": "ScrollText"},
+      {"label": "Product Catalog", "icon": "Boxes"},
+      {"label": "Reports", "icon": "ChartBar"},
+      {"label": "Settings", "icon": "Settings", "section": "Configure"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in and note your site name",
+      "body": "Sign in at **app.chargebee.com/login** and read the address bar. In `https://acme.chargebee.com` the site name is `acme`, and that is what Awwtomation's **Site name** field wants.",
+      "url": "https://app.chargebee.com/login"
+    },
+    {
+      "title": "Open the API keys screen",
+      "body": "Go to **Settings → Configure Chargebee → API Keys and Webhooks**, then click the **API Keys** tab.",
+      "url": null,
+      "screen": {
+        "url": "acme.chargebee.com/api_keys",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Configure Chargebee / API Keys and Webhooks",
+        "bodyTitle": "API Keys and Webhooks",
+        "bodySubtitle": "Keys and endpoints that let other systems talk to this site.",
+        "tabs": {"items": ["API Keys", "Webhooks"], "active": "API Keys"},
+        "elements": [
+          {"kind": "banner", "tone": "warn", "text": "You are on the test site acme-test. Keys created here will not authenticate against the live site."},
+          {"kind": "toolbar", "buttons": [{"label": "+ Add API Key", "primary": true, "mark": true}]},
+          {"kind": "table", "head": ["Name", "Type", "Key", "Status", "Created"],
+           "rows": [
+             [{"t": "Checkout page", "sub": "browser only"}, "Publishable", "test_****7ab3", {"pill": "Active", "tone": "success"}, "Mar 4, 2026"],
+             [{"t": "Data warehouse", "sub": "nightly export"}, "Read-Only: All", "test_****02e9", {"pill": "Active", "tone": "success"}, "Jan 12, 2026"],
+             [{"t": "Old billing script", "sub": "retired"}, "Full-Access", "test_****55c7", {"pill": "Disabled", "tone": "neutral"}, "Aug 2, 2025"]
+           ]},
+          {"kind": "note", "text": "The three-dot menu on a row offers Disable and Delete."}
+        ]
+      }
+    },
+    {
+      "title": "Add a full-access key",
+      "body": "Click **+ Add API Key**, select **Full-Access Key**, name it `Awwtomation`, and click **Create Key**.",
+      "url": null,
+      "screen": {
+        "url": "acme.chargebee.com/api_keys",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Configure Chargebee / API Keys and Webhooks",
+        "bodyTitle": "API Keys and Webhooks",
+        "tabs": {"items": ["API Keys", "Webhooks"], "active": "API Keys"},
+        "elements": [
+          {"kind": "modal", "title": "Create an API Key",
+           "fields": [{"label": "Name", "value": "Awwtomation", "placeholder": "e.g. awwtomation-2026-03", "mono": false}],
+           "checks": [
+             {"label": "Full-Access Key", "checked": true, "hint": "Read, write and update across every API resource. Sub-options: All, Update key, Write key."},
+             {"label": "Read-Only Key", "checked": false, "hint": "All, or Restricted to transactional data and the Product Catalog."},
+             {"label": "Publishable Key", "checked": false, "hint": "Browser checkout calls only."}
+           ],
+           "buttons": [{"label": "Cancel", "primary": false}, {"label": "Create Key", "primary": true, "mark": true}]}
+        ]
+      }
+    },
+    {
+      "title": "Copy the key and paste both values into Awwtomation",
+      "body": "Copy the key from the dialog and paste it into Awwtomation's **API key** field, then type your site name into **Site name**.",
+      "url": null,
+      "screen": {
+        "url": "acme.chargebee.com/api_keys",
+        "sidebarActive": "Settings",
+        "breadcrumb": null,
+        "bodyTitle": "API Keys and Webhooks",
+        "elements": [
+          {"kind": "modal", "title": "API key created",
+           "fields": [{"label": "Full-Access Key", "value": "live_****9c1d", "mono": true}],
+           "buttons": [{"label": "Copy & Close", "primary": true, "mark": true}]},
+          {"kind": "kv", "title": "What Awwtomation needs", "rows": [["Site name", "acme"], ["API key", "live_****9c1d"], ["Auth", "HTTP Basic, key as username, empty password"]]},
+          {"kind": "note", "text": "Chargebee reveals the full key once, at creation."}
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {"scope": "Full-Access Key", "why": "Needed for the customer, subscription, invoice, credit note, transaction, coupon and quote write tools."},
+    {"scope": "Read-Only Key", "why": "Safe alternative if you only want reporting tools. Every create or update call comes back as an error."},
+    {"scope": "Publishable Key", "why": "Not usable here. It only signs browser-side checkout calls."}
+  ],
+  "verify": "Awwtomation shows the Chargebee connection as Connected and a customer or subscription list tool returns records from your site.",
+  "troubleshooting": [
+    {"problem": "401 Unauthorized", "cause": "The key belongs to the other environment, or it was disabled on the API Keys tab.", "fix": "Open API Keys on the exact site you typed into Awwtomation and create a new full-access key there."},
+    {"problem": "Requests fail before Chargebee answers, or the host is not found", "cause": "The Site name field holds the full URL, a trailing slash, or is missing the -test suffix.", "fix": "Enter just the subdomain, for example acme or acme-test."},
+    {"problem": "Write tools return an error but reads work", "cause": "You pasted a read-only key.", "fix": "Create a Full-Access Key and reconnect."},
+    {"problem": "You closed the dialog before copying the key", "cause": "Chargebee shows the full value once and stores only a masked version afterwards.", "fix": "Delete that key and add a new one."},
+    {"problem": "429 Too Many Requests", "cause": "Per-minute request or concurrency limit hit.", "fix": "Retry after about a minute, or contact Chargebee support for a higher limit on your plan."}
+  ],
+  "apiBaseUrl": "https://{site}.chargebee.com/api/v2",
+  "rateLimits": "Live sites default to 150 calls a minute on Starter, 1,000 on Performance and 3,500 on Enterprise. Test sites are capped at 150 a minute, and anything over returns HTTP 429.",
+  "sources": [
+    "https://www.chargebee.com/docs/billing/2.0/site-configuration/api_keys",
+    "https://www.chargebee.com/docs/billing/2.0/site-configuration/webhook_settings",
+    "https://apidocs.chargebee.com/docs/api/auth",
+    "https://www.chargebee.com/docs/billing/2.0/kb/platform/what-are-the-chargebee-api-limits",
+    "https://www.chargebee.com/press/brand-guidelines/"
+  ]
+}

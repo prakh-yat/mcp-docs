@@ -1,0 +1,123 @@
+---
+title: "Gusto"
+description: "Connect Gusto to look up people and pay, review payrolls, add hours and bonuses, track time off, and manage contractors and benefits."
+slug: "gusto"
+authKind: "oauth"
+category: "People & HR"
+providerDocsUrl: "https://docs.gusto.com/app-integrations/docs/oauth2"
+tagline: "Connect Gusto to look up people and pay, review payrolls, add hours and bonuses, track time off, and manage contractors and benefits."
+---
+If Awwtomation shows Sign in with Gusto with no fields, click it, sign in as a primary or full-access admin and pick the company. If it asks for a Client ID and Secret, create an application in the Gusto Developer Portal, add Awwtomation's redirect URL, and enter the application's details.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.gusto.com"},{"label":"Rate limits","value":"200 requests a minute per connection on Gusto's API, on a rolling 60-second window. Going over answers 429 until the window clears."}]} />
+
+## What you need
+
+- A Gusto login with primary or full-access admin rights on the company you want to connect. Other admins and employees cannot approve access.
+- To use your own application: a free Gusto Developer Portal account at dev.gusto.com, and Awwtomation's redirect URL from the connect form: https://app.awwtomation.com/api/providers/gusto/callback
+- A new application is a Demo app that reaches test companies only. Real companies through your own application need Gusto's production approval, which Gusto gives to software partners. Sign in with Gusto has no such gate.
+
+## Get your Gusto credentials
+
+<Steps>
+
+<Step>
+
+### Check whether you need an application at all
+
+Open Gusto in Awwtomation. If you see **Sign in with Gusto** and no fields, click it, sign in as a primary or full-access admin, pick the company on Gusto's page and approve. You are done, so skip the rest of these steps. If the form asks for a **Client ID** and **Secret**, carry on.
+
+</Step>
+
+<Step>
+
+### Create an organization
+
+Sign in at **dev.gusto.com** (sign up if you are new). In the left navigation click **Organizations**, then **+ Create organization**. Add the organization name, a team email and your website, then click **Create**.
+
+[Go to this page in Gusto](https://dev.gusto.com/)
+
+<StepScreen console={{"name":"Gusto Developer Portal","theme":"light","brand":"#F45D48","sidebarDark":false,"nav":[{"label":"Organizations","icon":"Building2","section":"Developer Portal"},{"label":"Applications","icon":"LayoutGrid","section":"Developer Portal"}],"topbar":{"search":false,"account":"Northwind Studio","actions":["Help"]}}} screen={{"url":"dev.gusto.com","sidebarActive":"Organizations","breadcrumb":"Organizations","bodyTitle":"Organizations","elements":[{"kind":"toolbar","buttons":[{"label":"+ Create organization","primary":true,"mark":true}]},{"kind":"modal","title":"Create organization","fields":[{"label":"Organization name","value":"Northwind Studio"},{"label":"Team email","value":"team@northwind.example"},{"label":"Website","value":"https://northwind.example"}],"buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel"}]}]}} />
+
+</Step>
+
+<Step>
+
+### Create an application with Awwtomation's redirect URL
+
+In the left navigation click **Applications**, then **+ Create application**. Give it a name such as `Awwtomation`, and under redirect URI paste `https://app.awwtomation.com/api/providers/gusto/callback` exactly: Gusto accepts no wildcards. Click **Create**.
+
+[Go to this page in Gusto](https://dev.gusto.com/)
+
+<StepScreen console={{"name":"Gusto Developer Portal","theme":"light","brand":"#F45D48","sidebarDark":false,"nav":[{"label":"Organizations","icon":"Building2","section":"Developer Portal"},{"label":"Applications","icon":"LayoutGrid","section":"Developer Portal"}],"topbar":{"search":false,"account":"Northwind Studio","actions":["Help"]}}} screen={{"url":"dev.gusto.com","sidebarActive":"Applications","breadcrumb":"Applications","bodyTitle":"Applications","elements":[{"kind":"modal","title":"Create application","fields":[{"label":"Application name","value":"Awwtomation"},{"label":"Redirect URI","value":"https://app.awwtomation.com/api/providers/gusto/callback","mono":true}],"buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel"}]},{"kind":"note","text":"A new application is a Demo app on Gusto's latest stable API version."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Secret
+
+Open the application and copy its **Client ID** and **Secret**.
+
+[Go to this page in Gusto](https://dev.gusto.com/)
+
+<StepScreen console={{"name":"Gusto Developer Portal","theme":"light","brand":"#F45D48","sidebarDark":false,"nav":[{"label":"Organizations","icon":"Building2","section":"Developer Portal"},{"label":"Applications","icon":"LayoutGrid","section":"Developer Portal"}],"topbar":{"search":false,"account":"Northwind Studio","actions":["Help"]}}} screen={{"url":"dev.gusto.com","sidebarActive":"Applications","breadcrumb":"Applications / Awwtomation","bodyTitle":"Awwtomation","elements":[{"kind":"kv","title":"Credentials","rows":[["Client ID","qr6L_9FRkbMVL_Gdwv****"],["Secret","3aQSHRB3596nZhm6****"]]},{"kind":"banner","tone":"info","text":"This is a Demo app: it reaches Gusto's test companies only."}]}} />
+
+</Step>
+
+<Step>
+
+### Enter them in Awwtomation and sign in
+
+Enter the **Client ID** and **Secret** in Awwtomation. Under **Environment** type `demo` for a Demo app, or leave it empty for a production app Gusto has approved. Click **Sign in with Gusto**, sign in as an admin of the company, pick the company and approve.
+
+</Step>
+
+</Steps>
+
+## Add Gusto to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Gusto through its own Gusto app. When the form says **One click, no setup**, click **Connect Gusto**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Gusto** to open **Connect Gusto**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="gusto" />
+
+<CallbackUrl slug="gusto" />
+
+**Connect.** Click **Sign in with Gusto**, sign in to Gusto and approve the request. Gusto signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Gusto; the switch then shows **Grant write access at Gusto**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Gusto while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Gusto shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="gusto" notes={[{"scope":"companies:read","why":"Reads the company, its locations and its custom fields. Without it Awwtomation cannot show the company's name."},{"scope":"employees:read","why":"Lists employees and reads their details, addresses and custom fields."},{"scope":"employees:write","why":"Updates employee details and home addresses."},{"scope":"compensations:read","why":"Shows pay rates on jobs. Without it, employee answers leave pay out."},{"scope":"compensations:write","why":"Changes pay rates and schedules pay changes."},{"scope":"payrolls:read","why":"Lists payrolls and reads their totals and pay lines."},{"scope":"payrolls:write","why":"Prepares a payroll and puts hours and earnings on it. This does not run it."},{"scope":"contractors:read","why":"Lists contractors and their payments."},{"scope":"time_off_requests:read","why":"Lists time off requests."},{"scope":"time_sheet:write","why":"Creates and updates time sheets."},{"scope":"webhook_subscriptions:write","why":"Manages webhooks. Your own application only."}]} />
+
+## Check the connection
+
+Awwtomation shows Gusto as Connected under your company's name, and gusto_company_overview returns the company with its locations and pay schedules.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Gusto shows an error page instead of asking for access","cause":"Awwtomation's redirect URL is not on your application, or differs by a character.","fix":"On your application at dev.gusto.com set the redirect URI to `https://app.awwtomation.com/api/providers/gusto/callback` and connect again. A production application's redirect URI changes only by emailing developer@gusto.com."},{"problem":"\"Gusto did not accept the app's Client ID and Client secret\"","cause":"A value was mistyped, or the Environment does not match the application.","fix":"Copy both again from dev.gusto.com. Type `demo` under Environment for a Demo app, and leave it empty for a production one."},{"problem":"\"Gusto signed in but refused to show the company\"","cause":"The person who signed in is not a primary or full-access admin.","fix":"Sign in as one of those admins and connect again."},{"problem":"A tool answers that it needs a permission, or a scope","cause":"Gusto sets which permissions a sign-in or application holds, and this call is outside them.","fix":"The answer names what is missing. For your own application, ask developer@gusto.com to add it. With Sign in with Gusto, see what gusto_list_official_tools offers, or do it in Gusto."},{"problem":"A tool answers that it is for Gusto Embedded apps only","cause":"Gusto keeps that endpoint for its Embedded payroll partners.","fix":"Do it in Gusto, or see what gusto_list_official_tools offers if you connected with Sign in with Gusto."},{"problem":"You see only test companies","cause":"A new application is a Demo app.","fix":"Use Sign in with Gusto when it is offered. Real companies through your own application need Gusto's Production Pre-Approval and Security Review."}]} />
+
+## Related links
+
+- [Gusto API documentation](https://docs.gusto.com/app-integrations/docs/oauth2)
+- [Gusto credentials screen](https://dev.gusto.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

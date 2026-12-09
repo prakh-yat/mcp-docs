@@ -1,0 +1,429 @@
+{
+ "slug": "bitbucket",
+ "credentialSummary": "You paste one value into Awwtomation: an Atlassian API token with scopes for Bitbucket. Then you pick the workspace it should work in.",
+ "difficulty": "easy",
+ "timeEstimate": "3 min",
+ "prerequisites": [
+  "A Bitbucket Cloud account on bitbucket.org that belongs to at least one workspace. Bitbucket Data Center is not supported",
+  "Access to your Atlassian account settings at id.atlassian.com: if you sign in with a password or a third-party login, Atlassian may email a one-time code before it lets you create a token",
+  "Permission to create API tokens. An organization admin can block them for managed accounts through an authentication policy",
+  "Admin rights on the workspace or repository only for admin work: webhooks, branch restrictions, permissions and deploy keys"
+ ],
+ "console": {
+  "name": "Atlassian account",
+  "entryUrl": "https://id.atlassian.com/manage-profile/security/api-tokens",
+  "theme": "light",
+  "brand": "#0C66E4",
+  "sidebarDark": false,
+  "topbar": {
+   "search": false,
+   "account": "Dana Reyes",
+   "actions": [
+    "Help"
+   ]
+  },
+  "nav": [
+   {
+    "label": "Profile and visibility",
+    "icon": "User"
+   },
+   {
+    "label": "Email",
+    "icon": "Mail"
+   },
+   {
+    "label": "Security",
+    "icon": "Shield"
+   },
+   {
+    "label": "Account preferences",
+    "icon": "Settings"
+   },
+   {
+    "label": "Connected apps",
+    "icon": "Plug"
+   },
+   {
+    "label": "Products",
+    "icon": "LayoutGrid"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": "Open API tokens in your Atlassian account",
+   "body": "Go to `id.atlassian.com`, open **Security** and click **Create and manage API tokens**, or use the direct link. Bitbucket uses your Atlassian account's tokens: app passwords stopped working in 2026.",
+   "url": "https://id.atlassian.com/manage-profile/security/api-tokens",
+   "screen": {
+    "url": "id.atlassian.com/manage-profile/security/api-tokens",
+    "sidebarActive": "Security",
+    "breadcrumb": "Atlassian account / Security / API tokens",
+    "bodyTitle": "API tokens",
+    "bodySubtitle": "A script or other process can use an API token to authenticate with Atlassian apps such as Bitbucket.",
+    "elements": [
+     {
+      "kind": "toolbar",
+      "buttons": [
+       {
+        "label": "Create API token",
+        "primary": false
+       },
+       {
+        "label": "Create API token with scopes",
+        "primary": true,
+        "mark": true
+       }
+      ]
+     },
+     {
+      "kind": "table",
+      "head": [
+       "Name",
+       "Created",
+       "Expires",
+       ""
+      ],
+      "rows": [
+       [
+        {
+         "t": "Deploy script",
+         "sub": "App: Bitbucket"
+        },
+        "Mar 4, 2026",
+        "Mar 4, 2027",
+        {
+         "pill": "Revoke",
+         "tone": "danger"
+        }
+       ]
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "Bitbucket only accepts tokens with scopes: a token made with plain Create API token is refused."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Name the token and set its expiry",
+   "body": "Click **Create API token with scopes**. Name it `Awwtomation`, choose an expiry date (at most a year from today) and click **Next**. When the token expires, the connection stops working until you paste a new one.",
+   "url": "https://id.atlassian.com/manage-profile/security/api-tokens",
+   "screen": {
+    "url": "id.atlassian.com/manage-profile/security/api-tokens",
+    "sidebarActive": "Security",
+    "breadcrumb": "Atlassian account / Security / API tokens",
+    "bodyTitle": "API tokens",
+    "bodySubtitle": "A script or other process can use an API token to authenticate with Atlassian apps such as Bitbucket.",
+    "elements": [
+     {
+      "kind": "modal",
+      "title": "Create an API token with scopes",
+      "fields": [
+       {
+        "label": "Name",
+        "value": "Awwtomation",
+        "mono": false
+       },
+       {
+        "label": "Expires on",
+        "value": "Oct 25, 2027",
+        "hint": "1 to 365 days from today",
+        "mono": false
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Next",
+        "primary": true,
+        "mark": true
+       },
+       {
+        "label": "Cancel",
+        "primary": false
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "The name only helps you recognise the token later."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Choose Bitbucket as the app",
+   "body": "Select **Bitbucket** in the list of apps and click **Next**. A token made for Jira or Confluence does not work with Bitbucket.",
+   "url": "https://id.atlassian.com/manage-profile/security/api-tokens",
+   "screen": {
+    "url": "id.atlassian.com/manage-profile/security/api-tokens",
+    "sidebarActive": "Security",
+    "breadcrumb": "Atlassian account / Security / API tokens",
+    "bodyTitle": "API tokens",
+    "bodySubtitle": "A script or other process can use an API token to authenticate with Atlassian apps such as Bitbucket.",
+    "elements": [
+     {
+      "kind": "modal",
+      "title": "Select an app",
+      "checks": [
+       {
+        "label": "Bitbucket",
+        "checked": true,
+        "hint": "Repositories, pull requests, Pipelines"
+       },
+       {
+        "label": "Confluence",
+        "checked": false
+       },
+       {
+        "label": "Jira",
+        "checked": false
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Next",
+        "primary": true,
+        "mark": true
+       },
+       {
+        "label": "Back",
+        "primary": false
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "One token belongs to one app."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Tick the scopes",
+   "body": "Tick what the AI should be able to do, then click **Next**. For everyday work tick `read:repository:bitbucket`, `write:repository:bitbucket`, `read:pullrequest:bitbucket`, `write:pullrequest:bitbucket`, `read:pipeline:bitbucket`, `write:pipeline:bitbucket`, `read:workspace:bitbucket`, `read:project:bitbucket` and `read:user:bitbucket`. Add `read:webhook:bitbucket` and `write:webhook:bitbucket` for event triggers, and the `admin:` and `delete:` scopes only if the AI should change settings or delete things. For read-only use tick only the `read:` scopes. A scope never includes another: `write:repository:bitbucket` does not give read access by itself.",
+   "url": "https://id.atlassian.com/manage-profile/security/api-tokens",
+   "screen": {
+    "url": "id.atlassian.com/manage-profile/security/api-tokens",
+    "sidebarActive": "Security",
+    "breadcrumb": "Atlassian account / Security / API tokens",
+    "bodyTitle": "API tokens",
+    "bodySubtitle": "A script or other process can use an API token to authenticate with Atlassian apps such as Bitbucket.",
+    "elements": [
+     {
+      "kind": "modal",
+      "title": "Select scopes",
+      "checks": [
+       {
+        "label": "read:repository:bitbucket",
+        "checked": true,
+        "hint": "Code, branches, commits, diffs, files"
+       },
+       {
+        "label": "write:repository:bitbucket",
+        "checked": true,
+        "hint": "Commit files, create branches and tags, fork"
+       },
+       {
+        "label": "read:pullrequest:bitbucket",
+        "checked": true,
+        "hint": "Pull requests, comments and tasks"
+       },
+       {
+        "label": "write:pullrequest:bitbucket",
+        "checked": true,
+        "hint": "Open, approve, decline and merge"
+       },
+       {
+        "label": "read:pipeline:bitbucket",
+        "checked": true,
+        "hint": "Pipelines runs, steps, logs, deployments"
+       },
+       {
+        "label": "write:pipeline:bitbucket",
+        "checked": true,
+        "hint": "Run and stop pipelines"
+       },
+       {
+        "label": "read:workspace:bitbucket",
+        "checked": true,
+        "hint": "Lists your workspaces when you connect"
+       },
+       {
+        "label": "read:project:bitbucket",
+        "checked": true,
+        "hint": "Projects"
+       },
+       {
+        "label": "read:user:bitbucket",
+        "checked": true,
+        "hint": "Who the token belongs to"
+       },
+       {
+        "label": "admin:repository:bitbucket",
+        "checked": false,
+        "hint": "Branch restrictions, deploy keys, repository settings"
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Next",
+        "primary": true,
+        "mark": true
+       },
+       {
+        "label": "Back",
+        "primary": false
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "A call outside the token's scopes answers 403, and Awwtomation names the scope it needs."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Create the token and copy it",
+   "body": "Check the summary, click **Create token**, then **Copy** the token. Tokens start with `ATATT`. Atlassian shows it only once, so paste it straight into Awwtomation.",
+   "url": "https://id.atlassian.com/manage-profile/security/api-tokens",
+   "screen": {
+    "url": "id.atlassian.com/manage-profile/security/api-tokens",
+    "sidebarActive": "Security",
+    "breadcrumb": "Atlassian account / Security / API tokens",
+    "bodyTitle": "API tokens",
+    "bodySubtitle": "A script or other process can use an API token to authenticate with Atlassian apps such as Bitbucket.",
+    "elements": [
+     {
+      "kind": "modal",
+      "title": "Your new API token",
+      "fields": [
+       {
+        "label": "API token",
+        "value": "ATATT3xFfGF0****************************7B2E",
+        "mono": true
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Copy",
+        "primary": true,
+        "mark": true
+       },
+       {
+        "label": "Close",
+        "primary": false
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "Lost it? Revoke the token on this page and create a new one."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Paste it into Awwtomation and choose the workspace",
+   "body": "In Awwtomation, paste the token into **API token** and connect. Awwtomation lists every workspace the token reaches: choose one, or several, each into its own Awwtomation workspace. To use a repository, project or workspace access token instead (made under that resource's **Settings**, **Access tokens**), paste it and enter its workspace ID under **More options**.",
+   "url": null,
+   "screen": null
+  }
+ ],
+ "scopeNotes": [
+  {
+   "scope": "API token with scopes (Bitbucket)",
+   "why": "The token Awwtomation asks for. Personal: it acts as you and reaches every workspace and repository you can, within the scopes you ticked. It expires within a year."
+  },
+  {
+   "scope": "read:repository:bitbucket",
+   "why": "Repositories, source files, branches, tags, commits, diffs and file history. Without it almost every repository tool fails."
+  },
+  {
+   "scope": "write:repository:bitbucket",
+   "why": "Committing files, creating and deleting branches and tags, forking, and approving commits."
+  },
+  {
+   "scope": "read:pullrequest:bitbucket / write:pullrequest:bitbucket",
+   "why": "Reading pull requests, their comments, tasks and activity; with write, opening, updating, approving, requesting changes, declining and merging them. Commenting needs only the read scope."
+  },
+  {
+   "scope": "read:pipeline:bitbucket / write:pipeline:bitbucket / admin:pipeline:bitbucket",
+   "why": "Pipelines runs, steps, logs, test reports, deployments and environments; write runs and stops pipelines; admin manages pipeline and deployment variables, SSH keys and known hosts."
+  },
+  {
+   "scope": "read:workspace:bitbucket",
+   "why": "Lets Awwtomation list your workspaces when you connect, and read members and permissions. Without it, enter the workspace ID under More options."
+  },
+  {
+   "scope": "read:project:bitbucket / admin:project:bitbucket",
+   "why": "Projects; admin creates, edits and deletes them."
+  },
+  {
+   "scope": "read:user:bitbucket",
+   "why": "Who the token belongs to, so the connection can show your name and your own pull requests."
+  },
+  {
+   "scope": "read:webhook:bitbucket / write:webhook:bitbucket / delete:webhook:bitbucket",
+   "why": "Repository and workspace webhooks, which Awwtomation's event triggers register for you."
+  },
+  {
+   "scope": "admin:repository:bitbucket / delete:repository:bitbucket",
+   "why": "Creating repositories, branch restrictions, branching models, default reviewers and deploy keys; delete removes repositories. Leave them off unless the AI should manage settings."
+  },
+  {
+   "scope": "Repository, project or workspace access token",
+   "why": "Made by an admin under that resource's Settings, Access tokens (project and workspace tokens need Bitbucket Premium). It reaches only that resource and acts as its own bot user. It cannot list workspaces, so its workspace is typed under More options."
+  }
+ ],
+ "verify": "Awwtomation lists the workspaces the token reaches, and after you choose one the connection shows as Verified, labelled with the workspace name, with notes saying who it acts as and your role there. Asking the AI for open pull requests returns real pull request ids and titles.",
+ "troubleshooting": [
+  {
+   "problem": "\"Bitbucket did not accept this token.\"",
+   "cause": "The token expired or was revoked, was copied incompletely, or was made with Create API token (no scopes), which Bitbucket refuses.",
+   "fix": "Create a new token with **Create API token with scopes**, choose **Bitbucket**, tick the scopes and paste the whole token."
+  },
+  {
+   "problem": "\"That is a Bitbucket app password.\"",
+   "cause": "App passwords (starting ATBB) were switched off by Atlassian in 2026.",
+   "fix": "Create an API token with scopes for Bitbucket instead and paste that."
+  },
+  {
+   "problem": "\"This API token cannot list your workspaces\"",
+   "cause": "The token lacks `read:workspace:bitbucket`.",
+   "fix": "Create a new token with that scope ticked, or open **More options** and enter the workspace ID (the part after bitbucket.org/ in your links)."
+  },
+  {
+   "problem": "\"This is a repository, project or workspace access token, which cannot list workspaces.\"",
+   "cause": "Access tokens belong to one resource and cannot enumerate workspaces.",
+   "fix": "Open **More options** and enter the token's workspace ID, or paste a link to the repository."
+  },
+  {
+   "problem": "\"There is no Bitbucket workspace ... that this token can reach.\"",
+   "cause": "The workspace ID is mistyped, or the token's account or resource has no access to it.",
+   "fix": "Copy the workspace ID from a repository link: it is the part right after bitbucket.org/."
+  },
+  {
+   "problem": "Some tools answer 403 while others work",
+   "cause": "The token lacks a scope those tools need, or your role in the workspace (member rather than admin) does not allow the action.",
+   "fix": "The error names the missing scope. Token scopes cannot be edited: create a new token with it ticked and reconnect."
+  },
+  {
+   "problem": "Event triggers never fire",
+   "cause": "Registering the workspace webhook needs the webhook scopes and a workspace admin.",
+   "fix": "Reconnect with a token that has `read:webhook:bitbucket` and `write:webhook:bitbucket`, made by a workspace admin."
+  }
+ ],
+ "apiBaseUrl": "https://api.bitbucket.org/2.0",
+ "rateLimits": "Counted per user over a rolling hour: 1,000 requests an hour for repository data and most endpoints, 1,000 webhook changes, 2,000 application property calls, 5,000 raw file downloads and 60,000 Git operations. Repository, project and workspace access tokens on Standard or Premium workspaces with 100 or more paid users get 10 more requests an hour per paid user, up to 10,000. Throttled requests answer 429.",
+ "sources": [
+  "https://support.atlassian.com/bitbucket-cloud/docs/create-an-api-token/",
+  "https://support.atlassian.com/bitbucket-cloud/docs/using-api-tokens/",
+  "https://support.atlassian.com/bitbucket-cloud/docs/api-token-permissions/",
+  "https://support.atlassian.com/bitbucket-cloud/docs/api-request-limits/",
+  "https://support.atlassian.com/bitbucket-cloud/docs/using-access-tokens/",
+  "https://developer.atlassian.com/cloud/bitbucket/rest/intro/",
+  "https://www.atlassian.com/blog/bitbucket/bitbucket-cloud-enters-phase-2-of-app-password-deprecation"
+ ]
+}

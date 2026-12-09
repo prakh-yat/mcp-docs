@@ -1,0 +1,104 @@
+---
+title: "SmartLead"
+description: "Connect SmartLead to build and run cold email campaigns, manage leads and sending accounts, answer replies, and track results."
+slug: "smartlead"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://api.smartlead.ai/authentication"
+tagline: "Connect SmartLead to build and run cold email campaigns, manage leads and sending accounts, answer replies, and track results."
+---
+You paste one SmartLead API key into Awwtomation. An admin key reaches the whole account and every client sub-account; a client key reaches only the client it is assigned to.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://server.smartlead.ai/api/v1"},{"label":"Rate limits","value":"Per API key: 60 requests a minute and 1,000 an hour on SmartLead's Standard tier, 120 a minute and 3,000 an hour on Pro, custom on Enterprise, with short bursts of 10 or 20 a second. All admin keys share the account's limit. Lead statistics, all-leads activities and domain-wise health allow 10 requests per 60 seconds each."}]} />
+
+## What you need
+
+- A SmartLead account at app.smartlead.ai. SmartLead's pricing table lists API & Webhooks as a per-plan feature, so if you cannot create a key, check that your plan includes it.
+- Access to Settings from your profile menu, where API Key Management lives
+- A decision on reach: the admin key covers every client, a client key covers one client. A Awwtomation workspace holds one SmartLead connection.
+- Smart Delivery, Smart Prospect or Smart Senders enabled on your SmartLead account if you want those tools. The same key reaches them.
+
+## Get your SmartLead credentials
+
+<Steps>
+
+<Step>
+
+### Open API Key Management
+
+Sign in at app.smartlead.ai, open your profile menu and choose **Settings**, then **API Key Management**. The **Admin API Keys** section lists the keys that reach the whole account.
+
+[Go to this page in SmartLead](https://app.smartlead.ai/app/settings/profile)
+
+<StepScreen console={{"name":"SmartLead","theme":"light","brand":"#6E58F1","sidebarDark":false,"nav":[{"label":"Email Campaigns","icon":"Send"},{"label":"Email Accounts","icon":"Mail"},{"label":"Master Inbox","icon":"Inbox"},{"label":"Analytics","icon":"ChartBar"},{"label":"Profile","icon":"UserRound","section":"Settings"},{"label":"API Key Management","icon":"Key","section":"Settings"}],"topbar":{"search":false,"account":"Acme Outbound","actions":["Help","Notifications"]}}} screen={{"url":"app.smartlead.ai/app/settings","sidebarActive":"API Key Management","breadcrumb":"Settings / API Key Management","bodyTitle":"API Key Management","bodySubtitle":"Admin keys reach the whole account. Client keys reach one client sub-account.","elements":[{"kind":"panel","title":"Admin API Keys","fields":[],"buttons":[{"label":"+ Create API Key","primary":true,"mark":true}]},{"kind":"table","head":["Name","Status","Created"],"rows":[[{"t":"Primary key","sub":"Original admin key"},{"pill":"Active","tone":"success"},"Jan 8, 2026"],[{"t":"Clay enrichment","sub":"Admin key"},{"pill":"Active","tone":"success"},"Jun 2, 2026"]]},{"kind":"note","text":"An account can hold up to 25 admin keys. They all share the account's one rate limit, and the primary key can be reset but not revoked."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a key for Awwtomation
+
+In **Admin API Keys**, click **+ Create API Key**, enter a descriptive name such as `Awwtomation` and click **Create**. To limit Awwtomation to one client instead, create a client key and assign it to that client.
+
+[Go to this page in SmartLead](https://app.smartlead.ai/app/settings/profile)
+
+<StepScreen console={{"name":"SmartLead","theme":"light","brand":"#6E58F1","sidebarDark":false,"nav":[{"label":"Email Campaigns","icon":"Send"},{"label":"Email Accounts","icon":"Mail"},{"label":"Master Inbox","icon":"Inbox"},{"label":"Analytics","icon":"ChartBar"},{"label":"Profile","icon":"UserRound","section":"Settings"},{"label":"API Key Management","icon":"Key","section":"Settings"}],"topbar":{"search":false,"account":"Acme Outbound","actions":["Help","Notifications"]}}} screen={{"url":"app.smartlead.ai/app/settings","sidebarActive":"API Key Management","breadcrumb":"Settings / API Key Management","bodyTitle":"API Key Management","bodySubtitle":"Admin keys reach the whole account. Client keys reach one client sub-account.","elements":[{"kind":"modal","title":"Create API Key","fields":[{"label":"Name","value":"Awwtomation","mono":false}],"buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"A client key is linked to exactly one client, and each client can have one key."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key before you leave the page
+
+Click the copy icon next to the new key right away. SmartLead hides the full value once you leave the page, so a lost key has to be reset or replaced.
+
+[Go to this page in SmartLead](https://app.smartlead.ai/app/settings/profile)
+
+<StepScreen console={{"name":"SmartLead","theme":"light","brand":"#6E58F1","sidebarDark":false,"nav":[{"label":"Email Campaigns","icon":"Send"},{"label":"Email Accounts","icon":"Mail"},{"label":"Master Inbox","icon":"Inbox"},{"label":"Analytics","icon":"ChartBar"},{"label":"Profile","icon":"UserRound","section":"Settings"},{"label":"API Key Management","icon":"Key","section":"Settings"}],"topbar":{"search":false,"account":"Acme Outbound","actions":["Help","Notifications"]}}} screen={{"url":"app.smartlead.ai/app/settings","sidebarActive":"API Key Management","breadcrumb":"Settings / API Key Management","bodyTitle":"API Key Management","bodySubtitle":"Admin keys reach the whole account. Client keys reach one client sub-account.","elements":[{"kind":"panel","title":"Awwtomation","fields":[{"label":"API key","value":"********************************d41a","mono":true,"hint":"Full value visible only until you leave this page"}],"buttons":[{"label":"Copy","icon":"Copy","primary":true,"mark":true}]},{"kind":"note","text":"Reset Key issues a new value and invalidates the old one immediately. Revoked keys move to the Revoked Keys tab and cannot be reactivated."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+In Awwtomation, paste the key into **API key** and click **Connect SmartLead**. Awwtomation checks it by listing one sending account, so no campaign or lead is touched.
+
+</Step>
+
+</Steps>
+
+## Add SmartLead to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **SmartLead** to open **Connect SmartLead**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="smartlead" />
+
+**Check and connect.** As you paste, the form checks the credential with SmartLead and shows the account it reached, and whether the key can make changes or is read-only. **Connect SmartLead** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in SmartLead while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows SmartLead as Verified, labelled `SmartLead (user <id>)` once the account has at least one sending mailbox (or just `SmartLead` on an empty account). Asking the AI to list your campaigns returns your real campaign names and statuses.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"SmartLead rejected this API key","cause":"SmartLead answered 401 `Invalid API Key`: the key was copied incompletely, or it was reset or revoked after you copied it.","fix":"Copy the key again from Settings, API Key Management, or create a new one, and reconnect. Awwtomation also accepts a pasted request URL containing api_key= and extracts the key."},{"problem":"The connection stopped working right after someone reset a key","cause":"Reset Key generates a new value and invalidates the old one immediately, including the copy stored in Awwtomation.","fix":"Reconnect SmartLead in Awwtomation with the new value. Give Awwtomation its own named key so other teams' resets do not break it."},{"problem":"Only one client's campaigns and mailboxes appear","cause":"You pasted a client key, which is limited to the client it is assigned to.","fix":"Reconnect with an admin key from the Admin API Keys section if the connection should reach every client."},{"problem":"Smart Delivery, Smart Prospect or Smart Senders tools return 401 or 403","cause":"The add-on is not enabled on your SmartLead account. The key itself is fine.","fix":"Enable the add-on in SmartLead, or ask the AI to stick to the core campaign, lead and inbox tools."},{"problem":"A tool fails even though SmartLead answered HTTP 200","cause":"Some SmartLead endpoints, Smart Prospect especially, report failure as HTTP 200 with success: false. Awwtomation turns that into an error carrying SmartLead's message.","fix":"Read the message in the error, for example missing credits or an invalid filter, fix the cause and retry."},{"problem":"429 or `You have exceeded the 10 requests in 60 sec limit for this endpoint!`","cause":"The key hit its per-minute limit, which every admin key shares, or one of the endpoints capped at 10 requests per 60 seconds (lead statistics, all-leads activities, domain-wise health).","fix":"Wait 60 seconds and retry with fewer calls. For analytics, ask for one date range instead of many small ones."},{"problem":"There is no API Key Management page, only an API section","cause":"SmartLead has renamed this area over time: older docs say Settings, API Keys or Settings, API.","fix":"Open your profile menu, choose Settings and look for the API key area under whichever name your account shows. If none exists, check that your plan includes API & Webhooks."}]} />
+
+## Related links
+
+- [SmartLead API documentation](https://api.smartlead.ai/authentication)
+- [SmartLead credentials screen](https://app.smartlead.ai/app/settings/profile)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

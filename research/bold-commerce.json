@@ -1,0 +1,212 @@
+{
+  "slug": "bold-commerce",
+  "credentialSummary": "You paste one API access token from Bold Account Center into Awwtomation. Bold gives each store its own token, so Awwtomation reads the shop from the token and the connection is locked to that shop.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Bold Account Center login for the organization the shop belongs to. Sign up at account.boldcommerce.com if you do not have one.",
+    "The Bold products you want the AI to use already set up on the shop. A tool for a product the shop does not have answers that nothing was found.",
+    "A decision on what the AI may change: View scopes for a look-only connection, Manage scopes for the areas it should edit."
+  ],
+  "console": {
+    "name": "Bold Account Center",
+    "entryUrl": "https://account.boldcommerce.com/",
+    "theme": "light",
+    "brand": "#E60046",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "searchPlaceholder": null,
+      "account": "Acme Coffee Co.",
+      "actions": ["Help"]
+    },
+    "nav": [
+      { "label": "API access tokens", "icon": "KeyRound" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open API access tokens",
+      "body": "Sign in to [Bold Account Center](https://account.boldcommerce.com/), choose **API access tokens** in the left-hand menu, then click **Create API access token**.",
+      "url": "https://account.boldcommerce.com/",
+      "screen": {
+        "url": "account.boldcommerce.com",
+        "sidebarActive": "API access tokens",
+        "breadcrumb": "API access tokens",
+        "bodyTitle": "API access tokens",
+        "bodySubtitle": "Tokens for your own integrations with this store.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              { "label": "Create API access token", "primary": true, "mark": true }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "This view is a simplified sketch: the labels on your page may differ slightly."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name it and tick the scopes",
+      "body": "Enter a name such as `Awwtomation` in **API access token name**, then tick the scopes. For every tool to work, tick all of them under Core, Checkout, Subscriptions and Price Rules. For a look-only connection, tick only the View scopes. Always include **Shops** read, because it tells Awwtomation which shop the token is for. Click **Create**.",
+      "url": "https://account.boldcommerce.com/",
+      "screen": {
+        "url": "account.boldcommerce.com",
+        "sidebarActive": "API access tokens",
+        "breadcrumb": "API access tokens / Create API access token",
+        "bodyTitle": "Create API access token",
+        "bodySubtitle": "Name the token, then choose what it may do.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Token",
+            "fields": [
+              { "label": "API access token name", "value": "Awwtomation", "mono": false },
+              { "label": "Core", "value": "Shops read, Products, Customers, Orders, Shop settings", "mono": false },
+              { "label": "Checkout", "value": "Payments", "mono": false },
+              { "label": "Subscriptions", "value": "Subscriptions, Subscription groups", "mono": false },
+              { "label": "Price Rules", "value": "Rulesets, Order conditions, Discount codes", "mono": false }
+            ],
+            "buttons": [
+              { "label": "Create", "primary": true, "mark": true }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Give Awwtomation its own token so you can remove it without breaking other integrations."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the API access token",
+      "body": "A dialog shows a shared secret and the API access token. Copy the **API access token**. Awwtomation does not need the shared secret. Both disappear when you close the dialog, so copy the token before you click **Done**.",
+      "url": "https://account.boldcommerce.com/",
+      "screen": {
+        "url": "account.boldcommerce.com",
+        "sidebarActive": "API access tokens",
+        "breadcrumb": "API access tokens / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Your new token",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Bold shows these once. Copy the token before closing this dialog."
+          },
+          {
+            "kind": "kv",
+            "title": "Credentials",
+            "rows": [
+              ["Shared secret", "****************************a91f"],
+              ["API access token", "****************************7c1e"]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              { "label": "Done", "primary": true, "mark": false }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation",
+      "body": "In Awwtomation, paste the token into **API access token** and click **Connect Bold Commerce**. Awwtomation asks Bold which shop the token belongs to and shows the connection under that shop's name.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "read_shop",
+      "why": "Tells Awwtomation which shop the token is for, its domain, currency and time zone. Keep it on every token: without it the connection cannot be made."
+    },
+    {
+      "scope": "read_subscriptions / write_subscriptions",
+      "why": "Read lists subscriptions, their orders and upcoming orders. Write is needed to pause, cancel, skip, reactivate or change them."
+    },
+    {
+      "scope": "read_subscription_groups / write_subscription_groups",
+      "why": "The plans that say which products can be subscribed to and how often."
+    },
+    {
+      "scope": "read_orders / write_orders",
+      "why": "Checkout orders. Awwtomation opens the order on each call to a tool that works on one order in progress, so those tools depend on this too. Bold does not list scopes per endpoint, so add it if such a tool is refused."
+    },
+    {
+      "scope": "write_payments",
+      "why": "Capturing and refunding payments on checkout orders."
+    },
+    {
+      "scope": "read_price_rulesets / write_price_rulesets",
+      "why": "Price rulesets and their rules. A change to an active ruleset changes prices on the store at once."
+    },
+    {
+      "scope": "read_discount_codes / write_discount_codes",
+      "why": "Discount codes attached to rulesets."
+    },
+    {
+      "scope": "read_price_order_conditions / write_price_order_conditions",
+      "why": "Order conditions used by price rules."
+    },
+    {
+      "scope": "read_products / read_customers",
+      "why": "The shop's products, variants, categories and customers as Bold holds them."
+    },
+    {
+      "scope": "read_shop_settings / write_shop_settings",
+      "why": "Store-level checkout settings: zones, warehouses, flows, payment styling and allowed domains."
+    },
+    {
+      "scope": "read_webhooks / write_webhooks",
+      "why": "Listing and creating webhooks."
+    }
+  ],
+  "verify": "Awwtomation shows Bold Commerce as Verified under your shop's name. Asking the AI which shop it is connected to, or how many subscriptions are active, returns real answers.",
+  "troubleshooting": [
+    {
+      "problem": "Bold did not accept this API access token",
+      "cause": "Bold answered 401: the token was copied incompletely, or it has been deleted.",
+      "fix": "Make a new token in Bold Account Center under API access tokens, since Bold shows each one only once, and paste it again."
+    },
+    {
+      "problem": "Bold refused this token",
+      "cause": "Bold answered 403 when Awwtomation asked which shop the token belongs to. The token most likely has no Shops read scope.",
+      "fix": "Make a new token that includes Shops read, and connect again."
+    },
+    {
+      "problem": "Bold could not find a shop for this token",
+      "cause": "Bold answered 404 for the token's shop.",
+      "fix": "Check in Bold Account Center that the shop is connected to your organization, then make the token again."
+    },
+    {
+      "problem": "A tool answers that the token probably lacks a scope",
+      "cause": "The token was made without that scope. Awwtomation names the scope in the answer.",
+      "fix": "Make a new token with that scope added, then reconnect Bold Commerce with it."
+    },
+    {
+      "problem": "A tool says Bold found nothing with that id",
+      "cause": "The id belongs to another list, or the shop does not have that Bold product. Bold keeps separate customer lists with different ids for the shop and for Subscriptions.",
+      "fix": "Get the id from the matching list tool, such as bold_list_subscription_customers for subscription tools."
+    },
+    {
+      "problem": "Bold would not open a checkout order",
+      "cause": "Bold refused to open that order by its public id, which may be wrong.",
+      "fix": "Check the public_order_id, which comes from bold_initialize_order or the store order's bold_cashier_public_order_id note attribute."
+    }
+  ],
+  "apiBaseUrl": "https://api.boldcommerce.com",
+  "rateLimits": "About 10 requests a second per API, per user. Over that, Bold answers 429 and asks you to wait one second. The store's platform can set its own limits too.",
+  "sources": [
+    "https://developer.boldcommerce.com/guides/checkout/quick-start",
+    "https://developer.boldcommerce.com/guides/checkout/resources/access-scopes",
+    "https://developer.boldcommerce.com/guides/checkout/resources/rate-limiting",
+    "https://developer.boldcommerce.com/guides/checkout/resources/api-versioning",
+    "https://developer.boldcommerce.com/api-specifications"
+  ]
+}

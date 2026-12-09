@@ -1,0 +1,434 @@
+{
+  "slug": "tawk",
+  "credentialSummary": "You end up pasting a single tawk.to REST API key, created under your profile's REST API Keys tab once tawk.to approves your beta access request.",
+  "difficulty": "moderate",
+  "timeEstimate": "5 min, after tawk.to approves your access request",
+  "prerequisites": [
+    "A tawk.to account (the REST API is free, but gated)",
+    "REST API beta access approved by tawk.to. You submit a request form and wait for a manual approval email",
+    "Desktop or laptop browser. tawk.to says the REST API Keys screen is not available in the mobile apps",
+    "The tawk.to email address of the user who will hold the key (asked for on the request form)"
+  ],
+  "console": {
+    "name": "tawk.to",
+    "entryUrl": "https://dashboard.tawk.to/",
+    "theme": "light",
+    "brand": "#03A84E",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "acme-supply.com",
+      "actions": [
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Monitoring",
+        "icon": "Activity"
+      },
+      {
+        "label": "Chats",
+        "icon": "MessageSquare",
+        "badge": "3"
+      },
+      {
+        "label": "Inbox",
+        "icon": "Inbox"
+      },
+      {
+        "label": "Tickets",
+        "icon": "Ticket"
+      },
+      {
+        "label": "Contacts",
+        "icon": "Users"
+      },
+      {
+        "label": "Knowledge Base",
+        "icon": "BookOpen"
+      },
+      {
+        "label": "AI Assist",
+        "icon": "Sparkles"
+      },
+      {
+        "label": "Lead Capture",
+        "icon": "UserPlus"
+      },
+      {
+        "label": "Reporting",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "Administration",
+        "icon": "Settings",
+        "section": "Account"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Request REST API beta access",
+      "body": "Open the **REST API Access Request Form** and fill in the **tawk.to email address of the user requiring access**. Pick **Internal purposes** or **To build a publicly available integration**, then click **Request access**.",
+      "url": "https://www.tawk.to/rest-api-beta-access-request/",
+      "screen": {
+        "url": "www.tawk.to/rest-api-beta-access-request/",
+        "sidebarActive": null,
+        "breadcrumb": null,
+        "bodyTitle": "REST API Beta",
+        "bodySubtitle": "Request access to the tawk.to REST API.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "The REST API is off by default. tawk.to reviews every request by hand."
+          },
+          {
+            "kind": "panel",
+            "title": "Access request",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Alex Rivera",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Email",
+                "value": "alex@example.com",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "tawk.to email address of the user requiring access",
+                "value": "alex@example.com",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "What are you looking to achieve using our REST API?",
+                "value": "Sync chats and tickets into our internal tooling.",
+                "placeholder": "Tell us about your integration",
+                "mono": false
+              }
+            ],
+            "checks": [
+              {
+                "label": "Internal purposes",
+                "checked": true,
+                "hint": "Used only inside your own company"
+              },
+              {
+                "label": "To build a publicly available integration",
+                "checked": false,
+                "hint": "Distributed to other tawk.to accounts"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Request access",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Approval arrives by email with a username, a password and a link to the REST API documentation."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Open Edit Profile in the dashboard",
+      "body": "Sign in at **dashboard.tawk.to** and click your **profile image** in the lower-left corner. Click **Edit Profile**.",
+      "url": "https://dashboard.tawk.to/",
+      "screen": {
+        "url": "dashboard.tawk.to",
+        "sidebarActive": "Monitoring",
+        "breadcrumb": null,
+        "bodyTitle": "Monitoring",
+        "bodySubtitle": "Live visitors on acme-supply.com.",
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "Visitor",
+              "Page",
+              "Status",
+              "Time on site"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Visitor 4821",
+                  "sub": "Sydney, AU"
+                },
+                "/pricing",
+                {
+                  "pill": "Chatting",
+                  "tone": "success"
+                },
+                "4m 12s"
+              ],
+              [
+                {
+                  "t": "Visitor 4822",
+                  "sub": "Auckland, NZ"
+                },
+                "/docs/api",
+                {
+                  "pill": "Browsing",
+                  "tone": "neutral"
+                },
+                "1m 03s"
+              ]
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Alex Rivera",
+            "fields": [
+              {
+                "label": "Signed in as",
+                "value": "alex@example.com",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Status",
+                "value": "Online",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Edit Profile",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Sign Out",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The avatar menu opens upward from the bottom-left corner of the dashboard."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a key under REST API Keys",
+      "body": "In Account Settings, click **REST API Keys** in the left menu. Click **Create Key**.",
+      "url": null,
+      "screen": {
+        "url": "dashboard.tawk.to/#/profile/rest-api-keys",
+        "sidebarActive": "Administration",
+        "breadcrumb": "Account Settings / REST API Keys",
+        "bodyTitle": "REST API Keys",
+        "bodySubtitle": "Keys that authenticate REST calls as this agent.",
+        "tabs": {
+          "items": [
+            "Profile",
+            "Appearance",
+            "Notifications",
+            "Settings",
+            "REST API Keys"
+          ],
+          "active": "REST API Keys"
+        },
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "This tab only appears on accounts with approved REST API access."
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create Key",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Delete",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Key",
+              "Created",
+              "Last used",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "3f2a****9c14",
+                  "sub": "Created by Alex Rivera"
+                },
+                "Mar 4, 2026",
+                "Mar 6, 2026",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "b71d****04ae",
+                  "sub": "Created by Dana R."
+                },
+                "Nov 18, 2025",
+                "Never",
+                {
+                  "pill": "Unused",
+                  "tone": "neutral"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Select a key and click Delete to revoke it."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key into Awwtomation",
+      "body": "Copy the new key from the list. Paste it into the **REST API key** field on the Awwtomation tawk.to connect form.",
+      "url": null,
+      "screen": {
+        "url": "dashboard.tawk.to/#/profile/rest-api-keys",
+        "sidebarActive": "Administration",
+        "breadcrumb": "Account Settings / REST API Keys",
+        "bodyTitle": "REST API Keys",
+        "tabs": {
+          "items": [
+            "Profile",
+            "Appearance",
+            "Notifications",
+            "Settings",
+            "REST API Keys"
+          ],
+          "active": "REST API Keys"
+        },
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Your new API key",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "3f2a****9c14",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Done",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "How Awwtomation sends it",
+            "rows": [
+              [
+                "Auth scheme",
+                "HTTP Basic"
+              ],
+              [
+                "Username",
+                "3f2a****9c14"
+              ],
+              [
+                "Password",
+                "(empty)"
+              ],
+              [
+                "Base URL",
+                "https://api.tawk.to/v1/"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "There is no client id and no secret. tawk.to issues one value."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Account-wide (no scope picker)",
+      "why": "tawk.to REST API keys carry the permissions of the agent who created them across every property they belong to. There is no per-endpoint scope selection, so create the key from an account that only has the properties you want Awwtomation to reach."
+    }
+  ],
+  "verify": "Awwtomation shows tawk.to as Connected and the agent, chat, ticket, property-member, widget and Knowledge Base tools appear. Under the hood Awwtomation calls POST https://api.tawk.to/v1/agent.me and gets back your agent record.",
+  "troubleshooting": [
+    {
+      "problem": "There is no REST API Keys tab in Account Settings",
+      "cause": "Your account has not been granted REST API beta access, or you are signed in as a different tawk.to user than the one named on the request form.",
+      "fix": "Re-check the approval email, sign in as the exact tawk.to email you listed on the request form, or submit the REST API Access Request Form again at https://www.tawk.to/rest-api-beta-access-request/."
+    },
+    {
+      "problem": "401 Unauthorized on every call",
+      "cause": "The key was deleted, or it is being sent as a bearer token instead of HTTP Basic with the key as the username.",
+      "fix": "Confirm the key still exists in REST API Keys and re-paste it into Awwtomation. Awwtomation handles the Basic auth encoding, so paste the raw key with no 'Bearer' prefix and no trailing spaces."
+    },
+    {
+      "problem": "Calls work for one website but not another",
+      "cause": "tawk.to scopes data by property, and the key inherits the properties of the agent who created it.",
+      "fix": "Add that agent as a Property Member on the missing property, or create the key from an account that is a member of every property you need."
+    },
+    {
+      "problem": "The REST API Keys screen will not open on mobile",
+      "cause": "tawk.to documents the REST API key flow as desktop and laptop only.",
+      "fix": "Open dashboard.tawk.to in a desktop browser."
+    },
+    {
+      "problem": "The key stops working after an agent leaves",
+      "cause": "A key inherits the permissions of the agent who created it, so removing that agent removes the key's access.",
+      "fix": "Create the key from a long-lived admin account rather than an individual agent's account, then re-paste the new key into Awwtomation."
+    }
+  ],
+  "apiBaseUrl": "https://api.tawk.to/v1",
+  "rateLimits": "tawk.to does not publish REST API rate limits. Their guidance is to plan for retries with backoff in case of temporary errors.",
+  "sources": [
+    "https://help.tawk.to/article/rest-api",
+    "https://www.tawk.to/rest-api-beta-access-request/",
+    "https://help.tawk.to/article/how-to-edit-your-account-settings",
+    "https://help.tawk.to/article/understanding-reporting",
+    "https://help.tawk.to/category/dashboard-101"
+  ]
+}

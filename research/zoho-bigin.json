@@ -1,0 +1,468 @@
+{
+  "slug": "zoho-bigin",
+  "credentialSummary": "You paste the Client ID and Client secret of a Server-based Application you register in the Zoho API Console, then sign in with Zoho and choose the Bigin organization to connect.",
+  "difficulty": "moderate",
+  "timeEstimate": "6 min",
+  "prerequisites": [
+    "A Bigin organization on any edition, the free one included.",
+    "A Bigin user whose role and profile can see what the AI should work with. An administrator reaches everything.",
+    "Knowing which Zoho data center your account lives in: the domain you sign in at, such as zoho.com, zoho.eu, zoho.in or zoho.com.au.",
+    "Awwtomation's callback URL from the connect form: https://app.awwtomation.com/api/providers/zoho-bigin/callback"
+  ],
+  "console": {
+    "name": "Zoho API Console",
+    "entryUrl": "https://api-console.zoho.com/",
+    "theme": "light",
+    "brand": "#006EB9",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "ops@acme.com",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Applications",
+        "icon": "LayoutGrid",
+        "section": "API Console"
+      },
+      {
+        "label": "Client Details",
+        "icon": "FileText",
+        "section": "Awwtomation"
+      },
+      {
+        "label": "Client Secret",
+        "icon": "KeyRound",
+        "section": "Awwtomation"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings",
+        "section": "Awwtomation"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API Console for your data center",
+      "body": "Sign in at **api-console.zoho.com** as the Zoho user whose Bigin access the AI should have. If your Zoho account lives in another data center, use that data center's console instead, for example **api-console.zoho.eu**, **api-console.zoho.in** or **api-console.zoho.com.au**. Click **Get Started** on your first visit, or **Add Client** if you already have clients.",
+      "url": "https://api-console.zoho.com/",
+      "screen": {
+        "url": "api-console.zoho.com",
+        "sidebarActive": "Applications",
+        "breadcrumb": "API Console / Applications",
+        "bodyTitle": "Applications",
+        "bodySubtitle": "Clients registered to call Zoho APIs with OAuth 2.0.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Add Client",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Client name",
+              "Client type",
+              "Client ID"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Reporting script",
+                  "sub": "Created Mar 4, 2026"
+                },
+                {
+                  "pill": "Self Client",
+                  "tone": "neutral"
+                },
+                "1000.7Q2L****WK9T"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The console shows the clients of the data center you signed in to. A client made at api-console.zoho.eu does not appear at api-console.zoho.com."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Choose Server-based Applications",
+      "body": "Pick **Server-based Applications** and click **Create Now**. Awwtomation signs you in through a redirect, so the other client types, Self Client included, cannot complete the connection.",
+      "url": "https://api-console.zoho.com/",
+      "screen": {
+        "url": "api-console.zoho.com/add",
+        "sidebarActive": "Applications",
+        "breadcrumb": "API Console / Applications / Choose a client type",
+        "bodyTitle": "Choose a client type",
+        "bodySubtitle": "The client type decides how users authorize your application.",
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "Client type",
+              "Use it for"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Client-based Applications"
+                },
+                "Apps that run only in the browser"
+              ],
+              [
+                {
+                  "t": "Server-based Applications",
+                  "sub": "Pick this one"
+                },
+                "Web apps with a server that redirect users to Zoho to authorize"
+              ],
+              [
+                {
+                  "t": "Mobile-based Applications"
+                },
+                "Apps on phones and tablets"
+              ],
+              [
+                {
+                  "t": "Non-browser Mobile Applications"
+                },
+                "Devices without a browser, such as smart TVs"
+              ],
+              [
+                {
+                  "t": "Self Client"
+                },
+                "Back-end scripts with no redirect"
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create Now",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Server-based Applications is the only type that accepts Awwtomation's redirect URL."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the client and add Awwtomation's redirect URI",
+      "body": "Enter a **Client Name** such as `Awwtomation` and any **Homepage URL**, for example `https://app.awwtomation.com`. Paste `https://app.awwtomation.com/api/providers/zoho-bigin/callback` into **Authorized Redirect URI**, then click **Create**.",
+      "url": "https://api-console.zoho.com/",
+      "screen": {
+        "url": "api-console.zoho.com/add",
+        "sidebarActive": "Applications",
+        "breadcrumb": "API Console / Applications / Server-based Applications",
+        "bodyTitle": "Server-based Applications",
+        "bodySubtitle": "Enter the client's details.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Client details",
+            "fields": [
+              {
+                "label": "Client Name",
+                "value": "Awwtomation",
+                "mono": false
+              },
+              {
+                "label": "Homepage URL",
+                "value": "https://app.awwtomation.com",
+                "mono": true
+              },
+              {
+                "label": "Authorized Redirect URI",
+                "value": "https://app.awwtomation.com/api/providers/zoho-bigin/callback",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Zoho matches the redirect URI exactly, so paste it from the Awwtomation connect form rather than typing it."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and Client Secret",
+      "body": "Open the **Client Secret** tab and copy **Client ID** (it starts with `1000.`) and **Client Secret**. You only need the **Settings** tab if people in other data centers will sign in through this client: there you can turn on Multi-DC and tick their data centers.",
+      "url": "https://api-console.zoho.com/",
+      "screen": {
+        "url": "api-console.zoho.com/client/1000.X8RT****MQ2Z",
+        "sidebarActive": "Client Secret",
+        "breadcrumb": "API Console / Awwtomation / Client Secret",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Server-based Applications",
+        "tabs": {
+          "items": [
+            "Client Details",
+            "Client Secret",
+            "Settings"
+          ],
+          "active": "Client Secret"
+        },
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Client Secret",
+            "rows": [
+              [
+                "Client ID",
+                "1000.X8RT****MQ2Z"
+              ],
+              [
+                "Client Secret",
+                "4c1f****b07e"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The Client ID stays the same in every data center; with Multi-DC on, Zoho can give each data center its own secret."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste both values into Awwtomation and sign in",
+      "body": "In Awwtomation, paste the values into **Client ID** and **Client secret**. Only if you created the client outside zoho.com, open **More options** and type that data center into **Zoho data center**, for example `EU`, `IN` or `AU`. Click **Sign in with Zoho** and accept the permissions. If you belong to several Bigin organizations, choose the one you want on Zoho's consent screen, because this connection reaches only that one.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "ZohoBigin.modules.contacts.READ",
+      "why": "Reads contacts."
+    },
+    {
+      "scope": "ZohoBigin.modules.accounts.READ",
+      "why": "Reads companies, which Bigin's API calls Accounts."
+    },
+    {
+      "scope": "ZohoBigin.modules.products.READ",
+      "why": "Reads products."
+    },
+    {
+      "scope": "ZohoBigin.modules.pipelines.READ",
+      "why": "Reads pipeline records, the deals in your pipelines."
+    },
+    {
+      "scope": "ZohoBigin.modules.tasks.READ",
+      "why": "Reads tasks."
+    },
+    {
+      "scope": "ZohoBigin.modules.events.READ",
+      "why": "Reads calendar events."
+    },
+    {
+      "scope": "ZohoBigin.modules.calls.READ",
+      "why": "Reads logged calls."
+    },
+    {
+      "scope": "ZohoBigin.modules.notes.READ",
+      "why": "Reads notes on records."
+    },
+    {
+      "scope": "ZohoBigin.modules.attachments.READ",
+      "why": "Reads and downloads files attached to records."
+    },
+    {
+      "scope": "ZohoBigin.settings.modules.READ",
+      "why": "Lists your modules and their API names."
+    },
+    {
+      "scope": "ZohoBigin.settings.fields.READ",
+      "why": "Reads each module's fields, so the AI uses the right names."
+    },
+    {
+      "scope": "ZohoBigin.settings.layouts.READ",
+      "why": "Reads layouts, which is where Team Pipelines, sub-pipelines and stages are set out."
+    },
+    {
+      "scope": "ZohoBigin.settings.related_lists.READ",
+      "why": "Reads each module's related lists."
+    },
+    {
+      "scope": "ZohoBigin.settings.custom_views.READ",
+      "why": "Reads your saved custom views."
+    },
+    {
+      "scope": "ZohoBigin.settings.tags.READ",
+      "why": "Reads tags and how many records carry each one."
+    },
+    {
+      "scope": "ZohoBigin.settings.roles.READ",
+      "why": "Reads roles."
+    },
+    {
+      "scope": "ZohoBigin.settings.profiles.READ",
+      "why": "Reads profiles."
+    },
+    {
+      "scope": "ZohoBigin.settings.emails.READ",
+      "why": "Lists the addresses this user may send email from."
+    },
+    {
+      "scope": "ZohoBigin.users.READ",
+      "why": "Reads the people in your organization, so records can be given an owner."
+    },
+    {
+      "scope": "ZohoBigin.org.READ",
+      "why": "Reads your organization's name, currency and time zone. Awwtomation checks your connection with it."
+    },
+    {
+      "scope": "ZohoBigin.coql.READ",
+      "why": "Runs read-only COQL queries."
+    },
+    {
+      "scope": "ZohoBigin.bulk.READ",
+      "why": "Exports records in bulk."
+    },
+    {
+      "scope": "ZohoBigin.notifications.READ",
+      "why": "Reads your notification channels."
+    },
+    {
+      "scope": "ZohoBigin.Files.READ",
+      "why": "Downloads files by their encrypted id."
+    },
+    {
+      "scope": "ZohoSearch.securesearch.READ",
+      "why": "Bigin's search and record counts need this Zoho-wide search permission."
+    },
+    {
+      "scope": "ZohoBigin.modules.ALL",
+      "why": "Adds, changes and deletes records, notes, attachments, photos and tags."
+    },
+    {
+      "scope": "ZohoBigin.modules.contacts.ALL",
+      "why": "Bigin names this for reading a contact's deals in one Team Pipeline."
+    },
+    {
+      "scope": "ZohoBigin.modules.pipelines.ALL",
+      "why": "Bigin names this for reading one Team Pipeline's deals."
+    },
+    {
+      "scope": "ZohoBigin.modules.notes.ALL",
+      "why": "Adds, changes and deletes notes."
+    },
+    {
+      "scope": "ZohoBigin.modules.attachments.ALL",
+      "why": "Uploads and deletes attachments."
+    },
+    {
+      "scope": "ZohoBigin.settings.ALL",
+      "why": "Reads module settings and creates, changes and deletes tags."
+    },
+    {
+      "scope": "ZohoBigin.users.ALL",
+      "why": "Adds, changes and removes users."
+    },
+    {
+      "scope": "ZohoBigin.org.ALL",
+      "why": "Sets your organization's logo."
+    },
+    {
+      "scope": "ZohoBigin.bulk.ALL",
+      "why": "Starts bulk imports and reads their results."
+    },
+    {
+      "scope": "ZohoBigin.notifications.ALL",
+      "why": "Sets up, changes and turns off notification channels."
+    },
+    {
+      "scope": "ZohoBigin.change_owner.CREATE",
+      "why": "Gives records a new owner."
+    },
+    {
+      "scope": "ZohoBigin.send_mail.all.CREATE",
+      "why": "Sends email from Bigin."
+    },
+    {
+      "scope": "ZohoBigin.Files.CREATE",
+      "why": "Uploads files, for example to attach to an email."
+    },
+    {
+      "scope": "ZohoFiles.files.ALL",
+      "why": "Uploads the zip file a bulk import needs."
+    }
+  ],
+  "verify": "Awwtomation shows Zoho Bigin as Connected under your organization's name, and zoho_bigin_get_org returns your organization while zoho_bigin_list_team_pipelines lists your pipelines and stages.",
+  "troubleshooting": [
+    {
+      "problem": "\"Zoho did not accept the Client ID and Client secret for the United States data center\"",
+      "cause": "The client was created in another data center's console, such as api-console.zoho.eu, while **Zoho data center** was left empty, or one of the values was mistyped.",
+      "fix": "Type that data center (EU, IN, AU, JP, CA, SA or CN) into **Zoho data center** under **More options**, or turn on Multi-DC on the client's **Settings** tab. Recopy both values from the **Client Secret** tab."
+    },
+    {
+      "problem": "\"Zoho rejected the redirect URI\"",
+      "cause": "The client's **Authorized Redirect URI** does not exactly match Awwtomation's callback.",
+      "fix": "Open the client in the API Console, correct **Authorized Redirect URI** on the **Client Details** tab to `https://app.awwtomation.com/api/providers/zoho-bigin/callback`, save, and connect again."
+    },
+    {
+      "problem": "\"The Zoho sign-in expired before it could be completed\"",
+      "cause": "Zoho's authorization codes are short-lived, and the consent screen was left open too long.",
+      "fix": "Click **Sign in with Zoho** again and accept the consent screen without waiting."
+    },
+    {
+      "problem": "\"Zoho signed you in, but Bigin refused the request\"",
+      "cause": "You signed in with a Zoho account that has no Bigin organization in that data center.",
+      "fix": "Sign in with the Zoho account you use for Bigin. If you use more than one Zoho data center, check that the client is enabled for the one your Bigin organization is in."
+    },
+    {
+      "problem": "\"Your Bigin profile is not allowed to use the API, or the trial has ended\"",
+      "cause": "The person who signed in lacks the privilege in Bigin, or the organization's trial is over.",
+      "fix": "Ask a Bigin administrator to check your profile and the organization's plan, or connect as an administrator."
+    },
+    {
+      "problem": "\"This connection's Zoho sign-in does not include the permission for this call\"",
+      "cause": "The connection was made without that permission, for example a read-only sign-in trying to write. The message names the permission.",
+      "fix": "Allow write actions on the connection in Awwtomation if this is a write, or connect Zoho Bigin again and accept every permission."
+    },
+    {
+      "problem": "\"Zoho no longer accepts this connection's authorization\"",
+      "cause": "The app was removed under Connected Apps, or more than 20 connections were made for the same Zoho user and client, which retires the oldest.",
+      "fix": "Disconnect Zoho Bigin in Awwtomation and connect it again."
+    }
+  ],
+  "apiBaseUrl": "https://www.zohoapis.com/bigin/v2",
+  "rateLimits": "Per organization over a rolling 24 hours, in API credits: Free 5,000; Express, Premier, Bigin 360 and Zoho One 50,000 plus 250 per user, up to 100,000. Most calls cost 1 credit, sending mail 20, starting a bulk read 50 and a bulk write 500. At the same time: Free 5 calls, the others 10.",
+  "sources": [
+    "https://www.bigin.com/developer/docs/apis/v2/",
+    "https://www.bigin.com/developer/docs/apis/v2/register-client.html",
+    "https://www.bigin.com/developer/docs/apis/v2/scopes.html",
+    "https://www.bigin.com/developer/docs/apis/v2/api-limits.html",
+    "https://www.bigin.com/developer/docs/apis/v2/multi-dc.html"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "slug": "surfer-seo",
+  "credentialSummary": "Nothing has to be typed into Awwtomation. You click Sign in with Surfer, sign in, choose your organization and select Authorize. There is no developer app or callback URL to set up. Under More options you can use a Surfer API key instead of signing in, which adds Audit, SERP Analyzer, AI Detector and Humanizer. Surfer support issues that key to your organization's owner.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Surfer account in an organization whose plan includes MCP. Surfer lists Pro, Peace of Mind, Enterprise and AI Search Analytics; the MCP tab in Surfer shows whether yours does",
+    "Pop-up blockers must allow the Surfer sign-in window to open",
+    "Only if the AI should change anything: an owner or admin in Awwtomation to allow write actions",
+    "Only for an API key: Peace of Mind, Enterprise or the API add-on, and the organization owner's login"
+  ],
+  "console": {
+    "brand": "#FF5B49",
+    "entryUrl": "https://app.surferseo.com",
+    "name": "Surfer",
+    "nav": [
+      { "icon": "Plug", "label": "MCP & API" },
+      { "icon": "Settings", "label": "Settings" }
+    ],
+    "sidebarDark": false,
+    "theme": "light",
+    "topbar": {
+      "account": "you@example.com",
+      "actions": ["Help"],
+      "search": false
+    }
+  },
+  "steps": [
+    {
+      "body": "Open the **Surfer SEO** connector in Awwtomation and click **Sign in with Surfer**. There are no fields to fill in: no API key, no developer app and nothing to register.",
+      "screen": null,
+      "title": "Start the connection from Awwtomation",
+      "url": null
+    },
+    {
+      "body": "If you are not signed in to Surfer in this browser, Surfer shows its normal login page first. Then its consent page says **Awwtomation is requesting access to your Surfer account**. Check the account under **Signed in as**, choose the **Organization** this connection works in, and select **Authorize**. An organization whose plan does not include MCP is shown disabled. One connection works in one organization.",
+      "screen": {
+        "bodySubtitle": null,
+        "bodyTitle": "Awwtomation is requesting access to your Surfer account",
+        "breadcrumb": null,
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Signed in as you@example.com",
+            "fields": [
+              { "label": "Organization", "value": "Your organization", "placeholder": null, "mono": false }
+            ],
+            "buttons": [
+              { "label": "Authorize", "mark": true, "primary": true },
+              { "label": "Cancel", "mark": false, "primary": false }
+            ],
+            "checks": []
+          }
+        ],
+        "sidebarActive": null,
+        "url": "mcp.surferseo.com"
+      },
+      "title": "Choose your organization and authorize",
+      "url": null
+    },
+    {
+      "body": "You return to Awwtomation, connected. New connections are read-only: your AI can read Content Editors, guidelines and scores, and nothing spends a credit. An owner or admin in Awwtomation can allow write actions when you want it to create and rewrite.",
+      "screen": null,
+      "title": "Back in Awwtomation",
+      "url": null
+    },
+    {
+      "body": "Optional, instead of signing in, for Audit, SERP Analyzer, AI Detector and Humanizer. Sign in to Surfer as the organization's **owner**, open **MCP & API**, then **API**, and select **Contact Support** on the **Get your API key** card. Send the form that opens. When support sends the key, open **More options** in Awwtomation and paste it. To have both ways, add a second connection.",
+      "screen": {
+        "bodySubtitle": null,
+        "bodyTitle": "API",
+        "breadcrumb": ["MCP & API", "API"],
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Get your API key",
+            "fields": [],
+            "buttons": [
+              { "label": "Contact Support", "mark": true, "primary": true }
+            ],
+            "checks": []
+          }
+        ],
+        "sidebarActive": "MCP & API",
+        "url": "app.surferseo.com"
+      },
+      "title": "Or connect with an API key",
+      "url": "https://devs.surferseo.com/api/authentication"
+    }
+  ],
+  "scopeNotes": [
+    { "scope": "openid", "why": "Signs you in. Surfer's sign-in has no permission choices: a connection can do what your own role in Surfer allows, in the organization you chose." },
+    { "scope": "offline_access", "why": "Keeps the connection working in the background. Surfer still asks you to sign in again from time to time." }
+  ],
+  "verify": "The Surfer SEO card in Awwtomation shows Connected with the number of tools available. Asking the AI for the connection profile (`surfer_connection_profile`) lists them and says which change data.",
+  "troubleshooting": [
+    {
+      "problem": "The sign-in window never opens",
+      "cause": "A pop-up blocker is stopping the Surfer sign-in window.",
+      "fix": "Allow pop-ups for Awwtomation in your browser and click Sign in with Surfer again."
+    },
+    {
+      "problem": "Surfer says MCP is not available for your organizations, or your organization is disabled on the consent page",
+      "cause": "The organization's plan does not include MCP.",
+      "fix": "Check the MCP tab in Surfer. Someone with billing access can change the plan under Your subscription."
+    },
+    {
+      "problem": "The consent page says the authorization request expired",
+      "cause": "A pending sign-in stays valid only for a short time.",
+      "fix": "Go back to Awwtomation and click Sign in with Surfer again."
+    },
+    {
+      "problem": "A workspace is missing, or the AI gets not found",
+      "cause": "A signed-in connection reaches only the workspaces you are a member of.",
+      "fix": "Ask an organization owner or admin to add you to the workspace in Surfer."
+    },
+    {
+      "problem": "Your API key is not accepted",
+      "cause": "The key was mistyped, or support has reset it, which replaces it at once everywhere.",
+      "fix": "Paste the current key again. Support can resend it from the Contact Support button."
+    },
+    {
+      "problem": "Awwtomation says API access is not on for this organization",
+      "cause": "The key is real, but the plan does not include the API.",
+      "fix": "API access comes with Peace of Mind, Enterprise or the API add-on. Connecting by signing in needs no key."
+    },
+    {
+      "problem": "The AI says a credit or allowance is used up",
+      "cause": "The plan's Content Editor credits or Auto-Optimize allowance have run out.",
+      "fix": "Check the Usage page in Surfer. It resets with the plan, or someone with billing access can change it."
+    }
+  ],
+  "apiBaseUrl": "https://mcp.surferseo.com/mcp",
+  "sources": [
+    "https://devs.surferseo.com/mcp/authentication",
+    "https://devs.surferseo.com/mcp/credits-and-limits",
+    "https://devs.surferseo.com/mcp/security",
+    "https://devs.surferseo.com/mcp/troubleshooting",
+    "https://devs.surferseo.com/api/authentication",
+    "https://devs.surferseo.com/api/rate-limits",
+    "https://devs.surferseo.com/api/overview"
+  ]
+}

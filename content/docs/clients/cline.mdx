@@ -1,0 +1,89 @@
+---
+title: Cline
+seoTitle: Connect Cline to Awwtomation MCP
+description: Connect Cline to Awwtomation as a remote MCP server over Streamable HTTP, in the extension or the CLI, then authorize with OAuth and choose its connectors.
+---
+
+Cline adds Awwtomation from the **Remote Servers** tab of its **MCP Servers** panel. Choose **Streamable HTTP**, add the server, and Cline sends you to Awwtomation to sign in and approve your connectors. The same steps apply to the Cline extension and the Cline CLI.
+
+<FactRow
+  items={[
+    { label: "Server name", value: "awwtomation" },
+    { label: "URL", value: "https://app.awwtomation.com/mcp" },
+    { label: "Transport", value: "Streamable HTTP" },
+    { label: "JSON type", value: "streamableHttp" }
+  ]}
+/>
+
+## Connect Cline to Awwtomation
+
+<Steps>
+<Step>
+
+### Open MCP Servers
+
+In Cline, open **MCP Servers**, then the **Remote Servers** tab.
+
+</Step>
+<Step>
+
+### Add Awwtomation
+
+Enter `awwtomation` as the name and `https://app.awwtomation.com/mcp` as the URL, choose **Streamable HTTP**, then click **Add Server**.
+
+If you edit Cline's MCP settings JSON instead, keep `type` set to `streamableHttp`:
+
+```json
+{
+  "mcpServers": {
+    "awwtomation": {
+      "type": "streamableHttp",
+      "url": "https://app.awwtomation.com/mcp"
+    }
+  }
+}
+```
+
+</Step>
+<Step>
+
+### Approve the connectors
+
+Cline sends you to Awwtomation in your browser. If no browser opens, run `cline mcp` in a terminal and choose **Authorize OAuth**. Sign in, tick the connections Cline may reach, and press **Authorize**.
+
+</Step>
+<Step>
+
+### Confirm the tools loaded
+
+Ask Cline to `list_connections` to see what it was granted.
+
+</Step>
+</Steps>
+
+## Troubleshooting
+
+<Troubleshooting
+  items={[
+    {
+      problem: "Cline cannot connect to Awwtomation",
+      cause: "Without a type, Cline falls back to the older SSE transport, which Awwtomation does not use.",
+      fix: "Make sure the entry has \"type\": \"streamableHttp\", or pick Streamable HTTP in the Remote Servers form."
+    },
+    {
+      problem: "No browser window opens",
+      cause: "Cline did not start the sign-in on its own.",
+      fix: "Run cline mcp in a terminal and choose Authorize OAuth."
+    },
+    {
+      problem: "Connected, but no tools show",
+      cause: "Cline only gets the connections ticked on the consent screen.",
+      fix: "Connect a tool in Awwtomation, then remove the server, add it again and approve once more."
+    }
+  ]}
+/>
+
+## Related
+
+- [VS Code](/docs/clients/vscode/) can also reach Awwtomation through GitHub Copilot.
+- [Cline MCP documentation](https://docs.cline.bot/mcp/mcp-overview)

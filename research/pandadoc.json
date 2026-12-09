@@ -1,0 +1,405 @@
+{
+  "slug": "pandadoc",
+  "credentialSummary": "You end up with one PandaDoc API key, a 40-character hex string generated on the Dev center's Configuration page, that you paste into Awwtomation's API Key field.",
+  "difficulty": "moderate",
+  "timeEstimate": "6 min",
+  "prerequisites": [
+    "PandaDoc Business or Enterprise plan, or an active trial, for a Sandbox key",
+    "Enterprise plan plus activation by PandaDoc for a Production key",
+    "Org Admin or account owner role. Only they can open the Dev center and generate a key",
+    "A long-lived user account. Removing the user who created a key deactivates that key"
+  ],
+  "console": {
+    "name": "PandaDoc",
+    "entryUrl": "https://app.pandadoc.com/a/#/api-dashboard/configuration",
+    "theme": "light",
+    "brand": "#248567",
+    "sidebarDark": true,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search documents and templates",
+      "account": "Acme HQ",
+      "actions": [
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "House"
+      },
+      {
+        "label": "Documents",
+        "icon": "FileText",
+        "badge": "12"
+      },
+      {
+        "label": "Templates",
+        "icon": "Layers"
+      },
+      {
+        "label": "Content library",
+        "icon": "Boxes"
+      },
+      {
+        "label": "Forms",
+        "icon": "ClipboardList"
+      },
+      {
+        "label": "Catalog",
+        "icon": "Tag"
+      },
+      {
+        "label": "Contacts",
+        "icon": "Users"
+      },
+      {
+        "label": "Reporting",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings",
+        "section": "Admin"
+      },
+      {
+        "label": "Dev center",
+        "icon": "Code",
+        "section": "Admin"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in as an Org Admin and pick the workspace",
+      "body": "Sign in at **app.pandadoc.com** with an Org Admin account. Use the workspace switcher at the top left to select the workspace Awwtomation should act on.",
+      "url": "https://app.pandadoc.com"
+    },
+    {
+      "title": "Turn on API access in Settings",
+      "body": "Click the **gear icon** at the bottom of the left nav, open **API and Integrations**, then **API**, and click **Enable**. Enterprise accounts can skip to the next step.",
+      "url": "https://app.pandadoc.com/a/#/settings/api",
+      "screen": {
+        "url": "app.pandadoc.com/a/#/settings/api",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API and Integrations / API",
+        "bodyTitle": "API and Integrations",
+        "bodySubtitle": "Turn on API access to unlock the Dev center for this workspace.",
+        "tabs": {
+          "items": [
+            "API",
+            "Integrations",
+            "Webhooks"
+          ],
+          "active": "API"
+        },
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "API access is off for this workspace."
+          },
+          {
+            "kind": "panel",
+            "title": "API and Webhooks",
+            "checks": [
+              {
+                "label": "Enable API access",
+                "checked": false,
+                "hint": "Adds Dev center to the left nav"
+              },
+              {
+                "label": "Enable Webhooks",
+                "checked": false,
+                "hint": "Subscriptions are managed in the Dev center"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Enable",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Enterprise workspaces have the Dev center on already."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Open Dev center → Configuration",
+      "body": "Open **Dev center** and select **Configuration**. The direct link is **app.pandadoc.com/a/#/api-dashboard/configuration**.",
+      "url": "https://app.pandadoc.com/a/#/api-dashboard/configuration",
+      "screen": {
+        "url": "app.pandadoc.com/a/#/api-dashboard/configuration",
+        "sidebarActive": "Dev center",
+        "breadcrumb": "Dev center / Configuration",
+        "bodyTitle": "Configuration",
+        "bodySubtitle": "API keys, OAuth 2.0 applications and webhook subscriptions for Acme HQ.",
+        "tabs": {
+          "items": [
+            "API keys",
+            "OAuth 2.0",
+            "Webhooks"
+          ],
+          "active": "API keys"
+        },
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create API key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Type",
+              "Key",
+              "Created by",
+              "Status",
+              "Created"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Zap integration",
+                  "sub": "Acme HQ"
+                },
+                {
+                  "pill": "Sandbox",
+                  "tone": "warn"
+                },
+                "3039ba03****02cd8",
+                "dana@acme.com",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                },
+                "Mar 4, 2026"
+              ],
+              [
+                {
+                  "t": "Billing sync",
+                  "sub": "Acme HQ"
+                },
+                {
+                  "pill": "Production",
+                  "tone": "success"
+                },
+                "8c17ffa2****41b70",
+                "sam@acme.com",
+                {
+                  "pill": "Inactive",
+                  "tone": "danger"
+                },
+                "Jan 11, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Keys are listed per workspace. A key can only reach documents, templates and contacts in the workspace it was created in."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a Sandbox API key",
+      "body": "Click **Create API key**, name it `Awwtomation`, select **Sandbox** and click **Create**.",
+      "url": "https://app.pandadoc.com/a/#/api-dashboard/configuration",
+      "screen": {
+        "url": "app.pandadoc.com/a/#/api-dashboard/configuration",
+        "sidebarActive": "Dev center",
+        "breadcrumb": "Dev center / Configuration",
+        "bodyTitle": "Configuration",
+        "bodySubtitle": "API keys, OAuth 2.0 applications and webhook subscriptions for Acme HQ.",
+        "tabs": {
+          "items": [
+            "API keys",
+            "OAuth 2.0",
+            "Webhooks"
+          ],
+          "active": "API keys"
+        },
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create API key",
+            "fields": [
+              {
+                "label": "Key name",
+                "value": "Awwtomation",
+                "placeholder": "e.g. My integration",
+                "mono": false
+              },
+              {
+                "label": "Workspace",
+                "value": "Acme HQ",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [
+              {
+                "label": "Sandbox",
+                "checked": true,
+                "hint": "Watermarked test documents, 10 req/min per endpoint"
+              },
+              {
+                "label": "Production",
+                "checked": false,
+                "hint": "Enterprise plan and activation by PandaDoc"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The key inherits the role and licence of the Org Admin who creates it."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Ask PandaDoc to activate a Production key",
+      "body": "To send real documents, contact your PandaDoc CSM or Support and request a **Production** key on your Enterprise plan.",
+      "url": "https://demo.pandadoc.com/api-custom-request"
+    },
+    {
+      "title": "Copy the key into Awwtomation",
+      "body": "Copy the key from the **Configuration** page and paste it into Awwtomation's **API Key** field.",
+      "url": null,
+      "screen": {
+        "url": "app.pandadoc.com/a/#/api-dashboard/configuration",
+        "sidebarActive": "Dev center",
+        "breadcrumb": "Dev center / Configuration",
+        "bodyTitle": "Configuration",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Your API key",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "3039ba03****02cd8",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy key",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Close",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Sent by Awwtomation as",
+            "rows": [
+              [
+                "Header",
+                "Authorization: API-Key 3039ba03****02cd8"
+              ],
+              [
+                "Base URL",
+                "https://api.pandadoc.com/public/v1"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Sandbox keys stay readable on the Configuration page. Treat them as secrets anyway."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Org Admin key",
+      "why": "Organisation-level calls such as creating users or workspaces only succeed with a key generated by an Org Admin."
+    },
+    {
+      "scope": "Workspace scope",
+      "why": "A key reads and writes only in the workspace it was created in, so create it in the workspace Awwtomation should act on."
+    },
+    {
+      "scope": "Production key",
+      "why": "Required for unwatermarked documents, sending outside your email domain, and the Download Protected Document endpoint."
+    }
+  ],
+  "verify": "Awwtomation shows the connection as Connected and listing templates or documents returns your PandaDoc workspace's real items. With a Sandbox key, new documents appear in PandaDoc with a [DEV] prefix.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key is wrong, was deactivated because its creator left the workspace, or you are calling a Production-only endpoint with a Sandbox key.",
+      "fix": "Create a new key from an Org Admin account that stays in the workspace, or request a Production key for the endpoints that need one."
+    },
+    {
+      "problem": "Dev center is not in the left nav",
+      "cause": "API access has not been enabled for this workspace on a Business plan.",
+      "fix": "Go to Settings, API and Integrations, API, then click Enable."
+    },
+    {
+      "problem": "403 Forbidden on org-level actions",
+      "cause": "The key was generated by a user without Org Admin rights.",
+      "fix": "Have an Org Admin create a fresh key on the Configuration page and replace it in Awwtomation."
+    },
+    {
+      "problem": "Documents come out watermarked with a [DEV] prefix",
+      "cause": "You are using a Sandbox key, which is the intended behaviour for testing.",
+      "fix": "Request a Production key from PandaDoc once you are ready to send live documents."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Sandbox keys are capped at 10 requests per minute per endpoint, and limits are pooled per user across all their keys.",
+      "fix": "Slow the request rate, or move to a Production key whose limits run from roughly 50 to 2,000 requests per minute."
+    },
+    {
+      "problem": "Documents or templates are missing",
+      "cause": "The key belongs to a different PandaDoc workspace.",
+      "fix": "Switch to the correct workspace, create a key there, and reconnect Awwtomation with it."
+    }
+  ],
+  "apiBaseUrl": "https://api.pandadoc.com/public/v1",
+  "rateLimits": "Sandbox keys are capped at 10 requests per minute per endpoint. Production keys run from about 50 to 2,000 requests per minute depending on the operation, measured over a sliding 60-second window and pooled per user.",
+  "sources": [
+    "https://developers.pandadoc.com/reference/api-key-authentication-process",
+    "https://developers.pandadoc.com/reference/api-key-authentication-process.md",
+    "https://developers.pandadoc.com/reference/sandbox-key.md",
+    "https://developers.pandadoc.com/reference/production-api-key.md",
+    "https://developers.pandadoc.com/reference/limits.md",
+    "https://developers.pandadoc.com/reference/create-api-key.md",
+    "https://developers.pandadoc.com/docs/getting-started.md",
+    "https://developers.pandadoc.com/docs/organizations-workspaces-api-keys.md",
+    "https://developers.pandadoc.com/docs/webhook-setup.md",
+    "https://developers.pandadoc.com/llms.txt",
+    "https://support.pandadoc.com/en/articles/9714958-pandadoc-api",
+    "https://support.pandadoc.com/en/articles/11704695-customize-your-branding-in-pandadoc"
+  ]
+}

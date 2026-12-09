@@ -1,0 +1,145 @@
+---
+title: "Zoom"
+description: "Connect Zoom to schedule and update meetings and webinars, manage registrants, read recordings, transcripts and AI summaries, and post to Team Chat."
+slug: "zoom"
+authKind: "credentials"
+category: "Productivity & Docs"
+providerDocsUrl: "https://developers.zoom.us/docs/internal-apps/create/"
+tagline: "Connect Zoom to schedule and update meetings and webinars, manage registrants, read recordings, transcripts and AI summaries, and post to Team Chat."
+---
+You copy the Account ID, Client ID and Client secret of a Server-to-Server OAuth app that you create and activate in the Zoom App Marketplace. There is no redirect URL, no sign-in screen and nothing to renew.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.zoom.us/v2"},{"label":"Rate limits","value":"Per Zoom account, shared by every app installed on it, by request class. Pro: Light 30 a second, Medium 20, Heavy 10, Resource-intensive 10 a minute, with 30,000 heavy and resource-intensive requests a day. Business and up: 80, 60 and 40 a second and 20 a minute, with 60,000 a day. Free accounts: 4, 2 and 1 a second with daily caps. Each user can create or update 100 meetings or webinars a day (UTC)."}]} />
+
+## What you need
+
+- A Zoom account. Reports, cloud recordings, transcripts and AI Companion summaries need a paid Zoom plan, and Phone, Rooms and Contact Center need their own licenses.
+- The account owner or an admin, or a role with View and Edit ticked for Server-to-Server OAuth app (Zoom web portal: User Management, Roles, Role Settings, Advanced features).
+- Admin rights for the admin scopes, which reach every user's meetings, recordings and chats, plus reports and account settings. Without them only the app owner's own data is reachable.
+
+## Get your Zoom credentials
+
+<Steps>
+
+<Step>
+
+### Open Created Apps
+
+Sign in at **marketplace.zoom.us** with the Zoom account you want to connect, then click **Developers** in the lower left corner to open **Created Apps**. If the page does not open, ask an admin to give your role the Server-to-Server OAuth app permission.
+
+[Go to this page in Zoom](https://marketplace.zoom.us/)
+
+<StepScreen console={{"name":"Zoom App Marketplace","theme":"light","brand":"#0B5CFF","sidebarDark":false,"nav":[{"label":"Created Apps","icon":"LayoutGrid","section":"App Management"},{"label":"Developers","icon":"Code"}],"topbar":{"search":true,"searchPlaceholder":"Search apps","account":"Northwind Coffee","actions":["Help"]}}} screen={{"url":"marketplace.zoom.us","sidebarActive":"Created Apps","breadcrumb":"Developer / Created Apps","bodyTitle":"Created Apps","bodySubtitle":"Apps you have built for your Zoom account.","elements":[{"kind":"toolbar","buttons":[{"label":"Build an app","primary":true,"icon":"Plus"}]},{"kind":"table","head":["App name","App type","Status"],"rows":[[{"t":"Recording sync","sub":"Created by Dana Reid"},"Server-to-Server OAuth app",{"pill":"Activated","tone":"success"}]]},{"kind":"note","text":"The plus sign in the blue circle sits next to Developer in the upper left corner of this page."}]}} />
+
+</Step>
+
+<Step>
+
+### Build a Server-to-Server OAuth app
+
+Next to **Developer** in the upper left corner, click the plus sign in the blue circle and choose **Build an app**. Select **Server-to-Server OAuth app** and click **Create**.
+
+[Go to this page in Zoom](https://developers.zoom.us/docs/internal-apps/create/)
+
+<StepScreen console={{"name":"Zoom App Marketplace","theme":"light","brand":"#0B5CFF","sidebarDark":false,"nav":[{"label":"Created Apps","icon":"LayoutGrid","section":"App Management"},{"label":"Developers","icon":"Code"}],"topbar":{"search":true,"searchPlaceholder":"Search apps","account":"Northwind Coffee","actions":["Help"]}}} screen={{"url":"marketplace.zoom.us","sidebarActive":"Created Apps","breadcrumb":"Developer / Created Apps","bodyTitle":"Created Apps","elements":[{"kind":"modal","title":"Build an app","checks":[{"label":"General app","checked":false,"hint":"Users sign in and approve it"},{"label":"Server-to-Server OAuth app","checked":true,"hint":"For your own account, no sign-in"}],"buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel"}]},{"kind":"note","text":"A General app's Client ID and secret cannot connect this way: choose Server-to-Server OAuth app."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the three credentials
+
+The new app opens on **App Credentials**. Copy the **Account ID**, **Client ID** and **Client secret** (click the eye icon to reveal it) into Awwtomation's Zoom form. This Account ID is not the account number on your Zoom profile.
+
+[Go to this page in Zoom](https://developers.zoom.us/docs/internal-apps/create/)
+
+<StepScreen console={{"name":"Zoom App Marketplace","theme":"light","brand":"#0B5CFF","sidebarDark":false,"nav":[{"label":"Created Apps","icon":"LayoutGrid","section":"App Management"},{"label":"Developers","icon":"Code"}],"topbar":{"search":true,"searchPlaceholder":"Search apps","account":"Northwind Coffee","actions":["Help"]}}} screen={{"url":"marketplace.zoom.us","sidebarActive":"Created Apps","breadcrumb":"Created Apps / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Server-to-Server OAuth app","tabs":{"items":["App Credentials","Information","Feature","Scopes","Activation"],"active":"App Credentials"},"elements":[{"kind":"kv","title":"App Credentials","rows":[["Account ID","5yiP****lf32q"],["Client ID","aBcD****TuV"],["Client secret","•••••••• (click to reveal)"]]},{"kind":"note","text":"Regenerating the secret here stops the old one at once; paste the new one into Awwtomation."}]}} />
+
+</Step>
+
+<Step>
+
+### Fill in the Information page
+
+Open **Information**. Add a short description and your company name, then fill in the developer contact **Name** and **Email address**. Zoom will not activate the app without them.
+
+[Go to this page in Zoom](https://developers.zoom.us/docs/internal-apps/create/)
+
+<StepScreen console={{"name":"Zoom App Marketplace","theme":"light","brand":"#0B5CFF","sidebarDark":false,"nav":[{"label":"Created Apps","icon":"LayoutGrid","section":"App Management"},{"label":"Developers","icon":"Code"}],"topbar":{"search":true,"searchPlaceholder":"Search apps","account":"Northwind Coffee","actions":["Help"]}}} screen={{"url":"marketplace.zoom.us","sidebarActive":"Created Apps","breadcrumb":"Created Apps / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Server-to-Server OAuth app","tabs":{"items":["App Credentials","Information","Feature","Scopes","Activation"],"active":"Information"},"elements":[{"kind":"panel","title":"Basic information","fields":[{"label":"Short description","value":"Lets our AI clients use Zoom through Awwtomation"},{"label":"Company name","value":"Northwind Coffee"}]},{"kind":"panel","title":"Developer contact information","fields":[{"label":"Name","value":"Dana Reid"},{"label":"Email address","value":"dana@example.com"}],"buttons":[{"label":"Continue","primary":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Add the scopes
+
+Skip **Feature** (Awwtomation needs no event subscription). Open **Scopes**, click **Add Scopes**, and tick what the AI should reach: Meeting, Webinar, Cloud Recording, User and Team Chat cover the everyday work. Scopes ending in `:admin` reach every user in the account. For a read-only connection add only the scopes whose description starts with View.
+
+[Go to this page in Zoom](https://developers.zoom.us/docs/integrations/oauth-scopes-overview/)
+
+<StepScreen console={{"name":"Zoom App Marketplace","theme":"light","brand":"#0B5CFF","sidebarDark":false,"nav":[{"label":"Created Apps","icon":"LayoutGrid","section":"App Management"},{"label":"Developers","icon":"Code"}],"topbar":{"search":true,"searchPlaceholder":"Search apps","account":"Northwind Coffee","actions":["Help"]}}} screen={{"url":"marketplace.zoom.us","sidebarActive":"Created Apps","breadcrumb":"Created Apps / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Server-to-Server OAuth app","tabs":{"items":["App Credentials","Information","Feature","Scopes","Activation"],"active":"Scopes"},"elements":[{"kind":"modal","title":"Add Scopes","checks":[{"label":"meeting:read:list_meetings:admin","checked":true,"hint":"List any user's meetings"},{"label":"meeting:read:meeting:admin","checked":true,"hint":"View a meeting"},{"label":"meeting:write:meeting:admin","checked":true,"hint":"Create meetings"},{"label":"cloud_recording:read:list_user_recordings:admin","checked":true,"hint":"View recordings"},{"label":"cloud_recording:read:meeting_transcript:admin","checked":true,"hint":"View meeting transcripts"},{"label":"user:read:user:admin","checked":true,"hint":"View a user"},{"label":"team_chat:write:user_message:admin","checked":false,"hint":"Send chat messages"}],"buttons":[{"label":"Done","primary":true,"mark":true}]},{"kind":"note","text":"The scopes you can pick follow your Zoom role: admin scopes only appear for someone with admin rights."}]}} />
+
+</Step>
+
+<Step>
+
+### Activate the app
+
+Open **Activation** and click **Activate your app**. If Zoom lists something missing, fix it first. A deactivated app stops every token at once.
+
+[Go to this page in Zoom](https://developers.zoom.us/docs/internal-apps/create/)
+
+<StepScreen console={{"name":"Zoom App Marketplace","theme":"light","brand":"#0B5CFF","sidebarDark":false,"nav":[{"label":"Created Apps","icon":"LayoutGrid","section":"App Management"},{"label":"Developers","icon":"Code"}],"topbar":{"search":true,"searchPlaceholder":"Search apps","account":"Northwind Coffee","actions":["Help"]}}} screen={{"url":"marketplace.zoom.us","sidebarActive":"Created Apps","breadcrumb":"Created Apps / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Server-to-Server OAuth app","tabs":{"items":["App Credentials","Information","Feature","Scopes","Activation"],"active":"Activation"},"elements":[{"kind":"banner","tone":"info","text":"Your app is ready to be activated."},{"kind":"panel","title":"Activation","note":"You cannot get an access token until the app is activated.","buttons":[{"label":"Activate your app","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+Paste the three values into Awwtomation's Zoom form and click **Connect**. Awwtomation gets an hour-long token from Zoom whenever it needs one, so nothing expires on you, and scopes you add later work on the next call with no reconnect.
+
+[Go to this page in Zoom](https://developers.zoom.us/docs/internal-apps/s2s-oauth/)
+
+</Step>
+
+</Steps>
+
+## Add Zoom to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Zoom through its own Zoom app. When the form says **One click, no setup**, click **Connect Zoom**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Zoom** to open **Connect Zoom**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="zoom" />
+
+**Check and connect.** As you paste, the form checks the credential with Zoom and shows the account it reached, and whether the key can make changes or is read-only. **Connect Zoom** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Zoom; the switch then shows **Grant write access at Zoom**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Zoom while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Zoom as Connected with the app owner's name and email (or Zoom account and the Account ID when the app has no user scope), and zoom_get_user returns that person.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"That looks like the account number from your Zoom profile\"","cause":"The digits-only account number from your Zoom profile went into the Account ID field.","fix":"Copy the Account ID from the app's **App Credentials** page instead: letters and numbers, about 22 characters."},{"problem":"\"Zoom says this Server-to-Server OAuth app is not active\"","cause":"The app was never activated, or someone deactivated it.","fix":"Fill in the developer name and email on **Information**, then open **Activation** and click **Activate your app**."},{"problem":"\"These credentials are not from a Server-to-Server OAuth app\"","cause":"The Client ID and secret belong to a General app, which needs a sign-in and cannot connect with an Account ID.","fix":"Build a **Server-to-Server OAuth app** and copy its three values."},{"problem":"\"Zoom did not accept the Account ID for this app\" or \"Zoom did not accept these app credentials\"","cause":"A value was mistyped, came from a different app, or the secret was regenerated after you copied it.","fix":"Copy all three values again from the same app's **App Credentials** page, regenerating the secret if unsure."},{"problem":"\"Zoom refused because the connection's token lacks a permission\"","cause":"The app does not hold the scope that call needs. The message names it.","fix":"Add the scope on the app's **Scopes** page and run the request again. The next call gets a fresh token that includes it, with no reconnect."},{"problem":"\"Zoom refused this for the account behind the Server-to-Server OAuth app\"","cause":"The Zoom plan lacks the feature (many reports, recordings and webinars need a paid plan or add-on), the feature is switched off in account settings, or the app owner's role lacks the permission.","fix":"Check the plan and the setting in the Zoom web portal (for example cloud recording, audio transcript or AI Companion), or have an admin own the app."},{"problem":"\"Zoom's rate limit for this Zoom account was reached\"","cause":"Zoom limits requests per account, shared by every app installed on it, and each host can create or update 100 meetings or webinars a day.","fix":"Per-second limits clear in a moment, so retry after a short pause. Daily limits reset at 00:00 UTC."}]} />
+
+## Related links
+
+- [Zoom API documentation](https://developers.zoom.us/docs/internal-apps/create/)
+- [Zoom credentials screen](https://marketplace.zoom.us/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

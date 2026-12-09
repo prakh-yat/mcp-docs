@@ -1,0 +1,378 @@
+{
+  "slug": "mailgun",
+  "credentialSummary": "You paste one Mailgun API key. An Account API key reaches every domain in both the US and EU regions; a Domain Sending Key also connects, send-only, when you type its domain in the optional default sending domain field.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Mailgun account with at least one sending domain. A sandbox domain, or a Free plan with no card on file, only delivers to Authorized Recipients until you add a custom domain.",
+    "The admin role on the Mailgun account, because only admins can create API keys",
+    "If you have several sending domains, the one tools should use when a request doesn't name one, such as mg.example.com",
+    "No region to look up: Awwtomation finds US and EU domains itself"
+  ],
+  "console": {
+    "name": "Mailgun",
+    "entryUrl": "https://app.mailgun.com/settings/api_security",
+    "theme": "light",
+    "brand": "#F04126",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Supply",
+      "actions": [
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "LayoutDashboard",
+        "section": "Send"
+      },
+      {
+        "label": "Domains",
+        "icon": "Globe",
+        "section": "Send"
+      },
+      {
+        "label": "Logs",
+        "icon": "ScrollText",
+        "section": "Send"
+      },
+      {
+        "label": "Reporting",
+        "icon": "ChartBar",
+        "section": "Send"
+      },
+      {
+        "label": "Suppressions",
+        "icon": "Ban",
+        "section": "Send"
+      },
+      {
+        "label": "Templates",
+        "icon": "FileText",
+        "section": "Send"
+      },
+      {
+        "label": "Webhooks",
+        "icon": "Webhook",
+        "section": "Send"
+      },
+      {
+        "label": "API Security",
+        "icon": "Key",
+        "section": "Account"
+      },
+      {
+        "label": "Users",
+        "icon": "Users",
+        "section": "Account"
+      },
+      {
+        "label": "Billing",
+        "icon": "CreditCard",
+        "section": "Account"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open API Security",
+      "body": "Sign in at `app.mailgun.com` as an admin. Open the profile menu in the top right and choose **API Security**. Some Mailgun docs show the same page as **Account Settings** then **API keys**.",
+      "url": "https://app.mailgun.com/settings/api_security",
+      "screen": {
+        "url": "app.mailgun.com/settings/api_security",
+        "sidebarActive": "API Security",
+        "breadcrumb": "Account / API Security",
+        "bodyTitle": "API Security",
+        "bodySubtitle": "Account API keys work for every domain you own, in both regions.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Add new key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Description",
+              "Role",
+              "Created",
+              "Expires"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Primary account key",
+                  "sub": "****-3f9a21c7"
+                },
+                {
+                  "pill": "Admin",
+                  "tone": "brand"
+                },
+                "Feb 2, 2025",
+                "Never"
+              ],
+              [
+                {
+                  "t": "Reporting dashboard",
+                  "sub": "****-8b0d44e2"
+                },
+                {
+                  "pill": "Analyst",
+                  "tone": "neutral"
+                },
+                "Jun 18, 2026",
+                "Never"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Mailgun lists keys by description and the end of their ID. The full secret is shown only when a key is created."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Add a key with the Admin or Developer role",
+      "body": "Click **Add new key**, enter a description such as `Awwtomation`, choose a role if your plan offers roles, and click **Create Key**. **Admin** reaches every tool. **Developer** covers everything except API keys, SMTP credentials and users. **Analyst** is read-only. A key's role can't be changed later, only replaced with a new key.",
+      "url": "https://app.mailgun.com/settings/api_security",
+      "screen": {
+        "url": "app.mailgun.com/settings/api_security",
+        "sidebarActive": "API Security",
+        "breadcrumb": "Account / API Security",
+        "bodyTitle": "API Security",
+        "bodySubtitle": "Account API keys work for every domain you own, in both regions.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Add new key",
+            "fields": [
+              {
+                "label": "Description",
+                "value": "Awwtomation",
+                "placeholder": "What is this key for?",
+                "mono": false
+              },
+              {
+                "label": "Role",
+                "value": "Developer",
+                "placeholder": "Select a role",
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Create Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Developer is enough for sending, domains, events, suppressions, templates and lists. Pick Admin if the AI should also manage keys, SMTP credentials or users."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key while it is shown",
+      "body": "Copy the new key straight away. It looks like 32 hex characters followed by two groups of 8, separated by hyphens. Mailgun shows a role-based key only once, so store it before closing the dialog.",
+      "url": "https://app.mailgun.com/settings/api_security",
+      "screen": {
+        "url": "app.mailgun.com/settings/api_security",
+        "sidebarActive": "API Security",
+        "breadcrumb": "Account / API Security",
+        "bodyTitle": "API Security",
+        "bodySubtitle": "Account API keys work for every domain you own, in both regions.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Key created",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "9e41********************7c2a-1b3c****-****d07f",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Done",
+                "primary": false,
+                "mark": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Do not copy the HTTP webhook signing key or the Public validation key (pubkey-...) by mistake. Neither can run the connector."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Check your sending domains",
+      "body": "Open **Domains** and note the domain tools should use by default, exactly as it is listed, for example `mg.example.com`. Using a Domain Sending Key instead of an account key? Select the domain, open its sending keys tab and click **Add Sending Key**; that key can only send mail for its own domain.",
+      "url": "https://app.mailgun.com/",
+      "screen": {
+        "url": "app.mailgun.com",
+        "sidebarActive": "Domains",
+        "breadcrumb": "Send / Domains",
+        "bodyTitle": "Domains",
+        "bodySubtitle": "Each domain lives in one region. API keys work in both.",
+        "elements": [
+          {
+            "kind": "table",
+            "head": [
+              "Domain",
+              "Region",
+              "State",
+              "Type"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "mg.example.com",
+                  "sub": "Created Mar 3, 2026"
+                },
+                "US",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                },
+                "Custom"
+              ],
+              [
+                {
+                  "t": "eu.mg.example.com",
+                  "sub": "Created Jul 9, 2026"
+                },
+                "EU",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                },
+                "Custom"
+              ],
+              [
+                {
+                  "t": "sandbox4c2e....mailgun.org",
+                  "sub": "Created Feb 2, 2025"
+                },
+                "US",
+                {
+                  "pill": "Sandbox",
+                  "tone": "warn"
+                },
+                "Sandbox"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "A sandbox domain only delivers to Authorized Recipients. Send real mail from a verified custom domain."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation",
+      "body": "Paste the key into **API key**. Fill **Default sending domain (optional)** only if you have several domains or pasted a Domain Sending Key. You never pick a region: Awwtomation lists your domains on both the US and EU hosts and sends each call to the domain's own region.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Admin role",
+      "why": "Every tool works, including creating and deleting API keys, SMTP credentials and account users."
+    },
+    {
+      "scope": "Developer role",
+      "why": "Sending, domains, DNS checks, events and logs, metrics, suppressions, templates, mailing lists, routes and webhooks all work. Tools that manage API keys, SMTP credentials or users answer with an access error."
+    },
+    {
+      "scope": "Analyst role",
+      "why": "Read-only. Reports and logs work, but every send and write fails, and Mailgun does not let an Analyst key read suppressions."
+    },
+    {
+      "scope": "Support role",
+      "why": "Read access to most endpoints with write access to a few management endpoints. Fine for investigating delivery, not for sending."
+    },
+    {
+      "scope": "Domain Sending Key",
+      "why": "Can only send through /messages and /messages.mime for the one domain it was made for. Type that domain in the default sending domain field; Awwtomation checks it with an empty request, so nothing is sent while you connect."
+    },
+    {
+      "scope": "Public validation key (pubkey-...)",
+      "why": "Refused by Awwtomation. It only validates addresses and cannot reach domains, events or sending."
+    }
+  ],
+  "verify": "Awwtomation shows Mailgun as Verified with a label such as `Mailgun · mg.example.com (US)`, `Mailgun · 3 domains (US + EU)`, or `(send only)` for a Domain Sending Key. Ask for yesterday's failed deliveries: mailgun_list_events returns real events instead of an authentication error.",
+  "troubleshooting": [
+    {
+      "problem": "\"Mailgun rejected this API key\" when connecting",
+      "cause": "The key was cut short, revoked or expired, it is a Domain Sending Key with no domain typed, or your Mailgun account restricts API access to an IP allowlist.",
+      "fix": "Create a fresh Account API key under API Security with the Admin or Developer role and paste it whole. For a Domain Sending Key, also fill Default sending domain (optional)."
+    },
+    {
+      "problem": "\"That's the Public validation key, which can only validate addresses\"",
+      "cause": "The pubkey-... value was copied instead of an account key.",
+      "fix": "Copy an Account API key from API Security (Add new key) instead."
+    },
+    {
+      "problem": "\"The domain ... isn't in this Mailgun account\"",
+      "cause": "The default sending domain has a typo, or it is the From domain (example.com) rather than the Mailgun sending domain (mg.example.com).",
+      "fix": "Copy the domain exactly as Mailgun lists it under Domains, or leave the field empty."
+    },
+    {
+      "problem": "\"This Mailgun tool needs a domain and your account has several\"",
+      "cause": "No default sending domain is set and the request didn't name one.",
+      "fix": "Tell the AI which domain to use, or reconnect with Default sending domain (optional) filled in."
+    },
+    {
+      "problem": "Sends from a sandbox domain fail with a message that the domain is not allowed to send",
+      "cause": "Sandbox domains, and Free plans with no card on file, only deliver to Authorized Recipients.",
+      "fix": "Add the recipient as an Authorized Recipient in Mailgun, or add and verify a custom sending domain."
+    },
+    {
+      "problem": "403 \"Valid credentials but access denied\" on writes",
+      "cause": "The key's role is too narrow for that action, for example an Analyst key trying to send or a Developer key managing API keys.",
+      "fix": "Roles can't be edited. Create a new key with the Developer or Admin role and reconnect."
+    },
+    {
+      "problem": "\"Domain not found\" for a domain you know exists",
+      "cause": "The domain sits in the other region or was created after you connected, and Mailgun's regional hosts don't see each other's domains.",
+      "fix": "Try again once: Awwtomation looks up a new domain's region the first time a tool uses it. If it persists, reconnect so Awwtomation re-reads the domain list from both regions."
+    }
+  ],
+  "apiBaseUrl": "https://api.mailgun.net (EU domains: https://api.eu.mailgun.net)",
+  "rateLimits": "Mailgun publishes no single account-wide number: windows vary by API and are reported in the X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers (reset in Unix milliseconds). Over the limit returns 429; Mailgun support can raise limits on request.",
+  "sources": [
+    "https://documentation.mailgun.com/docs/mailgun/api-reference/api-overview",
+    "https://documentation.mailgun.com/docs/mailgun/api-reference/authentication/",
+    "https://documentation.mailgun.com/docs/mailgun/user-manual/mg_security/",
+    "https://documentation.mailgun.com/docs/mailgun/user-manual/api-key-mgmt/rbac-mgmt",
+    "https://documentation.mailgun.com/docs/mailgun/user-manual/domains/domains-sandbox"
+  ]
+}

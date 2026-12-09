@@ -1,0 +1,107 @@
+---
+title: "Lemon Squeezy"
+description: "Connect Lemon Squeezy to track sales, refund orders, manage subscriptions, customers, discount codes and license keys, and create checkout links."
+slug: "lemon-squeezy"
+authKind: "credentials"
+category: "Finance & Billing"
+providerDocsUrl: "https://docs.lemonsqueezy.com/api"
+tagline: "Connect Lemon Squeezy to track sales, refund orders, manage subscriptions, customers, discount codes and license keys, and create checkout links."
+---
+You paste one value into Awwtomation: an API key made under Settings, API in your Lemon Squeezy dashboard. Awwtomation then lists the stores the key reaches and you pick the one this connection is for.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.lemonsqueezy.com/v1"},{"label":"Rate limits","value":"300 API calls a minute; over that Lemon Squeezy answers 429, and successful answers carry X-Ratelimit-Limit and X-Ratelimit-Remaining. The License API (activate, validate, deactivate) allows 60 requests a minute."}]} />
+
+## What you need
+
+- A Lemon Squeezy account with at least one store
+- For your real sales, a key made with Test Mode switched off. A key made in test mode sees test data only
+- No OAuth app, redirect URL or review is needed: the key is the whole setup
+
+## Get your Lemon Squeezy credentials
+
+<Steps>
+
+<Step>
+
+### Sign in and check Test Mode
+
+Sign in at app.lemonsqueezy.com. At the bottom of the sidebar, under your store's name, is the **Test Mode** switch. A key made while it is on sees only test orders, subscriptions and customers; turn it off first if the AI should work with your real sales. If you run several stores, any one can be open: Awwtomation lists every store the key reaches.
+
+[Go to this page in Lemon Squeezy](https://app.lemonsqueezy.com)
+
+<StepScreen console={{"name":"Lemon Squeezy","theme":"light","brand":"#7047EB","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Store","icon":"ShoppingBag"},{"label":"Email","icon":"Send"},{"label":"Reports","icon":"ChartBar"},{"label":"Design","icon":"MousePointerClick"},{"label":"Settings","icon":"Settings"},{"label":"Setup","icon":"SlidersHorizontal"}],"topbar":{"search":true,"account":"Acme Digital","actions":["Notifications","New"]}}} screen={{"url":"app.lemonsqueezy.com/settings/general","sidebarActive":"Settings","breadcrumb":"Settings / General","bodyTitle":"Store settings","bodySubtitle":"View and update your store details","tabs":["General","Domains","Integrations","Webhooks","API","Email","Recovery"],"elements":[{"kind":"kv","title":"Store","rows":[["Store name","Acme Digital"],["Store URL","acme.lemonsqueezy.com"],["Test Mode","Off"]]},{"kind":"note","text":"The Test Mode switch sits at the bottom of the sidebar. Keys made while it is on only ever see test data."}]}} />
+
+</Step>
+
+<Step>
+
+### Open Settings, then API
+
+In the sidebar open **Settings**, then **API**. The page lists your API keys. Click the **+** button on the right of **API keys** to make a new one.
+
+[Go to this page in Lemon Squeezy](https://app.lemonsqueezy.com/settings/api)
+
+<StepScreen console={{"name":"Lemon Squeezy","theme":"light","brand":"#7047EB","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Store","icon":"ShoppingBag"},{"label":"Email","icon":"Send"},{"label":"Reports","icon":"ChartBar"},{"label":"Design","icon":"MousePointerClick"},{"label":"Settings","icon":"Settings"},{"label":"Setup","icon":"SlidersHorizontal"}],"topbar":{"search":true,"account":"Acme Digital","actions":["Notifications","New"]}}} screen={{"url":"app.lemonsqueezy.com/settings/api","sidebarActive":"Settings","breadcrumb":"Settings / API","bodyTitle":"API keys","bodySubtitle":"Create a new API key to authenticate your app","tabs":["General","Domains","Integrations","Webhooks","API","Email","Recovery"],"elements":[{"kind":"toolbar","buttons":[{"label":"+","primary":true,"mark":true}]},{"kind":"empty","text":"No API keys yet."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the key and copy it
+
+Type a name you will recognise, such as **Awwtomation** (names cannot be changed later), and submit. Lemon Squeezy shows the new key, a long string that starts with `eyJ`, in a window. Copy it with the copy button before you close the window: it is never shown again.
+
+[Go to this page in Lemon Squeezy](https://app.lemonsqueezy.com/settings/api)
+
+<StepScreen console={{"name":"Lemon Squeezy","theme":"light","brand":"#7047EB","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Store","icon":"ShoppingBag"},{"label":"Email","icon":"Send"},{"label":"Reports","icon":"ChartBar"},{"label":"Design","icon":"MousePointerClick"},{"label":"Settings","icon":"Settings"},{"label":"Setup","icon":"SlidersHorizontal"}],"topbar":{"search":true,"account":"Acme Digital","actions":["Notifications","New"]}}} screen={{"url":"app.lemonsqueezy.com/settings/api","sidebarActive":"Settings","breadcrumb":"Settings / API","bodyTitle":"API keys","bodySubtitle":"Create a new API key to authenticate your app","elements":[{"kind":"modal","title":"API Key: Awwtomation","fields":[{"label":"Key","value":"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5NGQ1OWNlZi1kYmI4…","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Close","primary":false,"mark":false}]},{"kind":"note","text":"This is the only time the key is displayed. If you lose it, delete it and make a new one."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation and pick the store
+
+In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it, then lists every store it reaches. Choose the store for this workspace; to connect another store too, put it in a workspace of its own.
+
+</Step>
+
+</Steps>
+
+## Add Lemon Squeezy to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Lemon Squeezy** to open **Connect Lemon Squeezy**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="lemon-squeezy" />
+
+**Accounts.** The form has no workspace step: you choose the stores to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Lemon Squeezy and shows the account it reached, and whether the key can make changes or is read-only. **Connect Lemon Squeezy** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the stores to connect
+
+After you sign in, Awwtomation lists the stores this login can reach under **Select stores to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each store becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Lemon Squeezy while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Lemon Squeezy connection Verified with the store's name, and adds (test mode) for a test key. Asking the AI for last month's sales, or for the newest orders, returns them from that store.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Lemon Squeezy did not accept this API key. Keys expire after a year and can be deleted: make a new one in Lemon Squeezy, Settings > API, and paste the whole key.\"","cause":"The key was copied only in part, was deleted, or is more than a year old.","fix":"Make a new key under **Settings**, **API**, copy the whole key from the window and paste it again."},{"problem":"\"This API key does not reach any store yet.\"","cause":"The account has no store set up yet.","fix":"Finish creating a store in Lemon Squeezy, then connect again."},{"problem":"\"This API key no longer reaches the store this connection was made for.\"","cause":"The key was replaced or the store was removed from the account.","fix":"Make a key that covers the store and reconnect."},{"problem":"The AI finds no orders or subscriptions you know exist","cause":"The key was made in test mode, so it sees test data only.","fix":"Switch Test Mode off, make a new key and reconnect with it."},{"problem":"\"Pass product_id to list variants\"","cause":"Variants, prices, files, order items and similar records carry no store, so on a store-bound connection they are listed per parent record.","fix":"Let the AI find the parent first, for example list_products with include=variants, which returns every variant at once."},{"problem":"A subscription change has no effect","cause":"Subscriptions paid with PayPal cannot be changed through the API.","fix":"Send the customer the update link from the subscription (urls.customer_portal_update_subscription) so they make the change in the customer portal."},{"problem":"Tools fail with 429","cause":"The key made more than 300 requests in a minute (60 a minute for license key checks).","fix":"Wait a minute and retry. Awwtomation already retries a throttled request once it is allowed."}]} />
+
+## Related links
+
+- [Lemon Squeezy API documentation](https://docs.lemonsqueezy.com/api)
+- [Lemon Squeezy credentials screen](https://app.lemonsqueezy.com/settings/api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

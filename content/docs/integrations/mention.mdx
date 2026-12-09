@@ -1,0 +1,104 @@
+---
+title: "Mention"
+description: "Connect Mention to read what the web and social media say about your brand, track sentiment, tag and assign mentions, and find influencers."
+slug: "mention"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://dev.mention.com/current/src/guidelines/Clients.html"
+tagline: "Connect Mention to read what the web and social media say about your brand, track sentiment, tag and assign mentions, and find influencers."
+---
+You paste one value into Awwtomation: the access token at the bottom of an app's page in Mention's developer portal. Creating the app takes about a minute.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.mention.net/api"},{"label":"Rate limits","value":"Mention limits requests by type of resource and method and publishes no numbers. Over a limit it answers 429 with an X-Rate-Limit-Reset header holding the time the limit resets. One open stream per account."}]} />
+
+## What you need
+
+- A Mention account with API access. On the Company plan, Mention lists API access as a paid add-on
+- A browser where you can sign in to Mention's developer portal at dev.mention.com
+
+## Get your Mention credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to Mention's developer portal
+
+Open [dev.mention.com/apps](https://dev.mention.com/apps) and sign in with the Mention account the AI should work with. The connection will only ever reach this account, so use the one that holds your alerts.
+
+[Go to this page in Mention](https://dev.mention.com/apps)
+
+</Step>
+
+<Step>
+
+### Create an app, or open one you already have
+
+If an app is already listed, open it and go to the next step. If not, use [the create page](https://dev.mention.com/apps/create) and fill in what it asks for. A name such as **Awwtomation** is all that matters here: you are only creating the app to get its token, and nobody else will see it.
+
+[Go to this page in Mention](https://dev.mention.com/apps/create)
+
+<StepScreen console={{"name":"Mention for developers","theme":"light","brand":"#1799DD","sidebarDark":false,"nav":[{"label":"Apps","icon":"Boxes"},{"label":"API reference","icon":"BookOpen"}],"topbar":{"search":false,"account":"Sam Lee","actions":["API reference"]}}} screen={{"url":"dev.mention.com/apps/create","sidebarActive":"Apps","breadcrumb":"Apps / Create","bodyTitle":"Create an app","elements":[{"kind":"note","text":"Fill in the fields the page asks for. Awwtomation does not use the callback URL when you connect with a token."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the access token
+
+On the app's page, scroll to the bottom and copy the **access token**. Mention keeps the client ID and client secret on the same page: those are not what Awwtomation needs. Keep the token private, because it gives full access to your Mention account.
+
+[Go to this page in Mention](https://dev.mention.com/apps)
+
+<StepScreen console={{"name":"Mention for developers","theme":"light","brand":"#1799DD","sidebarDark":false,"nav":[{"label":"Apps","icon":"Boxes"},{"label":"API reference","icon":"BookOpen"}],"topbar":{"search":false,"account":"Sam Lee","actions":["API reference"]}}} screen={{"url":"dev.mention.com/apps","sidebarActive":"Apps","breadcrumb":"Apps / Awwtomation","bodyTitle":"Awwtomation","elements":[{"kind":"panel","title":"Access token","note":"At the bottom of the app's page. It gives full access to your Mention account.","fields":[{"label":"Access token","value":"••••••••••••••••••••••••••••58a6","mono":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+In Awwtomation, paste the token into **Access token** and connect. Awwtomation asks Mention whose account it is, stores the token encrypted and locks the connection to that account, so there is nothing else to choose. New connections start read-only until an owner or admin allows write actions.
+
+</Step>
+
+</Steps>
+
+## Add Mention to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Mention through its own Mention app. When the form says **One click, no setup**, click **Connect Mention**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Mention** to open **Connect Mention**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="mention" />
+
+**Check and connect.** As you paste, the form checks the credential with Mention and shows the account it reached, and whether the key can make changes or is read-only. **Connect Mention** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Mention; the switch then shows **Grant write access at Mention**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Mention while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Mention connection Verified under your Mention account name. Asking the AI to list your alerts returns each alert with its unread and inbox counts.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Mention did not accept this access token. Copy it again from the bottom of your app's page at dev.mention.com/apps. If it still fails, check that your Mention plan includes API access.\"","cause":"The token was copied incompletely or has extra text around it, or the account does not have API access.","fix":"Copy the token again from the bottom of the app's page. If it still fails, ask your Mention admin whether the plan includes API access."},{"problem":"\"Mention says this account does not have API access.\"","cause":"Mention answered 402: the plan does not include API access.","fix":"On the Company plan API access is a paid add-on. Ask your Mention admin or Mention's team to turn it on, then connect again."},{"problem":"\"That looks like the app's client ID or an account id.\"","cause":"The client ID was copied instead of the token. It is on the same page.","fix":"Scroll to the bottom of the app's page and copy the access token."},{"problem":"A mention has a link but no title or text","cause":"Twitter, Facebook, Instagram and other networks do not allow Mention to pass their posts through its API.","fix":"Open the mention's original_url to read it. The full text is shown in the Mention app and in its exports."},{"problem":"A tool answers 402 on a search or a filter","cause":"The q parameter, the source filter and sorting need a plan with search access.","fix":"Drop the filter, or ask your Mention admin about search access."},{"problem":"A tool answers 403 when marking a favorite or moving a mention to trash","cause":"Those changes need the admin role on the alert, and removing someone else's access needs a team admin.","fix":"Ask the alert's owner to give you the role, or to make the change."},{"problem":"Tools fail with 429","cause":"Mention limits requests by type of resource and does not publish the numbers.","fix":"Wait a minute and try again. Asking for larger pages uses fewer requests than many small ones."},{"problem":"The AI says a change was not sent because the connection is read-only","cause":"New connections start read-only, so alerts, tags and mentions cannot be changed yet.","fix":"An owner or admin can allow write actions for the Mention connection in Awwtomation."}]} />
+
+## Related links
+
+- [Mention API documentation](https://dev.mention.com/current/src/guidelines/Clients.html)
+- [Mention credentials screen](https://dev.mention.com/apps)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

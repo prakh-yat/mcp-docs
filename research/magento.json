@@ -1,0 +1,209 @@
+{
+  "slug": "magento",
+  "credentialSummary": "You end up pasting your storefront URL plus the Access Token that Magento shows once, in the \"Integration Tokens for Extensions\" dialog, when you activate a new integration.",
+  "difficulty": "moderate",
+  "timeEstimate": "10 min",
+  "prerequisites": [
+    "Magento Open Source or Adobe Commerce 2.x with an HTTPS storefront",
+    "An Admin user whose role includes System → Extensions → Integrations. The Administrators role has it",
+    "Your own Admin password. Magento re-prompts for it before saving an integration",
+    "Ability to change Stores → Configuration and flush the cache. On 2.4.4 and newer, standalone bearer tokens are off by default"
+  ],
+  "console": {
+    "name": "Magento Admin",
+    "entryUrl": "https://store.example.com/admin/admin/integration/",
+    "theme": "light",
+    "brand": "#EB5202",
+    "sidebarDark": true,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search by keyword",
+      "account": "admin",
+      "actions": ["System Messages", "Customer View", "Account Setting"]
+    },
+    "nav": [
+      {"label": "Dashboard", "icon": "LayoutDashboard"},
+      {"label": "Sales", "icon": "ShoppingBag", "badge": "12"},
+      {"label": "Catalog", "icon": "Tag"},
+      {"label": "Customers", "icon": "Users"},
+      {"label": "Marketing", "icon": "Megaphone"},
+      {"label": "Content", "icon": "FileText"},
+      {"label": "Reports", "icon": "ChartBar"},
+      {"label": "Stores", "icon": "Store"},
+      {"label": "System", "icon": "Settings"},
+      {"label": "Find Partners & Extensions", "icon": "Puzzle"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the Integrations grid and add a new integration",
+      "body": "In the Admin sidebar go to **System → Extensions → Integrations**, then click **Add New Integration**.",
+      "url": null,
+      "screen": {
+        "url": "store.example.com/admin/admin/integration/",
+        "sidebarActive": "System",
+        "breadcrumb": "System / Extensions / Integrations",
+        "bodyTitle": "Integrations",
+        "bodySubtitle": "Third-party systems allowed to call this store's API.",
+        "elements": [
+          {"kind": "toolbar", "buttons": [{"label": "Add New Integration", "primary": true, "mark": true}]},
+          {
+            "kind": "table",
+            "head": ["Name", "Email", "Status", "Activate", "Delete"],
+            "rows": [
+              [{"t": "Warehouse sync", "sub": "ops@example.com"}, "ops@example.com", {"pill": "Active", "tone": "success"}, "Reauthorize", "Delete"],
+              [{"t": "Reporting export", "sub": "data@example.com"}, "data@example.com", {"pill": "Inactive", "tone": "neutral"}, "Activate", "Delete"]
+            ]
+          },
+          {"kind": "note", "text": "This grid is also where you later reauthorize or delete the integration."}
+        ]
+      }
+    },
+    {
+      "title": "Name the integration and confirm your password",
+      "body": "On the **Integration Info** tab enter a **Name** such as `Awwtomation` and a contact **Email**. Leave **Callback URL** and **Identity link URL** blank, then type your admin password under **Your Password**.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Grant resource access on the API tab, then Save",
+      "body": "Click the **API** tab and set **Resource Access** to **All**, or pick **Custom** and tick Sales, Catalog, Customers and Marketing. Click **Save**.",
+      "url": null,
+      "screen": {
+        "url": "store.example.com/admin/admin/integration/new/",
+        "sidebarActive": "System",
+        "breadcrumb": "System / Extensions / Integrations / New Integration",
+        "bodyTitle": "New Integration",
+        "bodySubtitle": "Awwtomation",
+        "tabs": {"items": ["Integration Info", "API"], "active": "API"},
+        "elements": [
+          {"kind": "banner", "tone": "warn", "text": "Integration not secure. Use HTTPS URLs for Callback URL and Identity link URL, or leave both blank."},
+          {
+            "kind": "panel",
+            "title": "API",
+            "fields": [
+              {"label": "Resource Access", "value": "All", "placeholder": null, "mono": false}
+            ],
+            "checks": [
+              {"label": "Sales", "checked": true, "hint": "Orders, invoices, shipments, credit memos"},
+              {"label": "Catalog", "checked": true, "hint": "Products, categories, inventory"},
+              {"label": "Customers", "checked": true, "hint": "Accounts, addresses, customer groups"},
+              {"label": "Marketing", "checked": true, "hint": "Cart price rules"},
+              {"label": "Stores", "checked": true, "hint": "Store views and website scopes"}
+            ],
+            "buttons": [
+              {"label": "Back", "primary": false, "mark": false},
+              {"label": "Reset", "primary": false, "mark": false},
+              {"label": "Save", "primary": true, "mark": true}
+            ]
+          },
+          {"kind": "note", "text": "The integration is created as Inactive. Activation happens back on the grid."}
+        ]
+      }
+    },
+    {
+      "title": "Activate it and copy the Access Token",
+      "body": "On the grid, click **Activate** in the integration's row and confirm with **Allow**. Copy the **Access Token** from the **Integration Tokens for Extensions** dialog, then click **Done**.",
+      "url": null,
+      "screen": {
+        "url": "store.example.com/admin/admin/integration/",
+        "sidebarActive": "System",
+        "breadcrumb": "System / Extensions / Integrations",
+        "bodyTitle": "Integrations",
+        "bodySubtitle": "Awwtomation has been activated.",
+        "elements": [
+          {"kind": "banner", "tone": "success", "text": "The integration 'Awwtomation' has been activated."},
+          {
+            "kind": "modal",
+            "title": "Integration Tokens for Extensions",
+            "fields": [
+              {"label": "Consumer Key", "value": "9tq1****hs4v", "placeholder": null, "mono": true},
+              {"label": "Consumer Secret", "value": "kz7d****p0ma", "placeholder": null, "mono": true},
+              {"label": "Access Token", "value": "u3f8****xq2b", "placeholder": null, "mono": true},
+              {"label": "Access Token Secret", "value": "r5w0****ne6t", "placeholder": null, "mono": true}
+            ],
+            "buttons": [{"label": "Done", "primary": true, "mark": true}]
+          },
+          {"kind": "note", "text": "Only the Access Token goes into Awwtomation. The dialog does not come back."}
+        ]
+      }
+    },
+    {
+      "title": "Allow the token to be used as a standalone bearer token",
+      "body": "Go to **Stores → Settings → Configuration → Services → OAuth → Consumer Settings** and set **Allow OAuth Access Tokens to be used as standalone Bearer tokens** to **Yes**. Click **Save Config**, flush the cache, then paste your storefront URL and the Access Token into Awwtomation.",
+      "url": null,
+      "screen": {
+        "url": "store.example.com/admin/admin/system_config/edit/section/oauth/",
+        "sidebarActive": "Stores",
+        "breadcrumb": "Stores / Settings / Configuration / Services / OAuth",
+        "bodyTitle": "OAuth",
+        "bodySubtitle": "Scope: Default Config",
+        "tabs": {"items": ["Access Token Expiration", "Cleanup Settings", "Consumer Settings", "Authentication Locks"], "active": "Consumer Settings"},
+        "elements": [
+          {"kind": "banner", "tone": "info", "text": "Standalone bearer tokens are disabled by default on Magento 2.4.4 and later."},
+          {
+            "kind": "panel",
+            "title": "Consumer Settings",
+            "fields": [
+              {"label": "Allow OAuth Access Tokens to be used as standalone Bearer tokens", "value": "Yes", "placeholder": null, "mono": false},
+              {"label": "Expiration Period", "value": "300", "placeholder": null, "mono": false}
+            ],
+            "checks": [
+              {"label": "Use system value", "checked": false, "hint": "Untick before you can change the setting"}
+            ],
+            "buttons": [{"label": "Save Config", "primary": true, "mark": true}]
+          },
+          {"kind": "note", "text": "Flush the Magento cache after saving. Awwtomation appends /rest/V1 to the store URL for you."}
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {"scope": "Sales", "why": "Orders, invoices, shipments and credit memos. Backs the order tools."},
+    {"scope": "Catalog", "why": "Products, product attributes, categories and media."},
+    {"scope": "Catalog > Inventory", "why": "Stock items and source items for the inventory tools."},
+    {"scope": "Customers", "why": "Customer accounts, addresses and customer groups."},
+    {"scope": "Marketing > Promotions > Cart Price Rules", "why": "Required for the sales-rule tools."},
+    {"scope": "Stores > Settings > All Stores", "why": "Reads store views and website scopes so tools can target the right scope."}
+  ],
+  "verify": "Awwtomation shows the Magento connector as Connected, echoes back your store URL, and a product or order listing tool returns real rows from your catalogue.",
+  "troubleshooting": [
+    {
+      "problem": "Every call returns 401 \"The consumer isn't authorized to access %resources\"",
+      "cause": "Standalone bearer-token use is disabled, which is the default on Magento 2.4.4 and later.",
+      "fix": "Open Stores → Configuration → Services → OAuth → Consumer Settings, set the standalone Bearer tokens option to Yes, click Save Config, then flush the Magento cache."
+    },
+    {
+      "problem": "404 on every endpoint",
+      "cause": "The store URL was entered with a path already appended, or the store runs on a non-default store code so the REST route is /rest/<store_code>/V1.",
+      "fix": "Enter only the origin, for example https://store.example.com. If your install uses store codes in URLs, use the store view's base URL so the code resolves."
+    },
+    {
+      "problem": "403 on some resources but not others",
+      "cause": "The integration was saved with Custom resource access and the required tree node was not ticked.",
+      "fix": "Open System → Extensions → Integrations → Edit → API tab, set Resource Access to All or tick the missing branch, click Save, then click Reauthorize on the grid."
+    },
+    {
+      "problem": "You clicked Done without copying the Access Token",
+      "cause": "The Integration Tokens for Extensions dialog is shown only at activation.",
+      "fix": "Click Reauthorize on the integration row. Magento issues a fresh token set and shows the dialog again. The old token stops working."
+    },
+    {
+      "problem": "The connection is refused for using http://",
+      "cause": "Awwtomation requires HTTPS for the store URL.",
+      "fix": "Put a valid TLS certificate on the storefront and set the secure base URL in Stores → Configuration → General → Web."
+    },
+    {
+      "problem": "Saving the integration fails with a password error",
+      "cause": "Magento re-verifies the signed-in admin's identity before writing the integration.",
+      "fix": "Retype your own admin password in the Your Password field on the Integration Info tab, not the password of the account the integration represents."
+    }
+  ],
+  "apiBaseUrl": "https://<your-store-domain>/rest/V1",
+  "rateLimits": null,
+  "sources": [
+    "https://developer.adobe.com/commerce/webapi/get-started/authentication/",
+    "https://developer.adobe.com/commerce/webapi/get-started/authentication/gs-authentication-token",
+    "https://experienceleague.adobe.com/en/docs/commerce-admin/systems/integrations"
+  ]
+}

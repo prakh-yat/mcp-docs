@@ -1,0 +1,106 @@
+---
+title: "Meltwater"
+description: "Connect Meltwater to read news and social mentions, analyze searches, run exports, track owned social and AI visibility, and ask Mira."
+slug: "meltwater"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://developer.meltwater.com/guides/getting-started/api-credentials"
+tagline: "Connect Meltwater to read news and social mentions, analyze searches, run exports, track owned social and AI visibility, and ask Mira."
+---
+You paste one value into Awwtomation: an API token made under Account, then Meltwater API, in your Meltwater account.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.meltwater.com"},{"label":"Rate limits","value":"Most endpoints 100 calls a minute. Earned analytics 5 a second and 100 a minute. Explore+ search and analytics 10 a minute. Export and data stream creation 20 a minute. Mira 60 a minute. On plans with included API access: 30,000 documents and 50 exports a month, and 50 search and analytics calls a day. A contract can set others."}]} />
+
+## What you need
+
+- A Meltwater package with API access. Meltwater's usage limits guide lists MI Advanced, Social Essentials, Social Advanced, Essentials Suite and Advanced Suite as including it. If you are unsure, ask your Meltwater account manager
+- Admin level for the Meltwater API permission, which is what making a token takes
+
+## Get your Meltwater credentials
+
+<Steps>
+
+<Step>
+
+### Open the Meltwater API page
+
+Sign in to [Meltwater](https://app.meltwater.com). In the left-hand menu open **Account**, then **Meltwater API**.
+
+[Go to this page in Meltwater](https://app.meltwater.com)
+
+<StepScreen console={{"name":"Meltwater","theme":"light","brand":"#28BBBB","sidebarDark":false,"nav":[{"label":"Account","icon":"Settings"},{"label":"Meltwater API","icon":"FileText"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"app.meltwater.com","sidebarActive":"Meltwater API","breadcrumb":"Account / Meltwater API","bodyTitle":"Meltwater API","elements":[{"kind":"toolbar","buttons":[{"label":"Create Token","primary":true,"mark":true}]},{"kind":"empty","text":"No API tokens yet","hint":"Create a token to use the Meltwater API."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a token
+
+Click **Create Token**. Name it Awwtomation so you can find it later, then click **OK**. Meltwater tokens have no permission settings, so there is nothing else to choose.
+
+[Go to this page in Meltwater](https://app.meltwater.com)
+
+<StepScreen console={{"name":"Meltwater","theme":"light","brand":"#28BBBB","sidebarDark":false,"nav":[{"label":"Account","icon":"Settings"},{"label":"Meltwater API","icon":"FileText"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"app.meltwater.com","sidebarActive":"Meltwater API","breadcrumb":"Account / Meltwater API","bodyTitle":"Create Token","elements":[{"kind":"panel","title":"Create Token","fields":[{"label":"Name","value":"Awwtomation","mark":true}]},{"kind":"toolbar","buttons":[{"label":"OK","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Copy the token as soon as it appears. Meltwater shows it only once. If you lose it, revoke it and make a new one.
+
+[Go to this page in Meltwater](https://app.meltwater.com)
+
+<StepScreen console={{"name":"Meltwater","theme":"light","brand":"#28BBBB","sidebarDark":false,"nav":[{"label":"Account","icon":"Settings"},{"label":"Meltwater API","icon":"FileText"}],"topbar":{"search":false,"account":"Acme Inc","actions":["Help"]}}} screen={{"url":"app.meltwater.com","sidebarActive":"Meltwater API","breadcrumb":"Account / Meltwater API","bodyTitle":"Meltwater API","elements":[{"kind":"panel","title":"Awwtomation","fields":[{"label":"API token","value":"••••••••••••••••••••••••a7c4","mono":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation and choose the company
+
+In Awwtomation, paste the token into **API token** and connect. Awwtomation checks it with Meltwater and lists the companies it reaches. Choose the company and the workspace it belongs in.
+
+</Step>
+
+</Steps>
+
+## Add Meltwater to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Meltwater** to open **Connect Meltwater**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="meltwater" />
+
+**Accounts.** The form has no workspace step: you choose the companies to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Meltwater and shows the account it reached, and whether the key can make changes or is read-only. **Connect Meltwater** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the companies to connect
+
+After you sign in, Awwtomation lists the companies this login can reach under **Select companies to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each company becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Meltwater while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Meltwater connection Verified with your company name. Asking the AI to show your account overview returns your companies, saved searches and connected social accounts.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Meltwater did not accept this API token","cause":"","fix":"Tokens are shown only once and can be revoked. Make a new one under Account, then Meltwater API, and paste the whole token."},{"problem":"You cannot find Meltwater API under Account, or cannot create a token","cause":"","fix":"Making a token takes Admin level for the Meltwater API permission, and the package needs API access. Ask your Meltwater administrator or account manager."},{"problem":"Meltwater accepted the token but refused the request","cause":"","fix":"The package may not include API access. Ask your Meltwater account manager."},{"problem":"One product's tools answer 403 and the others work","cause":"","fix":"That product is not in your package, or you lack access to that company or item. Explore+, Mira, data streams and influencer campaigns each need to be part of your contract."},{"problem":"Analytics or search stops working partway through the day","cause":"","fix":"The daily allowance of search and analytics calls is used up, and Meltwater answers 403 or 429 until it resets. The window starts with your first call after a reset. Ask the AI for your usage summary."},{"problem":"An export is still PENDING","cause":"","fix":"Meltwater runs one export at a time, and a large one can take up to an hour. Ask again later, and do not start it again, because each export counts toward the month."},{"problem":"Explore+ answers 404 for a search you can see","cause":"","fix":"Explore+ looks in the workspace you name, and the company space by default, so give the AI the workspace. Meltwater also answers 404 for a search in a hidden folder."}]} />
+
+## Related links
+
+- [Meltwater API documentation](https://developer.meltwater.com/guides/getting-started/api-credentials)
+- [Meltwater credentials screen](https://app.meltwater.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

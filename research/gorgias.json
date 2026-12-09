@@ -1,0 +1,371 @@
+{
+  "slug": "gorgias",
+  "credentialSummary": "You paste three things into Awwtomation: your Gorgias domain (acme.gorgias.com), the account email that Gorgias shows as Username, and the API key it shows as Password (API Key) on Settings, Account, REST API.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Gorgias helpdesk account. The REST API is available on all Helpdesk plans.",
+    "The Admin role or account owner. Gorgias states that only the account owner and admins can access the API credentials and create API keys.",
+    "The subdomain of the helpdesk you want to connect. Credentials are locked to one Gorgias account."
+  ],
+  "console": {
+    "name": "Gorgias",
+    "entryUrl": "https://YOUR-SUBDOMAIN.gorgias.com/app/settings/rest-api",
+    "theme": "light",
+    "brand": "#1A1E23",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search tickets, customers and macros",
+      "account": "Acme Supply",
+      "actions": [
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Store",
+        "icon": "Store",
+        "section": "Workspace"
+      },
+      {
+        "label": "Business hours",
+        "icon": "Clock",
+        "section": "Workspace"
+      },
+      {
+        "label": "Help center",
+        "icon": "BookOpen",
+        "section": "Workspace"
+      },
+      {
+        "label": "Phone numbers",
+        "icon": "Phone",
+        "section": "Channels"
+      },
+      {
+        "label": "Email",
+        "icon": "Mail",
+        "section": "Channels"
+      },
+      {
+        "label": "Voice",
+        "icon": "PhoneCall",
+        "section": "Channels"
+      },
+      {
+        "label": "SMS",
+        "icon": "MessageSquare",
+        "section": "Channels"
+      },
+      {
+        "label": "Chat",
+        "icon": "MessageCircle",
+        "section": "Channels"
+      },
+      {
+        "label": "Contact form",
+        "icon": "FileText",
+        "section": "Channels"
+      },
+      {
+        "label": "Users",
+        "icon": "Users",
+        "section": "Account"
+      },
+      {
+        "label": "Teams",
+        "icon": "UsersRound",
+        "section": "Account"
+      },
+      {
+        "label": "Agent unavailability",
+        "icon": "CalendarOff",
+        "section": "Account"
+      },
+      {
+        "label": "Access management",
+        "icon": "Shield",
+        "section": "Account"
+      },
+      {
+        "label": "Billing and usage",
+        "icon": "CreditCard",
+        "section": "Account"
+      },
+      {
+        "label": "HTTP integration",
+        "icon": "Webhook",
+        "section": "Account"
+      },
+      {
+        "label": "REST API",
+        "icon": "Code",
+        "section": "Account"
+      },
+      {
+        "label": "Audit logs",
+        "icon": "ScrollText",
+        "section": "Account"
+      },
+      {
+        "label": "Imports",
+        "icon": "Upload",
+        "section": "Account"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in and note your Gorgias domain",
+      "body": "Sign in at **gorgias.com/login**. Whatever you type into **URL of your Gorgias helpdesk** is the **Gorgias domain** Awwtomation asks for.",
+      "url": "https://www.gorgias.com/login",
+      "screen": {
+        "url": "www.gorgias.com/login",
+        "sidebarActive": null,
+        "breadcrumb": null,
+        "bodyTitle": "Log in to Gorgias",
+        "bodySubtitle": "Enter the address of the helpdesk you want to open.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Welcome back",
+            "fields": [
+              {
+                "label": "URL of your Gorgias helpdesk",
+                "value": "acme",
+                "placeholder": "acme",
+                "mono": true,
+                "suffix": ".gorgias.com"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Login",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Awwtomation accepts either acme or acme.gorgias.com."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Open Settings, then REST API",
+      "body": "Click the **Settings** icon in the bottom-left corner of the helpdesk. In the menu find **Account** and select **REST API**.",
+      "url": "https://YOUR-SUBDOMAIN.gorgias.com/app/settings/rest-api",
+      "screen": {
+        "url": "acme.gorgias.com/app/settings/rest-api",
+        "sidebarActive": "REST API",
+        "breadcrumb": "Settings / Account / REST API",
+        "bodyTitle": "REST API",
+        "bodySubtitle": "Authenticate API requests with HTTP Basic auth.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "Only the account owner and admins can view these credentials."
+          },
+          {
+            "kind": "panel",
+            "title": "API Access & Credentials",
+            "fields": [
+              {
+                "label": "Base API URL",
+                "value": "https://acme.gorgias.com/api/",
+                "placeholder": null,
+                "mono": true
+              },
+              {
+                "label": "Username",
+                "value": "ops@acme-supply.com",
+                "placeholder": null,
+                "mono": true
+              },
+              {
+                "label": "Password (API Key)",
+                "value": "••••••••••••3f9c",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Reset",
+                "primary": false
+              },
+              {
+                "label": "Run in Postman",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "This key",
+            "rows": [
+              [
+                "Owner",
+                "ops@acme-supply.com"
+              ],
+              [
+                "Scope",
+                "Everything the owning user can do"
+              ],
+              [
+                "Created",
+                "Mar 4, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Each field has its own Copy button."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a key if the Password field is empty",
+      "body": "If **Password (API Key)** shows a **Create API Key** button instead of a value, click it. The key is generated immediately and appears beside the other credentials.",
+      "url": "https://YOUR-SUBDOMAIN.gorgias.com/app/settings/rest-api",
+      "screen": {
+        "url": "acme.gorgias.com/app/settings/rest-api",
+        "sidebarActive": "REST API",
+        "breadcrumb": "Settings / Account / REST API",
+        "bodyTitle": "REST API",
+        "bodySubtitle": "Authenticate API requests with HTTP Basic auth.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API Access & Credentials",
+            "fields": [
+              {
+                "label": "Base API URL",
+                "value": "https://acme.gorgias.com/api/",
+                "placeholder": null,
+                "mono": true
+              },
+              {
+                "label": "Username",
+                "value": "ops@acme-supply.com",
+                "placeholder": null,
+                "mono": true
+              },
+              {
+                "label": "Password (API Key)",
+                "value": "No key yet",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create API Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Credential",
+              "State",
+              "Updated"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Personal API token",
+                  "sub": "ops@acme-supply.com"
+                },
+                {
+                  "pill": "Not created",
+                  "tone": "warn"
+                },
+                "Never"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Copy the key somewhere secure as soon as it appears."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the username and the key",
+      "body": "Click **Copy** next to **Username**, then **Copy** next to **Password (API Key)**.",
+      "url": null
+    },
+    {
+      "title": "Paste the three values into Awwtomation",
+      "body": "Enter the **Gorgias domain**, the **Account email** and the **API key** in Awwtomation's Gorgias form, then save.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Admin or account owner",
+      "why": "Required to open Settings, Account, REST API. Lower roles cannot see the page."
+    },
+    {
+      "scope": "Inherited account permissions",
+      "why": "Gorgias API keys carry no separate scopes. The key can do whatever its owning user can do, so create it from a user with the narrowest sufficient role."
+    },
+    {
+      "scope": "Personal, not shared",
+      "why": "Gorgias documents that keys are tied to an individual account, not to the helpdesk. Deleting that user breaks the connection."
+    }
+  ],
+  "verify": "Awwtomation marks the Gorgias connector Connected and a first tool call such as listing tickets returns your recent tickets instead of an auth error.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The email and API key do not match, or the key was reset in Gorgias.",
+      "fix": "Re-open Settings, Account, REST API, copy Username and Password (API Key) again, and re-save the Awwtomation connection."
+    },
+    {
+      "problem": "Everything broke right after someone clicked Reset",
+      "cause": "Reset mints a new key and invalidates the old one immediately.",
+      "fix": "Copy the new key from the same page and re-save it in Awwtomation."
+    },
+    {
+      "problem": "403 Forbidden on some endpoints",
+      "cause": "The Gorgias user behind the key is an agent without admin permissions.",
+      "fix": "Generate the key from an account owner or admin, or raise that user's role under Settings, Users."
+    },
+    {
+      "problem": "404 on every call",
+      "cause": "Wrong subdomain. The credentials belong to a different Gorgias account.",
+      "fix": "Check the host in your browser address bar while signed in and use exactly that subdomain."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "API-key integrations are limited to 40 requests per 20-second window.",
+      "fix": "Wait for the number of seconds in the Retry-after header. Awwtomation retries automatically."
+    }
+  ],
+  "apiBaseUrl": "https://YOUR-SUBDOMAIN.gorgias.com/api",
+  "rateLimits": "API-key integrations get 40 requests per rolling 20-second window, roughly 120 per minute. Gorgias answers 429 with Retry-after and X-Gorgias-Account-Api-Call-Limit headers.",
+  "sources": [
+    "https://developers.gorgias.com/reference/introduction",
+    "https://developers.gorgias.com/reference/limitations.md",
+    "https://developers.gorgias.com/reference/pagination.md",
+    "https://developers.gorgias.com/llms.txt",
+    "https://docs.gorgias.com/en-US/rest-api-208286",
+    "https://docs.gorgias.com/en-US/user-permissions-196938"
+  ]
+}

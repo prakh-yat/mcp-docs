@@ -1,0 +1,12 @@
+{
+  "title": "Core Concepts",
+  "pages": [
+    "organizations-and-workspaces",
+    "members-and-permissions",
+    "approvals",
+    "connections",
+    "mcp-instances",
+    "access-modes"
+  ],
+  "icon": "Lightbulb"
+}

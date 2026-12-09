@@ -1,0 +1,107 @@
+---
+title: "GoCardless"
+description: "Connect GoCardless to collect Direct Debit and bank payments, manage mandates and subscriptions, issue refunds, and reconcile payouts."
+slug: "gocardless"
+authKind: "credentials"
+category: "Finance & Billing"
+providerDocsUrl: "https://docs.gocardless.com/docs/getting-started/set-up"
+tagline: "Connect GoCardless to collect Direct Debit and bank payments, manage mandates and subscriptions, issue refunds, and reconcile payouts."
+---
+You paste one value into Awwtomation: a GoCardless access token, made under Developers in your dashboard. A live token connects your real account and a sandbox token your test account; the token itself says which.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.gocardless.com"},{"label":"Rate limits","value":"1,600 requests a minute for one account, and 60 a minute on balances. A request times out after 29 seconds."}]} />
+
+## What you need
+
+- A GoCardless account, live or sandbox. A sandbox account is free at manage-sandbox.gocardless.com/sign-up
+- A dashboard login that can open Developers
+- No app or review is needed to connect. On live, GoCardless turns some features on separately, such as refunds and sending money, and each tool says so when it applies
+
+## Get your GoCardless credentials
+
+<Steps>
+
+<Step>
+
+### Open Developers in your GoCardless dashboard
+
+Sign in to [GoCardless](https://manage.gocardless.com/developers) and open **Developers**. To connect your test account instead, do the same at [manage-sandbox.gocardless.com](https://manage-sandbox.gocardless.com/developers). The two are separate accounts with separate logins and tokens.
+
+[Go to this page in GoCardless](https://manage.gocardless.com/developers)
+
+<StepScreen console={{"name":"GoCardless","theme":"light","brand":"#F1F252","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Customers","icon":"Users"},{"label":"Payments","icon":"CreditCard"},{"label":"Subscriptions","icon":"Repeat"},{"label":"Payouts","icon":"Building2"},{"label":"Developers","icon":"Code"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"manage.gocardless.com/developers","sidebarActive":"Developers","breadcrumb":"Developers","bodyTitle":"Developers","elements":[{"kind":"toolbar","buttons":[{"label":"Create access token","primary":true,"mark":true}]},{"kind":"empty","text":"No access tokens yet","hint":"Create an access token to use the GoCardless API."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a read-write access token
+
+Click **Create access token**. Enter a name such as **Awwtomation** and choose **Read-Write** access so every tool works. For a look-only connection choose **Read-Only** instead; you can also turn off write actions in Awwtomation at any time.
+
+[Go to this page in GoCardless](https://manage.gocardless.com/developers)
+
+<StepScreen console={{"name":"GoCardless","theme":"light","brand":"#F1F252","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Customers","icon":"Users"},{"label":"Payments","icon":"CreditCard"},{"label":"Subscriptions","icon":"Repeat"},{"label":"Payouts","icon":"Building2"},{"label":"Developers","icon":"Code"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"manage.gocardless.com/developers","sidebarActive":"Developers","breadcrumb":"Developers / Create access token","bodyTitle":"Create access token","elements":[{"kind":"panel","title":"Create access token","fields":[{"label":"Name","value":"Awwtomation","mono":false},{"label":"Access","value":"Read-Write","mono":false}]},{"kind":"banner","tone":"warn","text":"A Read-Write token on a live account can take payments and issue refunds."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Click **Copy**. GoCardless shows the token only once, so copy it right away. A live token starts `live_` and a sandbox token `sandbox_`. Tokens do not expire; you can revoke one under Developers at any time.
+
+[Go to this page in GoCardless](https://manage.gocardless.com/developers)
+
+<StepScreen console={{"name":"GoCardless","theme":"light","brand":"#F1F252","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Customers","icon":"Users"},{"label":"Payments","icon":"CreditCard"},{"label":"Subscriptions","icon":"Repeat"},{"label":"Payouts","icon":"Building2"},{"label":"Developers","icon":"Code"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"manage.gocardless.com/developers","sidebarActive":"Developers","breadcrumb":"Developers / Create access token","bodyTitle":"Your access token","elements":[{"kind":"panel","title":"Awwtomation","fields":[{"label":"Token","value":"live_••••••••••••••••••••••••","mono":true,"mark":true}]},{"kind":"banner","tone":"info","text":"You will not be able to view this token again."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+In Awwtomation, paste the token into **Access token** and connect. Awwtomation checks it, reads which account and environment it belongs to, and connects. There is nothing else to fill in unless you will send money from a payment account on live: see the note on signing below.
+
+</Step>
+
+</Steps>
+
+## Add GoCardless to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect GoCardless through its own GoCardless app. When the form says **One click, no setup**, click **Connect GoCardless**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **GoCardless** to open **Connect GoCardless**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="gocardless" />
+
+**Check and connect.** As you paste, the form checks the credential with GoCardless and shows the account it reached, and whether the key can make changes or is read-only. **Connect GoCardless** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at GoCardless; the switch then shows **Grant write access at GoCardless**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in GoCardless while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the GoCardless connection Verified with your creditor's name, adds (sandbox) for a sandbox token, and says whether the account is fully verified. Asking the AI how the account stands returns your balances and latest payouts.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"GoCardless did not accept this access token","cause":"","fix":"The token was revoked or was not copied whole. Tokens cannot be viewed twice, so create a new one under Developers and paste that. A sandbox token only works with a sandbox account."},{"problem":"That looks like a Bank Account Data secret","cause":"","fix":"Bank Account Data is a separate GoCardless product with its own portal. This connector needs an access token from Developers in your GoCardless dashboard."},{"problem":"A tool says this access token cannot do that","cause":"","fix":"The token is Read-Only, or your plan does not include that endpoint. Create a Read-Write token under Developers and reconnect, or ask GoCardless about the feature."},{"problem":"Sending money answers that it needs a signing key","cause":"","fix":"Sending money on live needs request signing. Add your public key under Settings, Account settings, API request signing, then reconnect with the signing key ID and the private key under More options."},{"problem":"A refund says refunds are not available","cause":"","fix":"Refunds are off until you turn them on in your GoCardless dashboard, and the balance must cover the amount."},{"problem":"A record cannot be found","cause":"","fix":"Sandbox and live are separate accounts, so an id from one does not exist on the other. Check the connection is on the environment you expect."}]} />
+
+## Related links
+
+- [GoCardless API documentation](https://docs.gocardless.com/docs/getting-started/set-up)
+- [GoCardless credentials screen](https://manage.gocardless.com/developers)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

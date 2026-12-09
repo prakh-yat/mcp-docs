@@ -1,0 +1,131 @@
+---
+title: "LinkedIn Ads"
+description: "Connect LinkedIn Ads to Claude, ChatGPT and other MCP clients with Awwtomation. Covers app review, the OAuth app and common errors."
+slug: "linkedin-ads"
+authKind: "oauth"
+category: "Ads & Social"
+providerDocsUrl: "https://learn.microsoft.com/en-us/linkedin/marketing/"
+tagline: "Connect LinkedIn Ads to build and edit campaigns and ads, target and size audiences, pull performance and revenue reporting, manage matched audiences, track conversions, and collect leads."
+---
+You end up pasting the Client ID and Client Secret of a LinkedIn developer app that has been approved for the Advertising API product.
+
+<FactRow items={[{"label":"Setup time","value":"15 min, plus LinkedIn's review of the Advertising API request"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.linkedin.com/rest"},{"label":"Rate limits","value":"LinkedIn throttles per application and per member on a rolling 24-hour window, with limits varying by endpoint and access tier. Usage is visible under App analytics in the Developer Portal."}]} />
+
+## What you need
+
+- A LinkedIn Page you are a Super admin of. The Developer Portal will not let you create or verify an app without one
+- A LinkedIn member account with an ad account role of ACCOUNT_BILLING_ADMIN, ACCOUNT_MANAGER, CAMPAIGN_MANAGER or CREATIVE_MANAGER in Campaign Manager
+- Approval for the Advertising API product, requested from the app's Products tab. Every new app starts on the Development tier
+- For sponsored or organic posting, the Community Management API product on the same app
+- Development tier allows edits to only 5 ad accounts. Standard tier is a separate support-ticket request
+
+## Get your LinkedIn Ads credentials
+
+<Steps>
+
+<Step>
+
+### Create a developer app tied to your LinkedIn Page
+
+Open the Developer Portal and choose **My apps → Create app**. Enter the app name, paste your company's **LinkedIn Page** URL, add a privacy policy URL and a logo, tick the **Legal agreement** box, then click **Create app**.
+
+[Go to this page in LinkedIn Ads](https://www.linkedin.com/developers/apps/new)
+
+</Step>
+
+<Step>
+
+### Verify the app from your LinkedIn Page
+
+Open the app's **Settings** tab and click **Verify** next to the LinkedIn Page. Copy the generated verification URL, open it while signed in as a Super admin of that Page, then click **I'm done**.
+
+[Go to this page in LinkedIn Ads](https://www.linkedin.com/developers/apps)
+
+<StepScreen console={{"name":"LinkedIn Developer Portal","theme":"light","brand":"#0A66C2","sidebarDark":false,"nav":[{"label":"My apps","icon":"Boxes"},{"label":"Docs and tools","icon":"FileText"},{"label":"Token Generator","icon":"Key","section":"Tools"},{"label":"Token Inspector","icon":"Search","section":"Tools"},{"label":"API endpoint catalog","icon":"Code","section":"Tools"},{"label":"App analytics","icon":"ChartBar","section":"Tools"},{"label":"Webhooks","icon":"Zap","section":"Tools"},{"label":"Support","icon":"LifeBuoy","section":"Help"}],"topbar":{"search":false,"searchPlaceholder":null,"account":"Northwind Trading","actions":["Docs and tools","Support","Notifications"]}}} screen={{"url":"www.linkedin.com/developers/apps/12345678/settings","sidebarActive":"My apps","breadcrumb":"My apps / Awwtomation Ads Connector","bodyTitle":"Awwtomation Ads Connector","bodySubtitle":"App ID 12345678 · Created 4 Mar 2026","tabs":{"items":["Auth","Products","Settings","Team members","Analytics"],"active":"Settings"},"elements":[{"kind":"banner","tone":"warn","text":"This app is not verified. The Products tab stays locked until a Page Super admin confirms it."},{"kind":"table","head":["Company","Status",""],"rows":[[{"t":"Northwind Trading","sub":"linkedin.com/company/northwind"},{"pill":"Unverified","tone":"warn"},"Verify"]]},{"kind":"modal","title":"Verify your app","fields":[{"label":"Verification URL","value":"https://www.linkedin.com/developers/apps/verification/****9c1d","placeholder":null,"mono":true}],"buttons":[{"label":"I'm done","primary":true,"mark":true}]},{"kind":"note","text":"Send the link to a Page Super admin if that is not you. It expires."}]}} />
+
+</Step>
+
+<Step>
+
+### Request the Advertising API product
+
+Open the **Products** tab and click **Request access** on **Advertising API**, then complete the access form. Add **Community Management API** if Awwtomation should publish sponsored or organic posts, and **Lead Sync API** for lead gen forms.
+
+[Go to this page in LinkedIn Ads](https://www.linkedin.com/developers/apps)
+
+<StepScreen console={{"name":"LinkedIn Developer Portal","theme":"light","brand":"#0A66C2","sidebarDark":false,"nav":[{"label":"My apps","icon":"Boxes"},{"label":"Docs and tools","icon":"FileText"},{"label":"Token Generator","icon":"Key","section":"Tools"},{"label":"Token Inspector","icon":"Search","section":"Tools"},{"label":"API endpoint catalog","icon":"Code","section":"Tools"},{"label":"App analytics","icon":"ChartBar","section":"Tools"},{"label":"Webhooks","icon":"Zap","section":"Tools"},{"label":"Support","icon":"LifeBuoy","section":"Help"}],"topbar":{"search":false,"searchPlaceholder":null,"account":"Northwind Trading","actions":["Docs and tools","Support","Notifications"]}}} screen={{"url":"www.linkedin.com/developers/apps/12345678/products","sidebarActive":"My apps","breadcrumb":"My apps / Awwtomation Ads Connector","bodyTitle":"Products","bodySubtitle":"Add the APIs this app is allowed to call.","tabs":{"items":["Auth","Products","Settings","Team members","Analytics"],"active":"Products"},"elements":[{"kind":"banner","tone":"info","text":"LinkedIn reviews each request. Approved products move from Review in progress to Added."},{"kind":"table","head":["Product","Tier","Status",""],"rows":[[{"t":"Advertising API","sub":"Campaigns, creatives, reporting"},"Development",{"pill":"Not requested","tone":"neutral"},"Request access"],[{"t":"Community Management API","sub":"Page posts and engagement"},"Development",{"pill":"Not requested","tone":"neutral"},"Request access"],[{"t":"Lead Sync API","sub":"Lead gen form responses"},"Development",{"pill":"Not requested","tone":"neutral"},"Request access"],[{"t":"Sign In with LinkedIn using OpenID Connect","sub":"Open permission"},"Standard",{"pill":"Added","tone":"success"},""]]},{"kind":"toolbar","buttons":[{"label":"Request access","primary":true,"mark":true},{"label":"View Ad Accounts","primary":false,"mark":false}]},{"kind":"note","text":"Development tier gives unlimited reads and edits on up to five ad accounts."}]}} />
+
+</Step>
+
+<Step>
+
+### Add the Awwtomation callback URL
+
+On the **Auth** tab, click the pencil next to **OAuth 2.0 settings → Authorized redirect URLs for your app** and use **Add redirect URL** to paste the callback URL from the Awwtomation connect screen. Click **Update**.
+
+[Go to this page in LinkedIn Ads](https://www.linkedin.com/developers/apps)
+
+<StepScreen console={{"name":"LinkedIn Developer Portal","theme":"light","brand":"#0A66C2","sidebarDark":false,"nav":[{"label":"My apps","icon":"Boxes"},{"label":"Docs and tools","icon":"FileText"},{"label":"Token Generator","icon":"Key","section":"Tools"},{"label":"Token Inspector","icon":"Search","section":"Tools"},{"label":"API endpoint catalog","icon":"Code","section":"Tools"},{"label":"App analytics","icon":"ChartBar","section":"Tools"},{"label":"Webhooks","icon":"Zap","section":"Tools"},{"label":"Support","icon":"LifeBuoy","section":"Help"}],"topbar":{"search":false,"searchPlaceholder":null,"account":"Northwind Trading","actions":["Docs and tools","Support","Notifications"]}}} screen={{"url":"www.linkedin.com/developers/apps/12345678/auth","sidebarActive":"My apps","breadcrumb":"My apps / Awwtomation Ads Connector","bodyTitle":"OAuth 2.0 settings","bodySubtitle":"Redirect URLs LinkedIn will return the authorization code to.","tabs":{"items":["Auth","Products","Settings","Team members","Analytics"],"active":"Auth"},"elements":[{"kind":"banner","tone":"info","text":"The URL must be absolute HTTPS with no # fragment. Query parameters are stripped."},{"kind":"panel","title":"Authorized redirect URLs for your app","fields":[{"label":"Redirect URL","value":"(paste the callback URL shown in Awwtomation)","placeholder":"https://","mono":true}],"checks":[],"buttons":[{"label":"Add redirect URL","primary":false,"mark":false},{"label":"Update","primary":true,"mark":true}]},{"kind":"note","text":"The field does not autosave. Click Update before leaving the tab."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Client Secret
+
+Still on the **Auth** tab, copy **Client ID** and **Primary Client Secret** from the **Application credentials** card into the matching Awwtomation fields. Scroll down to **OAuth 2.0 scopes** and check that `r_ads`, `rw_ads` and `r_ads_reporting` are listed.
+
+[Go to this page in LinkedIn Ads](https://www.linkedin.com/developers/apps)
+
+<StepScreen console={{"name":"LinkedIn Developer Portal","theme":"light","brand":"#0A66C2","sidebarDark":false,"nav":[{"label":"My apps","icon":"Boxes"},{"label":"Docs and tools","icon":"FileText"},{"label":"Token Generator","icon":"Key","section":"Tools"},{"label":"Token Inspector","icon":"Search","section":"Tools"},{"label":"API endpoint catalog","icon":"Code","section":"Tools"},{"label":"App analytics","icon":"ChartBar","section":"Tools"},{"label":"Webhooks","icon":"Zap","section":"Tools"},{"label":"Support","icon":"LifeBuoy","section":"Help"}],"topbar":{"search":false,"searchPlaceholder":null,"account":"Northwind Trading","actions":["Docs and tools","Support","Notifications"]}}} screen={{"url":"www.linkedin.com/developers/apps/12345678/auth","sidebarActive":"My apps","breadcrumb":"My apps / Awwtomation Ads Connector","bodyTitle":"Auth","bodySubtitle":"Credentials and the permissions this app has been granted.","tabs":{"items":["Auth","Products","Settings","Team members","Analytics"],"active":"Auth"},"elements":[{"kind":"kv","title":"Application credentials","rows":[["Client ID","86xk****q2vt"],["Primary Client Secret","WPL_AP1.****.7Qd3"],["Secret created","4 Mar 2026"]]},{"kind":"table","head":["OAuth 2.0 scopes","Product","Status"],"rows":[["r_ads","Advertising API",{"pill":"Granted","tone":"success"}],["rw_ads","Advertising API",{"pill":"Granted","tone":"success"}],["r_ads_reporting","Advertising API",{"pill":"Granted","tone":"success"}],["w_organization_social","Community Management API",{"pill":"In review","tone":"warn"}]]},{"kind":"note","text":"The secret is shown in full on this card. Treat it like a password."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add LinkedIn Ads to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **LinkedIn Ads** to open **Connect LinkedIn Ads**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="linkedin-ads" />
+
+<CallbackUrl slug="linkedin-ads" />
+
+**Accounts.** The form has no workspace step: you choose the ad accounts to connect, and the workspace each one goes in, after you sign in.
+
+**Connect.** Click **Authorize with LinkedIn**, sign in to LinkedIn Ads and approve the request. LinkedIn Ads signs in with OAuth, so an Owner or Admin has to connect it.
+
+### Choose the ad accounts to connect
+
+After you sign in, Awwtomation lists the ad accounts this login can reach under **Select ad accounts to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each ad account becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in LinkedIn Ads while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+LinkedIn Ads shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="linkedin-ads" notes={[{"scope":"r_ads","why":"Lists the ad accounts, campaign groups, campaigns and creatives the signed-in member can see."},{"scope":"rw_ads","why":"Creates and edits campaigns, ad groups and creatives. Only works on ad accounts where the member holds a billing admin, account manager, campaign manager or creative manager role."},{"scope":"r_ads_reporting","why":"Pulls the analytics finder reports: impressions, clicks, spend and conversions."},{"scope":"r_basicprofile","why":"Identifies the connecting member so Awwtomation can resolve which ad accounts they administer."},{"scope":"r_organization_admin","why":"Reads the LinkedIn Pages behind the ad accounts, plus follower and visitor analytics."},{"scope":"rw_organization_admin","why":"Manages Page settings. Comes with the Community Management API product."},{"scope":"r_organization_social","why":"Reads organic Page posts and their engagement, needed to sponsor an existing post."},{"scope":"w_organization_social","why":"Publishes posts as the Page, the basis of Thought Leader and sponsored content."},{"scope":"w_member_social","why":"Publishes on the connecting member's behalf."},{"scope":"rw_conversions","why":"Creates conversion rules and uploads offline conversion events. Comes with the Conversions API product."},{"scope":"r_marketing_leadgen_automation","why":"Reads lead gen form responses. Comes with the Lead Sync API product."},{"scope":"r_events","why":"Reads the organization's LinkedIn events so event ads and event leads work."},{"scope":"rw_events","why":"Creates and edits LinkedIn events. Comes with the Events Management API product."}]} />
+
+## Check the connection
+
+Awwtomation shows the LinkedIn Ads connector as Connected, with your LinkedIn member name and a picker listing the nine-digit ad accounts you administer in Campaign Manager.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The connect popup dies with \"unauthorized_scope_error\"","cause":"The app has not been approved for a product that grants one of the requested scopes. Usually the Advertising API is still in review, or Community Management was never requested.","fix":"Open the app's Auth tab and compare the OAuth 2.0 scopes list against the scopes Awwtomation asks for. Request the missing product on the Products tab and reconnect once it flips to Added."},{"problem":"401 \"Redirect_uri doesn't match\"","cause":"The callback URL in the app's Auth tab differs from the one Awwtomation sends. Often a trailing slash, http instead of https, or a URL typed but never saved with Update.","fix":"Re-copy the callback URL from the Awwtomation connect screen, paste it verbatim into Authorized redirect URLs, then click Update."},{"problem":"Reads work but any campaign edit returns a 403 or ACL error","cause":"Development tier allows edits on only five ad accounts, and only accounts explicitly mapped to the app.","fix":"In the Developer Portal open Products → View Ad Accounts → Add Ad Account and paste the nine-digit ID from Campaign Manager. For unlimited accounts, raise a Standard tier request on the Developer Support Portal with a video of your workflow."},{"problem":"The connection stops working after about two months","cause":"LinkedIn access tokens live 60 days. Refresh tokens are only issued to apps that have programmatic refresh enabled.","fix":"Reconnect the connector in Awwtomation. For unattended refresh, ask LinkedIn Developer Support to enable programmatic refresh tokens for the app."},{"problem":"The Products tab shows nothing to request","cause":"The app is not verified against its LinkedIn Page.","fix":"Open the Settings tab, click Verify, open the generated URL as a Page Super admin, and confirm."},{"problem":"The app cannot be created because no Page is available","cause":"LinkedIn will not issue Advertising API access to an app with no LinkedIn Page behind it, and you must be a Super admin of that Page.","fix":"Create or claim the LinkedIn Page first, give yourself the Super admin role on it, then return to My apps → Create app."}]} />
+
+## Related links
+
+- [LinkedIn Ads API documentation](https://learn.microsoft.com/en-us/linkedin/marketing/)
+- [LinkedIn Ads credentials screen](https://www.linkedin.com/developers/apps)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

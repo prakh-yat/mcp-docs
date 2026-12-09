@@ -1,0 +1,217 @@
+{
+  "slug": "clockify",
+  "credentialSummary": "You paste one value into Awwtomation: a Clockify API key, made under Profile settings, Preferences, Advanced, Manage API keys. If your login belongs to several workspaces, you then choose which one the connection is for.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Clockify account on any plan, the free one included. Every user can make an API key",
+    "To manage webhooks, a workspace owner or admin role",
+    "If your workspace has its own subdomain, sign in on that subdomain when you make the key: Clockify gives that workspace its own key"
+  ],
+  "console": {
+    "name": "Clockify",
+    "entryUrl": "https://app.clockify.me/manage-api-keys",
+    "theme": "light",
+    "brand": "#03A9F4",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Sam Lee",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Time Tracker",
+        "icon": "Clock"
+      },
+      {
+        "label": "Calendar",
+        "icon": "Calendar"
+      },
+      {
+        "label": "Timesheet",
+        "icon": "Table"
+      },
+      {
+        "label": "Reports",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "Projects",
+        "icon": "FileText"
+      },
+      {
+        "label": "Team",
+        "icon": "Users"
+      },
+      {
+        "label": "Clients",
+        "icon": "CircleUser"
+      },
+      {
+        "label": "Tags",
+        "icon": "Tag"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Preferences in your profile settings",
+      "body": "Sign in to [Clockify](https://app.clockify.me), click your **profile picture** at the top right and choose **Profile settings**, then open **Preferences** and the **Advanced** tab. If your workspace has its own subdomain, sign in there first.",
+      "url": "https://app.clockify.me",
+      "screen": {
+        "url": "app.clockify.me",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Profile settings / Preferences",
+        "bodyTitle": "Preferences",
+        "tabs": {
+          "items": [
+            "General",
+            "Advanced"
+          ],
+          "active": "Advanced"
+        },
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Manage API keys",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Generate a new key",
+      "body": "Click **Manage API keys**, then **Generate new** at the top right. The link above opens that page directly.",
+      "url": "https://app.clockify.me/manage-api-keys",
+      "screen": {
+        "url": "app.clockify.me/manage-api-keys",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Profile settings / Manage API keys",
+        "bodyTitle": "Manage API keys",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Generate new",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "empty",
+            "text": "No API keys yet",
+            "hint": "Generate a key to use the Clockify API."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the key and copy it",
+      "body": "Enter a name such as **Awwtomation**, click **Generate**, then **Copy**. Do this now: Clockify shows the key only once, and you cannot view it again after closing the window.",
+      "url": "https://app.clockify.me/manage-api-keys",
+      "screen": {
+        "url": "app.clockify.me/manage-api-keys",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Profile settings / Manage API keys",
+        "bodyTitle": "Manage API keys",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Copy your key now. You can no longer view it after it is generated."
+          },
+          {
+            "kind": "panel",
+            "title": "Awwtomation",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "••••••••••••••••••••••••••••••••••••••••a7c4",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the key into Awwtomation and choose the workspace",
+      "body": "In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it, finds your data region and lists the Clockify workspaces your login belongs to; choose the workspace this connection is for (each one goes into its own Awwtomation workspace). The connection is then locked to it.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "API key",
+      "why": "Clockify keys have no scopes: the key can do whatever your login can in every workspace you belong to. Turn off write actions in Awwtomation to keep the AI read-only."
+    },
+    {
+      "scope": "One workspace per connection",
+      "why": "Awwtomation fills in the workspace on every call and refuses another one before anything is sent, so an AI working for one client cannot read or change another."
+    },
+    {
+      "scope": "Your role",
+      "why": "Calls run as your login. Reading other people's time, changing rates or managing webhooks needs the matching role (owner, admin, or project or team manager); Clockify refuses the rest."
+    },
+    {
+      "scope": "Your plan",
+      "why": "Features the workspace's plan does not include, such as invoices, expenses, time off, approvals, scheduling or the audit log, are refused by Clockify for those calls."
+    }
+  ],
+  "verify": "Awwtomation marks the Clockify connection Verified with your workspace's name and records your name, email, the workspace's plan and its data region. Asking the AI how many hours were logged this week returns totals by project.",
+  "troubleshooting": [
+    {
+      "problem": "Clockify did not accept this API key",
+      "fix": "The key was deleted, or was not copied whole. Keys cannot be viewed twice, so generate a new one under Manage API keys and paste that."
+    },
+    {
+      "problem": "Clockify refused this API key for that workspace",
+      "fix": "The workspace has its own subdomain and needs its own key. Sign in on the subdomain, then generate the key there."
+    },
+    {
+      "problem": "Clockify is limiting requests",
+      "fix": "The free plan allows 30 API requests an hour per workspace. Wait for the hour to pass, or move the workspace to a paid plan, which allows 20 a second."
+    },
+    {
+      "problem": "A report says the date range is too long",
+      "fix": "On the free plan a report covers at most 31 days. Ask for a shorter range, or for several ranges one after another."
+    },
+    {
+      "problem": "A time entry is refused for a missing field",
+      "fix": "Your workspace can require a project, task, tag, description or custom field. Ask the AI to include it, or change the rule in the workspace settings."
+    },
+    {
+      "problem": "The audit log report fails on a regional workspace",
+      "fix": "Clockify documents the audit log on one global address only, so it may not reach a workspace in a regional data center. The other reports do."
+    }
+  ],
+  "apiBaseUrl": "https://api.clockify.me/api/v1",
+  "rateLimits": "Per workspace with an API key: 30 requests an hour on Free; 20 a second on Trial, Basic, Standard and Pro; 50 a second on Enterprise.",
+  "sources": [
+    "https://docs.clockify.me/",
+    "https://clockify.me/help/getting-started/manage-your-profile-settings",
+    "https://clockify.me/help/administration/api-webhook-settings"
+  ]
+}

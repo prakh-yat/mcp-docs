@@ -1,0 +1,148 @@
+{
+  "slug": "drip",
+  "credentialSummary": "You paste one Drip API token from your own User Settings page. There is no app to create and no approval to wait for. If you can open several Drip accounts, you choose which one each connection is for.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Drip account you can sign in to",
+    "If Drip says API access is not enabled for your account, ask support@drip.com to turn it on"
+  ],
+  "console": {
+    "name": "Drip",
+    "entryUrl": "https://www.getdrip.com/user/edit",
+    "theme": "light",
+    "brand": "#F224F2",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Supply",
+      "actions": ["Help"]
+    },
+    "nav": [
+      { "label": "People", "icon": "Users", "section": "Marketing" },
+      { "label": "Campaigns", "icon": "Mail", "section": "Marketing" },
+      { "label": "Workflows", "icon": "Workflow", "section": "Marketing" },
+      { "label": "Forms", "icon": "FileText", "section": "Marketing" },
+      { "label": "Analytics", "icon": "ChartBar", "section": "Marketing" },
+      { "label": "Settings", "icon": "Settings", "section": "Account" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open User Settings",
+      "body": "Sign in to Drip, open **Settings**, then **User Settings**. The link below goes straight there once you are signed in.",
+      "url": "https://www.getdrip.com/user/edit",
+      "screen": {
+        "url": "www.getdrip.com/user/edit",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / User Settings",
+        "bodyTitle": "User Settings",
+        "bodySubtitle": "Your own login, not the whole account.",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "User info",
+            "rows": [
+              ["Name", "Ada Lovelace"],
+              ["Email", "ada@acme-supply.com"]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The API Token is further down this same page."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy your API Token",
+      "body": "Scroll to **API Token** near the bottom of the page and copy the token shown. Copy this one rather than generating a new one: **a new token stops anything still using the old one**, such as another integration you already run.",
+      "url": "https://www.getdrip.com/user/edit",
+      "screen": {
+        "url": "www.getdrip.com/user/edit",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / User Settings",
+        "bodyTitle": "User Settings",
+        "bodySubtitle": "Your own login, not the whole account.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API Token",
+            "fields": [
+              { "label": "API Token", "value": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d", "placeholder": "", "mono": true }
+            ],
+            "buttons": [
+              { "label": "Generate a New API Token", "primary": false }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Generating a new token cancels this one straight away."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation",
+      "body": "Paste it into **API token** and connect. Awwtomation checks it with Drip and lists the accounts it can open. If there are several, choose which ones to connect; each becomes its own connection, bound to that account. You never type an account ID.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "API token",
+      "why": "Drip tokens have no permission settings: a token can do whatever your Drip user can, in every account you belong to. Awwtomation binds each connection to the one account you choose and refuses any other."
+    },
+    {
+      "scope": "Your Drip user's role",
+      "why": "What your user cannot do in Drip, the token cannot do either. Tools for something your role does not allow answer with a permission error."
+    },
+    {
+      "scope": "Read-only in Awwtomation",
+      "why": "New connections start read-only, which hides every tool that changes or sends anything. An owner or admin can allow write actions for this connection."
+    }
+  ],
+  "verify": "Awwtomation shows Drip as Verified with your account's name as the label. Ask for your account overview: drip_account_overview returns your active, unsubscribed and undeliverable people instead of an authentication error.",
+  "troubleshooting": [
+    {
+      "problem": "\"Drip did not accept this API token\"",
+      "cause": "The token was cut short, or someone generated a new one since you copied it, which cancels the old one.",
+      "fix": "Copy the API Token again from User Settings in Drip and paste it whole."
+    },
+    {
+      "problem": "\"Drip refused this token. API access may be off for your account\"",
+      "cause": "API access is not switched on for this Drip account.",
+      "fix": "Ask support@drip.com to turn on API access, then connect again."
+    },
+    {
+      "problem": "\"This Drip login can no longer open the account\"",
+      "cause": "Your Drip user was removed from that account after you connected it.",
+      "fix": "Ask the account's owner to add you again, or connect another account."
+    },
+    {
+      "problem": "A connection that worked stops working",
+      "cause": "A new API token was generated in Drip. That cancels the token Awwtomation holds.",
+      "fix": "Copy the new token from User Settings and reconnect Drip in Awwtomation."
+    },
+    {
+      "problem": "Drip refuses an email with a message about unsubscribe or postal address",
+      "cause": "Drip requires an unsubscribe tag and a postal address tag in the HTML itself. Filling in a postal address field is not enough.",
+      "fix": "Add {{ unsubscribe_link }} and {{ inline_postal_address }} to the email's footer."
+    },
+    {
+      "problem": "A person cannot be found, though they exist in Drip",
+      "cause": "Drip's person endpoints only work with active people, so an unsubscribed person can read as not found.",
+      "fix": "Use drip_list_subscribers with status=all to see them."
+    }
+  ],
+  "apiBaseUrl": "https://api.getdrip.com",
+  "rateLimits": "3,600 requests an hour; 50 an hour on batch endpoints, with up to 1,000 records each; 20 an hour per account on email metrics; 20 an hour and 40 a day per user on test emails. Over a limit returns 429, with Retry-After on metrics and test emails. Several writes to one person at once also return a 429, which does not use up the hourly limit.",
+  "sources": [
+    "https://developer.drip.com/",
+    "https://www.getdrip.com/user/edit",
+    "https://help.drip.com/hc/en-us/articles/4424695636237-Settings",
+    "https://github.com/DripEmail/drip-ruby"
+  ]
+}

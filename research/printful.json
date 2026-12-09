@@ -1,0 +1,351 @@
+{
+  "slug": "printful",
+  "credentialSummary": "You end up with one Printful private token, created in the Printful Developer Portal, that you paste into Awwtomation's Private token field.",
+  "difficulty": "easy",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A Printful account with at least one store already created.",
+    "Sign-in rights to that account. The Developer Portal logs you in through Printful's own OAuth screen.",
+    "A contact email for the token. The form requires one.",
+    "Decide whether the token covers one store or the whole account. Account-level tokens need an X-PF-Store-Id header on store endpoints.",
+    "Private tokens carry an expiry date and cannot be refreshed, so plan to replace the token before it lapses."
+  ],
+  "console": {
+    "name": "Printful Developers",
+    "entryUrl": "https://developers.printful.com/tokens",
+    "theme": "light",
+    "brand": "#1164A9",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "searchPlaceholder": "Search",
+      "account": "Acme Prints",
+      "actions": [
+        "Log out from Printful"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Apps",
+        "icon": "Puzzle"
+      },
+      {
+        "label": "Tokens",
+        "icon": "Key"
+      },
+      {
+        "label": "News",
+        "icon": "Megaphone"
+      },
+      {
+        "label": "Docs",
+        "icon": "FileText"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in to the Printful Developer Portal",
+      "body": "Go to **developers.printful.com** and click **Sign in to Printful**. Approve the Printful sign-in screen to land back in the portal.",
+      "url": "https://developers.printful.com/login"
+    },
+    {
+      "title": "Open Tokens and add a new one",
+      "body": "In the left menu click **Tokens**, then click **Add new token**.",
+      "url": "https://developers.printful.com/tokens",
+      "screen": {
+        "url": "developers.printful.com/tokens",
+        "sidebarActive": "Tokens",
+        "breadcrumb": null,
+        "bodyTitle": "Your tokens",
+        "bodySubtitle": "Create private tokens and get access to your Printful store API",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Add new token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Token name",
+              "Created on",
+              "Expires on",
+              "Scopes"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Storefront sync",
+                  "sub": "My Test Store"
+                },
+                "Mar 4, 2026",
+                {
+                  "pill": "Mar 4, 2027",
+                  "tone": "success"
+                },
+                {
+                  "t": "Orders, Sync products",
+                  "sub": "+1 more"
+                }
+              ],
+              [
+                {
+                  "t": "Old importer",
+                  "sub": "My Test Store"
+                },
+                "Feb 2, 2025",
+                {
+                  "pill": "Feb 2, 2026",
+                  "tone": "danger"
+                },
+                "File library"
+              ]
+            ]
+          },
+          {
+            "kind": "empty",
+            "text": "You haven't created any tokens yet",
+            "hint": "Generate authentication tokens for your personal projects."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Fill in the details, expiry and access level",
+      "body": "Enter **Awwtomation** under **Token name** and an address under **Contact email**. Pick an **Expiration date**, then choose **A single store** and select your store from the dropdown.",
+      "url": "https://developers.printful.com/tokens/add-new-token",
+      "screen": {
+        "url": "developers.printful.com/tokens/add-new-token",
+        "sidebarActive": "Tokens",
+        "breadcrumb": "Tokens / Add new token",
+        "bodyTitle": "Add new token",
+        "bodySubtitle": "Set up your private token and manage its permissions",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Token details",
+            "fields": [
+              {
+                "label": "Token name",
+                "value": "Awwtomation",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Contact email",
+                "value": "ops@acmeprints.com",
+                "placeholder": null,
+                "mono": false
+              }
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Expiration date",
+            "fields": [
+              {
+                "label": "Select the date",
+                "value": "Mar 4, 2027",
+                "placeholder": null,
+                "mono": false
+              }
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Access level",
+            "checks": [
+              {
+                "label": "A single store",
+                "checked": true,
+                "hint": "Reaches one store only"
+              },
+              {
+                "label": "Account (all stores)",
+                "checked": false,
+                "hint": "Needs X-PF-Store-Id on store endpoints"
+              }
+            ],
+            "fields": [
+              {
+                "label": "Store",
+                "value": "My Test Store",
+                "placeholder": null,
+                "mono": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Tick the scopes and create the token",
+      "body": "Under **Scopes** tick **Orders**, **Sync products** and **File library**, plus **Webhooks** if Awwtomation should manage subscriptions. Click **Create new token**.",
+      "url": null,
+      "screen": {
+        "url": "developers.printful.com/tokens/add-new-token",
+        "sidebarActive": "Tokens",
+        "breadcrumb": "Tokens / Add new token",
+        "bodyTitle": "Add new token",
+        "bodySubtitle": "Set up your private token and manage its permissions",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Scopes",
+            "checks": [
+              {
+                "label": "Orders",
+                "checked": true,
+                "hint": "Create, confirm and cancel orders"
+              },
+              {
+                "label": "Sync products",
+                "checked": true,
+                "hint": "Push and update store products"
+              },
+              {
+                "label": "File library",
+                "checked": true,
+                "hint": "Upload print files"
+              },
+              {
+                "label": "Webhooks",
+                "checked": false,
+                "hint": "Register and edit webhook subscriptions"
+              },
+              {
+                "label": "Product templates",
+                "checked": false,
+                "hint": "Account level tokens only"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false
+              },
+              {
+                "label": "Create new token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Read-only variants exist for each scope, such as orders/read instead of orders."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the access key into Awwtomation",
+      "body": "Copy the value in the **Access key** panel, then paste it into Awwtomation's **Private token** field.",
+      "url": null,
+      "screen": {
+        "url": "developers.printful.com/tokens/47182",
+        "sidebarActive": "Tokens",
+        "breadcrumb": "Tokens / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Set up your private token and manage its permissions",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Don't share this info with anyone! This is the last time you'll see this secret token, please save it."
+          },
+          {
+            "kind": "panel",
+            "title": "Access key",
+            "fields": [
+              {
+                "label": "Use this access key to make API calls and access data from your Printful account",
+                "value": "****************************4a2f",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Awwtomation sends the token as an Authorization: Bearer header."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Orders",
+      "why": "Needed to create, confirm and cancel orders. Use orders/read if Awwtomation should only look at them."
+    },
+    {
+      "scope": "Sync products",
+      "why": "Needed to push products to your store and update variants. sync_products/read is the read-only version."
+    },
+    {
+      "scope": "File library",
+      "why": "Needed to upload print files and reference them on order items."
+    },
+    {
+      "scope": "Webhooks",
+      "why": "Only required if Awwtomation should register or edit webhook subscriptions."
+    },
+    {
+      "scope": "Product templates",
+      "why": "Account-level tokens only. Needed to read or manage saved product templates."
+    }
+  ],
+  "verify": "The Printful connector in Awwtomation shows Connected and a catalog or store-information call returns your store name rather than a 401.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The token expired, was deleted in the Developer Portal, or the Bearer prefix got mangled on paste.",
+      "fix": "Check the Expires on date under Your tokens and create a replacement if it has lapsed."
+    },
+    {
+      "problem": "You navigated away before copying the access key",
+      "cause": "The Access key panel shows the secret once, and Printful does not store it.",
+      "fix": "Delete the token under Your tokens and create a new one."
+    },
+    {
+      "problem": "403 on a specific endpoint while others work",
+      "cause": "That endpoint needs a scope the token was not granted, or you granted the read-only variant.",
+      "fix": "Create a new token with the missing scope. Scopes cannot be added to a token after creation."
+    },
+    {
+      "problem": "Calls fail with a missing store error",
+      "cause": "An account-level token was used on an endpoint that needs store context.",
+      "fix": "Create a store-level token for the store you want, or make sure Awwtomation is configured to send X-PF-Store-Id."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "More than 120 calls in a minute, or a stricter per-endpoint limit such as the mockup generator.",
+      "fix": "Back off and retry. Batch mockup generation rather than firing requests in parallel."
+    }
+  ],
+  "apiBaseUrl": "https://api.printful.com",
+  "rateLimits": "120 API calls per minute overall, with tighter limits on heavy endpoints such as the mockup generator.",
+  "sources": [
+    "https://developers.printful.com/docs/",
+    "https://developers.printful.com/docs/#section/Authentication",
+    "https://developers.printful.com/docs/v2-beta/",
+    "https://developers.printful.com/tokens",
+    "https://developers.printful.com/login",
+    "https://help.customily.com/articles/1172463647-where-can-i-find-my-printful-api-token-api-key",
+    "https://developers.printful.com/_nuxt/css/68496da.css"
+  ]
+}

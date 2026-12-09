@@ -1,0 +1,113 @@
+---
+title: "Cloudflare"
+description: "Connect Cloudflare to manage zones, DNS, cache, SSL, firewall rules, Workers, and analytics across your accounts. MCP setup guide for Claude and ChatGPT."
+slug: "cloudflare"
+authKind: "credentials"
+category: "Developer & Infrastructure"
+providerDocsUrl: "https://developers.cloudflare.com/fundamentals/api/get-started/create-token/"
+tagline: "Connect Cloudflare to manage zones, DNS, cache, SSL, firewall rules, Workers, and analytics across your accounts."
+---
+One Cloudflare API token, prefixed cfut_ and shown once, scoped to the accounts, zones and permissions Awwtomation should manage.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.cloudflare.com/client/v4"},{"label":"Rate limits","value":"1,200 requests per five-minute period per user, counted cumulatively across the dashboard, API keys and API tokens."}]} />
+
+## What you need
+
+- Cloudflare account on any plan, including Free
+- Super Administrator, or a role that includes API token creation, if you want an account-owned token
+- Know which zones Awwtomation should touch, because token resources are fixed at creation time
+
+## Get your Cloudflare credentials
+
+<Steps>
+
+<Step>
+
+### Open the API Tokens page
+
+Sign in at `dash.cloudflare.com`, click the **user icon** at the top right and choose **My Profile**, then **API Tokens**. For a token that should outlive your own account, go to **Manage Account → API Tokens** instead.
+
+[Go to this page in Cloudflare](https://dash.cloudflare.com/profile/api-tokens)
+
+<StepScreen console={{"name":"Cloudflare dashboard","theme":"light","brand":"#F6821F","sidebarDark":false,"nav":[{"label":"Profile","icon":"User","section":"My Profile"},{"label":"Authentication","icon":"Lock","section":"My Profile"},{"label":"API Tokens","icon":"Key","section":"My Profile"},{"label":"Sessions","icon":"Monitor","section":"My Profile"},{"label":"Notifications","icon":"Bell","section":"My Profile"},{"label":"Domains","icon":"Globe","section":"Account"},{"label":"Workers & Pages","icon":"Code","section":"Account"},{"label":"Security","icon":"Shield","section":"Account"},{"label":"Analytics","icon":"ChartBar","section":"Account"},{"label":"Manage Account","icon":"Wrench","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search for websites, domains and more","account":"Acme Pty Ltd","actions":["Add","Support","Notifications"]}}} screen={{"url":"dash.cloudflare.com/profile/api-tokens","sidebarActive":"API Tokens","breadcrumb":"My Profile / API Tokens","bodyTitle":"API Tokens","bodySubtitle":"Tokens you own, scoped to the accounts, zones and permissions you grant them.","elements":[{"kind":"banner","tone":"warn","text":"The legacy Global API Key also lives on this page. It cannot be scoped, so do not use it."},{"kind":"toolbar","buttons":[{"label":"Create Token","primary":true,"mark":true}]},{"kind":"table","head":["Token name","Permissions","Last used","Status"],"rows":[[{"t":"Terraform CI","sub":"cfut_****7d31"},"Zone · DNS · Edit","Mar 4, 2026",{"pill":"Active","tone":"success"}],[{"t":"Old purge script","sub":"cfut_****b209"},"Zone · Cache Purge · Purge","Aug 9, 2025",{"pill":"Expired","tone":"danger"}]]},{"kind":"note","text":"Token values are never shown again after creation. Only names, permissions and last-used dates stay visible."}]}} />
+
+</Step>
+
+<Step>
+
+### Pick a template or start a custom token
+
+Click **Create Token**, then pick a template such as **Edit zone DNS**, or scroll to **Create Custom Token** and click **Get started**.
+
+<StepScreen console={{"name":"Cloudflare dashboard","theme":"light","brand":"#F6821F","sidebarDark":false,"nav":[{"label":"Profile","icon":"User","section":"My Profile"},{"label":"Authentication","icon":"Lock","section":"My Profile"},{"label":"API Tokens","icon":"Key","section":"My Profile"},{"label":"Sessions","icon":"Monitor","section":"My Profile"},{"label":"Notifications","icon":"Bell","section":"My Profile"},{"label":"Domains","icon":"Globe","section":"Account"},{"label":"Workers & Pages","icon":"Code","section":"Account"},{"label":"Security","icon":"Shield","section":"Account"},{"label":"Analytics","icon":"ChartBar","section":"Account"},{"label":"Manage Account","icon":"Wrench","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search for websites, domains and more","account":"Acme Pty Ltd","actions":["Add","Support","Notifications"]}}} screen={{"url":"dash.cloudflare.com/profile/api-tokens","sidebarActive":"API Tokens","breadcrumb":"My Profile / API Tokens / Create Token","bodyTitle":"API token templates","bodySubtitle":"Start from a template, then edit it before the token is created.","elements":[{"kind":"table","head":["Template","Description",""],"rows":[[{"t":"Edit zone DNS","sub":"Zone · DNS · Edit"},"Edit DNS records for a zone",{"pill":"Use template","tone":"neutral"}],[{"t":"Read all resources","sub":"Account and Zone · Read"},"Grant read access to all resources in your account",{"pill":"Use template","tone":"neutral"}],[{"t":"Edit Cloudflare Workers","sub":"Account · Workers Scripts · Edit"},"Edit and deploy Workers scripts",{"pill":"Use template","tone":"neutral"}]]},{"kind":"panel","title":"Create Custom Token","fields":[],"checks":[],"buttons":[{"label":"Get started","primary":true,"mark":true}]},{"kind":"note","text":"Use a custom token when Awwtomation needs a mix of DNS, cache, firewall and Workers access."}]}} />
+
+</Step>
+
+<Step>
+
+### Set the permissions and the resources they apply to
+
+Name the token `Awwtomation` and add one permission row per group, choosing **Account**, **User** or **Zone** and then **Edit** or **Read**. Restrict **Account Resources** and **Zone Resources** to the accounts and domains Awwtomation should manage.
+
+<StepScreen console={{"name":"Cloudflare dashboard","theme":"light","brand":"#F6821F","sidebarDark":false,"nav":[{"label":"Profile","icon":"User","section":"My Profile"},{"label":"Authentication","icon":"Lock","section":"My Profile"},{"label":"API Tokens","icon":"Key","section":"My Profile"},{"label":"Sessions","icon":"Monitor","section":"My Profile"},{"label":"Notifications","icon":"Bell","section":"My Profile"},{"label":"Domains","icon":"Globe","section":"Account"},{"label":"Workers & Pages","icon":"Code","section":"Account"},{"label":"Security","icon":"Shield","section":"Account"},{"label":"Analytics","icon":"ChartBar","section":"Account"},{"label":"Manage Account","icon":"Wrench","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search for websites, domains and more","account":"Acme Pty Ltd","actions":["Add","Support","Notifications"]}}} screen={{"url":"dash.cloudflare.com/profile/api-tokens","sidebarActive":"API Tokens","breadcrumb":"My Profile / API Tokens / Create Custom Token","bodyTitle":"Create Custom Token","bodySubtitle":"Edit grants full create, read, update, delete and list. Read grants list and read only.","elements":[{"kind":"panel","title":"Token name","fields":[{"label":"Token name","value":"Awwtomation","placeholder":"Describe how the token is used","mono":false}],"checks":[],"buttons":[]},{"kind":"table","head":["Group","Permission","Level"],"rows":[["Zone","Zone",{"pill":"Read","tone":"neutral"}],["Zone","DNS",{"pill":"Edit","tone":"success"}],["Zone","Cache Purge",{"pill":"Purge","tone":"success"}],["Account","Workers Scripts",{"pill":"Edit","tone":"success"}]]},{"kind":"panel","title":"Resources","fields":[{"label":"Account Resources","value":"Include · Acme Pty Ltd","placeholder":null,"mono":false},{"label":"Zone Resources","value":"Include · All zones from an account","placeholder":null,"mono":false},{"label":"Client IP Address Filtering","value":"Not set","placeholder":"Optional","mono":false},{"label":"TTL","value":"No expiry","placeholder":"Optional","mono":false}],"checks":[],"buttons":[{"label":"Continue to summary","primary":true,"mark":true}]},{"kind":"note","text":"Client IP Address Filtering and TTL sit just below the resource pickers and are both optional."}]}} />
+
+</Step>
+
+<Step>
+
+### Review the summary and create the token
+
+Check the permission list on the summary screen, then click **Create Token**. Click **Edit token** first if a zone or permission is wrong.
+
+</Step>
+
+<Step>
+
+### Copy the token value
+
+Copy the `cfut_` value from the success screen and paste it into Awwtomation's **API token** field.
+
+<StepScreen console={{"name":"Cloudflare dashboard","theme":"light","brand":"#F6821F","sidebarDark":false,"nav":[{"label":"Profile","icon":"User","section":"My Profile"},{"label":"Authentication","icon":"Lock","section":"My Profile"},{"label":"API Tokens","icon":"Key","section":"My Profile"},{"label":"Sessions","icon":"Monitor","section":"My Profile"},{"label":"Notifications","icon":"Bell","section":"My Profile"},{"label":"Domains","icon":"Globe","section":"Account"},{"label":"Workers & Pages","icon":"Code","section":"Account"},{"label":"Security","icon":"Shield","section":"Account"},{"label":"Analytics","icon":"ChartBar","section":"Account"},{"label":"Manage Account","icon":"Wrench","section":"Account"}],"topbar":{"search":true,"searchPlaceholder":"Search for websites, domains and more","account":"Acme Pty Ltd","actions":["Add","Support","Notifications"]}}} screen={{"url":"dash.cloudflare.com/profile/api-tokens","sidebarActive":"API Tokens","breadcrumb":"My Profile / API Tokens / Create Token","bodyTitle":"Create API Token","bodySubtitle":"The token secret is shown once.","elements":[{"kind":"modal","title":"Your API token","fields":[{"label":"API token","value":"cfut_****************7d31","placeholder":null,"mono":true}],"checks":[],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Continue","primary":false,"mark":false}]},{"kind":"note","text":"The same screen shows a curl command against /user/tokens/verify so you can test the token before pasting it."}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Cloudflare to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Cloudflare** to open **Connect Cloudflare**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="cloudflare" />
+
+**Accounts.** The form has no workspace step: you choose the accounts to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Cloudflare and shows the account it reached, and whether the key can make changes or is read-only. **Connect Cloudflare** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the accounts to connect
+
+After you sign in, Awwtomation lists the accounts this login can reach under **Select accounts to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each account becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Cloudflare while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the connector as Connected and lists your zones, and the token returns "This API Token is valid and active" from /user/tokens/verify.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"10000 Authentication error","cause":"The token was pasted with the word Bearer, surrounding quotes or a trailing newline.","fix":"Paste only the raw cfut_ value with no whitespace."},{"problem":"9109 Unauthorized to access requested resource","cause":"The permission exists but the zone or account was not included under Zone Resources.","fix":"Edit the token and add the zone, or switch Zone Resources to All zones from an account."},{"problem":"Tools can read but every write fails","cause":"The permission row was set to Read rather than Edit.","fix":"Edit the token, change the level to Edit and save."},{"problem":"The token worked, then stopped","cause":"A TTL end date was set, or Client IP Address Filtering excludes Awwtomation's egress addresses.","fix":"Remove the TTL and the IP filter, or create a replacement token without them."},{"problem":"You closed the success screen before copying","cause":"Cloudflare shows the token secret once.","fix":"Open the token from the API Tokens list, choose Roll, and copy the new value."},{"problem":"429 Too Many Requests","cause":"Cloudflare caps API traffic at 1,200 requests per five minutes per user, and dashboard activity counts toward it.","fix":"Wait five minutes and batch the work."}]} />
+
+## Related links
+
+- [Cloudflare API documentation](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/)
+- [Cloudflare credentials screen](https://dash.cloudflare.com/profile/api-tokens)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

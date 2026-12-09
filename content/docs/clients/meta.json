@@ -1,0 +1,22 @@
+{
+  "title": "AI Clients",
+  "icon": "MonitorSmartphone",
+  "pages": [
+    "claude-desktop",
+    "claude-web",
+    "chatgpt",
+    "claude-code",
+    "codex",
+    "cursor",
+    "vscode",
+    "gemini-cli",
+    "opencode",
+    "zcode",
+    "windsurf",
+    "zed",
+    "cline",
+    "goose",
+    "lm-studio",
+    "other-clients"
+  ]
+}

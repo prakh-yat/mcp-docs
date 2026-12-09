@@ -1,0 +1,128 @@
+---
+title: "WhatsApp Business"
+description: "Connect WhatsApp Business to message customers, send and create templates, share media, manage your business profile, and track delivery and costs."
+slug: "whatsapp-business"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://developers.facebook.com/documentation/business-messaging/whatsapp/access-tokens"
+tagline: "Connect WhatsApp Business to message customers, send and create templates, share media, manage your business profile, and track delivery and costs."
+---
+You paste one value into Awwtomation: a System User access token from Meta Business Settings that never expires and has the WhatsApp permissions. Add your app's App secret only if the app requires it. Awwtomation finds your WhatsApp accounts and numbers, and you pick the number to connect.
+
+<FactRow items={[{"label":"Setup time","value":"6 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://graph.facebook.com/v26.0"},{"label":"Rate limits","value":"Meta allows 200 account-management requests per hour per app for each WhatsApp Business account, and 5,000 once a number on it is registered. Each number sends up to 80 messages a second by default, and one message every 6 seconds to the same person (error 131056). Outside customer service windows, each business portfolio can reach 250 unique people per rolling 24 hours until it is verified, then 2,000, then more as it scales."}]} />
+
+## What you need
+
+- A Meta business portfolio where you are an admin. Only admins can create system users and generate their tokens
+- A Meta app at developers.facebook.com/apps with the Connect with customers through WhatsApp use case, linked to that portfolio. Creating one also gives you a free test number
+- A business phone number on the WhatsApp Business Platform (Cloud API), shown in WhatsApp Manager under Phone numbers. A number still in use on WhatsApp has to be deleted from the app before it can be registered
+- A payment method on the WhatsApp account before you send templates or more than 1,000 service replies a month from a number. Meta bills the account, not Awwtomation
+
+## Get your WhatsApp Business credentials
+
+<Steps>
+
+<Step>
+
+### Check that your number is on the platform
+
+Open **WhatsApp Manager**, then **Account tools**, **Phone numbers**. The number you want the AI to use should be listed with status **Connected**. No app or number yet? Create an app at `developers.facebook.com/apps` with the **Connect with customers through WhatsApp** use case and add a number under **WhatsApp**, **API Setup**. The free test number there works too, for up to 5 recipients you add.
+
+[Go to this page in WhatsApp Business](https://business.facebook.com/latest/whatsapp_manager/phone_numbers)
+
+</Step>
+
+<Step>
+
+### Create a system user
+
+In Meta Business Settings open **Users**, **System users** and click **Add**. Name it `Awwtomation`, choose the **Admin** role and click **Create system user**. An admin system user can reach every WhatsApp account in the portfolio; an employee one needs each WhatsApp account and Messaging account assigned to it by hand.
+
+[Go to this page in WhatsApp Business](https://business.facebook.com/latest/settings/system_users)
+
+<StepScreen console={{"name":"Meta Business Settings","theme":"light","brand":"#0866FF","sidebarDark":false,"nav":[{"label":"People","icon":"Users","section":"Users"},{"label":"Partners","icon":"Handshake","section":"Users"},{"label":"System users","icon":"Bot","section":"Users"},{"label":"Pages","icon":"FileText","section":"Accounts"},{"label":"Ad accounts","icon":"Megaphone","section":"Accounts"},{"label":"WhatsApp accounts","icon":"MessageCircle","section":"Accounts"},{"label":"Apps","icon":"Puzzle","section":"Accounts"},{"label":"Instagram accounts","icon":"Camera","section":"Accounts"},{"label":"Billing and payments","icon":"CreditCard"},{"label":"Security Center","icon":"Shield"},{"label":"Business info","icon":"Building2"}],"topbar":{"search":true,"searchPlaceholder":"Search settings","account":"Lucky Shrub","actions":["Help","Notifications"]}}} screen={{"url":"business.facebook.com/latest/settings/system_users","sidebarActive":"System users","breadcrumb":"Business settings / Users / System users","bodyTitle":"System users","bodySubtitle":"System users are automated accounts that call Meta's APIs on behalf of your business.","elements":[{"kind":"toolbar","buttons":[{"label":"Add","primary":true,"mark":true}]},{"kind":"table","head":["Name","Role","Assigned assets","Created"],"rows":[[{"t":"Order notifications","sub":"System user"},{"pill":"Employee","tone":"neutral"},"2 assets","Feb 3, 2026"]]},{"kind":"modal","title":"Create system user","fields":[{"label":"System user name","value":"Awwtomation","mono":false},{"label":"System user role","value":"Admin","mono":false}],"buttons":[{"label":"Cancel","primary":false},{"label":"Create system user","primary":true,"mark":true}]},{"kind":"note","text":"System users belong to the business portfolio, not to anyone's personal Facebook profile, so the token keeps working when people leave."}]}} />
+
+</Step>
+
+<Step>
+
+### Give the system user your app
+
+Select the new system user and click **Assign assets**. Choose **Apps**, tick the app that has WhatsApp, turn on **Manage app** (full control) and click **Assign assets**. Reload the page until the app shows under the system user's assets; it can take a few minutes.
+
+[Go to this page in WhatsApp Business](https://business.facebook.com/latest/settings/system_users)
+
+<StepScreen console={{"name":"Meta Business Settings","theme":"light","brand":"#0866FF","sidebarDark":false,"nav":[{"label":"People","icon":"Users","section":"Users"},{"label":"Partners","icon":"Handshake","section":"Users"},{"label":"System users","icon":"Bot","section":"Users"},{"label":"Pages","icon":"FileText","section":"Accounts"},{"label":"Ad accounts","icon":"Megaphone","section":"Accounts"},{"label":"WhatsApp accounts","icon":"MessageCircle","section":"Accounts"},{"label":"Apps","icon":"Puzzle","section":"Accounts"},{"label":"Instagram accounts","icon":"Camera","section":"Accounts"},{"label":"Billing and payments","icon":"CreditCard"},{"label":"Security Center","icon":"Shield"},{"label":"Business info","icon":"Building2"}],"topbar":{"search":true,"searchPlaceholder":"Search settings","account":"Lucky Shrub","actions":["Help","Notifications"]}}} screen={{"url":"business.facebook.com/latest/settings/system_users","sidebarActive":"System users","breadcrumb":"Business settings / Users / System users / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Admin system user","tabs":{"items":["Assigned assets","Generated tokens"],"active":"Assigned assets"},"elements":[{"kind":"toolbar","buttons":[{"label":"Assign assets","primary":true,"mark":true},{"label":"Generate token","primary":false}]},{"kind":"modal","title":"Select assets and assign permissions","fields":[{"label":"Asset type","value":"Apps","mono":false},{"label":"Selected","value":"Lucky Shrub WhatsApp (App ID 6349****)","mono":true}],"checks":[{"label":"Manage app","checked":true,"hint":"Full control of the app, needed to generate its token"}],"buttons":[{"label":"Cancel","primary":false},{"label":"Assign assets","primary":true,"mark":true}]},{"kind":"note","text":"Using an employee system user? Assign your WhatsApp account and its Messaging account here as well, both with full control."}]}} />
+
+</Step>
+
+<Step>
+
+### Generate a token that never expires
+
+On the system user, click **Generate token**. Select your app, set **Token expiration** to **Never**, and tick `whatsapp_business_messaging`, `whatsapp_business_management` and `business_management` (search for business to find them). Click **Generate token**.
+
+[Go to this page in WhatsApp Business](https://business.facebook.com/latest/settings/system_users)
+
+<StepScreen console={{"name":"Meta Business Settings","theme":"light","brand":"#0866FF","sidebarDark":false,"nav":[{"label":"People","icon":"Users","section":"Users"},{"label":"Partners","icon":"Handshake","section":"Users"},{"label":"System users","icon":"Bot","section":"Users"},{"label":"Pages","icon":"FileText","section":"Accounts"},{"label":"Ad accounts","icon":"Megaphone","section":"Accounts"},{"label":"WhatsApp accounts","icon":"MessageCircle","section":"Accounts"},{"label":"Apps","icon":"Puzzle","section":"Accounts"},{"label":"Instagram accounts","icon":"Camera","section":"Accounts"},{"label":"Billing and payments","icon":"CreditCard"},{"label":"Security Center","icon":"Shield"},{"label":"Business info","icon":"Building2"}],"topbar":{"search":true,"searchPlaceholder":"Search settings","account":"Lucky Shrub","actions":["Help","Notifications"]}}} screen={{"url":"business.facebook.com/latest/settings/system_users","sidebarActive":"System users","breadcrumb":"Business settings / Users / System users / Awwtomation","bodyTitle":"Generate token","bodySubtitle":"Permissions are fixed when the token is generated.","elements":[{"kind":"panel","title":"Generate token","fields":[{"label":"Select app","value":"Lucky Shrub WhatsApp","placeholder":"Select an app","mono":false},{"label":"Token expiration","value":"Never","mono":false}],"checks":[{"label":"whatsapp_business_messaging","checked":true,"hint":"Send messages, media, reactions and read receipts"},{"label":"whatsapp_business_management","checked":true,"hint":"Templates, phone numbers, business profile, analytics and Flows"},{"label":"business_management","checked":true,"hint":"Finds the business portfolio for business-level tools"}],"buttons":[{"label":"Cancel","primary":false},{"label":"Generate token","primary":true,"mark":true}]},{"kind":"note","text":"The permission list only shows what your app has. If the WhatsApp permissions are missing, add the WhatsApp use case to the app first."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token now
+
+Meta shows the full token once. Click the copy icon and keep it somewhere safe until you paste it into Awwtomation. Tokens start with `EAA`.
+
+<StepScreen console={{"name":"Meta Business Settings","theme":"light","brand":"#0866FF","sidebarDark":false,"nav":[{"label":"People","icon":"Users","section":"Users"},{"label":"Partners","icon":"Handshake","section":"Users"},{"label":"System users","icon":"Bot","section":"Users"},{"label":"Pages","icon":"FileText","section":"Accounts"},{"label":"Ad accounts","icon":"Megaphone","section":"Accounts"},{"label":"WhatsApp accounts","icon":"MessageCircle","section":"Accounts"},{"label":"Apps","icon":"Puzzle","section":"Accounts"},{"label":"Instagram accounts","icon":"Camera","section":"Accounts"},{"label":"Billing and payments","icon":"CreditCard"},{"label":"Security Center","icon":"Shield"},{"label":"Business info","icon":"Building2"}],"topbar":{"search":true,"searchPlaceholder":"Search settings","account":"Lucky Shrub","actions":["Help","Notifications"]}}} screen={{"url":"business.facebook.com/latest/settings/system_users","sidebarActive":"System users","breadcrumb":"Business settings / Users / System users / Awwtomation","bodyTitle":"Awwtomation","tabs":{"items":["Assigned assets","Generated tokens"],"active":"Generated tokens"},"elements":[{"kind":"banner","tone":"warn","text":"This is the only time the full token is shown."},{"kind":"modal","title":"Your access token","fields":[{"label":"System user access token","value":"EAAG****************************7f2c","mono":true}],"buttons":[{"label":"Copy","primary":false,"mark":true},{"label":"OK","primary":true}]},{"kind":"note","text":"Lost it? Generate a new token. The old one keeps working until you revoke it."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation and pick the number
+
+In Awwtomation, paste the token into **System user access token**. Only if your app has **Require app secret** turned on (App Dashboard, **App settings**, **Advanced**), also paste the **App secret** from **App settings**, **Basic**. Awwtomation lists every number the token reaches; pick the one this connection should use and the workspace it belongs in.
+
+</Step>
+
+</Steps>
+
+## Add WhatsApp Business to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **WhatsApp Business** to open **Connect WhatsApp Business**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="whatsapp-business" />
+
+**Accounts.** The form has no workspace step: you choose the phone numbers to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with WhatsApp Business and shows the account it reached, and whether the key can make changes or is read-only. **Connect WhatsApp Business** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the phone numbers to connect
+
+After you sign in, Awwtomation lists the phone numbers this login can reach under **Select phone numbers to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each phone number becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in WhatsApp Business while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the WhatsApp Business connection Verified, labelled with the number's display name and number, such as Lucky Shrub (+1 555-010-0100). Notes under it flag what would fail: a token that expires, a missing permission, a test number, a number that is not connected yet, a declined display name or an account with no payment method. Asking the AI for your approved templates lists them by name and language.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Meta did not accept this access token: it is wrong, expired or was revoked.\"","cause":"The token was copied incompletely, was revoked, or was a temporary token from the App Dashboard's API Setup page, which expires within a day.","fix":"Generate a new token on the system user with expiry **Never** and paste it in one piece."},{"problem":"\"This token lacks whatsapp_business_management, which is needed to find your phone numbers and templates.\"","cause":"The token was generated without that permission ticked.","fix":"Generate the token again with `whatsapp_business_messaging` and `whatsapp_business_management` ticked. If they are not in the list, add the WhatsApp use case to the app first."},{"problem":"\"This token cannot see any WhatsApp Business account.\"","cause":"The system user is an employee and has no WhatsApp account assigned, or the app does not belong to the portfolio that owns the account.","fix":"In **System users**, choose the system user, click **Assign assets** and give it your WhatsApp account and Messaging account with full control, or use an admin system user. Then connect again with the same token."},{"problem":"\"Your WhatsApp Business account has no phone number yet.\"","cause":"The account exists but no number has been added and verified on it.","fix":"Add a number in WhatsApp Manager under **Phone numbers**, or on the app's **WhatsApp**, **API Setup** page, verify it with the code Meta sends, then connect again."},{"problem":"Sending free-form text fails with error 131047","cause":"More than 24 hours have passed since the customer last messaged the number, so only a template can reach them.","fix":"Send an approved template with whatsapp_send_template_message. whatsapp_list_templates shows which templates are approved."},{"problem":"Calls fail with error 200 or \"does not have permission\"","cause":"The token works but the system user has no access to this WhatsApp account, or the token is missing a permission.","fix":"Run whatsapp_check_token, which names the missing permission or access, then fix it in **System users** and generate the token again if permissions changed."},{"problem":"Templates reach only some customers, or error 131049","cause":"Meta limits marketing messages per user, does not deliver marketing templates to WhatsApp users in the United States, and caps a new portfolio at 250 unique people a day outside customer service windows.","fix":"Wait at least a day before resending to the same person, use a utility template where the message is transactional, and verify the business in **Security Center** to raise the daily limit."}]} />
+
+## Related links
+
+- [WhatsApp Business API documentation](https://developers.facebook.com/documentation/business-messaging/whatsapp/access-tokens)
+- [WhatsApp Business credentials screen](https://business.facebook.com/latest/settings/system_users)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

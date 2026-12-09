@@ -1,0 +1,445 @@
+{
+  "slug": "google-tag-manager",
+  "credentialSummary": "You end up pasting the OAuth Client ID and Client Secret of a Web application client from a Google Cloud project with the Tag Manager API enabled, then choosing which Tag Manager account the connection works in.",
+  "difficulty": "moderate",
+  "timeEstimate": "10 min",
+  "prerequisites": [
+    "A Google account with access to the Tag Manager account. Reading needs Read on a container, editing needs Edit, creating versions needs Approve, publishing needs Publish, and managing users needs the account's Administrator role",
+    "A Google Cloud project you own, with Owner or Editor so you can enable APIs and create OAuth clients. The Tag Manager API itself is free",
+    "Ideally a project used only for this connection: Google allows 25 Tag Manager API requests per 100 seconds and 10,000 a day per Cloud project, shared by everything that uses it",
+    "The Awwtomation callback URL, copied from the Google Tag Manager connect form before you start",
+    "Personal gmail.com accounts can only use the External audience. Internal needs a Google Workspace organisation"
+  ],
+  "console": {
+    "name": "Google Cloud console",
+    "entryUrl": "https://console.cloud.google.com/auth/clients",
+    "theme": "light",
+    "brand": "#0B57D0",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search (/) for resources, docs, products, and more",
+      "account": "acme-gtm-mcp",
+      "actions": [
+        "Cloud Shell",
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Enabled APIs & services",
+        "icon": "Layers",
+        "section": "APIs & Services"
+      },
+      {
+        "label": "Library",
+        "icon": "Boxes",
+        "section": "APIs & Services"
+      },
+      {
+        "label": "Credentials",
+        "icon": "Key",
+        "section": "APIs & Services"
+      },
+      {
+        "label": "Overview",
+        "icon": "House",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Branding",
+        "icon": "Palette",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Audience",
+        "icon": "Users",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Clients",
+        "icon": "KeyRound",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Data access",
+        "icon": "Shield",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Verification center",
+        "icon": "BadgeCheck",
+        "section": "Google Auth Platform"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Enable the Tag Manager API",
+      "body": "Pick or create a project in the top bar, then open **APIs & Services → Library**. Search for **Tag Manager API**, open its card and click **Enable**.",
+      "url": "https://console.cloud.google.com/apis/library/tagmanager.googleapis.com",
+      "screen": {
+        "url": "console.cloud.google.com/apis/library/tagmanager.googleapis.com",
+        "sidebarActive": "Library",
+        "breadcrumb": "APIs & Services / Library / Tag Manager API",
+        "bodyTitle": "Tag Manager API",
+        "bodySubtitle": "This API allows clients to access and modify container and tag configuration.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Enable",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Try this API",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Details",
+            "rows": [
+              [
+                "Service name",
+                "tagmanager.googleapis.com"
+              ],
+              [
+                "Project",
+                "acme-gtm-mcp"
+              ],
+              [
+                "Status",
+                "Not enabled"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The quota of 25 requests per 100 seconds belongs to this project, so keep other tools off it if you can."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Fill in the Google Auth Platform branding",
+      "body": "Open **Google Auth Platform → Branding**. If it says **Google Auth platform not configured yet**, click **Get Started**. Enter an **App name** and a **User support email**, choose **External** under **Audience** unless every user sits in your Workspace organisation, add an **Email address** under **Contact Information**, agree to the user data policy, then click **Continue** and **Create**.",
+      "url": "https://console.cloud.google.com/auth/branding",
+      "screen": {
+        "url": "console.cloud.google.com/auth/branding",
+        "sidebarActive": "Branding",
+        "breadcrumb": "Google Auth Platform / Branding",
+        "bodyTitle": "Branding",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "neutral",
+            "text": "Google Auth platform not configured yet"
+          },
+          {
+            "kind": "panel",
+            "title": "App Information",
+            "fields": [
+              {
+                "label": "App name",
+                "value": "Awwtomation Tag Manager",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "User support email",
+                "value": "you@example.com",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Next",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The wizard then asks for Audience, Contact Information and the user data policy before Create."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Publish the app",
+      "body": "Open **Google Auth Platform → Audience**. If **Publishing status** reads **Testing**, click **Publish app** and confirm. Publishing needs no review from Google.",
+      "url": "https://console.cloud.google.com/auth/audience",
+      "screen": {
+        "url": "console.cloud.google.com/auth/audience",
+        "sidebarActive": "Audience",
+        "breadcrumb": "Google Auth Platform / Audience",
+        "bodyTitle": "Audience",
+        "bodySubtitle": "Choose who can authorize this app to access their account data.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "While publishing status is Testing, refresh tokens for test users expire 7 days after consent."
+          },
+          {
+            "kind": "panel",
+            "title": "Publishing status",
+            "fields": [
+              {
+                "label": "User type",
+                "value": "External",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Publishing status",
+                "value": "Testing",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Publish app",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Test users",
+              "Added"
+            ],
+            "rows": [
+              [
+                "ops@acme.com",
+                "Mar 4, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Once published this reads In production and the test-user list no longer applies."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a Web application OAuth client",
+      "body": "Open **Google Auth Platform → Clients** and click **Create client**. Set **Application type** to **Web application**, name it `Awwtomation Tag Manager`, click **Add URI** under **Authorized redirect URIs**, paste the callback URL from the Awwtomation connect form exactly as shown, and click **Create**.",
+      "url": "https://console.cloud.google.com/auth/clients/create",
+      "screen": {
+        "url": "console.cloud.google.com/auth/clients/create",
+        "sidebarActive": "Clients",
+        "breadcrumb": "Google Auth Platform / Clients / Create client",
+        "bodyTitle": "Create OAuth client ID",
+        "bodySubtitle": "A client ID identifies a single app to Google's OAuth servers.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Create OAuth client ID",
+            "fields": [
+              {
+                "label": "Application type",
+                "value": "Web application",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Name",
+                "value": "Awwtomation Tag Manager",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Authorized JavaScript origins",
+                "value": "",
+                "placeholder": "https://www.example.com",
+                "mono": true
+              },
+              {
+                "label": "Authorized redirect URIs",
+                "value": "https://app.awwtomation.com/api/providers/google/callback",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Leave Authorized JavaScript origins empty. Google matches the redirect URI character for character."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and Client Secret",
+      "body": "Copy the **Client ID** and **Client secret** from the **OAuth client created** dialog before you close it. If the dialog is already gone, open the client from **Clients** and click **Add secret** to mint a new one.",
+      "url": "https://console.cloud.google.com/auth/clients",
+      "screen": {
+        "url": "console.cloud.google.com/auth/clients",
+        "sidebarActive": "Clients",
+        "breadcrumb": "Google Auth Platform / Clients",
+        "bodyTitle": "Clients",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "OAuth client created",
+            "fields": [
+              {
+                "label": "Client ID",
+                "value": "7745****-m3p9.apps.googleusercontent.com",
+                "mono": true
+              },
+              {
+                "label": "Client secret",
+                "value": "GOCSPX-****b7d0",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Download JSON",
+                "primary": false
+              },
+              {
+                "label": "OK",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Type",
+              "Client ID",
+              "Creation date"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Awwtomation Tag Manager",
+                  "sub": "Web application"
+                },
+                "Web",
+                "7745****-m3p9",
+                "Mar 4, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "After this dialog closes the console shows only the last four characters of the secret."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the values into Awwtomation, authorize, and pick the Tag Manager account",
+      "body": "On Awwtomation's Google Tag Manager connect form, paste the values into **OAuth Client ID** and **OAuth Client Secret**. Leave **Tag Manager API requests per 100 seconds** empty unless Google raised your project's quota. Click **Authorize with Google**, sign in with the account that has Tag Manager access, if Google shows a **Google hasn't verified this app** screen click **Advanced** and continue, and leave every Tag Manager permission ticked. Back in Awwtomation, choose the Tag Manager account for this workspace.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "https://www.googleapis.com/auth/tagmanager.edit.containers",
+      "why": "Reads and changes tags, triggers, variables, folders, templates, workspaces and environments, and creates containers. Every read tool accepts it, which is why Awwtomation does not also ask for tagmanager.readonly. Without it nothing works, and the connect stops with \"Google didn't grant access to Tag Manager\"."
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/tagmanager.edit.containerversions",
+      "why": "Saves a workspace as a container version (create_version, and the first half of publish_workspace), builds a quick preview, and restores a deleted version."
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/tagmanager.publish",
+      "why": "Makes a version live with publish_version or publish_workspace. Without it the AI can build and save changes but never push them to your site."
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/tagmanager.delete.containers",
+      "why": "Deletes a container or a workspace. Leave it ticked unless you want deletes refused outright."
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/tagmanager.manage.users",
+      "why": "Lists, adds, changes and removes who has access to the account and its containers. Google requires it even to read user permissions."
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/tagmanager.manage.accounts",
+      "why": "Changes the Tag Manager account's own settings, such as its name and data-sharing setting."
+    }
+  ],
+  "verify": "After the consent screen Awwtomation lists the Tag Manager accounts the Google account can open. Pick one and the connector shows Connected under that account's name. Ask the AI to list the containers and their GTM- ids come back.",
+  "troubleshooting": [
+    {
+      "problem": "Error 400: redirect_uri_mismatch",
+      "cause": "The Authorized redirect URI on the client does not exactly match the callback URL Awwtomation sends, usually a trailing slash or http instead of https.",
+      "fix": "Open the client under Google Auth Platform → Clients and paste the callback URL straight from the Awwtomation connect form. Changes can take a few minutes to take effect."
+    },
+    {
+      "problem": "The connection works for about a week, then stops with invalid_grant",
+      "cause": "The app is still in Testing on the Audience page, so Google expired the refresh token 7 days after consent. Awwtomation reports it as Google's 7 day Testing-mode expiry.",
+      "fix": "Go to Google Auth Platform → Audience, click Publish app, then reconnect Google Tag Manager in Awwtomation."
+    },
+    {
+      "problem": "A tool answers \"needs the Tag Manager permission … which this connection was not granted. Nothing was sent.\"",
+      "cause": "Google's consent screen gives each Tag Manager permission its own checkbox, and that one was left unticked. If edit containers itself was unticked, the connect stops with \"Google didn't grant access to Tag Manager\" instead.",
+      "fix": "Disconnect and reconnect Google Tag Manager, and leave every Tag Manager permission ticked on the consent screen."
+    },
+    {
+      "problem": "403 accessNotConfigured, or \"Tag Manager API has not been used in project\"",
+      "cause": "The Tag Manager API is not enabled on the project that owns the OAuth client.",
+      "fix": "Enable Tag Manager API in APIs & Services → Library on that same project, wait a minute, then retry."
+    },
+    {
+      "problem": "403 saying the connected Google account's role in Tag Manager does not allow this",
+      "cause": "The OAuth grant is fine, but the user's role in Tag Manager is too low for the action, for example Edit when publishing needs Publish.",
+      "fix": "In Tag Manager, an account Administrator opens Admin → User Management and raises the container permission (Read, Edit, Approve or Publish), or you connect with an account that already has it."
+    },
+    {
+      "problem": "Calls wait, or are refused with \"allows 25 requests per 100 seconds for this Google Cloud project\"",
+      "cause": "Google caps the Tag Manager API at 0.25 requests per second and 10,000 a day per Cloud project and answers anything over with 403. Other tools on the same project count too.",
+      "fix": "Retry after the time Awwtomation gives, and read in bulk (get_live_version returns a whole container). For more, apply for a higher quota in the Cloud console and enter the new number in Tag Manager API requests per 100 seconds."
+    },
+    {
+      "problem": "No Tag Manager account appears after you authorize",
+      "cause": "The Google account you signed in with has not been added to any Tag Manager account.",
+      "fix": "Reconnect with the Google account listed under Admin → User Management in Tag Manager, or ask an account Administrator to add yours."
+    }
+  ],
+  "apiBaseUrl": "https://tagmanager.googleapis.com/tagmanager/v2",
+  "rateLimits": "10,000 requests per day and 0.25 requests per second (25 per 100 seconds) per Cloud project, not per user, enforced on a 100-second window. A per-user setting above that does not raise the project cap. Daily quotas reset at midnight Pacific time, and going over returns 403.",
+  "sources": [
+    "https://developers.google.com/tag-platform/tag-manager/api/v2/authorization",
+    "https://developers.google.com/tag-platform/tag-manager/api/v2/limits-quotas",
+    "https://developers.google.com/tag-platform/tag-manager/api/v2",
+    "https://developers.google.com/workspace/guides/configure-oauth-consent",
+    "https://developers.google.com/workspace/guides/create-credentials",
+    "https://support.google.com/cloud/answer/15549257?hl=en",
+    "https://support.google.com/cloud/answer/15549945?hl=en",
+    "https://developers.google.com/identity/protocols/oauth2"
+  ]
+}

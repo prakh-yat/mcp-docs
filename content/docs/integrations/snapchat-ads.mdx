@@ -1,0 +1,123 @@
+---
+title: "Snapchat Ads"
+description: "Connect Snapchat Ads to run campaigns, ad squads and ads, upload creative, build audiences, pull performance reports and send conversions."
+slug: "snapchat-ads"
+authKind: "oauth"
+category: "Ads & Social"
+providerDocsUrl: "https://developers.snap.com/marketing-api/Ads-API/authentication"
+tagline: "Connect Snapchat Ads to run campaigns, ad squads and ads, upload creative, build audiences, pull performance reports and send conversions."
+---
+An Organization Admin creates a free OAuth app in Snap Business Manager with Awwtomation's redirect URI, enters its Client ID and Client secret in Awwtomation, signs in with Snapchat and picks the ad account. Snap does not review the app.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://adsapi.snapchat.com/v1"},{"label":"Rate limits","value":"An app averages 20 requests a second and each access token 10; past that Snap answers 429. Conversions API tokens are recommended up to 1000 requests a second, with up to 2000 events a request."}]} />
+
+## What you need
+
+- A Snapchat login with a Snap Business account. You need the Organization Admin role to see OAuth Apps. Anyone else in the organization can connect once an admin shares the app's Client ID and secret, and they reach only what their own roles allow.
+- An ad account in that organization. To read reports the login needs at least the Reports role on it. To change campaigns it needs General or Admin.
+- Awwtomation's redirect URI from the connect form: https://app.awwtomation.com/api/providers/snapchat-ads/callback
+
+## Get your Snapchat Ads credentials
+
+<Steps>
+
+<Step>
+
+### Open Business Details
+
+Go to **business.snapchat.com** and sign in as an Organization Admin. Open **Business Details**. If you started in Ads Manager, the menu in the top corner has it too.
+
+[Go to this page in Snapchat Ads](https://business.snapchat.com/)
+
+<StepScreen console={{"name":"Snap Business Manager","theme":"light","brand":"#FFFC00","sidebarDark":false,"nav":[{"label":"Business Details","icon":"Building2","section":"Business Settings"},{"label":"Members","icon":"Users","section":"Business Settings"},{"label":"Ad Accounts","icon":"Megaphone","section":"Business Settings"},{"label":"Billing Centers","icon":"CreditCard","section":"Business Settings"}],"topbar":{"search":false,"account":"Northwind Studio","actions":["Help"]}}} screen={{"url":"business.snapchat.com/your-organization/settings/business-details","sidebarActive":"Business Details","breadcrumb":"Business Settings / Business Details","bodyTitle":"Business Details","elements":[{"kind":"kv","title":"Business","rows":[["Name","Northwind Studio"],["Organization ID","40d6719b-da09-410b-9185-0cc9c0dfed1d"]]},{"kind":"note","text":"OAuth Apps appears on this page only for Organization Admins."}]}} />
+
+</Step>
+
+<Step>
+
+### Create an OAuth app
+
+Find **OAuth Apps** and create a new app. Name it `Awwtomation`. In **Snap Redirect URI** paste `https://app.awwtomation.com/api/providers/snapchat-ads/callback`. Accept the Snap Developer Terms and Snap Business Tools Terms, then create it. Snap reviews nothing, so it works straight away.
+
+[Go to this page in Snapchat Ads](https://business.snapchat.com/)
+
+<StepScreen console={{"name":"Snap Business Manager","theme":"light","brand":"#FFFC00","sidebarDark":false,"nav":[{"label":"Business Details","icon":"Building2","section":"Business Settings"},{"label":"Members","icon":"Users","section":"Business Settings"},{"label":"Ad Accounts","icon":"Megaphone","section":"Business Settings"},{"label":"Billing Centers","icon":"CreditCard","section":"Business Settings"}],"topbar":{"search":false,"account":"Northwind Studio","actions":["Help"]}}} screen={{"url":"business.snapchat.com/your-organization/settings/business-details","sidebarActive":"Business Details","breadcrumb":"Business Settings / Business Details / OAuth Apps","bodyTitle":"OAuth Apps","elements":[{"kind":"modal","title":"Create OAuth App","fields":[{"label":"App Name","value":"Awwtomation"},{"label":"Snap Redirect URI","value":"https://app.awwtomation.com/api/providers/snapchat-ads/callback","mono":true}],"checks":[{"label":"I accept the Snap Developer Terms and Snap Business Tools Terms","checked":true}],"buttons":[{"label":"Create","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Client secret
+
+Snap now shows the **Client ID** and **Client Secret**. Copy both straight away: the secret is shown only this once. If you lose it, make a new app.
+
+[Go to this page in Snapchat Ads](https://business.snapchat.com/)
+
+<StepScreen console={{"name":"Snap Business Manager","theme":"light","brand":"#FFFC00","sidebarDark":false,"nav":[{"label":"Business Details","icon":"Building2","section":"Business Settings"},{"label":"Members","icon":"Users","section":"Business Settings"},{"label":"Ad Accounts","icon":"Megaphone","section":"Business Settings"},{"label":"Billing Centers","icon":"CreditCard","section":"Business Settings"}],"topbar":{"search":false,"account":"Northwind Studio","actions":["Help"]}}} screen={{"url":"business.snapchat.com/your-organization/settings/business-details","sidebarActive":"Business Details","breadcrumb":"Business Settings / Business Details / OAuth Apps","bodyTitle":"OAuth Apps","elements":[{"kind":"panel","title":"Awwtomation","fields":[{"label":"Client ID","value":"4cxxxx8-1c33-xxxx-8798-xxxxxxxx","mono":true},{"label":"Client Secret","value":"a3f9****c21e","mono":true}]},{"kind":"banner","tone":"warn","text":"The Client Secret is shown only once. Save it before you close this."}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation and pick the ad account
+
+In Awwtomation open **Snapchat Ads**, enter the **Client ID** and **Client secret**, and click **Sign in with Snapchat**. Approve access on Snapchat's page with the login you use for Ads Manager. Back in Awwtomation, pick the ad account: each connection is locked to the one you pick, and another ad account can go in its own workspace.
+
+[Go to this page in Snapchat Ads](https://app.awwtomation.com/)
+
+<StepScreen console={{"name":"Snap Business Manager","theme":"light","brand":"#FFFC00","sidebarDark":false,"nav":[{"label":"Business Details","icon":"Building2","section":"Business Settings"},{"label":"Members","icon":"Users","section":"Business Settings"},{"label":"Ad Accounts","icon":"Megaphone","section":"Business Settings"},{"label":"Billing Centers","icon":"CreditCard","section":"Business Settings"}],"topbar":{"search":false,"account":"Northwind Studio","actions":["Help"]}}} screen={{"url":"accounts.snapchat.com/login/oauth2/authorize","breadcrumb":"Snapchat","bodyTitle":"Allow Awwtomation to access your Snapchat Ads?","elements":[{"kind":"note","text":"Awwtomation will be able to read and write the Snapchat marketing APIs and the Conversions APIs for what your login can access."},{"kind":"toolbar","buttons":[{"label":"Continue","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Snapchat Ads to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Snapchat Ads through its own Snapchat app. When the form says **One click, no setup**, click **Connect Snapchat**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Snapchat Ads** to open **Connect Snapchat Ads**.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="snapchat-ads" />
+
+<CallbackUrl slug="snapchat-ads" />
+
+**Accounts.** The form has no workspace step: you choose the ad accounts to connect, and the workspace each one goes in, after you sign in.
+
+**Connect.** Click **Sign in with Snapchat**, sign in to Snapchat Ads and approve the request. Snapchat Ads signs in with OAuth, so an Owner or Admin has to connect it.
+
+### Choose the ad accounts to connect
+
+After you sign in, Awwtomation lists the ad accounts this login can reach under **Select ad accounts to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each ad account becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Snapchat Ads; the switch then shows **Grant write access at Snapchat Ads**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Snapchat Ads while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Snapchat Ads shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="snapchat-ads" notes={[{"scope":"snapchat-marketing-api","why":"Reads and writes the Marketing API: campaigns, ad squads, ads, creatives, media, audiences, targeting, reporting, pixels, lead forms, catalogs, billing and members. Your Snap roles still decide what the login can do."},{"scope":"snapchat-offline-conversions-api","why":"Sends and validates events through the Conversions API. Without it, or a Conversions API token under More options, snapchat_ads_send_conversion_events is refused."}]} />
+
+## Check the connection
+
+Awwtomation shows Snapchat Ads as Connected under your ad account's name, and snapchat_ads_get_performance_report returns its spend for the dates you ask about.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"There is no OAuth Apps section on Business Details","cause":"Only Organization Admins see it.","fix":"Ask an admin to make you one under **Members**, or to create the app and share its Client ID and secret with you."},{"problem":"Snapchat says the redirect URI does not match","cause":"The **Snap Redirect URI** on the app differs from Awwtomation's by a character.","fix":"Edit the app and set it to exactly `https://app.awwtomation.com/api/providers/snapchat-ads/callback`, then connect again."},{"problem":"\"Snapchat did not accept this app's Client ID and Client secret\"","cause":"A mistyped value, or a secret from another app.","fix":"Copy the Client ID again. If you no longer have the secret, create a new OAuth app, since Snap shows it only once."},{"problem":"The picker says the login has no ad accounts","cause":"The login has no role on any ad account.","fix":"In Business Manager, ask an admin to give you a role under **Ad Accounts**, or create one, then connect again."},{"problem":"A tool answers 403","cause":"The login's role does not allow it, or the area needs Snap's approval.","fix":"Reports need the Reports role and changes need General or Admin. Public Profile tools need Snap to allowlist the app, and marketing mix reports need Snap to enable them for your organization."},{"problem":"A tool says an id is not in the ad account this connection is locked to","cause":"The id belongs to another ad account your login can see.","fix":"Use an id from this account's list tools, or connect the other ad account to its own workspace."},{"problem":"A report answers E9001 or says it is too large","cause":"Snap limits how much a direct stats answer can hold.","fix":"Ask for fewer days or fields, or use async=true with the matching stats_report tool."}]} />
+
+## Related links
+
+- [Snapchat Ads API documentation](https://developers.snap.com/marketing-api/Ads-API/authentication)
+- [Snapchat Ads credentials screen](https://business.snapchat.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

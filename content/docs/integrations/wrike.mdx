@@ -1,0 +1,117 @@
+---
+title: "Wrike"
+description: "Connect Wrike to find and update tasks and projects, assign work, log time, run approvals and blueprints, and see what is overdue."
+slug: "wrike"
+authKind: "credentials"
+category: "Productivity & Docs"
+providerDocsUrl: "https://developers.wrike.com/docs/oauth-20-authorization"
+tagline: "Connect Wrike to find and update tasks and projects, assign work, log time, run approvals and blueprints, and see what is overdue."
+---
+You paste one value into Awwtomation: a permanent access token, made in Wrike under your profile picture, Apps & Integrations, API.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://www.wrike.com/api/v4"},{"label":"Rate limits","value":"About 400 requests a minute per IP address or per access token. Over the limit Wrike answers 429 with too_many_requests or rate_limit_exceeded, and it has further overload protection without a published number. Awwtomation keeps each connection under a fair share. Batch up to 100 operations in one call with create_batch."}]} />
+
+## What you need
+
+- A Wrike account on any plan, the free one included
+- Access to Apps & Integrations in Wrike. The account owner always has it; if you cannot see it, ask the owner to allow API access for you
+- Your Wrike password: Wrike asks for it before it shows the token
+
+## Get your Wrike credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to Wrike
+
+Open [wrike.com](https://www.wrike.com) and sign in as the person whose work the AI should reach. The token acts as you, so the AI sees exactly what you can see. If you belong to several Wrike accounts, switch to the right one first: a token reaches only the account it was made in.
+
+[Go to this page in Wrike](https://www.wrike.com)
+
+</Step>
+
+<Step>
+
+### Open Apps & Integrations, then the API tab
+
+Click your **profile picture** and choose **Apps & Integrations**, then open the **API** tab. The link above goes straight there. In the EU data center, sign in first and the same menu takes you to your account's address.
+
+[Go to this page in Wrike](https://www.wrike.com/appconsole.htm?#/api)
+
+<StepScreen console={{"name":"Wrike","theme":"light","brand":"#00A945","sidebarDark":false,"nav":[{"label":"Apps","icon":"LayoutGrid"},{"label":"API","icon":"Code"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"www.wrike.com/appconsole.htm#/api","sidebarActive":"API","breadcrumb":"Apps & Integrations / API","bodyTitle":"API","bodySubtitle":"Create apps that use the Wrike API.","elements":[{"kind":"panel","title":"API apps","note":"Apps you have created appear here.","buttons":[{"label":"Create new app","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Create an app
+
+Click **Create new app**, give it any name, such as `Awwtomation`, and save. You can skip the description and the redirect URLs: a permanent token does not use them. If you already have an app you can open that one instead.
+
+[Go to this page in Wrike](https://www.wrike.com/appconsole.htm?#/api)
+
+<StepScreen console={{"name":"Wrike","theme":"light","brand":"#00A945","sidebarDark":false,"nav":[{"label":"Apps","icon":"LayoutGrid"},{"label":"API","icon":"Code"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"www.wrike.com/appconsole.htm#/api","sidebarActive":"API","breadcrumb":"Apps & Integrations / API","bodyTitle":"Create new app","elements":[{"kind":"panel","title":"App details","fields":[{"label":"App name","value":"Awwtomation","mark":true},{"label":"Description","value":""}],"buttons":[{"label":"Save","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Create the permanent access token
+
+In the app, find **Permanent access token** and click **Create token** (some accounts show **Get token**). Enter your Wrike password when asked. Wrike shows the token only once, so copy all of it now.
+
+[Go to this page in Wrike](https://www.wrike.com/appconsole.htm?#/api)
+
+<StepScreen console={{"name":"Wrike","theme":"light","brand":"#00A945","sidebarDark":false,"nav":[{"label":"Apps","icon":"LayoutGrid"},{"label":"API","icon":"Code"}],"topbar":{"search":false,"account":"Sam Lee","actions":["Help"]}}} screen={{"url":"www.wrike.com/appconsole.htm#/api","sidebarActive":"API","breadcrumb":"Apps & Integrations / API / Awwtomation","bodyTitle":"Awwtomation","elements":[{"kind":"panel","title":"Permanent access token","note":"A token that never expires and acts as you.","fields":[{"label":"Token","value":"eyJ0dCI6InAiLCJhbGci••••••••••••••••","mono":true}],"buttons":[{"label":"Create token","primary":true,"mark":true}]},{"kind":"banner","tone":"warn","text":"Wrike shows this token only once. Copy it before you close this window."},{"kind":"note","text":"Keep the token private: anyone holding it can read and change everything you can in Wrike."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+In Awwtomation, paste the token into **Permanent access token** and connect. Awwtomation tries it on Wrike's data centers, remembers the one that answers, stores the token encrypted and locks the connection to that account. New connections start read-only until an owner or admin allows write actions.
+
+</Step>
+
+</Steps>
+
+## Add Wrike to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Wrike through its own Wrike app. When the form says **One click, no setup**, click **Connect Wrike**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Wrike** to open **Connect Wrike**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="wrike" />
+
+**Check and connect.** As you paste, the form checks the credential with Wrike and shows the account it reached, and whether the key can make changes or is read-only. **Connect Wrike** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Wrike; the switch then shows **Grant write access at Wrike**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Wrike while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Wrike connection Verified under your Wrike account's name and notes your data center if it is outside the main one. Asking the AI what is assigned to you returns your open tasks, overdue first.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Wrike did not accept this token.\"","cause":"The token was copied incompletely or has been revoked, or the person reset their password, which ends every token.","fix":"Open **Apps & Integrations**, **API**, your app, and create a new token under **Permanent access token**. Copy all of it and paste it into Awwtomation."},{"problem":"\"That does not look like a Wrike permanent access token.\"","cause":"Something other than the token was pasted, such as a link, the app's Client ID or Secret key, or an email address.","fix":"Paste the long value from **Permanent access token**, not the app's Client ID or Secret key."},{"problem":"You cannot see Apps & Integrations, or cannot create an app","cause":"Your role in Wrike does not include API permissions.","fix":"Ask your account owner to allow it, or to make the app and token. The owner always has this permission."},{"problem":"A tool answers not_allowed","cause":"Your Wrike plan or licence does not include that feature, for example custom fields, approvals or BI Export.","fix":"Nothing to fix in Awwtomation. Use a plan that includes the feature, or ask the AI to do it another way."},{"problem":"A tool answers access_forbidden, or an item cannot be found","cause":"The item is not shared with the person who made the token, or the tool needs an account admin.","fix":"Share the item with that person in Wrike, or connect with a token made by an admin."}]} />
+
+## Related links
+
+- [Wrike API documentation](https://developers.wrike.com/docs/oauth-20-authorization)
+- [Wrike credentials screen](https://www.wrike.com/appconsole.htm?#/api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

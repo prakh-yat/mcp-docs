@@ -1,0 +1,244 @@
+{
+  "slug": "freshdesk",
+  "credentialSummary": "You end up pasting your Freshdesk helpdesk domain and the personal API key revealed on your agent Profile Settings page. Awwtomation sends it as HTTP Basic auth with the key as the username.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Freshdesk account on any plan, including trials",
+    "A verified agent login, because Freshdesk hides the API key until the agent's email is verified",
+    "An agent whose role can see every group and ticket you want the AI to reach, because the key inherits that agent's permissions"
+  ],
+  "console": {
+    "name": "Freshdesk",
+    "entryUrl": "https://YOUR-DOMAIN.freshdesk.com/a/profiles/edit",
+    "theme": "light",
+    "brand": "#2C5CC5",
+    "sidebarDark": true,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme Support",
+      "actions": [
+        "+ New",
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "LayoutDashboard"
+      },
+      {
+        "label": "Tickets",
+        "icon": "Ticket",
+        "badge": "24"
+      },
+      {
+        "label": "Contacts",
+        "icon": "Users"
+      },
+      {
+        "label": "Solutions",
+        "icon": "BookOpen"
+      },
+      {
+        "label": "Analytics",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "Admin",
+        "icon": "Settings",
+        "section": "Account"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Note your helpdesk domain",
+      "body": "Sign in to the agent portal and read the host in the address bar. In `https://acme.freshdesk.com` the domain is **acme**.",
+      "url": null
+    },
+    {
+      "title": "Open Profile Settings",
+      "body": "Click your **profile picture** in the top-right corner of the agent portal and choose **Profile Settings**.",
+      "url": "https://YOUR-DOMAIN.freshdesk.com/a/profiles/edit",
+      "screen": {
+        "url": "acme.freshdesk.com/a/dashboard",
+        "sidebarActive": "Dashboard",
+        "breadcrumb": null,
+        "bodyTitle": "Dashboard",
+        "bodySubtitle": "Unresolved tickets, overdue work and today's trends.",
+        "tabs": {
+          "items": [
+            "Tickets",
+            "Team",
+            "Customer satisfaction"
+          ],
+          "active": "Tickets"
+        },
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Priya Raman",
+            "fields": [],
+            "buttons": [
+              {
+                "label": "Profile Settings",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Set yourself away",
+                "primary": false
+              },
+              {
+                "label": "Sign out",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The menu drops from the avatar at the far right of the top bar."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Click View API key",
+      "body": "On the right pane of the profile page, below the change password block, click **View API key** and complete the captcha.",
+      "url": "https://YOUR-DOMAIN.freshdesk.com/a/profiles/edit",
+      "screen": {
+        "url": "acme.freshdesk.com/a/profiles/edit",
+        "sidebarActive": "Dashboard",
+        "breadcrumb": "Profile Settings",
+        "bodyTitle": "Your profile",
+        "bodySubtitle": "Agent details, signature, password and API key.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "The API key appears only once this agent's email address is verified."
+          },
+          {
+            "kind": "panel",
+            "title": "Change password",
+            "fields": [
+              {
+                "label": "Current password",
+                "value": "",
+                "placeholder": "Current password",
+                "mono": false
+              },
+              {
+                "label": "New password",
+                "value": "",
+                "placeholder": "New password",
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Save",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Your API key",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "Hidden",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "View API key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "A captcha appears before the key is printed."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the domain and key into Awwtomation",
+      "body": "Copy the revealed key, then paste the domain into **Freshdesk domain** and the key into **API key** in Awwtomation. Click **Connect**.",
+      "url": null,
+      "screen": {
+        "url": "acme.freshdesk.com/a/profiles/edit",
+        "sidebarActive": "Dashboard",
+        "breadcrumb": "Profile Settings",
+        "bodyTitle": "Your profile",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Your API key",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "Xy9K****mQ2t",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Reset API key",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Resetting this key disconnects every app already using it."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [],
+  "verify": "Awwtomation shows the Freshdesk connection as Connected against your domain, and asking it to list recent tickets returns real ticket subjects and IDs from your helpdesk.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized on every call",
+      "cause": "The key was copied with surrounding whitespace, or it belongs to a different Freshdesk domain than the one entered.",
+      "fix": "Re-copy the key from Profile Settings on the same helpdesk and confirm the domain field matches the host in the address bar."
+    },
+    {
+      "problem": "The View API key button does not appear",
+      "cause": "The agent's email address has not been verified. Freshdesk only shows the key to verified agents.",
+      "fix": "Open the Freshdesk verification email for that agent, or resend it from Admin then Agents, verify, then reload Profile Settings."
+    },
+    {
+      "problem": "403 Forbidden on some tickets or groups",
+      "cause": "The key inherits the creating agent's role, so a restricted-scope agent cannot see other groups' tickets.",
+      "fix": "Generate the key from an agent with a broader role, or widen that agent's ticket scope in Admin then Roles."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "The hourly API call budget for your plan was exhausted, often by a bulk export.",
+      "fix": "Wait for the window to reset and space out bulk operations. The Retry-After response header says how long to wait."
+    }
+  ],
+  "apiBaseUrl": "https://YOUR-DOMAIN.freshdesk.com/api/v2",
+  "rateLimits": "Freshdesk publishes 3,000 API calls per hour on Blossom and Garden, and 5,000 per hour on Estate and Forest. Trial accounts default to 50 calls per minute.",
+  "sources": [
+    "https://developers.freshdesk.com/api/",
+    "https://support.freshdesk.com/en/support/solutions/articles/215517-how-to-find-your-api-key"
+  ]
+}

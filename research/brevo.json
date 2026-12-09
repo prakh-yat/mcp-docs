@@ -1,0 +1,348 @@
+{
+  "slug": "brevo",
+  "credentialSummary": "One Brevo v3 API key beginning with xkeysib- that you paste into Awwtomation's API key field.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Brevo account on any plan, including the free tier",
+    "A user who can open the account dropdown and reach SMTP & API settings, so an owner or an admin",
+    "SMS, WhatsApp and Sales platform endpoints only answer if your plan includes those products"
+  ],
+  "console": {
+    "name": "Brevo",
+    "entryUrl": "https://app.brevo.com/settings/keys/api",
+    "theme": "light",
+    "brand": "#0B996E",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search contacts, campaigns, help",
+      "account": "Acme Pty Ltd",
+      "actions": [
+        "Usage and plan",
+        "Help",
+        "Settings"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Home",
+        "icon": "House"
+      },
+      {
+        "label": "Contacts",
+        "icon": "Users"
+      },
+      {
+        "label": "Marketing",
+        "icon": "Megaphone"
+      },
+      {
+        "label": "Automations",
+        "icon": "Zap"
+      },
+      {
+        "label": "Transactional",
+        "icon": "Mail"
+      },
+      {
+        "label": "Conversations",
+        "icon": "MessageSquare",
+        "badge": "4"
+      },
+      {
+        "label": "Commerce",
+        "icon": "ShoppingCart"
+      },
+      {
+        "label": "Analytics",
+        "icon": "ChartBar"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the account menu",
+      "body": "Sign in at app.brevo.com and click **your account name** in the top-right corner. Choose **SMTP & API** from the dropdown.",
+      "url": "https://app.brevo.com/settings/keys/api",
+      "screen": {
+        "url": "app.brevo.com",
+        "sidebarActive": "Home",
+        "breadcrumb": null,
+        "bodyTitle": "Dashboard",
+        "bodySubtitle": "Sending activity and contact growth for the last 30 days.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Acme Pty Ltd",
+            "fields": [],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "SMTP & API",
+                "primary": false,
+                "mark": true
+              },
+              {
+                "label": "Plans & credits",
+                "primary": false
+              },
+              {
+                "label": "Senders, domains & dedicated IPs",
+                "primary": false
+              },
+              {
+                "label": "Security",
+                "primary": false
+              },
+              {
+                "label": "Log out",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The account dropdown opens from your account name in the top menu, not from the left rail."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Open the API Keys & MCP tab",
+      "body": "On the **SMTP & API** page, select the **API Keys & MCP** tab.",
+      "url": "https://app.brevo.com/settings/keys/api",
+      "screen": {
+        "url": "app.brevo.com/settings/keys/api",
+        "sidebarActive": null,
+        "breadcrumb": "Settings / SMTP & API",
+        "bodyTitle": "SMTP & API",
+        "bodySubtitle": "Keys, SMTP credentials and webhooks used by your integrations.",
+        "tabs": {
+          "items": [
+            "API Keys & MCP",
+            "SMTP",
+            "Webhooks"
+          ],
+          "active": "API Keys & MCP"
+        },
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Generate a new API key",
+                "primary": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "API key",
+              "Status",
+              "Created"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Website form",
+                  "sub": "v3 REST"
+                },
+                "xkeysib-****91be",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                },
+                "Jan 12, 2026"
+              ],
+              [
+                {
+                  "t": "Shopify sync",
+                  "sub": "v3 REST"
+                },
+                "xkeysib-****77d0",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                },
+                "Feb 2, 2026"
+              ],
+              [
+                {
+                  "t": "Old Zapier key",
+                  "sub": "v3 REST"
+                },
+                "xkeysib-****0c14",
+                {
+                  "pill": "Revoked",
+                  "tone": "danger"
+                },
+                "Aug 9, 2025"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Brevo shows only the last digits of each existing key."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Generate a new API key",
+      "body": "Click **Generate a new API key**, type `Awwtomation` into the name field, set **Expiry** to **No expiration**, then click **Generate**.",
+      "url": "https://app.brevo.com/settings/keys/api",
+      "screen": {
+        "url": "app.brevo.com/settings/keys/api",
+        "sidebarActive": null,
+        "breadcrumb": "Settings / SMTP & API",
+        "bodyTitle": "SMTP & API",
+        "bodySubtitle": "Keys, SMTP credentials and webhooks used by your integrations.",
+        "tabs": {
+          "items": [
+            "API Keys & MCP",
+            "SMTP",
+            "Webhooks"
+          ],
+          "active": "API Keys & MCP"
+        },
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Generate a new API key",
+            "fields": [
+              {
+                "label": "Name your API key",
+                "value": "Awwtomation",
+                "placeholder": "e.g. Production API",
+                "mono": false
+              },
+              {
+                "label": "Expiry",
+                "value": "No expiration",
+                "placeholder": "7 days to 1 year, or no expiration",
+                "mono": false
+              }
+            ],
+            "checks": [
+              {
+                "label": "Create MCP server API key",
+                "checked": false,
+                "hint": "Leave this off. Turning it on deactivates the plain v3 key that Awwtomation needs."
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false
+              },
+              {
+                "label": "Generate",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "If you choose a date instead, Brevo emails you 3 days before the key lapses and again on the day."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key into Awwtomation",
+      "body": "Copy the key from the dialog before you close it. Paste it into Awwtomation's **API key** field and save the connection.",
+      "url": null,
+      "screen": {
+        "url": "app.brevo.com/settings/keys/api",
+        "sidebarActive": null,
+        "breadcrumb": "Settings / SMTP & API",
+        "bodyTitle": "SMTP & API",
+        "bodySubtitle": "Keys, SMTP credentials and webhooks used by your integrations.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "The API key is displayed once. Copy it now and store it securely."
+          },
+          {
+            "kind": "modal",
+            "title": "Your new API key",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "xkeysib-****4a2f",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": false
+              },
+              {
+                "label": "OK",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Closing the dialog without copying means starting over."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Full account access",
+      "why": "Brevo v3 API keys carry no scope picker. One key reaches every REST endpoint your plan includes, so treat it like a password and keep it to this one integration."
+    },
+    {
+      "scope": "Plan-gated endpoints",
+      "why": "Contacts, campaigns and transactional email work on every plan. SMS, WhatsApp and Sales platform endpoints return errors unless your Brevo plan includes those products."
+    },
+    {
+      "scope": "Expiry",
+      "why": "A v3 key can run from 7 days to 1 year or never expire. No expiration keeps Awwtomation connected without a rotation date."
+    }
+  ],
+  "verify": "The Brevo connector in Awwtomation flips to Connected and the connection card names your Brevo account. Asking for your contact lists returns the lists that exist in Brevo.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key was deleted, expired or regenerated in Brevo, or a stray space or line break was pasted with it.",
+      "fix": "Generate a fresh key on the API keys tab and paste it again with no surrounding whitespace."
+    },
+    {
+      "problem": "403 Forbidden on some tools only",
+      "cause": "Your Brevo plan does not include that product, for example SMS or the Sales platform.",
+      "fix": "Upgrade the plan or avoid those tools. The key itself is fine if contacts and email calls succeed."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "You crossed Brevo's per-endpoint rate limit. Most non-sending endpoints are capped per hour rather than per second.",
+      "fix": "Slow the calls down, or move to a Professional or Enterprise plan, which doubles the allowance."
+    },
+    {
+      "problem": "You closed the dialog before copying",
+      "cause": "Brevo never redisplays a key. The list only shows the last few characters.",
+      "fix": "Delete the half-created key and click Generate a new API key again."
+    }
+  ],
+  "apiBaseUrl": "https://api.brevo.com/v3",
+  "rateLimits": "Most endpoints allow 100 requests per hour on standard accounts and 200 on Professional and Enterprise. Contacts and events allow 10 requests per second, and transactional email up to 1,000 per second.",
+  "sources": [
+    "https://help.brevo.com/hc/en-us/articles/209467485-Create-and-manage-your-API-keys",
+    "https://developers.brevo.com/docs/api-key-authentication",
+    "https://developers.brevo.com/docs/api-limits",
+    "https://help.brevo.com/hc/en-us/articles/33456241984914-Overview-of-the-Brevo-platform",
+    "https://help.getgreenspark.com/en/article/where-can-i-find-my-brevo-api-key-11r92de/",
+    "https://www.brevo.com/"
+  ]
+}

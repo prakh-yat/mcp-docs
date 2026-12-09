@@ -1,0 +1,104 @@
+---
+title: "Kogan"
+description: "Connect Kogan to list products, update stock and prices, ship and cancel orders, and issue refunds as a marketplace seller."
+slug: "kogan"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developers.kogan.com/docs/authentication"
+tagline: "Connect Kogan to list products, update stock and prices, ship and cancel orders, and issue refunds as a marketplace seller."
+---
+You paste the Seller ID and Seller Token your Kogan marketplace account manager sends you. Awwtomation works out whether they are for the live store or the test system by trying them.
+
+<FactRow items={[{"label":"Setup time","value":"2 min once you have the details"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"Live: https://nimda.kogan.com/api/marketplace/v2/. Test: https://nimda-marketplace.aws.kgn.io/api/marketplace/v2/. Awwtomation picks the right one."},{"label":"Rate limits","value":"500 requests a minute, 20,000 an hour and 100,000 a day. Over a limit Kogan answers HTTP 429 and says how many seconds to wait. A product batch takes 500 at most, and Kogan suggests 100 to 200, because a batch stops after 5 minutes."}]} />
+
+## What you need
+
+- An approved Kogan Marketplace seller account.
+- A Seller ID and Seller Token from your Kogan marketplace account manager. Kogan has no page for making these yourself.
+
+## Get your Kogan credentials
+
+<Steps>
+
+<Step>
+
+### If you are not a seller yet, apply
+
+Kogan's guide starts with the **Kogan.com Marketplace Application Form**. Skip this if you already sell on Kogan.com. Kogan publishes no turnaround for approval.
+
+[Go to this page in Kogan](https://www.kogan.com/au/kogan-supplier-application-form/)
+
+</Step>
+
+<Step>
+
+### Ask your account manager for your API details
+
+Ask your Kogan marketplace account manager for your **Seller ID** and **Seller Token**. They set these up and send them to you, as Kogan's Authentication page says, so there is nothing to click in a console. The Seller ID is your account name, and the Seller Token is the API key.
+
+[Go to this page in Kogan](https://developers.kogan.com/docs/authentication)
+
+<StepScreen console={{"name":"Kogan Marketplace API docs","theme":"light","brand":"#E4203E","sidebarDark":false,"nav":[{"label":"Getting Started","icon":"House","section":"Getting started"},{"label":"Authentication","icon":"Key","section":"Getting started"},{"label":"Rate limits","icon":"Bell","section":"Getting started"},{"label":"API: Product Create","icon":"Boxes","section":"Products"},{"label":"API: Get Orders","icon":"FileText","section":"Orders"}],"topbar":{"search":true,"searchPlaceholder":"Search","actions":[]}}} screen={{"url":"developers.kogan.com/docs/authentication","sidebarActive":"Authentication","breadcrumb":"Getting started / Authentication","bodyTitle":"Authentication","elements":[{"kind":"table","head":["Header","What it is"],"rows":[["SellerToken","The API key"],["SellerID","Your account name"]]},{"kind":"note","text":"Your marketplace account manager will set these up and communicate them with you."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both into Awwtomation
+
+In Awwtomation, open **Kogan**, paste your **Seller ID** and **Seller Token**, and connect. There is no setting for live or test: Awwtomation tries the details on Kogan's live store first and then on its test system, and remembers which one took them.
+
+</Step>
+
+<Step>
+
+### Allow changes when you are ready
+
+New connections start read-only, so the AI can read products and orders and nothing else. Kogan's details have no read-only setting of their own. When you want the AI to change listings, send orders or issue refunds, an owner or admin can allow writes in Awwtomation.
+
+</Step>
+
+<Step>
+
+### To use the test system
+
+Kogan's guide has new integrations start on its test system, and your account manager gives you separate details for it. Connect them the same way and Awwtomation recognises them as test. Live has its own details, and products on test are not copied across, so you list them again on live.
+
+</Step>
+
+</Steps>
+
+## Add Kogan to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Kogan** to open **Connect Kogan**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="kogan" />
+
+**Check and connect.** As you paste, the form checks the credential with Kogan and shows the account it reached, and whether the key can make changes or is read-only. **Connect Kogan** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Kogan while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Kogan as Verified, named with your Seller ID, with (test) after it on the test system. Ask for an overview: kogan_account_overview answers with the system, the orders waiting to be sent and some of your products.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Kogan did not accept this Seller ID and Seller Token\"","cause":"One of the values was copied incompletely, or the token is no longer active.","fix":"Copy both again from what your account manager sent. If they are right, ask your account manager to check the token."},{"problem":"\"Kogan is limiting requests for this seller right now\"","cause":"Your seller account went over one of Kogan's limits, perhaps through another tool using the same details.","fix":"Wait a minute and try again."},{"problem":"kogan_set_product_status answers 403","cause":"Kogan has not given your account permission for this call.","fix":"Email marketplace-support@kogan.com.au, or set stock to 0 to show the product as sold out."},{"problem":"An order you can see in your records answers not found","cause":"Kogan's single order lookup only returns orders waiting to be sent.","fix":"Use kogan_order_overview, which also looks through orders shipped or cancelled in the last 15 days."},{"problem":"A product call succeeded but the product did not change","cause":"Product changes run in the background, and their errors only appear on the task.","fix":"Call kogan_wait_for_task with the task_id from the answer, and read the errors and warnings per SKU."},{"problem":"A category does not work on live, or on test","cause":"Kogan's test system has different categories from the live store.","fix":"Find it again with kogan_find_category on the connection you are using."}]} />
+
+## Related links
+
+- [Kogan API documentation](https://developers.kogan.com/docs/authentication)
+- [Kogan credentials screen](https://developers.kogan.com/docs/getting-started)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

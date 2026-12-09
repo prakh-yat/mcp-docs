@@ -1,0 +1,89 @@
+---
+title: "Expensify"
+description: "Connect Expensify to read reports and card transactions, export files, create expenses, and manage workspaces, tags and members."
+slug: "expensify"
+authKind: "credentials"
+category: "Finance & Billing"
+providerDocsUrl: "https://integrations.expensify.com/Integration-Server/doc/"
+tagline: "Connect Expensify to read reports and card transactions, export files, create expenses, and manage workspaces, tags and members."
+---
+You paste two values into Awwtomation: the partnerUserID and partnerUserSecret shown on Expensify's integrations page while you are signed in. There is no app to register.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://integrations.expensify.com/Integration-Server/ExpensifyIntegrations"},{"label":"Rate limits","value":"5 requests every 10 seconds and 20 requests every 60 seconds. Above that Expensify answers 429."}]} />
+
+## What you need
+
+- An Expensify account. Sign in as the person whose access the AI should have, because the connection acts as that account
+- To change a workspace, a workspace admin role. To use the card tools, a domain admin role
+- To create reports or expenses in someone else's account, a request to concierge@expensify.com first, because Expensify has to enable it. Everything else works without asking
+
+## Get your Expensify credentials
+
+<Steps>
+
+<Step>
+
+### Sign in and open the integrations page
+
+Open the [Expensify integrations page](https://www.expensify.com/tools/integrations/). If you are not signed in, Expensify asks you to sign in first and then brings you back. Use the account whose access the AI should have.
+
+[Go to this page in Expensify](https://www.expensify.com/tools/integrations/)
+
+</Step>
+
+<Step>
+
+### Copy the partnerUserID and partnerUserSecret
+
+The page generates a pair of credentials and shows them to you. Copy both now and keep them somewhere safe: Expensify shows them only once. If you have lost the secret, open the page again for a new pair.
+
+[Go to this page in Expensify](https://www.expensify.com/tools/integrations/)
+
+<StepScreen console={{"name":"Expensify","theme":"light","brand":"#03D47C","sidebarDark":false,"nav":[],"topbar":{"search":false,"account":"Sam Lee","actions":[]}}} screen={{"url":"www.expensify.com/tools/integrations","breadcrumb":"Tools / Integrations","bodyTitle":"Integrations","elements":[{"kind":"banner","tone":"warn","text":"Store these in a secure location. You will not be shown them again."},{"kind":"panel","title":"Your credentials","fields":[{"label":"partnerUserID","value":"aa_sam_acme_com","mono":true},{"label":"partnerUserSecret","value":"••••••••••••••••••••••••••••••••a7c4","mono":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both into Awwtomation
+
+In Awwtomation, paste them into **partnerUserID** and **partnerUserSecret** and connect. Awwtomation checks them by reading your workspace list and shows how many workspaces the account can reach. New connections start read-only.
+
+</Step>
+
+</Steps>
+
+## Add Expensify to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Expensify** to open **Connect Expensify**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="expensify" />
+
+**Check and connect.** As you paste, the form checks the credential with Expensify and shows the account it reached, and whether the key can make changes or is read-only. **Connect Expensify** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Expensify while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Expensify connection Verified, labelled with your partnerUserID and the number of workspaces it can reach. Asking the AI to list your Expensify workspaces returns their names, types and your role on each.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Expensify did not accept these details","cause":"","fix":"A value was not copied whole, or you pasted your sign-in email instead of the partnerUserID. Open expensify.com/tools/integrations for a new pair and paste both values."},{"problem":"Not authorized to authenticate as user","cause":"","fix":"Expensify has not enabled acting on someone else's account for you. Ask concierge@expensify.com to enable it, and make sure you are a domain and workspace admin. Retrying will not help."},{"problem":"Expensify is limiting requests","cause":"","fix":"An account can send 5 requests every 10 seconds and 20 every 60 seconds. Wait a minute, then ask for one thing at a time. Too many calls at once can also look like a credentials error, so try again before making a new pair."},{"problem":"A date range is refused","cause":"","fix":"One range can cover at most a year, and a start date more than a year ago needs an end date. Ask for a shorter range, or several in turn."},{"problem":"A card tool is refused","cause":"","fix":"Card tools need the credentials of a domain admin on that domain. Make a pair while signed in as a domain admin and reconnect."},{"problem":"A PDF or Excel file is too large to return","cause":"","fix":"Files in those formats come back only when small. Export as CSV to read it in chat, or have Expensify email a link to the file, which is a write action."}]} />
+
+## Related links
+
+- [Expensify API documentation](https://integrations.expensify.com/Integration-Server/doc/)
+- [Expensify credentials screen](https://www.expensify.com/tools/integrations/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

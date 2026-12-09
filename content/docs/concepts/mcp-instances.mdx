@@ -1,0 +1,50 @@
+---
+title: MCP instances
+seoTitle: MCP instances and the tools they expose
+description: "What an MCP instance is in Awwtomation: the prefixed tools each verified connection exposes, the helpers that reach the rest of the API, and connection choice."
+---
+
+When a connection is verified, Awwtomation creates an MCP instance for it: the set of MCP tools that your AI client uses to talk to that provider. Every instance sits behind the same gateway URL, and the gateway adds a few account-wide tools of its own on top.
+
+## Tools on every connection
+
+Each provider's tools share a prefix, such as `klaviyo_`, `shopify_` or `stripe_`. Alongside the provider's everyday tools, every connection gets four helpers:
+
+| Tool | What it does |
+| --- | --- |
+| `<prefix>_connection_profile` | Reports the account behind the connection, its status, and the access mode and catalog that apply to you. |
+| `<prefix>_search_tools` | Searches the provider's full operation catalog by keyword. |
+| `<prefix>_describe_tool` | Returns the full input schema for one tool by name. |
+| `<prefix>_raw_operation` | Calls any operation in the catalog directly, by name. |
+
+The everyday tools are the curated set a model sees straight away. The rest of the catalog stays one search away, so a short default list does not cost you any reach. If a person has the **Full catalog**, every operation is loaded up front instead. See [access modes](/docs/concepts/access-modes/).
+
+When your access is Read, write operations are taken out of the list and a write sent through `raw_operation` is refused. The four helpers stay available either way.
+
+## Tools for the whole account
+
+| Tool | What it does |
+| --- | --- |
+| `list_connections` | Lists every connection the client can use, with its team, workspace, provider and a label. |
+| `setup_connector` | Starts setting up a new connector in a workspace. It answers with how the connector is set up, roughly how long it takes, any vendor approval or paid plan needed, and a one-time link to the connector's form. |
+
+`setup_connector` never takes a key or password as an argument. Those are only ever entered in Awwtomation's own form.
+
+## Several connections to the same provider
+
+A client can hold more than one connection to the same provider, for example two Klaviyo accounts in two workspaces. The provider's tools then take a `connection` argument naming which one to use. The client calls `list_connections` first to match a name such as "the EU store" to a connection ID.
+
+With only one connection to a provider, the `connection` argument is optional and defaults to that one.
+
+<Callout type="info">
+  Each call runs against the chosen connection's own credentials. Two connections to the same provider can never borrow each other's keys.
+</Callout>
+
+## Where instances show up in the app
+
+Your connections are listed under **My MCP**. Each one shows its account, sign-in, tool count, when it was last verified and last used, and buttons to **Reconnect** or **Delete connection**. **Usage** lists every tool call in one place.
+
+<Cards>
+  <Card title="Connections" href="/docs/concepts/connections/" description="How a credential becomes a verified connection." />
+  <Card title="Access modes" href="/docs/concepts/access-modes/" description="What decides read or write, curated or full." />
+</Cards>

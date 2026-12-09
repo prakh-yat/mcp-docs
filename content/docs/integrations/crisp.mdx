@@ -1,0 +1,109 @@
+---
+title: "Crisp"
+description: "Connect Crisp to read and send conversation messages, manage contacts and visitors, run campaigns, and use the helpdesk."
+slug: "crisp"
+authKind: "credentials"
+category: "Support & Messaging"
+providerDocsUrl: "https://docs.crisp.chat/guides/rest-api/authentication/website-token/"
+tagline: "Connect Crisp to read and send conversation messages, manage contacts and visitors, run campaigns, and use the helpdesk."
+---
+You paste three values into Awwtomation: your Crisp Website ID, which is a UUID, plus both halves of a website API token, the token identifier and the secret token key.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.crisp.chat/v1"},{"label":"Rate limits","value":"Website tokens are capped at 10,000 requests per day. Crisp also applies a load-balancer limit, a permissive API-global limiter and a stricter per-route limiter, so bursty polling on one route can return 429 well below the daily cap."}]} />
+
+## What you need
+
+- A Crisp workspace on any plan. Website tokens need no Marketplace account and no approval
+- Owner-level access to the workspace. Workspace Settings → Advanced configuration is hidden from ordinary operators
+- Somewhere safe to paste the token pair immediately, because Crisp shows the key exactly once
+
+## Get your Crisp credentials
+
+<Steps>
+
+<Step>
+
+### Open Workspace Settings
+
+Click **Settings** at the bottom of the left sidebar, then switch to the **Workspace Settings** tab.
+
+[Go to this page in Crisp](https://app.crisp.chat/settings/)
+
+</Step>
+
+<Step>
+
+### Copy your Website ID
+
+Open **Setup & Integrations** and click **Copy** next to **Website ID**. Copy the UUID, not the workspace display name above it.
+
+[Go to this page in Crisp](https://app.crisp.chat/settings/)
+
+<StepScreen console={{"name":"Crisp","theme":"light","brand":"#1972F5","sidebarDark":true,"nav":[{"label":"Inbox","icon":"Inbox","badge":"7"},{"label":"Contacts","icon":"Users"},{"label":"Campaigns","icon":"Megaphone"},{"label":"Helpdesk","icon":"BookOpen"},{"label":"Analytics","icon":"ChartBar"},{"label":"Plugins","icon":"Puzzle"},{"label":"Status Page","icon":"Activity"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search conversations, contacts","account":"Acme Supply","actions":["Availability","Notifications","Help"]}}} screen={{"url":"app.crisp.chat/settings/website/e93e****-65bb/setup/","sidebarActive":"Settings","breadcrumb":"Settings / Workspace Settings / Setup & Integrations","bodyTitle":"Setup & Integrations","bodySubtitle":"Install the chatbox and connect Crisp to your stack.","tabs":{"items":["Personal Settings","Workspace Settings"],"active":"Workspace Settings"},"elements":[{"kind":"kv","title":"Workspace","rows":[["Workspace name","Acme Supply"],["Website ID","e93e****-****-****-****-********65bb"],["Plan","Pro"]]},{"kind":"panel","title":"Website ID","fields":[{"label":"Website ID","value":"e93e****-****-****-****-********65bb","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]},{"kind":"note","text":"The same UUID appears as the /website/<id>/ segment of any dashboard URL."}]}} />
+
+</Step>
+
+<Step>
+
+### Generate a website API token
+
+Open **Advanced configuration** in the same **Workspace Settings** tab and scroll to the **API Token** section. Click **Generate Token**.
+
+<StepScreen console={{"name":"Crisp","theme":"light","brand":"#1972F5","sidebarDark":true,"nav":[{"label":"Inbox","icon":"Inbox","badge":"7"},{"label":"Contacts","icon":"Users"},{"label":"Campaigns","icon":"Megaphone"},{"label":"Helpdesk","icon":"BookOpen"},{"label":"Analytics","icon":"ChartBar"},{"label":"Plugins","icon":"Puzzle"},{"label":"Status Page","icon":"Activity"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search conversations, contacts","account":"Acme Supply","actions":["Availability","Notifications","Help"]}}} screen={{"url":"app.crisp.chat/settings/website/e93e****-65bb/advanced/","sidebarActive":"Settings","breadcrumb":"Settings / Workspace Settings / Advanced configuration","bodyTitle":"Advanced configuration","bodySubtitle":"Developer access, webhooks and data controls.","tabs":{"items":["Personal Settings","Workspace Settings"],"active":"Workspace Settings"},"elements":[{"kind":"banner","tone":"warn","text":"Only workspace owners can generate or revoke API tokens."},{"kind":"panel","title":"API Token","fields":[{"label":"Status","value":"No token generated yet","placeholder":null,"mono":false},{"label":"Tier","value":"website","placeholder":null,"mono":true}],"buttons":[{"label":"Generate Token","primary":true,"mark":true}]},{"kind":"panel","title":"MCP Server Token","fields":[{"label":"Status","value":"No token generated yet","mono":false}],"buttons":[{"label":"Generate Token","primary":false}]},{"kind":"note","text":"Generating a new token replaces the previous one for this workspace."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy both halves of the token pair
+
+Click **Copy credentials**, then paste the **identifier** and the **key** somewhere safe before you close the panel.
+
+<StepScreen console={{"name":"Crisp","theme":"light","brand":"#1972F5","sidebarDark":true,"nav":[{"label":"Inbox","icon":"Inbox","badge":"7"},{"label":"Contacts","icon":"Users"},{"label":"Campaigns","icon":"Megaphone"},{"label":"Helpdesk","icon":"BookOpen"},{"label":"Analytics","icon":"ChartBar"},{"label":"Plugins","icon":"Puzzle"},{"label":"Status Page","icon":"Activity"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search conversations, contacts","account":"Acme Supply","actions":["Availability","Notifications","Help"]}}} screen={{"url":"app.crisp.chat/settings/website/e93e****-65bb/advanced/","sidebarActive":"Settings","breadcrumb":"Settings / Workspace Settings / Advanced configuration","bodyTitle":"Advanced configuration","tabs":{"items":["Personal Settings","Workspace Settings"],"active":"Workspace Settings"},"elements":[{"kind":"modal","title":"Your API token","fields":[{"label":"Identifier","value":"8c84****-****-4b1e-****-a19f****72c1","mono":true},{"label":"Key","value":"9f2c****************************1d7a","mono":true}],"buttons":[{"label":"Close","primary":false},{"label":"Copy credentials","primary":true,"mark":true}]},{"kind":"banner","tone":"danger","text":"These credentials are only shown once. Copy them before closing."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste all three values into Awwtomation
+
+Fill **Website ID**, **Token Identifier** and **Token Key** in Awwtomation, then click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Crisp to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Crisp** to open **Connect Crisp**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="crisp" />
+
+**Check and connect.** As you paste, the form checks the credential with Crisp and shows the account it reached, and whether the key can make changes or is read-only. **Connect Crisp** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Crisp while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks Crisp as Connected, names the workspace it locked onto, and a first tool call such as listing recent conversations returns real threads instead of a 401.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized on every call","cause":"Identifier and key were pasted into each other's field, or extra whitespace was copied with the key.","fix":"Re-paste carefully. The identifier is the shorter left-hand value. If in doubt, generate a fresh token and reconnect."},{"problem":"403 on a workspace you can see in the dashboard","cause":"The Website ID belongs to a different workspace than the one the token was generated in. Website tokens are single-workspace.","fix":"Copy the Website ID from Setup & Integrations of the same workspace where you generated the token."},{"problem":"Requests start failing part-way through the day","cause":"Website tokens are capped at 10,000 requests per day, and a stricter per-route limiter sits on top of that.","fix":"Back off and retry after a pause. If you need a larger quota, move to a Marketplace plugin token instead of a website token."},{"problem":"Advanced configuration is not in the menu","cause":"You are signed in as an operator rather than an owner of the workspace.","fix":"Ask a workspace owner to generate the token, or have them raise your role."},{"problem":"You generated an MCP Server Token but Awwtomation wants a pair","cause":"The Advanced configuration page offers both an API Token and a separate MCP Server Token. Awwtomation uses the REST API pair.","fix":"Use Generate Token in the API Token section and copy the identifier and key it returns."}]} />
+
+## Related links
+
+- [Crisp API documentation](https://docs.crisp.chat/guides/rest-api/authentication/website-token/)
+- [Crisp credentials screen](https://app.crisp.chat/settings/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

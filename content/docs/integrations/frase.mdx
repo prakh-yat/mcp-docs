@@ -1,0 +1,113 @@
+---
+title: "Frase"
+description: "Connect Frase to research topics, build briefs, write and score articles, audit pages, track AI search visibility, and publish to your site."
+slug: "frase"
+authKind: "oauth"
+category: "Analytics & SEO"
+providerDocsUrl: "https://next.frase.io/api/docs"
+tagline: "Connect Frase to research topics, build briefs, write and score articles, audit pages, track AI search visibility, and publish to your site."
+---
+Nothing is typed into Awwtomation. You click Authorize with Frase, sign in to Frase and approve Awwtomation on the screen Frase shows. Awwtomation is already a registered Frase client, so there is no API key, developer app or callback URL to set up. If you prefer a key, one from Settings, API Keys in Frase can be pasted under More options instead.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://next.frase.io/api/v1"}]} />
+
+## What you need
+
+- A Frase account. Frase says API keys and AI connections work on every plan, including its free trial. Start one at signin-next.frase.io/sign-up if you have none
+- Pop-up blockers must allow the Frase sign-in window to open
+- Only if the AI should write, publish or spend credits: an owner or admin in Awwtomation to allow write actions
+
+## Get your Frase credentials
+
+<Steps>
+
+<Step>
+
+### Start the connection from Awwtomation
+
+Open the **Frase** connector in Awwtomation and click **Authorize with Frase**. There are no fields to fill in: no API key, no developer app and nothing to register.
+
+</Step>
+
+<Step>
+
+### Sign in to Frase in the pop-up
+
+The sign-in window opens on **next.frase.io**. Sign in with the Frase account the AI should work in, with your email, single sign-on or the other options Frase offers.
+
+[Go to this page in Frase](https://next.frase.io/sign-in)
+
+</Step>
+
+<Step>
+
+### Approve Awwtomation
+
+Frase shows a screen that says what you are approving, naming **Awwtomation**. Approve it, and the window closes by itself.
+
+</Step>
+
+<Step>
+
+### Check the connection
+
+The Frase card in Awwtomation reads **Connected**, with your organization's name and plan. Every Frase endpoint is a tool. `frase_site_overview` is a good first call, and `frase_research_and_brief` and `frase_generate_article` do the long jobs in one call. Writing, publishing and anything that spends credits wait until an owner or admin allows write actions in Awwtomation.
+
+<StepScreen console={{"name":"Frase","theme":"light","brand":"#059669","sidebarDark":false,"nav":[{"icon":"LayoutDashboard","label":"Home"},{"icon":"FileText","label":"Content"},{"icon":"Settings","label":"Settings"}],"topbar":{"account":"you@example.com","actions":[],"search":false}}} screen={{"bodyTitle":"Frase","breadcrumb":"Connectors / Frase","elements":[{"kind":"kv","title":"Connection","rows":[["Status","Connected"],["Organization","Acme Inc"],["Access","Read only until write actions are allowed"]]}],"sidebarActive":null,"url":"app.awwtomation.com"}} />
+
+</Step>
+
+<Step>
+
+### Optional: use an API key instead
+
+Only if you prefer a key to signing in. In Frase, open **Settings**, then **API Keys**, and create a key. Back in Awwtomation, open **More options** on the Frase connector and paste it into **Frase API key (instead of signing in)**. It starts with sk_live_ or sk_test_. A key can carry fewer permissions than a sign-in, so a call it lacks a permission for names the scope it needs.
+
+[Go to this page in Frase](https://next.frase.io/settings/api-keys)
+
+<StepScreen console={{"name":"Frase","theme":"light","brand":"#059669","sidebarDark":false,"nav":[{"icon":"LayoutDashboard","label":"Home"},{"icon":"FileText","label":"Content"},{"icon":"Settings","label":"Settings"}],"topbar":{"account":"you@example.com","actions":[],"search":false}}} screen={{"bodyTitle":"API Keys","breadcrumb":"Settings / API Keys","elements":[{"kind":"note","text":"Illustration only. Your Frase screen may look different. Copy the whole key: it starts with sk_live_ or sk_test_."}],"sidebarActive":"Settings","url":"next.frase.io/settings/api-keys"}} />
+
+</Step>
+
+</Steps>
+
+## Add Frase to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Frase** to open **Connect Frase**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Details.** Fill in the form:
+
+<ConnectFields slug="frase" />
+
+**Connect.** Click **Authorize with Frase**, sign in to Frase and approve the request. Frase signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Frase while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Frase shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="frase" notes={[{"scope":"mcp:full","why":"The one permission Frase offers for a sign-in. What the AI may actually do is still limited by Awwtomation: write actions stay off until an owner or admin allows them, and new connections start read-only."}]} />
+
+## Check the connection
+
+The Frase card in Awwtomation shows Connected with your organization's name. Asking the AI for the connection profile (`frase_connection_profile`) names the organization and plan, and asking for an overview of your site (`frase_site_overview`) returns its health and next actions rather than an authorization error.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The sign-in window never opens","cause":"A pop-up blocker is stopping the Frase sign-in window.","fix":"Allow pop-ups for Awwtomation in your browser and click Authorize with Frase again."},{"problem":"\"Your Frase sign-in has ended...\"","cause":"Frase no longer honours the sign-in, for example because it was revoked.","fix":"Reconnect Frase in Awwtomation: one click on Authorize with Frase and approve. Or connect with an API key."},{"problem":"\"Frase did not accept that API key\"","cause":"The key was copied in part, or it was revoked under Settings, API Keys.","fix":"Create a new key under Settings, API Keys, copy all of it (it starts with sk_live_ or sk_test_) and paste it again."},{"problem":"The AI says a scope is missing","cause":"The API key was made without that permission. Keys have their own scopes, such as read:content and write:content.","fix":"Create a key that has the scope named in the message, or reconnect Frase by signing in."},{"problem":"The AI says an allowance is used up","cause":"A task uses the same plan credits as in the app, and that pool is empty, or the month's API budget is spent.","fix":"Ask the AI for `frase_get_usage`, which shows what is left and when it refills, or upgrade in Frase. Waiting a few minutes will not help."},{"problem":"The AI says the rate limit is reached","cause":"Frase limits requests per minute and per hour by plan. The hourly limit can take up to an hour to clear.","fix":"Wait for the time Frase names, then ask again."},{"problem":"The AI asks which site you mean","cause":"A request needs a site and your organization has several.","fix":"Tell it the site's name or domain. A connection reaches every site in the organization."},{"problem":"Research or an article seems stuck","cause":"Frase runs these in the background, and they can take longer than one tool call.","fix":"Ask the AI to carry on. The tool says how to pick up the same job, which does not start another one or use another credit."}]} />
+
+## Related links
+
+- [Frase API documentation](https://next.frase.io/api/docs)
+- [Frase credentials screen](https://next.frase.io/settings/api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,124 @@
+---
+title: "eBay"
+description: "Connect eBay to manage listings and inventory, process orders and fulfillment, run promoted campaigns, and search products."
+slug: "ebay"
+authKind: "oauth"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developer.ebay.com/api-docs/static/oauth-authorization-code-grant.html"
+tagline: "Connect eBay to manage listings and inventory, process orders and fulfillment, run promoted campaigns, and search products."
+---
+You end up pasting your eBay Production keyset's App ID (Client ID) and Cert ID (Client Secret) plus the RuName string from your Redirect URL settings into Awwtomation, then approving the connection on eBay.
+
+<FactRow items={[{"label":"Setup time","value":"15 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.ebay.com"},{"label":"Rate limits","value":"Most Sell APIs default to around 5,000 calls per day per application. Your exact ceilings are listed under Application Growth Check in the developer portal."}]} />
+
+## What you need
+
+- A free eBay Developers Program account, registered at developer.ebay.com with an existing eBay user account
+- An eBay seller account on the marketplace you want to manage, for the Sell APIs
+- A Production keyset. New developer accounts are issued Sandbox keys first and must complete their developer account details before eBay releases Production keys
+- The Awwtomation callback URL shown on the eBay connect form, which goes into the RuName's 'Your auth accepted URL' field
+
+## Get your eBay credentials
+
+<Steps>
+
+<Step>
+
+### Open the Application Keys page
+
+Sign in at **developer.ebay.com**, open the **Hi, \<your name>** menu in the top right and choose **Application Keysets**. The direct link is developer.ebay.com/my/keys.
+
+[Go to this page in eBay](https://developer.ebay.com/my/keys)
+
+<StepScreen console={{"name":"eBay Developers Program","theme":"light","brand":"#3665F3","sidebarDark":false,"nav":[{"label":"Application Keysets","icon":"Key","section":"My Account"},{"label":"User Tokens","icon":"Shield","section":"My Account"},{"label":"Alerts & Notices","icon":"Bell","section":"My Account","badge":"2"},{"label":"Application Growth Check","icon":"ChartBar","section":"My Account"},{"label":"API Documentation","icon":"FileText","section":"Develop"},{"label":"API Explorer","icon":"Code","section":"Develop"},{"label":"Contact Us","icon":"Mail","section":"Support"}],"topbar":{"search":true,"searchPlaceholder":"Search developer.ebay.com","account":"Hi, Acme Store","actions":["Develop","Grow","Support"]}}} screen={{"url":"developer.ebay.com/my/keys","sidebarActive":"Application Keysets","breadcrumb":"My Account / Application Keys","bodyTitle":"Application Keys","bodySubtitle":"Keysets for your applications in the Sandbox and Production environments.","tabs":{"items":["Sandbox","Production"],"active":"Production"},"elements":[{"kind":"table","head":["Environment","App ID (Client ID)","Cert ID (Client Secret)","Status"],"rows":[[{"t":"Sandbox","sub":"Test data only"},"AcmeStor-Awwtomation-SBX-****9c1d","SBX-****-a4f2",{"pill":"Active","tone":"neutral"}],[{"t":"Production","sub":"Live listings and orders"},"AcmeStor-Awwtomation-PRD-****71ab","PRD-****-6e08",{"pill":"Active","tone":"success"}]]},{"kind":"toolbar","buttons":[{"label":"User Tokens","primary":false,"mark":false},{"label":"Create a keyset","primary":true,"mark":true}]},{"kind":"note","text":"Sandbox and Production are separate keysets. Awwtomation defaults to Production."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a Production keyset if you do not have one
+
+If the **Production** tab is empty, type an **Application Title** and click **Create a keyset**. Fill in your developer account contact details if eBay asks for them.
+
+[Go to this page in eBay](https://developer.ebay.com/my/keys)
+
+<StepScreen console={{"name":"eBay Developers Program","theme":"light","brand":"#3665F3","sidebarDark":false,"nav":[{"label":"Application Keysets","icon":"Key","section":"My Account"},{"label":"User Tokens","icon":"Shield","section":"My Account"},{"label":"Alerts & Notices","icon":"Bell","section":"My Account","badge":"2"},{"label":"Application Growth Check","icon":"ChartBar","section":"My Account"},{"label":"API Documentation","icon":"FileText","section":"Develop"},{"label":"API Explorer","icon":"Code","section":"Develop"},{"label":"Contact Us","icon":"Mail","section":"Support"}],"topbar":{"search":true,"searchPlaceholder":"Search developer.ebay.com","account":"Hi, Acme Store","actions":["Develop","Grow","Support"]}}} screen={{"url":"developer.ebay.com/my/keys?env=production","sidebarActive":"Application Keysets","breadcrumb":"My Account / Application Keys","bodyTitle":"Application Keys","bodySubtitle":"Keysets for your applications in the Sandbox and Production environments.","tabs":{"items":["Sandbox","Production"],"active":"Production"},"elements":[{"kind":"banner","tone":"warn","text":"Complete your developer account details before eBay issues Production keys."},{"kind":"empty","text":"You have no Production keysets","hint":"Create one to call the live eBay APIs."},{"kind":"panel","title":"Create a keyset","fields":[{"label":"Application Title","value":"Awwtomation","placeholder":"My application","mono":false}],"checks":[],"buttons":[{"label":"Create a keyset","primary":true,"mark":true}]},{"kind":"note","text":"Skip this step when a Production keyset already exists."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the App ID and Cert ID
+
+On the Production keyset copy **App ID (Client ID)** and **Cert ID (Client Secret)**. Leave **Dev ID** alone, Awwtomation does not use it.
+
+[Go to this page in eBay](https://developer.ebay.com/my/keys)
+
+<StepScreen console={{"name":"eBay Developers Program","theme":"light","brand":"#3665F3","sidebarDark":false,"nav":[{"label":"Application Keysets","icon":"Key","section":"My Account"},{"label":"User Tokens","icon":"Shield","section":"My Account"},{"label":"Alerts & Notices","icon":"Bell","section":"My Account","badge":"2"},{"label":"Application Growth Check","icon":"ChartBar","section":"My Account"},{"label":"API Documentation","icon":"FileText","section":"Develop"},{"label":"API Explorer","icon":"Code","section":"Develop"},{"label":"Contact Us","icon":"Mail","section":"Support"}],"topbar":{"search":true,"searchPlaceholder":"Search developer.ebay.com","account":"Hi, Acme Store","actions":["Develop","Grow","Support"]}}} screen={{"url":"developer.ebay.com/my/keys?env=production","sidebarActive":"Application Keysets","breadcrumb":"My Account / Application Keys / Production","bodyTitle":"Production Keyset","bodySubtitle":"Use these values to call the live eBay APIs.","tabs":{"items":["Sandbox","Production"],"active":"Production"},"elements":[{"kind":"kv","title":"Production keyset","rows":[["App ID (Client ID)","AcmeStor-Awwtomation-PRD-****71ab"],["Dev ID","1f2c****-8b30-4d7e"],["Cert ID (Client Secret)","PRD-****-6e08"],["Created","Mar 4, 2026"]]},{"kind":"toolbar","buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"User Tokens","primary":false,"mark":false}]},{"kind":"note","text":"Cert ID is a secret. Treat it like a password."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a RuName pointing at the Awwtomation callback
+
+Next to the Production **App ID (Client ID)** click **User Tokens**, then click **Add eBay Redirect URL**. Paste the Awwtomation callback URL into **Your auth accepted URL**, tick **OAuth Enabled**, and click **Save**.
+
+[Go to this page in eBay](https://developer.ebay.com/my/auth)
+
+<StepScreen console={{"name":"eBay Developers Program","theme":"light","brand":"#3665F3","sidebarDark":false,"nav":[{"label":"Application Keysets","icon":"Key","section":"My Account"},{"label":"User Tokens","icon":"Shield","section":"My Account"},{"label":"Alerts & Notices","icon":"Bell","section":"My Account","badge":"2"},{"label":"Application Growth Check","icon":"ChartBar","section":"My Account"},{"label":"API Documentation","icon":"FileText","section":"Develop"},{"label":"API Explorer","icon":"Code","section":"Develop"},{"label":"Contact Us","icon":"Mail","section":"Support"}],"topbar":{"search":true,"searchPlaceholder":"Search developer.ebay.com","account":"Hi, Acme Store","actions":["Develop","Grow","Support"]}}} screen={{"url":"developer.ebay.com/my/auth?env=production","sidebarActive":"User Tokens","breadcrumb":"My Account / User Tokens","bodyTitle":"Get a Token from eBay via Your Application","bodySubtitle":"Redirect URLs (RuNames) registered against AcmeStor-Awwtomation-PRD-****71ab.","tabs":{"items":["Sandbox","Production"],"active":"Production"},"elements":[{"kind":"banner","tone":"info","text":"You have no Redirect URLs. Click here to add one."},{"kind":"panel","title":"Add eBay Redirect URL","fields":[{"label":"Display Title","value":"Awwtomation","placeholder":null,"mono":false},{"label":"Your auth accepted URL","value":"https://app.awwtomation.com/api/providers/ebay/callback","placeholder":null,"mono":true},{"label":"Your auth declined URL","value":"https://app.awwtomation.com/oauth/declined","placeholder":"optional","mono":true},{"label":"Your privacy policy URL","value":"https://example.com/privacy","placeholder":null,"mono":true}],"checks":[{"label":"OAuth Enabled","checked":true,"hint":"Required for the authorization code flow."}],"buttons":[{"label":"Save","primary":true,"mark":true}]},{"kind":"note","text":"Saving generates the RuName, for example Acme_Store-AcmeStor-PRD-a1b2c3d4e-5f6g7h8i."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the RuName and finish in Awwtomation
+
+Copy the generated **RuName** string, not the URL above it. In Awwtomation paste the App ID, Cert ID and RuName, set **Marketplace** to `EBAY_US`, leave **Environment** blank, then click **Connect** and approve the permissions on eBay.
+
+</Step>
+
+</Steps>
+
+## Add eBay to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **eBay** to open **Connect eBay**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="ebay" />
+
+<CallbackUrl slug="ebay" />
+
+**Connect.** Click **Authorize with eBay**, sign in to eBay and approve the request. eBay signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in eBay while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+eBay shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="ebay" notes={[{"scope":"https://api.ebay.com/oauth/api_scope/sell.inventory","why":"Create and edit listings, offers and inventory items."},{"scope":"https://api.ebay.com/oauth/api_scope/sell.fulfillment","why":"Read orders and ship or cancel them."},{"scope":"https://api.ebay.com/oauth/api_scope/sell.account","why":"Read and update policies, store and account settings."},{"scope":"https://api.ebay.com/oauth/api_scope/sell.marketing","why":"Run promoted listings and promotions."},{"scope":"https://api.ebay.com/oauth/api_scope/sell.finances","why":"Read payouts and transaction reports."}]} />
+
+## Check the connection
+
+Awwtomation redirects you to eBay's consent screen. Approve it, and the connector card returns showing Connected with your eBay username and the marketplace you chose.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"invalid_client on connect","cause":"The App ID and Cert ID come from different keysets, or you pasted Sandbox keys while leaving Environment blank for production.","fix":"Take both values from the same Production keyset, or type 'sandbox' in the Environment field if you deliberately used Sandbox keys."},{"problem":"'The redirect_uri is invalid' or unauthorized_client","cause":"The RuName's 'Your auth accepted URL' does not exactly match the callback URL Awwtomation shows.","fix":"Edit the Redirect URL under User Tokens so the accepted URL matches character for character, including https and any trailing path, then save and retry."},{"problem":"You pasted a URL into the RuName field","cause":"RuName is an eBay-generated identifier, not the redirect URL itself.","fix":"Go back to User Tokens and copy the RuName string shown under the redirect entry."},{"problem":"The Production tab has no Create a keyset button","cause":"eBay has not released Production keys for the developer account yet.","fix":"Open your account details in the developer portal, complete the contact and business information, then reload the Application Keys page."},{"problem":"Insufficient permissions on a Sell API call","cause":"The consent grant predates a scope, or the eBay account is not a seller on that marketplace.","fix":"Disconnect and reconnect in Awwtomation so the consent screen re-requests every scope, and confirm the account is a registered seller on the chosen marketplace."}]} />
+
+## Related links
+
+- [eBay API documentation](https://developer.ebay.com/api-docs/static/oauth-authorization-code-grant.html)
+- [eBay credentials screen](https://developer.ebay.com/my/keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

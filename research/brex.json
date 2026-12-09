@@ -1,0 +1,307 @@
+{
+  "slug": "brex",
+  "credentialSummary": "You end up pasting one API token that you make in your Brex dashboard. It starts with bxt_, and Brex shows it only once.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Brex account where you are an account admin or card admin: only they can make an API token",
+    "Your company accepting Brex's developer terms, which the Developer page asks for the first time",
+    "Custom fields are in beta: an admin turns them on in Settings, Beta features. Accounting records are in alpha, by invitation from Brex"
+  ],
+  "console": {
+    "name": "Brex",
+    "entryUrl": "https://dashboard.brex.com/settings/developer",
+    "theme": "light",
+    "brand": "#000000",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Inc",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Expenses",
+        "icon": "ReceiptText"
+      },
+      {
+        "label": "Cards",
+        "icon": "CreditCard"
+      },
+      {
+        "label": "Accounts",
+        "icon": "Landmark"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the Developer page",
+      "body": "Sign in to Brex as an account admin or card admin and go to **Settings**, then **Developer**. If your company has not accepted Brex's developer terms yet, read and accept them here. Then click **Create Token**.",
+      "url": "https://dashboard.brex.com/settings/developer",
+      "screen": {
+        "url": "dashboard.brex.com/settings/developer",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Developer",
+        "bodyTitle": "API tokens",
+        "bodySubtitle": "Tokens that connect other tools to the Brex API.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create Token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "empty",
+            "text": "No tokens yet."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name it and pick its scopes",
+      "body": "Under **Token name** type `Awwtomation`. Under **Scopes**, each area has a choice of **None**, **Read only** or **Write**. Pick **Write** for what the AI should change, **Read only** for what it should only see, and **None** for the rest. Leave card numbers at **None**: Awwtomation never uses them. Scopes cannot be changed later.",
+      "url": "https://dashboard.brex.com/settings/developer",
+      "screen": {
+        "url": "dashboard.brex.com/settings/developer",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Developer / Create API token",
+        "bodyTitle": "Create API token",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Token name and scopes",
+            "rows": [
+              [
+                "Token name",
+                "Awwtomation"
+              ],
+              [
+                "Budgets",
+                "Read only"
+              ],
+              [
+                "Card Expenses",
+                "Write"
+              ],
+              [
+                "Cards",
+                "Write"
+              ],
+              [
+                "Company",
+                "Read only"
+              ],
+              [
+                "Transfers",
+                "Read only"
+              ],
+              [
+                "Users",
+                "Read only"
+              ],
+              [
+                "Vendors",
+                "Read only"
+              ]
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Write on Transfers lets the AI send real money. Brex has no sandbox for customers."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Allow access",
+      "body": "Brex lists what you picked. Check it and click **Allow Access**.",
+      "url": "https://dashboard.brex.com/settings/developer",
+      "screen": {
+        "url": "dashboard.brex.com/settings/developer",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Developer / Create API token",
+        "bodyTitle": "Create API token",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Brex Developer Portal would like to:",
+            "fields": [
+              {
+                "label": "Cards",
+                "value": "View and manage card data"
+              },
+              {
+                "label": "Vendors",
+                "value": "View vendor data"
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Allow Access",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Don't Allow",
+                "primary": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "Copy the token that starts with `bxt_`. This is the only time Brex shows it. If you lose it, make a new one.",
+      "url": "https://dashboard.brex.com/settings/developer",
+      "screen": {
+        "url": "dashboard.brex.com/settings/developer",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Developer / Create API token",
+        "bodyTitle": "Your token has been created",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Token",
+            "rows": [
+              [
+                "Awwtomation",
+                "bxt_****cvU"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Copy and store it securely. This is the only time you will see this token."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Connect in Awwtomation",
+      "body": "Paste the token into Awwtomation's Brex form and click **Connect Brex**. Awwtomation checks it with Brex and shows your company's name.",
+      "url": "https://developer.brex.com/guides/authentication"
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "companies.readonly and users.readonly",
+      "why": "Shows your company's name on the connection, and lets the AI look people up. Everything else still works without them."
+    },
+    {
+      "scope": "expenses.card.readonly and expenses.card",
+      "why": "Reading expenses for spend summaries and missing receipts, and writing memos and receipts."
+    },
+    {
+      "scope": "transactions.card.readonly, transactions.cash.readonly, accounts.card.readonly, accounts.cash.readonly, statements.card.readonly, statements.cash.readonly",
+      "why": "Settled card and cash transactions, balances and statements. All read only: Brex offers no write here."
+    },
+    {
+      "scope": "cards.readonly and cards",
+      "why": "Listing cards and their limits, and issuing, locking or ending them. Writing lets people spend real money."
+    },
+    {
+      "scope": "budgets.readonly and budgets",
+      "why": "Reading budgets and spend limits, and creating or changing them. Writing changes how much people may spend."
+    },
+    {
+      "scope": "transfers.readonly, transfers and incoming_transfers",
+      "why": "Reading transfers, and sending or pulling in money. Writing moves real money."
+    },
+    {
+      "scope": "vendors.readonly and vendors",
+      "why": "Reading vendors, and creating or changing them, including their bank details."
+    },
+    {
+      "scope": "linked_accounts.readonly",
+      "why": "The bank accounts linked to Brex, which incoming transfers pull from."
+    },
+    {
+      "scope": "users, departments, locations, titles, legal_entities, cost_centers (each with a .readonly form)",
+      "why": "People and company structure. Writing invites or changes people and edits the structure."
+    },
+    {
+      "scope": "travel.trips.readonly",
+      "why": "Trips and their bookings."
+    },
+    {
+      "scope": "fields.read, fields.write, field_values.read, field_values.write",
+      "why": "Custom fields, which are in beta at Brex: an admin turns them on in Settings, Beta features."
+    },
+    {
+      "scope": "accounting.record.read, accounting.record.write, accounting.integration.write",
+      "why": "Accounting records, which are in alpha at Brex and open by invitation."
+    },
+    {
+      "scope": "cards.pan",
+      "why": "Leave this at None. It reads full card numbers, and Awwtomation has no tool that uses it."
+    }
+  ],
+  "verify": "Awwtomation shows the Brex connector as Connected with your company's name, and says it is your live account, because Brex has no sandbox for customers. If your token cannot read the company it shows your email instead and says which scope to add next time.",
+  "troubleshooting": [
+    {
+      "problem": "Brex did not accept that token",
+      "cause": "The token was cut short or copied with something extra, it was revoked, its owner is no longer active, or it went 90 days without a call.",
+      "fix": "Make a new token under Settings, Developer, copy all of it, and connect again."
+    },
+    {
+      "problem": "A tool says it needs one of these Brex scopes",
+      "cause": "The token was made without that scope, and a token's scopes cannot change.",
+      "fix": "Make a new token with that area set to Read only or Write, then reconnect Brex in Awwtomation with it."
+    },
+    {
+      "problem": "Cash accounts or vendors answer that they need Brex business accounts, an admin, a bookkeeper or an AP clerk",
+      "cause": "Brex business accounts are not on for your company, or the token's owner cannot see them. Brex reports this as a 401, the same as a dead token.",
+      "fix": "Ask the account owner to turn on Brex business accounts, or make the token as someone with that access."
+    },
+    {
+      "problem": "Custom fields or accounting records answer 403 even with the scope",
+      "cause": "Custom fields are in beta and accounting records in alpha at Brex.",
+      "fix": "For custom fields, an admin goes to Settings, Beta features. For accounting records, email developer-support@brex.com."
+    },
+    {
+      "problem": "Brex's own tools say the server refused",
+      "cause": "Brex's own server needs a beta turned on, and an admin's token.",
+      "fix": "A Brex admin goes to Settings, Beta features, and selects Brex in AI assistants."
+    },
+    {
+      "problem": "A transaction I can see in Brex is not in the answer",
+      "cause": "Brex's API only returns settled transactions, and new ones can take a day to appear.",
+      "fix": "Check again once it has settled."
+    },
+    {
+      "problem": "A transfer stays pending approval",
+      "cause": "It was sent with approval_type MANUAL, or your Brex policy holds it for a cash admin.",
+      "fix": "Approve it in Brex, then check it with brex_get_transfer."
+    }
+  ],
+  "apiBaseUrl": "https://api.brex.com",
+  "rateLimits": "Brex allows 1,000 requests in 60 seconds, 1,000 transfers and 5,000 new cards in 24 hours, and 100 international wires in 24 hours, per account.",
+  "sources": [
+    "https://developer.brex.com/guides/authentication",
+    "https://developer.brex.com/guides/partner_authentication",
+    "https://developer.brex.com/guides/roles_permissions_scopes",
+    "https://developer.brex.com/guides/rate_limits",
+    "https://developer.brex.com/guides/idempotency",
+    "https://developer.brex.com/guides/pagination",
+    "https://developer.brex.com/guides/error_codes",
+    "https://developer.brex.com/guides/webhooks",
+    "https://developer.brex.com/guides/api-launch-stages",
+    "https://developer.brex.com/docs/mcp",
+    "https://developer.brex.com/docs/faq",
+    "https://developer.brex.com/changelog"
+  ]
+}

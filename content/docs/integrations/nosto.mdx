@@ -1,0 +1,111 @@
+---
+title: "Nosto"
+description: "Connect Nosto to read recommendations, search your catalog, update products, record orders, and manage shopper data and segments."
+slug: "nosto"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://docs.nosto.com/techdocs/apis/rest"
+tagline: "Connect Nosto to read recommendations, search your catalog, update products, record orders, and manage shopper data and segments."
+---
+You paste two values into Awwtomation from the Nosto admin: your account ID and a token, usually the API_APPS token. Each other token opens one more part of Nosto and is optional.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.nosto.com"},{"label":"Rate limits","value":"Nosto limits by query cost in points per second, and answers 429 with Retry-After when you go over."}]} />
+
+## What you need
+
+- A Nosto account you can sign in to at my.nosto.com
+- At least one API token. Nosto's help says tokens are created by its support or by some of its extensions, so if the row you need is missing, ask Nosto support
+- No app or redirect URL is needed
+
+## Get your Nosto credentials
+
+<Steps>
+
+<Step>
+
+### Copy your account ID
+
+Sign in at my.nosto.com. Your account ID is in the top right corner, under your shop name, and looks like `shopify-12345678`. Paste it into **Account ID** in Awwtomation. A link to the admin works too, since the ID comes right after my.nosto.com.
+
+[Go to this page in Nosto](https://my.nosto.com)
+
+<StepScreen console={{"name":"Nosto","theme":"light","brand":"#FF66BF","sidebarDark":false,"nav":[{"label":"Account Settings","icon":"Settings"}],"topbar":{"search":false,"account":"shopify-12345678","actions":[]}}} screen={{"url":"my.nosto.com","sidebarActive":"Account Settings","breadcrumb":"Nosto admin","bodyTitle":"Your account","elements":[{"kind":"panel","title":"Top right corner","fields":[{"label":"Account ID","value":"shopify-12345678","placeholder":null,"mono":true}],"buttons":[]}]}} />
+
+</Step>
+
+<Step>
+
+### Open Authentication Tokens
+
+Open **Account Settings**, then **Authentication Tokens**. Each row is one token, named by the part of Nosto it opens, such as `API_APPS` or `API_PRODUCTS`.
+
+[Go to this page in Nosto](https://my.nosto.com)
+
+<StepScreen console={{"name":"Nosto","theme":"light","brand":"#FF66BF","sidebarDark":false,"nav":[{"label":"Account Settings","icon":"Settings"}],"topbar":{"search":false,"account":"shopify-12345678","actions":[]}}} screen={{"url":"my.nosto.com","sidebarActive":"Account Settings","breadcrumb":"Account Settings / Authentication Tokens","bodyTitle":"Authentication Tokens","elements":[{"kind":"panel","title":"API_APPS","fields":[],"buttons":[{"label":"Decrypt","primary":false,"mark":false},{"label":"Revoke","primary":false,"mark":false}]},{"kind":"note","text":"Do not click Revoke: it stops every feature that relies on the token."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the API_APPS token
+
+On the **API_APPS** row, click **Decrypt** and copy the token from the pop-up. Paste it into **Apps token** in Awwtomation. If the row is not there, ask Nosto support for it through the chat in the admin. Say which API you want, why, and how many requests you expect.
+
+[Go to this page in Nosto](https://my.nosto.com)
+
+<StepScreen console={{"name":"Nosto","theme":"light","brand":"#FF66BF","sidebarDark":false,"nav":[{"label":"Account Settings","icon":"Settings"}],"topbar":{"search":false,"account":"shopify-12345678","actions":[]}}} screen={{"url":"my.nosto.com","sidebarActive":"Account Settings","breadcrumb":"Account Settings / Authentication Tokens","bodyTitle":"Authentication Tokens","elements":[{"kind":"panel","title":"API_APPS","fields":[{"label":"Token","value":"WI0j2oN7TgG4XXXXXXXXXXXXXXXXXXXX","placeholder":null,"mono":true}],"buttons":[{"label":"Decrypt","primary":false,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Add any other tokens you have
+
+In Awwtomation, open **More options** and paste any other tokens from the same page. `API_SEARCH` adds private search fields and Search Templates. `API_PRODUCTS` sends full product records. `API_EMAIL` handles the email blacklist, marketing consent and GDPR requests. `API_RATES` sets exchange rates. `API_SETTINGS` changes store settings. `API_LIM` reaches the LIM skill, on accounts that have it. You can skip them all and add them later by connecting again.
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+Click connect. Awwtomation tries the Apps and Search tokens straight away. Nosto has no read call for the other tokens, so Awwtomation tells you those are checked the first time a tool uses them.
+
+</Step>
+
+</Steps>
+
+## Add Nosto to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Nosto** to open **Connect Nosto**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="nosto" />
+
+**Check and connect.** As you paste, the form checks the credential with Nosto and shows the account it reached, and whether the key can make changes or is read-only. **Connect Nosto** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Nosto while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Nosto connection Verified and names the store when it can read a product. It also lists any token it could not check yet. Ask the AI for your best sellers from the last week, and it answers from your store.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Nosto did not accept the Apps token.\"","cause":"The token was copied in part, was revoked, or came from another row.","fix":"Open **Account Settings**, **Authentication Tokens**, click **Decrypt** on the **API_APPS** row and copy it again. A public token will not work."},{"problem":"There is no API_APPS row","cause":"Nosto's help says tokens are created by its support or by some extensions.","fix":"Ask Nosto support through the chat in the admin. Say which API you want, why, and how many requests you expect."},{"problem":"A tool says it needs a token this connection does not have","cause":"Each part of Nosto has its own token, and that one was not pasted.","fix":"Copy the token named in the message, connect Nosto again, and paste it under **More options**."},{"problem":"Awwtomation says search did not answer for this account","cause":"The account ID is wrong, or Search is not turned on for this store.","fix":"Check the account ID in the top right corner of the admin. If it is right, ask Nosto whether this store has Search."},{"problem":"A 429 from Nosto","cause":"Nosto limits requests by points per second, and a heavy query costs more points.","fix":"Wait a few seconds, then try again."}]} />
+
+## Related links
+
+- [Nosto API documentation](https://docs.nosto.com/techdocs/apis/rest)
+- [Nosto credentials screen](https://my.nosto.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

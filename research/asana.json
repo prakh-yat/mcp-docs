@@ -1,0 +1,278 @@
+{
+  "slug": "asana",
+  "credentialSummary": "You paste a single Asana Personal Access Token, generated in the Asana developer console and shown only once.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "An Asana account on any plan: Personal, Starter, Advanced or Enterprise.",
+    "The token acts as you. It reaches only the workspaces, teams and projects your own user can already see.",
+    "On Enterprise, an admin may have restricted app and token creation."
+  ],
+  "console": {
+    "name": "Asana developer console",
+    "entryUrl": "https://app.asana.com/0/my-apps",
+    "theme": "light",
+    "brand": "#F06A6A",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme Product Team",
+      "actions": [
+        "Create",
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Home",
+        "icon": "House"
+      },
+      {
+        "label": "My tasks",
+        "icon": "ListChecks"
+      },
+      {
+        "label": "Inbox",
+        "icon": "Inbox",
+        "badge": "3"
+      },
+      {
+        "label": "Reporting",
+        "icon": "ChartBar",
+        "section": "Insights"
+      },
+      {
+        "label": "Portfolios",
+        "icon": "Briefcase",
+        "section": "Insights"
+      },
+      {
+        "label": "Goals",
+        "icon": "Target",
+        "section": "Insights"
+      },
+      {
+        "label": "My apps",
+        "icon": "Puzzle",
+        "section": "Developer console"
+      },
+      {
+        "label": "Personal access tokens",
+        "icon": "Key",
+        "section": "Developer console"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the Asana developer console",
+      "body": "Go to **https://app.asana.com/0/my-apps**. From inside Asana, click your profile photo, then **My Settings → Apps → Manage Developer Apps**.",
+      "url": "https://app.asana.com/0/my-apps"
+    },
+    {
+      "title": "Create a new personal access token",
+      "body": "In the console sidebar click **Personal access tokens**, then click **+ Create new token**.",
+      "url": "https://app.asana.com/0/my-apps",
+      "screen": {
+        "url": "app.asana.com/0/my-apps",
+        "sidebarActive": "Personal access tokens",
+        "breadcrumb": "Developer console / Personal access tokens",
+        "bodyTitle": "Personal access tokens",
+        "bodySubtitle": "Tokens that authenticate scripts and integrations as your Asana user.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "+ Create new token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Created",
+              "Last used",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Reporting script",
+                  "sub": "2/1204****7c31"
+                },
+                "Mar 4, 2026",
+                "Aug 20, 2026",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "Old sheet sync",
+                  "sub": "2/1198****0ab4"
+                },
+                "Nov 2, 2025",
+                "Never",
+                {
+                  "pill": "Unused",
+                  "tone": "neutral"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Existing tokens stay listed here, so you can revoke one without touching the others."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the token and accept the API terms",
+      "body": "Type `Awwtomation` in **Token name**, tick **I agree to the Asana API Terms**, and click **Create token**.",
+      "url": "https://app.asana.com/0/my-apps",
+      "screen": {
+        "url": "app.asana.com/0/my-apps",
+        "sidebarActive": "Personal access tokens",
+        "breadcrumb": "Developer console / Personal access tokens",
+        "bodyTitle": "Personal access tokens",
+        "bodySubtitle": "Tokens that authenticate scripts and integrations as your Asana user.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "New access token",
+            "fields": [
+              {
+                "label": "Token name",
+                "value": "Awwtomation",
+                "mono": false
+              }
+            ],
+            "checks": [
+              {
+                "label": "I agree to the Asana API Terms",
+                "checked": true,
+                "hint": "Required before Create token becomes active."
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false
+              },
+              {
+                "label": "Create token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "There is no scope picker. The token inherits everything your Asana user can reach."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token into Awwtomation",
+      "body": "Click **Copy** in the dialog, then paste the string into Awwtomation's **Personal Access Token** field.",
+      "url": null,
+      "screen": {
+        "url": "app.asana.com/0/my-apps",
+        "sidebarActive": "Personal access tokens",
+        "breadcrumb": "Developer console / Personal access tokens",
+        "bodyTitle": "Personal access tokens",
+        "bodySubtitle": "Tokens that authenticate scripts and integrations as your Asana user.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "This token is shown once. Copy it before closing this dialog."
+          },
+          {
+            "kind": "modal",
+            "title": "Copy your token",
+            "fields": [
+              {
+                "label": "Personal access token",
+                "value": "2/1204****9f2c",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Done",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Asana treats token strings as opaque. The prefix may differ from the one shown here."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "full user access",
+      "why": "A personal access token has no scope selector. It can do anything your Asana user can do, across every workspace you belong to."
+    },
+    {
+      "scope": "dedicated service user",
+      "why": "To keep the connection off a person's account, create the token from a dedicated Asana user or an Enterprise service account invited only to the projects the MCP should reach."
+    }
+  ],
+  "verify": "The Asana connection shows Connected in Awwtomation and the Asana tools load. Listing your workspaces or the tasks assigned to you returns real Asana records.",
+  "troubleshooting": [
+    {
+      "problem": "You closed the dialog before copying the token",
+      "cause": "Asana reveals the full string once and never again.",
+      "fix": "Delete that entry on the Personal access tokens page and create a new token."
+    },
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The token was truncated on copy, or it has since been deleted from the developer console.",
+      "fix": "Open app.asana.com/0/my-apps, go to Personal access tokens, delete the old entry, create a fresh token and paste the whole string."
+    },
+    {
+      "problem": "403 Forbidden on a specific project",
+      "cause": "The token inherits your access, and your user is not a member of that project or team.",
+      "fix": "Add your user to the project or team in Asana, or generate the token from a user that already has access."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "The domain's per-minute quota was exceeded: 150 on free domains, 1,500 on paid, 60 for search.",
+      "fix": "Wait the number of seconds given in the Retry-After header before retrying. Early retries still count against the quota."
+    },
+    {
+      "problem": "The token works but sees none of your team's work",
+      "cause": "It was created from a personal Asana account that is not a member of the organisation's workspace.",
+      "fix": "Sign in to the Asana account that belongs to the organisation, switch to that workspace, and create the token again from app.asana.com/0/my-apps."
+    }
+  ],
+  "apiBaseUrl": "https://app.asana.com/api/1.0",
+  "rateLimits": "150 requests per minute on free domains and 1,500 per minute on paid domains. The search API is capped at 60 per minute. Over-limit calls return 429 with a Retry-After header.",
+  "sources": [
+    "https://developers.asana.com/docs/personal-access-token",
+    "https://developers.asana.com/docs/authentication",
+    "https://developers.asana.com/docs/rate-limits",
+    "https://docs.stackone.com/connectors/asana/guides/link-account/personal-access-token",
+    "https://www.merge.dev/blog/asana-personal-access-token",
+    "https://asana.com/brand"
+  ]
+}

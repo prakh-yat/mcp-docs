@@ -1,0 +1,91 @@
+---
+title: "Birdeye"
+description: "Connect Birdeye to read and reply to reviews, see reputation reports by location, and manage listings, contacts, surveys and tickets."
+slug: "birdeye"
+authKind: "credentials"
+category: "Support & Messaging"
+providerDocsUrl: "https://docs.birdeye.com/api/introduction"
+tagline: "Connect Birdeye to read and reply to reviews, see reputation reports by location, and manage listings, contacts, surveys and tickets."
+---
+You paste two values into Awwtomation, both from one Birdeye page: the API key and the Business ID, under Settings, Integrations, API.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.birdeye.com/resources"},{"label":"Rate limits","value":"Set per API key and not published. Ask Birdeye support for your limit. Above it Birdeye answers 429."}]} />
+
+## What you need
+
+- A Birdeye account with API access. If Birdeye answers that your key is not activated, Birdeye support or your rep can turn it on
+- A sign-in that can open Settings in Birdeye, usually an account owner or admin
+- If you have several locations, your main account's Business ID: its locations come with it
+
+## Get your Birdeye credentials
+
+<Steps>
+
+<Step>
+
+### Open the API page in Birdeye
+
+Sign in to [Birdeye](https://app.birdeye.com/dashboard/), click **Settings** in the left rail, open **Integrations**, then choose **API**. On some older accounts the same details are under **Account**, then **Developers**.
+
+[Go to this page in Birdeye](https://app.birdeye.com/dashboard/)
+
+<StepScreen console={{"name":"Birdeye","theme":"light","brand":"#1976D2","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"Home"},{"label":"Reviews","icon":"Star"},{"label":"Listings","icon":"MapPin"},{"label":"Surveys","icon":"FileText"},{"label":"Inbox","icon":"Send"},{"label":"Reports","icon":"BarChart"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Dental","actions":["Help"]}}} screen={{"url":"app.birdeye.com","sidebarActive":"Settings","breadcrumb":"Settings / Integrations / API","bodyTitle":"API","elements":[{"kind":"toolbar","buttons":[{"label":"Generate API key","primary":true,"mark":true}]},{"kind":"empty","text":"No API key yet","hint":"Generate a key to use the Birdeye API."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the API key and the Business ID
+
+If a key is already there, use it. If not, click **Generate API key**. Copy the **API key**, then the **Business ID**, the long number shown with it. If you have several locations, use the number from your main account, not one location.
+
+[Go to this page in Birdeye](https://app.birdeye.com/dashboard/)
+
+<StepScreen console={{"name":"Birdeye","theme":"light","brand":"#1976D2","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"Home"},{"label":"Reviews","icon":"Star"},{"label":"Listings","icon":"MapPin"},{"label":"Surveys","icon":"FileText"},{"label":"Inbox","icon":"Send"},{"label":"Reports","icon":"BarChart"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Dental","actions":["Help"]}}} screen={{"url":"app.birdeye.com","sidebarActive":"Settings","breadcrumb":"Settings / Integrations / API","bodyTitle":"API","elements":[{"kind":"panel","title":"API key","fields":[{"label":"API key","value":"••••••••••••••••••••••••a7c4","mono":true,"mark":true},{"label":"Business ID","value":"169744180007807","mono":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both into Awwtomation
+
+In Awwtomation, paste them into **API key** and **Business ID** and connect. Awwtomation checks them with Birdeye and shows your business name. Under **More options** you can add the email you sign in to Birdeye with: some insight reports and ticket comments ask who is asking.
+
+</Step>
+
+</Steps>
+
+## Add Birdeye to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Birdeye** to open **Connect Birdeye**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="birdeye" />
+
+**Check and connect.** As you paste, the form checks the credential with Birdeye and shows the account it reached, and whether the key can make changes or is read-only. **Connect Birdeye** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Birdeye while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Birdeye connection Verified with your business's name. Asking the AI how your reviews are doing returns your ratings and reviews per site.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Birdeye says this API key is not activated","cause":"","fix":"API access is not switched on for this key. Ask Birdeye support or your rep to turn it on, then connect again."},{"problem":"Birdeye refused this API key","cause":"","fix":"The key was changed or not copied whole. Copy it again from Settings, Integrations, API."},{"problem":"Birdeye does not know the Business ID","cause":"","fix":"Copy the Business ID from the same page as the key. It is a long number, and a key from one account cannot open another account's number."},{"problem":"Birdeye's rate limit was reached","cause":"","fix":"Birdeye sets a limit per key and does not publish it. Wait a minute and try again, or ask Birdeye support what your limit is."},{"problem":"The AI sees fewer reviews than Birdeye shows","cause":"","fix":"Birdeye returns only featured reviews unless asked for all. Ask the AI for all reviews, which it sends as statuses all."}]} />
+
+## Related links
+
+- [Birdeye API documentation](https://docs.birdeye.com/api/introduction)
+- [Birdeye credentials screen](https://app.birdeye.com/dashboard/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

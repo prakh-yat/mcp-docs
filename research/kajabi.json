@@ -1,0 +1,173 @@
+{
+  "slug": "kajabi",
+  "credentialSummary": "You paste the Client ID and Client Secret of a Kajabi User API Key created on Settings, Public API.",
+  "difficulty": "moderate",
+  "timeEstimate": "6 min",
+  "prerequisites": [
+    "Kajabi Pro plan, or the Public API add-on at $25/mo enabled by support@kajabi.com on a lower plan",
+    "Owner or Subowner role. Only Owners and Subowners can create API keys",
+    "A Kajabi account user to attach the key to. The key acts as that user"
+  ],
+  "console": {
+    "name": "Kajabi",
+    "entryUrl": "https://app.kajabi.com/admin/settings/public_api",
+    "theme": "light",
+    "brand": "#1F1F1E",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Northside Studio",
+      "actions": ["View site", "Help", "Notifications"]
+    },
+    "nav": [
+      {"label": "Dashboard", "icon": "House"},
+      {"label": "Products", "icon": "Boxes"},
+      {"label": "Sales", "icon": "CreditCard"},
+      {"label": "Website", "icon": "Globe"},
+      {"label": "Marketing", "icon": "Megaphone"},
+      {"label": "Contacts", "icon": "Users"},
+      {"label": "Analytics", "icon": "ChartBar"},
+      {"label": "Settings", "icon": "Settings", "section": "Account"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Check that the Public API is on your plan",
+      "body": "The Public API ships with the **Pro** plan and is a **$25/mo** add-on on every other plan. Email support@kajabi.com to have it switched on.",
+      "url": "https://help.kajabi.com/articles/api-integrations/public-api/using-kajabis-public-api",
+      "screen": null
+    },
+    {
+      "title": "Open Settings, then Public API",
+      "body": "Click **Settings** at the bottom of the left nav, then open **Public API**. Existing keys are listed under **User API Keys**.",
+      "url": "https://app.kajabi.com/admin/settings/public_api",
+      "screen": {
+        "url": "app.kajabi.com/admin/settings/public_api",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Public API",
+        "bodyTitle": "Public API",
+        "bodySubtitle": "Create and manage the API keys other software uses to reach this Kajabi site.",
+        "tabs": {
+          "items": ["Account Details", "Site Details", "Users", "Billing", "Public API", "Webhooks"],
+          "active": "Public API"
+        },
+        "elements": [
+          {"kind": "banner", "tone": "info", "text": "Only Owners and Subowners can create API keys."},
+          {"kind": "toolbar", "buttons": [{"label": "Create User API Key", "primary": true, "mark": true}]},
+          {"kind": "table", "head": ["Name", "User", "Created", "Status"],
+           "rows": [
+             [{"t": "Reporting script", "sub": "view: permissions only"}, "Billy Hunter", "Jan 12, 2026", {"pill": "Active", "tone": "success"}],
+             [{"t": "Old Zapier key", "sub": "Rotated"}, "Billy Hunter", "Aug 2, 2025", {"pill": "Revoked", "tone": "danger"}]
+           ]},
+          {"kind": "note", "text": "Each row carries a Rotate and a Delete control on the right."}
+        ]
+      }
+    },
+    {
+      "title": "Create a User API Key",
+      "body": "Click **Create User API Key**, name the key `Awwtomation`, and pick the **User** it acts as. Tick the permissions Awwtomation needs and click **Create**.",
+      "url": "https://app.kajabi.com/admin/settings/public_api",
+      "screen": {
+        "url": "app.kajabi.com/admin/settings/public_api",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Public API",
+        "bodyTitle": "Public API",
+        "elements": [
+          {"kind": "modal", "title": "Create User API Key",
+           "fields": [
+             {"label": "Name", "value": "Awwtomation", "placeholder": "Enter a name for the key", "mono": false},
+             {"label": "User", "value": "Billy Hunter (Owner)", "placeholder": null, "mono": false}
+           ],
+           "checks": [
+             {"label": "view:contacts", "checked": true, "hint": "Read contacts and tags"},
+             {"label": "view:customers", "checked": true, "hint": "Read customers and granted offers"},
+             {"label": "view:offers", "checked": true, "hint": null},
+             {"label": "view:orders", "checked": true, "hint": null},
+             {"label": "view:transactions", "checked": true, "hint": null},
+             {"label": "create:contacts", "checked": false, "hint": "Only needed for write-back"}
+           ],
+           "buttons": [
+             {"label": "Cancel", "primary": false, "mark": false},
+             {"label": "Create", "primary": true, "mark": true}
+           ]},
+          {"kind": "note", "text": "The dialog states it will generate API credentials, a client_id and a client_secret, for the selected user."}
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and Client Secret",
+      "body": "Find the new card headed **Awwtomation** on the **Public API** page and copy **Client ID** and **Client Secret**.",
+      "url": "https://app.kajabi.com/admin/settings/public_api",
+      "screen": {
+        "url": "app.kajabi.com/admin/settings/public_api",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Public API",
+        "bodyTitle": "Public API",
+        "elements": [
+          {"kind": "banner", "tone": "warn", "text": "Rotating or deleting a key invalidates every access token granted with it."},
+          {"kind": "kv", "title": "Awwtomation", "rows": [["Client ID", "b7f2c1****a9d4"], ["Client secret", "kjb_sec_****3f8e"], ["User", "Billy Hunter"], ["Created", "Mar 4, 2026"]]},
+          {"kind": "toolbar", "buttons": [
+            {"label": "Copy", "primary": true, "mark": true},
+            {"label": "Rotate", "primary": false, "mark": false},
+            {"label": "Delete", "primary": false, "mark": false}
+          ]},
+          {"kind": "note", "text": "Both values stay readable on this card, so you can come back for them."}
+        ]
+      }
+    },
+    {
+      "title": "Paste both values into Awwtomation",
+      "body": "Put the Client ID in **Client ID** and the Client Secret in **Client Secret**, then click connect.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {"scope": "view:contacts", "why": "Backs the contact list, lookup and tag tools."},
+    {"scope": "view:customers", "why": "Reads customers and the offers granted to them."},
+    {"scope": "view:offers", "why": "Resolves purchases and orders to what was actually sold."},
+    {"scope": "view:orders", "why": "Powers the order and order-item tools."},
+    {"scope": "view:transactions", "why": "Required for revenue and payout reporting."},
+    {"scope": "create:contacts and update:contacts", "why": "Only tick these if Awwtomation should write contacts back into Kajabi. Read-only setups can leave them off."}
+  ],
+  "verify": "Awwtomation marks Kajabi as Connected and resolves your site name. The first call it makes is GET https://api.kajabi.com/v1/me with the minted bearer token.",
+  "troubleshooting": [
+    {
+      "problem": "400 or 401 from /v1/oauth/token",
+      "cause": "The pair is wrong, has been rotated, or you pasted the legacy API Key and API Secret from Settings, Account Details. That older pair is the Zapier credential and does not work against the v1 public API.",
+      "fix": "Re-copy both values from Settings, Public API. If the key was rotated, every previously issued access token is dead, so paste the new pair."
+    },
+    {
+      "problem": "403 insufficient permission to access the resource",
+      "cause": "The User API Key was created without the permission checkbox that endpoint needs.",
+      "fix": "Delete the key and create a new one with the missing view: permissions ticked. Permissions on an existing key cannot be edited in place."
+    },
+    {
+      "problem": "No Public API item under Settings",
+      "cause": "The account is not on Pro and has no API add-on, or you are signed in below Subowner level.",
+      "fix": "Ask an Owner to create the key, and email support@kajabi.com to add the $25/mo Public API add-on if you are not on Pro."
+    },
+    {
+      "problem": "Everything breaks right after someone clicks Rotate",
+      "cause": "Rotate issues a fresh secret and invalidates every access token minted from the old pair.",
+      "fix": "Copy the new Client ID and Client Secret from the key card and re-paste them into Awwtomation."
+    },
+    {
+      "problem": "Calls stop working a few hours after connecting",
+      "cause": "The access token from the client_credentials grant is short-lived and expires.",
+      "fix": "Nothing to change in Awwtomation, which re-mints tokens server-side. If it persists, the key was rotated or deleted in Kajabi."
+    }
+  ],
+  "apiBaseUrl": "https://api.kajabi.com/v1",
+  "rateLimits": null,
+  "sources": [
+    "https://help.kajabi.com/api-reference/authentication",
+    "https://help.kajabi.com/api-reference/introduction.md",
+    "https://help.kajabi.com/articles/api-integrations/public-api/using-kajabis-public-api",
+    "https://help.kajabi.com/articles/api-integrations/public-api/using-kajabis-public-api.md",
+    "https://help.kajabi.com/openapi.yaml",
+    "https://help.kajabi.com/llms.txt",
+    "https://developers.kajabi.com"
+  ]
+}

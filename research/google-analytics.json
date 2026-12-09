@@ -1,0 +1,249 @@
+{
+  "slug": "google-analytics",
+  "credentialSummary": "You end up with two values from one Google Cloud OAuth client, the Client ID (…apps.googleusercontent.com) and the Client secret (GOCSPX-…), which you paste into Awwtomation's OAuth Client ID and OAuth Client Secret fields.",
+  "difficulty": "moderate",
+  "timeEstimate": "12 min",
+  "prerequisites": [
+    "A Google account with at least Viewer access on the GA4 property you want to read",
+    "A Google Cloud project you can edit. The free tier is fine, because the Analytics APIs cost nothing",
+    "The Awwtomation callback URL, copied from the connector screen before you start",
+    "Editor or Owner on the Cloud project, so you can enable APIs and create OAuth clients"
+  ],
+  "console": {
+    "name": "Google Cloud console",
+    "entryUrl": "https://console.cloud.google.com/auth/clients",
+    "theme": "light",
+    "brand": "#0B57D0",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search (/) for resources, docs, products, and more",
+      "account": "awwtomation-analytics",
+      "actions": ["Gemini", "Cloud Shell", "Notifications", "Help", "Support"]
+    },
+    "nav": [
+      {"label": "Enabled APIs & services", "icon": "Layers", "section": "APIs & Services"},
+      {"label": "Library", "icon": "Boxes", "section": "APIs & Services"},
+      {"label": "Credentials", "icon": "Key", "section": "APIs & Services"},
+      {"label": "Page usage agreements", "icon": "FileText", "section": "APIs & Services"},
+      {"label": "Domain verification", "icon": "Globe", "section": "APIs & Services"},
+      {"label": "Overview", "icon": "House", "section": "Google Auth Platform"},
+      {"label": "Branding", "icon": "Palette", "section": "Google Auth Platform"},
+      {"label": "Audience", "icon": "Users", "section": "Google Auth Platform"},
+      {"label": "Clients", "icon": "Key", "section": "Google Auth Platform"},
+      {"label": "Data access", "icon": "Shield", "section": "Google Auth Platform"},
+      {"label": "Verification center", "icon": "BadgeCheck", "section": "Google Auth Platform"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Pick or create a Google Cloud project",
+      "body": "Open the Google Cloud console and click the **project picker** in the top bar. Select an existing project, or click **New project** and name it `awwtomation-analytics`.",
+      "url": "https://console.cloud.google.com/projectcreate"
+    },
+    {
+      "title": "Enable both Analytics APIs",
+      "body": "Go to **APIs & Services → Library**, search for **Google Analytics Data API** and click **Enable**. Return to the library and do the same for the **Google Analytics Admin API**.",
+      "url": "https://console.cloud.google.com/apis/library",
+      "screen": {
+        "url": "console.cloud.google.com/apis/library/analyticsdata.googleapis.com",
+        "sidebarActive": "Library",
+        "breadcrumb": "APIs & Services / Library / Product details",
+        "bodyTitle": "Google Analytics Data API",
+        "bodySubtitle": "Accesses report data in Google Analytics.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {"label": "Enable", "primary": true, "mark": true},
+              {"label": "Try this API", "primary": false, "mark": false}
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Additional details",
+            "rows": [
+              ["Type", "APIs & services"],
+              ["Last updated", "Aug 12, 2026"],
+              ["Category", "Analytics, Google Enterprise APIs"],
+              ["Service name", "analyticsdata.googleapis.com"]
+            ]
+          },
+          {
+            "kind": "table",
+            "head": ["API", "Status", "Requests (30d)"],
+            "rows": [
+              ["Google Analytics Data API", {"pill": "Not enabled", "tone": "neutral"}, "0"],
+              ["Google Analytics Admin API", {"pill": "Not enabled", "tone": "neutral"}, "0"]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Both APIs must be enabled on the same project that will own the OAuth client."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Fill in Branding, then publish the app",
+      "body": "Open **Google Auth Platform → Branding** and enter the **App name** and **User support email**. Open **Audience**, set **User type** to **External**, and click **Publish app**.",
+      "url": "https://console.cloud.google.com/auth/audience",
+      "screen": {
+        "url": "console.cloud.google.com/auth/audience",
+        "sidebarActive": "Audience",
+        "breadcrumb": "Google Auth Platform / Audience",
+        "bodyTitle": "Audience",
+        "bodySubtitle": "Choose who can access your app and manage your test users.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Your app is in Testing. Refresh tokens issued to test users expire after 7 days."
+          },
+          {
+            "kind": "kv",
+            "title": "Publishing status",
+            "rows": [
+              ["User type", "External"],
+              ["Publishing status", "Testing"],
+              ["Test users", "1 of 100"]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {"label": "Publish app", "primary": true, "mark": true},
+              {"label": "Back to testing", "primary": false, "mark": false}
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Publishing needs no Google review. It adds a one-time unverified-app screen where you click Advanced and continue."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a Web application OAuth client",
+      "body": "Go to **Google Auth Platform → Clients** and click **Create client**. Set **Application type** to **Web application**, name it `Awwtomation`, then click **Add URI** under **Authorized redirect URIs** and paste the callback URL copied from Awwtomation.",
+      "url": "https://console.cloud.google.com/auth/clients/create",
+      "screen": {
+        "url": "console.cloud.google.com/auth/clients/create",
+        "sidebarActive": "Clients",
+        "breadcrumb": "Google Auth Platform / Clients / Create client",
+        "bodyTitle": "Create OAuth client ID",
+        "bodySubtitle": "A client ID is used to identify a single app to Google's OAuth servers.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Client details",
+            "fields": [
+              {"label": "Application type", "value": "Web application", "placeholder": null, "mono": false},
+              {"label": "Name", "value": "Awwtomation", "placeholder": null, "mono": false},
+              {"label": "Authorized JavaScript origins", "value": "", "placeholder": "https://www.example.com", "mono": true},
+              {"label": "Authorized redirect URIs", "value": "https://app.awwtomation.com/api/providers/google/callback", "placeholder": "https://", "mono": true}
+            ],
+            "checks": [],
+            "buttons": [
+              {"label": "Add URI", "primary": false, "mark": false},
+              {"label": "Create", "primary": true, "mark": true}
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Google matches the redirect URI character for character, including any trailing slash."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and secret into Awwtomation",
+      "body": "Copy both values from the **OAuth client created** dialog before you close it. Paste them into Awwtomation's **OAuth Client ID** and **OAuth Client Secret** fields, click **Connect**, and pick the Google account with access to your GA4 property.",
+      "url": "https://console.cloud.google.com/auth/clients",
+      "screen": {
+        "url": "console.cloud.google.com/auth/clients",
+        "sidebarActive": "Clients",
+        "breadcrumb": "Google Auth Platform / Clients",
+        "bodyTitle": "Clients",
+        "bodySubtitle": "OAuth clients that can request tokens for this project.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "OAuth client created",
+            "fields": [
+              {"label": "Client ID", "value": "418***-a7f2q****.apps.googleusercontent.com", "mono": true},
+              {"label": "Client secret", "value": "GOCSPX-****************9d1c", "mono": true}
+            ],
+            "buttons": [
+              {"label": "Download JSON", "primary": false, "mark": false},
+              {"label": "OK", "primary": true, "mark": true}
+            ]
+          },
+          {
+            "kind": "table",
+            "head": ["Name", "Type", "Client ID", "Status", "Creation date"],
+            "rows": [
+              [
+                {"t": "Awwtomation", "sub": "Web application"},
+                "Web application",
+                "418***-a7f2q****",
+                {"pill": "Enabled", "tone": "success"},
+                "Mar 4, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Google stores only a hash of the secret. Once this dialog closes it shows the last four characters and nothing more."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "https://www.googleapis.com/auth/analytics.readonly",
+      "why": "Every report, realtime query, metadata lookup and property listing Awwtomation performs."
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/analytics.edit",
+      "why": "Only needed for the write-side Admin API tools such as creating custom dimensions, key events, audiences or data streams. Drop it if you want a read-only connection."
+    }
+  ],
+  "verify": "Awwtomation lists your GA4 properties by name after the consent screen, and asking for last week's sessions by channel returns numbers that match the Google Analytics UI.",
+  "troubleshooting": [
+    {
+      "problem": "Error 400: redirect_uri_mismatch",
+      "cause": "The Authorized redirect URI on the OAuth client is not byte-identical to the callback Awwtomation sends.",
+      "fix": "Copy the callback straight out of Awwtomation, paste it into Google Auth Platform → Clients → your client → Authorized redirect URIs, save, and retry. Changes can take a few minutes to propagate."
+    },
+    {
+      "problem": "The connection works for a week, then fails with invalid_grant",
+      "cause": "The OAuth app is still in Testing, so Google expires its refresh tokens after exactly 7 days.",
+      "fix": "Google Auth Platform → Audience → Publish app, then reconnect once in Awwtomation to mint a fresh refresh token."
+    },
+    {
+      "problem": "403 accessNotConfigured or SERVICE_DISABLED",
+      "cause": "The Analytics Data API or the Analytics Admin API was never enabled on the project that owns this client.",
+      "fix": "APIs & Services → Library, enable both Google Analytics Data API and Google Analytics Admin API on the same project, then retry."
+    },
+    {
+      "problem": "Connected, but no properties are listed",
+      "cause": "The Google account you consented with has no GA4 access, or you picked the wrong account at the chooser.",
+      "fix": "Give that account at least Viewer on the property in GA4 Admin → Property access management, then disconnect and reconnect."
+    },
+    {
+      "problem": "429 RESOURCE_EXHAUSTED on big date ranges",
+      "cause": "Wide reports burn core tokens fast on standard properties.",
+      "fix": "Narrow the date range or the number of dimensions, or spread requests out. The hourly bucket refills every hour."
+    }
+  ],
+  "apiBaseUrl": "https://analyticsdata.googleapis.com/v1beta",
+  "rateLimits": "Standard (free) GA4 properties get 200,000 Data API core tokens per property per day, 40,000 per hour, and at most 10 concurrent requests.",
+  "sources": [
+    "https://developers.google.com/analytics/devguides/reporting/data/v1/quotas",
+    "https://developers.google.com/analytics/devguides/reporting/data/v1/quickstart-client-libraries",
+    "https://support.google.com/cloud/answer/15549257?hl=en",
+    "https://developers.google.com/identity/protocols/oauth2/web-server"
+  ]
+}

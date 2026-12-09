@@ -1,0 +1,84 @@
+---
+title: "CreatorIQ"
+description: "Connect CreatorIQ to manage creators and campaigns, run performance reports, track links and promo code sales, review payouts and check brand safety."
+slug: "creatoriq"
+authKind: "credentials"
+category: "Ads & Social"
+providerDocsUrl: "https://apidocs.creatoriq.com"
+tagline: "Connect CreatorIQ to manage creators and campaigns, run performance reports, track links and promo code sales, review payouts and check brand safety."
+---
+You paste one value into Awwtomation: the API key CreatorIQ's team issues for your account.
+
+<FactRow items={[{"label":"Setup time","value":"2 min once you have the key"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://apis.creatoriq.com"},{"label":"Rate limits","value":"5 requests a second and 100,000 requests a day, per API key. Over the limit it answers 429."}]} />
+
+## What you need
+
+- A CreatorIQ account. The API works on your account's own data, so it is for existing customers, or for teams CreatorIQ's sales team has given a sandbox
+- An API key from CreatorIQ. There is no page to make one yourself: your account manager issues it, or you can ask at support@creatoriq.com
+
+## Get your CreatorIQ credentials
+
+<Steps>
+
+<Step>
+
+### Ask CreatorIQ for an API key
+
+CreatorIQ issues API keys through its team, so this step is a message rather than a settings page. Ask your CreatorIQ account manager, or email **support@creatoriq.com**. If you are new to CreatorIQ, write to **sales@creatoriq.com**, who can also set up a sandbox. Say whether you want a partner level key, which reaches the whole account, or a division level key, which reaches one division. If someone on your team already has a key for this purpose, you can use that one.
+
+[Go to this page in CreatorIQ](https://apidocs.creatoriq.com/docs/ciq-api-documentation/05lf89tv60rvy-introduction-to-api-keys)
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+In Awwtomation, paste the key into **CreatorIQ API key** and connect. CreatorIQ does not share account names with its API, so you can type one under **More options** to tell connections apart. Awwtomation checks the key by reading your list of creator statuses, which changes nothing.
+
+</Step>
+
+<Step>
+
+### Decide what the AI may change
+
+New connections start read-only. CreatorIQ keys have no read-only setting of their own, so this is what keeps an AI to reading. Leave writes off unless you want it to change records, because the message tools email real creators and the payment settings tools change what a creator is paid.
+
+</Step>
+
+</Steps>
+
+## Add CreatorIQ to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **CreatorIQ** to open **Connect CreatorIQ**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="creatoriq" />
+
+**Check and connect.** As you paste, the form checks the credential with CreatorIQ and shows the account it reached, and whether the key can make changes or is read-only. **Connect CreatorIQ** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in CreatorIQ while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the CreatorIQ connection Verified. If the key sees one division, its name appears as the connection's name, and if it sees several, Awwtomation says how many. Asking the AI to list your campaigns is a good first test.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"CreatorIQ did not accept this API key...\"","cause":"The key was copied incompletely, has been replaced, or is not valid for this environment.","fix":"Copy the key again and paste only the key. If it still fails, ask your CreatorIQ account manager or support@creatoriq.com for a current one."},{"problem":"One area is refused with a 403 while others work","cause":"A division level key only reaches its own division, and some areas can need turning on for your account.","fix":"Ask your CreatorIQ account team what the key can reach, or ask for a partner level key."},{"problem":"A creator is not found, though you can see them in CreatorIQ","cause":"A creator has two ids, Id and PublisherId, and the tool was told the wrong kind. CreatorIQ answers this with a 400.","fix":"Ask the AI to use the Id from the creator list. If you have a PublisherId, tell the AI so, and it will send key=PublisherId."},{"problem":"A report says still_processing","cause":"CreatorIQ builds reports in the background, and a large one can take longer than a tool will wait.","fix":"Ask the AI to run it again with the same inputs. It picks up the same task rather than starting over."},{"problem":"Campaign numbers look out of date","cause":"CreatorIQ refreshes campaign posts every 8 to 9 hours, and about every 56 hours on campaigns that are large or have run for a long time.","fix":"Ask the AI to refresh the campaign's activity. That fetches the latest posts now."},{"problem":"The Brand Safety check is refused","cause":"This one tool uses a different sign-in header in CreatorIQ's reference, and it needs Brand Safety on your account.","fix":"Ask the AI to list brand safety posts instead, which uses the normal key. If you need the check itself, ask your CreatorIQ account team to confirm your key can use it."},{"problem":"A link is refused with a message about social networks","cause":"These tools make CreatorIQ open the link, so Awwtomation only sends links on social networks such as Instagram, TikTok and YouTube.","fix":"Use the link to the creator's profile or post on the social network itself."},{"problem":"429 Too Many Requests","cause":"CreatorIQ allows 5 requests a second and 100,000 a day for each key. Anything else using the same key counts too.","fix":"Wait a few seconds and try again. If that does not help, the daily limit is used up."}]} />
+
+## Related links
+
+- [CreatorIQ API documentation](https://apidocs.creatoriq.com)
+- [CreatorIQ credentials screen](https://apidocs.creatoriq.com/docs/ciq-api-documentation/05lf89tv60rvy-introduction-to-api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

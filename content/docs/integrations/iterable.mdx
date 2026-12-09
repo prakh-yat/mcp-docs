@@ -1,0 +1,103 @@
+---
+title: "Iterable"
+description: "Connect Iterable to manage users, lists and templates, run campaigns and journeys across email, SMS and push, and pull campaign results."
+slug: "iterable"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://support.iterable.com/hc/articles/360043464871"
+tagline: "Connect Iterable to manage users, lists and templates, run campaigns and journeys across email, SMS and push, and pull campaign results."
+---
+You paste one Iterable API key, made in your project under Integrations, API Keys. It works for that one project, and Awwtomation finds out whether the project is in the US or the EU for you. Keys do not expire.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.iterable.com (US) or https://api.eu.iterable.com (EU)"},{"label":"Rate limits","value":"Set per endpoint and applied per project, per API key or per organization: for example 500 requests a second for user updates, 10 a minute for campaign metrics, 5 a minute for list users, and 4 a minute for direct exports. Over the limit, Iterable answers HTTP 429 with the seconds until a retry can work."}]} />
+
+## What you need
+
+- An Iterable account with the project you want to connect
+- To be an org admin, or a member with the Manage Integrations permission on that project. Others can't see the API Keys page.
+- A few features need your Iterable customer success manager to turn them on first: the single-user subscription endpoints, double opt-in, SMS phone verification and opt-in message types. Everything else works straight away.
+
+## Get your Iterable credentials
+
+<Steps>
+
+<Step>
+
+### Open API Keys in your project
+
+Sign in at `app.iterable.com` (`app.eu.iterable.com` for an EU account) and pick the project you want to connect. Open **Integrations**, then **API Keys**. The page lists the project's keys without showing them in full, so an old key can't be copied from here.
+
+[Go to this page in Iterable](https://app.iterable.com/settings/apiKeys)
+
+<StepScreen console={{"name":"Iterable","theme":"light","brand":"#005A72","sidebarDark":false,"nav":[{"label":"Campaigns","icon":"Send","section":"Messaging"},{"label":"Journeys","icon":"Workflow","section":"Messaging"},{"label":"Templates","icon":"FileText","section":"Content"},{"label":"Lists","icon":"Users","section":"Audience"},{"label":"API Keys","icon":"Key","section":"Integrations"},{"label":"System Webhooks","icon":"Webhook","section":"Integrations"}],"topbar":{"search":false,"account":"Acme Production","actions":["Help"]}}} screen={{"url":"app.iterable.com/settings/apiKeys","sidebarActive":"API Keys","breadcrumb":"Integrations / API Keys","bodyTitle":"API Keys","bodySubtitle":"Keys belong to this project only.","elements":[{"kind":"toolbar","buttons":[{"label":"New API Key","primary":true,"mark":true}]},{"kind":"table","head":["Name","Type"],"rows":[[{"t":"Website tracking","sub":"Used by the storefront"},"JavaScript"],[{"t":"Data warehouse sync","sub":"Used by the nightly job"},"Server-side"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Create a Server-side key
+
+Click **New API Key**. In the **Create API Key** window, name it something you will recognise, like `Awwtomation`, and select the **Server-side** type, then click **Create**. Server-side reaches everything: users, events, catalogs, exports and sending. Choose **Read-only** instead if you only want reports on campaigns, templates, lists and journeys; Iterable does not let that type see user profiles or events. JavaScript, Mobile and Web keys won't work here.
+
+[Go to this page in Iterable](https://app.iterable.com/settings/apiKeys)
+
+<StepScreen console={{"name":"Iterable","theme":"light","brand":"#005A72","sidebarDark":false,"nav":[{"label":"Campaigns","icon":"Send","section":"Messaging"},{"label":"Journeys","icon":"Workflow","section":"Messaging"},{"label":"Templates","icon":"FileText","section":"Content"},{"label":"Lists","icon":"Users","section":"Audience"},{"label":"API Keys","icon":"Key","section":"Integrations"},{"label":"System Webhooks","icon":"Webhook","section":"Integrations"}],"topbar":{"search":false,"account":"Acme Production","actions":["Help"]}}} screen={{"url":"app.iterable.com/settings/apiKeys","sidebarActive":"API Keys","breadcrumb":"Integrations / API Keys","bodyTitle":"API Keys","elements":[{"kind":"modal","title":"Create API Key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"Key name","mono":false},{"label":"Type","value":"Server-side","placeholder":null,"mono":false}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Create","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key
+
+The **Copy Your New API Key** window shows the key once. Copy it now: after you close the window, Iterable can't show it again, and you would need to make a new one.
+
+[Go to this page in Iterable](https://app.iterable.com/settings/apiKeys)
+
+<StepScreen console={{"name":"Iterable","theme":"light","brand":"#005A72","sidebarDark":false,"nav":[{"label":"Campaigns","icon":"Send","section":"Messaging"},{"label":"Journeys","icon":"Workflow","section":"Messaging"},{"label":"Templates","icon":"FileText","section":"Content"},{"label":"Lists","icon":"Users","section":"Audience"},{"label":"API Keys","icon":"Key","section":"Integrations"},{"label":"System Webhooks","icon":"Webhook","section":"Integrations"}],"topbar":{"search":false,"account":"Acme Production","actions":["Help"]}}} screen={{"url":"app.iterable.com/settings/apiKeys","sidebarActive":"API Keys","breadcrumb":"Integrations / API Keys","bodyTitle":"API Keys","elements":[{"kind":"modal","title":"Copy Your New API Key","fields":[{"label":"API key","value":"9f3c************************a41e","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Done","primary":false,"mark":false}]},{"kind":"banner","tone":"warn","text":"Iterable shows this key only once."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+Paste it into **Iterable API key**. Awwtomation tries the key in Iterable's US and EU data centers and remembers where it works. Under **More options**, you can add a **Project name**, which is how the connection is labelled: Iterable's API doesn't share project names.
+
+</Step>
+
+</Steps>
+
+## Add Iterable to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Iterable** to open **Connect Iterable**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="iterable" />
+
+**Check and connect.** As you paste, the form checks the credential with Iterable and shows the account it reached, and whether the key can make changes or is read-only. **Connect Iterable** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Iterable while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Iterable as Verified, labelled with your project name or Iterable project, and US or EU. Ask for a list of your Iterable lists: iterable_list_lists answers with their ids and names.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Iterable didn't recognise this key in its US or EU data center\"","cause":"The key was copied incompletely or has been deleted.","fix":"Iterable can't show a key twice, so create a new Server-side key under Integrations, API Keys and paste that."},{"problem":"\"That is a JavaScript key\" (or Mobile, or Web)","cause":"Client-side keys only work inside apps and sites.","fix":"Create a new key and select the Server-side type."},{"problem":"\"Iterable knows this key but refused it\"","cause":"The key was disabled in Iterable.","fix":"Check it under Integrations, API Keys, or create a new Server-side key."},{"problem":"A tool answers that a Read-only key can't use this endpoint","cause":"Iterable limits Read-only keys to reports and setup data. User profiles and events are not included.","fix":"Create a Server-side key and connect again with it."},{"problem":"A tool answers 429, or says the rate limit was reached","cause":"Each Iterable endpoint has its own limit. Lists of users and exports are the tightest, at 4 or 5 calls a minute per project, and your other integrations share them.","fix":"Wait as long as the answer says, then try again. For large data, start an export job."},{"problem":"A profile or event update seems to be missing","cause":"Iterable processes updates in the background: it asks for about 60 seconds between changes to one user, and about five minutes after adding a new field.","fix":"Wait, read it again, and space out changes to the same user."},{"problem":"A field you wrote isn't on the profile","cause":"The project is set to drop unknown fields. The answer lists them under filteredOutFields.","fix":"Add the field to the project's data schema in Iterable, or send createNewFields as true if your project allows it."}]} />
+
+## Related links
+
+- [Iterable API documentation](https://support.iterable.com/hc/articles/360043464871)
+- [Iterable credentials screen](https://app.iterable.com/settings/apiKeys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,200 @@
+{
+  "slug": "klarna",
+  "credentialSummary": "You paste one Klarna API key from the Merchant Portal. Awwtomation works out from the key whether it is live or playground, and finds its region by trying it.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Klarna merchant account. For test data only, a free test account at portal.playground.klarna.com is enough.",
+    "A login to the Klarna Merchant Portal (Klarna's documents also call it the Partner Portal) with the rights to manage API keys.",
+    "Klarna taken directly from Klarna. If you offer Klarna through a payment provider, you may not have a Klarna API key of your own."
+  ],
+  "console": {
+    "name": "Klarna Merchant Portal",
+    "entryUrl": "https://portal.klarna.com/",
+    "theme": "light",
+    "brand": "#FFA8CD",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme Store",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Orders",
+        "icon": "ShoppingBag",
+        "section": "Apps"
+      },
+      {
+        "label": "Disputes",
+        "icon": "Shield",
+        "section": "Apps"
+      },
+      {
+        "label": "Settlements",
+        "icon": "Wallet",
+        "section": "Apps"
+      },
+      {
+        "label": "Klarna API keys",
+        "icon": "Key",
+        "section": "Settings"
+      },
+      {
+        "label": "Client identifiers",
+        "icon": "Globe",
+        "section": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Klarna API keys",
+      "body": "Sign in to the Merchant Portal: `portal.klarna.com` for live, `portal.playground.klarna.com` for test data. Open **Settings**, then **Klarna API keys**. If you have more than one store, choose the one you want first: a key belongs to one merchant id.",
+      "url": "https://portal.klarna.com/",
+      "screen": {
+        "url": "portal.klarna.com",
+        "sidebarActive": "Klarna API keys",
+        "breadcrumb": "Settings / Klarna API keys",
+        "bodyTitle": "Klarna API keys",
+        "bodySubtitle": "Keys that connect Klarna to your store.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Generate new Klarna API key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Only an admin can create and manage keys."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Generate a key and save it",
+      "body": "Select **Generate new Klarna API key**. Klarna shows the key only once, so download it. It starts with `klarna_live_api_` on live and `klarna_test_api_` on the playground. A new key just for Awwtomation is the safest choice, because you can disable it on its own.",
+      "url": "https://portal.klarna.com/",
+      "screen": {
+        "url": "portal.klarna.com",
+        "sidebarActive": "Klarna API keys",
+        "breadcrumb": "Settings / Klarna API keys",
+        "bodyTitle": "Klarna API keys",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Your new Klarna API key",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "klarna_live_api_elZGI1B5dHBI...",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Download",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "This key can only be viewed once. Download it before you close this window."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "Open **Klarna** in Awwtomation, paste the key into **Klarna API key**, and connect. There is nothing else to fill in: Awwtomation reads live or playground from the key and finds your region, Europe, North America or Oceania, by trying it. It then asks for an order that cannot exist and reads one payout, which change nothing."
+    },
+    {
+      "title": "Only if yours is an older credential",
+      "body": "Most people skip this. If Klarna gave you a **username and password** rather than a key that starts with `klarna_`, put the password in **Klarna API key** and the username under **More options**. Older credentials do not say live or playground, so Awwtomation tries each until one answers."
+    },
+    {
+      "title": "Turn on disputes once, if you use them",
+      "body": "The Disputes API has to be turned on once for your merchant id. Allow writes on the connection, then ask the AI to enroll your merchant id with `klarna_enroll_merchant_in_disputes`. Until then the dispute list can come back empty or refused, even when you have disputes.",
+      "url": "https://portal.klarna.com/",
+      "screen": {
+        "url": "portal.klarna.com",
+        "sidebarActive": "Disputes",
+        "breadcrumb": "Apps / Disputes",
+        "bodyTitle": "Disputes",
+        "elements": [
+          {
+            "kind": "note",
+            "text": "You can always see and answer disputes here in the portal too. Enrolling only opens the API."
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "No scopes",
+      "why": "A Klarna API key has no scopes or read-only setting: it reaches everything your merchant account can do. To limit what the AI can do, leave the connection read-only in Awwtomation, which is how new connections start."
+    }
+  ],
+  "verify": "Awwtomation shows Klarna as Verified, named with your merchant id when it can read one, the region, and live or playground. Ask for an overview: klarna_account_overview answers with the system, your latest payouts and the disputes waiting on you.",
+  "troubleshooting": [
+    {
+      "problem": "\"Klarna did not accept this key on any of its systems\"",
+      "cause": "The key was copied incompletely, disabled, or deleted. Klarna switches off keys unused for two months and deletes them after ten.",
+      "fix": "Generate a new key under Settings, Klarna API keys, and paste that."
+    },
+    {
+      "problem": "\"New Klarna keys start with klarna_live_api_ or klarna_test_api_\"",
+      "cause": "What you pasted is not a key, or it is the password of an older credential.",
+      "fix": "Paste the whole key. For an older credential, add its username under More options."
+    },
+    {
+      "problem": "\"Klarna knows this key but refused it\"",
+      "cause": "The key was disabled, or belongs to a different kind of account, such as one run by a payment provider.",
+      "fix": "Check the key is active in the portal, or generate a new one. If a payment provider runs your Klarna, ask them."
+    },
+    {
+      "problem": "A tool says the order does not exist",
+      "cause": "Klarna only finds orders by their own UUID, not your order number or the short Klarna reference, and playground orders do not exist on live.",
+      "fix": "Copy the order id from the Merchant Portal or your store. Klarna has no way to search orders by other fields."
+    },
+    {
+      "problem": "A capture or refund is refused",
+      "cause": "The amount is more than the order allows, or the order is cancelled or expired.",
+      "fix": "Ask for the order: klarna_get_order shows can_capture_up_to, can_refund_up_to and can_cancel."
+    },
+    {
+      "problem": "The dispute list is empty, or answers 403",
+      "cause": "The Disputes API is not turned on for this merchant id, or the account uses an older version.",
+      "fix": "Run klarna_enroll_merchant_in_disputes once, or try the v3, v2 and v1 tools through klarna_search_tools."
+    },
+    {
+      "problem": "Payout tools answer 403",
+      "cause": "This key cannot read settlements.",
+      "fix": "Generate a new key, or ask Klarna merchant support to allow it."
+    }
+  ],
+  "apiBaseUrl": "Live: https://api.klarna.com (Europe), https://api-na.klarna.com (North America), https://api-oc.klarna.com (Oceania). Playground: the same with .playground, such as https://api.playground.klarna.com. Awwtomation picks the right one.",
+  "rateLimits": "Per merchant id and per kind of operation. Live: 40 requests per second for creating sessions, 200 for most others. Playground: 5 and 50. Over a limit Klarna answers HTTP 429. Request bodies are limited to 1 MB.",
+  "sources": [
+    "https://docs.klarna.com/acquirer/klarna/get-started/integration-resilience/authentication/",
+    "https://docs.klarna.com/acquirer/klarna/get-started/integration-resilience/api-urls/",
+    "https://docs.klarna.com/acquirer/klarna/get-started/integration-resilience/rate-limit/",
+    "https://docs.klarna.com/acquirer/klarna/get-started/integration-resilience/request-limits/",
+    "https://docs.klarna.com/acquirer/klarna/resources/developer-tools/merchant-portal-guide/settings/",
+    "https://docs.klarna.com/acquirer/klarna/api/ordermanagement/",
+    "https://docs.klarna.com/acquirer/klarna/api/disputes-api-v4/",
+    "https://help.kustom.co/en/articles/466669-kustom-api-endpoint-switch-faq"
+  ]
+}

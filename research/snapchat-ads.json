@@ -1,0 +1,128 @@
+{
+  "slug": "snapchat-ads",
+  "credentialSummary": "An Organization Admin creates a free OAuth app in Snap Business Manager with Awwtomation's redirect URI, enters its Client ID and Client secret in Awwtomation, signs in with Snapchat and picks the ad account. Snap does not review the app.",
+  "difficulty": "moderate",
+  "timeEstimate": "4 min",
+  "prerequisites": [
+    "A Snapchat login with a Snap Business account. You need the Organization Admin role to see OAuth Apps. Anyone else in the organization can connect once an admin shares the app's Client ID and secret, and they reach only what their own roles allow.",
+    "An ad account in that organization. To read reports the login needs at least the Reports role on it. To change campaigns it needs General or Admin.",
+    "Awwtomation's redirect URI from the connect form: https://app.awwtomation.com/api/providers/snapchat-ads/callback"
+  ],
+  "console": {
+    "name": "Snap Business Manager",
+    "entryUrl": "https://business.snapchat.com/",
+    "theme": "light",
+    "brand": "#FFFC00",
+    "sidebarDark": false,
+    "topbar": { "search": false, "account": "Northwind Studio", "actions": ["Help"] },
+    "nav": [
+      { "label": "Business Details", "icon": "Building2", "section": "Business Settings" },
+      { "label": "Members", "icon": "Users", "section": "Business Settings" },
+      { "label": "Ad Accounts", "icon": "Megaphone", "section": "Business Settings" },
+      { "label": "Billing Centers", "icon": "CreditCard", "section": "Business Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Business Details",
+      "body": "Go to **business.snapchat.com** and sign in as an Organization Admin. Open **Business Details**. If you started in Ads Manager, the menu in the top corner has it too.",
+      "url": "https://business.snapchat.com/",
+      "screen": {
+        "url": "business.snapchat.com/your-organization/settings/business-details",
+        "sidebarActive": "Business Details",
+        "breadcrumb": "Business Settings / Business Details",
+        "bodyTitle": "Business Details",
+        "elements": [
+          { "kind": "kv", "title": "Business", "rows": [["Name", "Northwind Studio"], ["Organization ID", "40d6719b-da09-410b-9185-0cc9c0dfed1d"]] },
+          { "kind": "note", "text": "OAuth Apps appears on this page only for Organization Admins." }
+        ]
+      }
+    },
+    {
+      "title": "Create an OAuth app",
+      "body": "Find **OAuth Apps** and create a new app. Name it `Awwtomation`. In **Snap Redirect URI** paste `https://app.awwtomation.com/api/providers/snapchat-ads/callback`. Accept the Snap Developer Terms and Snap Business Tools Terms, then create it. Snap reviews nothing, so it works straight away.",
+      "url": "https://business.snapchat.com/",
+      "screen": {
+        "url": "business.snapchat.com/your-organization/settings/business-details",
+        "sidebarActive": "Business Details",
+        "breadcrumb": "Business Settings / Business Details / OAuth Apps",
+        "bodyTitle": "OAuth Apps",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create OAuth App",
+            "fields": [
+              { "label": "App Name", "value": "Awwtomation" },
+              { "label": "Snap Redirect URI", "value": "https://app.awwtomation.com/api/providers/snapchat-ads/callback", "mono": true }
+            ],
+            "checks": [{ "label": "I accept the Snap Developer Terms and Snap Business Tools Terms", "checked": true }],
+            "buttons": [{ "label": "Create", "primary": true, "mark": true }]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and Client secret",
+      "body": "Snap now shows the **Client ID** and **Client Secret**. Copy both straight away: the secret is shown only this once. If you lose it, make a new app.",
+      "url": "https://business.snapchat.com/",
+      "screen": {
+        "url": "business.snapchat.com/your-organization/settings/business-details",
+        "sidebarActive": "Business Details",
+        "breadcrumb": "Business Settings / Business Details / OAuth Apps",
+        "bodyTitle": "OAuth Apps",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Awwtomation",
+            "fields": [
+              { "label": "Client ID", "value": "4cxxxx8-1c33-xxxx-8798-xxxxxxxx", "mono": true },
+              { "label": "Client Secret", "value": "a3f9****c21e", "mono": true }
+            ]
+          },
+          { "kind": "banner", "tone": "warn", "text": "The Client Secret is shown only once. Save it before you close this." }
+        ]
+      }
+    },
+    {
+      "title": "Connect in Awwtomation and pick the ad account",
+      "body": "In Awwtomation open **Snapchat Ads**, enter the **Client ID** and **Client secret**, and click **Sign in with Snapchat**. Approve access on Snapchat's page with the login you use for Ads Manager. Back in Awwtomation, pick the ad account: each connection is locked to the one you pick, and another ad account can go in its own workspace.",
+      "url": "https://app.awwtomation.com/",
+      "screen": {
+        "url": "accounts.snapchat.com/login/oauth2/authorize",
+        "breadcrumb": "Snapchat",
+        "bodyTitle": "Allow Awwtomation to access your Snapchat Ads?",
+        "elements": [
+          { "kind": "note", "text": "Awwtomation will be able to read and write the Snapchat marketing APIs and the Conversions APIs for what your login can access." },
+          { "kind": "toolbar", "buttons": [{ "label": "Continue", "primary": true, "mark": true }] }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [
+    { "scope": "snapchat-marketing-api", "why": "Reads and writes the Marketing API: campaigns, ad squads, ads, creatives, media, audiences, targeting, reporting, pixels, lead forms, catalogs, billing and members. Your Snap roles still decide what the login can do." },
+    { "scope": "snapchat-offline-conversions-api", "why": "Sends and validates events through the Conversions API. Without it, or a Conversions API token under More options, snapchat_ads_send_conversion_events is refused." },
+    { "scope": "snapchat-profile-api", "why": "Public Profile API tools. Optional and allowlist only: ask your Snap contact to allowlist the app's Client ID, then enter snapchat-profile-api under More options. Leave it out otherwise." }
+  ],
+  "verify": "Awwtomation shows Snapchat Ads as Connected under your ad account's name, and snapchat_ads_get_performance_report returns its spend for the dates you ask about.",
+  "troubleshooting": [
+    { "problem": "There is no OAuth Apps section on Business Details", "cause": "Only Organization Admins see it.", "fix": "Ask an admin to make you one under **Members**, or to create the app and share its Client ID and secret with you." },
+    { "problem": "Snapchat says the redirect URI does not match", "cause": "The **Snap Redirect URI** on the app differs from Awwtomation's by a character.", "fix": "Edit the app and set it to exactly `https://app.awwtomation.com/api/providers/snapchat-ads/callback`, then connect again." },
+    { "problem": "\"Snapchat did not accept this app's Client ID and Client secret\"", "cause": "A mistyped value, or a secret from another app.", "fix": "Copy the Client ID again. If you no longer have the secret, create a new OAuth app, since Snap shows it only once." },
+    { "problem": "The picker says the login has no ad accounts", "cause": "The login has no role on any ad account.", "fix": "In Business Manager, ask an admin to give you a role under **Ad Accounts**, or create one, then connect again." },
+    { "problem": "A tool answers 403", "cause": "The login's role does not allow it, or the area needs Snap's approval.", "fix": "Reports need the Reports role and changes need General or Admin. Public Profile tools need Snap to allowlist the app, and marketing mix reports need Snap to enable them for your organization." },
+    { "problem": "A tool says an id is not in the ad account this connection is locked to", "cause": "The id belongs to another ad account your login can see.", "fix": "Use an id from this account's list tools, or connect the other ad account to its own workspace." },
+    { "problem": "A report answers E9001 or says it is too large", "cause": "Snap limits how much a direct stats answer can hold.", "fix": "Ask for fewer days or fields, or use async=true with the matching stats_report tool." }
+  ],
+  "apiBaseUrl": "https://adsapi.snapchat.com/v1",
+  "rateLimits": "An app averages 20 requests a second and each access token 10; past that Snap answers 429. Conversions API tokens are recommended up to 1000 requests a second, with up to 2000 events a request.",
+  "sources": [
+    "https://developers.snap.com/marketing-api/Ads-API/authentication",
+    "https://developers.snap.com/marketing-api/Ads-API/faq",
+    "https://developers.snap.com/marketing-api/Ads-API/api-patterns",
+    "https://developers.snap.com/marketing-api/Ads-API/rate-limits",
+    "https://developers.snap.com/marketing-api/Ads-API/roles",
+    "https://developers.snap.com/marketing-api/Conversions-API/GetStarted",
+    "https://developers.snap.com/marketing-api/Public-Profile-API/GetStarted",
+    "https://developers.snap.com/marketing-api/Ads-MCP/Introduction"
+  ]
+}

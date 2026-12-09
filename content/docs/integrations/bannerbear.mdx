@@ -1,0 +1,113 @@
+---
+title: "Bannerbear"
+description: "Connect Bannerbear to turn templates into images, PDFs, animations and videos, run workflows, and remove backgrounds, add subtitles or trim clips."
+slug: "bannerbear"
+authKind: "credentials"
+category: "AI, Voice & Media"
+providerDocsUrl: "https://developers.bannerbear.com/"
+tagline: "Connect Bannerbear to turn templates into images, PDFs, animations and videos, run workflows, and remove backgrounds, add subtitles or trim clips."
+---
+You paste one value into Awwtomation: a Bannerbear API key starting with bb_ak_v5_, created on the API Keys page of your Bannerbear dashboard. A Project API key from an older V2 project works too.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.bannerbear.com/v5"},{"label":"Rate limits","value":"The V5 API allows 60 POST requests per 10 seconds; the V2 API 30 requests per 10 seconds. Over the limit Bannerbear answers 429. Renders are asynchronous: a create answers 202 and the result follows within seconds for images and longer for videos. The synchronous host waits about 10 seconds before answering 408."}]} />
+
+## What you need
+
+- A Bannerbear account. The free trial includes 30 API credits and needs no card
+- At least one template in Bannerbear to render from, or one installed from the template library
+- Enough credits for what you plan to run: every image, animation and video spends API credits, and AI tools spend AI credits
+
+## Get your Bannerbear credentials
+
+<Steps>
+
+<Step>
+
+### Sign up or sign in at bannerbear.com
+
+Create a Bannerbear account or sign in. A new account starts on a free trial with 30 API credits and no card; you can pick a plan later. If your dashboard offers a version switcher, stay on the current version (V5) for a new key.
+
+[Go to this page in Bannerbear](https://app.bannerbear.com/)
+
+</Step>
+
+<Step>
+
+### Open API Keys and create a key
+
+Open **API Keys** (app.bannerbear.com/v5/api_keys) and create a new key. Give it a name such as Awwtomation. Leave **Scopes** empty for full access, or tick only what your AI should do, such as `image_templates:read` and `images:write`. Leave **Allowed origins** empty, because Awwtomation calls Bannerbear from its servers, not from a browser.
+
+[Go to this page in Bannerbear](https://app.bannerbear.com/v5/api_keys)
+
+<StepScreen console={{"name":"Bannerbear","theme":"light","brand":"#FFD701","sidebarDark":false,"nav":[{"label":"Templates","icon":"LayoutTemplate"},{"label":"Animations","icon":"Clapperboard"},{"label":"Workflows","icon":"Workflow"},{"label":"Images","icon":"Image"},{"label":"Webhooks","icon":"Webhook"},{"label":"API Keys","icon":"Key"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Studio","actions":["Docs","Help"]}}} screen={{"url":"app.bannerbear.com/v5/api_keys","sidebarActive":"API Keys","breadcrumb":"Workspace / API Keys","bodyTitle":"API Keys","bodySubtitle":"Create, roll and delete the keys that reach this workspace.","elements":[{"kind":"modal","title":"New API key","fields":[{"label":"Name","value":"Awwtomation","placeholder":"e.g. Production","mono":false},{"label":"Scopes","value":"","placeholder":"None selected: full access","mono":false},{"label":"Allowed origins","value":"","placeholder":"Leave empty for no restriction","mono":false}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Create key","primary":true,"mark":true}]},{"kind":"note","text":"A key belongs to one workspace. Scopes come in read and write pairs per resource, for example images:read and images:write."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key
+
+Copy the new key. It starts with `bb_ak_v5_`. You can roll it later to get a new value, or delete it to cut Awwtomation off.
+
+[Go to this page in Bannerbear](https://app.bannerbear.com/v5/api_keys)
+
+<StepScreen console={{"name":"Bannerbear","theme":"light","brand":"#FFD701","sidebarDark":false,"nav":[{"label":"Templates","icon":"LayoutTemplate"},{"label":"Animations","icon":"Clapperboard"},{"label":"Workflows","icon":"Workflow"},{"label":"Images","icon":"Image"},{"label":"Webhooks","icon":"Webhook"},{"label":"API Keys","icon":"Key"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Studio","actions":["Docs","Help"]}}} screen={{"url":"app.bannerbear.com/v5/api_keys","sidebarActive":"API Keys","breadcrumb":"Workspace / API Keys","bodyTitle":"API Keys","bodySubtitle":"Create, roll and delete the keys that reach this workspace.","elements":[{"kind":"table","head":["Name","Key","Scopes",""],"rows":[[{"t":"Awwtomation","sub":"Created today"},"bb_ak_v5_************************41c2","Full access",{"pill":"Copy","tone":"brand"}],[{"t":"Website forms","sub":"Created Aug 12, 2026"},"bb_ak_v5_************************9d07","images:write",{"pill":"Copy","tone":"brand"}]]}]}} />
+
+</Step>
+
+<Step>
+
+### Using an older V2 project instead
+
+If your templates live in a V2 project, open that project, then **Settings**, **API Key**, and copy the **Project API Key**. A V2 key and a V5 key are not interchangeable: each reaches only its own API, and Awwtomation shows the tools that match the key you paste. A V2 **Master API key** also works if you paste the project's uid under **More options**, **Project ID**.
+
+[Go to this page in Bannerbear](https://app.bannerbear.com/)
+
+<StepScreen console={{"name":"Bannerbear","theme":"light","brand":"#FFD701","sidebarDark":false,"nav":[{"label":"Templates","icon":"LayoutTemplate"},{"label":"Animations","icon":"Clapperboard"},{"label":"Workflows","icon":"Workflow"},{"label":"Images","icon":"Image"},{"label":"Webhooks","icon":"Webhook"},{"label":"API Keys","icon":"Key"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":false,"account":"Acme Studio","actions":["Docs","Help"]}}} screen={{"url":"app.bannerbear.com/projects","sidebarActive":"Settings","breadcrumb":"Project / Settings / API Key","bodyTitle":"API Key","bodySubtitle":"This key gives full access to this project only.","elements":[{"kind":"panel","title":"Project API Key","fields":[{"label":"Key","value":"bb_pr_****************************7a1e","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+In Awwtomation, paste the key into **API key** and connect. Awwtomation checks it by reading your workspace (or V2 project), plan and credits from Bannerbear, and loads the tools for that key's version.
+
+</Step>
+
+</Steps>
+
+## Add Bannerbear to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Bannerbear** to open **Connect Bannerbear**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="bannerbear" />
+
+**Check and connect.** As you paste, the form checks the credential with Bannerbear and shows the account it reached, and whether the key can make changes or is read-only. **Connect Bannerbear** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Bannerbear while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Bannerbear connection Verified with your workspace name (or the V2 project's name) and records the plan, the credits left and the key's scopes. Asking the AI to list your templates returns them with their uids and sizes.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Bannerbear did not accept this API key...\"","cause":"The key was copied incompletely, deleted or rolled, or a signing key was pasted instead of an API key.","fix":"Create or roll a key under **API Keys** and paste the whole key, which starts with bb_ak_v5_. For a V2 project, copy the Project API key again from the project's **Settings**, **API Key**."},{"problem":"\"This is a Bannerbear Master API key, which reaches every project...\"","cause":"A V2 Master API key was pasted without a project.","fix":"Open **More options** and paste the uid of one of the projects listed in the message, or paste that project's own Project API key instead."},{"problem":"Tools fail with 403","cause":"The key's scopes do not cover what the AI tried, or the template only lets its owner's keys change it.","fix":"The error names the missing scope, for example images:write. Add it to the key under **API Keys**, or ask the template's owner to allow team changes."},{"problem":"Tools fail with 402","cause":"The workspace has used up this month's API credits, or its AI credits for AI tools.","fix":"Top up or upgrade in Bannerbear, or wait for the monthly reset. The AI can check the balance with get_account."},{"problem":"The AI says a tool is for the other API version","cause":"V5 and V2 keys are not interchangeable, and the AI picked a tool for the other version.","fix":"Nothing to change: the message names the tool that does the job with your key, and the AI uses that one."}]} />
+
+## Related links
+
+- [Bannerbear API documentation](https://developers.bannerbear.com/)
+- [Bannerbear credentials screen](https://app.bannerbear.com/v5/api_keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,100 @@
+{
+  "slug": "framer",
+  "credentialSummary": "You paste your project's URL and an API key from its settings. A key belongs to one project and acts as the person who made it, so one connection reaches one site.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Framer project you can open and edit. A key acts as you, so it can only do what you can do in that project."
+  ],
+  "console": {
+    "name": "Framer",
+    "entryUrl": "https://framer.com/projects",
+    "theme": "dark",
+    "brand": "#0099FF",
+    "sidebarDark": true,
+    "topbar": {
+      "search": false,
+      "account": "My Site",
+      "actions": []
+    },
+    "nav": [
+      {
+        "label": "General",
+        "icon": "Settings",
+        "section": "Site Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Copy your project's URL",
+      "body": "Open the project in Framer and copy the address from your browser. It contains `/projects/` and looks like `https://framer.com/projects/My-Site--abc123`. The address of your published site is a different one and will not work here.",
+      "url": "https://framer.com/projects"
+    },
+    {
+      "title": "Create an API key",
+      "body": "In the project, open **Site Settings**, or press Cmd+K and search for settings. Under **General**, find **API Keys**, create a key and copy it. A key just for Awwtomation is the safest choice, because you can delete it on its own.",
+      "url": "https://framer.com/projects",
+      "screen": {
+        "url": "framer.com/projects/My-Site",
+        "sidebarActive": "General",
+        "breadcrumb": "Site Settings / General",
+        "bodyTitle": "API Keys",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "info",
+            "text": "A key works for this project only and acts as the person who created it."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste both into Awwtomation",
+      "body": "Open **Framer** in Awwtomation, paste the **Project URL** and the **API key**, and connect. Awwtomation opens the project to check them and names the connection after it. New connections start read-only, and an owner or admin can allow writes."
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "No scopes",
+      "why": "A Framer key has no scopes or read-only setting: it reaches everything in its one project and can publish the site. To limit what the AI can do, leave the connection read-only in Awwtomation, which is how new connections start."
+    }
+  ],
+  "verify": "Awwtomation shows Framer as Verified, named after your project. Ask for an overview: framer_get_site_overview answers with what is live, the pages changed since the last publish, and your CMS collections.",
+  "troubleshooting": [
+    {
+      "problem": "\"Framer did not accept this API key for this project\"",
+      "cause": "The key was copied incompletely or deleted, or it was made in a different project. A key only works for the project it was made in.",
+      "fix": "Create a new key under Site Settings, General, API Keys in this project, and paste it with this project's URL."
+    },
+    {
+      "problem": "\"That does not look like a Framer project URL\"",
+      "cause": "The address of the published site was pasted, or the project address was cut short.",
+      "fix": "Open the project in Framer and copy the whole address from your browser. It contains /projects/."
+    },
+    {
+      "problem": "\"Framer refused the connection\"",
+      "cause": "Framer turned the connection away without saying why. The URL or key may be wrong, or Framer may be busy.",
+      "fix": "Check both values and try again in a minute. If it keeps happening, create a new key."
+    },
+    {
+      "problem": "A tool says Framer has too many sessions open",
+      "cause": "Framer limits how many sessions a key can have open, including scripts of your own that use the same key.",
+      "fix": "Nothing was changed. Try again in a minute, and give other scripts their own key."
+    },
+    {
+      "problem": "A change does not show on the live site",
+      "cause": "Edits save to the project, and visitors see them only after a publish and a deploy.",
+      "fix": "Ask the AI to publish and deploy, or publish from Framer yourself."
+    }
+  ],
+  "apiBaseUrl": "wss://api.framer.com/channel/headless-plugin. Framer's Server API is a WebSocket connection, not a set of web addresses. Awwtomation opens one for each call and closes it afterwards.",
+  "rateLimits": "Framer does not publish a rate limit. It can refuse a key that has too many sessions open, and Awwtomation tries again before reporting that. Calls on one connection run one at a time.",
+  "sources": [
+    "https://www.framer.com/developers/server-api-introduction",
+    "https://www.framer.com/developers/server-api-quick-start",
+    "https://www.framer.com/developers/server-api-reference",
+    "https://www.framer.com/updates/server-api",
+    "https://www.npmjs.com/package/framer-api"
+  ]
+}

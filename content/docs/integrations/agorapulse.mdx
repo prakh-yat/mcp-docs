@@ -1,0 +1,123 @@
+---
+title: "Agorapulse"
+description: "Connect Agorapulse to read your social inbox and reports, follow listening searches, answer comments and messages, and save posts as drafts."
+slug: "agorapulse"
+authKind: "oauth"
+category: "Ads & Social"
+providerDocsUrl: "https://support.agorapulse.com/en/articles/12960496-chatgpt-claude-integration-explained"
+tagline: "Connect Agorapulse to read your social inbox and reports, follow listening searches, answer comments and messages, and save posts as drafts."
+---
+Nothing has to be typed into Awwtomation. You click Sign in with Agorapulse, sign in, allow access and choose your workspace. There is no developer app or callback URL to set up. Under More options you can use an API key instead, which needs the Custom plan.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.agorapulse.com"}]} />
+
+## What you need
+
+- An Agorapulse account. Agorapulse says signing in is open to all its users except those on the Legacy plan
+- At least one workspace in Agorapulse, with the social profiles you care about connected to it
+- Pop-up blockers must allow the Agorapulse sign-in window to open
+- Only if the AI should reply or save drafts: an owner or admin in Awwtomation to allow write actions
+- Only for an API key: the Custom plan
+
+## Get your Agorapulse credentials
+
+<Steps>
+
+<Step>
+
+### Start the connection from Awwtomation
+
+Open the **Agorapulse** connector in Awwtomation and click **Sign in with Agorapulse**. There are no fields to fill in: no API key, no developer app and nothing to register.
+
+</Step>
+
+<Step>
+
+### Sign in and allow access
+
+If you are not signed in to Agorapulse in this browser, Agorapulse asks you to log in first. Then it shows what **Awwtomation** is asking for. Review it and click **Authorize**.
+
+</Step>
+
+<Step>
+
+### Choose your workspace
+
+Back in Awwtomation, pick the workspace this connection is for. If you manage several, each one you pick becomes its own connection, and each connection refuses requests for any other workspace.
+
+</Step>
+
+<Step>
+
+### Back in Awwtomation
+
+New connections are read-only: your AI can read your inbox, listening and reports, and nothing can be changed. An owner or admin in Awwtomation can allow write actions when you want it to reply or save drafts. A reply goes out for real unless an approval workflow in Agorapulse holds it. Drafts are not published: someone reviews and schedules them in Agorapulse.
+
+</Step>
+
+<Step>
+
+### Or make an API key
+
+Optional, instead of signing in, for file uploads, options for each network on a draft, Pinterest boards, competitor reports and metric sets. On the Custom plan, click your avatar at the bottom left of Agorapulse, open **Personal settings**, then **API Keys**, and click **Create new API keys**. Give it a name and click **Create**.
+
+[Go to this page in Agorapulse](https://support.agorapulse.com/en/articles/12417183-how-to-connect-to-agorapulse-s-open-api)
+
+<StepScreen console={{"name":"Agorapulse","theme":"light","brand":"#FF5500","sidebarDark":false,"nav":[{"icon":"User","label":"Personal settings"},{"icon":"KeyRound","label":"API Keys"}],"topbar":{"account":"you@example.com","actions":["Help"],"search":false}}} screen={{"bodySubtitle":null,"bodyTitle":"API Keys","breadcrumb":["Personal settings","API Keys"],"elements":[{"kind":"panel","title":"Create new API keys","fields":[{"label":"Name","value":"Awwtomation","placeholder":null,"mono":false}],"buttons":["Create"],"checks":[]}],"sidebarActive":"API Keys","url":"app.agorapulse.com"}} />
+
+</Step>
+
+<Step>
+
+### Copy the key into Awwtomation
+
+Click **Copy**, because the key cannot be seen again once you leave the screen, then click **Done**. In Awwtomation, open **More options** on the Agorapulse form, paste it into **API key** and connect. A key has the access of the person who made it, so use an organization owner or manager's key if you want every profile.
+
+</Step>
+
+</Steps>
+
+## Add Agorapulse to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Agorapulse** to open **Connect Agorapulse**.
+
+**Details.** Fill in the form:
+
+<ConnectFields slug="agorapulse" />
+
+**Accounts.** The form has no workspace step: you choose the Agorapulse workspaces to connect, and the workspace each one goes in, after you sign in.
+
+**Connect.** Click **Sign in with Agorapulse**, sign in to Agorapulse and approve the request. Agorapulse signs in with OAuth, so an Owner or Admin has to connect it.
+
+### Choose the Agorapulse workspaces to connect
+
+After you sign in, Awwtomation lists the Agorapulse workspaces this login can reach under **Select Agorapulse workspaces to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each Agorapulse workspace becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Agorapulse while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Agorapulse shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="agorapulse" notes={[{"scope":"read","why":"The one permission Agorapulse's sign-in lists. Agorapulse says its connector reads and also replies and saves drafts, within what your own user may do. Awwtomation refuses those changes until write actions are allowed."}]} />
+
+## Check the connection
+
+The Agorapulse card in Awwtomation shows Connected with your workspace's name. Asking the AI for the connection profile (`agorapulse_connection_profile`) shows the workspace, the tools available and which of them change data.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"The sign-in window never opens","cause":"A pop-up blocker is stopping the Agorapulse sign-in window.","fix":"Allow pop-ups for Awwtomation in your browser and click Sign in with Agorapulse again."},{"problem":"Authorizing fails, or Agorapulse signs you in to the wrong account","cause":"Agorapulse's help suggests an old session in the browser, or the wrong account being signed in.","fix":"Check which account you are logged in to, clear the browser's cache and cookies for Agorapulse, and try again."},{"problem":"Awwtomation says Agorapulse offered no tools","cause":"Agorapulse does not offer this sign-in on the Legacy plan, or the subscription is not active.","fix":"Check your plan and subscription in Agorapulse. If they are fine, try again in a few minutes."},{"problem":"Awwtomation lists Your Agorapulse account and no workspaces","cause":"Awwtomation could not read your workspace list at that moment. The connection still works, and your AI names the workspace on each call.","fix":"Pick it to carry on, or connect again a little later to choose one workspace."},{"problem":"Awwtomation says Agorapulse did not accept the API key","cause":"The key was copied in part, or it was deleted.","fix":"Make a new key under Personal settings, API Keys, copy it straight away and connect again."},{"problem":"Awwtomation says the key is real but Agorapulse refused it","cause":"Agorapulse says API access comes with the Custom plan.","fix":"Connect by signing in, or ask Agorapulse about moving to the Custom plan at support@agorapulse.com."},{"problem":"Some profiles are missing, or the AI gets Permission Denied","cause":"The connection can do only what its Agorapulse user can do.","fix":"Ask an organization owner or manager to widen your access, or to connect with their own account."},{"problem":"The AI says a reply is waiting for approval","cause":"An approval workflow in Agorapulse holds that reply, and it has not gone out.","fix":"Ask a manager to approve it in Agorapulse. Do not send it again."},{"problem":"The AI says it cannot publish or schedule a post","cause":"Agorapulse's tools save drafts only.","fix":"Open the draft in Agorapulse, review it and schedule it there."},{"problem":"The AI says this connection is bound to another workspace","cause":"Each connection works on one workspace.","fix":"Connect the other workspace too, then ask your AI to use that connection."},{"problem":"The AI reports a limit on requests","cause":"Agorapulse allows 500 requests every 30 minutes on a key and up to 1,000 every 30 minutes when signed in.","fix":"Wait a few minutes and try again, with a narrower question."}]} />
+
+## Related links
+
+- [Agorapulse API documentation](https://support.agorapulse.com/en/articles/12960496-chatgpt-claude-integration-explained)
+- [Agorapulse credentials screen](https://app.agorapulse.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

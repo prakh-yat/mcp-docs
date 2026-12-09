@@ -1,0 +1,14 @@
+{
+  "amazon-ads": {
+    "pageSlug": "sponsored-ads-api",
+    "name": "Sponsored Ads",
+    "tagline": "Connect Sponsored Ads to run Sponsored Products, Sponsored Brands, Sponsored Display, Sponsored TV and DSP campaigns, adjust bids, and pull performance reports.",
+    "notice": "Amazon, Amazon Ads and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates. Awwtomation is an independent product that connects to the Amazon Ads API. It is not made, endorsed or sponsored by Amazon."
+  },
+  "amazon": {
+    "pageSlug": "selling-partner-api",
+    "name": "Selling Partner",
+    "tagline": "Connect Selling Partner to manage orders, listings, FBA inventory, pricing, fees, reports, feeds, and finances for your seller account.",
+    "notice": "Amazon, Seller Central and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates. Awwtomation is an independent product that connects to the Selling Partner API. It is not made, endorsed or sponsored by Amazon."
+  }
+}

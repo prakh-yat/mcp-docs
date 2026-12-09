@@ -1,0 +1,126 @@
+---
+title: "Etsy"
+description: "Connect Etsy to manage listings and inventory, publish products, process orders, and handle payments for your shop. MCP setup guide for Claude and ChatGPT."
+slug: "etsy"
+authKind: "oauth"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developers.etsy.com/documentation/essentials/authentication/"
+tagline: "Connect Etsy to manage listings and inventory, publish products, process orders, and handle payments for your shop."
+---
+You end up pasting your Etsy app's Keystring (the OAuth client id) and its Shared Secret from the Etsy Developer Portal into Awwtomation.
+
+<FactRow items={[{"label":"Setup time","value":"10 min, plus Etsy's app review"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://api.etsy.com/v3"},{"label":"Rate limits","value":"Etsy sets per-app Queries Per Second and Queries Per Day limits on a rolling 24-hour window, visible in the Developer Portal. Going over either returns 429 with a retry-after header."}]} />
+
+## What you need
+
+- An Etsy account signed in to etsy.com
+- An Etsy shop if you register a seller app, since seller apps only reach your own shop
+- Acceptance of the Etsy API Terms of use
+- Etsy approval. Every app is reviewed before its keystring goes live. Seller apps get a light review. Personal and commercial apps get a deeper one.
+
+## Get your Etsy credentials
+
+<Steps>
+
+<Step>
+
+### Open the Etsy Developer Portal and pick an app type
+
+Sign in at **etsy.com/developers** to land on the **Dashboard**. Click **Get started** under **Create a seller app** if the connection only touches your own shop, or under **Create a personal app** if it needs to reach beyond it.
+
+[Go to this page in Etsy](https://www.etsy.com/developers/)
+
+<StepScreen console={{"name":"Etsy Developer Portal","theme":"light","brand":"#F1641E","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House","section":"Apps"},{"label":"Settings","icon":"Settings","section":"Apps"},{"label":"Docs & reference","icon":"FileText","section":"Help"},{"label":"API Terms of use","icon":"Shield","section":"Help"},{"label":"Github community","icon":"Code","section":"Help"}],"topbar":{"search":true,"searchPlaceholder":"Search for anything","account":"Acme Supply Co.","actions":["Favourites","Cart"]}}} screen={{"url":"www.etsy.com/developers/","sidebarActive":"Dashboard","breadcrumb":null,"bodyTitle":"Dashboard","bodySubtitle":"Register an app to get an API key for the Etsy Open API v3.","elements":[{"kind":"banner","tone":"info","text":"Every app is reviewed before its keystring becomes active."},{"kind":"panel","title":"Create a personal app","fields":[{"label":"Use","value":"Build on Etsy's API for uses beyond your own shop, including tools other buyers and sellers can use at limited scale. Upgradeable to commercial access.","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Get started","primary":false}]},{"kind":"panel","title":"Create a seller app","fields":[{"label":"Use","value":"Build an app for your own shop, with programmatic access to your shop data. The approval process is light and straightforward.","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Get started","primary":true,"mark":true}]},{"kind":"note","text":"The Developer Portal Dashboard. A seller app is the fastest route when Awwtomation only needs your own shop."}]}} />
+
+</Step>
+
+<Step>
+
+### Register the app
+
+Fill in what you are building and how you will use the API, then tick the box accepting the **API Terms of use**. Name the app `Awwtomation` and click **Register** to submit it for review. The seller form sits at `etsy.com/developers/register-seller-app` and the personal one at `etsy.com/developers/register`.
+
+[Go to this page in Etsy](https://www.etsy.com/developers/register-seller-app)
+
+<StepScreen console={{"name":"Etsy Developer Portal","theme":"light","brand":"#F1641E","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House","section":"Apps"},{"label":"Settings","icon":"Settings","section":"Apps"},{"label":"Docs & reference","icon":"FileText","section":"Help"},{"label":"API Terms of use","icon":"Shield","section":"Help"},{"label":"Github community","icon":"Code","section":"Help"}],"topbar":{"search":true,"searchPlaceholder":"Search for anything","account":"Acme Supply Co.","actions":["Favourites","Cart"]}}} screen={{"url":"www.etsy.com/developers/register-seller-app","sidebarActive":"Dashboard","breadcrumb":"Dashboard / Register a seller app","bodyTitle":"Register a seller app","bodySubtitle":"Tell us about the app you are building.","elements":[{"kind":"panel","title":"App details","fields":[{"label":"Application name","value":"Awwtomation","placeholder":"My integration","mono":false},{"label":"What are you building?","value":"An MCP connector that syncs listings, inventory and receipts.","placeholder":"Describe your app","mono":false},{"label":"How will you use the Etsy API?","value":"Read and write listings and orders for my own shop.","placeholder":"Describe your API usage","mono":false},{"label":"Callback URL(s)","value":"","placeholder":"https://example.com/oauth/callback","mono":true}],"checks":[{"label":"I have read and accept the API Terms of use","checked":true,"hint":"Required before Etsy will review the app"}],"buttons":[{"label":"Cancel","primary":false},{"label":"Register","primary":true,"mark":true}]},{"kind":"note","text":"Callback URLs can be added here or edited later from the app's page."}]}} />
+
+</Step>
+
+<Step>
+
+### Wait for the app to be approved
+
+Return to the **Dashboard** and check the app's row. Wait until its status reads **Approved**.
+
+[Go to this page in Etsy](https://www.etsy.com/developers/)
+
+<StepScreen console={{"name":"Etsy Developer Portal","theme":"light","brand":"#F1641E","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House","section":"Apps"},{"label":"Settings","icon":"Settings","section":"Apps"},{"label":"Docs & reference","icon":"FileText","section":"Help"},{"label":"API Terms of use","icon":"Shield","section":"Help"},{"label":"Github community","icon":"Code","section":"Help"}],"topbar":{"search":true,"searchPlaceholder":"Search for anything","account":"Acme Supply Co.","actions":["Favourites","Cart"]}}} screen={{"url":"www.etsy.com/developers/your-apps","sidebarActive":"Dashboard","breadcrumb":"Dashboard / Your Apps","bodyTitle":"Your Apps","bodySubtitle":"Manage the apps registered to this Etsy account.","tabs":{"items":["All apps","Approved","Pending"],"active":"All apps"},"elements":[{"kind":"table","head":["App name","Type","Status","Keystring","Registered"],"rows":[[{"t":"Awwtomation","sub":"MCP connector"},"Seller app",{"pill":"Approved","tone":"success"},"1aa2bb33****6fff","Mar 4, 2026"],[{"t":"Stock sync test","sub":"Scratch app"},"Seller app",{"pill":"Pending review","tone":"warn"},"Not issued","Mar 2, 2026"]]},{"kind":"note","text":"Calls made before the row reads Approved come back 403."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the keystring and reveal the shared secret
+
+Open the approved app from **Your Apps** and copy the **Keystring**. Click the visibility icon next to **Shared Secret**, then copy that value too.
+
+[Go to this page in Etsy](https://www.etsy.com/developers/your-apps)
+
+<StepScreen console={{"name":"Etsy Developer Portal","theme":"light","brand":"#F1641E","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House","section":"Apps"},{"label":"Settings","icon":"Settings","section":"Apps"},{"label":"Docs & reference","icon":"FileText","section":"Help"},{"label":"API Terms of use","icon":"Shield","section":"Help"},{"label":"Github community","icon":"Code","section":"Help"}],"topbar":{"search":true,"searchPlaceholder":"Search for anything","account":"Acme Supply Co.","actions":["Favourites","Cart"]}}} screen={{"url":"www.etsy.com/developers/your-apps","sidebarActive":"Dashboard","breadcrumb":"Dashboard / Your Apps / Awwtomation","bodyTitle":"Awwtomation","bodySubtitle":"Seller app, approved Mar 4, 2026.","tabs":{"items":["Overview","API credentials","Callback URLs"],"active":"API credentials"},"elements":[{"kind":"kv","title":"API credentials","rows":[["Keystring","1aa2bb33****6fff"],["Shared Secret","••••••••••"],["Status","Approved"]]},{"kind":"toolbar","buttons":[{"label":"Show shared secret","primary":true,"mark":true},{"label":"Copy keystring","primary":false}]},{"kind":"note","text":"Etsy v3 sends both values in one header: x-api-key: <keystring>:<shared_secret>."}]}} />
+
+</Step>
+
+<Step>
+
+### Register Awwtomation's callback URL, then paste both values
+
+On the app's **Callback URLs** tab, add the callback URL Awwtomation prints on its Etsy connect screen, character for character. Paste the keystring into **API Key (keystring)** and the secret into **Shared Secret** in Awwtomation, then click connect.
+
+[Go to this page in Etsy](https://www.etsy.com/developers/your-apps)
+
+</Step>
+
+</Steps>
+
+## Add Etsy to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Etsy** to open **Connect Etsy**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="etsy" />
+
+<CallbackUrl slug="etsy" />
+
+**Connect.** Click **Authorize with Etsy**, sign in to Etsy and approve the request. Etsy signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Etsy while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Etsy shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="etsy" notes={[{"scope":"shops_r","why":"Read shop details, sections and policies."},{"scope":"shops_w","why":"Update shop settings and shop sections."},{"scope":"listings_r","why":"Read listings, variations and inventory levels."},{"scope":"listings_w","why":"Create and update listings, images and inventory."},{"scope":"listings_d","why":"Delete listings that Awwtomation created or that you retire."},{"scope":"transactions_r","why":"Read receipts, orders and transactions."},{"scope":"transactions_w","why":"Update orders, for example marking a receipt shipped."},{"scope":"address_r","why":"Read buyer shipping addresses on a receipt so fulfilment tools work."},{"scope":"email_r","why":"Read the account email tied to the connection."}]} />
+
+## Check the connection
+
+The Etsy connector in Awwtomation flips to Connected and shows your shop name, and a shop or listings tool returns your real listings.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"403 on every call right after registering","cause":"The app has not been approved yet, so the keystring is inactive.","fix":"Check the app's row on the Developer Portal Dashboard and wait until it reads Approved."},{"problem":"invalid_api_key or 401 from the token endpoint","cause":"The shared secret was copied while still masked, or the keystring and secret came from two different apps.","fix":"Reveal the shared secret with the visibility icon and re-copy both values from the same app page."},{"problem":"redirect_uri mismatch during sign-in","cause":"Awwtomation's callback URL is not registered on the Etsy app, or it differs by a trailing slash or by http versus https.","fix":"Copy the callback URL exactly as Awwtomation prints it into the app's Callback URLs list."},{"problem":"429 Too Many Requests","cause":"The app exceeded its Queries Per Second or Queries Per Day allowance.","fix":"Honour the retry-after header, then email developer@etsy.com with your use case to request higher limits."},{"problem":"Seller app cannot see another shop's data","cause":"Seller apps are scoped to the registering account's own shop by design.","fix":"Register a personal app instead, and request an upgrade to commercial access if you need more scale."},{"problem":"Every request fails with a malformed key error","cause":"Only the keystring was sent in the x-api-key header.","fix":"Etsy v3 wants keystring and shared secret joined by a colon. Confirm both fields are filled in Awwtomation."}]} />
+
+## Related links
+
+- [Etsy API documentation](https://developers.etsy.com/documentation/essentials/authentication/)
+- [Etsy credentials screen](https://www.etsy.com/developers)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,209 @@
+{
+  "slug": "refersion",
+  "credentialSummary": "Nothing has to be typed into Awwtomation. You click Authorize with Refersion, sign in to Refersion and approve Awwtomation. There is no developer app or callback URL to set up. Under More options you can add the Public Key and Secret Key (to create affiliates and report orders) and a GraphQL token (to read past payments), or use a Client ID and Client Secret instead of signing in. All of them come from Settings, Integrations, Refersion API Keys.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Refersion merchant account on a plan that includes API access. Refersion's pricing page lists it on Growth and describes Scale as including everything",
+    "A login that manages the Refersion account you want to connect",
+    "Pop-up blockers must allow the Refersion sign-in window to open",
+    "Only if the AI should change anything: an owner or admin in Awwtomation to allow write actions"
+  ],
+  "console": {
+    "brand": "#112E45",
+    "entryUrl": "https://www.refersion.com/settings/integrations/api-keys",
+    "name": "Refersion",
+    "nav": [
+      { "icon": "LayoutDashboard", "label": "Dashboard" },
+      { "icon": "Users", "label": "Affiliates" },
+      { "icon": "CircleDollarSign", "label": "Conversions" },
+      { "icon": "Tag", "label": "Offers" },
+      { "icon": "Settings", "label": "Settings" }
+    ],
+    "sidebarDark": true,
+    "theme": "light",
+    "topbar": {
+      "account": "you@example.com",
+      "actions": ["Help"],
+      "search": false
+    }
+  },
+  "steps": [
+    {
+      "body": "Open the **Refersion** connector in Awwtomation and click **Authorize with Refersion**. There are no fields to fill in: no API key, no developer app and nothing to register.",
+      "screen": null,
+      "title": "Start the connection from Awwtomation",
+      "url": null
+    },
+    {
+      "body": "The sign-in window opens on **auth.refersion.com**. Sign in with the login that manages the account the AI should work with, then approve Awwtomation. If your login reaches more than one store, pick the account there.",
+      "screen": {
+        "bodySubtitle": "Awwtomation is asking to use your Refersion account.",
+        "bodyTitle": "Sign in to Refersion",
+        "breadcrumb": null,
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Sign in",
+            "fields": [
+              { "label": "Email", "mono": false, "placeholder": "you@example.com", "value": "you@example.com" }
+            ],
+            "buttons": [
+              { "label": "Continue", "mark": true, "primary": true }
+            ],
+            "checks": []
+          },
+          {
+            "kind": "note",
+            "text": "Awwtomation never sees your Refersion password. Refersion hands back a token once you approve."
+          }
+        ],
+        "sidebarActive": null,
+        "url": "auth.refersion.com"
+      },
+      "title": "Sign in to Refersion and approve",
+      "url": null
+    },
+    {
+      "body": "Optional. To let the AI create affiliates, add per-SKU commission, cancel an order's commission, total conversions, fetch report links or report orders, open **Settings, Integrations, Refersion API Keys** in Refersion and copy the **Public Key** and **Secret Key**. To let it read past payments and marketing assets, generate a **Refersion GraphQL Token** on the same page. Paste them in Awwtomation under **More options** before you click Authorize.",
+      "screen": {
+        "bodySubtitle": "Keys for this Refersion account.",
+        "bodyTitle": "Refersion API Keys",
+        "breadcrumb": "Settings / Integrations / Refersion API Keys",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "API keys",
+            "fields": [
+              { "label": "Public Key", "mono": true, "placeholder": null, "value": "pub_4b71...c0d2" },
+              { "label": "Secret Key", "mono": true, "placeholder": null, "value": "sec_9e20...a1f7" }
+            ],
+            "buttons": [],
+            "checks": []
+          },
+          {
+            "kind": "panel",
+            "title": "Refersion GraphQL Token",
+            "fields": [],
+            "buttons": [
+              { "label": "Generate", "mark": true, "primary": true }
+            ],
+            "checks": []
+          }
+        ],
+        "sidebarActive": "Settings",
+        "url": "refersion.com/settings/integrations/api-keys"
+      },
+      "title": "Add the optional keys",
+      "url": "https://www.refersion.com/settings/integrations/api-keys"
+    },
+    {
+      "body": "Prefer not to sign in? On the same page, in the **OAuth** section, choose **Generate OAuth Client** and copy the **Client ID** and **Client Secret**. The secret is shown only once. In Awwtomation open **More options**, paste both and connect. Keep this client just for Awwtomation: asking Refersion for a new token cancels the last one of its kind, so another integration sharing the client would stop working.",
+      "screen": {
+        "bodySubtitle": "Each client belongs to this account.",
+        "bodyTitle": "OAuth",
+        "breadcrumb": "Settings / Integrations / Refersion API Keys",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              { "label": "Generate OAuth Client", "mark": true, "primary": true, "icon": "Plus" }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The Client Secret is shown once, when the client is created."
+          }
+        ],
+        "sidebarActive": "Settings",
+        "url": "refersion.com/settings/integrations/api-keys"
+      },
+      "title": "Or use a Client ID and Secret instead",
+      "url": "https://www.refersion.com/settings/integrations/api-keys"
+    },
+    {
+      "body": "The Refersion card in Awwtomation reads **Connected**, with the account name and a note on which optional keys are on. Every Refersion endpoint is a tool. New connections start read-only, so changes wait until an owner or admin allows write actions in Awwtomation.",
+      "screen": {
+        "bodyTitle": "Refersion",
+        "breadcrumb": "Connectors / Refersion",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Connection",
+            "rows": [
+              ["Status", "Connected"],
+              ["Account", "Acme Store"],
+              ["Access", "Read only"]
+            ]
+          }
+        ],
+        "sidebarActive": null,
+        "url": "app.awwtomation.com"
+      },
+      "title": "Check it is connected",
+      "url": null
+    }
+  ],
+  "scopeNotes": [
+    { "scope": "offline_access", "why": "Lets Awwtomation renew the access token, so the connection keeps working without another sign-in." },
+    { "scope": "account:read", "why": "Names the Refersion account the connection acts on." },
+    { "scope": "affiliates:read, affiliates:write", "why": "Find, edit and delete affiliates, their custom fields and welcome emails." },
+    { "scope": "clicks:read", "why": "Read click records." },
+    { "scope": "conversions:read, conversions:write", "why": "Read conversions, change their status, and credit commission." },
+    { "scope": "exclusions:read, exclusions:write", "why": "IPs, coupon codes and SKUs that never earn commission." },
+    { "scope": "offers:read, offers:write", "why": "Read, edit, duplicate and delete commission offers." },
+    { "scope": "orders:read", "why": "Look up an order before crediting it." },
+    { "scope": "payments:read, payments:write", "why": "Part of what Refersion's sign-in offers. Awwtomation's payment reads use the GraphQL token today." },
+    { "scope": "promotion_methods:read, promotion_methods:write", "why": "An affiliate's coupon codes, customer emails and SKUs." },
+    { "scope": "prospects:read, prospects:write", "why": "Partners Refersion suggests, their pitches, and your feedback on them." },
+    { "scope": "reports:read", "why": "Part of what Refersion's sign-in offers, for reports." },
+    { "scope": "webhook_endpoints:read, webhook_endpoints:write", "why": "List, add, change and remove webhook endpoints." }
+  ],
+  "verify": "The Refersion card in Awwtomation shows Connected with the account name. Asking the AI for the connection profile (`refersion_connection_profile`) shows which optional keys are on, and asking how the program is doing (`refersion_program_summary`) returns affiliate and conversion counts rather than an authorization error.",
+  "troubleshooting": [
+    {
+      "problem": "The sign-in window never opens",
+      "cause": "A pop-up blocker is stopping the Refersion sign-in window.",
+      "fix": "Allow pop-ups for Awwtomation in your browser and click Authorize with Refersion again."
+    },
+    {
+      "problem": "\"Your Refersion plan does not include API access\"",
+      "cause": "API access is listed from the Growth plan up.",
+      "fix": "Upgrade in Refersion, then connect again."
+    },
+    {
+      "problem": "\"Refersion did not accept that Client ID and Client Secret\"",
+      "cause": "A value was copied in part, or the client was revoked. The secret cannot be shown again.",
+      "fix": "Generate a new OAuth client under Settings, Integrations, Refersion API Keys and paste the new pair."
+    },
+    {
+      "problem": "\"Refersion did not accept the Public Key and Secret Key\"",
+      "cause": "A key was copied in part or replaced.",
+      "fix": "Copy both again from Settings, Integrations, Refersion API Keys, or leave both empty."
+    },
+    {
+      "problem": "\"Your Refersion sign-in has ended\"",
+      "cause": "The sign-in expired or Awwtomation's access was removed in Refersion.",
+      "fix": "Reconnect Refersion in Awwtomation: one click on Authorize with Refersion."
+    },
+    {
+      "problem": "Creating an affiliate says the Public Key and Secret Key are missing",
+      "cause": "Those calls use Refersion's older API, which a sign-in does not reach.",
+      "fix": "Reconnect Refersion and paste both keys under More options."
+    },
+    {
+      "problem": "Webhook tools answer 402",
+      "cause": "Your Refersion plan does not include webhooks.",
+      "fix": "Upgrade in Refersion. Endpoints you already made are kept and come back when the plan includes webhooks again."
+    }
+  ],
+  "apiBaseUrl": "https://api.refersion.com/v2026-08",
+  "sources": [
+    "https://refersion.dev/docs/api-reference/authentication",
+    "https://refersion.dev/docs/webhooks/webhooks-for-merchants",
+    "https://refersion.dev/docs/order-tracking/webhook",
+    "https://refersion.dev/docs/graphql/getting-started",
+    "https://auth.refersion.com/.well-known/oauth-authorization-server",
+    "https://www.refersion.com/pricing/"
+  ]
+}

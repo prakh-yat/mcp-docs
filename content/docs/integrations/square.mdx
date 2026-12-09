@@ -1,0 +1,109 @@
+---
+title: "Square"
+description: "Connect Square to track sales and refunds, send invoices and payment links, manage items, stock, customers and bookings, and see your payouts."
+slug: "square"
+authKind: "credentials"
+category: "Finance & Billing"
+providerDocsUrl: "https://developer.squareup.com/docs/build-basics/access-tokens"
+tagline: "Connect Square to track sales and refunds, send invoices and payment links, manage items, stock, customers and bookings, and see your payouts."
+---
+You end up pasting the access token of an app in your Square Developer Console. Making the app is free, takes a minute and Square reviews nothing; Awwtomation works out on its own whether the token is a production or a sandbox one.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://connect.squareup.com"},{"label":"Rate limits","value":"Square publishes no fixed numbers: limits apply per application and vary by endpoint, and Square answers 429 RATE_LIMITED when one is crossed. A token connection uses your own app, so only your traffic counts against it."}]} />
+
+## What you need
+
+- The Square account of the business you want to connect (any Square plan, including the free one)
+- Sign-in to the Square Developer Console with that account; it is free and needs no approval
+- Taking real card payments needs the Square account activated for payments (squareup.com/activation); reading sales, orders and customers does not
+
+## Get your Square credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to the Developer Console
+
+Go to `developer.squareup.com/apps` and sign in with the Square account of the business you want to connect. The **Applications** page lists the apps on that account; a new developer account may already have one from sign-up.
+
+[Go to this page in Square](https://developer.squareup.com/apps)
+
+<StepScreen console={{"name":"Square Developer Console","theme":"light","brand":"#006aff","sidebarDark":false,"nav":[{"label":"Credentials","icon":"KeyRound"},{"label":"OAuth","icon":"Lock"},{"label":"Locations","icon":"MapPin"},{"label":"Webhooks","icon":"Webhook"}],"topbar":{"search":false,"account":"Sunrise Bakery","actions":["Help"]}}} screen={{"url":"developer.squareup.com/apps","breadcrumb":"Applications","bodyTitle":"Applications","bodySubtitle":"Apps you build with Square APIs. Each one has its own credentials.","elements":[{"kind":"table","head":["Application","Created"],"rows":[[{"t":"My first app","sub":"Application"},"Oct 2, 2026"]]},{"kind":"note","text":"Any app on the account works. A separate one for Awwtomation makes it easy to replace its token later."}]}} />
+
+</Step>
+
+<Step>
+
+### Create an application for Awwtomation
+
+On the **Applications** page, create a new application and give it an **Application name** such as `Awwtomation` (you can change it later). Square opens the new application. Creating it is free and nothing is sent for review.
+
+[Go to this page in Square](https://developer.squareup.com/apps)
+
+<StepScreen console={{"name":"Square Developer Console","theme":"light","brand":"#006aff","sidebarDark":false,"nav":[{"label":"Credentials","icon":"KeyRound"},{"label":"OAuth","icon":"Lock"},{"label":"Locations","icon":"MapPin"},{"label":"Webhooks","icon":"Webhook"}],"topbar":{"search":false,"account":"Sunrise Bakery","actions":["Help"]}}} screen={{"url":"developer.squareup.com/apps","breadcrumb":"Applications / New application","bodyTitle":"Applications","elements":[{"kind":"panel","fields":[{"label":"Application name","value":"Awwtomation","hint":"The name of your project, which you can change later"}]},{"kind":"note","text":"Square opens the new application as soon as it is created."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Production access token
+
+In the application's left pane choose **Credentials**. At the top of the page choose **Production**, then in the **Production Access token** box choose **Show** and copy the token (it starts with `EAAA`). To connect Square's test account instead, choose **Sandbox** at the top and copy the **Sandbox Access token**.
+
+[Go to this page in Square](https://developer.squareup.com/apps)
+
+<StepScreen console={{"name":"Square Developer Console","theme":"light","brand":"#006aff","sidebarDark":false,"nav":[{"label":"Credentials","icon":"KeyRound"},{"label":"OAuth","icon":"Lock"},{"label":"Locations","icon":"MapPin"},{"label":"Webhooks","icon":"Webhook"}],"topbar":{"search":false,"account":"Sunrise Bakery","actions":["Help"]}}} screen={{"url":"developer.squareup.com/apps","sidebarActive":"Credentials","breadcrumb":"Awwtomation / Credentials","bodyTitle":"Credentials","bodySubtitle":"Use these to call Square APIs for your own account.","tabs":{"items":["Sandbox","Production"],"active":"Production"},"elements":[{"kind":"kv","title":"Production","rows":[["Application ID","sq0idp-****K7vQ"],["Production Access token","EAAA****"]]},{"kind":"toolbar","buttons":[{"label":"Show","primary":true,"mark":true}]},{"kind":"note","text":"The token has full access to the Square account. Treat it like a password: Awwtomation stores it encrypted and never shows it to your AI."}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+Paste the token into Awwtomation's Square form and click **Connect Square**. Awwtomation checks it with Square, finds out whether it is a production or a sandbox token, and shows the business it belongs to with its active locations.
+
+[Go to this page in Square](https://developer.squareup.com/docs/build-basics/access-tokens)
+
+</Step>
+
+</Steps>
+
+## Add Square to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Square through its own Square app. When the form says **One click, no setup**, click **Connect Square**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Square** to open **Connect Square**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="square" />
+
+**Check and connect.** As you paste, the form checks the credential with Square and shows the account it reached, and whether the key can make changes or is read-only. **Connect Square** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Square; the switch then shows **Grant write access at Square**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Square while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Square connector as Connected with the business name (marked sandbox for a sandbox token) and how many active locations the business has.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Square did not accept this access token","cause":"Only part of the token was copied, it was replaced in the Developer Console, or it belongs to a different Square account.","fix":"Open the application's Credentials page, choose Show next to the Production Access token and copy all of it again."},{"problem":"The form says it is an Application ID or Application secret","cause":"The Application ID (sq0idp-) sits on the same page, and the Application secret (sq0csp-) on the OAuth page; neither is the token.","fix":"Copy the value in the Production Access token box (or the Sandbox Access token box) instead."},{"problem":"Nothing with that id was found","cause":"Production and the sandbox are separate: a payment, order or customer id from one does not exist in the other.","fix":"Check whether the connection is the sandbox (its name ends in sandbox), and connect the production token for real business data."},{"problem":"Card payments are refused on a new Square account","cause":"The Square account is not activated for payments yet.","fix":"Activate it at squareup.com/activation, then try again. Recording cash or other outside payments works without it."},{"problem":"Creating a booking is refused","cause":"Writing bookings for any team member through an app needs Square Appointments Plus or Premium.","fix":"Upgrade the Appointments plan in the Square Dashboard, or create the booking in Square Appointments directly."}]} />
+
+## Related links
+
+- [Square API documentation](https://developer.squareup.com/docs/build-basics/access-tokens)
+- [Square credentials screen](https://developer.squareup.com/apps)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

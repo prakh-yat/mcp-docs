@@ -1,0 +1,105 @@
+---
+title: "Airwallex"
+description: "Connect Airwallex to check balances, pay suppliers, convert currencies, take payments and refunds, and manage invoices, cards and spend."
+slug: "airwallex"
+authKind: "credentials"
+category: "Finance & Billing"
+providerDocsUrl: "https://www.airwallex.com/docs/developer-tools/api/manage-api-keys"
+tagline: "Connect Airwallex to check balances, pay suppliers, convert currencies, take payments and refunds, and manage invoices, cards and spend."
+---
+You end up pasting a Client ID and an API key from the Airwallex web app. Awwtomation works out on its own whether the key is a live or a sandbox one, and the connection says which it is on.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.airwallex.com"},{"label":"Rate limits","value":"Live: 100 requests a second overall, 20 a second per endpoint and 50 at once. Sandbox: 20, 10 and 10. Sign-ins are limited to 100 a minute per key; access tokens last 30 minutes and Awwtomation reuses them."}]} />
+
+## What you need
+
+- An Airwallex account you can sign in to, with the Owner, Admin or Developer role. Sandbox accounts are free and ready at once
+- For live data, a business account Airwallex has verified
+- Some products, such as Issuing, Billing and connected accounts, have to be on for your account
+
+## Get your Airwallex credentials
+
+<Steps>
+
+<Step>
+
+### Open API keys
+
+Sign in to the Airwallex web app, open **Settings**, then **Developer**, then **API keys**. The page shows your **Client ID** and your keys. To try Awwtomation with test money first, do this at `www.sandbox.airwallex.com` instead: sandbox keys are separate.
+
+[Go to this page in Airwallex](https://www.airwallex.com/app/)
+
+<StepScreen console={{"name":"Airwallex","theme":"light","brand":"#e96d39","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Wallet","icon":"Wallet"},{"label":"Transfers","icon":"Send"},{"label":"Payments","icon":"CreditCard"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Pty Ltd","actions":["Help","Notifications"]}}} screen={{"url":"www.airwallex.com/app","sidebarActive":"Settings","breadcrumb":"Settings / Developer / API keys","bodyTitle":"API keys","elements":[{"kind":"toolbar","buttons":[{"label":"New scoped API key","primary":true,"mark":true}]},{"kind":"kv","title":"Your credentials","rows":[["Client ID","Cl1ent1dExample00"]]},{"kind":"note","text":"You need the Owner, Admin or Developer role to see this page."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a scoped API key
+
+Click **New scoped API key** and name it `Awwtomation`. Under **Account-level permissions** choose the account and tick **Read** and **Write** on what the AI should use, such as Balances, Transfers, Beneficiaries, Conversion and Payment Acceptance. Billing and Spend sit under **Organization-level permissions**. For a look-only connection, tick only **Read**. A tool that needs more later says which permission to add.
+
+[Go to this page in Airwallex](https://www.airwallex.com/app/)
+
+<StepScreen console={{"name":"Airwallex","theme":"light","brand":"#e96d39","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Wallet","icon":"Wallet"},{"label":"Transfers","icon":"Send"},{"label":"Payments","icon":"CreditCard"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Pty Ltd","actions":["Help","Notifications"]}}} screen={{"url":"www.airwallex.com/app","sidebarActive":"Settings","breadcrumb":"Settings / Developer / API keys","bodyTitle":"API keys","elements":[{"kind":"panel","title":"New scoped API key","fields":[{"label":"API key name","value":"Awwtomation"}]},{"kind":"table","head":["Resource","Read","Write"],"rows":[["Balances","Yes",""],["Transfers","Yes","Yes"],["Beneficiaries","Yes","Yes"],["Conversion","Yes","Yes"],["Payment Acceptance","Yes","Yes"]]},{"kind":"toolbar","buttons":[{"label":"Create","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the API key
+
+Click **Create** and copy the API key straight away: Airwallex shows it once. If you lose it, choose **Regenerate** from the three dots beside the key, then enter your password.
+
+[Go to this page in Airwallex](https://www.airwallex.com/app/)
+
+<StepScreen console={{"name":"Airwallex","theme":"light","brand":"#e96d39","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Wallet","icon":"Wallet"},{"label":"Transfers","icon":"Send"},{"label":"Payments","icon":"CreditCard"},{"label":"Settings","icon":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Pty Ltd","actions":["Help","Notifications"]}}} screen={{"url":"www.airwallex.com/app","sidebarActive":"Settings","breadcrumb":"Settings / Developer / API keys","bodyTitle":"API keys","elements":[{"kind":"banner","tone":"warn","text":"Copy this key now. You will not be able to view it again."},{"kind":"kv","title":"Awwtomation","rows":[["API key","••••••••••••••••••••••••"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Connect in Awwtomation
+
+Paste the **Client ID** and the **API key** into Awwtomation's Airwallex form and click **Connect Airwallex**. Awwtomation checks them with Airwallex, finds out whether the key is live or sandbox, and shows the account it belongs to. If your key is linked to several accounts, open **More options** and add the one to use as **Account ID** (from **Settings**, then **Account details**).
+
+[Go to this page in Airwallex](https://www.airwallex.com/docs/developer-tools/api/manage-api-keys)
+
+</Step>
+
+</Steps>
+
+## Add Airwallex to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Airwallex** to open **Connect Airwallex**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="airwallex" />
+
+**Check and connect.** As you paste, the form checks the credential with Airwallex and shows the account it reached, and whether the key can make changes or is read-only. **Connect Airwallex** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Airwallex while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the Airwallex connector as Connected with your business name (marked sandbox for a sandbox key), and says whether payments and transfers move real money.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Airwallex did not accept this Client ID and API key","cause":"One of the values was cut short, the key was regenerated or deleted, or the key is limited to certain IP addresses.","fix":"Copy the Client ID again, regenerate the API key if you no longer have it, and remove any IP limit on the key."},{"problem":"A tool says the API key is not allowed to do this","cause":"The key's scopes do not cover that product, or the product is not on for your account.","fix":"The message names the scope. Edit the key in Settings, Developer, API keys and add it; the change applies from the next call. Your Airwallex contact can switch a product on."},{"problem":"Balances and transfers are refused, but Billing works","cause":"The key has no account-level access, which happens when it is linked to several accounts and the connection does not name one.","fix":"Connect again and, under More options, add the account as Account ID. It starts acct_ and is in Settings, Account details."},{"problem":"Nothing with that id was found","cause":"Live and sandbox are separate: an id from one does not exist on the other.","fix":"Check which system the connection is on (its name says sandbox when it is) and use an id from there."},{"problem":"A card number was refused","cause":"Awwtomation never accepts full card numbers or CVCs.","fix":"Use a saved payment consent, a card id for an issued card, a payment link or Airwallex's own checkout."}]} />
+
+## Related links
+
+- [Airwallex API documentation](https://www.airwallex.com/docs/developer-tools/api/manage-api-keys)
+- [Airwallex credentials screen](https://www.airwallex.com/app/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

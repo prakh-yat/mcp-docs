@@ -1,0 +1,101 @@
+---
+title: "Mailchimp"
+description: "Connect Mailchimp to manage audiences, members, segments, and tags, and run campaigns, automations, and reports. MCP setup guide for Claude and ChatGPT."
+slug: "mailchimp"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://mailchimp.com/developer/marketing/docs/fundamentals/"
+tagline: "Connect Mailchimp to manage audiences, members, segments, and tags, and run campaigns, automations, and reports."
+---
+You end up with a single Mailchimp API key, ending in a data-centre suffix like -us21, that you paste into Awwtomation's "API key" field.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://<dc>.api.mailchimp.com/3.0"},{"label":"Rate limits","value":"Mailchimp allows 10 simultaneous connections per API key and times out any single call after 120 seconds. Going over returns 429, and bulk work should use the batch endpoint."}]} />
+
+## What you need
+
+- A Mailchimp account on any plan, including Free.
+- Owner or Admin user level. Manager and below cannot open the API keys page.
+- Somewhere safe to store the key, because Mailchimp shows it in full only once.
+
+## Get your Mailchimp credentials
+
+<Steps>
+
+<Step>
+
+### Open the API keys page
+
+Click your **profile icon** in the bottom-left corner and choose **Profile**, then open the **Extras** drop-down and pick **API keys**. The direct link is admin.mailchimp.com/account/api/, which redirects to your data centre.
+
+[Go to this page in Mailchimp](https://admin.mailchimp.com/account/api/)
+
+<StepScreen console={{"name":"Mailchimp","theme":"light","brand":"#FFE01B","sidebarDark":false,"nav":[{"label":"Create","icon":"Plus"},{"label":"Dashboard","icon":"House"},{"label":"Campaigns","icon":"Mail"},{"label":"Automations","icon":"Zap"},{"label":"SMS","icon":"MessageSquare"},{"label":"Audience","icon":"Users","badge":"4"},{"label":"Analytics","icon":"ChartBar"},{"label":"Website","icon":"Globe"},{"label":"Content","icon":"Layers"},{"label":"Integrations","icon":"Plug"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications","Upgrade"]}}} screen={{"url":"us21.admin.mailchimp.com/account/api/","sidebarActive":"Dashboard","breadcrumb":"Account & billing / Extras / API keys","bodyTitle":"API keys","bodySubtitle":"Keys let other applications read and write your Mailchimp data.","tabs":{"items":["Overview","Settings","Billing","Extras","Integrations","Domains"],"active":"Extras"},"elements":[{"kind":"toolbar","buttons":[{"label":"Create A Key","primary":true,"mark":true}]},{"kind":"table","head":["API key name","API key","Created","Status"],"rows":[[{"t":"Website form","sub":"Created by Dana R."},"a1b2************-us21","Jan 12, 2026",{"pill":"Active","tone":"success"}],[{"t":"Old CRM sync","sub":"Created by Dana R."},"9f8e************-us21","Mar 4, 2026",{"pill":"Disabled","tone":"neutral"}]]},{"kind":"note","text":"Existing keys show their name and first four characters only."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a key and name it
+
+Click **Create A Key**, type a name you will recognise later such as `Awwtomation`, and click **Generate Key**.
+
+[Go to this page in Mailchimp](https://admin.mailchimp.com/account/api/)
+
+<StepScreen console={{"name":"Mailchimp","theme":"light","brand":"#FFE01B","sidebarDark":false,"nav":[{"label":"Create","icon":"Plus"},{"label":"Dashboard","icon":"House"},{"label":"Campaigns","icon":"Mail"},{"label":"Automations","icon":"Zap"},{"label":"SMS","icon":"MessageSquare"},{"label":"Audience","icon":"Users","badge":"4"},{"label":"Analytics","icon":"ChartBar"},{"label":"Website","icon":"Globe"},{"label":"Content","icon":"Layers"},{"label":"Integrations","icon":"Plug"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications","Upgrade"]}}} screen={{"url":"us21.admin.mailchimp.com/account/api/","sidebarActive":"Dashboard","breadcrumb":"Account & billing / Extras / API keys","bodyTitle":"Create API key","bodySubtitle":"Name this key so you can find it later.","tabs":{"items":["Overview","Settings","Billing","Extras","Integrations","Domains"],"active":"Extras"},"elements":[{"kind":"banner","tone":"info","text":"A Mailchimp key grants the same access as your own login."},{"kind":"panel","title":"Create API key","fields":[{"label":"API key name","value":"Awwtomation","placeholder":"e.g. My integration","mono":false}],"buttons":[{"label":"Cancel","primary":false},{"label":"Generate Key","primary":true,"mark":true}]},{"kind":"note","text":"Mailchimp keys have no scopes, so the name is the only way to tell them apart."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the key before you close the dialog
+
+Click **Copy Key to Clipboard**, store the key somewhere safe, then click **Done**. Keep the trailing `-us21` style suffix on the end.
+
+<StepScreen console={{"name":"Mailchimp","theme":"light","brand":"#FFE01B","sidebarDark":false,"nav":[{"label":"Create","icon":"Plus"},{"label":"Dashboard","icon":"House"},{"label":"Campaigns","icon":"Mail"},{"label":"Automations","icon":"Zap"},{"label":"SMS","icon":"MessageSquare"},{"label":"Audience","icon":"Users","badge":"4"},{"label":"Analytics","icon":"ChartBar"},{"label":"Website","icon":"Globe"},{"label":"Content","icon":"Layers"},{"label":"Integrations","icon":"Plug"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications","Upgrade"]}}} screen={{"url":"us21.admin.mailchimp.com/account/api/","sidebarActive":"Dashboard","breadcrumb":"Account & billing / Extras / API keys","bodyTitle":"API keys","tabs":{"items":["Overview","Settings","Billing","Extras","Integrations","Domains"],"active":"Extras"},"elements":[{"kind":"banner","tone":"warn","text":"This is the only time the full key is visible."},{"kind":"modal","title":"Your new API key","fields":[{"label":"API key","value":"a1b2************************4a2f-us21","mono":true}],"buttons":[{"label":"Copy Key to Clipboard","primary":false,"mark":true},{"label":"Done","primary":true}]},{"kind":"note","text":"The suffix after the hyphen names the data centre Awwtomation will call."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+Open the Mailchimp connector in Awwtomation, paste the whole key including the suffix into **API key**, and save.
+
+</Step>
+
+</Steps>
+
+## Add Mailchimp to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Mailchimp** to open **Connect Mailchimp**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="mailchimp" />
+
+**Check and connect.** As you paste, the form checks the credential with Mailchimp and shows the account it reached, and whether the key can make changes or is read-only. **Connect Mailchimp** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Mailchimp while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+The Mailchimp connector in Awwtomation flips to Connected and the tool list loads. Asking for your audiences returns your real list names and subscriber counts.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 API Key Invalid","cause":"The key was disabled or deleted in Mailchimp, or the user who owned it was removed from the account.","fix":"Open Profile → Extras → API keys, create a fresh key, and paste the new value into Awwtomation."},{"problem":"Calls hit the wrong account, or 404 on every endpoint","cause":"The data-centre suffix was trimmed when copying, so requests go to the wrong host.","fix":"Paste the key exactly as Mailchimp gave it, including the trailing hyphen and data centre such as -us21."},{"problem":"429 Too Many Requests","cause":"Mailchimp allows only 10 simultaneous connections per key, shared with every other integration and the Mailchimp web app.","fix":"Retry after a moment, and give Awwtomation a dedicated key so other tools do not eat the connection budget."},{"problem":"The API keys page is missing from the Extras menu","cause":"Your Mailchimp user level is below Admin.","fix":"Ask the account Owner or an Admin to create the key, or to raise your user level in Account & billing → Settings → Users."},{"problem":"The key stopped working after a staff change","cause":"Mailchimp keys belong to the user who created them, and removing that user disables their keys.","fix":"Have a current Owner or Admin generate a replacement key and paste it into Awwtomation."}]} />
+
+## Related links
+
+- [Mailchimp API documentation](https://mailchimp.com/developer/marketing/docs/fundamentals/)
+- [Mailchimp credentials screen](https://admin.mailchimp.com/account/api/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

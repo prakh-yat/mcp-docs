@@ -1,0 +1,117 @@
+---
+title: "Smartsheet"
+description: "Connect Smartsheet to find sheets, read and update rows, add comments and files, run reports and dashboards, and share work across your workspaces."
+slug: "smartsheet"
+authKind: "credentials"
+category: "Productivity & Docs"
+providerDocsUrl: "https://help.smartsheet.com/articles/2482389-generate-API-key"
+tagline: "Connect Smartsheet to find sheets, read and update rows, add comments and files, run reports and dashboards, and share work across your workspaces."
+---
+You paste one value into Awwtomation: a Smartsheet API access token, generated in Smartsheet under Account, Personal settings, API access. Awwtomation finds your region (US, Europe, Australia or Gov) by itself.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.smartsheet.com/2.0"},{"label":"Rate limits","value":"300 requests a minute per API token. Posting a file attachment and reading cell history count 10 times each, so they are limited to 30 a minute. Over a limit Smartsheet answers 429 with errorCode 4003. One add or update request carries up to 500 rows."}]} />
+
+## What you need
+
+- A Smartsheet account on a Business or Enterprise plan (or Advanced Work Management). Smartsheet does not allow API access on Pro
+- API access turned on for your user. It is on by default; a System Admin can turn it off in Admin Center
+- The sheets, reports and workspaces you want the AI to use must be shared with your user. A token reaches exactly what you can open
+
+## Get your Smartsheet credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to Smartsheet
+
+Sign in to Smartsheet as the user whose sheets the AI should work with. If your company uses Smartsheet in Europe (app.smartsheet.eu), Australia (app.smartsheet.au) or Smartsheet Gov, sign in there: tokens only work in the region that issued them, and Awwtomation finds the region for you.
+
+[Go to this page in Smartsheet](https://app.smartsheet.com/)
+
+</Step>
+
+<Step>
+
+### Open Personal settings, then API access
+
+At the bottom of the left navigation bar select **Account** (your profile picture), then **Personal settings**. In the window that opens, select the **API access** tab.
+
+[Go to this page in Smartsheet](https://app.smartsheet.com/)
+
+<StepScreen console={{"name":"Smartsheet","theme":"light","brand":"#041C4E","sidebarDark":true,"nav":[{"label":"Home","icon":"House"},{"label":"Browse","icon":"FolderOpen"},{"label":"Recents","icon":"Clock"},{"label":"Favorites","icon":"Star"},{"label":"Solution Center","icon":"CirclePlus"},{"label":"Account","icon":"CircleUser"}],"topbar":{"search":true,"account":"Ada Lovelace","actions":["Notifications","Help"]}}} screen={{"url":"app.smartsheet.com/b/home","sidebarActive":"Account","breadcrumb":"Account / Personal settings","bodyTitle":"Personal settings","bodySubtitle":"Profile, settings, notifications and API access for your Smartsheet user.","elements":[{"kind":"panel","title":"API access","fields":[],"checks":[],"buttons":[{"label":"Generate new access token","primary":true,"mark":true}]},{"kind":"table","head":["Manage API Access Tokens","Created",""],"rows":[[{"t":"Reporting script","sub":"API access token"},"Mar 4, 2026",{"pill":"Revoke","tone":"muted"}]]},{"kind":"note","text":"Revoke a token here at any time; anything using it stops working at once."}]}} />
+
+</Step>
+
+<Step>
+
+### Generate a token named Awwtomation
+
+Select **Generate new access token**, name it **Awwtomation** so you can recognise and revoke it later, and select **OK**.
+
+[Go to this page in Smartsheet](https://app.smartsheet.com/)
+
+<StepScreen console={{"name":"Smartsheet","theme":"light","brand":"#041C4E","sidebarDark":true,"nav":[{"label":"Home","icon":"House"},{"label":"Browse","icon":"FolderOpen"},{"label":"Recents","icon":"Clock"},{"label":"Favorites","icon":"Star"},{"label":"Solution Center","icon":"CirclePlus"},{"label":"Account","icon":"CircleUser"}],"topbar":{"search":true,"account":"Ada Lovelace","actions":["Notifications","Help"]}}} screen={{"url":"app.smartsheet.com/b/home","sidebarActive":"Account","breadcrumb":"Account / Personal settings / API access","bodyTitle":"API access","bodySubtitle":"Generate a token for an app or script to use the Smartsheet API as you.","elements":[{"kind":"modal","title":"Generate new access token","fields":[{"label":"Name","value":"Awwtomation","placeholder":"Enter a name for the token","mono":false}],"buttons":[{"label":"OK","primary":true,"mark":true},{"label":"Cancel","primary":false,"mark":false}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the token right away
+
+Smartsheet shows the token once. Copy it now and keep it somewhere safe until you have pasted it into Awwtomation, then select **OK**. The new token appears by name under **Manage API Access Tokens**. If you lose it, generate another one.
+
+[Go to this page in Smartsheet](https://app.smartsheet.com/)
+
+<StepScreen console={{"name":"Smartsheet","theme":"light","brand":"#041C4E","sidebarDark":true,"nav":[{"label":"Home","icon":"House"},{"label":"Browse","icon":"FolderOpen"},{"label":"Recents","icon":"Clock"},{"label":"Favorites","icon":"Star"},{"label":"Solution Center","icon":"CirclePlus"},{"label":"Account","icon":"CircleUser"}],"topbar":{"search":true,"account":"Ada Lovelace","actions":["Notifications","Help"]}}} screen={{"url":"app.smartsheet.com/b/home","sidebarActive":"Account","breadcrumb":"Account / Personal settings / API access","bodyTitle":"API access","bodySubtitle":"Generate a token for an app or script to use the Smartsheet API as you.","elements":[{"kind":"modal","title":"Your access token","fields":[{"label":"Access token","value":"JKlM****************************M789","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"OK","primary":false,"mark":false}]},{"kind":"banner","tone":"warn","text":"Copy the token value now: this is the only time it is visible."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+In Awwtomation, paste the token into **API access token** and connect. Awwtomation tries it on Smartsheet's US, Europe, Australia and Gov servers, keeps the region that accepts it, and reads your name and email to label the connection.
+
+</Step>
+
+</Steps>
+
+## Add Smartsheet to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Smartsheet through its own Smartsheet app. When the form says **One click, no setup**, click **Connect Smartsheet**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Smartsheet** to open **Connect Smartsheet**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="smartsheet" />
+
+**Check and connect.** As you paste, the form checks the credential with Smartsheet and shows the account it reached, and whether the key can make changes or is read-only. **Connect Smartsheet** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Smartsheet; the switch then shows **Grant write access at Smartsheet**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Smartsheet while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Smartsheet connection Verified under your name and email, and notes your region (for example Smartsheet Regions Europe). Asking the AI to find a sheet by name returns its id, and asking for its overdue rows reads them by column name.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Smartsheet did not accept this API access token in any region (US, Europe, Australia or Gov).\"","cause":"The token was copied incompletely, has extra text around it, was revoked, or expired under an admin's token expiry rule.","fix":"Generate a new token under **Account**, **Personal settings**, **API access** and paste only the token itself."},{"problem":"\"Smartsheet only allows API access on Business and Enterprise plans\"","cause":"The account is on Pro, which does not include the Smartsheet API.","fix":"Use an account on Business or Enterprise, or start a free trial of one of those plans."},{"problem":"\"Smartsheet says this account must sign in with single sign-on\"","cause":"Your organization requires single sign-on and has not allowed API access for your user.","fix":"Ask your Smartsheet System Admin to allow API access for your account, then generate a new token."},{"problem":"\"Smartsheet accepted the token but refused to read your profile.\"","cause":"A System Admin turned off API access for your user or your organization.","fix":"Ask your System Admin to turn API access back on in Admin Center, then connect again."},{"problem":"Tools fail with 429","cause":"Smartsheet allows 300 requests a minute per token, and 30 a minute for file uploads and cell history.","fix":"Wait a minute and retry. Awwtomation already retries a rate-limited call once Smartsheet says when."},{"problem":"Search does not find a sheet you just made","cause":"Smartsheet's search index can take a while to include new items, and longer for an account that has not used the API lately.","fix":"Ask the AI to use smartsheet_find, which falls back to listing your sheets, reports, dashboards and workspaces by name."}]} />
+
+## Related links
+
+- [Smartsheet API documentation](https://help.smartsheet.com/articles/2482389-generate-API-key)
+- [Smartsheet credentials screen](https://app.smartsheet.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

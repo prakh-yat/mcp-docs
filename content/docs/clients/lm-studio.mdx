@@ -1,0 +1,80 @@
+---
+title: LM Studio
+seoTitle: Connect LM Studio to Awwtomation MCP
+description: Connect LM Studio to Awwtomation with the Add to LM Studio link or by editing mcp.json from the Program tab, then sign in with OAuth in the browser window.
+---
+
+LM Studio adds Awwtomation from an install link or from its `mcp.json` file. Once the server is added, a browser window opens so you can sign in and choose which connectors the model may use. Keep LM Studio up to date: the link needs version 0.3.17 or later, and remote sign-in needs a recent release.
+
+<FactRow
+  items={[
+    { label: "Server name", value: "awwtomation" },
+    { label: "URL", value: "https://app.awwtomation.com/mcp" },
+    { label: "Config file", value: "mcp.json" },
+    { label: "Minimum for the link", value: "LM Studio 0.3.17" }
+  ]}
+/>
+
+## Add Awwtomation with the install link
+
+[Add to LM Studio](lmstudio://add_mcp?name=awwtomation&config=eyJ1cmwiOiJodHRwczovL2FwcC5hd3d0b21hdGlvbi5jb20vbWNwIn0%3D)
+
+The link opens LM Studio and asks whether to add Awwtomation. Confirm it, and a browser window opens for you to sign in.
+
+## Connect LM Studio to Awwtomation by hand
+
+<Steps>
+<Step>
+
+### Edit mcp.json
+
+In LM Studio, open the **Program** tab in the right-hand sidebar and click **Install → Edit mcp.json**. Add the `awwtomation` entry under `mcpServers`, beside any servers already there, and save:
+
+```json
+{
+  "mcpServers": {
+    "awwtomation": {
+      "url": "https://app.awwtomation.com/mcp"
+    }
+  }
+}
+```
+
+</Step>
+<Step>
+
+### Approve the connectors
+
+LM Studio opens a browser window on Awwtomation. Sign in if needed, tick the connections LM Studio may reach, and press **Authorize**.
+
+</Step>
+<Step>
+
+### Confirm the tools loaded
+
+In a chat, ask the model to `list_connections` to see what it was granted.
+
+</Step>
+</Steps>
+
+## Troubleshooting
+
+<Troubleshooting
+  items={[
+    {
+      problem: "The install link does nothing, or no browser window opens",
+      cause: "The link needs LM Studio 0.3.17 or later, and signing in to a remote server arrived in a later version than that.",
+      fix: "Update LM Studio, then try again."
+    },
+    {
+      problem: "The model never calls Awwtomation",
+      cause: "The model decides when to use a tool, and only sees the connections you ticked.",
+      fix: "Ask it directly to list_connections. If the list is empty, connect a tool in Awwtomation and approve again."
+    }
+  ]}
+/>
+
+## Related
+
+- [Goose](/docs/clients/goose/) also installs from a link.
+- [LM Studio remote MCP documentation](https://lmstudio.ai/docs/integrations/mcp-remote)

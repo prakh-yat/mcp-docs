@@ -1,0 +1,139 @@
+---
+title: "Adyen"
+description: "Connect Adyen to create payment links, capture and refund payments, handle disputes, run transfers and manage stores and terminals."
+slug: "adyen"
+authKind: "credentials"
+category: "Finance & Billing"
+providerDocsUrl: "https://docs.adyen.com/development-resources/api-credentials"
+tagline: "Connect Adyen to create payment links, capture and refund payments, handle disputes, run transfers and manage stores and terminals."
+---
+You paste one Adyen API key from your Customer Area. Awwtomation works out whether it is test or live, reads your live URL prefix, and lists the merchant accounts it reaches for you to pick from.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"Test: https://checkout-test.adyen.com and https://management-test.adyen.com. Live: https://[prefix]-checkout-live.adyenpayments.com and https://management-live.adyen.com. Other Adyen APIs have their own hosts, and Awwtomation picks the right one."},{"label":"Rate limits","value":"Adyen publishes numbers only for some Legal Entity Management calls: 700 requests per 5 seconds on live and 200 on test. Over a limit it answers HTTP 429, and its advice is to wait and retry with growing gaps. Reuse the same idempotency key on a retry."}]} />
+
+## What you need
+
+- An Adyen test or live account. Test and live each have their own Customer Area and keys: ca-test.adyen.com and ca-live.adyen.com.
+- A Customer Area user with the Manage API credentials or Merchant admin role, or you won't see the API credentials page.
+- For balance platform, issuing, Capital or onboarding APIs, a company Adyen has set up for them. Their API users have their own keys, which go under More options.
+
+## Get your Adyen credentials
+
+<Steps>
+
+<Step>
+
+### Open API credentials
+
+Sign in to the Customer Area for the environment you want: `ca-test.adyen.com` for test, `ca-live.adyen.com` for live. Select your **Company** account, then open **Developers**, then **API credentials**. Stay on the **Payments** tab. A key made at company level can reach all of the company's merchant accounts, and you pick one later.
+
+[Go to this page in Adyen](https://ca-test.adyen.com/)
+
+<StepScreen console={{"name":"Adyen Customer Area","theme":"light","brand":"#00A955","sidebarDark":false,"nav":[{"label":"Transactions","icon":"CreditCard","section":"Overview"},{"label":"Reports","icon":"FileText","section":"Overview"},{"label":"API credentials","icon":"Key","section":"Developers"},{"label":"API URLs","icon":"Globe","section":"Developers"},{"label":"Webhooks","icon":"Webhook","section":"Developers"}],"topbar":{"search":false,"account":"AcmeCompany","actions":["Help"]}}} screen={{"url":"ca-test.adyen.com/ca/ca/config/api_credentials","sidebarActive":"API credentials","breadcrumb":"Developers / API credentials","bodyTitle":"API credentials","bodySubtitle":"Payments and Platforms tabs list the web service users of this account.","elements":[{"kind":"toolbar","buttons":[{"label":"Create new credential","primary":true,"mark":true}]},{"kind":"table","head":["Username","Status"],"rows":[[{"t":"ws_123456@Company.AcmeCompany","sub":"Web service user"},{"pill":"Active","tone":"success"}]]}]}} />
+
+</Step>
+
+<Step>
+
+### Open or create a credential
+
+Open an existing credential you can spare, or select **Create new credential**. In the **Create API credential** dialog, under **Credential type**, select **Web service user**, then continue. A new credential just for Awwtomation is the safest choice, because you can switch it off on its own.
+
+[Go to this page in Adyen](https://ca-test.adyen.com/)
+
+<StepScreen console={{"name":"Adyen Customer Area","theme":"light","brand":"#00A955","sidebarDark":false,"nav":[{"label":"Transactions","icon":"CreditCard","section":"Overview"},{"label":"Reports","icon":"FileText","section":"Overview"},{"label":"API credentials","icon":"Key","section":"Developers"},{"label":"API URLs","icon":"Globe","section":"Developers"},{"label":"Webhooks","icon":"Webhook","section":"Developers"}],"topbar":{"search":false,"account":"AcmeCompany","actions":["Help"]}}} screen={{"url":"ca-test.adyen.com/ca/ca/config/api_credentials","sidebarActive":"API credentials","breadcrumb":"Developers / API credentials","bodyTitle":"API credentials","elements":[{"kind":"modal","title":"Create API credential","fields":[{"label":"Credential type","value":"Web service user","placeholder":null,"mono":false}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Create credential","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Check the roles
+
+On the **Configure API credential** page, expand the categories under **Permissions**. For payments keep **Checkout webservice role**, and keep **Management API - Account read** so Awwtomation can list your merchant accounts. Add others for what you want the AI to do, for example **Management API - Webhooks read and write** or **Cloud Device API role**. When a call lacks a role, Awwtomation's answer names it, so you can start small.
+
+[Go to this page in Adyen](https://ca-test.adyen.com/)
+
+<StepScreen console={{"name":"Adyen Customer Area","theme":"light","brand":"#00A955","sidebarDark":false,"nav":[{"label":"Transactions","icon":"CreditCard","section":"Overview"},{"label":"Reports","icon":"FileText","section":"Overview"},{"label":"API credentials","icon":"Key","section":"Developers"},{"label":"API URLs","icon":"Globe","section":"Developers"},{"label":"Webhooks","icon":"Webhook","section":"Developers"}],"topbar":{"search":false,"account":"AcmeCompany","actions":["Help"]}}} screen={{"url":"ca-test.adyen.com/ca/ca/config/api_credentials","sidebarActive":"API credentials","breadcrumb":"Developers / API credentials / ws_123456@Company.AcmeCompany","bodyTitle":"Configure API credential","elements":[{"kind":"kv","title":"Permissions","rows":[["Checkout webservice role","On"],["Management API - Account read","On"],["Management API - Webhooks read and write","On"],["Cloud Device API role","Off"]]},{"kind":"banner","tone":"info","text":"An API credential must have at least one enabled role."}]}} />
+
+</Step>
+
+<Step>
+
+### Generate the API key
+
+Under **Server settings**, then **Authentication**, open the **API key** tab and select **Generate API key**. Select the copy icon, then **Save changes**. You can't copy the key again after you leave the page. Generating a new key on a credential already in use retires the old one after 24 hours, so make sure nothing else depends on it.
+
+[Go to this page in Adyen](https://ca-test.adyen.com/)
+
+<StepScreen console={{"name":"Adyen Customer Area","theme":"light","brand":"#00A955","sidebarDark":false,"nav":[{"label":"Transactions","icon":"CreditCard","section":"Overview"},{"label":"Reports","icon":"FileText","section":"Overview"},{"label":"API credentials","icon":"Key","section":"Developers"},{"label":"API URLs","icon":"Globe","section":"Developers"},{"label":"Webhooks","icon":"Webhook","section":"Developers"}],"topbar":{"search":false,"account":"AcmeCompany","actions":["Help"]}}} screen={{"url":"ca-test.adyen.com/ca/ca/config/api_credentials","sidebarActive":"API credentials","breadcrumb":"Developers / API credentials / ws_123456@Company.AcmeCompany","bodyTitle":"Server settings","bodySubtitle":"Authentication","elements":[{"kind":"panel","title":"API key","fields":[{"label":"API key","value":"AQEyhmfxK3****","placeholder":null,"mono":true}]},{"kind":"toolbar","buttons":[{"label":"Generate API key","primary":true,"mark":true},{"label":"Save changes","primary":false,"mark":true}]},{"kind":"banner","tone":"warn","text":"You cannot copy the API key again after you leave the page."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation
+
+Paste it into **Adyen API key** and connect. Awwtomation tries it on Adyen's test and live hosts and remembers which one knows it. There is nothing to choose: a test key can only ever touch test.
+
+</Step>
+
+<Step>
+
+### Pick the merchant account
+
+Awwtomation lists the merchant accounts the key reaches. Pick the one for this workspace. To use another, pick it for another workspace. Each connection stays on its own merchant account and refuses others, so nothing happens on the wrong one by accident.
+
+</Step>
+
+<Step>
+
+### Only if you need them: More options
+
+Most people leave these empty. **Live URL prefix**: only when Awwtomation says it couldn't read it. It is in the live Customer Area under **Developers**, **API URLs**, **Prefix**. **Merchant account**: only for a key without **Management API - Account read**. **Data center**: EU, US, AU, APSE or NEA, for a company on several, or terminals outside Europe. **Balance platform key** and **Legal entity key**: for Adyen for Platforms and issuing. They are the keys of the `ws@BalancePlatform` and `ws@Scope.Company` users on the **Platforms** tab of API credentials.
+
+[Go to this page in Adyen](https://ca-live.adyen.com/)
+
+<StepScreen console={{"name":"Adyen Customer Area","theme":"light","brand":"#00A955","sidebarDark":false,"nav":[{"label":"Transactions","icon":"CreditCard","section":"Overview"},{"label":"Reports","icon":"FileText","section":"Overview"},{"label":"API credentials","icon":"Key","section":"Developers"},{"label":"API URLs","icon":"Globe","section":"Developers"},{"label":"Webhooks","icon":"Webhook","section":"Developers"}],"topbar":{"search":false,"account":"AcmeCompany","actions":["Help"]}}} screen={{"url":"ca-live.adyen.com/ca/ca/config/api_urls","sidebarActive":"API URLs","breadcrumb":"Developers / API URLs","bodyTitle":"API URLs and Response","elements":[{"kind":"kv","title":"Data centers","rows":[["Prefix","1797a841fbb37ca7-AdyenDemo"]]}]}} />
+
+</Step>
+
+</Steps>
+
+## Add Adyen to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Adyen** to open **Connect Adyen**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="adyen" />
+
+**Accounts.** The form has no workspace step: you choose the merchant accounts to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Adyen and shows the account it reached, and whether the key can make changes or is read-only. **Connect Adyen** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the merchant accounts to connect
+
+After you sign in, Awwtomation lists the merchant accounts this login can reach under **Select merchant accounts to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each merchant account becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Adyen while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Adyen as Verified, named with your merchant account and TEST or LIVE. Ask whether the connection is on test or live and what is set up: adyen_get_account_overview answers with the environment, the key's roles, the merchant account, its webhooks, payment methods and stores.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Adyen didn't accept this API key on test or live\"","cause":"The key was copied incompletely, or it was replaced more than 24 hours ago.","fix":"Adyen can't show a key twice, so generate a new one on the credential's page and paste that."},{"problem":"\"This key can't list merchant accounts\"","cause":"The credential lacks the role Management API - Account read.","fix":"Turn it on under the credential's Permissions and try again, or type the merchant account under More options."},{"problem":"\"This API credential is switched off\"","cause":"The credential's active setting is off.","fix":"Turn it on under Developers, API credentials, then connect again."},{"problem":"A tool answers 403 and names a role","cause":"The key's roles don't allow that call.","fix":"Add the role under the credential's Permissions and save, then try the call again."},{"problem":"\"This call needs your company's live URL prefix\"","cause":"Awwtomation couldn't read the prefix, because the key can't read the merchant account.","fix":"Copy it from Developers, API URLs, Prefix in the live Customer Area, then reconnect and add it under More options."},{"problem":"Balance account, transfer or legal entity tools answer 401 or 403","cause":"These APIs use their own API users, not the Payments credential.","fix":"Generate a key for the ws@BalancePlatform or ws@Scope.Company user on the Platforms tab, then reconnect and add it under More options."},{"problem":"\"Awwtomation does not accept card numbers or security codes\"","cause":"The call carried card data, which Awwtomation refuses on purpose.","fix":"Use a payment link, or a stored token from the shopper's saved payment details."},{"problem":"A refund or capture says received, but nothing has changed","cause":"Adyen handles these in the background, and the result comes by webhook.","fix":"Add a webhook, or check the payment in the Customer Area. Don't send it again."}]} />
+
+## Related links
+
+- [Adyen API documentation](https://docs.adyen.com/development-resources/api-credentials)
+- [Adyen credentials screen](https://ca-test.adyen.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,121 @@
+{
+  "slug": "later",
+  "credentialSummary": "You paste a Client ID and Client secret that Later issues by hand for the Later Influence Reporting API. There is no self-serve page.",
+  "difficulty": "moderate",
+  "timeEstimate": "2 min of work, plus however long Later takes to send the credentials",
+  "prerequisites": [
+    "A Later Influence subscription, formerly Mavrck. The Reporting API covers influencer marketing reports, not Later Social scheduling plans",
+    "Someone at Later to ask: your account team, or the Reporting API contact in Later's docs",
+    "Read-only expectations. The API reports on campaigns, creators and posts and cannot publish or schedule"
+  ],
+  "console": {
+    "name": "Later Influence Reporting API docs",
+    "entryUrl": "https://docs.reporting.api.later.com/getting-started",
+    "theme": "light",
+    "brand": "#5124C1",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search documentation",
+      "account": "Later Influence",
+      "actions": ["Support", "later.com"]
+    },
+    "nav": [
+      {"label": "Getting started", "icon": "Rocket", "section": "Guides"},
+      {"label": "Authentication", "icon": "Key", "section": "Guides"},
+      {"label": "Querying the API", "icon": "Code", "section": "Guides"},
+      {"label": "Errors & troubleshooting", "icon": "Wrench", "section": "Guides"},
+      {"label": "API Reference", "icon": "FileText", "section": "Reference"}
+    ]
+  },
+  "steps": [
+    {
+      "title": "Check that you are on Later Influence",
+      "body": "The API Later documents is the read-only **Later Influence Reporting API**, which returns campaign, creator and post analytics. We found no public API for Later Social, the scheduling product. If you only use Later for scheduling, this connection has nothing to read.",
+      "url": "https://docs.reporting.api.later.com/getting-started",
+      "screen": null
+    },
+    {
+      "title": "Ask Later for Reporting API access",
+      "body": "Email your Later account team, or **urvash.chheda@later.com**, with the subject **Reporting API access**. Say which **instances**, meaning your Later Influence workspaces, the connection should read. Later sets this up by hand and sends back a `clientId` and a `clientSecret`.",
+      "url": "https://docs.reporting.api.later.com/getting-started",
+      "screen": {
+        "url": "docs.reporting.api.later.com/getting-started",
+        "sidebarActive": "Getting started",
+        "breadcrumb": "Reporting API / Getting started",
+        "bodyTitle": "Getting started",
+        "bodySubtitle": "Query influencer campaign, creator and post performance from your own systems.",
+        "elements": [
+          {"kind": "banner", "tone": "info", "text": "Access is granted by Later. Request credentials through your account team."},
+          {"kind": "kv", "title": "What Later sends back", "rows": [["clientId", "****7b19"], ["clientSecret", "****c204"]]},
+          {"kind": "note", "text": "No button anywhere in the Later app creates these values."}
+        ]
+      }
+    },
+    {
+      "title": "Paste the pair into Awwtomation",
+      "body": "Put the values in **Client ID** and **Client secret**, then click connect. Awwtomation checks them with Later straight away and tells you what to do if something is wrong. There is nothing else to set up: it signs in for you and keeps access fresh.",
+      "url": null,
+      "screen": null
+    },
+    {
+      "title": "Ask your first question",
+      "body": "Try **How did my influencer program do last month compared with the month before?** or **Who were my top creators this quarter?** Your agent can also find a campaign by name, so you don't need any ids.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {"scope": "Instances", "why": "Later has no OAuth scopes. Access is set by the instances Later links to your credentials. Reports cover all of them unless your agent narrows one down. To add an instance, ask Later: it cannot be done from the app."},
+    {"scope": "Read-only by design", "why": "The whole API is campaign, creator and post reporting. There are no write endpoints to grant."}
+  ],
+  "verify": "Awwtomation marks Later Influence as Connected and shows how many instances it can read. It checks by signing in with your Client ID and Client secret and listing your instances.",
+  "troubleshooting": [
+    {
+      "problem": "Later did not accept this Client ID and Client secret",
+      "cause": "One of the two values is wrong or incomplete. Later answered 401 with type ANL_00401.",
+      "fix": "Copy both again exactly as Later sent them. If it still fails, ask Later to check them or issue a new pair."
+    },
+    {
+      "problem": "This API client is turned off",
+      "cause": "The values are right but Later has deactivated the client. Later answered 403 with the title Client Disabled.",
+      "fix": "Trying again will not help. Ask your Later account team to turn it back on."
+    },
+    {
+      "problem": "No Later Influence instances are linked",
+      "cause": "The values are right but no instances are attached to them. Later answered 403 with the title No Accessible Instances.",
+      "fix": "Trying again will not help. Ask your Later account team to link your instances."
+    },
+    {
+      "problem": "A report refuses one of the instances",
+      "cause": "That instance is not linked to these credentials. Later answered 403 with the title Forbidden.",
+      "fix": "Leave the instance out, or ask Later to add it to your credentials."
+    },
+    {
+      "problem": "A report comes back empty",
+      "cause": "By default a date range means content published in that range, and nothing went out in those days.",
+      "fix": "Widen the dates, or ask for activity recorded in the range, which uses Later's performance date view."
+    },
+    {
+      "problem": "Too many requests",
+      "cause": "Later allows 120 requests a minute from one server address, and answered 429.",
+      "fix": "Wait a minute and try again. Asking for one report instead of many small ones also helps."
+    },
+    {
+      "problem": "You expected to schedule or publish posts",
+      "cause": "The Reporting API is read-only analytics for Later Influence. Later documents no API for Later Social scheduling.",
+      "fix": "Use the Later app for scheduling. Awwtomation can only read reporting data."
+    }
+  ],
+  "apiBaseUrl": "https://reporting.api.later.com/v2",
+  "rateLimits": "120 requests per minute per IP. Over the limit returns 429, and every response carries X-Ratelimit-Limit and X-Ratelimit-Window headers.",
+  "sources": [
+    "https://docs.reporting.api.later.com/getting-started",
+    "https://docs.reporting.api.later.com/authentication",
+    "https://docs.reporting.api.later.com/querying",
+    "https://docs.reporting.api.later.com/errors",
+    "https://docs.reporting.api.later.com/changelog",
+    "https://docs.reporting.api.later.com/api-reference/openapi.json",
+    "https://later.com/"
+  ]
+}

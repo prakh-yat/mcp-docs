@@ -1,0 +1,253 @@
+{
+  "slug": "sanity",
+  "credentialSummary": "You paste one value into Awwtomation: a Sanity API token, created in sanity.io/manage under your project's Settings, then API, then Tokens. Then you pick the project to connect.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Sanity account with a project. Any plan works, including the free one",
+    "The Developer or Administrator role in that project, or something equivalent, because only those roles can make a token",
+    "On the free plan a token can be Viewer, Editor or Deploy Studio. Managing datasets and webhooks needs a role like Developer, which comes with paid plans"
+  ],
+  "console": {
+    "name": "Sanity Manage",
+    "entryUrl": "https://www.sanity.io/manage",
+    "theme": "light",
+    "brand": "#0D0E12",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Marketing site",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Overview",
+        "icon": "House"
+      },
+      {
+        "label": "Members",
+        "icon": "Users"
+      },
+      {
+        "label": "Datasets",
+        "icon": "Database"
+      },
+      {
+        "label": "Usage",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings"
+      },
+      {
+        "label": "API",
+        "icon": "Key",
+        "section": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in and open your project",
+      "body": "Sign in at sanity.io/manage and click the project you want the AI to work with. The short code on the project's page is its project ID, which you only need if Awwtomation asks for it.",
+      "url": "https://www.sanity.io/manage",
+      "screen": null
+    },
+    {
+      "title": "Open Settings, then API, then Tokens",
+      "body": "Go to **Settings**, then **API**, and find the **Tokens** section. Click **Add new token**.",
+      "url": "https://www.sanity.io/manage",
+      "screen": {
+        "url": "sanity.io/manage/project/abc12def/api",
+        "sidebarActive": "API",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "Tokens",
+        "bodySubtitle": "Tokens let applications and services use the Sanity API.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Add new token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Role",
+              "Created"
+            ],
+            "rows": [
+              [
+                "Website preview",
+                "Viewer",
+                "12 Mar 2026"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name it and choose a role",
+      "body": "Enter a name such as **Awwtomation** and choose what the token can do. **Editor** reads and writes content. **Viewer** only reads, including drafts. On paid plans, **Developer** also manages datasets, webhooks and CORS origins. You can set an expiry too: when it passes, Sanity rejects the token for good and you connect again with a new one.",
+      "url": "https://www.sanity.io/manage",
+      "screen": {
+        "url": "sanity.io/manage/project/abc12def/api",
+        "sidebarActive": "API",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "Tokens",
+        "bodySubtitle": "Tokens let applications and services use the Sanity API.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Add new token",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Permissions",
+                "value": "Editor",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Expiration (optional)",
+                "value": "No expiration",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Save",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token",
+      "body": "Copy the token right away: Sanity shows it exactly once and cannot show it again. If you lose it, delete it and add a new one.",
+      "url": "https://www.sanity.io/manage",
+      "screen": {
+        "url": "sanity.io/manage/project/abc12def/api",
+        "sidebarActive": "API",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "Tokens",
+        "bodySubtitle": "Tokens let applications and services use the Sanity API.",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Your new token",
+            "fields": [
+              {
+                "label": "Token",
+                "value": "sk4Fq****************************9Zt",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy to clipboard",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Copy this token now. It will not be shown again."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste it into Awwtomation and pick your project",
+      "body": "In Awwtomation, paste the token into **API token** and connect. Awwtomation lists the projects it can reach: pick the one to connect and the Awwtomation workspace it goes into. Tools use the **production** dataset, or your first dataset if there is no production. To change that, open **More options** and fill in **Default dataset**. If Awwtomation says the token lists no projects, add the project ID there too.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "The token's role",
+      "why": "The role you pick in Sanity is the ceiling. Viewer can only read, Editor can read and write content, and Developer and Administrator can also change project settings. When a tool needs more, it says so. You can also turn on read-only for the connection in Awwtomation, whatever the role."
+    },
+    {
+      "scope": "One connection per project",
+      "why": "Each project you pick becomes its own connection, pinned to that project and its organization, so the AI never passes a project ID and cannot reach a project mapped to another workspace. Other datasets in the same project stay reachable."
+    },
+    {
+      "scope": "Project token or organization token",
+      "why": "A project token reaches one project. An organization token, made in your organization's API settings, can reach several, and it is what Media Library and organization apps need. Either one pastes into the same field."
+    },
+    {
+      "scope": "Person-only calls",
+      "why": "A few calls refuse robot tokens, such as linking a Media Library asset to a dataset. The tool says so when that happens. A personal token from running sanity debug --secrets works there, but it has your full access and stops working when you log out of the Sanity CLI, so a robot token is the better default."
+    }
+  ],
+  "verify": "Awwtomation marks the connection Verified with the project's name (Sanity · Marketing site). Asking the AI to show the document types returns them, with counts, from that project's default dataset.",
+  "troubleshooting": [
+    {
+      "problem": "\"Sanity did not accept this token.\"",
+      "cause": "The token was copied incompletely, has expired or was deleted. An expired Sanity token cannot be reactivated.",
+      "fix": "Add a new token under **Settings**, **API**, **Tokens** and paste it whole."
+    },
+    {
+      "problem": "\"This token works but lists no projects.\"",
+      "cause": "The token could not list its projects, which can happen with a tightly limited custom role.",
+      "fix": "Open **More options** and paste the project ID from the project's page in sanity.io/manage, or use a token with a broader role."
+    },
+    {
+      "problem": "\"This token cannot open the Sanity project\"",
+      "cause": "The project ID is wrong, or the token was made in a different project.",
+      "fix": "Check the ID on the project's page, or make the token inside that project."
+    },
+    {
+      "problem": "\"This project has no dataset called...\"",
+      "cause": "The name under **Default dataset** does not exist. The message lists the ones that do.",
+      "fix": "Leave the field blank to use production, or type one of the names listed."
+    },
+    {
+      "problem": "A tool answers \"User must have grant...\"",
+      "cause": "The token's role does not allow that action. Sanity reports this with a 401 even though the token is fine.",
+      "fix": "Make a new token with a suitable role, such as Developer for webhooks and datasets, and connect again."
+    },
+    {
+      "problem": "A query returns an empty list",
+      "cause": "GROQ returns an empty result rather than an error for a document type that does not exist, and by default it reads only published content.",
+      "fix": "Ask the AI to show the document types first, and to read the drafts perspective if the content is not published yet."
+    }
+  ],
+  "apiBaseUrl": "https://api.sanity.io",
+  "rateLimits": "Per IP address, Sanity allows 25 mutations or uploads a second and 500 API calls a second, and it also limits concurrent queries per dataset. Over the limit it answers 429. Cached answers from the API CDN are not rate limited.",
+  "sources": [
+    "https://www.sanity.io/docs/content-lake/http-auth",
+    "https://www.sanity.io/docs/http-reference",
+    "https://www.sanity.io/docs/http-reference/projects-api",
+    "https://www.sanity.io/docs/content-lake/technical-limits",
+    "https://www.sanity.io/docs/ai/mcp-server"
+  ]
+}

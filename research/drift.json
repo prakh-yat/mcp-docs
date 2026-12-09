@@ -1,0 +1,214 @@
+{
+  "slug": "drift",
+  "credentialSummary": "You paste one value into Awwtomation: the access token of a small private app that a Drift admin makes at dev.drift.com. It does not expire.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Drift account that is still active. Clari + Salesloft announced a gradual sunset of Drift in March 2026, with 1mind as the successor and no published end date",
+    "A Drift admin to install the app (connecting an app applies to the whole organization)",
+    "Company accounts, playbooks and user provisioning (SCIM) need a paid Drift plan. Using the API itself is free for Drift customers"
+  ],
+  "console": {
+    "name": "Drift Developer",
+    "entryUrl": "https://dev.drift.com",
+    "theme": "light",
+    "brand": "#111111",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Sam Lee",
+      "actions": []
+    },
+    "nav": [
+      {
+        "label": "Display Information",
+        "icon": "Settings"
+      },
+      {
+        "label": "OAuth & Permissions",
+        "icon": "Key"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Drift's developer site and build an app",
+      "body": "Open [dev.drift.com](https://dev.drift.com) and sign in with your Drift account. Under **Your Apps**, click **Build Your App** and give it a name you will recognise, such as **Awwtomation**. Only you can see this app: it is private to your Drift organization, and there is nothing to submit.",
+      "url": "https://dev.drift.com",
+      "screen": {
+        "url": "dev.drift.com",
+        "breadcrumb": "Your Apps",
+        "bodyTitle": "Your Apps",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Build Your App",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Turn on the scopes it should reach",
+      "body": "Open **OAuth & Permissions** and scroll to the bottom. Turn on every scope: this app is only for you, and Drift says it can reach everything. If the AI should only ever read, turn on just the read scopes: **contact_read**, **all_contact_read**, **conversation_read**, **user_read**, **account_read**, **playbook_read** and **team_read**. Choose carefully, because a token keeps the scopes it had when it was made.",
+      "url": "https://dev.drift.com",
+      "screen": {
+        "url": "dev.drift.com",
+        "sidebarActive": "OAuth & Permissions",
+        "breadcrumb": "Awwtomation / OAuth & Permissions",
+        "bodyTitle": "OAuth & Permissions",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Scopes",
+            "fields": [
+              {
+                "label": "Contacts",
+                "value": "contact_read, contact_write, all_contact_read",
+                "mono": true
+              },
+              {
+                "label": "Conversations",
+                "value": "conversation_read, conversation_write",
+                "mono": true
+              },
+              {
+                "label": "Users and teams",
+                "value": "user_read, user_write, team_read",
+                "mono": true
+              },
+              {
+                "label": "Accounts and playbooks",
+                "value": "account_read, account_write, playbook_read",
+                "mono": true
+              },
+              {
+                "label": "Privacy requests",
+                "value": "gdpr_read, gdpr_write",
+                "mono": true
+              }
+            ],
+            "buttons": []
+          }
+        ]
+      }
+    },
+    {
+      "title": "Install the app and copy the token",
+      "body": "Under **Activate Your App**, click **Install App to Drift**. Drift then shows an access token that does not expire. Copy all of it. It is one line of letters and numbers. Keep it private, because it reaches your Drift data on its own.",
+      "url": "https://dev.drift.com",
+      "screen": {
+        "url": "dev.drift.com",
+        "sidebarActive": "OAuth & Permissions",
+        "breadcrumb": "Awwtomation / OAuth & Permissions",
+        "bodyTitle": "Activate Your App",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Install App to Drift",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Your access token",
+            "fields": [
+              {
+                "label": "Access token",
+                "value": "oQfB1088••••••••••••••••",
+                "mono": true
+              }
+            ],
+            "buttons": []
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation",
+      "body": "In Awwtomation, paste the token into **Access token** and connect. Awwtomation asks Drift which organization the token belongs to and which scopes it has, stores it encrypted and locks the connection to that organization. New connections start read-only until an owner or admin allows write actions.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "contact_read, contact_write, all_contact_read",
+      "why": "Look contacts up, and create and change them. all_contact_read is the elevated scope for listing contact attributes."
+    },
+    {
+      "scope": "conversation_read, conversation_write",
+      "why": "Read conversations, messages, transcripts and attachments. conversation_write lets the AI post messages and start conversations, and a chat message reaches a real visitor straight away."
+    },
+    {
+      "scope": "user_read, user_write, team_read",
+      "why": "See teammates and teams. user_write lets the AI change a teammate's details or set them available or offline."
+    },
+    {
+      "scope": "account_read, account_write, playbook_read",
+      "why": "Read and change company accounts, and read active playbooks and landing pages. Playbooks can only be edited in Drift."
+    },
+    {
+      "scope": "gdpr_read, gdpr_write",
+      "why": "Privacy requests. gdpr_read has Drift email a person's data to your organization's owner. gdpr_write erases a person's data for good. Leave these off unless you need them."
+    },
+    {
+      "scope": "Changing scopes later",
+      "why": "A token keeps the scopes it had when it was made. Change them on the app, install it again, and paste the new token into Awwtomation."
+    }
+  ],
+  "verify": "Awwtomation marks the Drift connection Verified, named after your organization's email domain or its Drift organization number. Asking the AI for an overview of your Drift workspace lists your teammates, teams, playbooks and conversation counts, and names anything the token cannot read.",
+  "troubleshooting": [
+    {
+      "problem": "\"Drift did not accept this access token. At dev.drift.com open your app and click Install App to Drift, then copy the whole token and paste it here. Drift revoked some older tokens, so a new one may be needed.\"",
+      "cause": "The token was copied incompletely, has extra text around it, or no longer works. It stops working if the app is removed or the token is regenerated. After a security incident in August 2025, Salesloft revoked Drift's OAuth connections and told customers to replace their API keys.",
+      "fix": "Open your app at [dev.drift.com](https://dev.drift.com), install it again to get a current token, and paste that into Awwtomation."
+    },
+    {
+      "problem": "\"That does not look like a Drift access token.\"",
+      "cause": "Something other than the token was pasted, such as a link or an email address.",
+      "fix": "Paste only the token Drift shows after **Install App to Drift**. Awwtomation never needs your Drift password."
+    },
+    {
+      "problem": "A tool answers 403 and names a scope such as playbook_read",
+      "cause": "The token does not have that scope. A token keeps the scopes it had when it was made.",
+      "fix": "Turn the scope on for your app under **OAuth & Permissions**, install the app again, and paste the new token into Awwtomation."
+    },
+    {
+      "problem": "The AI says it cannot list all contacts",
+      "cause": "Drift's API finds contacts by email or by your own id. It has no call that lists them all.",
+      "fix": "Ask by email, or start from a conversation, which carries the contact's id. For a whole list, use the CSV export in Drift."
+    },
+    {
+      "problem": "A list of playbooks or accounts comes back empty",
+      "cause": "Those need a paid Drift plan, and the playbook list only holds enabled and active playbooks. It can also be up to 10 minutes behind.",
+      "fix": "Check that the playbook is turned on in Drift and try again in a few minutes."
+    },
+    {
+      "problem": "A privacy request does not return any data",
+      "cause": "Drift emails the result of a data retrieval to the owner of your Drift organization. It does not come back to the AI.",
+      "fix": "Ask your organization's owner to check their email."
+    }
+  ],
+  "apiBaseUrl": "https://driftapi.com",
+  "rateLimits": "600 requests a minute by default, with the limits in the headers of each answer. Over the limit Drift answers 429.",
+  "sources": [
+    "https://devdocs.drift.com/docs/quick-start",
+    "https://devdocs.drift.com/docs/authentication-and-scopes",
+    "https://devdocs.drift.com/docs/data-and-errors",
+    "https://devdocs.drift.com/docs/faqs",
+    "https://devdocs.drift.com/docs/get-token-information",
+    "https://devdocs.drift.com/llms.txt",
+    "https://www.salesloft.com/company/newsroom/1-mind-partnership",
+    "https://trust.salesloft.com/?uid=Drift%2FSalesforce+Security+Update"
+  ]
+}

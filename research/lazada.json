@@ -1,0 +1,354 @@
+{
+  "slug": "lazada",
+  "credentialSummary": "You register on the Lazada Open Platform, Lazada reviews the account, and you create a Seller In-house APP. You enter its App Key and App Secret in Awwtomation, then sign in on Lazada's page.",
+  "difficulty": "advanced",
+  "timeEstimate": "15 min, plus Lazada's review",
+  "prerequisites": [
+    "A Lazada seller store in Singapore, Malaysia, Thailand, Vietnam, the Philippines or Indonesia, and its Seller Center login. A local seller in Singapore must also be a LazMall seller or have a dedicated Lazada key account manager.",
+    "Your business registration document, which Lazada asks you to upload.",
+    "A logo of exactly 200 by 200 pixels for the developer role and one of exactly 120 by 120 pixels for the app.",
+    "Awwtomation's callback URL from the connect form: https://app.awwtomation.com/api/providers/lazada/callback"
+  ],
+  "console": {
+    "name": "Lazada App Console",
+    "entryUrl": "https://isvconsole.lazada.com/apps/console/apps",
+    "theme": "light",
+    "brand": "#F44747",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "toko.satu@example.com",
+      "actions": [
+        "Documentation"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Basic Information",
+        "icon": "User",
+        "section": "Account"
+      },
+      {
+        "label": "App Management",
+        "icon": "LayoutGrid",
+        "section": "Development"
+      },
+      {
+        "label": "Create App",
+        "icon": "Plus",
+        "section": "Development"
+      },
+      {
+        "label": "App Overview",
+        "icon": "Key",
+        "section": "Awwtomation Toko Satu"
+      },
+      {
+        "label": "IP Whitelist",
+        "icon": "Shield",
+        "section": "Awwtomation Toko Satu"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign up and submit your details",
+      "body": "Go to [the registration page](https://open.lazada.com/apps/user/register), enter your email, full name and password, and type the code Lazada emails you. The full name cannot contain \"lazada\". Then open **Basic Information** and pick your **Country**. For **Partner type** choose **Enterprise/Personal Self-Developed**: **Enterprises Commercial** is for software sold to other sellers. Fill in your business details, upload your registration document, verify your mobile number and email, and select **Completed**. Lazada says it reviews this within 3 business days.",
+      "url": "https://isvconsole.lazada.com/web/isv/basic-info.html",
+      "screen": {
+        "url": "isvconsole.lazada.com/web/isv/basic-info.html",
+        "sidebarActive": "Basic Information",
+        "breadcrumb": "Account / Basic Information",
+        "bodyTitle": "Basic Information",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Partner type",
+            "checks": [
+              {
+                "label": "Enterprise/Personal Self-Developed",
+                "checked": true,
+                "hint": "For your own stores or your group's."
+              },
+              {
+                "label": "Enterprises Commercial",
+                "checked": false,
+                "hint": "For software sold to Lazada sellers."
+              }
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Business Information",
+            "fields": [
+              {
+                "label": "Legal Business Name",
+                "value": "Toko Satu Pte Ltd"
+              },
+              {
+                "label": "Business Registration Number",
+                "value": "202012345A"
+              },
+              {
+                "label": "Upload copy of business registration file",
+                "value": "registration.pdf"
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Your registration email is also your login, and changing it takes a support ticket."
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Completed",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Register the Software Developer role",
+      "body": "When the account is approved, register the **Software Developer** role. It is the role for calling Lazada's API to read or change your own store. Fill in the page field by field, add a logo of exactly 200 by 200 pixels and select **Completed**. You do not need the **Service Provider** role, which is for selling software to others and cannot be undone.",
+      "url": "https://isvconsole.lazada.com/apps/console/apps",
+      "screen": {
+        "url": "isvconsole.lazada.com",
+        "sidebarActive": "Basic Information",
+        "breadcrumb": "Account / Register Roles",
+        "bodyTitle": "Register Roles",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Roles",
+            "checks": [
+              {
+                "label": "Software Developer",
+                "checked": true,
+                "hint": "Calls the Lazada Open API for your store."
+              },
+              {
+                "label": "Service Provider",
+                "checked": false,
+                "hint": "Sells software to other sellers."
+              }
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Completed",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Apply for a Seller In-house APP and create it",
+      "body": "Open **App Management** and select **Create App**. Find **Seller In-house App**, select **Apply** and give a reason. Lazada says it usually approves this the same day. When the category shows **Active**, select it, then **Create App**. Add a logo of exactly 120 by 120 pixels, and set the **Callback URL** to `https://app.awwtomation.com/api/providers/lazada/callback`. It must match exactly. Select **Confirm**.",
+      "url": "https://isvconsole.lazada.com/apps/console/apps",
+      "screen": {
+        "url": "isvconsole.lazada.com/apps/console/apps",
+        "sidebarActive": "Create App",
+        "breadcrumb": "App Management / Create App",
+        "bodyTitle": "Create App",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "App category",
+            "rows": [
+              [
+                "Seller In-house APP",
+                "Active"
+              ]
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "App details",
+            "fields": [
+              {
+                "label": "App Name",
+                "value": "Awwtomation Toko Satu"
+              },
+              {
+                "label": "App Logo",
+                "value": "logo-120.png",
+                "hint": "Exactly 120 by 120 pixels"
+              },
+              {
+                "label": "Callback URL",
+                "value": "https://app.awwtomation.com/api/providers/lazada/callback",
+                "hint": "Must match exactly"
+              }
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Confirm",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Add your store to the whitelist and copy the keys",
+      "body": "In **App Management**, select **Manage** on your app. At the very bottom of the page, find **Authorized Seller Whitelist** and select **Add**. Enter the **Seller ID**, which is the short code at the top left of **Settings** in Seller Center, plus the store's **Seller Email & Password** and its **Country**. You type these on Lazada's site, and Awwtomation never sees them. For a cross-border store, select China or add all six sites. An app can hold at most 60 stores. Leave **IP Whitelist** empty, or Lazada blocks calls from Awwtomation. Then copy the **App Key** and **App Secret** from the top of the page. Your app starts in **Testing**, with about 10,000 calls a day and shorter sign-ins. **Apply Online** removes that once you are happy with it, and Lazada says it cannot be undone.",
+      "url": "https://isvconsole.lazada.com/apps/console/apps",
+      "screen": {
+        "url": "isvconsole.lazada.com/apps/console/apps",
+        "sidebarActive": "App Overview",
+        "breadcrumb": "App Management / Awwtomation Toko Satu",
+        "bodyTitle": "Awwtomation Toko Satu",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "App details",
+            "rows": [
+              [
+                "App Key",
+                "100132"
+              ],
+              [
+                "App Secret",
+                "Hidden until you choose to show it"
+              ],
+              [
+                "App Status",
+                "Testing"
+              ],
+              [
+                "API Call Limit",
+                "10,000 a day"
+              ]
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Authorized Seller Whitelist",
+            "fields": [
+              {
+                "label": "Seller ID",
+                "value": "SG1A2B3C4D"
+              },
+              {
+                "label": "Seller Email & Password",
+                "value": "Your Seller Center login"
+              },
+              {
+                "label": "Country",
+                "value": "Singapore"
+              }
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Add",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Enter both in Awwtomation and sign in",
+      "body": "In Awwtomation, open **Lazada** in the marketplace, enter the **App Key** and **App Secret** and select **Sign in with Lazada**. On Lazada's page, pick your store's **Site** and select **Use Seller Login**, then log in to Seller Center. QR code login does not work here. Check that the email under **My Account** is the store you mean, and select **Authorize**. Back in Awwtomation, pick the store to connect. A cross-border seller who chose **Crossborder** sees one store for each site.",
+      "url": "https://app.awwtomation.com",
+      "screen": {
+        "url": "auth.lazada.com/oauth/authorize",
+        "sidebarActive": "App Overview",
+        "breadcrumb": "Lazada Authorization",
+        "bodyTitle": "Authorize",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Authorize Awwtomation Toko Satu",
+            "fields": [
+              {
+                "label": "Site",
+                "value": "Singapore"
+              },
+              {
+                "label": "My Account",
+                "value": "toko.satu@example.com",
+                "hint": "Must be the store you want to connect"
+              }
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Authorize",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "scopeNotes": [],
+  "verify": "Awwtomation shows Lazada as Connected under your store's name and country, such as Toko Satu (Singapore), and lazada_seller_overview answers with the store's details and metrics.",
+  "troubleshooting": [
+    {
+      "problem": "\"Redirect uri does not match the callback URL of the app\"",
+      "cause": "The Callback URL on your app differs from Awwtomation's, or the App Key is from another app.",
+      "fix": "Set the **Callback URL** on your app to `https://app.awwtomation.com/api/providers/lazada/callback` exactly, check the **App Key** and try again."
+    },
+    {
+      "problem": "Lazada refuses the sign-in for your store",
+      "cause": "The store is not on the app's Authorized Seller Whitelist, or you logged in to a different store.",
+      "fix": "Add the store under **Authorized Seller Whitelist**, check the email under **My Account**, and start over. If the wrong store is logged in, select **Switch** or use a private window."
+    },
+    {
+      "problem": "\"Lazada did not accept the app's App Key and App Secret\"",
+      "cause": "One was mistyped, or they are from different apps.",
+      "fix": "Copy both again from your app's page and connect again."
+    },
+    {
+      "problem": "\"Lazada signed in but refused to show the store\"",
+      "cause": "The app's API Permission Group lacks GetSeller, IP Whitelist is set, or a Singapore store is not cleared for API access.",
+      "fix": "Empty **IP Whitelist** and check **API Permission Group**. In Singapore, ask Lazada's Partner Support Center about API access."
+    },
+    {
+      "problem": "\"Lazada says this store has not finished opening\"",
+      "cause": "Seller Center still needs the store's details.",
+      "fix": "Finish the store information in Seller Center, then connect again."
+    },
+    {
+      "problem": "Buyer names and addresses come back masked",
+      "cause": "Lazada hides them unless the app has passed its security review.",
+      "fix": "Orders and shipping still work. To see them, request **Sensitive Data Privilege** for the app."
+    }
+  ],
+  "apiBaseUrl": "https://api.lazada.sg/rest",
+  "rateLimits": "Lazada counts calls per app over 24 hours: typically 10,000 in Testing and 10,000,000 once Online. It publishes no limit per API.",
+  "sources": [
+    "https://open.lazada.com/apps/doc/doc?nodeId=10533&docId=121098",
+    "https://open.lazada.com/apps/doc/doc?nodeId=10533&docId=108001",
+    "https://open.lazada.com/apps/doc/doc?nodeId=10533&docId=108002",
+    "https://open.lazada.com/apps/doc/doc?nodeId=10533&docId=108055",
+    "https://open.lazada.com/apps/doc/doc?nodeId=10533&docId=108260",
+    "https://open.lazada.com/apps/doc/doc?nodeId=10432&docId=108134",
+    "https://open.lazada.com/apps/doc/doc?nodeId=10709&docId=121104"
+  ]
+}

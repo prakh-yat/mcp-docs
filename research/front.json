@@ -1,0 +1,214 @@
+{
+  "slug": "front",
+  "credentialSummary": "You paste one value into Awwtomation: a Front API token, which a company admin makes in Front under Settings, Company, Developers, API Tokens.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Front company admin to make the token (only admins can make API tokens)",
+    "Front on the web (app.frontapp.com)"
+  ],
+  "console": {
+    "name": "Front",
+    "entryUrl": "https://app.frontapp.com/settings",
+    "theme": "light",
+    "brand": "#A857F1",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Sam Lee",
+      "actions": []
+    },
+    "nav": [
+      {
+        "label": "Developers",
+        "icon": "Code"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in to Front as a company admin",
+      "body": "Open [app.frontapp.com](https://app.frontapp.com) and sign in. You must be an admin to make an API token. If you are not, ask an admin to do these steps and send you the token privately.",
+      "url": "https://app.frontapp.com",
+      "screen": null
+    },
+    {
+      "title": "Open Settings, Company, Developers, API Tokens",
+      "body": "Open **Settings**, choose **Company** from the dropdown, then click **Developers** and open the **API Tokens** tab. Click **Create API token**.",
+      "url": "https://app.frontapp.com/settings",
+      "screen": {
+        "url": "app.frontapp.com/settings",
+        "sidebarActive": "Developers",
+        "breadcrumb": "Settings / Company / Developers",
+        "bodyTitle": "Developers",
+        "tabs": {
+          "items": [
+            "API Tokens"
+          ],
+          "active": "API Tokens"
+        },
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create API token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Name the token and choose what it reaches",
+      "body": "Give it a name you will recognise, such as **Awwtomation**. Under features choose **Access resources**. Under namespaces choose **Global resources** and **Shared resources** with **All shared workspaces**, which covers most teams. Add **Private resources** only if the AI should reach teammates' personal inboxes: each teammate then turns on API access in their own settings. Under permissions choose **Read**, **Write**, **Delete** and **Send**, or only **Read** if the AI should never change anything. **Send** is what lets it send messages. Click **Create**.",
+      "url": "https://app.frontapp.com/settings",
+      "screen": {
+        "url": "app.frontapp.com/settings",
+        "sidebarActive": "Developers",
+        "breadcrumb": "Settings / Company / Developers",
+        "bodyTitle": "Developers",
+        "tabs": {
+          "items": [
+            "API Tokens"
+          ],
+          "active": "API Tokens"
+        },
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create API token",
+            "fields": [
+              {
+                "label": "API token name",
+                "value": "Awwtomation",
+                "placeholder": "",
+                "mono": false
+              },
+              {
+                "label": "Features",
+                "value": "Access resources",
+                "placeholder": "",
+                "mono": false
+              },
+              {
+                "label": "Namespaces",
+                "value": "Global resources, All shared workspaces",
+                "placeholder": "",
+                "mono": false
+              },
+              {
+                "label": "Permissions",
+                "value": "Read, Write, Delete, Send",
+                "placeholder": "",
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the token straight away",
+      "body": "Copy the token as soon as it appears. Front shows it once: if you lose it, make a new one. It is one long line that starts with **eyJ**. Keep it private. It belongs to the company, so other admins can see that it exists, and any admin can delete it.",
+      "url": "https://app.frontapp.com/settings",
+      "screen": {
+        "url": "app.frontapp.com/settings",
+        "sidebarActive": "Developers",
+        "breadcrumb": "Settings / Company / Developers",
+        "bodyTitle": "Developers",
+        "tabs": {
+          "items": [
+            "API Tokens"
+          ],
+          "active": "API Tokens"
+        },
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Copy this token now. You will not be able to see it again."
+          },
+          {
+            "kind": "panel",
+            "title": "Awwtomation",
+            "fields": [
+              {
+                "label": "API token",
+                "value": "eyJhbGciOi••••••••••••••••",
+                "mono": true
+              }
+            ],
+            "buttons": []
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste the token into Awwtomation",
+      "body": "In Awwtomation, paste the token into **API token** and connect. Awwtomation asks Front which company it belongs to, stores it encrypted and locks the connection to that company. New connections start read-only until an owner or admin allows write actions.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Permissions: Read, Write, Delete, Send",
+      "why": "Read lets the AI look things up. Write creates and changes things such as tags, contacts, comments, assignments and drafts. Delete removes them. Send lets it send messages to customers. Importing past messages needs only Write."
+    },
+    {
+      "scope": "Namespaces: Global, Shared, Private",
+      "why": "Global is company-level: company rules and tags, teams, accounts. Shared is workspace-level: shared inboxes and workspace tags. Private is each teammate's own inboxes and signatures, and each teammate must turn on API access in their settings."
+    },
+    {
+      "scope": "Changing what a token can do",
+      "why": "Make a new token with the permissions you want and paste it in Awwtomation. Then delete the old one in Front."
+    }
+  ],
+  "verify": "Awwtomation marks the Front connection Verified under your company's name. Asking the AI to list your inboxes and tags returns them with their ids.",
+  "troubleshooting": [
+    {
+      "problem": "\"Front did not accept this API token. A company admin can make one in Front under Settings, Company, Developers, API Tokens. Copy the whole token when it is created and paste it here.\"",
+      "cause": "The token was copied incompletely, has extra text around it, or was deleted in Front.",
+      "fix": "Front shows a token only once, so make a new one under **Settings**, **Company**, **Developers**, **API Tokens** and paste it into Awwtomation."
+    },
+    {
+      "problem": "\"That does not look like a Front API token.\"",
+      "cause": "Something other than the token was pasted, such as a link or a password.",
+      "fix": "Paste only the token, the long line that starts with **eyJ**. Awwtomation never needs your Front password."
+    },
+    {
+      "problem": "A tool answers 403 and names a permission such as messages:send",
+      "cause": "The token does not have that permission or namespace. A token's permissions are fixed when it is made.",
+      "fix": "Make a new token with the permission turned on (**Send** to send messages, **Delete** to delete) and the namespace that holds the data, and paste it in Awwtomation."
+    },
+    {
+      "problem": "A teammate's private inbox does not show up",
+      "cause": "Private resources need the Private namespace on the token, and that teammate must turn on API access in their own Front settings.",
+      "fix": "Make a token that includes **Private resources** and ask the teammate to turn on API access."
+    },
+    {
+      "problem": "A tool answers 429",
+      "cause": "Front limits API requests per company by plan, and has tighter limits for analytics, search and repeated changes to one conversation. Other tools your company uses share the limit.",
+      "fix": "Wait a minute and try again. The message says which limit was reached."
+    }
+  ],
+  "apiBaseUrl": "https://api2.frontapp.com",
+  "rateLimits": "Per company: 50 requests a minute on Starter, 100 on Professional, 200 on Enterprise. On top of that: analytics one request every 3 seconds, 5 requests a second on one resource such as a conversation, search 40% of the company's limit. Over a limit Front answers 429 with retry-after.",
+  "sources": [
+    "https://dev.frontapp.com/docs/create-and-revoke-api-tokens",
+    "https://dev.frontapp.com/docs/authentication",
+    "https://dev.frontapp.com/docs/rate-limiting",
+    "https://dev.frontapp.com/reference/introduction",
+    "https://github.com/frontapp/front-api-specs"
+  ]
+}

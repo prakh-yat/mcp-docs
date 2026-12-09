@@ -1,0 +1,92 @@
+---
+title: Devin Desktop (formerly Windsurf)
+seoTitle: Connect Windsurf (Devin Desktop) to Awwtomation
+description: Connect Windsurf, now Devin Desktop, to Awwtomation. Add the MCP URL to mcp_config.json, switch it on under Customize then MCPs, and authenticate with OAuth.
+---
+
+Windsurf became Devin Desktop on 2 June 2026. Its Devin Local agent, the one new chats use, reads Awwtomation from `mcp_config.json`; you then switch the server on under **Customize → MCPs** and authenticate in your browser. Cascade is now the legacy agent, and older Windsurf guides written for it no longer apply.
+
+<FactRow
+  items={[
+    { label: "Server name", value: "awwtomation" },
+    { label: "URL", value: "https://app.awwtomation.com/mcp" },
+    { label: "Config key", value: "url" },
+    { label: "Config file", value: "~/.config/devin/mcp_config.json" }
+  ]}
+/>
+
+<Callout type="info">
+  On a team, an admin can limit MCP servers to an allowlist under **MCP & ACP**. Ask them to allow Awwtomation if it does not appear.
+</Callout>
+
+## Connect Devin Desktop to Awwtomation
+
+<Steps>
+<Step>
+
+### Add Awwtomation to the config file
+
+Open `~/.config/devin/mcp_config.json`, or create it. Add the `awwtomation` entry under `mcpServers` beside any servers already there, and save:
+
+```json
+{
+  "mcpServers": {
+    "awwtomation": {
+      "url": "https://app.awwtomation.com/mcp"
+    }
+  }
+}
+```
+
+On Windows the file is `%APPDATA%\devin\mcp_config.json`. For a single project, use `.devin/mcp_config.json` inside it.
+
+</Step>
+<Step>
+
+### Switch it on and authenticate
+
+In the Agents window, click **Customize**, then **MCPs**. Under **This computer**, switch Awwtomation on. When it shows **Needs authentication**, click **Authenticate**.
+
+</Step>
+<Step>
+
+### Approve the connectors
+
+Your browser opens on Awwtomation. Sign in if you are not already, tick the connections the agent may reach, and press **Authorize**.
+
+</Step>
+<Step>
+
+### Confirm the tools loaded
+
+Ask the agent to `list_connections` to see what it was granted.
+
+</Step>
+</Steps>
+
+## Troubleshooting
+
+<Troubleshooting
+  items={[
+    {
+      problem: "An older guide shows a different file or a serverUrl key",
+      cause: "Older Windsurf guides were written for the legacy Cascade agent.",
+      fix: "Devin Local reads ~/.config/devin/mcp_config.json and the key is url. After saving, refresh the list under Customize, MCPs."
+    },
+    {
+      problem: "Awwtomation is not in the MCPs list",
+      cause: "The list may not have refreshed, or a team allowlist is hiding it.",
+      fix: "Refresh the list under Customize, MCPs. On a team, ask an admin to allow Awwtomation under MCP & ACP."
+    },
+    {
+      problem: "Connected, but no tools show",
+      cause: "The agent only gets the connections ticked on the consent screen.",
+      fix: "Connect a tool in Awwtomation, then remove the entry, add it again and approve once more."
+    }
+  ]}
+/>
+
+## Related
+
+- [Grok Build (formerly Cursor)](/docs/clients/cursor/) is another renamed editor.
+- [Devin Local customization documentation](https://docs.devin.ai/desktop/devin-local/customizations)

@@ -1,0 +1,288 @@
+{
+  "slug": "zernio",
+  "credentialSummary": "You paste one Zernio API key, a 67-character string made of the sk_ prefix plus 64 hex characters. Zernio shows the value once, at creation.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Zernio account. The free tier works and no credit card is needed",
+    "A profile with at least one connected social account, otherwise the publishing and analytics tools have nothing to act on",
+    "Access to your team's Settings area, which is where keys are created"
+  ],
+  "console": {
+    "name": "Zernio",
+    "entryUrl": "https://zernio.com/dashboard/api-keys",
+    "theme": "light",
+    "brand": "#EB3514",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search posts and accounts",
+      "account": "Acme Social",
+      "actions": [
+        "Docs",
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "House"
+      },
+      {
+        "label": "Profiles",
+        "icon": "Layers"
+      },
+      {
+        "label": "Accounts",
+        "icon": "Users",
+        "badge": "8"
+      },
+      {
+        "label": "Publishing",
+        "icon": "Send"
+      },
+      {
+        "label": "Queue",
+        "icon": "Calendar"
+      },
+      {
+        "label": "Inbox",
+        "icon": "Inbox",
+        "badge": "5"
+      },
+      {
+        "label": "Automations",
+        "icon": "Workflow"
+      },
+      {
+        "label": "Ads",
+        "icon": "Megaphone"
+      },
+      {
+        "label": "Analytics",
+        "icon": "ChartBar"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings",
+        "section": "Account"
+      },
+      {
+        "label": "API Keys",
+        "icon": "Key",
+        "section": "Account"
+      },
+      {
+        "label": "Webhooks",
+        "icon": "Zap",
+        "section": "Account"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Sign in and connect a social account",
+      "body": "Sign in at **zernio.com**, or click **Sign up free** if you do not have an account. Create a profile and connect at least one social account from the dashboard.",
+      "url": "https://zernio.com/signin"
+    },
+    {
+      "title": "Open the API Keys page",
+      "body": "Open **Settings** and click **API Keys**, or go straight to **zernio.com/dashboard/api-keys**.",
+      "url": "https://zernio.com/dashboard/api-keys",
+      "screen": {
+        "url": "zernio.com/dashboard/api-keys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Settings / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Keys authenticate REST and MCP requests for this team.",
+        "tabs": {
+          "items": [
+            "API Keys",
+            "Webhooks",
+            "Members"
+          ],
+          "active": "API Keys"
+        },
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Create API Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Key",
+              "Last used",
+              "Created",
+              "Status"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Scheduler bot",
+                  "sub": "Server-side"
+                },
+                "sk_1f4c****9ab2",
+                "Mar 4, 2026",
+                "Feb 11, 2026",
+                {
+                  "pill": "Active",
+                  "tone": "success"
+                }
+              ],
+              [
+                {
+                  "t": "Old n8n flow",
+                  "sub": "Retired"
+                },
+                "sk_88ba****02de",
+                "Jan 9, 2026",
+                "Nov 2, 2025",
+                {
+                  "pill": "Revoked",
+                  "tone": "danger"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Existing keys only ever show a masked prefix."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a key for Awwtomation",
+      "body": "Click **Create API Key** and enter a **Name** such as Awwtomation. Click **Create API Key** in the dialog to confirm.",
+      "url": "https://zernio.com/dashboard/api-keys",
+      "screen": {
+        "url": "zernio.com/dashboard/api-keys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Settings / API Keys",
+        "bodyTitle": "API Keys",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Create API key",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": "e.g. Scheduler bot",
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Cancel",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Create API Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Zernio recommends one key per application so you can revoke it on its own."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the key before closing the dialog",
+      "body": "Copy the full **sk_** value shown in the dialog, then click **Done**.",
+      "url": "https://zernio.com/dashboard/api-keys",
+      "screen": {
+        "url": "zernio.com/dashboard/api-keys",
+        "sidebarActive": "API Keys",
+        "breadcrumb": "Settings / API Keys",
+        "bodyTitle": "API Keys",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "danger",
+            "text": "Zernio stores a SHA-256 hash. This value is never shown again."
+          },
+          {
+            "kind": "modal",
+            "title": "Copy your API key",
+            "fields": [
+              {
+                "label": "API key",
+                "value": "sk_7c2e****d40f",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Copy",
+                "primary": false,
+                "mark": false
+              },
+              {
+                "label": "Done",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "67 characters: the sk_ prefix plus 64 hex characters."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "Open the **Zernio** connector in Awwtomation, paste the value into the **API key** field, and save.",
+      "url": null
+    }
+  ],
+  "scopeNotes": [],
+  "verify": "The Zernio connector in Awwtomation flips to Connected, and a read-only request such as \"list my scheduled posts\" returns rows from your Zernio account instead of a 401.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key was truncated on paste, or it has been deleted in Zernio.",
+      "fix": "Check the value is exactly 67 characters and starts with sk_. If in doubt, create a fresh key on the API Keys page and paste that. Awwtomation sends it as an Authorization: Bearer header, server-side only."
+    },
+    {
+      "problem": "You closed the dialog before copying the key",
+      "cause": "Zernio only stores a SHA-256 hash, so an existing key cannot be revealed.",
+      "fix": "Delete the key from the API Keys list and create a replacement."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Free teams with 0 to 2 connected social accounts are capped at 60 requests per minute, and analytics endpoints at 6 requests per second.",
+      "fix": "Slow the calls down, or connect more social accounts. The ceiling rises to 600 per minute at 3 or more accounts, and 1,200 above 2,000."
+    },
+    {
+      "problem": "Publishing tools return no accounts",
+      "cause": "No social accounts are connected to the Zernio team the key belongs to.",
+      "fix": "Connect at least one network in the Zernio dashboard. The same key then works without regenerating."
+    }
+  ],
+  "apiBaseUrl": "https://zernio.com/api/v1",
+  "rateLimits": "Scales with your team's connected social accounts: 60 requests per minute on the free 0 to 2 account tier, 600 at 3 to 2,000 accounts and 1,200 above that. Analytics endpoints are additionally capped at 6, 10 and 20 requests per second respectively.",
+  "sources": [
+    "https://docs.zernio.com",
+    "https://docs.zernio.com/quickstart",
+    "https://docs.zernio.com/guides/rate-limits",
+    "https://docs.zernio.com/mcp",
+    "https://zernio.com/"
+  ]
+}

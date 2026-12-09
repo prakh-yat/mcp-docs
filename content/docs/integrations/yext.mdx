@@ -1,0 +1,123 @@
+---
+title: "Yext"
+description: "Connect Yext to manage locations and other entities, sync listings, answer reviews, publish social posts, and report on search and analytics."
+slug: "yext"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://docs.yext.com/docs/managementapis/introduction/overview-policies-and-conventions"
+tagline: "Connect Yext to manage locations and other entities, sync listings, answer reviews, publish social posts, and report on search and analytics."
+---
+You paste one value into Awwtomation: the API key of a small app you make in Yext's Developer Console. Awwtomation finds out whether your account is in the US or the EU, and if the key also reaches sub-accounts, you choose which to connect.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.yextapis.com/v2"},{"label":"Rate limits","value":"An app gets 5,000 requests an hour on the Management API, with 1,000 an hour for Analytics and for Agreements, and 100,000 an hour on the Content Delivery API. Short bursts are limited separately. Connections through Awwtomation's own Yext app share that app's hourly budget, so they are held to fair use."}]} />
+
+## What you need
+
+- A Yext account, and access to its Developer Console. If Developer is not in your navigation bar, ask whoever administers your Yext account
+- No review or approval is needed for an app you make for your own account
+- A few tools need that product on your subscription: Live API and Content Endpoints, Search, Chat, Pages, Scout. Reseller agreements work for Yext partners only
+
+## Get your Yext credentials
+
+<Steps>
+
+<Step>
+
+### Open the Developer Console
+
+Sign in to Yext. In the navigation bar, open **Developer**, then **Developer Console**. Every app in your account is listed here. Yext makes the key on an app, so Awwtomation gets an app of its own.
+
+[Go to this page in Yext](https://www.yext.com/users/login)
+
+<StepScreen console={{"name":"Yext","theme":"light","brand":"#000000","sidebarDark":true,"nav":[{"label":"Home","icon":"Home"},{"label":"Knowledge Graph","icon":"Database"},{"label":"Listings","icon":"MapPin"},{"label":"Reviews","icon":"Star"},{"label":"Social","icon":"Send"},{"label":"Analytics","icon":"BarChart"},{"label":"Developer Console","icon":"Code","section":"Developer"}],"topbar":{"search":false,"account":"Acme Brands","actions":["Help"]}}} screen={{"url":"www.yext.com/s/1234567/","sidebarActive":"Developer Console","breadcrumb":"Developer / Developer Console","bodyTitle":"Developer Console","elements":[{"kind":"toolbar","buttons":[{"label":"+ Add an App","primary":true,"mark":true}]},{"kind":"empty","text":"No apps yet","hint":"Add an app to get an API key."}]}} />
+
+</Step>
+
+<Step>
+
+### Add an app
+
+Click **+ Add an App** in the top right corner. Name it something you will recognise, like `Awwtomation`, and click **Create App**. It stays private to your account, which is all this needs.
+
+[Go to this page in Yext](https://www.yext.com/users/login)
+
+<StepScreen console={{"name":"Yext","theme":"light","brand":"#000000","sidebarDark":true,"nav":[{"label":"Home","icon":"Home"},{"label":"Knowledge Graph","icon":"Database"},{"label":"Listings","icon":"MapPin"},{"label":"Reviews","icon":"Star"},{"label":"Social","icon":"Send"},{"label":"Analytics","icon":"BarChart"},{"label":"Developer Console","icon":"Code","section":"Developer"}],"topbar":{"search":false,"account":"Acme Brands","actions":["Help"]}}} screen={{"url":"www.yext.com/s/1234567/","sidebarActive":"Developer Console","breadcrumb":"Developer / Developer Console","bodyTitle":"Developer Console","elements":[{"kind":"modal","title":"Add an App","fields":[{"label":"App name","value":"Awwtomation","placeholder":"App name","mono":false}],"buttons":[{"label":"Cancel","primary":false,"mark":false},{"label":"Create App","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Choose what the app can do
+
+Open the **API Credentials** tab. Under API permissions, add each API you want the AI to use and set it to **Read/Write**, or **Read-only** to keep it from changing anything there. Most people want the entities, listings, reviews, social and analytics APIs. Click **Save**. Content Delivery APIs are always read only. You can add more later: they start working without reconnecting.
+
+[Go to this page in Yext](https://www.yext.com/users/login)
+
+<StepScreen console={{"name":"Yext","theme":"light","brand":"#000000","sidebarDark":true,"nav":[{"label":"Home","icon":"Home"},{"label":"Knowledge Graph","icon":"Database"},{"label":"Listings","icon":"MapPin"},{"label":"Reviews","icon":"Star"},{"label":"Social","icon":"Send"},{"label":"Analytics","icon":"BarChart"},{"label":"Developer Console","icon":"Code","section":"Developer"}],"topbar":{"search":false,"account":"Acme Brands","actions":["Help"]}}} screen={{"url":"www.yext.com/s/1234567/","sidebarActive":"Developer Console","breadcrumb":"Developer Console / Awwtomation / API Credentials","bodyTitle":"Awwtomation","bodySubtitle":"API Credentials","elements":[{"kind":"table","head":["API","Access"],"rows":[["Entities","Read/Write"],["Listings","Read/Write"],["Reviews","Read/Write"],["Social Posts","Read/Write"],["Analytics","Read-only"]]},{"kind":"toolbar","buttons":[{"label":"Save","primary":true,"mark":true}]},{"kind":"note","text":"Yext's own names for each API can differ a little from this picture."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the API key
+
+On the same tab, find the **API Keys** section. Click the eye icon to show the key, then copy it. The client ID and secret on the OAuth tab do not work here.
+
+[Go to this page in Yext](https://www.yext.com/users/login)
+
+<StepScreen console={{"name":"Yext","theme":"light","brand":"#000000","sidebarDark":true,"nav":[{"label":"Home","icon":"Home"},{"label":"Knowledge Graph","icon":"Database"},{"label":"Listings","icon":"MapPin"},{"label":"Reviews","icon":"Star"},{"label":"Social","icon":"Send"},{"label":"Analytics","icon":"BarChart"},{"label":"Developer Console","icon":"Code","section":"Developer"}],"topbar":{"search":false,"account":"Acme Brands","actions":["Help"]}}} screen={{"url":"www.yext.com/s/1234567/","sidebarActive":"Developer Console","breadcrumb":"Developer Console / Awwtomation / API Credentials","bodyTitle":"Awwtomation","bodySubtitle":"API Credentials","elements":[{"kind":"panel","title":"API Keys","fields":[{"label":"API Key","value":"0123456789abcdef0123456789abcdef","placeholder":null,"mono":true}],"buttons":[{"label":"Show key","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the key into Awwtomation and pick the account
+
+In Awwtomation, paste the key into **API key** and connect. Awwtomation tries it in Yext's US, EU and sandbox environments and lists the accounts it reaches: your own, plus any sub-accounts if it came from a parent account. Choose which to connect. Each goes to its own workspace and stays on that account. New connections start read-only until an owner or admin allows write actions.
+
+</Step>
+
+</Steps>
+
+## Add Yext to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Yext through its own Yext app. When the form says **One click, no setup**, click **Connect Yext**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Yext** to open **Connect Yext**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="yext" />
+
+**Accounts.** The form has no workspace step: you choose the accounts to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Yext and shows the account it reached, and whether the key can make changes or is read-only. **Connect Yext** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the accounts to connect
+
+After you sign in, Awwtomation lists the accounts this login can reach under **Select accounts to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each account becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Yext; the switch then shows **Grant write access at Yext**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Yext while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Yext connection Verified under your account's name, and names any common permission the app is missing. Asking the AI for an overview of your Yext account returns its locations, publishers and review average.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Yext did not recognise this key in its US, EU or sandbox environments.\"","cause":"The key was cut short, or it was copied from somewhere else on the page, or the app has since been deleted.","fix":"In **Developer**, **Developer Console**, open the app, go to **API Credentials**, click the eye icon beside the API key and copy it again."},{"problem":"\"That does not look like a Yext API key.\"","cause":"Something other than the key was pasted, such as a sentence, or the OAuth client ID or secret.","fix":"Copy the value from the **API Keys** section of the app's **API Credentials** tab."},{"problem":"A tool answers that this app has no permission for this API","cause":"The API is not on the app, or it is only Read-only and the tool writes.","fix":"On the app's **API Credentials** tab, add that API as **Read/Write** and click **Save**. It works straight away, with no reconnecting."},{"problem":"The connection shows \"Yext account\" rather than your account's name","cause":"The app has no Accounts permission, so Awwtomation cannot read the name. Everything else still works.","fix":"Add the Accounts permission on the app's **API Credentials** tab."},{"problem":"\"This Yext key cannot open account\"","cause":"The connection is on a sub-account the key no longer reaches.","fix":"Use a key from that account or from its parent, then reconnect."},{"problem":"A tool answers 404 for something you know exists","cause":"The account may not have that product. Search, Chat, Pages, Scout and Content Delivery each need a subscription, and Agreements is for Yext partners.","fix":"Check the product is on your subscription with your Yext account manager."},{"problem":"Yext answers 429","cause":"An app gets 5,000 requests an hour, 1,000 for Analytics and for Agreements, and short bursts are limited separately.","fix":"Wait as the message says. Summary tools such as `yext_get_account_overview` and `yext_summarize_reviews` use far fewer requests."}]} />
+
+## Related links
+
+- [Yext API documentation](https://docs.yext.com/docs/managementapis/introduction/overview-policies-and-conventions)
+- [Yext credentials screen](https://www.yext.com/users/login)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

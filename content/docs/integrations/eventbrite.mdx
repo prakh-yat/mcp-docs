@@ -1,0 +1,121 @@
+---
+title: "Eventbrite"
+description: "Connect Eventbrite to create and publish events, set up tickets and discount codes, track orders and sales, find attendees, and manage venues."
+slug: "eventbrite"
+authKind: "credentials"
+category: "Scheduling"
+providerDocsUrl: "https://www.eventbrite.com/platform/docs/authentication"
+tagline: "Connect Eventbrite to create and publish events, set up tickets and discount codes, track orders and sales, find attendees, and manage venues."
+---
+You paste one value into Awwtomation: the Private token of an API key in your Eventbrite account (Account Settings, Developer Links, API Keys). If your login belongs to several organizations, you then choose which one the connection is for.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://www.eventbriteapi.com/v3"},{"label":"Rate limits","value":"Per token: 2,000 calls an hour and 48,000 a day, plus 200 an hour each for creating or copying events, publishing events and creating event schedules (Eventbrite Rate Limits, updated June 2025). Over a limit Eventbrite answers 429 HIT_RATE_LIMIT."}]} />
+
+## What you need
+
+- An Eventbrite account you manage events with. API access is free on every Eventbrite plan
+- To change events, tickets and orders, a role in the organization that allows it (an admin can do everything)
+- Refunds through the API are switched on by Eventbrite for selected organizations only; everything else works for every organizer
+
+## Get your Eventbrite credentials
+
+<Steps>
+
+<Step>
+
+### Sign in and open Account Settings
+
+Sign in at eventbrite.com with the login you manage your events with. Open the account menu at the top right and choose **Account Settings**.
+
+[Go to this page in Eventbrite](https://www.eventbrite.com/account-settings/)
+
+</Step>
+
+<Step>
+
+### Open API Keys under Developer Links
+
+In the left sidebar, open **Developer Links** and click **API Keys**. If a key is already listed, skip to the step that shows its tokens.
+
+[Go to this page in Eventbrite](https://www.eventbrite.com/platform/api-keys)
+
+<StepScreen console={{"name":"Eventbrite","theme":"light","brand":"#FF5E30","sidebarDark":false,"nav":[{"label":"Contact Info","icon":"User","section":"Account Settings"},{"label":"Password","icon":"Lock","section":"Account Settings"},{"label":"Email Preferences","icon":"Mail","section":"Account Settings"},{"label":"API Keys","icon":"Key","section":"Developer Links"},{"label":"Webhooks","icon":"Webhook","section":"Developer Links"}],"topbar":{"search":false,"account":"Sunrise Events","actions":["Help Center"]}}} screen={{"url":"eventbrite.com/platform/api-keys","sidebarActive":"API Keys","breadcrumb":"Account Settings / Developer Links / API Keys","bodyTitle":"API Keys","bodySubtitle":"Keys and tokens for building with the Eventbrite API.","elements":[{"kind":"empty","text":"You have no API keys yet","hint":"Create one to get your private token."},{"kind":"toolbar","buttons":[{"label":"Create API Key","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Create an API key (only if none is listed)
+
+Click **Create API Key**. Under Contact Information enter your first and last name. Under Application Details enter any **Application URL** (your website is fine), an **Application Name** such as Awwtomation and a short **Description**. Leave **OAuth Redirect URI** empty. Tick **I have read the terms of use** and click **Create Key**. Eventbrite reviews nothing here: the key works at once.
+
+[Go to this page in Eventbrite](https://www.eventbrite.com/platform/api-keys)
+
+<StepScreen console={{"name":"Eventbrite","theme":"light","brand":"#FF5E30","sidebarDark":false,"nav":[{"label":"Contact Info","icon":"User","section":"Account Settings"},{"label":"Password","icon":"Lock","section":"Account Settings"},{"label":"Email Preferences","icon":"Mail","section":"Account Settings"},{"label":"API Keys","icon":"Key","section":"Developer Links"},{"label":"Webhooks","icon":"Webhook","section":"Developer Links"}],"topbar":{"search":false,"account":"Sunrise Events","actions":["Help Center"]}}} screen={{"url":"eventbrite.com/platform/api-keys","sidebarActive":"API Keys","breadcrumb":"Account Settings / Developer Links / API Keys","bodyTitle":"API Keys","bodySubtitle":"Keys and tokens for building with the Eventbrite API.","elements":[{"kind":"modal","title":"Create API Key","fields":[{"label":"First Name","value":"Ada"},{"label":"Last Name","value":"Lovelace"},{"label":"Company Name","value":"Sunrise Events"},{"label":"Application URL","value":"https://www.sunrise-events.com"},{"label":"OAuth Redirect URI","placeholder":"Leave empty","hint":"Only needed for apps that sign other people in"},{"label":"Application Name","value":"Awwtomation"},{"label":"Description","value":"AI assistant access to my events"}],"checks":[{"label":"I have read the terms of use","checked":true}],"buttons":[{"label":"Cancel"},{"label":"Create Key","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Show the tokens and copy the Private token
+
+On the key's row click **Show API key, client secret and tokens**. Four values appear. Copy the **Private token**: it is the one that acts for your account. The API key, the client secret and the public token are different values and are not accepted.
+
+[Go to this page in Eventbrite](https://www.eventbrite.com/platform/api-keys)
+
+<StepScreen console={{"name":"Eventbrite","theme":"light","brand":"#FF5E30","sidebarDark":false,"nav":[{"label":"Contact Info","icon":"User","section":"Account Settings"},{"label":"Password","icon":"Lock","section":"Account Settings"},{"label":"Email Preferences","icon":"Mail","section":"Account Settings"},{"label":"API Keys","icon":"Key","section":"Developer Links"},{"label":"Webhooks","icon":"Webhook","section":"Developer Links"}],"topbar":{"search":false,"account":"Sunrise Events","actions":["Help Center"]}}} screen={{"url":"eventbrite.com/platform/api-keys","sidebarActive":"API Keys","breadcrumb":"Account Settings / Developer Links / API Keys","bodyTitle":"API Keys","bodySubtitle":"Keys and tokens for building with the Eventbrite API.","elements":[{"kind":"table","head":["Application","Created",""],"rows":[[{"t":"Awwtomation","sub":"AI assistant access to my events"},"Oct 25, 2026",{"pill":"Show API key, client secret and tokens","tone":"brand"}]]},{"kind":"kv","title":"Awwtomation","rows":[["API key","4XK2********"],["Client secret","QW8r****************************"],["Private token","ABCD****************  (copy this one)"],["Public token","ZYXW****************"]]},{"kind":"note","text":"Anyone with the private token can manage your events, so keep it to Awwtomation. Deleting the key here disconnects it."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation and choose the organization
+
+In Awwtomation, paste the token into **Private token** and connect. Awwtomation checks it and lists the Eventbrite organizations your login belongs to; choose the one this connection is for (each organization goes into its own workspace). The connection is then locked to that organization.
+
+</Step>
+
+</Steps>
+
+## Add Eventbrite to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Eventbrite through its own Eventbrite app. When the form says **One click, no setup**, click **Connect Eventbrite**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Eventbrite** to open **Connect Eventbrite**.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="eventbrite" />
+
+**Accounts.** The form has no workspace step: you choose the organizations to connect, and the workspace each one goes in, after you sign in.
+
+**Check and connect.** As you paste, the form checks the credential with Eventbrite and shows the account it reached, and whether the key can make changes or is read-only. **Connect Eventbrite** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+### Choose the organizations to connect
+
+After you sign in, Awwtomation lists the organizations this login can reach under **Select organizations to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each organization becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Eventbrite; the switch then shows **Grant write access at Eventbrite**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Eventbrite while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation marks the Eventbrite connection Verified with your organization's name and records the login's name and email. Asking the AI to list your upcoming events returns them with their status and dates.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Eventbrite did not accept this token. Copy the Private token (not the API key, client secret or public token)...\"","cause":"The API key, client secret or public token was pasted, the token was copied incompletely, or the key was deleted.","fix":"Open **API Keys**, click **Show API key, client secret and tokens** and copy the **Private token** again, on its own."},{"problem":"\"This Eventbrite login does not belong to any organization yet\"","cause":"The login has never created or managed an event, so Eventbrite has not made an organization for it.","fix":"Sign in at eventbrite.com and start creating an event once (Eventbrite creates the organization), then connect again."},{"problem":"\"This Eventbrite login no longer belongs to the organization\"","cause":"You were removed from the organization the connection was made for, or it was closed.","fix":"Ask an admin of that organization to add you back, or reconnect Eventbrite and choose another organization."},{"problem":"Creating an event fails with NO_PACKAGE_SELECTED","cause":"The organization has not chosen an Eventbrite package yet.","fix":"Choose one in Eventbrite when you create your first event, or ask the AI to read the current one with get_organization_package."},{"problem":"Publishing fails","cause":"Eventbrite publishes an event only with a name, a description, an organizer, at least one ticket type and, for paid tickets, payout settings.","fix":"The error names what is missing. Add it (payout settings are under Manage Event, Payments in Eventbrite), then publish again."},{"problem":"Tools fail with 429","cause":"Eventbrite allows 2,000 calls an hour and 48,000 a day per token, and 200 an hour for creating, copying and publishing events.","fix":"Wait and retry. Ask for fewer, larger pages and use the overview tools instead of one call per event."}]} />
+
+## Related links
+
+- [Eventbrite API documentation](https://www.eventbrite.com/platform/docs/authentication)
+- [Eventbrite credentials screen](https://www.eventbrite.com/platform/api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

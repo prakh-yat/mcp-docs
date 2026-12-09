@@ -1,0 +1,101 @@
+---
+title: "ClickUp"
+description: "Connect ClickUp to manage tasks, lists, folders, spaces, custom fields, goals, time tracking, docs, and chat. MCP setup guide for Claude and ChatGPT."
+slug: "clickup"
+authKind: "credentials"
+category: "Productivity & Docs"
+providerDocsUrl: "https://developer.clickup.com/docs/authentication"
+tagline: "Connect ClickUp to manage tasks, lists, folders, spaces, custom fields, goals, time tracking, docs, and chat."
+---
+You paste one value into Awwtomation: your ClickUp Personal API Token, a single string beginning with pk_.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.clickup.com/api/v2"},{"label":"Rate limits","value":"100 requests per minute per token on Free Forever, Unlimited and Business. 1,000/min on Business Plus and 10,000/min on Enterprise."}]} />
+
+## What you need
+
+- Any ClickUp account, including Free Forever
+- Membership of every Workspace you want the MCP to reach. A personal token carries your own access and nothing more.
+- No admin role required. Anyone with a ClickUp login can generate a personal token.
+
+## Get your ClickUp credentials
+
+<Steps>
+
+<Step>
+
+### Open your personal settings
+
+Sign in at app.clickup.com and click your **avatar** in the top-right corner. Choose **Settings**.
+
+[Go to this page in ClickUp](https://app.clickup.com/settings/profile)
+
+</Step>
+
+<Step>
+
+### Open Apps in the settings sidebar
+
+Under **My Settings** in the sidebar, click **Apps**. The **API Token** block sits at the top of the page.
+
+[Go to this page in ClickUp](https://app.clickup.com/settings/apps)
+
+<StepScreen console={{"name":"ClickUp","theme":"light","brand":"#7B68EE","sidebarDark":false,"nav":[{"label":"My Settings","icon":"User","section":"My Settings"},{"label":"Notifications","icon":"Bell","section":"My Settings"},{"label":"Calendars","icon":"Calendar","section":"My Settings"},{"label":"Apps","icon":"Puzzle","section":"My Settings"},{"label":"Referrals","icon":"Gift","section":"My Settings"},{"label":"Rewards","icon":"Award","section":"My Settings"},{"label":"Workspace","icon":"Building2","section":"Workspace"},{"label":"Security & Permissions","icon":"Shield","section":"Workspace"},{"label":"People","icon":"Users","section":"Workspace"},{"label":"Integrations","icon":"Plug","section":"Workspace"},{"label":"ClickApps","icon":"Zap","section":"Workspace"},{"label":"Import/Export","icon":"Database","section":"Workspace"},{"label":"Trash","icon":"Trash2","section":"Workspace"},{"label":"Billing","icon":"CreditCard","section":"Workspace"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.clickup.com/settings/apps","sidebarActive":"Apps","breadcrumb":"Settings / My Settings / Apps","bodyTitle":"Apps","bodySubtitle":"Personal API tokens and the OAuth apps you have built.","elements":[{"kind":"panel","title":"API Token","fields":[{"label":"API Token","value":"No token generated yet","placeholder":null,"mono":false}],"buttons":[{"label":"Generate","primary":true,"mark":true}]},{"kind":"toolbar","buttons":[{"label":"Create an App","primary":false}]},{"kind":"table","head":["App","Client ID","Status","Created"],"rows":[[{"t":"Acme Reporting","sub":"OAuth app"},"AB12CD****EF34",{"pill":"Active","tone":"success"},"Jan 18, 2026"]]},{"kind":"note","text":"OAuth apps listed here are separate from the personal token above."}]}} />
+
+</Step>
+
+<Step>
+
+### Generate and copy the token
+
+Click **Generate**, or **Regenerate** if a token already exists. Click **Copy** to put the `pk_` value on your clipboard.
+
+[Go to this page in ClickUp](https://app.clickup.com/settings/apps)
+
+<StepScreen console={{"name":"ClickUp","theme":"light","brand":"#7B68EE","sidebarDark":false,"nav":[{"label":"My Settings","icon":"User","section":"My Settings"},{"label":"Notifications","icon":"Bell","section":"My Settings"},{"label":"Calendars","icon":"Calendar","section":"My Settings"},{"label":"Apps","icon":"Puzzle","section":"My Settings"},{"label":"Referrals","icon":"Gift","section":"My Settings"},{"label":"Rewards","icon":"Award","section":"My Settings"},{"label":"Workspace","icon":"Building2","section":"Workspace"},{"label":"Security & Permissions","icon":"Shield","section":"Workspace"},{"label":"People","icon":"Users","section":"Workspace"},{"label":"Integrations","icon":"Plug","section":"Workspace"},{"label":"ClickApps","icon":"Zap","section":"Workspace"},{"label":"Import/Export","icon":"Database","section":"Workspace"},{"label":"Trash","icon":"Trash2","section":"Workspace"},{"label":"Billing","icon":"CreditCard","section":"Workspace"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Supply","actions":["Help","Notifications"]}}} screen={{"url":"app.clickup.com/settings/apps","sidebarActive":"Apps","breadcrumb":"Settings / My Settings / Apps","bodyTitle":"Apps","bodySubtitle":"Personal API tokens and the OAuth apps you have built.","elements":[{"kind":"panel","title":"API Token","fields":[{"label":"API Token","value":"pk_1234567_****9C1A","placeholder":null,"mono":true}],"buttons":[{"label":"Copy","primary":true,"mark":true},{"label":"Regenerate","primary":false}]},{"kind":"kv","title":"Token details","rows":[["Prefix","pk_"],["Expires","Never"],["Scope","Your ClickUp user, all Workspaces you belong to"]]},{"kind":"note","text":"Regenerating invalidates the previous token the moment the new one appears."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the token into Awwtomation
+
+In Awwtomation, paste the value into **API token** and click **Save**.
+
+</Step>
+
+</Steps>
+
+## Add ClickUp to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **ClickUp** to open **Connect ClickUp**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="clickup" />
+
+**Check and connect.** As you paste, the form checks the credential with ClickUp and shows the account it reached, and whether the key can make changes or is read-only. **Connect ClickUp** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in ClickUp while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows the ClickUp connection as Connected and the workspace picker fills with the ClickUp Workspaces your account belongs to.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"There is no API Token block on the settings page","cause":"You opened Workspace settings from the Workspace avatar in the top-left. The personal token lives in your own settings.","fix":"Open **Settings** from your avatar in the top-right, then click **Apps** in the sidebar."},{"problem":"401 with `Token not found` or `OAUTH_017`","cause":"The token was pasted with a `Bearer ` prefix, or truncated when copied.","fix":"Re-copy with the **Copy** button and paste the raw value. It must start with `pk_` and contain no spaces. ClickUp expects the raw token in the `Authorization` header with no prefix, which Awwtomation handles."},{"problem":"`Team not authorized` on some Spaces or Lists","cause":"Personal tokens only reach Workspaces your own user is a member of.","fix":"Have a Workspace owner invite your user, or generate the token from an account that already has access."},{"problem":"429 Too Many Requests","cause":"You crossed the per-token per-minute rate limit for your plan.","fix":"Wait for the window in the `X-RateLimit-Reset` header and reduce polling frequency in your automations."},{"problem":"The token stopped working overnight","cause":"Somebody clicked **Regenerate**, which invalidates the previous token instantly.","fix":"Generate a fresh token and paste the new value into Awwtomation."}]} />
+
+## Related links
+
+- [ClickUp API documentation](https://developer.clickup.com/docs/authentication)
+- [ClickUp credentials screen](https://app.clickup.com/settings/apps)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

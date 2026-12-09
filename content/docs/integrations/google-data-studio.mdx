@@ -1,0 +1,143 @@
+---
+title: "Google Data Studio"
+description: "Connect Google Data Studio to find reports and data sources, audit and change who can open them, and build new reports from your templates."
+slug: "google-data-studio"
+authKind: "oauth"
+category: "Analytics & SEO"
+providerDocsUrl: "https://developers.google.com/looker-studio/integrate/api"
+tagline: "Connect Google Data Studio to find reports and data sources, audit and change who can open them, and build new reports from your templates."
+---
+You end up pasting the OAuth Client ID and Client Secret of an Internal Web application client from a Google Cloud project with the Data Studio API turned on, after a Google Workspace super admin has authorized that Client ID for the Data Studio scopes under domain-wide delegation.
+
+<FactRow items={[{"label":"Setup time","value":"10 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://datastudio.googleapis.com/v1"},{"label":"Rate limits","value":"Google publishes no request limit for the Data Studio API. Your project's own numbers are in the Cloud console under IAM & Admin → Quotas. One search returns up to 1,000 reports or data sources."}]} />
+
+## What you need
+
+- A Google Workspace or Cloud Identity account. Google opens the Data Studio API (now named Data Studio API) only to accounts that belong to such an organization; personal gmail.com accounts cannot use it
+- A super administrator of that Workspace organization for one step in the Admin console, or the role yourself
+- A Google Cloud project in your organization where you can turn on APIs and create OAuth clients (Owner or Editor). The API is free
+- The Awwtomation callback URL, copied from the Google Data Studio connect form before you start
+- Data Studio was renamed Data Studio in April 2026: the console, Google's docs and the app may show either name
+
+## Get your Google Data Studio credentials
+
+<Steps>
+
+<Step>
+
+### Turn on the Data Studio API
+
+Pick or create a project of your Workspace organization in the top bar, then open **APIs & Services → Library**. Search for **Data Studio API** (older consoles list it as **Data Studio API**; the service name is `datastudio.googleapis.com`), open its card and click **Enable**.
+
+[Go to this page in Google Data Studio](https://console.cloud.google.com/apis/library/datastudio.googleapis.com)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-reporting","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/apis/library/datastudio.googleapis.com","sidebarActive":"Library","breadcrumb":"APIs & Services / Library / Data Studio API","bodyTitle":"Data Studio API","bodySubtitle":"Search for and manage Data Studio assets.","elements":[{"kind":"toolbar","buttons":[{"label":"Enable","primary":true,"mark":true},{"label":"Try this API","primary":false}]},{"kind":"kv","title":"Details","rows":[["Service name","datastudio.googleapis.com"],["Project","acme-reporting"],["Status","Not enabled"]]},{"kind":"note","text":"Turn it on in the same project that will own the OAuth client."}]}} />
+
+</Step>
+
+<Step>
+
+### Set up Google Auth Platform with an Internal audience
+
+Open **Google Auth Platform → Branding**. If it says **Google Auth platform not configured yet**, click **Get Started**. Enter an **App name** and a **User support email**, choose **Internal** under **Audience**, add an **Email address** under **Contact Information**, agree to the user data policy, then click **Continue** and **Create**. Do not add the Data Studio scopes on **Data access**: your admin authorizes them in the Admin console instead.
+
+[Go to this page in Google Data Studio](https://console.cloud.google.com/auth/branding)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-reporting","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/audience","sidebarActive":"Audience","breadcrumb":"Google Auth Platform / Audience","bodyTitle":"Audience","bodySubtitle":"Choose who can authorize this app to access their account data.","elements":[{"kind":"panel","title":"User type","fields":[{"label":"User type","value":"Internal","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Make external","primary":false}]},{"kind":"note","text":"An Internal app needs no review from Google and has no 7 day Testing expiry. Only accounts in your organization can sign in with it, which is all the Data Studio API allows anyway."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a Web application OAuth client
+
+Open **Google Auth Platform → Clients** and click **Create client**. Set **Application type** to **Web application**, name it `Awwtomation Data Studio`, click **Add URI** under **Authorized redirect URIs**, paste the callback URL from the Awwtomation connect form exactly as shown, and click **Create**.
+
+[Go to this page in Google Data Studio](https://console.cloud.google.com/auth/clients/create)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-reporting","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/clients/create","sidebarActive":"Clients","breadcrumb":"Google Auth Platform / Clients / Create client","bodyTitle":"Create OAuth client ID","bodySubtitle":"A client ID identifies a single app to Google's OAuth servers.","elements":[{"kind":"panel","title":"Create OAuth client ID","fields":[{"label":"Application type","value":"Web application","placeholder":null,"mono":false},{"label":"Name","value":"Awwtomation Data Studio","placeholder":null,"mono":false},{"label":"Authorized JavaScript origins","value":"","placeholder":"https://www.example.com","mono":true},{"label":"Authorized redirect URIs","value":"https://app.awwtomation.com/api/providers/google/callback","placeholder":null,"mono":true}],"checks":[],"buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"Leave Authorized JavaScript origins empty. Google matches the redirect URI character for character."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Client Secret
+
+Copy the **Client ID** and **Client secret** from the **OAuth client created** dialog before you close it. If the dialog is already gone, open the client from **Clients** and click **Add secret** to make a new one. Your admin needs the Client ID in the next step.
+
+[Go to this page in Google Data Studio](https://console.cloud.google.com/auth/clients)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-reporting","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/clients","sidebarActive":"Clients","breadcrumb":"Google Auth Platform / Clients","bodyTitle":"Clients","elements":[{"kind":"modal","title":"OAuth client created","fields":[{"label":"Client ID","value":"5521****-k8d2.apps.googleusercontent.com","mono":true},{"label":"Client secret","value":"GOCSPX-****9f1c","mono":true}],"buttons":[{"label":"Download JSON","primary":false},{"label":"OK","primary":true,"mark":true}]},{"kind":"note","text":"After this dialog closes the console shows only the last four characters of the secret."}]}} />
+
+</Step>
+
+<Step>
+
+### Have a Workspace super admin authorize the Client ID
+
+A super administrator opens the Google Admin console at **admin.google.com → Security → Access and data control → API controls → Manage Domain Wide Delegation** and clicks **Add new**. They enter your **Client ID**, add each of these under **OAuth Scopes**: `https://www.googleapis.com/auth/datastudio`, `https://www.googleapis.com/auth/datastudio.readonly` and `https://www.googleapis.com/auth/userinfo.email` (the connect form has them ready to copy), then click **Authorize**. Google says this can take up to 24 hours, though it is usually quicker.
+
+[Go to this page in Google Data Studio](https://admin.google.com/ac/owl/domainwidedelegation)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-reporting","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"admin.google.com/ac/owl/domainwidedelegation","breadcrumb":"Security / Access and data control / API controls / Domain-wide delegation","bodyTitle":"Domain-wide delegation","bodySubtitle":"Developers can register their web applications and other API clients with Google to enable access to data in Google services.","elements":[{"kind":"modal","title":"Add a new client ID","fields":[{"label":"Client ID","value":"5521****-k8d2.apps.googleusercontent.com","mono":true},{"label":"OAuth Scopes","value":"https://www.googleapis.com/auth/datastudio, https://www.googleapis.com/auth/datastudio.readonly, https://www.googleapis.com/auth/userinfo.email","mono":true}],"buttons":[{"label":"Cancel","primary":false},{"label":"Authorize","primary":true,"mark":true}]},{"kind":"note","text":"Without this step Google refuses the sign-in with Error 400: invalid_scope. Once it is done, people in your organization see no consent screen at all."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste the values into Awwtomation and sign in with Google
+
+On Awwtomation's Google Data Studio connect form, paste the values into **OAuth Client ID** and **OAuth Client Secret** and click **Sign in with Google**. Choose your work account. Google signs you in without a consent screen when the admin step is done, and Awwtomation connects as that account.
+
+</Step>
+
+</Steps>
+
+## Add Google Data Studio to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Google Data Studio through its own Google app. When the form says **One click, no setup**, click **Connect Google**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+One Google sign-in can cover several Google connectors: tick the others under **Also connect with this sign-in** and each one becomes its own connection.
+
+In the Awwtomation app, open **Marketplace** and pick **Google Data Studio** to open **Connect Google Data Studio**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="google-data-studio" />
+
+<CallbackUrl slug="google-data-studio" />
+
+**Connect.** Click **Sign in with Google**, sign in to Google Data Studio and approve the request. Google Data Studio signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Google Data Studio; the switch then shows **Grant write access at Google Data Studio**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Google Data Studio while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Google Data Studio shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="google-data-studio" notes={[{"scope":"https://www.googleapis.com/auth/datastudio","why":"Searches reports and data sources and changes who can open them (share, unshare, link sharing). The scope Awwtomation asks for when you connect with your own app."},{"scope":"https://www.googleapis.com/auth/userinfo.email","why":"Reads the email of the account that signed in, so the connection is named after it and the sharing audit knows which email domain is yours. Data Studio's API has no call that says who you are."}]} />
+
+## Check the connection
+
+After you sign in Awwtomation shows Connected under your work email. Ask the AI to list your Data Studio reports and their titles and links come back.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Google shows Error 400: invalid_scope","cause":"Your organization has not authorized this Client ID for the Data Studio scopes, or authorized a different Client ID or fewer scopes. Google refuses every app a Workspace admin has not authorized.","fix":"Ask a super admin to add the exact Client ID with all three scopes under Security, Access and data control, API controls, Manage Domain Wide Delegation, then try again. It can take up to 24 hours to apply."},{"problem":"\"This is a personal Google account\" when connecting","cause":"You signed in with a gmail.com account. Google opens the Data Studio API only to Google Workspace and Cloud Identity accounts.","fix":"Sign in with your work account. To reach reports a personal account owns, share them with your work account first."},{"problem":"Access blocked: the app can only be used within its organization","cause":"The OAuth app is Internal and you signed in with an account from another organization.","fix":"Sign in with an account of the organization that owns the Google Cloud project, or create the client in a project of your own organization."},{"problem":"Error 400: redirect_uri_mismatch","cause":"The Authorized redirect URI on the client does not exactly match the callback URL Awwtomation sends, usually a trailing slash or http instead of https.","fix":"Open the client under Google Auth Platform → Clients and paste the callback URL straight from the Awwtomation connect form. Changes can take a few minutes to apply."},{"problem":"403 saying the Data Studio API has not been used in the project or is disabled","cause":"The API is not turned on in the project that owns the OAuth client.","fix":"Turn on the Data Studio API in APIs & Services → Library on that same project, wait a minute, then retry."},{"problem":"A sharing change is refused because the connection can read only","cause":"Google granted only datastudio.readonly, usually because the admin authorized just that scope, or the connection is read-only in Awwtomation.","fix":"Have the admin add https://www.googleapis.com/auth/datastudio to the Client ID and reconnect, and allow write actions on the connection in Awwtomation."}]} />
+
+## Related links
+
+- [Google Data Studio API documentation](https://developers.google.com/looker-studio/integrate/api)
+- [Google Data Studio credentials screen](https://console.cloud.google.com/apis/library/datastudio.googleapis.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

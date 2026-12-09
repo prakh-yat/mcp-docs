@@ -1,0 +1,223 @@
+{
+ "slug": "todoist",
+ "credentialSummary": "You paste one value into Awwtomation: your Todoist API token, copied from Settings, Integrations, Developer in Todoist.",
+ "difficulty": "easy",
+ "timeEstimate": "1 min",
+ "prerequisites": [
+  "A Todoist account on any plan, the free one included",
+  "Todoist on the web (app.todoist.com) or the desktop app, where Settings, Integrations, Developer shows your API token"
+ ],
+ "console": {
+  "name": "Todoist",
+  "entryUrl": "https://app.todoist.com/app/settings/integrations/developer",
+  "theme": "light",
+  "brand": "#E44332",
+  "sidebarDark": false,
+  "topbar": {
+   "search": false,
+   "account": "Sam Lee",
+   "actions": [
+    "Help"
+   ]
+  },
+  "nav": [
+   {
+    "label": "Account",
+    "icon": "CircleUser"
+   },
+   {
+    "label": "General",
+    "icon": "Settings"
+   },
+   {
+    "label": "Advanced",
+    "icon": "SlidersHorizontal"
+   },
+   {
+    "label": "Subscription",
+    "icon": "CreditCard"
+   },
+   {
+    "label": "Theme",
+    "icon": "Palette"
+   },
+   {
+    "label": "Sidebar",
+    "icon": "PanelLeft"
+   },
+   {
+    "label": "Quick Add",
+    "icon": "Plus"
+   },
+   {
+    "label": "Productivity",
+    "icon": "ChartBar"
+   },
+   {
+    "label": "Reminders",
+    "icon": "Bell"
+   },
+   {
+    "label": "Notifications",
+    "icon": "MessageSquare"
+   },
+   {
+    "label": "Backups",
+    "icon": "History"
+   },
+   {
+    "label": "Integrations",
+    "icon": "Puzzle"
+   },
+   {
+    "label": "Calendars",
+    "icon": "Calendar"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": "Sign in to Todoist on the web or the desktop app",
+   "body": "Open [app.todoist.com](https://app.todoist.com) and sign in with the account whose tasks the AI should work with. Any plan works, including the free one.",
+   "url": "https://app.todoist.com/app",
+   "screen": null
+  },
+  {
+   "title": "Open Settings, Integrations, Developer",
+   "body": "Click your **avatar** at the top left and choose **Settings**. Open **Integrations**, then the **Developer** tab at the top. The link above opens that page directly.",
+   "url": "https://app.todoist.com/app/settings/integrations/developer",
+   "screen": {
+    "url": "app.todoist.com/app/settings/integrations/developer",
+    "sidebarActive": "Integrations",
+    "breadcrumb": "Settings / Integrations",
+    "bodyTitle": "Integrations",
+    "bodySubtitle": "Connect Todoist with the apps you use, or build your own.",
+    "tabs": {
+     "items": [
+      "Browse",
+      "Connected",
+      "Developer"
+     ],
+     "active": "Developer"
+    },
+    "elements": [
+     {
+      "kind": "panel",
+      "title": "API token",
+      "note": "Use this token to connect Todoist to other apps and scripts. It has full access to your account.",
+      "fields": [
+       {
+        "label": "API token",
+        "value": "••••••••••••••••••••••••••••••••a7c4",
+        "mono": true
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Copy API token",
+        "primary": true,
+        "mark": true
+       },
+       {
+        "label": "Issue a new API token",
+        "primary": false,
+        "mark": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Copy your API token",
+   "body": "Click **Copy API token**. The token is copied to your clipboard; it is 40 letters and numbers. Do not click **Issue a new API token** unless you mean to replace it: that signs you out of Todoist on every device and stops every app that uses the old token.",
+   "url": "https://app.todoist.com/app/settings/integrations/developer",
+   "screen": {
+    "url": "app.todoist.com/app/settings/integrations/developer",
+    "sidebarActive": "Integrations",
+    "breadcrumb": "Settings / Integrations",
+    "bodyTitle": "Integrations",
+    "tabs": {
+     "items": [
+      "Browse",
+      "Connected",
+      "Developer"
+     ],
+     "active": "Developer"
+    },
+    "elements": [
+     {
+      "kind": "banner",
+      "tone": "success",
+      "text": "API token copied to clipboard."
+     },
+     {
+      "kind": "note",
+      "text": "Keep the token private: anyone with it can read and change everything in your Todoist."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Paste the token into Awwtomation",
+   "body": "In Awwtomation, paste the token into **API token** and connect. Awwtomation checks whose account it is by asking Todoist for your profile, stores the token encrypted and locks the connection to your account. New connections start read-only until an owner or admin allows write actions.",
+   "url": null,
+   "screen": null
+  }
+ ],
+ "scopeNotes": [
+  {
+   "scope": "Personal API token",
+   "why": "One token per Todoist account, with full access: your own projects, projects shared with you and your team workspaces. Todoist has no read-only token, so to keep the AI from changing anything, keep the connection on read-only access in Awwtomation."
+  },
+  {
+   "scope": "Free plan",
+   "why": "Everything works. Some features and limits follow your plan, for example reminders, how many filters and projects you can have, and upload sizes; the AI can check them with todoist_get_user_plan_limits."
+  },
+  {
+   "scope": "Issuing a new token",
+   "why": "Replaces the old token, signs you out of Todoist on every device and stops every app that used the old one. Paste the new token in Awwtomation afterwards."
+  }
+ ],
+ "verify": "Awwtomation marks the Todoist connection Verified under your Todoist name and records your time zone. Asking the AI what is overdue or due today returns your tasks grouped by project.",
+ "troubleshooting": [
+  {
+   "problem": "\"Todoist did not accept this API token. In Todoist open Settings, Integrations, Developer, click Copy API token and paste it again (all 40 characters).\"",
+   "cause": "The token was copied incompletely, has extra text around it, or was replaced when someone clicked Issue a new API token.",
+   "fix": "Open **Settings**, **Integrations**, **Developer**, click **Copy API token** and paste it again into Awwtomation."
+  },
+  {
+   "problem": "\"That does not look like a Todoist API token.\"",
+   "cause": "Something other than the token was pasted, such as a link, an email address or a password.",
+   "fix": "Paste only the token from **Copy API token**. Awwtomation never needs your Todoist password."
+  },
+  {
+   "problem": "A tool answers that it needs a paid Todoist plan or is over the plan's limit",
+   "cause": "The feature (for example reminders) or the number of projects, filters or labels is limited on your Todoist plan.",
+   "fix": "Ask the AI to run todoist_get_user_plan_limits to see what your plan allows, or upgrade in Todoist under **Settings**, **Subscription**."
+  },
+  {
+   "problem": "Tools fail with 429",
+   "cause": "Todoist limits each user to about 1,000 requests every 15 minutes.",
+   "fix": "Wait the number of seconds the error gives. For many changes at once, ask the AI to use todoist_add_tasks, todoist_complete_tasks or todoist_sync_commands, which do up to 100 changes in one request."
+  },
+  {
+   "problem": "The AI says a change was not sent because the connection is read-only",
+   "cause": "New connections start read-only, so tasks cannot be added, completed or changed yet.",
+   "fix": "An owner or admin can allow write actions for the Todoist connection in Awwtomation."
+  },
+  {
+   "problem": "The connection stopped working after a new token was issued",
+   "cause": "Issuing a new API token in Todoist turns the old one off.",
+   "fix": "Copy the new token from **Settings**, **Integrations**, **Developer** and paste it into Awwtomation to reconnect."
+  }
+ ],
+ "apiBaseUrl": "https://api.todoist.com/api/v1",
+ "rateLimits": "Per Todoist user: 1,000 partial and 100 full Sync requests every 15 minutes, with a batch of up to 100 commands counting as one request. Request bodies up to 1 MiB, 15 seconds per request (5 minutes for uploads). Over a limit Todoist answers 429 with a retry_after.",
+ "sources": [
+  "https://developer.todoist.com/api/v1/",
+  "https://www.todoist.com/help/articles/find-your-api-token-Jpzx9IIlB",
+  "https://www.todoist.com/press",
+  "https://github.com/Doist/todoist-api-typescript"
+ ]
+}
