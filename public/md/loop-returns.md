@@ -96,4 +96,4 @@ Fix: Read the return again in a moment. It closes when processing finishes. A re
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/loop-returns/
+Source: https://docs.awwtomation.com/docs/integrations/loop-returns/

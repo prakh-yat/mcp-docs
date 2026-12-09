@@ -87,4 +87,4 @@ Fix: Check is_eligible_for_live with patreon_get_campaign and ask Patreon for ac
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/patreon/
+Source: https://docs.awwtomation.com/docs/integrations/patreon/

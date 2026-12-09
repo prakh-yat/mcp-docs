@@ -113,4 +113,4 @@ Fix: Create an App API key for the connected workspace, or leave the field empty
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/customerio/
+Source: https://docs.awwtomation.com/docs/integrations/customerio/

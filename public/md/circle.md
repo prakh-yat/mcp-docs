@@ -126,4 +126,4 @@ Fix: Pick a discussion space, or ask for an event, a lesson or an image post ins
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/circle/
+Source: https://docs.awwtomation.com/docs/integrations/circle/

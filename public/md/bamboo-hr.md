@@ -87,4 +87,4 @@ Fix: Ask an account owner to grant it, or to generate the key for you.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/bamboo-hr/
+Source: https://docs.awwtomation.com/docs/integrations/bamboo-hr/

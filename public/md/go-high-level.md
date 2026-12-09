@@ -98,4 +98,4 @@ Fix: Copy the new token from the rotation dialog and paste it into Awwtomation b
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/go-high-level/
+Source: https://docs.awwtomation.com/docs/integrations/go-high-level/

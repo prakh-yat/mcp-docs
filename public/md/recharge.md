@@ -106,4 +106,4 @@ Fix: Wait a few seconds and retry. Awwtomation retries 429s automatically; for b
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/recharge/
+Source: https://docs.awwtomation.com/docs/integrations/recharge/

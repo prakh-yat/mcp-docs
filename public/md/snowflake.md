@@ -121,4 +121,4 @@ Fix: Check the role in the connection, and grant it USAGE on the database and sc
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/snowflake/
+Source: https://docs.awwtomation.com/docs/integrations/snowflake/

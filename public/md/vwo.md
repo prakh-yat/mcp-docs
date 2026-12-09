@@ -129,4 +129,4 @@ Fix: Connect VWO again by signing in. Every other VWO tool is unaffected.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/vwo/
+Source: https://docs.awwtomation.com/docs/integrations/vwo/

@@ -107,4 +107,4 @@ Fix: Open your Trello profile, go to Settings, then Applications, and remove the
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/trello/
+Source: https://docs.awwtomation.com/docs/integrations/trello/

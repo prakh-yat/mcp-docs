@@ -76,4 +76,4 @@ Fix: Reconnect and enter it under More options, or use the kustomer_list_kb_arti
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/kustomer/
+Source: https://docs.awwtomation.com/docs/integrations/kustomer/

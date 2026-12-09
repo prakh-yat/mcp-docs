@@ -96,4 +96,4 @@ Fix: Sandbox and live are separate accounts, so an id from one does not exist on
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/gocardless/
+Source: https://docs.awwtomation.com/docs/integrations/gocardless/

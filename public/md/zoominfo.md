@@ -124,4 +124,4 @@ Fix: Wait and try again. If an hourly or daily limit ran out the wait can be lon
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/zoominfo/
+Source: https://docs.awwtomation.com/docs/integrations/zoominfo/

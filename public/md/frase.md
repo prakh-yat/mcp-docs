@@ -113,4 +113,4 @@ Fix: Ask the AI to carry on. The tool says how to pick up the same job, which do
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/frase/
+Source: https://docs.awwtomation.com/docs/integrations/frase/

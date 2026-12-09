@@ -101,4 +101,4 @@ Fix: Wait a minute and try again. If your own scripts use the same key, space th
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/tapfiliate/
+Source: https://docs.awwtomation.com/docs/integrations/tapfiliate/

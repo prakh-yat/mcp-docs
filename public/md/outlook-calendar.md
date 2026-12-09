@@ -159,4 +159,4 @@ Fix: Wait the time Microsoft gives and try again. outlook_calendar_get_agenda, o
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/outlook-calendar/
+Source: https://docs.awwtomation.com/docs/integrations/outlook-calendar/

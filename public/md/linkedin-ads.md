@@ -135,4 +135,4 @@ Fix: Create or claim the LinkedIn Page first, give yourself the Super admin role
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/linkedin-ads/
+Source: https://docs.awwtomation.com/docs/integrations/linkedin-ads/

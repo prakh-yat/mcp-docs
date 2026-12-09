@@ -119,4 +119,4 @@ Fix: Use the same tool without gs_, such as mercado_libre_get_item.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/mercado-libre/
+Source: https://docs.awwtomation.com/docs/integrations/mercado-libre/

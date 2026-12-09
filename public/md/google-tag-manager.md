@@ -131,4 +131,4 @@ Fix: Reconnect with the Google account listed under Admin → User Management in
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/google-tag-manager/
+Source: https://docs.awwtomation.com/docs/integrations/google-tag-manager/

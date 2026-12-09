@@ -116,4 +116,4 @@ Fix: Ask the AI to read drafts: the tools take `status: draft`.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/strapi/
+Source: https://docs.awwtomation.com/docs/integrations/strapi/

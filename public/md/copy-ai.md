@@ -113,4 +113,4 @@ Fix: Ask the AI to keep waiting, which uses wait_for_workflow_run and spends not
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/copy-ai/
+Source: https://docs.awwtomation.com/docs/integrations/copy-ai/

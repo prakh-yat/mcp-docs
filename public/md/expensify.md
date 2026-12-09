@@ -89,4 +89,4 @@ Fix: Files in those formats come back only when small. Export as CSV to read it 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/expensify/
+Source: https://docs.awwtomation.com/docs/integrations/expensify/

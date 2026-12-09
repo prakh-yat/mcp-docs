@@ -110,4 +110,4 @@ Fix: They only reach new mentions at first. Ask the AI to backfill the tag or ca
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/brandwatch/
+Source: https://docs.awwtomation.com/docs/integrations/brandwatch/

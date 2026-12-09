@@ -81,4 +81,4 @@ Fix: Wait for the window to reset and space out bulk operations. The Retry-After
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/freshdesk/
+Source: https://docs.awwtomation.com/docs/integrations/freshdesk/

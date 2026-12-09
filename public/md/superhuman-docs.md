@@ -100,4 +100,4 @@ Fix: Awwtomation retries automatically. For large jobs, ask the AI to batch rows
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/superhuman-docs/
+Source: https://docs.awwtomation.com/docs/integrations/superhuman-docs/

@@ -118,4 +118,4 @@ Fix: A host can add credits in the Network's settings.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/mighty-networks/
+Source: https://docs.awwtomation.com/docs/integrations/mighty-networks/

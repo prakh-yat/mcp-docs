@@ -102,4 +102,4 @@ Fix: Wait and retry. Ask for fewer, larger pages and use the overview tools inst
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/eventbrite/
+Source: https://docs.awwtomation.com/docs/integrations/eventbrite/

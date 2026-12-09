@@ -84,4 +84,4 @@ Fix: Check the merchant ID in the Route dashboard. If it is right, ask Route sup
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/route/
+Source: https://docs.awwtomation.com/docs/integrations/route/

@@ -105,4 +105,4 @@ Fix: Add credit on the AI Studio Billing page, then retry.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/google-gemini/
+Source: https://docs.awwtomation.com/docs/integrations/google-gemini/

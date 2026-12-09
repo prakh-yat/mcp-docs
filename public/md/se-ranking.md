@@ -88,4 +88,4 @@ Fix: seranking_connection_profile shows what the key reaches. Check the plan und
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/se-ranking/
+Source: https://docs.awwtomation.com/docs/integrations/se-ranking/

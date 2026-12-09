@@ -125,4 +125,4 @@ Fix: Wait a minute for the per-minute limit, or until tomorrow for the daily one
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/zoho-inventory/
+Source: https://docs.awwtomation.com/docs/integrations/zoho-inventory/

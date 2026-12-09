@@ -95,4 +95,4 @@ Fix: Issue a separate key per integration and rotate them one at a time.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/dropbox-sign/
+Source: https://docs.awwtomation.com/docs/integrations/dropbox-sign/

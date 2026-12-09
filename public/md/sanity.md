@@ -102,4 +102,4 @@ Fix: Ask the AI to show the document types first, and to read the drafts perspec
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/sanity/
+Source: https://docs.awwtomation.com/docs/integrations/sanity/

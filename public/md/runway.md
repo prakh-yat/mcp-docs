@@ -128,4 +128,4 @@ Fix: Link the workspace in the developer portal, which needs the Admin or Billin
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/runway/
+Source: https://docs.awwtomation.com/docs/integrations/runway/

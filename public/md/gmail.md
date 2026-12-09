@@ -123,4 +123,4 @@ Fix: Let the connector back off and retry. Spread bulk operations out rather tha
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/gmail/
+Source: https://docs.awwtomation.com/docs/integrations/gmail/

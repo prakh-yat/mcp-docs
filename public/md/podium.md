@@ -156,4 +156,4 @@ Fix: Use the email or phone number, or podium_find_contact to search by name.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/podium/
+Source: https://docs.awwtomation.com/docs/integrations/podium/

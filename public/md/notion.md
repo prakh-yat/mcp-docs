@@ -94,4 +94,4 @@ Fix: Let Awwtomation back off and retry. Batch large reads rather than looping p
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/notion/
+Source: https://docs.awwtomation.com/docs/integrations/notion/

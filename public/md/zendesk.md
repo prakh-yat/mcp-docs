@@ -97,4 +97,4 @@ Fix: Slow the tool calls down and respect the Retry-After header, or add the Hig
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/zendesk/
+Source: https://docs.awwtomation.com/docs/integrations/zendesk/

@@ -94,4 +94,4 @@ Fix: Generate a replacement token and update it in Awwtomation.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/webflow/
+Source: https://docs.awwtomation.com/docs/integrations/webflow/

@@ -112,4 +112,4 @@ Fix: Create a credential with the API type Job Board, then connect Greenhouse ag
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/greenhouse/
+Source: https://docs.awwtomation.com/docs/integrations/greenhouse/

@@ -139,4 +139,4 @@ Fix: Disconnect and reconnect in Awwtomation so the consent screen re-requests e
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/ebay/
+Source: https://docs.awwtomation.com/docs/integrations/ebay/

@@ -128,4 +128,4 @@ Fix: Use the real company domain rather than a shortened link, a social profile 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/tiktok-ads/
+Source: https://docs.awwtomation.com/docs/integrations/tiktok-ads/

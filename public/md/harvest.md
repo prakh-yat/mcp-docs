@@ -106,4 +106,4 @@ Fix: Wait a few minutes. For plain time totals, harvest_get_time_summary does no
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/harvest/
+Source: https://docs.awwtomation.com/docs/integrations/harvest/

@@ -102,4 +102,4 @@ Fix: Batch fewer date ranges at once and let Awwtomation back off. The per-minut
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/google-search-console/
+Source: https://docs.awwtomation.com/docs/integrations/google-search-console/

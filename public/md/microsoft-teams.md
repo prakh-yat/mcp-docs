@@ -170,4 +170,4 @@ Fix: Wait the time Microsoft gives and try again. teams_recent_chats, teams_read
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/microsoft-teams/
+Source: https://docs.awwtomation.com/docs/integrations/microsoft-teams/

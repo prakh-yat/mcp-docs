@@ -80,4 +80,4 @@ Fix: Create the replacement first, paste it into Awwtomation, confirm the connec
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/moz/
+Source: https://docs.awwtomation.com/docs/integrations/moz/

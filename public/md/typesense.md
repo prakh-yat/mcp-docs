@@ -117,4 +117,4 @@ Fix: The message names the tool for the other kind. `typesense_overview` shows y
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/typesense/
+Source: https://docs.awwtomation.com/docs/integrations/typesense/

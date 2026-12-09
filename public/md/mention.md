@@ -117,4 +117,4 @@ Fix: An owner or admin can allow write actions for the Mention connection in Aww
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/mention/
+Source: https://docs.awwtomation.com/docs/integrations/mention/

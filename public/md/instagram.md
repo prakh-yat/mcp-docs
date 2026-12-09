@@ -114,4 +114,4 @@ Fix: In the Instagram mobile app switch to a Business or Creator account, then r
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/instagram/
+Source: https://docs.awwtomation.com/docs/integrations/instagram/

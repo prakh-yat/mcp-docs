@@ -117,4 +117,4 @@ Fix: Ask your Atlassian organization admin to allow API tokens for your account,
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/confluence/
+Source: https://docs.awwtomation.com/docs/integrations/confluence/

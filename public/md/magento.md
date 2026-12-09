@@ -94,4 +94,4 @@ Fix: Retype your own admin password in the Your Password field on the Integratio
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/magento/
+Source: https://docs.awwtomation.com/docs/integrations/magento/

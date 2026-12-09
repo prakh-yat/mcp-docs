@@ -104,4 +104,4 @@ Fix: Check the Workspaces column on the API Keys page and create a replacement k
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/otterly/
+Source: https://docs.awwtomation.com/docs/integrations/otterly/

@@ -117,4 +117,4 @@ Fix: In the workflow editor open the workflow menu, choose Settings and turn on 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/n8n/
+Source: https://docs.awwtomation.com/docs/integrations/n8n/

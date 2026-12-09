@@ -108,4 +108,4 @@ Fix: Generate a token in your live Deel account, disconnect the sandbox connecti
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/deel/
+Source: https://docs.awwtomation.com/docs/integrations/deel/

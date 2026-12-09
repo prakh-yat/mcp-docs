@@ -128,4 +128,4 @@ Fix: Resubmit the revision for review. The previous Live configuration keeps ser
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/tiktok/
+Source: https://docs.awwtomation.com/docs/integrations/tiktok/

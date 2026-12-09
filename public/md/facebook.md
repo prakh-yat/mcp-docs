@@ -128,4 +128,4 @@ Fix: Finish business verification and App Review, then switch the app to Live fr
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/facebook/
+Source: https://docs.awwtomation.com/docs/integrations/facebook/

@@ -89,4 +89,4 @@ Fix: Wait a minute and try again. Ask Placid's support if you need a higher limi
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/placid/
+Source: https://docs.awwtomation.com/docs/integrations/placid/

@@ -109,4 +109,4 @@ Fix: Ask for filters, aggregates or fewer columns. Metabase itself stops at 2,00
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/metabase/
+Source: https://docs.awwtomation.com/docs/integrations/metabase/

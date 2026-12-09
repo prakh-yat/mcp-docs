@@ -82,4 +82,4 @@ Fix: On a Hobby team, use the deployment triggers that check on a short cycle in
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/vercel/
+Source: https://docs.awwtomation.com/docs/integrations/vercel/

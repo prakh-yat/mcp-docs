@@ -95,4 +95,4 @@ Fix: Wait a minute and try again. The message says which limit was reached.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/front/
+Source: https://docs.awwtomation.com/docs/integrations/front/

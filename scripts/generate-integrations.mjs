@@ -519,7 +519,7 @@ function plainMarkdown(c, r) {
     }
   }
 
-  L.push("---", "", `Source: https://www.docs.awwtomation.com/docs/integrations/${pageSlugOf(c.slug)}/`);
+  L.push("---", "", `Source: https://docs.awwtomation.com/docs/integrations/${pageSlugOf(c.slug)}/`);
   return L.join("\n");
 }
 

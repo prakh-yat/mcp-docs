@@ -114,4 +114,4 @@ Fix: Ask for a narrower UTC hour range, or filter by event type or user.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/amplitude/
+Source: https://docs.awwtomation.com/docs/integrations/amplitude/

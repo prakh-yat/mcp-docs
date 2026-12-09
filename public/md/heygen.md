@@ -86,4 +86,4 @@ Fix: Switch to the correct workspace in app.heygen.com and create a new key ther
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/heygen/
+Source: https://docs.awwtomation.com/docs/integrations/heygen/

@@ -90,4 +90,4 @@ Fix: Do those in Wave itself.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/wave/
+Source: https://docs.awwtomation.com/docs/integrations/wave/

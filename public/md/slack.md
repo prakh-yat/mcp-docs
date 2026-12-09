@@ -99,4 +99,4 @@ Fix: Click it, then ask a workspace admin to approve the request before returnin
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/slack/
+Source: https://docs.awwtomation.com/docs/integrations/slack/

@@ -90,4 +90,4 @@ Fix: Reveal the key with the eye icon and check it reads `CJUserNum@api@` follow
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/cj-dropshipping/
+Source: https://docs.awwtomation.com/docs/integrations/cj-dropshipping/

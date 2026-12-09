@@ -85,4 +85,4 @@ Fix: Look at the bottom left, or press the search field at the top of the nav an
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/kit/
+Source: https://docs.awwtomation.com/docs/integrations/kit/

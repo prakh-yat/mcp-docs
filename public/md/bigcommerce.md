@@ -89,4 +89,4 @@ Fix: Wait for the window in the X-Rate-Limit-Time-Reset-Ms header to elapse. Sta
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/bigcommerce/
+Source: https://docs.awwtomation.com/docs/integrations/bigcommerce/

@@ -117,4 +117,4 @@ Fix: Wait a minute and try again. For totals, ask for a spend summary or bills o
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/ramp/
+Source: https://docs.awwtomation.com/docs/integrations/ramp/

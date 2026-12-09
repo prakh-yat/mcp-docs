@@ -140,4 +140,4 @@ Fix: Wait a minute and try again. Ask for many ids in one call, and use reports 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/microsoft-ads/
+Source: https://docs.awwtomation.com/docs/integrations/microsoft-ads/

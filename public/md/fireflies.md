@@ -94,4 +94,4 @@ Fix: Have the meetings shared with your user, or connect with an account that ca
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/fireflies/
+Source: https://docs.awwtomation.com/docs/integrations/fireflies/

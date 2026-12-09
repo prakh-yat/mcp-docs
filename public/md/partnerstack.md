@@ -110,4 +110,4 @@ Fix: Make a new one at the bottom of Settings, Integrations, or leave the field 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/partnerstack/
+Source: https://docs.awwtomation.com/docs/integrations/partnerstack/

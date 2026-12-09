@@ -115,4 +115,4 @@ Fix: Ask your AI to find the survey by name. It will look up the right id.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/hotjar/
+Source: https://docs.awwtomation.com/docs/integrations/hotjar/

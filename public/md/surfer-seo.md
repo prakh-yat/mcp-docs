@@ -113,4 +113,4 @@ Fix: Check the Usage page in Surfer. It resets with the plan, or someone with bi
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/surfer-seo/
+Source: https://docs.awwtomation.com/docs/integrations/surfer-seo/

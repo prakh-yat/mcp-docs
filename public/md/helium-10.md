@@ -93,4 +93,4 @@ Fix: Ask an owner or admin to allow write actions for Helium 10 in Awwtomation. 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/helium-10/
+Source: https://docs.awwtomation.com/docs/integrations/helium-10/

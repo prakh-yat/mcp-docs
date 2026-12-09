@@ -109,4 +109,4 @@ Fix: CJ allows 25 calls a minute on its lookup and link tools, 200 in 5 minutes 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/cj-affiliate/
+Source: https://docs.awwtomation.com/docs/integrations/cj-affiliate/

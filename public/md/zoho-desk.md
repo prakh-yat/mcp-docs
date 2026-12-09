@@ -244,4 +244,4 @@ Fix: Contact Awwtomation support if you need them.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/zoho-desk/
+Source: https://docs.awwtomation.com/docs/integrations/zoho-desk/

@@ -98,4 +98,4 @@ Fix: Start from seller.walmart.com/api-key with the Seller Center account that o
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/walmart/
+Source: https://docs.awwtomation.com/docs/integrations/walmart/

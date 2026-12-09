@@ -88,4 +88,4 @@ Fix: Humanitix allows 200 API requests a minute. Wait a minute and ask again.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/humanitix/
+Source: https://docs.awwtomation.com/docs/integrations/humanitix/

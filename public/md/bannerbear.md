@@ -95,4 +95,4 @@ Fix: Nothing to change: the message names the tool that does the job with your k
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/bannerbear/
+Source: https://docs.awwtomation.com/docs/integrations/bannerbear/

@@ -145,4 +145,4 @@ Fix: Enter a reversing transaction instead, or change the preference in MYOB if 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/myob/
+Source: https://docs.awwtomation.com/docs/integrations/myob/

@@ -100,4 +100,4 @@ Fix: API keys expire, after 90 days unless another date was chosen. Make a new k
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/paddle/
+Source: https://docs.awwtomation.com/docs/integrations/paddle/

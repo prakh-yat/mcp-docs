@@ -94,4 +94,4 @@ Fix: Remove the old key from the row menu under **More options**, then create a 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/resend/
+Source: https://docs.awwtomation.com/docs/integrations/resend/

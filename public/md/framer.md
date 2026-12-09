@@ -81,4 +81,4 @@ Fix: Ask the AI to publish and deploy, or publish from Framer yourself.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/framer/
+Source: https://docs.awwtomation.com/docs/integrations/framer/

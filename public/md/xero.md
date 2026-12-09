@@ -143,4 +143,4 @@ Fix: Wait for the period named in the Retry-After header. The X-MinLimit-Remaini
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/xero/
+Source: https://docs.awwtomation.com/docs/integrations/xero/

@@ -105,4 +105,4 @@ Fix: Generate a new key, or ask Klarna merchant support to allow it.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/klarna/
+Source: https://docs.awwtomation.com/docs/integrations/klarna/

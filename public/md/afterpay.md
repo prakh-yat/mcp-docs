@@ -100,4 +100,4 @@ Fix: After the customer returns, finish it with afterpay_capture_full_payment or
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/afterpay/
+Source: https://docs.awwtomation.com/docs/integrations/afterpay/

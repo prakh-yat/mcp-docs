@@ -107,4 +107,4 @@ Fix: Wait a second and retry; Awwtomation retries automatically. Avoid running m
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/contentful/
+Source: https://docs.awwtomation.com/docs/integrations/contentful/

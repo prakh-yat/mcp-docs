@@ -95,4 +95,4 @@ Fix: Click Revoke key on that row and generate a fresh key. There is no way to r
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/woocommerce/
+Source: https://docs.awwtomation.com/docs/integrations/woocommerce/

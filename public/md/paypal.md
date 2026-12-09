@@ -98,4 +98,4 @@ Fix: Ask PayPal support to enable Payouts for your business account, then tick P
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/paypal/
+Source: https://docs.awwtomation.com/docs/integrations/paypal/

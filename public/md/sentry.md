@@ -97,4 +97,4 @@ Fix: Awwtomation connects from the internet over https, so a self-hosted Sentry 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/sentry/
+Source: https://docs.awwtomation.com/docs/integrations/sentry/

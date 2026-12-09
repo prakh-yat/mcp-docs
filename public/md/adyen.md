@@ -127,4 +127,4 @@ Fix: Add a webhook, or check the payment in the Customer Area. Don't send it aga
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/adyen/
+Source: https://docs.awwtomation.com/docs/integrations/adyen/

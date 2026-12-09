@@ -98,4 +98,4 @@ Fix: Slow the request rate and watch the X-RateLimit-Remaining and X-RateLimit-R
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/dodo-payments/
+Source: https://docs.awwtomation.com/docs/integrations/dodo-payments/

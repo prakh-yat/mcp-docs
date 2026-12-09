@@ -82,4 +82,4 @@ Fix: Check the dates. In the portal, hover over the card, click the code icon an
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/justuno/
+Source: https://docs.awwtomation.com/docs/integrations/justuno/

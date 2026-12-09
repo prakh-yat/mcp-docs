@@ -107,4 +107,4 @@ Fix: Slow the run down and batch item creation. Creating or updating an item is 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/miro/
+Source: https://docs.awwtomation.com/docs/integrations/miro/

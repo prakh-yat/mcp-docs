@@ -83,4 +83,4 @@ Fix: Ask the store owner to open the page and share the private token, or check 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/judgeme/
+Source: https://docs.awwtomation.com/docs/integrations/judgeme/

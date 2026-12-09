@@ -102,4 +102,4 @@ Fix: Sign in as the account owner, or ask an owner to generate the key and send 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/wix/
+Source: https://docs.awwtomation.com/docs/integrations/wix/

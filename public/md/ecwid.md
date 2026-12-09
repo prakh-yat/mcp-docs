@@ -106,4 +106,4 @@ Fix: Upgrade to any paid Ecwid plan, then reopen the app dashboard.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/ecwid/
+Source: https://docs.awwtomation.com/docs/integrations/ecwid/

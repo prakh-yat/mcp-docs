@@ -88,4 +88,4 @@ Fix: Narrow the request with dimensions rather than asking for one broad export.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/microsoft-clarity/
+Source: https://docs.awwtomation.com/docs/integrations/microsoft-clarity/

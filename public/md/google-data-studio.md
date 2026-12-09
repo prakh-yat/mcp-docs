@@ -131,4 +131,4 @@ Fix: Have the admin add https://www.googleapis.com/auth/datastudio to the Client
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/google-data-studio/
+Source: https://docs.awwtomation.com/docs/integrations/google-data-studio/

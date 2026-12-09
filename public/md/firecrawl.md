@@ -100,4 +100,4 @@ Fix: Create the new key first, update Awwtomation with it, then revoke the old o
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/firecrawl/
+Source: https://docs.awwtomation.com/docs/integrations/firecrawl/

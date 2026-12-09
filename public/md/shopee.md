@@ -134,4 +134,4 @@ Fix: This is normal, and orders otherwise work as usual. Shopee's Requesting Acc
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/shopee/
+Source: https://docs.awwtomation.com/docs/integrations/shopee/

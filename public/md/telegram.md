@@ -111,4 +111,4 @@ Fix: Ask the AI to use send_rich_message with Markdown, or HTML formatting with 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/telegram/
+Source: https://docs.awwtomation.com/docs/integrations/telegram/

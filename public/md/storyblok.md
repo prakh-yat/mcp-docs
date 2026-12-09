@@ -87,4 +87,4 @@ Fix: The Management API allows 3 requests a second on the Starter plan and 6 on 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/storyblok/
+Source: https://docs.awwtomation.com/docs/integrations/storyblok/

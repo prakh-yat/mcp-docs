@@ -105,4 +105,4 @@ Fix: Account management keys come with Enterprise plans, on request. Leave those
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/cloudinary/
+Source: https://docs.awwtomation.com/docs/integrations/cloudinary/

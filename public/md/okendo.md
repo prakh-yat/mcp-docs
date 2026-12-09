@@ -92,4 +92,4 @@ Fix: Sign out and back in. If it is still blank, ask an Okendo account admin to 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/okendo/
+Source: https://docs.awwtomation.com/docs/integrations/okendo/

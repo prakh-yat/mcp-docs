@@ -122,4 +122,4 @@ Fix: Wait at least a day before resending to the same person, use a utility temp
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/whatsapp-business/
+Source: https://docs.awwtomation.com/docs/integrations/whatsapp-business/

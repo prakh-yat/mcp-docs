@@ -82,4 +82,4 @@ Fix: Delete the half-created key and click Generate a new API key again.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/brevo/
+Source: https://docs.awwtomation.com/docs/integrations/brevo/

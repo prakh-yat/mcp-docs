@@ -112,4 +112,4 @@ Fix: Ask the AI to use smartsheet_find, which falls back to listing your sheets,
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/smartsheet/
+Source: https://docs.awwtomation.com/docs/integrations/smartsheet/

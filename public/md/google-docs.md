@@ -135,4 +135,4 @@ Fix: Open the client under Clients and click Add secret, then update Awwtomation
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/google-docs/
+Source: https://docs.awwtomation.com/docs/integrations/google-docs/

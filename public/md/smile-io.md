@@ -112,4 +112,4 @@ Fix: A customer appears in Smile on their own when they sign up in your store, s
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/smile-io/
+Source: https://docs.awwtomation.com/docs/integrations/smile-io/

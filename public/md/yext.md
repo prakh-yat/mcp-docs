@@ -108,4 +108,4 @@ Fix: Wait as the message says. Summary tools such as `yext_get_account_overview`
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/yext/
+Source: https://docs.awwtomation.com/docs/integrations/yext/

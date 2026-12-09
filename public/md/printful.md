@@ -94,4 +94,4 @@ Fix: Back off and retry. Batch mockup generation rather than firing requests in 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/printful/
+Source: https://docs.awwtomation.com/docs/integrations/printful/

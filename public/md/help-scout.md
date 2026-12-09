@@ -112,4 +112,4 @@ Fix: Wait the number of seconds in X-RateLimit-Retry-After, or move to a higher 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/help-scout/
+Source: https://docs.awwtomation.com/docs/integrations/help-scout/

@@ -107,4 +107,4 @@ Fix: Check the plan, and check the webhook's status with `snov_list_webhooks`. `
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/snov-io/
+Source: https://docs.awwtomation.com/docs/integrations/snov-io/

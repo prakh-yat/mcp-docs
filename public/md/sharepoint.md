@@ -164,4 +164,4 @@ Fix: Wait the time Microsoft gives and try again. sharepoint_search and the fiel
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/sharepoint/
+Source: https://docs.awwtomation.com/docs/integrations/sharepoint/

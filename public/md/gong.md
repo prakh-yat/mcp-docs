@@ -108,4 +108,4 @@ Fix: Ask your Gong contact to turn it on. Nothing else is affected.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/gong/
+Source: https://docs.awwtomation.com/docs/integrations/gong/

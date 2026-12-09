@@ -84,4 +84,4 @@ Fix: Ask an Attentive admin to create the app, or email api-tokens@attentivemobi
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/attentive/
+Source: https://docs.awwtomation.com/docs/integrations/attentive/

@@ -94,4 +94,4 @@ Fix: Sign in as the account owner, or open my.freshbooks.com/#/developer directl
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/freshbooks/
+Source: https://docs.awwtomation.com/docs/integrations/freshbooks/

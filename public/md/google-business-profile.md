@@ -115,4 +115,4 @@ Fix: Batch edits and space them out. The cap is per Business Profile, not per pr
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/google-business-profile/
+Source: https://docs.awwtomation.com/docs/integrations/google-business-profile/

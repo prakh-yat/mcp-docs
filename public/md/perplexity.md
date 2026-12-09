@@ -138,4 +138,4 @@ Fix: Use the question and research tools instead, or ask Perplexity for access.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/perplexity/
+Source: https://docs.awwtomation.com/docs/integrations/perplexity/

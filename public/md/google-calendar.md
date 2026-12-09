@@ -122,4 +122,4 @@ Fix: Open the client in Clients and click Add secret to mint a fresh one, then p
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/google-calendar/
+Source: https://docs.awwtomation.com/docs/integrations/google-calendar/

@@ -89,4 +89,4 @@ Fix: Slow the tool calls down and prefer filtered queries on modified date inste
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/cin7/
+Source: https://docs.awwtomation.com/docs/integrations/cin7/

@@ -102,4 +102,4 @@ Fix: Reconnect Arcmira with Create and change monitors ticked, or use a key from
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/arcmira/
+Source: https://docs.awwtomation.com/docs/integrations/arcmira/

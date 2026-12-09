@@ -85,4 +85,4 @@ Fix: Ask a Redo store admin to create the client, and sign in at app.getredo.com
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/redo/
+Source: https://docs.awwtomation.com/docs/integrations/redo/

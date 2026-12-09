@@ -124,4 +124,4 @@ Fix: Trustpilot does not rotate keys on a schedule, so the same pair stays valid
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/trustpilot/
+Source: https://docs.awwtomation.com/docs/integrations/trustpilot/

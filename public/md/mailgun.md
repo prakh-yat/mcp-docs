@@ -108,4 +108,4 @@ Fix: Try again once: Awwtomation looks up a new domain's region the first time a
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/mailgun/
+Source: https://docs.awwtomation.com/docs/integrations/mailgun/

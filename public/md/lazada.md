@@ -120,4 +120,4 @@ Fix: Orders and shipping still work. To see them, request **Sensitive Data Privi
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/lazada/
+Source: https://docs.awwtomation.com/docs/integrations/lazada/

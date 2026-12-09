@@ -131,4 +131,4 @@ Fix: Etsy v3 wants keystring and shared secret joined by a colon. Confirm both f
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/etsy/
+Source: https://docs.awwtomation.com/docs/integrations/etsy/

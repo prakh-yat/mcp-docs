@@ -110,4 +110,4 @@ Fix: Keep both secrets valid until Awwtomation has reconnected, then revoke the 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/shopify/
+Source: https://docs.awwtomation.com/docs/integrations/shopify/

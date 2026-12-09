@@ -90,4 +90,4 @@ Fix: Wait a minute and try again. Other apps using the same Wistia account share
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/wistia/
+Source: https://docs.awwtomation.com/docs/integrations/wistia/

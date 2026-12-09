@@ -85,4 +85,4 @@ Fix: Wait a minute and try again.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/re-amaze/
+Source: https://docs.awwtomation.com/docs/integrations/re-amaze/

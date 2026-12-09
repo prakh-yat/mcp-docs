@@ -88,4 +88,4 @@ Fix: Sign in with the owner's account and check the plan.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/teachable/
+Source: https://docs.awwtomation.com/docs/integrations/teachable/

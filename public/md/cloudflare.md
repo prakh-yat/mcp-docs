@@ -94,4 +94,4 @@ Fix: Wait five minutes and batch the work.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/cloudflare/
+Source: https://docs.awwtomation.com/docs/integrations/cloudflare/

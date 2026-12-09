@@ -131,4 +131,4 @@ Fix: Grant that Google account access in Google Ads → Admin → Access and sec
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/google-ads/
+Source: https://docs.awwtomation.com/docs/integrations/google-ads/

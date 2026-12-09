@@ -94,4 +94,4 @@ Fix: Check the public_order_id, which comes from bold_initialize_order or the st
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/bold-commerce/
+Source: https://docs.awwtomation.com/docs/integrations/bold-commerce/

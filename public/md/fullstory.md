@@ -102,4 +102,4 @@ Fix: Wait and try again. Ask your AI to check the FullStory quotas to see which 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/fullstory/
+Source: https://docs.awwtomation.com/docs/integrations/fullstory/

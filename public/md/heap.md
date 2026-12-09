@@ -116,4 +116,4 @@ Fix: Check the spelling before you identify someone. A mapping cannot be changed
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/heap/
+Source: https://docs.awwtomation.com/docs/integrations/heap/

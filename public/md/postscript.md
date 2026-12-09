@@ -79,4 +79,4 @@ Fix: Put the partner key in API key and the shop's private key in Shop token.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/postscript/
+Source: https://docs.awwtomation.com/docs/integrations/postscript/

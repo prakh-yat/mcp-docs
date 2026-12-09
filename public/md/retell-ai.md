@@ -80,4 +80,4 @@ Fix: Open Settings > Limits and click Adjust Concurrency on the Concurrent Calls
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/retell-ai/
+Source: https://docs.awwtomation.com/docs/integrations/retell-ai/

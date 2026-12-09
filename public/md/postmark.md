@@ -118,4 +118,4 @@ Fix: Contact Postmark support to enable bulk sending, use postmark_send_email_ba
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/postmark/
+Source: https://docs.awwtomation.com/docs/integrations/postmark/

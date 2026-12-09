@@ -85,4 +85,4 @@ Fix: Retry after about a minute, or contact Chargebee support for a higher limit
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/chargebee/
+Source: https://docs.awwtomation.com/docs/integrations/chargebee/

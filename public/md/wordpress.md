@@ -95,4 +95,4 @@ Fix: Check the Application Passwords table on that user's profile. If the Awwtom
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/wordpress/
+Source: https://docs.awwtomation.com/docs/integrations/wordpress/

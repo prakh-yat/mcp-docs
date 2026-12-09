@@ -110,4 +110,4 @@ Fix: Ask the AI to find the resource by name. Updating Coolify adds the newer to
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/coolify/
+Source: https://docs.awwtomation.com/docs/integrations/coolify/

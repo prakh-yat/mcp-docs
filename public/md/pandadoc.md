@@ -117,4 +117,4 @@ Fix: Switch to the correct workspace, create a key there, and reconnect Awwtomat
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/pandadoc/
+Source: https://docs.awwtomation.com/docs/integrations/pandadoc/

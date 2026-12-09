@@ -106,4 +106,4 @@ Fix: Find it again with kogan_find_category on the connection you are using.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/kogan/
+Source: https://docs.awwtomation.com/docs/integrations/kogan/

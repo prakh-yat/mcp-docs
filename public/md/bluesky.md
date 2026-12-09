@@ -104,4 +104,4 @@ Fix: Reconnect Bluesky in Awwtomation: one click on Authorize with Bluesky.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/bluesky/
+Source: https://docs.awwtomation.com/docs/integrations/bluesky/

@@ -118,4 +118,4 @@ Fix: Connect that server too (choose it in the server list when you connect) and
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/discord/
+Source: https://docs.awwtomation.com/docs/integrations/discord/

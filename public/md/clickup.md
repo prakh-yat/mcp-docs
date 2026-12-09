@@ -88,4 +88,4 @@ Fix: Generate a fresh token and paste the new value into Awwtomation.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/clickup/
+Source: https://docs.awwtomation.com/docs/integrations/clickup/

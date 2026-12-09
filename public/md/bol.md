@@ -24,4 +24,4 @@ Connect your bol seller account with your own API keys. In the Seller Dashboard 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/bol/
+Source: https://docs.awwtomation.com/docs/integrations/bol/

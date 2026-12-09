@@ -85,4 +85,4 @@ Fix: Ask BuzzSumo about access. Every other tool works without it.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/buzzsumo/
+Source: https://docs.awwtomation.com/docs/integrations/buzzsumo/

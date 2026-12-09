@@ -97,4 +97,4 @@ Fix: Check the address shown under Account Settings, Teammates for your user, an
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/yotpo/
+Source: https://docs.awwtomation.com/docs/integrations/yotpo/

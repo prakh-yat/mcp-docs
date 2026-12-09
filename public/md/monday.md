@@ -89,4 +89,4 @@ Fix: Set the optional **API version** field in Awwtomation to the dated version 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/monday/
+Source: https://docs.awwtomation.com/docs/integrations/monday/

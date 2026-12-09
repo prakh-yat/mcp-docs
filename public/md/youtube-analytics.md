@@ -130,4 +130,4 @@ Fix: Submit the app from Google Auth Platform, Verification center. Verification
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/youtube-analytics/
+Source: https://docs.awwtomation.com/docs/integrations/youtube-analytics/

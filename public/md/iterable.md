@@ -101,4 +101,4 @@ Fix: Add the field to the project's data schema in Iterable, or send createNewFi
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/iterable/
+Source: https://docs.awwtomation.com/docs/integrations/iterable/

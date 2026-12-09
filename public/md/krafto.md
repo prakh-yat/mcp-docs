@@ -88,4 +88,4 @@ Fix: Ask the AI for a fresh link and download it straight away.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/krafto/
+Source: https://docs.awwtomation.com/docs/integrations/krafto/

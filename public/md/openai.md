@@ -122,4 +122,4 @@ Fix: A short clip comes back as base64. A longer one is saved to your OpenAI fil
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/openai/
+Source: https://docs.awwtomation.com/docs/integrations/openai/

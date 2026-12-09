@@ -103,4 +103,4 @@ Fix: These only run on a sandbox connection. Make a token at wise-sandbox.com an
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/wise/
+Source: https://docs.awwtomation.com/docs/integrations/wise/

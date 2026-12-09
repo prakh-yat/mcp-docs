@@ -97,4 +97,4 @@ Fix: Check the current state in My SpyFu, then try again if it is needed.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/spyfu/
+Source: https://docs.awwtomation.com/docs/integrations/spyfu/

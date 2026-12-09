@@ -142,4 +142,4 @@ Fix: Upgrade in Refersion. Endpoints you already made are kept and come back whe
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/refersion/
+Source: https://docs.awwtomation.com/docs/integrations/refersion/

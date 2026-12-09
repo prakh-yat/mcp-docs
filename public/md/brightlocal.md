@@ -98,4 +98,4 @@ Fix: BrightLocal allows 300 reads and 100 changes a minute, and 600 reads and 50
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/brightlocal/
+Source: https://docs.awwtomation.com/docs/integrations/brightlocal/

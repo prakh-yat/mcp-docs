@@ -92,4 +92,4 @@ Fix: Create the Project in Semrush, run the audit or tracking campaign once, the
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/semrush/
+Source: https://docs.awwtomation.com/docs/integrations/semrush/

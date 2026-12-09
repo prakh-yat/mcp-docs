@@ -109,4 +109,4 @@ Fix: Narrow the date range or the number of dimensions, or spread requests out. 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/google-analytics/
+Source: https://docs.awwtomation.com/docs/integrations/google-analytics/

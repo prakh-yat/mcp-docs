@@ -89,4 +89,4 @@ Fix: Nothing to change in Awwtomation, which already sends Accept: application/j
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/sendfox/
+Source: https://docs.awwtomation.com/docs/integrations/sendfox/

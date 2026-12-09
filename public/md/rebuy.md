@@ -90,4 +90,4 @@ Fix: Rebuy only has views it was told about. The list needs the shopper's custom
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/rebuy/
+Source: https://docs.awwtomation.com/docs/integrations/rebuy/

@@ -85,4 +85,4 @@ Fix: Open Connect Account and finish the Embedded Signup flow, then return to th
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/whatchimp/
+Source: https://docs.awwtomation.com/docs/integrations/whatchimp/

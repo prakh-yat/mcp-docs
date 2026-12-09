@@ -147,4 +147,4 @@ Fix: Reconnect Mollie in Awwtomation. It takes one click and a sign-in.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/mollie/
+Source: https://docs.awwtomation.com/docs/integrations/mollie/

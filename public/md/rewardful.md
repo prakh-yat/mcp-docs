@@ -107,4 +107,4 @@ Fix: Contact Rewardful to rotate it, then connect again in Awwtomation with the 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/rewardful/
+Source: https://docs.awwtomation.com/docs/integrations/rewardful/

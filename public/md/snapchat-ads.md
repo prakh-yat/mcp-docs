@@ -116,4 +116,4 @@ Fix: Ask for fewer days or fields, or use async=true with the matching stats_rep
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/snapchat-ads/
+Source: https://docs.awwtomation.com/docs/integrations/snapchat-ads/

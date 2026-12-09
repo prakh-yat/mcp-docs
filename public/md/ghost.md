@@ -108,4 +108,4 @@ Fix: Upgrade to Publisher or higher under Settings, Billing in Ghost Admin, or c
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/ghost/
+Source: https://docs.awwtomation.com/docs/integrations/ghost/

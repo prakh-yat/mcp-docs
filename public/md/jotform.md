@@ -93,4 +93,4 @@ Fix: Clear the IP Restriction column for that key.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/jotform/
+Source: https://docs.awwtomation.com/docs/integrations/jotform/

@@ -113,4 +113,4 @@ Fix: Upgrade the SurveyMonkey plan for unlimited response access. Nothing change
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/survey-monkey/
+Source: https://docs.awwtomation.com/docs/integrations/survey-monkey/

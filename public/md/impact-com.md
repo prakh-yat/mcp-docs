@@ -100,4 +100,4 @@ Fix: Ask for a shorter period. The AI can use the tool that splits a longer one 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/impact-com/
+Source: https://docs.awwtomation.com/docs/integrations/impact-com/

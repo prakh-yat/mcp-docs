@@ -101,4 +101,4 @@ Fix: Set the domain up for tracking in the Lusha dashboard and keep the range to
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/lusha/
+Source: https://docs.awwtomation.com/docs/integrations/lusha/

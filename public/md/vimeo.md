@@ -102,4 +102,4 @@ Fix: Ask the AI to use the team owner's user id. Your Vimeo user must be on the 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/vimeo/
+Source: https://docs.awwtomation.com/docs/integrations/vimeo/

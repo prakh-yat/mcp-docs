@@ -98,4 +98,4 @@ Fix: The main API allows 100 requests a minute, 20 for results. The Flags API al
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/optimizely/
+Source: https://docs.awwtomation.com/docs/integrations/optimizely/

@@ -146,4 +146,4 @@ Fix: Reconnect Dropbox to sign in again.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/dropbox/
+Source: https://docs.awwtomation.com/docs/integrations/dropbox/

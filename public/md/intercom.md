@@ -83,4 +83,4 @@ Fix: Copy the new token from Configure → Authentication and update the Awwtoma
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/intercom/
+Source: https://docs.awwtomation.com/docs/integrations/intercom/

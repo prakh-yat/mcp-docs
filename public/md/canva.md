@@ -148,4 +148,4 @@ Fix: Reconnect Canva to sign in again.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/canva/
+Source: https://docs.awwtomation.com/docs/integrations/canva/

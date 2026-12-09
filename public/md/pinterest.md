@@ -140,4 +140,4 @@ Fix: Check the x-ratelimit-remaining response header, batch your reads, and upgr
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/pinterest/
+Source: https://docs.awwtomation.com/docs/integrations/pinterest/

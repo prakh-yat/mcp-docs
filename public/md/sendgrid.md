@@ -109,4 +109,4 @@ Fix: Add the Email Activity add-on in SendGrid, or check the bounce, block, spam
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/sendgrid/
+Source: https://docs.awwtomation.com/docs/integrations/sendgrid/

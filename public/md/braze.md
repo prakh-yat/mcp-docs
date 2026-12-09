@@ -102,4 +102,4 @@ Fix: Make a token and service origin under Settings, Admin Settings, SCIM Provis
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/braze/
+Source: https://docs.awwtomation.com/docs/integrations/braze/

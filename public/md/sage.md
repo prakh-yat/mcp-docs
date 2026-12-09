@@ -131,4 +131,4 @@ Fix: Use this connector with a Sage Accounting business only.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/sage/
+Source: https://docs.awwtomation.com/docs/integrations/sage/

@@ -92,4 +92,4 @@ Fix: Upgrade the Appointments plan in the Square Dashboard, or create the bookin
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/square/
+Source: https://docs.awwtomation.com/docs/integrations/square/

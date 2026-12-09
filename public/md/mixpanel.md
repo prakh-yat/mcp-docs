@@ -123,4 +123,4 @@ Fix: Ask an Owner or Admin to create the service account and hand you the userna
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/mixpanel/
+Source: https://docs.awwtomation.com/docs/integrations/mixpanel/

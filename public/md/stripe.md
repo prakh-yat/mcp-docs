@@ -86,4 +86,4 @@ Fix: Open the key's overflow menu, choose Rotate key, pick an expiry, and copy t
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/stripe/
+Source: https://docs.awwtomation.com/docs/integrations/stripe/

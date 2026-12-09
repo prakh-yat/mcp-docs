@@ -93,4 +93,4 @@ Fix: Use a saved payment consent, a card id for an issued card, a payment link o
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/airwallex/
+Source: https://docs.awwtomation.com/docs/integrations/airwallex/

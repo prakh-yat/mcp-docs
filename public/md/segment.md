@@ -118,4 +118,4 @@ Fix: Wait for the Retry-After seconds when the response carries one, then retry 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/segment/
+Source: https://docs.awwtomation.com/docs/integrations/segment/

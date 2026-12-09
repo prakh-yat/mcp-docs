@@ -97,4 +97,4 @@ Fix: Email api@setmore.com and ask for the token to be regenerated, then re-save
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/setmore/
+Source: https://docs.awwtomation.com/docs/integrations/setmore/

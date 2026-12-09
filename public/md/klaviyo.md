@@ -86,4 +86,4 @@ Fix: Rotate on your own cadence. Clone the key, paste the new value into Awwtoma
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/klaviyo/
+Source: https://docs.awwtomation.com/docs/integrations/klaviyo/

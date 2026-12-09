@@ -103,4 +103,4 @@ Fix: Check your plan and custom domain in FirstPromoter.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/firstpromoter/
+Source: https://docs.awwtomation.com/docs/integrations/firstpromoter/

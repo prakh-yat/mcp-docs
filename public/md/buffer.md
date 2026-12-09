@@ -88,4 +88,4 @@ Fix: Delete the key under Keys, or remove the entry under Active Integrations, w
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/buffer/
+Source: https://docs.awwtomation.com/docs/integrations/buffer/

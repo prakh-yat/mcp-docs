@@ -116,4 +116,4 @@ Fix: Reconnect with a token that has `read:webhook:bitbucket` and `write:webhook
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/bitbucket/
+Source: https://docs.awwtomation.com/docs/integrations/bitbucket/

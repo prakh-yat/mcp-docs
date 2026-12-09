@@ -102,4 +102,4 @@ Fix: Awin offers its advertiser APIs on the Accelerate and Advanced plans. Check
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/shareasale/
+Source: https://docs.awwtomation.com/docs/integrations/shareasale/

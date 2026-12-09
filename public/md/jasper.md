@@ -105,4 +105,4 @@ Fix: Wait a minute and try again. Your Jasper Customer Success Manager can raise
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/jasper/
+Source: https://docs.awwtomation.com/docs/integrations/jasper/

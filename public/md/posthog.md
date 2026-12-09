@@ -100,4 +100,4 @@ Fix: Set Region to selfhosted and put the full instance URL, including https://,
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/posthog/
+Source: https://docs.awwtomation.com/docs/integrations/posthog/

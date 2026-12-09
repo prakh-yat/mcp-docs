@@ -105,4 +105,4 @@ Fix: Confirm the project picker matches, then enable Merchant API in APIs & Serv
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/google-merchant-center/
+Source: https://docs.awwtomation.com/docs/integrations/google-merchant-center/

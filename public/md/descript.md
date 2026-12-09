@@ -97,4 +97,4 @@ Fix: An owner or admin can allow write actions for this connection in Awwtomatio
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/descript/
+Source: https://docs.awwtomation.com/docs/integrations/descript/

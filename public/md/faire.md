@@ -99,4 +99,4 @@ Fix: Ask the AI to apply what it can with partial success. It reports the SKUs t
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/faire/
+Source: https://docs.awwtomation.com/docs/integrations/faire/

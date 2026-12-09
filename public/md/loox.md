@@ -105,4 +105,4 @@ Fix: Sort by date, rating or featured instead.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/loox/
+Source: https://docs.awwtomation.com/docs/integrations/loox/

@@ -158,4 +158,4 @@ Fix: Add it on the app, generate a new token and reconnect. threads_get_token_in
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/threads/
+Source: https://docs.awwtomation.com/docs/integrations/threads/

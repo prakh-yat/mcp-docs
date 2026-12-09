@@ -125,4 +125,4 @@ Fix: Check your plan in Metricool.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/metricool/
+Source: https://docs.awwtomation.com/docs/integrations/metricool/

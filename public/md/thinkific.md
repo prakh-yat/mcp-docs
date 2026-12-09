@@ -98,4 +98,4 @@ Fix: Tools marked Beta use Thinkific's beta GraphQL API, which it may change wit
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/thinkific/
+Source: https://docs.awwtomation.com/docs/integrations/thinkific/

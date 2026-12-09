@@ -128,4 +128,4 @@ Fix: Wait about 10 minutes before retrying, and batch bid and keyword changes in
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/walmart-ads/
+Source: https://docs.awwtomation.com/docs/integrations/walmart-ads/

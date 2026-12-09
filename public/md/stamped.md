@@ -118,4 +118,4 @@ Fix: Change the record in your store instead. These tools are meant for headless
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/stamped/
+Source: https://docs.awwtomation.com/docs/integrations/stamped/

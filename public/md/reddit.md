@@ -129,4 +129,4 @@ Fix: Connect with an account that holds the relevant moderator permission in tha
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/reddit/
+Source: https://docs.awwtomation.com/docs/integrations/reddit/

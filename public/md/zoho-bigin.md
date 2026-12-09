@@ -157,4 +157,4 @@ Fix: Disconnect Zoho Bigin in Awwtomation and connect it again.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/zoho-bigin/
+Source: https://docs.awwtomation.com/docs/integrations/zoho-bigin/

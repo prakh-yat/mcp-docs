@@ -128,4 +128,4 @@ Fix: Ask an admin of the organization to give you the permission, or connect wit
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/hootsuite/
+Source: https://docs.awwtomation.com/docs/integrations/hootsuite/

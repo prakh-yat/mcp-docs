@@ -97,4 +97,4 @@ Fix: Batch the work into smaller chunks or pause between requests. Reads have a 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/zendrop/
+Source: https://docs.awwtomation.com/docs/integrations/zendrop/

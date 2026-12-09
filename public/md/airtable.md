@@ -90,4 +90,4 @@ Fix: Use the standard data and schema scopes. Enterprise admin endpoints are not
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/airtable/
+Source: https://docs.awwtomation.com/docs/integrations/airtable/

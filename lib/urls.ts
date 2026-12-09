@@ -6,7 +6,7 @@
  * that bypasses the router — the sitemap, llms.txt, the Markdown mirrors under
  * `public/md` — has to spell the canonical URL out, which is what this is for.
  */
-export const SITE_URL = "https://www.docs.awwtomation.com";
+export const SITE_URL = "https://docs.awwtomation.com";
 
 /**
  * `/docs/foo` -> `/docs/foo/`, and already-slashed paths are left alone.

@@ -94,4 +94,4 @@ Fix: Wait for the number of seconds in the Retry-after header. Awwtomation retri
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/gorgias/
+Source: https://docs.awwtomation.com/docs/integrations/gorgias/

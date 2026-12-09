@@ -81,4 +81,4 @@ Fix: Change it on your store platform instead.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/fera/
+Source: https://docs.awwtomation.com/docs/integrations/fera/

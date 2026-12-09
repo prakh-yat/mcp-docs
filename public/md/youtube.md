@@ -114,4 +114,4 @@ Fix: Open the client from Google Auth Platform → Clients, click Add secret, co
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/youtube/
+Source: https://docs.awwtomation.com/docs/integrations/youtube/

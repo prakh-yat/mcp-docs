@@ -84,4 +84,4 @@ Fix: Birdeye returns only featured reviews unless asked for all. Ask the AI for 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/birdeye/
+Source: https://docs.awwtomation.com/docs/integrations/birdeye/

@@ -114,4 +114,4 @@ Fix: Back off and honour the Retry-After header. The batch endpoint carries its 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/quickbooks/
+Source: https://docs.awwtomation.com/docs/integrations/quickbooks/

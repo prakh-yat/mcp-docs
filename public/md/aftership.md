@@ -117,4 +117,4 @@ Fix: Leave it blank for your live account, or type sandbox.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/aftership/
+Source: https://docs.awwtomation.com/docs/integrations/aftership/

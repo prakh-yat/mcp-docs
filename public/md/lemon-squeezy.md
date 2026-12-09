@@ -100,4 +100,4 @@ Fix: Wait a minute and retry. Awwtomation already retries a throttled request on
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/lemon-squeezy/
+Source: https://docs.awwtomation.com/docs/integrations/lemon-squeezy/

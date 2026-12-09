@@ -158,4 +158,4 @@ Fix: Run dry_run_query to see the size, select fewer columns or filter on a part
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/google-bigquery/
+Source: https://docs.awwtomation.com/docs/integrations/google-bigquery/

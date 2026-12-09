@@ -125,4 +125,4 @@ Fix: At launchpad.37signals.com/integrations set the redirect URI to exactly htt
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/basecamp/
+Source: https://docs.awwtomation.com/docs/integrations/basecamp/

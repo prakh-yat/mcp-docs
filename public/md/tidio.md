@@ -98,4 +98,4 @@ Fix: Answer live chats in Tidio, or use tickets for replies the AI should send.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/tidio/
+Source: https://docs.awwtomation.com/docs/integrations/tidio/

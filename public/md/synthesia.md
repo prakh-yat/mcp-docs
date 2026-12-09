@@ -112,4 +112,4 @@ Fix: Ask the AI to get the video again. A fresh read gives a new link.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/synthesia/
+Source: https://docs.awwtomation.com/docs/integrations/synthesia/

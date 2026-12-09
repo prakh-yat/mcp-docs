@@ -91,4 +91,4 @@ Fix: Make the token as a System Administrator, or use the tools that person's ac
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/deputy/
+Source: https://docs.awwtomation.com/docs/integrations/deputy/

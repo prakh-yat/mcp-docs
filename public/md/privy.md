@@ -116,4 +116,4 @@ Fix: All tokens on an account share one limit, by default 60 requests a minute a
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/privy/
+Source: https://docs.awwtomation.com/docs/integrations/privy/

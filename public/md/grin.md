@@ -81,4 +81,4 @@ Fix: Do these in Grin itself.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/grin/
+Source: https://docs.awwtomation.com/docs/integrations/grin/

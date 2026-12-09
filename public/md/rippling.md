@@ -114,4 +114,4 @@ Fix: Ask your AI to look for the same data with a current tool. If there is none
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/rippling/
+Source: https://docs.awwtomation.com/docs/integrations/rippling/

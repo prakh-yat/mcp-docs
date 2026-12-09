@@ -87,4 +87,4 @@ Fix: Change the prompt and try again.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/stability-ai/
+Source: https://docs.awwtomation.com/docs/integrations/stability-ai/

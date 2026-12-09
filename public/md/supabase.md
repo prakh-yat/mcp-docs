@@ -96,4 +96,4 @@ Fix: Connect that project or its organization too, in its own workspace.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/supabase/
+Source: https://docs.awwtomation.com/docs/integrations/supabase/

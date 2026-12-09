@@ -84,4 +84,4 @@ Fix: Wait for the window to reset and space out bulk operations.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/printify/
+Source: https://docs.awwtomation.com/docs/integrations/printify/

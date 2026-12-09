@@ -113,4 +113,4 @@ Fix: Wait for the hourly window to reset (GitHub reports it in the `x-ratelimit-
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/github/
+Source: https://docs.awwtomation.com/docs/integrations/github/

@@ -95,4 +95,4 @@ Fix: Copy the new token from **Settings**, **Integrations**, **Developer** and p
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/todoist/
+Source: https://docs.awwtomation.com/docs/integrations/todoist/

@@ -87,4 +87,4 @@ Fix: Contact Fish Audio support to reinstate the account before reconnecting.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/fish-audio/
+Source: https://docs.awwtomation.com/docs/integrations/fish-audio/

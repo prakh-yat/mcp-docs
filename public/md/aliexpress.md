@@ -112,4 +112,4 @@ Fix: Reconnect the connector in Awwtomation to run authorization again. The App 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/aliexpress/
+Source: https://docs.awwtomation.com/docs/integrations/aliexpress/

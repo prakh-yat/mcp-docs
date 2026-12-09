@@ -142,4 +142,4 @@ Fix: Wait the time Microsoft gives and try again. outlook_mail_search_messages, 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/outlook-mail/
+Source: https://docs.awwtomation.com/docs/integrations/outlook-mail/

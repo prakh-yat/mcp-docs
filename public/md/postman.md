@@ -86,4 +86,4 @@ Fix: Slow the calls down and check your plan's Postman API usage in billing.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/postman/
+Source: https://docs.awwtomation.com/docs/integrations/postman/

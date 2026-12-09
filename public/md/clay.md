@@ -95,4 +95,4 @@ Fix: Wait for the Retry-After interval Clay sends and retry. Awwtomation retries
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/clay/
+Source: https://docs.awwtomation.com/docs/integrations/clay/

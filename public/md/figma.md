@@ -109,4 +109,4 @@ Fix: Use extract_design_tokens for published styles on any plan, or connect with
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/figma/
+Source: https://docs.awwtomation.com/docs/integrations/figma/

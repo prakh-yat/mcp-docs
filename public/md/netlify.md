@@ -90,4 +90,4 @@ Fix: Wait a minute and retry. For many files, deploy once with deploy_files inst
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/netlify/
+Source: https://docs.awwtomation.com/docs/integrations/netlify/

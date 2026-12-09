@@ -109,4 +109,4 @@ Fix: Explore+ looks in the workspace you name, and the company space by default,
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/meltwater/
+Source: https://docs.awwtomation.com/docs/integrations/meltwater/

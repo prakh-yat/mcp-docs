@@ -117,4 +117,4 @@ Fix: Connect the Amazon DSP advertiser from the account list. Closed beta endpoi
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/sponsored-ads-api/
+Source: https://docs.awwtomation.com/docs/integrations/sponsored-ads-api/

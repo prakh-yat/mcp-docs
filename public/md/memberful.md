@@ -90,4 +90,4 @@ Fix: Read newer custom fields in the Memberful dashboard, or receive them with t
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/memberful/
+Source: https://docs.awwtomation.com/docs/integrations/memberful/

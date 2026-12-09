@@ -93,4 +93,4 @@ Fix: Space out bulk operations. The limit resets immediately, so a short retry w
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/acuity-scheduling/
+Source: https://docs.awwtomation.com/docs/integrations/acuity-scheduling/

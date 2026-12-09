@@ -121,4 +121,4 @@ Fix: Reconnect the connector in Awwtomation to re-run the consent flow.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/linkedin/
+Source: https://docs.awwtomation.com/docs/integrations/linkedin/

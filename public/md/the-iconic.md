@@ -102,4 +102,4 @@ Fix: Ask the AI to read the order with the_iconic_order_overview and use the nex
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/the-iconic/
+Source: https://docs.awwtomation.com/docs/integrations/the-iconic/

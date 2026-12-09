@@ -97,4 +97,4 @@ Fix: Create a key under My Account, then API, in OptinMonster and paste it again
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/optinmonster/
+Source: https://docs.awwtomation.com/docs/integrations/optinmonster/

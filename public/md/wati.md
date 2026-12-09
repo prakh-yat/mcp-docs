@@ -91,4 +91,4 @@ Fix: Slow the calls down, since contact and message reads are capped at 10 reque
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/wati/
+Source: https://docs.awwtomation.com/docs/integrations/wati/

@@ -96,4 +96,4 @@ Fix: Back off until the X-Rate-Limit-Reset window elapses and batch reads instea
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/ship-station/
+Source: https://docs.awwtomation.com/docs/integrations/ship-station/

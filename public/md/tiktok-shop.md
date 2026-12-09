@@ -124,4 +124,4 @@ Fix: Awwtomation refreshes it automatically against https://auth.tiktok-shops.co
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/tiktok-shop/
+Source: https://docs.awwtomation.com/docs/integrations/tiktok-shop/

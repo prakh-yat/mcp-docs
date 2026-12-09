@@ -86,4 +86,4 @@ Fix: Have a current Owner or Admin generate a replacement key and paste it into 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/mailchimp/
+Source: https://docs.awwtomation.com/docs/integrations/mailchimp/

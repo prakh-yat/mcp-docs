@@ -113,4 +113,4 @@ Fix: Make a new one under **API Keys** on the Email API page in Zoho Campaigns, 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/zoho-campaigns/
+Source: https://docs.awwtomation.com/docs/integrations/zoho-campaigns/

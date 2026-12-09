@@ -105,4 +105,4 @@ Fix: Open Settings, Integrations and API, Webhooks in Lever and turn it on.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/lever/
+Source: https://docs.awwtomation.com/docs/integrations/lever/

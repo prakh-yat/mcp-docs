@@ -89,4 +89,4 @@ Fix: Use drip_list_subscribers with status=all to see them.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/drip/
+Source: https://docs.awwtomation.com/docs/integrations/drip/

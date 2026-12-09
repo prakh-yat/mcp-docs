@@ -126,4 +126,4 @@ Fix: Slow the calls down and retry with backoff. The budget refills continuously
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/selling-partner-api/
+Source: https://docs.awwtomation.com/docs/integrations/selling-partner-api/

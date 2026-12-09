@@ -91,4 +91,4 @@ Fix: Open Tools → Personal Access Tokens, or go straight to platform.text.com/
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/livechat/
+Source: https://docs.awwtomation.com/docs/integrations/livechat/

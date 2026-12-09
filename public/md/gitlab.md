@@ -114,4 +114,4 @@ Fix: Create a fine-grained token with permissions on the groups and projects you
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/gitlab/
+Source: https://docs.awwtomation.com/docs/integrations/gitlab/

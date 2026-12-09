@@ -135,4 +135,4 @@ Fix: Wait a minute and retry. Render fewer slides at a time, and use read_presen
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/google-slides/
+Source: https://docs.awwtomation.com/docs/integrations/google-slides/

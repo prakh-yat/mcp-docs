@@ -94,4 +94,4 @@ Fix: Delete the key from **Security & access** and create a new one.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/linear/
+Source: https://docs.awwtomation.com/docs/integrations/linear/

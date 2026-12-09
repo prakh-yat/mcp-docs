@@ -101,4 +101,4 @@ Fix: Open your profile menu, choose Settings and look for the API key area under
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/smartlead/
+Source: https://docs.awwtomation.com/docs/integrations/smartlead/

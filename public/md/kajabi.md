@@ -105,4 +105,4 @@ Fix: Nothing to change in Awwtomation, which re-mints tokens server-side. If it 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/kajabi/
+Source: https://docs.awwtomation.com/docs/integrations/kajabi/

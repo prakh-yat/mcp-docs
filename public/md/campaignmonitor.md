@@ -102,4 +102,4 @@ Fix: Wait for the reset and retry, and send transactional email in fewer, larger
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/campaignmonitor/
+Source: https://docs.awwtomation.com/docs/integrations/campaignmonitor/

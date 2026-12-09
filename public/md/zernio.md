@@ -88,4 +88,4 @@ Fix: Connect at least one network in the Zernio dashboard. The same key then wor
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/zernio/
+Source: https://docs.awwtomation.com/docs/integrations/zernio/

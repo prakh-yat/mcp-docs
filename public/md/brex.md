@@ -110,4 +110,4 @@ Fix: Approve it in Brex, then check it with brex_get_transfer.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/brex/
+Source: https://docs.awwtomation.com/docs/integrations/brex/

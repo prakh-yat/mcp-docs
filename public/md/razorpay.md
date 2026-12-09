@@ -102,4 +102,4 @@ Fix: Enable the product under Account & Settings and retry with the same key pai
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/razorpay/
+Source: https://docs.awwtomation.com/docs/integrations/razorpay/

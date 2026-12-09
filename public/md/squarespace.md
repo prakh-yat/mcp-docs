@@ -98,4 +98,4 @@ Fix: Nothing to change in the console. If you are testing with curl, add a User-
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/squarespace/
+Source: https://docs.awwtomation.com/docs/integrations/squarespace/

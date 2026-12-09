@@ -120,4 +120,4 @@ Fix: Open the client under Clients, click Add Secret, then update Awwtomation an
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/google-sheets/
+Source: https://docs.awwtomation.com/docs/integrations/google-sheets/

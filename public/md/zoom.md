@@ -124,4 +124,4 @@ Fix: Per-second limits clear in a moment, so retry after a short pause. Daily li
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/zoom/
+Source: https://docs.awwtomation.com/docs/integrations/zoom/

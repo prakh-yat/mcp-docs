@@ -108,4 +108,4 @@ Fix: Wait a few seconds and try again. If that does not help, the daily limit is
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/creatoriq/
+Source: https://docs.awwtomation.com/docs/integrations/creatoriq/

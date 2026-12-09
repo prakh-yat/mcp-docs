@@ -79,4 +79,4 @@ Fix: Remove the token from the repository history, generate a new one, and store
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/typeform/
+Source: https://docs.awwtomation.com/docs/integrations/typeform/

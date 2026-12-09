@@ -90,4 +90,4 @@ Fix: Delete the token from the API tokens list and generate a replacement.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/mailer-lite/
+Source: https://docs.awwtomation.com/docs/integrations/mailer-lite/

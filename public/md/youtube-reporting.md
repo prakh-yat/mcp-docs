@@ -123,4 +123,4 @@ Fix: Wait for the next daily generation, or use the YouTube Analytics connector 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/youtube-reporting/
+Source: https://docs.awwtomation.com/docs/integrations/youtube-reporting/

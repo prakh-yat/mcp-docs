@@ -130,4 +130,4 @@ Fix: Wait ten seconds and ask again, or connect by signing in instead.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/workable/
+Source: https://docs.awwtomation.com/docs/integrations/workable/

@@ -106,4 +106,4 @@ Fix: Copy both from Data sources, Crawler, Settings and add them under More opti
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/algolia/
+Source: https://docs.awwtomation.com/docs/integrations/algolia/

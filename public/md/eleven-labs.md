@@ -96,4 +96,4 @@ Fix: Upgrade the workspace to any paid plan, then reconnect.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/eleven-labs/
+Source: https://docs.awwtomation.com/docs/integrations/eleven-labs/

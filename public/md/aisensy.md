@@ -106,4 +106,4 @@ Fix: Check the template's status under Templates and pass exactly as many parame
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/aisensy/
+Source: https://docs.awwtomation.com/docs/integrations/aisensy/

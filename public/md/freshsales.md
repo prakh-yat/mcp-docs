@@ -81,4 +81,4 @@ Fix: Wait for the hour to reset and batch requests instead of looping record by 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/freshsales/
+Source: https://docs.awwtomation.com/docs/integrations/freshsales/

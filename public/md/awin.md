@@ -101,4 +101,4 @@ Fix: They use a separate key from Create-a-Feed. Connect Awin again and paste th
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/awin/
+Source: https://docs.awwtomation.com/docs/integrations/awin/

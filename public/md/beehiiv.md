@@ -111,4 +111,4 @@ Fix: Wait for the 60-second window to reset and retry. Bulk subscriber work goes
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/beehiiv/
+Source: https://docs.awwtomation.com/docs/integrations/beehiiv/

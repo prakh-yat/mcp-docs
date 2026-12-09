@@ -3,7 +3,7 @@
 The documentation site for [Awwtomation](https://awwtomation.com/): a light-themed
 [Fumadocs](https://fumadocs.dev) site covering the platform, the AI clients and every
 integration the app ships (329 at the last sync). It is served at
-https://www.docs.awwtomation.com, and the app links to `/docs/integrations/<slug>/`, so those
+https://docs.awwtomation.com, and the app links to `/docs/integrations/<slug>/`, so those
 URLs are a contract.
 
 ```bash
@@ -103,7 +103,7 @@ npm run build && npm start
 ```
 
 Set the canonical origin in `lib/urls.ts` (`SITE_URL`) if it isn't
-`www.docs.awwtomation.com`. The sitemap, `robots.txt`, `llms.txt`, `metadataBase` and
+`docs.awwtomation.com`. The sitemap, `robots.txt`, `llms.txt`, `metadataBase` and
 every `<link rel="canonical">` read from there.
 
 URLs are served with a trailing slash (`trailingSlash: true` in `next.config.mjs`).

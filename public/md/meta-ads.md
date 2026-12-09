@@ -114,4 +114,4 @@ Fix: Clear the App Secret field, or paste the secret from the exact app you chos
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/meta-ads/
+Source: https://docs.awwtomation.com/docs/integrations/meta-ads/

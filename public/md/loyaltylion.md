@@ -96,4 +96,4 @@ Fix: Ask by email, or use the `merchant_id` that `loyaltylion_list_customers` sh
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/loyaltylion/
+Source: https://docs.awwtomation.com/docs/integrations/loyaltylion/

@@ -132,4 +132,4 @@ Fix: Reconnect Box in Awwtomation and sign in again.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/box/
+Source: https://docs.awwtomation.com/docs/integrations/box/

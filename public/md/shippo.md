@@ -87,4 +87,4 @@ Fix: Delete a key you no longer use from the Key list under Developer keys, then
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/shippo/
+Source: https://docs.awwtomation.com/docs/integrations/shippo/

@@ -111,4 +111,4 @@ Fix: Check the add-on with your Ashby contact, and tick Notetaker read on the ke
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/ashby/
+Source: https://docs.awwtomation.com/docs/integrations/ashby/

@@ -107,4 +107,4 @@ Fix: Posting runs in the background and usually takes under a minute. A failed p
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/seek/
+Source: https://docs.awwtomation.com/docs/integrations/seek/

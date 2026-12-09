@@ -86,4 +86,4 @@ Fix: Ask the Omnisend account owner to create the key, or to raise your role, th
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/omnisend/
+Source: https://docs.awwtomation.com/docs/integrations/omnisend/

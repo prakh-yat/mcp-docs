@@ -126,4 +126,4 @@ Fix: Check the payments list first. If you really want a second identical paymen
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/bill-com/
+Source: https://docs.awwtomation.com/docs/integrations/bill-com/

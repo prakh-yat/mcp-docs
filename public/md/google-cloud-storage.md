@@ -165,4 +165,4 @@ Fix: Tell the AI you agree, and it repeats the call with confirmPublicAccess. Yo
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/google-cloud-storage/
+Source: https://docs.awwtomation.com/docs/integrations/google-cloud-storage/

@@ -89,4 +89,4 @@ Fix: Ask the AI to list your products first, so it uses the product's id.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/gumroad/
+Source: https://docs.awwtomation.com/docs/integrations/gumroad/

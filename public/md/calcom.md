@@ -82,4 +82,4 @@ Fix: Awwtomation uses v2 with an Authorization: Bearer header. Make sure you pas
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/calcom/
+Source: https://docs.awwtomation.com/docs/integrations/calcom/

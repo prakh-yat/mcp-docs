@@ -164,4 +164,4 @@ Fix: Wait as long as the answer says, then send one call at a time. For several 
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/microsoft-excel/
+Source: https://docs.awwtomation.com/docs/integrations/microsoft-excel/

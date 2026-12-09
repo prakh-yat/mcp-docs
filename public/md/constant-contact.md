@@ -131,4 +131,4 @@ Fix: Reconnect Constant Contact to sign in again.
 
 ---
 
-Source: https://www.docs.awwtomation.com/docs/integrations/constant-contact/
+Source: https://docs.awwtomation.com/docs/integrations/constant-contact/
