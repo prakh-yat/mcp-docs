@@ -1,0 +1,371 @@
+{
+  "slug": "microsoft-onenote",
+  "credentialSummary": "You register an app in the Microsoft Entra admin center, copy its Application (client) ID and a client secret Value into Awwtomation, then sign in with your Microsoft account (work, school or personal) and approve access to your OneNote notebooks and pages. When Awwtomation's own Microsoft app is switched on for Microsoft OneNote, you just sign in.",
+  "difficulty": "moderate",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A Microsoft account: work, school or personal (Outlook.com) all work with Microsoft OneNote.",
+    "A Microsoft Entra tenant you can register apps in: your organization's (members can register apps unless an admin turned that off, and the Application Developer role always can).",
+    "Awwtomation's Redirect URI from the connect form: https://app.awwtomation.com/api/providers/microsoft/callback"
+  ],
+  "console": {
+    "name": "Microsoft Entra admin center",
+    "entryUrl": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+    "theme": "light",
+    "brand": "#0078D4",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search resources, services, and docs",
+      "account": "ada@contoso.com",
+      "actions": [
+        "Settings",
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Home",
+        "icon": "Home"
+      },
+      {
+        "label": "Overview",
+        "icon": "LayoutGrid",
+        "section": "Entra ID"
+      },
+      {
+        "label": "Users",
+        "icon": "User",
+        "section": "Entra ID"
+      },
+      {
+        "label": "Groups",
+        "icon": "Users",
+        "section": "Entra ID"
+      },
+      {
+        "label": "Enterprise apps",
+        "icon": "AppWindow",
+        "section": "Entra ID"
+      },
+      {
+        "label": "App registrations",
+        "icon": "LayoutGrid",
+        "section": "Entra ID"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open App registrations",
+      "body": "Go to **entra.microsoft.com** and sign in. If you belong to several tenants, use the **Settings** icon in the top bar to switch to the one that should own the app. Open **Entra ID** > **App registrations** and select **New registration**.",
+      "url": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+      "screen": {
+        "url": "entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+        "sidebarActive": "App registrations",
+        "breadcrumb": "Home / App registrations",
+        "bodyTitle": "App registrations",
+        "tabs": {
+          "items": [
+            "All applications",
+            "Owned applications",
+            "Deleted applications"
+          ],
+          "active": "Owned applications"
+        },
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "New registration",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Endpoints",
+                "primary": false
+              },
+              {
+                "label": "Refresh",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Display name",
+              "Application (client) ID",
+              "Created on",
+              "Certificates & secrets"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Marketing site",
+                  "sub": "Single tenant only"
+                },
+                "4c5d****-****-****-****-****8e21",
+                "3/14/2026",
+                "Current"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Owned applications lists the apps you registered yourself."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Register the app",
+      "body": "Enter a **Name** people will recognize, such as `Awwtomation`: Microsoft shows it when asking for access. Under **Supported account types** pick **Multiple Entra ID tenants and personal Microsoft accounts**, then select **Register**. Microsoft OneNote also works with personal accounts, so include them. **Single tenant only** works too for your own organization, but then the app's **Directory (tenant) ID** goes into Awwtomation as well.",
+      "url": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+      "screen": {
+        "url": "entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade",
+        "sidebarActive": "App registrations",
+        "breadcrumb": "Home / App registrations",
+        "bodyTitle": "Register an application",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Name",
+            "note": "The user-facing display name for this application.",
+            "fields": [
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "mono": false
+              }
+            ]
+          },
+          {
+            "kind": "panel",
+            "title": "Supported account types",
+            "fields": [
+              {
+                "label": "Who can use this application or access this API?",
+                "value": "Multiple Entra ID tenants",
+                "hint": "Work or school accounts in any organization",
+                "mono": false
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Register",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Add Awwtomation's Redirect URI",
+      "body": "On the new app, open **Authentication** under **Manage**. On the **Redirect URI configuration** tab select **Add Redirect URI**, choose the **Web** tile, enter `https://app.awwtomation.com/api/providers/microsoft/callback` exactly as Awwtomation shows it, and select **Configure**.",
+      "url": null,
+      "screen": {
+        "url": "entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Authentication",
+        "sidebarActive": "App registrations",
+        "breadcrumb": "Home / App registrations / Awwtomation",
+        "bodyTitle": "Awwtomation | Authentication",
+        "tabs": {
+          "items": [
+            "Redirect URI configuration",
+            "Settings"
+          ],
+          "active": "Redirect URI configuration"
+        },
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "Configure Web",
+            "fields": [
+              {
+                "label": "Redirect URI",
+                "value": "https://app.awwtomation.com/api/providers/microsoft/callback",
+                "mono": true
+              },
+              {
+                "label": "Front-channel logout URL",
+                "placeholder": "Leave empty",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Configure",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Choose Web, not Single-page application or Mobile and desktop: the address must match character for character."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a client secret",
+      "body": "Open **Certificates & secrets**, stay on **Client secrets** and select **New client secret**. Enter a description such as `Awwtomation`, choose when it expires (24 months at most; Microsoft recommends less than 12) and select **Add**. Copy the **Value** column straight away: Microsoft never shows it again. The **Secret ID** beside it is not the secret.",
+      "url": null,
+      "screen": {
+        "url": "entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Credentials",
+        "sidebarActive": "App registrations",
+        "breadcrumb": "Home / App registrations / Awwtomation",
+        "bodyTitle": "Awwtomation | Certificates & secrets",
+        "tabs": {
+          "items": [
+            "Certificates (0)",
+            "Client secrets (1)",
+            "Federated credentials (0)"
+          ],
+          "active": "Client secrets (1)"
+        },
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "New client secret",
+                "primary": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Description",
+              "Expires",
+              "Value",
+              "Secret ID"
+            ],
+            "rows": [
+              [
+                "Awwtomation",
+                "4/24/2027",
+                {
+                  "t": "Kq8~****************************3fZa",
+                  "sub": "Copy this one"
+                },
+                "7d1e****-****-****-****-****0b9c"
+              ]
+            ]
+          },
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "Client secret values cannot be viewed, except for immediately after creation. Be sure to save the secret when created before leaving the page."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Application (client) ID",
+      "body": "Open **Overview** and copy the **Application (client) ID**. You only need the **Directory (tenant) ID** if you chose **Single tenant only**.",
+      "url": null,
+      "screen": {
+        "url": "entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Overview",
+        "sidebarActive": "App registrations",
+        "breadcrumb": "Home / App registrations / Awwtomation",
+        "bodyTitle": "Awwtomation",
+        "bodySubtitle": "Overview",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Essentials",
+            "rows": [
+              [
+                "Display name",
+                "Awwtomation"
+              ],
+              [
+                "Application (client) ID",
+                "2f6c****-****-****-****-****a91d"
+              ],
+              [
+                "Directory (tenant) ID",
+                "72f9****-****-****-****-****1db4"
+              ],
+              [
+                "Client credentials",
+                "0 certificate, 1 secret"
+              ],
+              [
+                "Redirect URIs",
+                "1 web, 0 spa, 0 public client"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "The Application (client) ID is a GUID. A value with a tilde in it is a client secret."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Fill in Awwtomation and sign in",
+      "body": "In Awwtomation put the ID in **Application (client) ID** and the secret's Value in **Client secret Value** (the **Directory (tenant) ID** under **More options** only for a Single tenant only app). Select **Sign in with Microsoft**, pick your work or school account and select **Accept**. If Microsoft says **Need admin approval**, your organization lets only administrators approve apps: ask one to approve it, then sign in again.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "User.Read",
+      "why": "Reads your profile (name, address and account id) when you connect, so the connection is labeled with the right account."
+    },
+    {
+      "scope": "Notes.ReadWrite",
+      "why": "Reads and changes your OneNote notebooks and pages. Needs no administrator. A read-only connection through Awwtomation's own app asks for Notes.Read instead."
+    },
+    {
+      "scope": "offline_access",
+      "why": "Lets Awwtomation renew access without asking you to sign in again."
+    },
+    {
+      "scope": "openid, profile, email",
+      "why": "Identify the Microsoft account you signed in with."
+    }
+  ],
+  "verify": "Awwtomation shows Microsoft OneNote as Connected under your sign-in address, and asking for your latest OneNote pages lists them.",
+  "troubleshooting": [
+    {
+      "problem": "\"The app's redirect URI does not match\"",
+      "cause": "Microsoft answered AADSTS50011: Awwtomation's callback is not registered as a Web redirect URI on the app, or differs by a character.",
+      "fix": "Open **Authentication**, select **Add Redirect URI**, choose **Web**, enter `https://app.awwtomation.com/api/providers/microsoft/callback` and select **Configure**, then connect again."
+    },
+    {
+      "problem": "\"Microsoft did not accept the app's client secret\"",
+      "cause": "The **Secret ID** was pasted instead of the secret's **Value** (AADSTS7000215), or the Value was cut short when copying.",
+      "fix": "Under **Certificates & secrets** create a new client secret, copy its **Value** right away and paste it into Awwtomation."
+    },
+    {
+      "problem": "\"The app's client secret has expired\"",
+      "cause": "Client secrets last at most 24 months (AADSTS7000222).",
+      "fix": "Create a new client secret under **Certificates & secrets** and reconnect Microsoft OneNote with its Value."
+    },
+    {
+      "problem": "\"Your app is registered for one organization only\"",
+      "cause": "A Single tenant only app was used without its tenant (AADSTS50194).",
+      "fix": "Copy the **Directory (tenant) ID** from the app's **Overview**, enter it under **More options** in Awwtomation and connect again."
+    }
+  ],
+  "apiBaseUrl": "https://graph.microsoft.com/v1.0",
+  "rateLimits": "Microsoft publishes no fixed numbers here: it throttles by load and answers 429 with a wait time.",
+  "sources": [
+    "https://learn.microsoft.com/en-us/graph/integrate-with-onenote",
+    "https://learn.microsoft.com/en-us/graph/onenote-create-page",
+    "https://learn.microsoft.com/en-us/graph/onenote-update-page"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "slug": "getresponse",
+  "credentialSummary": "An API key you generate in GetResponse under Tools, Integrations and API, API.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A GetResponse account. GetResponse MAX accounts also need their MAX domain."
+  ],
+  "console": {
+    "name": "GetResponse",
+    "entryUrl": "https://app.getresponse.com/api",
+    "theme": "light",
+    "brand": "#00baff",
+    "sidebarDark": false,
+    "topbar": {
+      "search": false,
+      "account": "Acme",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "Home"
+      },
+      {
+        "label": "Contacts",
+        "icon": "Users"
+      },
+      {
+        "label": "Email marketing",
+        "icon": "Mail"
+      },
+      {
+        "label": "Automation",
+        "icon": "Workflow"
+      },
+      {
+        "label": "Tools",
+        "icon": "Wrench",
+        "section": "Tools"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Tools, then Integrations and API",
+      "body": "In GetResponse click **Tools**, choose **Integrations and API**, then the **API** tab.",
+      "url": "https://app.getresponse.com/api",
+      "screen": {
+        "url": "app.getresponse.com/api",
+        "sidebarActive": "Tools",
+        "breadcrumb": "Integrations and API / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Generate API keys for your integrations.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Generate API key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Unused API keys expire after 90 days."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Generate and copy the key",
+      "body": "Click **Generate API key**, name it **Awwtomation** and copy it straight away: it is shown once.",
+      "url": "https://app.getresponse.com/api"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the GetResponse connector, paste the key into **API key** and click **Connect**. For GetResponse MAX, open **More options** and add your MAX domain and region."
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "API key",
+      "why": "Full API access to the account. Awwtomation still starts the connection read-only. Delete the key in GetResponse to cut access at once."
+    }
+  ],
+  "verify": "Awwtomation shows GetResponse as Connected with your account email. Asking for your lists shows them with their contacts.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key was deleted or expired after 90 days unused.",
+      "fix": "Generate a new key under Tools, Integrations and API, API, and reconnect."
+    },
+    {
+      "problem": "MAX account not found",
+      "cause": "GetResponse MAX accounts use their own host and domain.",
+      "fix": "Reconnect with your MAX domain and region (us or pl) under More options."
+    }
+  ],
+  "apiBaseUrl": "https://api.getresponse.com/v3",
+  "rateLimits": "30,000 calls per 10 minutes and 80 per second per account, with up to 10 at once.",
+  "sources": [
+    "https://www.getresponse.com/help/where-do-i-find-the-api-key.html",
+    "https://apireference.getresponse.com/"
+  ]
+}

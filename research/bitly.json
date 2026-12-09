@@ -1,0 +1,117 @@
+{
+  "slug": "bitly",
+  "credentialSummary": "An access token you generate in Bitly under Settings, then API.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Bitly account (any plan). If you sign in with Google or another SSO, set a Bitly password first: generating a token asks for it."
+  ],
+  "console": {
+    "name": "Bitly",
+    "entryUrl": "https://app.bitly.com/settings/api/",
+    "theme": "light",
+    "brand": "#ee6123",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Home",
+        "icon": "Home"
+      },
+      {
+        "label": "Links",
+        "icon": "Link"
+      },
+      {
+        "label": "QR Codes",
+        "icon": "QrCode"
+      },
+      {
+        "label": "Analytics",
+        "icon": "BarChart"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings",
+        "section": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Settings, then API",
+      "body": "Sign in to Bitly and click **Settings** in the left sidebar, then **API** under Developer settings.",
+      "url": "https://app.bitly.com/settings/api/",
+      "screen": {
+        "url": "app.bitly.com/settings/api",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Generate an access token to use Bitly's API.",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Access token",
+            "rows": [
+              [
+                "Password",
+                "••••••••"
+              ]
+            ]
+          },
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Generate token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Generate and copy the token",
+      "body": "Enter your Bitly password and click **Generate token**. Copy the token: to see it again later you re-enter your password.",
+      "url": "https://app.bitly.com/settings/api/"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Bitly connector, paste the token into **Access token** and click **Connect**."
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Access token",
+      "why": "Acts as your Bitly user across its groups. Awwtomation still starts the connection read-only. Revoke it any time under Settings, Integrations."
+    }
+  ],
+  "verify": "Awwtomation shows Bitly as Connected with your Bitly name. Asking for your top links this month lists them with clicks.",
+  "troubleshooting": [
+    {
+      "problem": "403 FORBIDDEN",
+      "cause": "The token was revoked, or the call needs a feature your plan lacks.",
+      "fix": "Generate a new token, or check bitly_get_platform_limits for what your plan includes."
+    },
+    {
+      "problem": "No password to enter",
+      "cause": "You sign in with Google or another SSO.",
+      "fix": "Set a Bitly password in your profile first, then generate the token."
+    }
+  ],
+  "apiBaseUrl": "https://api-ssl.bitly.com/v4",
+  "rateLimits": "Bitly limits calls per hour and per month by plan; bitly_get_platform_limits shows yours.",
+  "sources": [
+    "https://support.bitly.com/hc/en-us/articles/230647907",
+    "https://dev.bitly.com/"
+  ]
+}

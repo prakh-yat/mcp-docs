@@ -1,0 +1,114 @@
+{
+  "slug": "freshservice",
+  "credentialSummary": "Your Freshservice address and your personal API key from Profile settings.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Freshservice agent account. The connection acts with that agent's role, so use an agent who can see what you want the AI to reach."
+  ],
+  "console": {
+    "name": "Freshservice",
+    "entryUrl": "https://support.freshservice.com",
+    "theme": "light",
+    "brand": "#0a86ff",
+    "sidebarDark": true,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Ira T",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "Home"
+      },
+      {
+        "label": "Tickets",
+        "icon": "Inbox"
+      },
+      {
+        "label": "Problems",
+        "icon": "AlertTriangle"
+      },
+      {
+        "label": "Changes",
+        "icon": "GitBranch"
+      },
+      {
+        "label": "Assets",
+        "icon": "Monitor"
+      },
+      {
+        "label": "Profile settings",
+        "icon": "User",
+        "section": "Profile"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Profile settings",
+      "body": "Sign in to your helpdesk, click your **profile picture** in the top right and choose **Profile settings**.",
+      "url": "https://support.freshservice.com",
+      "screen": {
+        "url": "acme.freshservice.com/profile/edit",
+        "sidebarActive": "Profile settings",
+        "breadcrumb": "Profile settings",
+        "bodyTitle": "Profile settings",
+        "bodySubtitle": "Your details, password and API key.",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "Your API Key",
+            "rows": [
+              [
+                "API key",
+                "••••••••••••"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy your API key",
+      "body": "Your API key is on the right, below **Change password**. Copy it."
+    },
+    {
+      "title": "Paste the address and key into Awwtomation",
+      "body": "In Awwtomation, open the Freshservice connector. Enter your helpdesk address (for example `acme.freshservice.com`) and the API key, then click **Connect**."
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Personal API key",
+      "why": "Acts as the agent who owns the key, within that agent's role. Awwtomation still starts the connection read-only."
+    }
+  ],
+  "verify": "Awwtomation shows Freshservice as Connected with your helpdesk address and agent name. Asking for open urgent tickets lists them.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key is wrong or the agent was deactivated.",
+      "fix": "Copy the key again from Profile settings, or use an active agent's key."
+    },
+    {
+      "problem": "403 Forbidden on some tools",
+      "cause": "The agent's role cannot see that module.",
+      "fix": "Connect with an agent whose role covers it, or ask an admin to extend the role."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Freshservice limits calls per minute by plan.",
+      "fix": "Wait a minute; use filters and per_page up to 100 instead of many small calls."
+    }
+  ],
+  "apiBaseUrl": "https://{domain}.freshservice.com/api/v2",
+  "rateLimits": "Per minute, by plan; responses carry X-RateLimit-Remaining.",
+  "sources": [
+    "https://api.freshservice.com/#authentication"
+  ]
+}

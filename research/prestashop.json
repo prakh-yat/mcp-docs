@@ -1,0 +1,121 @@
+{
+  "slug": "prestashop",
+  "credentialSummary": "Your shop's address and a webservice key you create in the back office under Advanced Parameters, Webservice.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "Back-office access with permission to manage webservice keys",
+    "The webservice switched on (Advanced Parameters, Webservice) and the shop's /api address reachable"
+  ],
+  "console": {
+    "name": "PrestaShop back office",
+    "entryUrl": "https://shop.example.com/admin",
+    "theme": "light",
+    "brand": "#011638",
+    "sidebarDark": true,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Admin",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "Home"
+      },
+      {
+        "label": "Orders",
+        "icon": "ShoppingCart"
+      },
+      {
+        "label": "Catalog",
+        "icon": "Package"
+      },
+      {
+        "label": "Customers",
+        "icon": "Users"
+      },
+      {
+        "label": "Advanced Parameters",
+        "icon": "Settings",
+        "section": "Configure"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Turn on the webservice",
+      "body": "In the back office open **Advanced Parameters > Webservice**, set **Enable PrestaShop's webservice** to Yes and save.",
+      "screen": {
+        "url": "shop.example.com/admin/index.php?controller=AdminWebservice",
+        "sidebarActive": "Advanced Parameters",
+        "breadcrumb": "Advanced Parameters / Webservice",
+        "bodyTitle": "Webservice",
+        "bodySubtitle": "Keys that let other apps use your shop's data.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Add new webservice key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Configuration",
+            "rows": [
+              [
+                "Enable PrestaShop's webservice",
+                "Yes"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Add a key with the right permissions",
+      "body": "Click **Add new webservice key**, click **Generate!**, describe it as **Awwtomation**, and tick **GET** for every resource the AI may read, plus **POST**, **PUT** and **DELETE** where it may change things. Save, and copy the key."
+    },
+    {
+      "title": "Paste the address and key into Awwtomation",
+      "body": "In Awwtomation, open the PrestaShop connector, enter your shop's address (including any folder) and the key, then click **Connect**."
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Webservice key permissions",
+      "why": "PrestaShop enforces the methods you tick per resource. Awwtomation also starts the connection read-only until an owner or admin allows writes."
+    }
+  ],
+  "verify": "Awwtomation shows PrestaShop as Connected with your shop's address. Asking for today's orders lists them.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key is wrong or disabled.",
+      "fix": "Check the key under Advanced Parameters, Webservice, and that it is enabled."
+    },
+    {
+      "problem": "Webservice not found (404)",
+      "cause": "The webservice is off, or the /api address is not rewritten on the server.",
+      "fix": "Turn the webservice on; on Apache keep the .htaccess PrestaShop generates, on Nginx add the /api rewrite."
+    },
+    {
+      "problem": "Method not allowed on a resource",
+      "cause": "The key lacks that method for the resource.",
+      "fix": "Tick it for the resource in the key's permissions and save."
+    }
+  ],
+  "apiBaseUrl": "https://{shop}/api",
+  "rateLimits": null,
+  "sources": [
+    "https://devdocs.prestashop-project.org/9/webservice/tutorials/creating-access/",
+    "https://devdocs.prestashop-project.org/9/webservice/resources/"
+  ]
+}

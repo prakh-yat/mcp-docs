@@ -55,7 +55,7 @@ In Awwtomation paste Client ID and Client secret, and set Amazon region if your 
 
 ## Fields Awwtomation asks for
 
-- Amazon region (region): NA
+- Amazon region (region) [required]: NA
 - Client ID (clientId) [required]: From your Login with Amazon security profile, on a profile Amazon has approved for the Ads API.
 - Client secret (clientSecret) [required]: From the same security profile. Stored encrypted and used only on the server.
 - Extra scopes (extraScopes): Leave empty

@@ -1,0 +1,85 @@
+---
+title: "Freshservice"
+description: "Connect Freshservice to manage tickets, changes, problems, assets and the service catalog from your AI. Step-by-step MCP setup for Claude and ChatGPT."
+slug: "freshservice"
+authKind: "credentials"
+category: "Support & Messaging"
+providerDocsUrl: "https://api.freshservice.com/#authentication"
+tagline: "Connect Freshservice to manage tickets, changes, problems, assets and the service catalog from your AI."
+---
+Your Freshservice address and your personal API key from Profile settings.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://{domain}.freshservice.com/api/v2"},{"label":"Rate limits","value":"Per minute, by plan; responses carry X-RateLimit-Remaining."}]} />
+
+## What you need
+
+- A Freshservice agent account. The connection acts with that agent's role, so use an agent who can see what you want the AI to reach.
+
+## Get your Freshservice credentials
+
+<Steps>
+
+<Step>
+
+### Open Profile settings
+
+Sign in to your helpdesk, click your **profile picture** in the top right and choose **Profile settings**.
+
+[Go to this page in Freshservice](https://support.freshservice.com)
+
+<StepScreen console={{"name":"Freshservice","theme":"light","brand":"#0a86ff","sidebarDark":true,"nav":[{"label":"Dashboard","icon":"Home"},{"label":"Tickets","icon":"Inbox"},{"label":"Problems","icon":"AlertTriangle"},{"label":"Changes","icon":"GitBranch"},{"label":"Assets","icon":"Monitor"},{"label":"Profile settings","icon":"User","section":"Profile"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Ira T","actions":["Help"]}}} screen={{"url":"acme.freshservice.com/profile/edit","sidebarActive":"Profile settings","breadcrumb":"Profile settings","bodyTitle":"Profile settings","bodySubtitle":"Your details, password and API key.","elements":[{"kind":"kv","title":"Your API Key","rows":[["API key","••••••••••••"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy your API key
+
+Your API key is on the right, below **Change password**. Copy it.
+
+</Step>
+
+<Step>
+
+### Paste the address and key into Awwtomation
+
+In Awwtomation, open the Freshservice connector. Enter your helpdesk address (for example `acme.freshservice.com`) and the API key, then click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Freshservice to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Freshservice** to open **Connect Freshservice**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="freshservice" />
+
+**Check and connect.** As you paste, the form checks the credential with Freshservice and shows the account it reached, and whether the key can make changes or is read-only. **Connect Freshservice** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Freshservice while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Freshservice as Connected with your helpdesk address and agent name. Asking for open urgent tickets lists them.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The key is wrong or the agent was deactivated.","fix":"Copy the key again from Profile settings, or use an active agent's key."},{"problem":"403 Forbidden on some tools","cause":"The agent's role cannot see that module.","fix":"Connect with an agent whose role covers it, or ask an admin to extend the role."},{"problem":"429 Too Many Requests","cause":"Freshservice limits calls per minute by plan.","fix":"Wait a minute; use filters and per_page up to 100 instead of many small calls."}]} />
+
+## Related links
+
+- [Freshservice API documentation](https://api.freshservice.com/#authentication)
+- [Freshservice credentials screen](https://support.freshservice.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

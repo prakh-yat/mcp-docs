@@ -699,10 +699,10 @@
       {
         "key": "region",
         "label": "Amazon region",
-        "type": "text",
+        "type": "select",
         "placeholder": "NA",
         "help": null,
-        "required": false,
+        "required": true,
         "value": null,
         "options": null
       },
@@ -1707,6 +1707,36 @@
       "family": "bitbucket",
       "vendor": "Bitbucket"
     }
+  },
+  {
+    "slug": "bitly",
+    "id": "BITLY",
+    "name": "Bitly",
+    "displayName": "Bitly",
+    "toolPrefix": "bitly",
+    "authKind": "credentials",
+    "logo": "bitly.svg",
+    "tagline": "Connect Bitly to shorten links, make QR codes and see clicks by country, device and referrer from your AI.",
+    "intro": "Connect Bitly with an access token from Settings, then API in Bitly. No developer app or redirect URL. The connection covers short links, QR codes, click and scan analytics, campaigns, custom domains and Link-in-bio pages.",
+    "docsUrl": "https://dev.bitly.com/docs/getting-started/authentication/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "accessToken",
+        "label": "Access token",
+        "type": "password",
+        "placeholder": "Your Bitly access token",
+        "help": "In Bitly open Settings → API, enter your password and click Generate token, then copy it. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
   },
   {
     "slug": "bluesky",
@@ -3444,6 +3474,36 @@
     "platformManaged": false
   },
   {
+    "slug": "digitalocean",
+    "id": "DIGITALOCEAN",
+    "name": "DigitalOcean",
+    "displayName": "DigitalOcean",
+    "toolPrefix": "digitalocean",
+    "authKind": "credentials",
+    "logo": "digitalocean.svg",
+    "tagline": "Connect DigitalOcean to see and manage Droplets, apps, databases, Kubernetes, domains and billing from your AI.",
+    "intro": "Connect DigitalOcean with a personal access token from API, then Tokens in the control panel. No developer app or redirect URL. A read-only token keeps the connection to reading; a full-access token lets the AI also make changes once you allow writes. Covers Droplets, App Platform, databases, Kubernetes, networking, domains, monitoring and billing.",
+    "docsUrl": "https://docs.digitalocean.com/reference/api/create-personal-access-token/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "token",
+        "label": "Personal access token",
+        "type": "password",
+        "placeholder": "dop_v1_…",
+        "help": "In the DigitalOcean control panel open API → Tokens → Generate New Token, choose its expiry and Read Only, Full Access or custom scopes, and copy it (it is shown once). Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "discord",
     "id": "DISCORD",
     "name": "Discord",
@@ -4723,6 +4783,46 @@
     "platformManaged": false
   },
   {
+    "slug": "freshservice",
+    "id": "FRESHSERVICE",
+    "name": "Freshservice",
+    "displayName": "Freshservice",
+    "toolPrefix": "freshservice",
+    "authKind": "credentials",
+    "logo": "freshservice.svg",
+    "tagline": "Connect Freshservice to manage tickets, changes, problems, assets and the service catalog from your AI.",
+    "intro": "Connect Freshservice with your helpdesk address and your personal API key from Profile settings. No developer app or redirect URL. The connection covers tickets, service requests, changes, problems, releases, assets, the service catalog, solutions, people, projects and on-call schedules.",
+    "docsUrl": "https://api.freshservice.com/#authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "domain",
+        "label": "Helpdesk address",
+        "type": "text",
+        "placeholder": "acme.freshservice.com",
+        "help": "The address you sign in to Freshservice at, or just its first part (acme).",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Your Freshservice API key",
+        "help": "In Freshservice click your profile picture → Profile settings; the API key is on the right, below Change password (you may need to reveal it). The connection acts with that agent's permissions. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "front",
     "id": "FRONT",
     "name": "Front",
@@ -4810,6 +4910,56 @@
         "placeholder": "Paste your Gelato API key",
         "help": "In the Gelato dashboard open the API portal and create or copy an API key. Stored encrypted and used server-side only.",
         "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "getresponse",
+    "id": "GETRESPONSE",
+    "name": "GetResponse",
+    "displayName": "GetResponse",
+    "toolPrefix": "getresponse",
+    "authKind": "credentials",
+    "logo": "getresponse.svg",
+    "tagline": "Connect GetResponse to manage contacts, lists, newsletters, autoresponders and stats from your AI.",
+    "intro": "Connect GetResponse with an API key from Tools, then Integrations and API, then API in GetResponse. No developer app or redirect URL. The connection covers contacts, lists, tags, newsletters, autoresponders, statistics, forms, landing pages, webinars and ecommerce data.",
+    "docsUrl": "https://apireference.getresponse.com/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Your GetResponse API key",
+        "help": "In GetResponse open Tools → Integrations and API → API, click Generate API key, name it and copy it straight away (it is shown once; unused keys expire after 90 days). Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "maxDomain",
+        "label": "GetResponse MAX domain",
+        "type": "text",
+        "placeholder": "Only for GetResponse MAX, e.g. mail.example.com",
+        "help": "Only for GetResponse MAX accounts: your MAX domain. Leave empty for regular GetResponse.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "maxRegion",
+        "label": "GetResponse MAX region",
+        "type": "text",
+        "placeholder": "us or pl",
+        "help": "Only for GetResponse MAX: us (getresponse360.com) or pl (getresponse360.pl).",
+        "required": false,
         "value": null,
         "options": null
       }
@@ -5495,6 +5645,54 @@
     }
   },
   {
+    "slug": "google-contacts",
+    "id": "GOOGLE_CONTACTS",
+    "name": "Google Contacts",
+    "displayName": "Google Contacts",
+    "toolPrefix": "google_contacts",
+    "authKind": "oauth",
+    "logo": "google-contacts.png",
+    "tagline": "Connect Google Contacts to find, add and update contacts and groups from your AI.",
+    "intro": "Connect Google Contacts with your own Google Cloud OAuth client. Enable the People API in your project, paste the client ID and secret, and authorize once. The connection reaches the contacts of the Google account you authorize with, its other contacts and, on Google Workspace, your organisation directory. One important step: if your project's Audience is set to External, publish the app before connecting, or Google will expire the connection after 7 days.",
+    "docsUrl": "https://developers.google.com/people",
+    "connectButtonLabel": "Authorize with Google",
+    "redirect": null,
+    "callbackPath": "/api/providers/google/callback",
+    "scopes": [
+      "https://www.googleapis.com/auth/contacts",
+      "https://www.googleapis.com/auth/contacts.other.readonly",
+      "https://www.googleapis.com/auth/directory.readonly"
+    ],
+    "fields": [
+      {
+        "key": "clientId",
+        "label": "OAuth Client ID",
+        "type": "text",
+        "placeholder": "1234567890-abc.apps.googleusercontent.com",
+        "help": "Google Cloud Console → Google Auth Platform → Clients → Create client → Web application, with the callback URL above under Authorized redirect URIs. On the same project enable the People API (APIs & Services → Library).",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "clientSecret",
+        "label": "OAuth Client Secret",
+        "type": "password",
+        "placeholder": "GOCSPX-…",
+        "help": "Shown when you create the client. Stored encrypted here, used server-side only. In Google Auth Platform → Audience, if the status says \"Testing\", click \"Publish app\" first: testing-mode refresh tokens expire after 7 days. Publishing needs no Google review; it adds a one-time \"Google hasn't verified this app\" screen, where you click Advanced and continue.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false,
+    "oneClickVia": {
+      "family": "google",
+      "vendor": "Google"
+    }
+  },
+  {
     "slug": "google-data-studio",
     "id": "GOOGLE_LOOKER_STUDIO",
     "name": "Google Data Studio",
@@ -5975,6 +6173,52 @@
       "singular": "Tag Manager account",
       "plural": "Tag Manager accounts"
     },
+    "oneClickVia": {
+      "family": "google",
+      "vendor": "Google"
+    }
+  },
+  {
+    "slug": "google-tasks",
+    "id": "GOOGLE_TASKS",
+    "name": "Google Tasks",
+    "displayName": "Google Tasks",
+    "toolPrefix": "google_tasks",
+    "authKind": "oauth",
+    "logo": "google-tasks.svg",
+    "tagline": "Connect Google Tasks to see, add and complete your tasks and lists from your AI.",
+    "intro": "Connect Google Tasks with your own Google Cloud OAuth client. Enable the Google Tasks API in your project, paste the client ID and secret, and authorize once. The connection reaches the task lists of the Google account you authorize with (the same tasks as in Gmail, Calendar and the Tasks app). One important step: if your project's Audience is set to External, publish the app before connecting, or Google will expire the connection after 7 days.",
+    "docsUrl": "https://developers.google.com/workspace/tasks",
+    "connectButtonLabel": "Authorize with Google",
+    "redirect": null,
+    "callbackPath": "/api/providers/google/callback",
+    "scopes": [
+      "https://www.googleapis.com/auth/tasks"
+    ],
+    "fields": [
+      {
+        "key": "clientId",
+        "label": "OAuth Client ID",
+        "type": "text",
+        "placeholder": "1234567890-abc.apps.googleusercontent.com",
+        "help": "Google Cloud Console → Google Auth Platform → Clients → Create client → Web application, with the callback URL above under Authorized redirect URIs. On the same project enable the Google Tasks API (APIs & Services → Library).",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "clientSecret",
+        "label": "OAuth Client Secret",
+        "type": "password",
+        "placeholder": "GOCSPX-…",
+        "help": "Shown when you create the client. Stored encrypted here, used server-side only. In Google Auth Platform → Audience, if the status says \"Testing\", click \"Publish app\" first: testing-mode refresh tokens expire after 7 days. Publishing needs no Google review; it adds a one-time \"Google hasn't verified this app\" screen, where you click Advanced and continue.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false,
     "oneClickVia": {
       "family": "google",
       "vendor": "Google"
@@ -7234,6 +7478,36 @@
         "type": "password",
         "placeholder": "Your Karbon Access Key",
         "help": "On the same page, copy the Access Key for the application. Both are stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "keap",
+    "id": "KEAP",
+    "name": "Keap",
+    "displayName": "Keap",
+    "toolPrefix": "keap",
+    "authKind": "credentials",
+    "logo": "keap.png",
+    "tagline": "Connect Keap to manage contacts, tags, opportunities, tasks, orders and automations from your AI.",
+    "intro": "Connect Keap with a Service Account Key that a Keap admin creates under Settings, then API Settings. No developer app or redirect URL. The connection covers contacts, companies, tags, notes, tasks, opportunities, emails, campaigns, automations, orders, products and affiliates.",
+    "docsUrl": "https://developer.keap.com/pat-and-sak",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "Service Account Key",
+        "type": "password",
+        "placeholder": "Your Keap Service Account Key",
+        "help": "In Keap open Settings → API Settings, click + Add Key, name it Awwtomation and save, then copy the key straight away (it is shown once). Only admins can create one, and it has admin access. Stored encrypted and used server-side only.",
         "required": true,
         "value": null,
         "options": null
@@ -8771,6 +9045,64 @@
     }
   },
   {
+    "slug": "microsoft-onenote",
+    "id": "MICROSOFT_ONENOTE",
+    "name": "Microsoft OneNote",
+    "displayName": "Microsoft OneNote",
+    "toolPrefix": "onenote",
+    "authKind": "oauth",
+    "logo": "microsoft-onenote.svg",
+    "tagline": "Connect Microsoft OneNote to search, read and write notes across your notebooks from your AI.",
+    "intro": "Connect Microsoft OneNote by signing in with your Microsoft account (work, school or personal): you approve access on Microsoft's own page, so your password is never shared. Covers your notebooks, sections and pages: read notes, create pages and add to them.",
+    "docsUrl": "https://learn.microsoft.com/en-us/graph/integrate-with-onenote",
+    "connectButtonLabel": "Sign in with Microsoft",
+    "redirect": {
+      "label": "Redirect URI (Web)",
+      "help": "In your app registration open Authentication, select Add Redirect URI, choose Web, enter this exact URL and select Configure. It must match exactly, or Microsoft refuses the sign-in. Every Microsoft connector uses this same URL.",
+      "path": "/api/providers/microsoft/callback"
+    },
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "clientId",
+        "label": "Application (client) ID",
+        "type": "text",
+        "placeholder": "00001111-aaaa-2222-bbbb-3333cccc4444",
+        "help": "Only for your own app. In the Microsoft Entra admin center (entra.microsoft.com) open Entra ID, App registrations, New registration, pick Accounts in any organizational directory and personal Microsoft accounts (or Single tenant only, and fill in the Directory (tenant) ID below), select Register and copy the Application (client) ID from Overview. Under API permissions add Microsoft Graph delegated Notes.ReadWrite.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "clientSecret",
+        "label": "Client secret Value",
+        "type": "password",
+        "placeholder": "The secret's Value (not its Secret ID)",
+        "help": "In the app registration open Certificates & secrets, Client secrets, New client secret, then Add, and copy the Value column right away (it is shown once). Stored encrypted and used only on our server.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "tenant",
+        "label": "Directory (tenant) ID",
+        "type": "text",
+        "placeholder": "Leave empty unless your app is single tenant",
+        "help": "Only for an app registered as Single tenant only. Copy it from the app's Overview page.",
+        "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false,
+    "oneClickVia": {
+      "family": "microsoft",
+      "vendor": "Microsoft"
+    }
+  },
+  {
     "slug": "microsoft-planner",
     "id": "MICROSOFT_PLANNER",
     "name": "Microsoft Planner",
@@ -8944,6 +9276,64 @@
             "group": null
           }
         ]
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false,
+    "oneClickVia": {
+      "family": "microsoft",
+      "vendor": "Microsoft"
+    }
+  },
+  {
+    "slug": "microsoft-todo",
+    "id": "MICROSOFT_TODO",
+    "name": "Microsoft To Do",
+    "displayName": "Microsoft To Do",
+    "toolPrefix": "todo",
+    "authKind": "oauth",
+    "logo": "microsoft-todo.svg",
+    "tagline": "Connect Microsoft To Do to see, add and complete your tasks and steps from your AI.",
+    "intro": "Connect Microsoft To Do by signing in with your Microsoft account (work, school or personal): you approve access on Microsoft's own page, so your password is never shared. Covers your To Do lists, tasks, steps, reminders, due dates and links back to emails and files.",
+    "docsUrl": "https://learn.microsoft.com/en-us/graph/todo-concept-overview",
+    "connectButtonLabel": "Sign in with Microsoft",
+    "redirect": {
+      "label": "Redirect URI (Web)",
+      "help": "In your app registration open Authentication, select Add Redirect URI, choose Web, enter this exact URL and select Configure. It must match exactly, or Microsoft refuses the sign-in. Every Microsoft connector uses this same URL.",
+      "path": "/api/providers/microsoft/callback"
+    },
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "clientId",
+        "label": "Application (client) ID",
+        "type": "text",
+        "placeholder": "00001111-aaaa-2222-bbbb-3333cccc4444",
+        "help": "Only for your own app. In the Microsoft Entra admin center (entra.microsoft.com) open Entra ID, App registrations, New registration, pick Accounts in any organizational directory and personal Microsoft accounts (or Single tenant only, and fill in the Directory (tenant) ID below), select Register and copy the Application (client) ID from Overview. Under API permissions add Microsoft Graph delegated Tasks.ReadWrite.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "clientSecret",
+        "label": "Client secret Value",
+        "type": "password",
+        "placeholder": "The secret's Value (not its Secret ID)",
+        "help": "In the app registration open Certificates & secrets, Client secrets, New client secret, then Add, and copy the Value column right away (it is shown once). Stored encrypted and used only on our server.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "tenant",
+        "label": "Directory (tenant) ID",
+        "type": "text",
+        "placeholder": "Leave empty unless your app is single tenant",
+        "help": "Only for an app registered as Single tenant only. Copy it from the app's Overview page.",
+        "required": false,
+        "value": null,
+        "options": null
       }
     ],
     "hasAccountPicker": false,
@@ -10952,6 +11342,46 @@
         "placeholder": "Leave blank if you are a shop using your own key",
         "help": "Only for Postscript technical partners: put your PARTNER key in the API key field above and the target shop's Private API Key here. It is sent as X-Postscript-Shop-Token. Shops connecting their own account should leave this blank.",
         "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "prestashop",
+    "id": "PRESTASHOP",
+    "name": "PrestaShop",
+    "displayName": "PrestaShop",
+    "toolPrefix": "prestashop",
+    "authKind": "credentials",
+    "logo": "prestashop.svg",
+    "tagline": "Connect PrestaShop to manage orders, products, stock, customers and promotions in your shop from your AI.",
+    "intro": "Connect PrestaShop with your shop's address and a webservice key from Advanced Parameters, then Webservice in the back office. No developer app or redirect URL. The key's own permissions decide which resources the AI can read or change: orders, products, stock, customers, carts, promotions, shipping, taxes and more.",
+    "docsUrl": "https://devdocs.prestashop-project.org/9/webservice/tutorials/creating-access/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "shopUrl",
+        "label": "Shop address",
+        "type": "text",
+        "placeholder": "https://shop.example.com",
+        "help": "Your shop's public address, including any folder it lives in (for example https://example.com/shop).",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "apiKey",
+        "label": "Webservice key",
+        "type": "password",
+        "placeholder": "32-character key",
+        "help": "In the back office open Advanced Parameters → Webservice, turn Enable PrestaShop's webservice on and save, then Add new webservice key: generate a key, tick the methods (GET, POST, PUT, DELETE) for each resource it may use, and save. Stored encrypted and used server-side only.",
+        "required": true,
         "value": null,
         "options": null
       }

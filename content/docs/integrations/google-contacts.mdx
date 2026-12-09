@@ -1,0 +1,138 @@
+---
+title: "Google Contacts"
+description: "Connect Google Contacts to find, add and update contacts and groups from your AI. Step-by-step setup for Claude, ChatGPT and other MCP clients."
+slug: "google-contacts"
+authKind: "oauth"
+category: "Productivity & Docs"
+providerDocsUrl: "https://developers.google.com/people"
+tagline: "Connect Google Contacts to find, add and update contacts and groups from your AI."
+---
+You end up pasting the OAuth Client ID and Client Secret of a Web application client you register in the Google Cloud console under Google Auth Platform > Clients. When Awwtomation's own Google app is switched on for Google Contacts, you sign in with Google instead and skip these steps.
+
+<FactRow items={[{"label":"Setup time","value":"12 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://people.googleapis.com"}]} />
+
+## What you need
+
+- A Google account that can create Google Cloud projects, with no billing account required for the People API
+- The People API enabled on that project
+- The OAuth app moved to In production on the Audience page, because Testing-mode refresh tokens expire after 7 days
+- Awwtomation's callback URL copied from the connect form, to paste under Authorized redirect URIs
+
+## Get your Google Contacts credentials
+
+<Steps>
+
+<Step>
+
+### Enable the People API
+
+Pick or create a project in the top bar, then open **APIs & Services > Library**. Search for **People API** and click **Enable**.
+
+[Go to this page in Google Contacts](https://console.cloud.google.com/apis/library/people.googleapis.com)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-mcp-prod","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/apis/library/people.googleapis.com","sidebarActive":"Library","breadcrumb":"APIs & Services / Library / People API","bodyTitle":"People API","bodySubtitle":"Reads and manages contacts and contact groups.","elements":[{"kind":"toolbar","buttons":[{"label":"Enable","primary":true,"mark":true},{"label":"Try this API","primary":false}]},{"kind":"kv","title":"Details","rows":[["Service name","people.googleapis.com"],["Project","acme-mcp-prod"],["Status","Not enabled"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Fill in the Google Auth Platform branding
+
+Open **Google Auth Platform > Branding**. On a project that has never been configured, enter **App name**, **User support email**, set **Audience** to **External**, add a **Developer contact email**, and click **Create**.
+
+[Go to this page in Google Contacts](https://console.cloud.google.com/auth/branding)
+
+</Step>
+
+<Step>
+
+### Publish the app
+
+Open **Google Auth Platform > Audience**. If **Publishing status** reads **Testing**, click **Publish app** and confirm.
+
+[Go to this page in Google Contacts](https://console.cloud.google.com/auth/audience)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-mcp-prod","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/audience","sidebarActive":"Audience","breadcrumb":"Google Auth Platform / Audience","bodyTitle":"Audience","bodySubtitle":"Choose who can authorize this app to access their account data.","elements":[{"kind":"banner","tone":"warn","text":"While publishing status is Testing, refresh tokens for test users expire 7 days after consent."},{"kind":"panel","title":"Publishing status","fields":[{"label":"User type","value":"External","placeholder":null,"mono":false},{"label":"Publishing status","value":"Testing","placeholder":null,"mono":false}],"checks":[],"buttons":[{"label":"Publish app","primary":true,"mark":true}]},{"kind":"table","head":["Test users","Added"],"rows":[["ops@acme.com","Mar 4, 2026"]]},{"kind":"note","text":"Once published this reads In production and the test-user list no longer applies."}]}} />
+
+</Step>
+
+<Step>
+
+### Create a Web application OAuth client
+
+Open **Google Auth Platform > Clients** and click **Create client**. Set **Application type** to **Web application**, name it `Awwtomation`, click **Add URI** under **Authorized redirect URIs**, paste the callback URL from the Awwtomation connect form, and click **Create**.
+
+[Go to this page in Google Contacts](https://console.cloud.google.com/auth/clients/create)
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-mcp-prod","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/clients/create","sidebarActive":"Clients","breadcrumb":"Google Auth Platform / Clients / Create client","bodyTitle":"Create OAuth client ID","bodySubtitle":"A client ID identifies a single app to Google's OAuth servers.","elements":[{"kind":"panel","title":"Create OAuth client ID","fields":[{"label":"Application type","value":"Web application","placeholder":null,"mono":false},{"label":"Name","value":"Awwtomation","placeholder":null,"mono":false},{"label":"Authorized JavaScript origins","value":"","placeholder":"https://www.example.com","mono":true},{"label":"Authorized redirect URIs","value":"https://app.awwtomation.com/api/providers/google/callback","placeholder":null,"mono":true}],"checks":[],"buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"Google matches the redirect URI character for character, including the trailing slash."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Client Secret
+
+Copy the **Client ID** and **Client secret** from the **OAuth client created** dialog before closing it.
+
+<StepScreen console={{"name":"Google Cloud console","theme":"light","brand":"#0B57D0","sidebarDark":false,"nav":[{"label":"Enabled APIs & services","icon":"Layers","section":"APIs & Services"},{"label":"Library","icon":"Boxes","section":"APIs & Services"},{"label":"Credentials","icon":"Key","section":"APIs & Services"},{"label":"Overview","icon":"House","section":"Google Auth Platform"},{"label":"Branding","icon":"Palette","section":"Google Auth Platform"},{"label":"Audience","icon":"Users","section":"Google Auth Platform"},{"label":"Clients","icon":"KeyRound","section":"Google Auth Platform"},{"label":"Data access","icon":"Shield","section":"Google Auth Platform"},{"label":"Verification center","icon":"BadgeCheck","section":"Google Auth Platform"}],"topbar":{"search":true,"searchPlaceholder":"Search (/) for resources, docs, products, and more","account":"acme-mcp-prod","actions":["Cloud Shell","Help","Notifications"]}}} screen={{"url":"console.cloud.google.com/auth/clients","sidebarActive":"Clients","breadcrumb":"Google Auth Platform / Clients","bodyTitle":"Clients","elements":[{"kind":"modal","title":"OAuth client created","fields":[{"label":"Client ID","value":"5031****-a7q2.apps.googleusercontent.com","mono":true},{"label":"Client secret","value":"GOCSPX-****4a2f","mono":true}],"buttons":[{"label":"Download JSON","primary":false},{"label":"OK","primary":true,"mark":true}]},{"kind":"table","head":["Name","Type","Client ID","Creation date"],"rows":[[{"t":"Awwtomation","sub":"Web application"},"Web","5031****-a7q2","Mar 4, 2026"]]},{"kind":"note","text":"After this dialog closes the console shows only the last four characters of the secret."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both values into Awwtomation and authorize
+
+Enter the **OAuth Client ID** and **OAuth Client Secret** in Awwtomation and click connect. Approve the Forms and Drive permissions on Google's consent screen.
+
+</Step>
+
+</Steps>
+
+## Add Google Contacts to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Google Contacts through its own Google app. When the form says **One click, no setup**, click **Connect Google**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+One Google sign-in can cover several Google connectors: tick the others under **Also connect with this sign-in** and each one becomes its own connection.
+
+In the Awwtomation app, open **Marketplace** and pick **Google Contacts** to open **Connect Google Contacts**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="google-contacts" />
+
+<CallbackUrl slug="google-contacts" />
+
+**Connect.** Click **Authorize with Google**, sign in to Google Contacts and approve the request. Google Contacts signs in with OAuth, so an Owner or Admin has to connect it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Google Contacts; the switch then shows **Grant write access at Google Contacts**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Google Contacts while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Google Contacts shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="google-contacts" notes={[{"scope":"https://www.googleapis.com/auth/contacts","why":"Reads and edits your contacts and contact groups. Writes stay off in Awwtomation until an owner or admin allows them."},{"scope":"https://www.googleapis.com/auth/contacts.other.readonly","why":"Reads \"other contacts\": people you emailed but never saved."},{"scope":"https://www.googleapis.com/auth/directory.readonly","why":"Google Workspace only: reads your organisation's directory."}]} />
+
+## Check the connection
+
+Awwtomation shows Google Contacts as Connected with your Google account's email, and asking for a contact by name returns their details.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Error 400: redirect_uri_mismatch","cause":"The Authorized redirect URI in the client does not exactly match the callback Awwtomation sends, usually a missing trailing slash or http instead of https.","fix":"Open the client under Google Auth Platform > Clients and paste the callback URL straight from the Awwtomation connect form. Changes can take a few minutes to propagate."},{"problem":"Connection works for about a week then returns invalid_grant","cause":"The project is still in Testing, so Google expired the refresh token seven days after consent.","fix":"Go to Google Auth Platform > Audience, click Publish app, then disconnect and reconnect in Awwtomation to mint a fresh refresh token."},{"problem":"\"Google hasn't verified this app\" warning on the consent screen","cause":"The client is published but not through Google's verification review, which is expected for an internal-use client.","fix":"Click Advanced, then Go to <app name> (unsafe), and continue. Complete App name, user support email and developer contact under Google Auth Platform > Branding if the screen is blocked instead of warned."},{"problem":"Client secret is gone","cause":"Google hashes the secret and shows only the last four characters after the creation dialog closes.","fix":"Open the client under Clients, click Add Secret, then update Awwtomation and reconnect."}]} />
+
+## Related links
+
+- [Google Contacts API documentation](https://developers.google.com/people)
+- [Google Contacts credentials screen](https://console.cloud.google.com/auth/clients)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

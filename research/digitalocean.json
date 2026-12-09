@@ -1,0 +1,112 @@
+{
+  "slug": "digitalocean",
+  "credentialSummary": "A personal access token you generate in the DigitalOcean control panel under API, Tokens.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A DigitalOcean account or team member who can create tokens"
+  ],
+  "console": {
+    "name": "DigitalOcean",
+    "entryUrl": "https://cloud.digitalocean.com/account/api/tokens",
+    "theme": "light",
+    "brand": "#0069ff",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme",
+      "actions": [
+        "Create",
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Projects",
+        "icon": "Folder"
+      },
+      {
+        "label": "Droplets",
+        "icon": "Server"
+      },
+      {
+        "label": "App Platform",
+        "icon": "Boxes"
+      },
+      {
+        "label": "Databases",
+        "icon": "Database"
+      },
+      {
+        "label": "API",
+        "icon": "Key",
+        "section": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open API, then Tokens",
+      "body": "In the control panel click **API** in the left menu. On **Tokens**, click **Generate New Token**.",
+      "url": "https://cloud.digitalocean.com/account/api/tokens",
+      "screen": {
+        "url": "cloud.digitalocean.com/account/api/tokens",
+        "sidebarActive": "API",
+        "breadcrumb": "API / Tokens",
+        "bodyTitle": "Personal access tokens",
+        "bodySubtitle": "Tokens let scripts and apps use the DigitalOcean API.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Generate New Token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Choose access and copy the token",
+      "body": "Name it **Awwtomation**, pick an expiry, and choose **Read Only** for reporting or **Full Access** (or custom scopes) if the AI should make changes. Generate it and copy it: it is shown once."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the DigitalOcean connector, paste the token and click **Connect**."
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Read Only / Full Access / custom scopes",
+      "why": "A read-only token can never change anything, whatever Awwtomation allows. With full access, Awwtomation still starts read-only until an owner or admin allows writes. Creating resources starts billing."
+    }
+  ],
+  "verify": "Awwtomation shows DigitalOcean as Connected with your team and email. Asking for your Droplets lists them.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unable to authenticate you",
+      "cause": "The token expired or was deleted.",
+      "fix": "Generate a new token under API, Tokens."
+    },
+    {
+      "problem": "403 on a change",
+      "cause": "The token is read-only or lacks that scope.",
+      "fix": "Generate a token with Full Access or the needed scope."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "DigitalOcean allows 5,000 requests an hour and 250 a minute per token.",
+      "fix": "Wait, and page with per_page up to 200."
+    }
+  ],
+  "apiBaseUrl": "https://api.digitalocean.com/v2",
+  "rateLimits": "5,000 requests per hour and 250 per minute per token.",
+  "sources": [
+    "https://docs.digitalocean.com/reference/api/create-personal-access-token/",
+    "https://docs.digitalocean.com/reference/api/digitalocean/"
+  ]
+}

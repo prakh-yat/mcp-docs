@@ -1,0 +1,84 @@
+---
+title: "PrestaShop"
+description: "Connect PrestaShop to manage orders, products, stock, customers and promotions in your shop from your AI. Step-by-step MCP setup for Claude and ChatGPT."
+slug: "prestashop"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://devdocs.prestashop-project.org/9/webservice/tutorials/creating-access/"
+tagline: "Connect PrestaShop to manage orders, products, stock, customers and promotions in your shop from your AI."
+---
+Your shop's address and a webservice key you create in the back office under Advanced Parameters, Webservice.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://{shop}/api"}]} />
+
+## What you need
+
+- Back-office access with permission to manage webservice keys
+- The webservice switched on (Advanced Parameters, Webservice) and the shop's /api address reachable
+
+## Get your PrestaShop credentials
+
+<Steps>
+
+<Step>
+
+### Turn on the webservice
+
+In the back office open **Advanced Parameters > Webservice**, set **Enable PrestaShop's webservice** to Yes and save.
+
+<StepScreen console={{"name":"PrestaShop back office","theme":"light","brand":"#011638","sidebarDark":true,"nav":[{"label":"Dashboard","icon":"Home"},{"label":"Orders","icon":"ShoppingCart"},{"label":"Catalog","icon":"Package"},{"label":"Customers","icon":"Users"},{"label":"Advanced Parameters","icon":"Settings","section":"Configure"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Admin","actions":["Help"]}}} screen={{"url":"shop.example.com/admin/index.php?controller=AdminWebservice","sidebarActive":"Advanced Parameters","breadcrumb":"Advanced Parameters / Webservice","bodyTitle":"Webservice","bodySubtitle":"Keys that let other apps use your shop's data.","elements":[{"kind":"toolbar","buttons":[{"label":"Add new webservice key","primary":true,"mark":true}]},{"kind":"kv","title":"Configuration","rows":[["Enable PrestaShop's webservice","Yes"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Add a key with the right permissions
+
+Click **Add new webservice key**, click **Generate!**, describe it as **Awwtomation**, and tick **GET** for every resource the AI may read, plus **POST**, **PUT** and **DELETE** where it may change things. Save, and copy the key.
+
+</Step>
+
+<Step>
+
+### Paste the address and key into Awwtomation
+
+In Awwtomation, open the PrestaShop connector, enter your shop's address (including any folder) and the key, then click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add PrestaShop to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **PrestaShop** to open **Connect PrestaShop**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="prestashop" />
+
+**Check and connect.** As you paste, the form checks the credential with PrestaShop and shows the account it reached, and whether the key can make changes or is read-only. **Connect PrestaShop** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in PrestaShop while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows PrestaShop as Connected with your shop's address. Asking for today's orders lists them.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The key is wrong or disabled.","fix":"Check the key under Advanced Parameters, Webservice, and that it is enabled."},{"problem":"Webservice not found (404)","cause":"The webservice is off, or the /api address is not rewritten on the server.","fix":"Turn the webservice on; on Apache keep the .htaccess PrestaShop generates, on Nginx add the /api rewrite."},{"problem":"Method not allowed on a resource","cause":"The key lacks that method for the resource.","fix":"Tick it for the resource in the key's permissions and save."}]} />
+
+## Related links
+
+- [PrestaShop API documentation](https://devdocs.prestashop-project.org/9/webservice/tutorials/creating-access/)
+- PrestaShop credentials screen: `https://shop.example.com/admin` (replace shop.example.com with your PrestaShop domain)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

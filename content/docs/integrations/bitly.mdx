@@ -1,0 +1,87 @@
+---
+title: "Bitly"
+description: "Connect Bitly to shorten links, make QR codes and see clicks by country, device and referrer from your AI. Step-by-step MCP setup for Claude and ChatGPT."
+slug: "bitly"
+authKind: "credentials"
+category: "Ads & Social"
+providerDocsUrl: "https://dev.bitly.com/docs/getting-started/authentication/"
+tagline: "Connect Bitly to shorten links, make QR codes and see clicks by country, device and referrer from your AI."
+---
+An access token you generate in Bitly under Settings, then API.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api-ssl.bitly.com/v4"},{"label":"Rate limits","value":"Bitly limits calls per hour and per month by plan; bitly_get_platform_limits shows yours."}]} />
+
+## What you need
+
+- A Bitly account (any plan). If you sign in with Google or another SSO, set a Bitly password first: generating a token asks for it.
+
+## Get your Bitly credentials
+
+<Steps>
+
+<Step>
+
+### Open Settings, then API
+
+Sign in to Bitly and click **Settings** in the left sidebar, then **API** under Developer settings.
+
+[Go to this page in Bitly](https://app.bitly.com/settings/api/)
+
+<StepScreen console={{"name":"Bitly","theme":"light","brand":"#ee6123","sidebarDark":false,"nav":[{"label":"Home","icon":"Home"},{"label":"Links","icon":"Link"},{"label":"QR Codes","icon":"QrCode"},{"label":"Analytics","icon":"BarChart"},{"label":"Settings","icon":"Settings","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme","actions":["Help"]}}} screen={{"url":"app.bitly.com/settings/api","sidebarActive":"Settings","breadcrumb":"Settings / API","bodyTitle":"API","bodySubtitle":"Generate an access token to use Bitly's API.","elements":[{"kind":"kv","title":"Access token","rows":[["Password","••••••••"]]},{"kind":"toolbar","buttons":[{"label":"Generate token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Generate and copy the token
+
+Enter your Bitly password and click **Generate token**. Copy the token: to see it again later you re-enter your password.
+
+[Go to this page in Bitly](https://app.bitly.com/settings/api/)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Bitly connector, paste the token into **Access token** and click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Bitly to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Bitly** to open **Connect Bitly**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="bitly" />
+
+**Check and connect.** As you paste, the form checks the credential with Bitly and shows the account it reached, and whether the key can make changes or is read-only. **Connect Bitly** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Bitly while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Bitly as Connected with your Bitly name. Asking for your top links this month lists them with clicks.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"403 FORBIDDEN","cause":"The token was revoked, or the call needs a feature your plan lacks.","fix":"Generate a new token, or check bitly_get_platform_limits for what your plan includes."},{"problem":"No password to enter","cause":"You sign in with Google or another SSO.","fix":"Set a Bitly password in your profile first, then generate the token."}]} />
+
+## Related links
+
+- [Bitly API documentation](https://dev.bitly.com/docs/getting-started/authentication/)
+- [Bitly credentials screen](https://app.bitly.com/settings/api/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

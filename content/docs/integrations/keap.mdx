@@ -1,0 +1,85 @@
+---
+title: "Keap"
+description: "Connect Keap to manage contacts, tags, opportunities, tasks, orders and automations from your AI. Setup guide for Claude, ChatGPT and other MCP clients."
+slug: "keap"
+authKind: "credentials"
+category: "CRM & Sales"
+providerDocsUrl: "https://developer.keap.com/pat-and-sak"
+tagline: "Connect Keap to manage contacts, tags, opportunities, tasks, orders and automations from your AI."
+---
+A Service Account Key that a Keap admin creates under Settings, then API Settings.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.infusionsoft.com/crm/rest/v2"},{"label":"Rate limits","value":"10 calls a second and 240 a minute per key."}]} />
+
+## What you need
+
+- A Keap account and an admin user: only admins can create a Service Account Key, and it carries admin access
+
+## Get your Keap credentials
+
+<Steps>
+
+<Step>
+
+### Open Settings, then API Settings
+
+Sign in to Keap as an admin, open **Settings** and choose **API Settings**.
+
+[Go to this page in Keap](https://keap.app)
+
+<StepScreen console={{"name":"Keap","theme":"light","brand":"#36a635","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"Home"},{"label":"Contacts","icon":"Users"},{"label":"Pipeline","icon":"Kanban"},{"label":"Automations","icon":"Workflow"},{"label":"Settings","icon":"Settings","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme","actions":["Help"]}}} screen={{"url":"keap.app/settings/api","sidebarActive":"Settings","breadcrumb":"Settings / API Settings","bodyTitle":"API Settings","bodySubtitle":"Service Account Keys for your integrations.","elements":[{"kind":"toolbar","buttons":[{"label":"+ Add Key","primary":true,"mark":true}]},{"kind":"table","head":["Name","Created"],"rows":[["Zapier","3 Oct 2026"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Add a key and copy it
+
+Click **+ Add Key**, name it **Awwtomation**, save, and copy the key straight away: Keap shows it once.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Keap connector, paste the key into **Service Account Key** and click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Keap to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Keap** to open **Connect Keap**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="keap" />
+
+**Check and connect.** As you paste, the form checks the credential with Keap and shows the account it reached, and whether the key can make changes or is read-only. **Connect Keap** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Keap while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Keap as Connected with your business name. Asking for this week's new contacts lists them.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The key was deleted, or copied incompletely.","fix":"Create a new key under Settings, API Settings, and paste it again."},{"problem":"No API Settings in Settings","cause":"Your user is not an admin.","fix":"Ask an admin to create the key."}]} />
+
+## Related links
+
+- [Keap API documentation](https://developer.keap.com/pat-and-sak)
+- [Keap credentials screen](https://keap.app)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

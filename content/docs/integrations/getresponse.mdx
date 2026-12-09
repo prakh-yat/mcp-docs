@@ -1,0 +1,87 @@
+---
+title: "GetResponse"
+description: "Connect GetResponse to manage contacts, lists, newsletters, autoresponders and stats from your AI. Setup guide for Claude, ChatGPT and other MCP clients."
+slug: "getresponse"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://apireference.getresponse.com/"
+tagline: "Connect GetResponse to manage contacts, lists, newsletters, autoresponders and stats from your AI."
+---
+An API key you generate in GetResponse under Tools, Integrations and API, API.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.getresponse.com/v3"},{"label":"Rate limits","value":"30,000 calls per 10 minutes and 80 per second per account, with up to 10 at once."}]} />
+
+## What you need
+
+- A GetResponse account. GetResponse MAX accounts also need their MAX domain.
+
+## Get your GetResponse credentials
+
+<Steps>
+
+<Step>
+
+### Open Tools, then Integrations and API
+
+In GetResponse click **Tools**, choose **Integrations and API**, then the **API** tab.
+
+[Go to this page in GetResponse](https://app.getresponse.com/api)
+
+<StepScreen console={{"name":"GetResponse","theme":"light","brand":"#00baff","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"Home"},{"label":"Contacts","icon":"Users"},{"label":"Email marketing","icon":"Mail"},{"label":"Automation","icon":"Workflow"},{"label":"Tools","icon":"Wrench","section":"Tools"}],"topbar":{"search":false,"account":"Acme","actions":["Help"]}}} screen={{"url":"app.getresponse.com/api","sidebarActive":"Tools","breadcrumb":"Integrations and API / API","bodyTitle":"API","bodySubtitle":"Generate API keys for your integrations.","elements":[{"kind":"toolbar","buttons":[{"label":"Generate API key","primary":true,"mark":true}]},{"kind":"note","text":"Unused API keys expire after 90 days."}]}} />
+
+</Step>
+
+<Step>
+
+### Generate and copy the key
+
+Click **Generate API key**, name it **Awwtomation** and copy it straight away: it is shown once.
+
+[Go to this page in GetResponse](https://app.getresponse.com/api)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the GetResponse connector, paste the key into **API key** and click **Connect**. For GetResponse MAX, open **More options** and add your MAX domain and region.
+
+</Step>
+
+</Steps>
+
+## Add GetResponse to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **GetResponse** to open **Connect GetResponse**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="getresponse" />
+
+**Check and connect.** As you paste, the form checks the credential with GetResponse and shows the account it reached, and whether the key can make changes or is read-only. **Connect GetResponse** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in GetResponse while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows GetResponse as Connected with your account email. Asking for your lists shows them with their contacts.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The key was deleted or expired after 90 days unused.","fix":"Generate a new key under Tools, Integrations and API, API, and reconnect."},{"problem":"MAX account not found","cause":"GetResponse MAX accounts use their own host and domain.","fix":"Reconnect with your MAX domain and region (us or pl) under More options."}]} />
+
+## Related links
+
+- [GetResponse API documentation](https://apireference.getresponse.com/)
+- [GetResponse credentials screen](https://app.getresponse.com/api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

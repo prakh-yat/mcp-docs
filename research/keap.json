@@ -1,0 +1,119 @@
+{
+  "slug": "keap",
+  "credentialSummary": "A Service Account Key that a Keap admin creates under Settings, then API Settings.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Keap account and an admin user: only admins can create a Service Account Key, and it carries admin access"
+  ],
+  "console": {
+    "name": "Keap",
+    "entryUrl": "https://keap.app",
+    "theme": "light",
+    "brand": "#36a635",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "Home"
+      },
+      {
+        "label": "Contacts",
+        "icon": "Users"
+      },
+      {
+        "label": "Pipeline",
+        "icon": "Kanban"
+      },
+      {
+        "label": "Automations",
+        "icon": "Workflow"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings",
+        "section": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Settings, then API Settings",
+      "body": "Sign in to Keap as an admin, open **Settings** and choose **API Settings**.",
+      "url": "https://keap.app",
+      "screen": {
+        "url": "keap.app/settings/api",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API Settings",
+        "bodyTitle": "API Settings",
+        "bodySubtitle": "Service Account Keys for your integrations.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "+ Add Key",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Created"
+            ],
+            "rows": [
+              [
+                "Zapier",
+                "3 Oct 2026"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Add a key and copy it",
+      "body": "Click **+ Add Key**, name it **Awwtomation**, save, and copy the key straight away: Keap shows it once."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Keap connector, paste the key into **Service Account Key** and click **Connect**."
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Service Account Key",
+      "why": "Admin access to the whole Keap account. Awwtomation still starts the connection read-only, and never charges cards, creates subscriptions or invoices them."
+    }
+  ],
+  "verify": "Awwtomation shows Keap as Connected with your business name. Asking for this week's new contacts lists them.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key was deleted, or copied incompletely.",
+      "fix": "Create a new key under Settings, API Settings, and paste it again."
+    },
+    {
+      "problem": "No API Settings in Settings",
+      "cause": "Your user is not an admin.",
+      "fix": "Ask an admin to create the key."
+    }
+  ],
+  "apiBaseUrl": "https://api.infusionsoft.com/crm/rest/v2",
+  "rateLimits": "10 calls a second and 240 a minute per key.",
+  "sources": [
+    "https://developer.keap.com/pat-and-sak",
+    "https://developer.keap.com/docs/api/keap"
+  ]
+}
