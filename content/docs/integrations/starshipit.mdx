@@ -1,0 +1,88 @@
+---
+title: "Starshipit"
+description: "Connect Starshipit to manage orders, print labels and packing slips, compare courier rates, manifest and track shipments."
+slug: "starshipit"
+authKind: "credentials"
+category: "Shipping & Fulfilment"
+providerDocsUrl: "https://api-docs.starshipit.com/"
+tagline: "Connect Starshipit to manage orders, print labels and packing slips, compare courier rates, manifest and track shipments."
+---
+Your Starshipit API Key and Subscription Key, both generated under Settings, API.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.starshipit.com/api"},{"label":"Rate limits","value":"2 requests a second (Developer), 20 a second (Production)"}]} />
+
+## What you need
+
+- A Starshipit account with at least one courier enabled, so rates and labels have a carrier to use
+- A Starshipit user who can open Settings
+
+## Get your Starshipit credentials
+
+<Steps>
+
+<Step>
+
+### Open Settings, then API
+
+In Starshipit, open **Settings** and choose **API**.
+
+[Go to this page in Starshipit](https://app.starshipit.com)
+
+<StepScreen console={{"name":"Starshipit","theme":"light","brand":"#0066F7","sidebarDark":false,"nav":[{"label":"New","icon":"Inbox"},{"label":"Printed","icon":"Printer"},{"label":"Shipped","icon":"Truck"},{"label":"Tracking","icon":"MapPin"},{"label":"Reports","icon":"ChartColumn"},{"label":"Settings","icon":"Settings","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search orders","account":"Acme Outdoors","actions":["Help"]}}} screen={{"url":"app.starshipit.com","sidebarActive":"Settings","breadcrumb":"Settings / API","bodyTitle":"API","bodySubtitle":"Keys that let other applications create orders, print labels and read tracking.","elements":[{"kind":"kv","title":"API keys","rows":[["API Key","••••••••••••••••"],["Subscription Key","••••••••••••••••"]]},{"kind":"toolbar","buttons":[{"label":"Generate","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Generate and copy both keys
+
+If either key is empty, click **Generate**. Copy the **API Key** and the **Subscription Key**. Generating a new key stops the old one working.
+
+[Go to this page in Starshipit](https://app.starshipit.com)
+
+</Step>
+
+<Step>
+
+### Paste both into Awwtomation
+
+In Awwtomation, open the Starshipit connector, paste the **API Key** and the **Subscription Key**, then click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Starshipit to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Starshipit** to open **Connect Starshipit**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="starshipit" />
+
+**Check and connect.** As you paste, the form checks the credential with Starshipit and shows the account it reached, and whether the key can make changes or is read-only. **Connect Starshipit** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Starshipit while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Starshipit as Connected. Asking for unshipped orders returns your recent orders.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"One of the two keys is wrong, or a key was regenerated after you copied it.","fix":"Copy both again from Settings, API."},{"problem":"429 Too Many Requests","cause":"Starshipit's Developer subscription allows 2 requests a second.","fix":"Requests over the limit are retried. Ask Starshipit about the Production subscription for heavier use."},{"problem":"No rates come back","cause":"No courier is enabled in Starshipit, or none serves the destination.","fix":"Enable a courier under Settings, Couriers, then ask again."}]} />
+
+## Related links
+
+- [Starshipit API documentation](https://api-docs.starshipit.com/)
+- [Starshipit credentials screen](https://app.starshipit.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

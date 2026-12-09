@@ -1,0 +1,88 @@
+---
+title: "Aircall"
+description: "Connect Aircall to review calls and AI summaries, manage users, numbers and contacts, send SMS and run dialer campaigns."
+slug: "aircall"
+authKind: "credentials"
+category: "Support & Messaging"
+providerDocsUrl: "https://developer.aircall.io/api-references/"
+tagline: "Connect Aircall to review calls and AI summaries, manage users, numbers and contacts, send SMS and run dialer campaigns."
+---
+An Aircall API ID and API token from the API Keys section of Company Settings in the Aircall dashboard (admins only).
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.aircall.io"},{"label":"Rate limits","value":"120 requests a minute per company"}]} />
+
+## What you need
+
+- An Aircall account
+- An Aircall admin, who is the only role that can create API keys
+
+## Get your Aircall credentials
+
+<Steps>
+
+<Step>
+
+### Open Company Settings, then API Keys
+
+In the Aircall dashboard, open your **Company Settings** page and find the **API Keys** section.
+
+[Go to this page in Aircall](https://dashboard.aircall.io)
+
+<StepScreen console={{"name":"Aircall","theme":"light","brand":"#00B388","sidebarDark":false,"nav":[{"label":"Activity","icon":"Phone"},{"label":"Users","icon":"Users"},{"label":"Teams","icon":"UsersRound"},{"label":"Numbers","icon":"Hash"},{"label":"Settings","icon":"Settings","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Support","actions":["Help"]}}} screen={{"url":"dashboard.aircall.io","sidebarActive":"Settings","breadcrumb":"Company Settings / API Keys","bodyTitle":"API Keys","bodySubtitle":"Keys for connecting Aircall to your own tools.","elements":[{"kind":"toolbar","buttons":[{"label":"Add a new API key","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Add a key and copy both values
+
+Click **Add a new API key**, then copy the **API ID** and the **API token**. The token is shown only once.
+
+[Go to this page in Aircall](https://dashboard.aircall.io)
+
+</Step>
+
+<Step>
+
+### Paste both into Awwtomation
+
+In Awwtomation, open the Aircall connector, fill in **API ID** and **API token**, then click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Aircall to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Aircall** to open **Connect Aircall**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="aircall" />
+
+**Check and connect.** As you paste, the form checks the credential with Aircall and shows the account it reached, and whether the key can make changes or is read-only. **Connect Aircall** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Aircall while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Aircall as Connected with your company name. Asking for today's calls lists them.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The API ID and token do not match, or the key was deleted.","fix":"Add a new API key and copy both values straight away."},{"problem":"429 Too Many Requests","cause":"Aircall allows 120 requests a minute per company.","fix":"Requests over the limit are retried; ask for fewer pages at once."}]} />
+
+## Related links
+
+- [Aircall API documentation](https://developer.aircall.io/api-references/)
+- [Aircall credentials screen](https://dashboard.aircall.io)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,49 @@
+{
+  "slug": "karbon",
+  "credentialSummary": "The Application ID and Access Key of your firm's API application, from Settings, API Applications in Karbon.",
+  "difficulty": "moderate",
+  "timeEstimate": "3 min",
+  "prerequisites": ["A Karbon Business or Enterprise plan, which includes API access", "A Karbon admin who can open Settings, API Applications. Firms have one API application"],
+  "console": {
+    "name": "Karbon",
+    "entryUrl": "https://app2.karbonhq.com",
+    "theme": "light",
+    "brand": "#111111",
+    "sidebarDark": true,
+    "topbar": { "search": true, "searchPlaceholder": "Search Karbon", "account": "Smith & Co", "actions": ["Help"] },
+    "nav": [
+      { "label": "Triage", "icon": "Inbox" },
+      { "label": "My Week", "icon": "Calendar" },
+      { "label": "Work", "icon": "Briefcase" },
+      { "label": "Contacts", "icon": "Users" },
+      { "label": "Billing", "icon": "Receipt" },
+      { "label": "Settings", "icon": "Settings", "section": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Settings, then API Applications",
+      "body": "In Karbon, open **Settings** and choose **API Applications**. API access is self-service on Business and Enterprise plans.",
+      "url": "https://app2.karbonhq.com",
+      "screen": {
+        "url": "app2.karbonhq.com",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API Applications",
+        "bodyTitle": "API Applications",
+        "bodySubtitle": "Your firm's API application and its credentials.",
+        "elements": [{ "kind": "kv", "title": "Application", "rows": [["Application ID", "••••••••••••"], ["Access Key", "••••••••••••"]] }]
+      }
+    },
+    { "title": "Copy the Application ID and Access Key", "body": "Copy both values. Together they give full API access to your firm's Karbon, so keep them private.", "url": "https://app2.karbonhq.com" },
+    { "title": "Paste both into Awwtomation", "body": "In Awwtomation, open the Karbon connector, fill in **Application ID** and **Access Key**, then click **Connect**." }
+  ],
+  "scopeNotes": [{ "scope": "Firm-wide access", "why": "A Karbon API application reaches the whole firm's clients, work, time and billing. Awwtomation still starts the connection read-only." }],
+  "verify": "Awwtomation shows Karbon as Connected with your firm name. Asking for work items due this week lists them.",
+  "troubleshooting": [
+    { "problem": "401 Unauthorized", "cause": "The Application ID and Access Key do not match, or the plan lacks API access.", "fix": "Copy both again from Settings, API Applications, and check the plan." },
+    { "problem": "Filter returns nothing", "cause": "OData filters need exact field names and quoted strings.", "fix": "Use forms like $filter=PrimaryStatus eq 'In Progress' or contains(FullName,'Lee')." }
+  ],
+  "apiBaseUrl": "https://api.karbonhq.com",
+  "rateLimits": null,
+  "sources": ["https://developers.karbonhq.com/llms.txt", "https://karbonhq.github.io/karbon-api-reference/"]
+}

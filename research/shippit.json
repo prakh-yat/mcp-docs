@@ -1,0 +1,65 @@
+{
+  "slug": "shippit",
+  "credentialSummary": "Your Shippit API key from Settings, Integrations.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Shippit merchant account with carriers enabled and billing details added",
+    "A Shippit user who can open Settings"
+  ],
+  "console": {
+    "name": "Shippit",
+    "entryUrl": "https://app.shippit.com",
+    "theme": "light",
+    "brand": "#5B21D9",
+    "sidebarDark": false,
+    "topbar": { "search": true, "searchPlaceholder": "Search orders", "account": "Acme Store", "actions": ["Help"] },
+    "nav": [
+      { "label": "Orders", "icon": "Inbox" },
+      { "label": "Ready to ship", "icon": "Printer" },
+      { "label": "Shipments", "icon": "Truck" },
+      { "label": "Returns", "icon": "Undo2" },
+      { "label": "Analytics", "icon": "ChartColumn" },
+      { "label": "Settings", "icon": "Settings", "section": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Settings, then Integrations",
+      "body": "In Shippit, open **Settings** and choose **Integrations**. Your API key is listed there.",
+      "url": "https://app.shippit.com",
+      "screen": {
+        "url": "app.shippit.com",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Integrations",
+        "bodyTitle": "Integrations",
+        "bodySubtitle": "Connect Shippit to your store, warehouse and other apps.",
+        "elements": [
+          { "kind": "kv", "title": "API", "rows": [["API key", "••••••••••••••••"]] },
+          { "kind": "note", "text": "The key belongs to this merchant account." }
+        ]
+      }
+    },
+    {
+      "title": "Copy the API key",
+      "body": "Copy the **API key**. Treat it like a password.",
+      "url": "https://app.shippit.com"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Shippit connector, paste the key into **API key** and click **Connect**."
+    }
+  ],
+  "scopeNotes": [
+    { "scope": "Merchant account access", "why": "A Shippit API key reaches one merchant account's orders, labels and settings. Some endpoints, such as the product catalogue, also need their permission switched on for the key. Awwtomation still starts the connection read-only." }
+  ],
+  "verify": "Awwtomation shows Shippit as Connected with your store name. Asking for a quote to a postcode returns carrier prices.",
+  "troubleshooting": [
+    { "problem": "401 Unauthorized", "cause": "The API key is wrong or was regenerated.", "fix": "Copy the key again from Settings, Integrations." },
+    { "problem": "403 Forbidden on the product catalogue", "cause": "Catalogue permissions on the API key are off by default.", "fix": "Ask Shippit support to enable the product catalogue permissions for your key." },
+    { "problem": "422 on create order", "cause": "A required field for the chosen courier is missing, such as receiver phone for express.", "fix": "Read the details in the error, add the named fields and try again." }
+  ],
+  "apiBaseUrl": "https://app.shippit.com/api/3",
+  "rateLimits": null,
+  "sources": ["https://developer.shippit.com/dev_guide/using_apis/using_apis.html", "https://developer.shippit.com/api_guide/intro.html"]
+}

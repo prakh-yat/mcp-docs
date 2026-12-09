@@ -1,0 +1,53 @@
+{
+  "slug": "jungle-scout",
+  "credentialSummary": "An API key name and key created on the Developer page in Jungle Scout (members.junglescout.com/#/developer).",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": ["A Jungle Scout plan that includes API access", "Access to the account's Developer page"],
+  "console": {
+    "name": "Jungle Scout",
+    "entryUrl": "https://members.junglescout.com/#/developer",
+    "theme": "light",
+    "brand": "#4A2DFF",
+    "sidebarDark": false,
+    "topbar": { "search": true, "searchPlaceholder": "Search products", "account": "Acme Brands", "actions": ["Help"] },
+    "nav": [
+      { "label": "Product Database", "icon": "Database" },
+      { "label": "Keyword Scout", "icon": "Search" },
+      { "label": "Supplier Database", "icon": "Factory" },
+      { "label": "Sales Analytics", "icon": "ChartColumn" },
+      { "label": "Developer", "icon": "Code", "section": "Settings" },
+      { "label": "Settings", "icon": "Settings", "section": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the Developer page",
+      "body": "Sign in to Jungle Scout and open the **Developer** page from your account settings. The direct link is `members.junglescout.com/#/developer`.",
+      "url": "https://members.junglescout.com/#/developer",
+      "screen": {
+        "url": "members.junglescout.com/#/developer",
+        "sidebarActive": "Developer",
+        "breadcrumb": "Settings / Developer",
+        "bodyTitle": "API keys",
+        "bodySubtitle": "Keys for the Jungle Scout API and the marketplaces each can query.",
+        "elements": [
+          { "kind": "toolbar", "buttons": [{ "label": "Generate API key", "primary": true, "mark": true }] },
+          { "kind": "table", "head": ["Key name", "Created", ""], "rows": [[{ "t": "reporting", "sub": "••••••••" }, "3 Feb 2026", "Revoke"]] }
+        ]
+      }
+    },
+    { "title": "Generate a key for Awwtomation", "body": "Click **Generate API key**, name it awwtomation, and copy the key straight away: Jungle Scout shows it only once.", "url": "https://members.junglescout.com/#/developer" },
+    { "title": "Paste both into Awwtomation", "body": "In Awwtomation, open the Jungle Scout connector, enter the **Key name** exactly as you typed it and paste the **API key**, then click **Connect**." }
+  ],
+  "scopeNotes": [{ "scope": "Read-only research", "why": "The Jungle Scout API only reads research data, limited to the marketplaces your plan covers. Nothing in your account changes." }],
+  "verify": "Awwtomation shows Jungle Scout as Connected. Asking for keywords for an ASIN returns search volumes.",
+  "troubleshooting": [
+    { "problem": "401 Unauthorized", "cause": "The key name does not match the key, or the key was revoked.", "fix": "Type the key name exactly as on the Developer page, or generate a new key." },
+    { "problem": "403 for a marketplace", "cause": "Your key is not enabled for that marketplace.", "fix": "Ask for a marketplace your plan covers, or upgrade the plan." },
+    { "problem": "429 Too Many Requests", "cause": "More than 300 requests a minute, or the monthly quota is used up.", "fix": "Requests over the minute limit are retried; quota resets with your billing cycle." }
+  ],
+  "apiBaseUrl": "https://developer.junglescout.com/api",
+  "rateLimits": "300 requests a minute per account",
+  "sources": ["https://developer.junglescout.com/", "https://github.com/Junglescout/junglescout-python-client"]
+}

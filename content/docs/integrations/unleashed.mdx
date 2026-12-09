@@ -1,0 +1,88 @@
+---
+title: "Unleashed"
+description: "Connect Unleashed to check stock on hand, manage products and customers, and run sales and purchase orders. Step-by-step MCP setup for Claude and ChatGPT."
+slug: "unleashed"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://apidocs.unleashedsoftware.com/AuthenticationHelp"
+tagline: "Connect Unleashed to check stock on hand, manage products and customers, and run sales and purchase orders."
+---
+Your Unleashed API ID and API Key from Integrations, Unleashed API Access. Only the account owner can open that page.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.unleashedsoftware.com"}]} />
+
+## What you need
+
+- An Unleashed account (trial accounts work too)
+- The account owner's login: Unleashed only shows API credentials to the account owner
+
+## Get your Unleashed credentials
+
+<Steps>
+
+<Step>
+
+### Open Unleashed API Access
+
+Sign in as the **account owner**, open **Integrations** in the menu and choose **Unleashed API Access**.
+
+[Go to this page in Unleashed](https://go.unleashedsoftware.com/v2)
+
+<StepScreen console={{"name":"Unleashed","theme":"light","brand":"#E4173E","sidebarDark":true,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Inventory","icon":"Boxes"},{"label":"Purchases","icon":"Truck"},{"label":"Sales","icon":"ShoppingCart"},{"label":"Production","icon":"Factory"},{"label":"Reports","icon":"ChartColumn"},{"label":"Integrations","icon":"Plug","section":"Settings"},{"label":"Settings","icon":"Settings","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Ltd","actions":["Help"]}}} screen={{"url":"go.unleashedsoftware.com/v2","sidebarActive":"Integrations","breadcrumb":"Integrations / Unleashed API Access","bodyTitle":"Unleashed API Access","bodySubtitle":"Credentials for connecting other applications to this company.","elements":[{"kind":"kv","title":"API access","rows":[["API ID","a798eaba-64a5-4a56-8bbe-1585040cd225"],["API Key","••••••••••••••••"]]},{"kind":"note","text":"Only the account owner can see this page."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the API ID and the API Key
+
+Copy both values. They are a login for your Unleashed company, so keep them private.
+
+[Go to this page in Unleashed](https://go.unleashedsoftware.com/v2)
+
+</Step>
+
+<Step>
+
+### Paste both into Awwtomation
+
+In Awwtomation, open the Unleashed connector, put the API ID in **API ID** and the key in **API Key**, then click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Unleashed to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Unleashed** to open **Connect Unleashed**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="unleashed" />
+
+**Check and connect.** As you paste, the form checks the credential with Unleashed and shows the account it reached, and whether the key can make changes or is read-only. **Connect Unleashed** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Unleashed while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Unleashed as Connected with your company name. Asking for stock on hand returns your products and warehouses.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"403 Forbidden","cause":"The API ID and API Key do not match, or the key was regenerated after you copied it.","fix":"Copy both again from Integrations, Unleashed API Access as the account owner."},{"problem":"You cannot find Unleashed API Access","cause":"Only the account owner sees API credentials.","fix":"Ask the account owner to open the page and connect, or to share the two values with you privately."},{"problem":"A list shows only 200 records","cause":"Unleashed returns 200 records a page by default.","fix":"Ask for the next page, or a larger page size up to 1000."}]} />
+
+## Related links
+
+- [Unleashed API documentation](https://apidocs.unleashedsoftware.com/AuthenticationHelp)
+- [Unleashed credentials screen](https://go.unleashedsoftware.com/v2)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

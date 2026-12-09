@@ -1,0 +1,88 @@
+---
+title: "Manychat"
+description: "Connect Manychat to find subscribers, tag them, set fields, send messages and trigger automations. Setup guide for Claude, ChatGPT and other MCP clients."
+slug: "manychat"
+authKind: "credentials"
+category: "Email, SMS & Marketing"
+providerDocsUrl: "https://api.manychat.com/swagger"
+tagline: "Connect Manychat to find subscribers, tag them, set fields, send messages and trigger automations."
+---
+The Manychat API key from Settings, API. The API is part of Manychat Pro.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.manychat.com"},{"label":"Rate limits","value":"Per method, mostly 10 a second"}]} />
+
+## What you need
+
+- A Manychat account on Pro
+- Admin access to the account's Settings
+
+## Get your Manychat credentials
+
+<Steps>
+
+<Step>
+
+### Open Settings, then API
+
+In Manychat, open **Settings** and choose **API**.
+
+[Go to this page in Manychat](https://app.manychat.com)
+
+<StepScreen console={{"name":"Manychat","theme":"light","brand":"#0084FF","sidebarDark":true,"nav":[{"label":"Home","icon":"House"},{"label":"Contacts","icon":"Users"},{"label":"Automation","icon":"Zap"},{"label":"Live Chat","icon":"MessageSquare"},{"label":"Broadcasting","icon":"Megaphone"},{"label":"Settings","icon":"Settings","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search contacts","account":"Acme Studio","actions":["Help"]}}} screen={{"url":"app.manychat.com","sidebarActive":"Settings","breadcrumb":"Settings / API","bodyTitle":"API","bodySubtitle":"Use the API key to connect Manychat to other applications.","elements":[{"kind":"toolbar","buttons":[{"label":"Generate your API Key","primary":true,"mark":true}]},{"kind":"kv","title":"API key","rows":[["API key","1234567:••••••••••••"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Generate and copy the API key
+
+Click **Generate your API Key** if none is shown, then copy it.
+
+[Go to this page in Manychat](https://app.manychat.com)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Manychat connector, paste the key into **API key** and click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Manychat to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Manychat** to open **Connect Manychat**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="manychat" />
+
+**Check and connect.** As you paste, the form checks the credential with Manychat and shows the account it reached, and whether the key can make changes or is read-only. **Connect Manychat** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Manychat while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Manychat as Connected with your account name. Asking for your tags or flows lists them.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 or 403","cause":"The key was regenerated, or the account is not on Pro.","fix":"Copy the current key from Settings, API and check the plan."},{"problem":"Message not sent outside 24 hours","cause":"Messenger and Instagram only allow free messages within 24 hours of the subscriber's last message.","fix":"Send an automation built with an approved message tag or template instead."}]} />
+
+## Related links
+
+- [Manychat API documentation](https://api.manychat.com/swagger)
+- [Manychat credentials screen](https://app.manychat.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

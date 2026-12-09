@@ -1,0 +1,98 @@
+---
+title: "Cin7 Core"
+description: "Connect Cin7 Core to check stock by location, manage products, run sales from quote to invoice, and receive purchases. MCP setup for Claude and ChatGPT."
+slug: "cin7-core"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://dearinventory.docs.apiary.io/"
+tagline: "Connect Cin7 Core to check stock by location, manage products, run sales from quote to invoice, and receive purchases."
+---
+Your Cin7 Core Account ID and the Key of an API application you add under Integrations, API. Both sit on the same page.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://inventory.dearsystems.com/ExternalApi/v2"},{"label":"Rate limits","value":"60 calls a minute per API application"}]} />
+
+## What you need
+
+- A Cin7 Core account (trial accounts work too). This is Cin7 Core, formerly DEAR Inventory, not Cin7 Omni
+- A Cin7 Core user who can open Integrations, usually an administrator
+
+## Get your Cin7 Core credentials
+
+<Steps>
+
+<Step>
+
+### Open Integrations, then API
+
+In Cin7 Core, open **Integrations** and choose **API**. The direct link is `inventory.dearsystems.com/ExternalAPI`.
+
+[Go to this page in Cin7 Core](https://inventory.dearsystems.com/ExternalAPI)
+
+<StepScreen console={{"name":"Cin7 Core","theme":"light","brand":"#0B3B8C","sidebarDark":true,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Sale","icon":"ShoppingCart"},{"label":"Purchase","icon":"Truck"},{"label":"Inventory","icon":"Boxes"},{"label":"Production","icon":"Factory"},{"label":"Reports","icon":"ChartColumn"},{"label":"Integrations","icon":"Plug","section":"Settings"},{"label":"Settings","icon":"Settings","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search products, sales, purchases","account":"Acme Wholesale","actions":["Help"]}}} screen={{"url":"inventory.dearsystems.com/ExternalAPI","sidebarActive":"Integrations","breadcrumb":"Integrations / API","bodyTitle":"API","bodySubtitle":"Applications that can reach this company's data through the Cin7 Core API.","elements":[{"kind":"toolbar","buttons":[{"label":"+","primary":true,"mark":true}]},{"kind":"table","head":["Application","Key",""],"rows":[[{"t":"Shopify sync","sub":"Created 4 Feb 2026"},"••••••••-••••","Delete"]]},{"kind":"note","text":"Your Account ID is shown at the top of this page."}]}} />
+
+</Step>
+
+<Step>
+
+### Add an API application for Awwtomation
+
+Click **+**, name the application **Awwtomation** and save. Each application gets its own Key and its own rate limit, so a separate one keeps Awwtomation from slowing your other integrations.
+
+[Go to this page in Cin7 Core](https://inventory.dearsystems.com/ExternalAPI)
+
+</Step>
+
+<Step>
+
+### Copy the Account ID and the Key
+
+Copy the **Account ID** from the top of the page and the new application's **Key**. Treat both like a password: together they open your Cin7 Core company.
+
+[Go to this page in Cin7 Core](https://inventory.dearsystems.com/ExternalAPI)
+
+</Step>
+
+<Step>
+
+### Paste both into Awwtomation
+
+In Awwtomation, open the Cin7 Core connector, put the Account ID in **Account ID** and the Key in **Application Key**, then click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Cin7 Core to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Cin7 Core** to open **Connect Cin7 Core**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="cin7-core" />
+
+**Check and connect.** As you paste, the form checks the credential with Cin7 Core and shows the account it reached, and whether the key can make changes or is read-only. **Connect Cin7 Core** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Cin7 Core while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Cin7 Core as Connected with your company name. Asking for stock on hand returns your products and locations.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 or 403 Incorrect credentials","cause":"The Account ID and Key come from different companies, or the API application was deleted.","fix":"Open Integrations, API in the company you want to connect and copy both values from that one page again."},{"problem":"Account ID rejected before connecting","cause":"Something other than the Account ID was pasted, such as the company name.","fix":"The Account ID is a GUID like 704ef231-cd93-49c9-a201-26b4b5d0d35b, shown at the top of Integrations, API."},{"problem":"429 Too Many Requests","cause":"Cin7 Core allows 60 calls a minute per API application, and another integration may be sharing the same key.","fix":"Give Awwtomation its own API application. Requests that hit the limit are retried automatically."},{"problem":"You use Cin7 Omni","cause":"Cin7 Omni is a different product with a different API.","fix":"Use the Cin7 Omni connector in Awwtomation instead."}]} />
+
+## Related links
+
+- [Cin7 Core API documentation](https://dearinventory.docs.apiary.io/)
+- [Cin7 Core credentials screen](https://inventory.dearsystems.com/ExternalAPI)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

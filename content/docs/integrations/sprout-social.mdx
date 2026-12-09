@@ -1,0 +1,88 @@
+---
+title: "Sprout Social"
+description: "Connect Sprout Social to pull profile and post analytics, read inbox messages and listening, and draft posts. MCP setup guide for Claude and ChatGPT."
+slug: "sprout-social"
+authKind: "credentials"
+category: "Ads & Social"
+providerDocsUrl: "https://api.sproutsocial.com/docs/"
+tagline: "Connect Sprout Social to pull profile and post analytics, read inbox messages and listening, and draft posts."
+---
+A Sprout Social API token from Settings, Global Features, API.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.sproutsocial.com"}]} />
+
+## What you need
+
+- A Sprout Social plan that includes API access (Advanced)
+- The account owner accepts Sprout's Analytics API terms on the API page once
+
+## Get your Sprout Social credentials
+
+<Steps>
+
+<Step>
+
+### Open Settings, Global Features, API
+
+In Sprout, open **Settings**, then **Global Features**, then **API**. If asked, accept Sprout's Analytics API terms of service.
+
+[Go to this page in Sprout Social](https://app.sproutsocial.com)
+
+<StepScreen console={{"name":"Sprout Social","theme":"light","brand":"#0CA750","sidebarDark":true,"nav":[{"label":"Inbox","icon":"Inbox"},{"label":"Publishing","icon":"Send"},{"label":"Reports","icon":"ChartColumn"},{"label":"Listening","icon":"Ear"},{"label":"Settings","icon":"Settings","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Social","actions":["Help"]}}} screen={{"url":"app.sproutsocial.com","sidebarActive":"Settings","breadcrumb":"Settings / Global Features / API","bodyTitle":"API","bodySubtitle":"Tokens for the Sprout API and its terms of service.","elements":[{"kind":"toolbar","buttons":[{"label":"Create API token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Create and copy a token
+
+Create an API token and copy it. Treat it like a password.
+
+[Go to this page in Sprout Social](https://app.sproutsocial.com)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Sprout Social connector, paste the token into **API token** and click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Sprout Social to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Sprout Social** to open **Connect Sprout Social**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="sprout-social" />
+
+**Check and connect.** As you paste, the form checks the credential with Sprout Social and shows the account it reached, and whether the key can make changes or is read-only. **Connect Sprout Social** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Sprout Social while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Sprout Social as Connected with your account name. Asking for your profiles lists them.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 or 403","cause":"The token is wrong, the API terms were not accepted, or the plan lacks API access.","fix":"Check Settings, Global Features, API, accept the terms and create a new token."},{"problem":"Empty analytics","cause":"The filter used the wrong profile ids or date format.","fix":"Use customer_profile_id values from list_profiles and ranges like reporting_period.in(2026-01-01...2026-01-31)."}]} />
+
+## Related links
+
+- [Sprout Social API documentation](https://api.sproutsocial.com/docs/)
+- [Sprout Social credentials screen](https://app.sproutsocial.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

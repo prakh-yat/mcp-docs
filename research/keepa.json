@@ -1,0 +1,51 @@
+{
+  "slug": "keepa",
+  "credentialSummary": "Your private Keepa API access key from keepa.com, under API. It needs a paid Keepa API subscription.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": ["A keepa.com account", "An active Keepa API subscription (sold by tokens per minute)"],
+  "console": {
+    "name": "Keepa",
+    "entryUrl": "https://keepa.com/#!api",
+    "theme": "light",
+    "brand": "#256A93",
+    "sidebarDark": false,
+    "topbar": { "search": true, "searchPlaceholder": "Search Amazon products", "account": "acme-seller", "actions": ["API"] },
+    "nav": [
+      { "label": "Deals", "icon": "Tag" },
+      { "label": "Product Finder", "icon": "Search" },
+      { "label": "Tracking", "icon": "Bell" },
+      { "label": "API", "icon": "Code", "section": "Settings" },
+      { "label": "Settings", "icon": "Settings", "section": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API page on keepa.com",
+      "body": "Sign in at keepa.com and choose **API** in the top menu.",
+      "url": "https://keepa.com/#!api",
+      "screen": {
+        "url": "keepa.com/#!api",
+        "sidebarActive": "API",
+        "breadcrumb": "API",
+        "bodyTitle": "Keepa API",
+        "bodySubtitle": "Your subscription, token balance and private access key.",
+        "elements": [
+          { "kind": "kv", "title": "API access", "rows": [["Private API access key", "••••••••••••••••"], ["Tokens per minute", "20"]] },
+          { "kind": "note", "text": "Without a subscription this page offers plans instead of a key." }
+        ]
+      }
+    },
+    { "title": "Copy your private API access key", "body": "Copy the **private API access key**. Treat it like a password: anyone with it spends your tokens.", "url": "https://keepa.com/#!api" },
+    { "title": "Paste it into Awwtomation", "body": "In Awwtomation, open the Keepa connector, paste the key into **API access key** and click **Connect**." }
+  ],
+  "scopeNotes": [{ "scope": "Token-metered access", "why": "Keepa keys have no scopes; every call spends tokens from your subscription. Awwtomation starts the connection read-only, which only affects price tracking changes." }],
+  "verify": "Awwtomation shows Keepa as Connected. Asking for your token balance returns tokens left and the refill rate.",
+  "troubleshooting": [
+    { "problem": "400 or 402 on every call", "cause": "The key is wrong or the API subscription has lapsed.", "fix": "Check the subscription on keepa.com under API and copy the key again." },
+    { "problem": "429 Too Many Requests", "cause": "The token balance ran out.", "fix": "Wait for tokens to refill, or ask for less data (history=0, fewer ASINs)." }
+  ],
+  "apiBaseUrl": "https://api.keepa.com",
+  "rateLimits": "Token-based: your plan's tokens per minute",
+  "sources": ["https://github.com/keepacom/api_backend", "https://keepa.com/#!api"]
+}

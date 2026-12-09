@@ -1,0 +1,88 @@
+---
+title: "Keepa"
+description: "Connect Keepa to read Amazon price and sales rank history, search products and deals, and track price drops. Step-by-step MCP setup for Claude and ChatGPT."
+slug: "keepa"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://keepa.com/#!api"
+tagline: "Connect Keepa to read Amazon price and sales rank history, search products and deals, and track price drops."
+---
+Your private Keepa API access key from keepa.com, under API. It needs a paid Keepa API subscription.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.keepa.com"},{"label":"Rate limits","value":"Token-based: your plan's tokens per minute"}]} />
+
+## What you need
+
+- A keepa.com account
+- An active Keepa API subscription (sold by tokens per minute)
+
+## Get your Keepa credentials
+
+<Steps>
+
+<Step>
+
+### Open the API page on keepa.com
+
+Sign in at keepa.com and choose **API** in the top menu.
+
+[Go to this page in Keepa](https://keepa.com/#!api)
+
+<StepScreen console={{"name":"Keepa","theme":"light","brand":"#256A93","sidebarDark":false,"nav":[{"label":"Deals","icon":"Tag"},{"label":"Product Finder","icon":"Search"},{"label":"Tracking","icon":"Bell"},{"label":"API","icon":"Code","section":"Settings"},{"label":"Settings","icon":"Settings","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search Amazon products","account":"acme-seller","actions":["API"]}}} screen={{"url":"keepa.com/#!api","sidebarActive":"API","breadcrumb":"API","bodyTitle":"Keepa API","bodySubtitle":"Your subscription, token balance and private access key.","elements":[{"kind":"kv","title":"API access","rows":[["Private API access key","••••••••••••••••"],["Tokens per minute","20"]]},{"kind":"note","text":"Without a subscription this page offers plans instead of a key."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy your private API access key
+
+Copy the **private API access key**. Treat it like a password: anyone with it spends your tokens.
+
+[Go to this page in Keepa](https://keepa.com/#!api)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Keepa connector, paste the key into **API access key** and click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Keepa to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Keepa** to open **Connect Keepa**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="keepa" />
+
+**Check and connect.** As you paste, the form checks the credential with Keepa and shows the account it reached, and whether the key can make changes or is read-only. **Connect Keepa** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Keepa while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Keepa as Connected. Asking for your token balance returns tokens left and the refill rate.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"400 or 402 on every call","cause":"The key is wrong or the API subscription has lapsed.","fix":"Check the subscription on keepa.com under API and copy the key again."},{"problem":"429 Too Many Requests","cause":"The token balance ran out.","fix":"Wait for tokens to refill, or ask for less data (history=0, fewer ASINs)."}]} />
+
+## Related links
+
+- [Keepa API documentation](https://keepa.com/#!api)
+- [Keepa credentials screen](https://keepa.com/#!api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

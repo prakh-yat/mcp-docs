@@ -1,0 +1,88 @@
+---
+title: "Shippit"
+description: "Connect Shippit to quote carriers, create and book orders, fetch labels, and track deliveries across Australia. MCP setup guide for Claude and ChatGPT."
+slug: "shippit"
+authKind: "credentials"
+category: "Shipping & Fulfilment"
+providerDocsUrl: "https://developer.shippit.com/dev_guide/using_apis/using_apis.html"
+tagline: "Connect Shippit to quote carriers, create and book orders, fetch labels, and track deliveries across Australia."
+---
+Your Shippit API key from Settings, Integrations.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://app.shippit.com/api/3"}]} />
+
+## What you need
+
+- A Shippit merchant account with carriers enabled and billing details added
+- A Shippit user who can open Settings
+
+## Get your Shippit credentials
+
+<Steps>
+
+<Step>
+
+### Open Settings, then Integrations
+
+In Shippit, open **Settings** and choose **Integrations**. Your API key is listed there.
+
+[Go to this page in Shippit](https://app.shippit.com)
+
+<StepScreen console={{"name":"Shippit","theme":"light","brand":"#5B21D9","sidebarDark":false,"nav":[{"label":"Orders","icon":"Inbox"},{"label":"Ready to ship","icon":"Printer"},{"label":"Shipments","icon":"Truck"},{"label":"Returns","icon":"Undo2"},{"label":"Analytics","icon":"ChartColumn"},{"label":"Settings","icon":"Settings","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search orders","account":"Acme Store","actions":["Help"]}}} screen={{"url":"app.shippit.com","sidebarActive":"Settings","breadcrumb":"Settings / Integrations","bodyTitle":"Integrations","bodySubtitle":"Connect Shippit to your store, warehouse and other apps.","elements":[{"kind":"kv","title":"API","rows":[["API key","••••••••••••••••"]]},{"kind":"note","text":"The key belongs to this merchant account."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the API key
+
+Copy the **API key**. Treat it like a password.
+
+[Go to this page in Shippit](https://app.shippit.com)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Shippit connector, paste the key into **API key** and click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Shippit to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Shippit** to open **Connect Shippit**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="shippit" />
+
+**Check and connect.** As you paste, the form checks the credential with Shippit and shows the account it reached, and whether the key can make changes or is read-only. **Connect Shippit** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Shippit while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Shippit as Connected with your store name. Asking for a quote to a postcode returns carrier prices.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The API key is wrong or was regenerated.","fix":"Copy the key again from Settings, Integrations."},{"problem":"403 Forbidden on the product catalogue","cause":"Catalogue permissions on the API key are off by default.","fix":"Ask Shippit support to enable the product catalogue permissions for your key."},{"problem":"422 on create order","cause":"A required field for the chosen courier is missing, such as receiver phone for express.","fix":"Read the details in the error, add the named fields and try again."}]} />
+
+## Related links
+
+- [Shippit API documentation](https://developer.shippit.com/dev_guide/using_apis/using_apis.html)
+- [Shippit credentials screen](https://app.shippit.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

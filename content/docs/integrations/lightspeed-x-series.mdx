@@ -1,0 +1,86 @@
+---
+title: "Lightspeed Retail X-Series"
+description: "Connect Lightspeed Retail X-Series to see sales, products, stock and customers across your stores from your AI. MCP setup guide for Claude and ChatGPT."
+slug: "lightspeed-x-series"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://x-series-api.lightspeedhq.com/docs/authorization"
+tagline: "Connect Lightspeed Retail X-Series to see sales, products, stock and customers across your stores from your AI."
+---
+Your store address and a personal token you create in Lightspeed under Setup, then Personal tokens.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://{domain_prefix}.retail.lightspeed.app/api/2026-10"}]} />
+
+## What you need
+
+- A Lightspeed Retail (X-Series) store on a plan that includes personal tokens (Plus and above)
+- An admin user in that store, since only admins can create personal tokens
+
+## Get your Lightspeed Retail X-Series credentials
+
+<Steps>
+
+<Step>
+
+### Open Setup, then Personal tokens
+
+Sign in to your store as an admin. Open **Setup** and choose **Personal tokens**.
+
+[Go to this page in Lightspeed Retail X-Series](https://secure.retail.lightspeed.app)
+
+<StepScreen console={{"name":"Lightspeed Retail","theme":"light","brand":"#e81c1c","sidebarDark":true,"nav":[{"label":"Home","icon":"Home"},{"label":"Sell","icon":"ShoppingCart"},{"label":"Sales","icon":"Receipt"},{"label":"Catalog","icon":"Package"},{"label":"Inventory","icon":"Boxes"},{"label":"Customers","icon":"Users"},{"label":"Setup","icon":"Settings","section":"Setup"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Store","actions":["Help"]}}} screen={{"url":"acmestore.retail.lightspeed.app/setup/personal_tokens","sidebarActive":"Setup","breadcrumb":"Setup / Personal tokens","bodyTitle":"Personal tokens","bodySubtitle":"Tokens that let a script or app act as you.","elements":[{"kind":"toolbar","buttons":[{"label":"Add personal token","primary":true,"mark":true}]},{"kind":"table","head":["Name","Expires","Created"],"rows":[["Reporting script","31 Mar 2027","2 Dec 2026"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Add a token and copy it
+
+Click **Add personal token**, name it **Awwtomation**, pick an expiry date and save. Copy the token straight away: it is shown once.
+
+</Step>
+
+<Step>
+
+### Paste the store address and token into Awwtomation
+
+In Awwtomation, open the Lightspeed Retail X-Series connector. Paste the address you sign in at (for example `acmestore.retail.lightspeed.app`) into **Store address** and the token into **Personal token**, then click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Lightspeed Retail X-Series to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Lightspeed Retail X-Series** to open **Connect Lightspeed Retail X-Series**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="lightspeed-x-series" />
+
+**Check and connect.** As you paste, the form checks the credential with Lightspeed Retail X-Series and shows the account it reached, and whether the key can make changes or is read-only. **Connect Lightspeed Retail X-Series** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Lightspeed Retail X-Series while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Lightspeed Retail X-Series as Connected with your store name. Asking for today's sales lists them.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The token expired, was deleted, or belongs to another store.","fix":"Create a new token under Setup, Personal tokens, and reconnect with the same store's address."},{"problem":"No store answers at that address","cause":"The store address is mistyped.","fix":"Copy the address from your browser while signed in to Lightspeed, for example acmestore.retail.lightspeed.app."},{"problem":"No Personal tokens page under Setup","cause":"Your plan does not include personal tokens, or you are not an admin.","fix":"Sign in as an admin, or ask Lightspeed about a plan that includes them."}]} />
+
+## Related links
+
+- [Lightspeed Retail X-Series API documentation](https://x-series-api.lightspeedhq.com/docs/authorization)
+- [Lightspeed Retail X-Series credentials screen](https://secure.retail.lightspeed.app)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

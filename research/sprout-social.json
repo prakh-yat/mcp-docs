@@ -1,0 +1,48 @@
+{
+  "slug": "sprout-social",
+  "credentialSummary": "A Sprout Social API token from Settings, Global Features, API.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": ["A Sprout Social plan that includes API access (Advanced)", "The account owner accepts Sprout's Analytics API terms on the API page once"],
+  "console": {
+    "name": "Sprout Social",
+    "entryUrl": "https://app.sproutsocial.com",
+    "theme": "light",
+    "brand": "#0CA750",
+    "sidebarDark": true,
+    "topbar": { "search": true, "searchPlaceholder": "Search", "account": "Acme Social", "actions": ["Help"] },
+    "nav": [
+      { "label": "Inbox", "icon": "Inbox" },
+      { "label": "Publishing", "icon": "Send" },
+      { "label": "Reports", "icon": "ChartColumn" },
+      { "label": "Listening", "icon": "Ear" },
+      { "label": "Settings", "icon": "Settings", "section": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Settings, Global Features, API",
+      "body": "In Sprout, open **Settings**, then **Global Features**, then **API**. If asked, accept Sprout's Analytics API terms of service.",
+      "url": "https://app.sproutsocial.com",
+      "screen": {
+        "url": "app.sproutsocial.com",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / Global Features / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Tokens for the Sprout API and its terms of service.",
+        "elements": [{ "kind": "toolbar", "buttons": [{ "label": "Create API token", "primary": true, "mark": true }] }]
+      }
+    },
+    { "title": "Create and copy a token", "body": "Create an API token and copy it. Treat it like a password.", "url": "https://app.sproutsocial.com" },
+    { "title": "Paste it into Awwtomation", "body": "In Awwtomation, open the Sprout Social connector, paste the token into **API token** and click **Connect**." }
+  ],
+  "scopeNotes": [{ "scope": "Account access", "why": "The token reads the account's profiles, reports, messages and listening, and can create posts. Awwtomation still starts the connection read-only." }],
+  "verify": "Awwtomation shows Sprout Social as Connected with your account name. Asking for your profiles lists them.",
+  "troubleshooting": [
+    { "problem": "401 or 403", "cause": "The token is wrong, the API terms were not accepted, or the plan lacks API access.", "fix": "Check Settings, Global Features, API, accept the terms and create a new token." },
+    { "problem": "Empty analytics", "cause": "The filter used the wrong profile ids or date format.", "fix": "Use customer_profile_id values from list_profiles and ranges like reporting_period.in(2026-01-01...2026-01-31)." }
+  ],
+  "apiBaseUrl": "https://api.sproutsocial.com",
+  "rateLimits": null,
+  "sources": ["https://api.sproutsocial.com/docs/"]
+}

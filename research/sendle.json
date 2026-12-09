@@ -1,0 +1,50 @@
+{
+  "slug": "sendle",
+  "credentialSummary": "Your Sendle ID and API key from Settings, API in the Sendle dashboard.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": ["A Sendle account in Australia, the US or Canada", "A payment method on the account, so booked orders can be charged"],
+  "console": {
+    "name": "Sendle",
+    "entryUrl": "https://app.sendle.com/dashboard",
+    "theme": "light",
+    "brand": "#FF6800",
+    "sidebarDark": true,
+    "topbar": { "search": true, "searchPlaceholder": "Search parcels", "account": "Acme Store", "actions": ["Help"] },
+    "nav": [
+      { "label": "Send a parcel", "icon": "Send" },
+      { "label": "Parcels", "icon": "Package" },
+      { "label": "Returns", "icon": "Undo2" },
+      { "label": "Settings", "icon": "Settings", "section": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Settings, then API",
+      "body": "In the Sendle dashboard, open **Settings** and choose the **API** tab. Accept the API licensing and usage terms and click **Enable API access** to see your **Sendle ID** and **API key**.",
+      "url": "https://app.sendle.com/dashboard",
+      "screen": {
+        "url": "app.sendle.com/dashboard",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Connect Sendle to your store and other tools.",
+        "elements": [
+          { "kind": "kv", "title": "API", "rows": [["Sendle ID", "acme_store"], ["API key", "••••••••••••••••"]] },
+          { "kind": "toolbar", "buttons": [{ "label": "Enable API access", "mark": true }] }
+        ]
+      }
+    },
+    { "title": "Copy the Sendle ID and API key", "body": "Copy both values. Generating a new key retires the old one.", "url": "https://app.sendle.com/dashboard" },
+    { "title": "Paste both into Awwtomation", "body": "In Awwtomation, open the Sendle connector, fill in **Sendle ID** and **API key**, then click **Connect**." }
+  ],
+  "scopeNotes": [{ "scope": "Full account access", "why": "Sendle keys have no scopes. One key books, cancels and tracks parcels for the account. Awwtomation still starts the connection read-only." }],
+  "verify": "Awwtomation shows Sendle as Connected with your Sendle ID. Asking for a quote to a postcode returns Sendle's products and prices.",
+  "troubleshooting": [
+    { "problem": "401 Unauthorized", "cause": "The Sendle ID and API key do not match, or the key was regenerated.", "fix": "Copy both again from Settings, API." },
+    { "problem": "Order rejected for payment", "cause": "The account has no payment method or credit for booking.", "fix": "Add a payment method in the Sendle dashboard, then book again." }
+  ],
+  "apiBaseUrl": "https://api.sendle.com/api",
+  "rateLimits": null,
+  "sources": ["https://developers.sendle.com/reference"]
+}

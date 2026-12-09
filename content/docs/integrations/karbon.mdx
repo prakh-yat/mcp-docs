@@ -1,0 +1,88 @@
+---
+title: "Karbon"
+description: "Connect Karbon to manage clients, work items, time, invoices and payments for your accounting practice. Step-by-step MCP setup for Claude and ChatGPT."
+slug: "karbon"
+authKind: "credentials"
+category: "Finance & Billing"
+providerDocsUrl: "https://developers.karbonhq.com/guides/authentication/"
+tagline: "Connect Karbon to manage clients, work items, time, invoices and payments for your accounting practice."
+---
+The Application ID and Access Key of your firm's API application, from Settings, API Applications in Karbon.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.karbonhq.com"}]} />
+
+## What you need
+
+- A Karbon Business or Enterprise plan, which includes API access
+- A Karbon admin who can open Settings, API Applications. Firms have one API application
+
+## Get your Karbon credentials
+
+<Steps>
+
+<Step>
+
+### Open Settings, then API Applications
+
+In Karbon, open **Settings** and choose **API Applications**. API access is self-service on Business and Enterprise plans.
+
+[Go to this page in Karbon](https://app2.karbonhq.com)
+
+<StepScreen console={{"name":"Karbon","theme":"light","brand":"#111111","sidebarDark":true,"nav":[{"label":"Triage","icon":"Inbox"},{"label":"My Week","icon":"Calendar"},{"label":"Work","icon":"Briefcase"},{"label":"Contacts","icon":"Users"},{"label":"Billing","icon":"Receipt"},{"label":"Settings","icon":"Settings","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search Karbon","account":"Smith & Co","actions":["Help"]}}} screen={{"url":"app2.karbonhq.com","sidebarActive":"Settings","breadcrumb":"Settings / API Applications","bodyTitle":"API Applications","bodySubtitle":"Your firm's API application and its credentials.","elements":[{"kind":"kv","title":"Application","rows":[["Application ID","••••••••••••"],["Access Key","••••••••••••"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Application ID and Access Key
+
+Copy both values. Together they give full API access to your firm's Karbon, so keep them private.
+
+[Go to this page in Karbon](https://app2.karbonhq.com)
+
+</Step>
+
+<Step>
+
+### Paste both into Awwtomation
+
+In Awwtomation, open the Karbon connector, fill in **Application ID** and **Access Key**, then click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Karbon to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Karbon** to open **Connect Karbon**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="karbon" />
+
+**Check and connect.** As you paste, the form checks the credential with Karbon and shows the account it reached, and whether the key can make changes or is read-only. **Connect Karbon** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Karbon while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Karbon as Connected with your firm name. Asking for work items due this week lists them.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The Application ID and Access Key do not match, or the plan lacks API access.","fix":"Copy both again from Settings, API Applications, and check the plan."},{"problem":"Filter returns nothing","cause":"OData filters need exact field names and quoted strings.","fix":"Use forms like $filter=PrimaryStatus eq 'In Progress' or contains(FullName,'Lee')."}]} />
+
+## Related links
+
+- [Karbon API documentation](https://developers.karbonhq.com/guides/authentication/)
+- [Karbon credentials screen](https://app2.karbonhq.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

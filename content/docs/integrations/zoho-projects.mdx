@@ -1,0 +1,132 @@
+---
+title: "Zoho Projects"
+description: "Connect Zoho Projects to manage projects, tasks, issues, milestones and time logs from your AI. Setup guide for Claude, ChatGPT and other MCP clients."
+slug: "zoho-projects"
+authKind: "oauth"
+category: "Productivity & Docs"
+providerDocsUrl: "https://projects.zoho.com/api-docs"
+tagline: "Connect Zoho Projects to manage projects, tasks, issues, milestones and time logs from your AI."
+---
+You paste the Client ID and Client secret of a Server-based Application you register in the Zoho API Console, then sign in with Zoho and pick the Zoho Projects portal to connect. When Awwtomation's own Zoho app is switched on, you just sign in.
+
+<FactRow items={[{"label":"Setup time","value":"6 min"},{"label":"Auth","value":"OAuth authorization"},{"label":"API base URL","value":"https://projects.zoho.com/api/v3"},{"label":"Rate limits","value":"Each Zoho Projects API can be called 200 times in a 2-minute window, counted per endpoint. Responses carry RateLimit-Remaining and Retry-After headers."}]} />
+
+## What you need
+
+- A Zoho Projects portal on any plan, the free one included.
+- A Zoho Projects user whose profile can see what the AI should work with. An admin reaches everything.
+- Knowing which Zoho data center your account lives in: the domain you sign in at, such as zoho.com, zoho.eu, zoho.in or zoho.com.au.
+- Awwtomation's callback URL from the connect form: https://app.awwtomation.com/api/providers/zoho-projects/callback
+
+## Get your Zoho Projects credentials
+
+<Steps>
+
+<Step>
+
+### Open the API Console for your data center
+
+Sign in at **api-console.zoho.com** as the Zoho user whose Zoho Projects access the AI should have. If your Zoho account lives in another data center, use that data center's console instead, for example **api-console.zoho.eu**, **api-console.zoho.in** or **api-console.zoho.com.au**. Click **Get Started** on your first visit, or **Add Client** if you already have clients.
+
+[Go to this page in Zoho Projects](https://api-console.zoho.com/)
+
+<StepScreen console={{"name":"Zoho API Console","theme":"light","brand":"#006EB9","sidebarDark":false,"nav":[{"label":"Applications","icon":"LayoutGrid","section":"API Console"},{"label":"Client Details","icon":"FileText","section":"Awwtomation"},{"label":"Client Secret","icon":"KeyRound","section":"Awwtomation"},{"label":"Settings","icon":"Settings","section":"Awwtomation"}],"topbar":{"search":false,"account":"ops@acme.com","actions":["Help"]}}} screen={{"url":"api-console.zoho.com","sidebarActive":"Applications","breadcrumb":"API Console / Applications","bodyTitle":"Applications","bodySubtitle":"Clients registered to call Zoho APIs with OAuth 2.0.","elements":[{"kind":"toolbar","buttons":[{"label":"Add Client","primary":true,"mark":true}]},{"kind":"table","head":["Client name","Client type","Client ID"],"rows":[[{"t":"Reporting script","sub":"Created Mar 4, 2026"},{"pill":"Self Client","tone":"neutral"},"1000.7Q2L****WK9T"]]},{"kind":"note","text":"The console shows the clients of the data center you signed in to. A client made at api-console.zoho.eu does not appear at api-console.zoho.com."}]}} />
+
+</Step>
+
+<Step>
+
+### Choose Server-based Applications
+
+Pick **Server-based Applications** and click **Create Now**. Awwtomation signs you in through a redirect, so the other client types, Self Client included, cannot complete the connection.
+
+[Go to this page in Zoho Projects](https://api-console.zoho.com/)
+
+<StepScreen console={{"name":"Zoho API Console","theme":"light","brand":"#006EB9","sidebarDark":false,"nav":[{"label":"Applications","icon":"LayoutGrid","section":"API Console"},{"label":"Client Details","icon":"FileText","section":"Awwtomation"},{"label":"Client Secret","icon":"KeyRound","section":"Awwtomation"},{"label":"Settings","icon":"Settings","section":"Awwtomation"}],"topbar":{"search":false,"account":"ops@acme.com","actions":["Help"]}}} screen={{"url":"api-console.zoho.com/add","sidebarActive":"Applications","breadcrumb":"API Console / Applications / Choose a client type","bodyTitle":"Choose a client type","bodySubtitle":"The client type decides how users authorize your application.","elements":[{"kind":"table","head":["Client type","Use it for"],"rows":[[{"t":"Client-based Applications"},"Apps that run only in the browser"],[{"t":"Server-based Applications","sub":"Pick this one"},"Web apps with a server that redirect users to Zoho to authorize"],[{"t":"Mobile-based Applications"},"Apps on phones and tablets"],[{"t":"Non-browser Mobile Applications"},"Devices without a browser, such as smart TVs"],[{"t":"Self Client"},"Back-end scripts with no redirect"]]},{"kind":"toolbar","buttons":[{"label":"Create Now","primary":true,"mark":true}]},{"kind":"note","text":"Server-based Applications is the only type that accepts Awwtomation's redirect URL."}]}} />
+
+</Step>
+
+<Step>
+
+### Name the client and add Awwtomation's redirect URI
+
+Enter a **Client Name** such as `Awwtomation` and any **Homepage URL**, for example `https://app.awwtomation.com`. Paste `https://app.awwtomation.com/api/providers/zoho-projects/callback` into **Authorized Redirect URI**, then click **Create**.
+
+[Go to this page in Zoho Projects](https://api-console.zoho.com/)
+
+<StepScreen console={{"name":"Zoho API Console","theme":"light","brand":"#006EB9","sidebarDark":false,"nav":[{"label":"Applications","icon":"LayoutGrid","section":"API Console"},{"label":"Client Details","icon":"FileText","section":"Awwtomation"},{"label":"Client Secret","icon":"KeyRound","section":"Awwtomation"},{"label":"Settings","icon":"Settings","section":"Awwtomation"}],"topbar":{"search":false,"account":"ops@acme.com","actions":["Help"]}}} screen={{"url":"api-console.zoho.com/add","sidebarActive":"Applications","breadcrumb":"API Console / Applications / Server-based Applications","bodyTitle":"Server-based Applications","bodySubtitle":"Enter the client's details.","elements":[{"kind":"panel","title":"Client details","fields":[{"label":"Client Name","value":"Awwtomation","mono":false},{"label":"Homepage URL","value":"https://app.awwtomation.com","mono":true},{"label":"Authorized Redirect URI","value":"https://app.awwtomation.com/api/providers/zoho-projects/callback","mono":true}],"buttons":[{"label":"Create","primary":true,"mark":true},{"label":"Cancel","primary":false}]},{"kind":"note","text":"Zoho matches the redirect URI exactly, so paste it from the Awwtomation connect form rather than typing it."}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Client Secret
+
+Open the **Client Secret** tab and copy **Client ID** (it starts with `1000.`) and **Client Secret**. You only need the **Settings** tab if people in other data centers will sign in through this client: there you can turn on Multi-DC and tick their data centers.
+
+[Go to this page in Zoho Projects](https://api-console.zoho.com/)
+
+<StepScreen console={{"name":"Zoho API Console","theme":"light","brand":"#006EB9","sidebarDark":false,"nav":[{"label":"Applications","icon":"LayoutGrid","section":"API Console"},{"label":"Client Details","icon":"FileText","section":"Awwtomation"},{"label":"Client Secret","icon":"KeyRound","section":"Awwtomation"},{"label":"Settings","icon":"Settings","section":"Awwtomation"}],"topbar":{"search":false,"account":"ops@acme.com","actions":["Help"]}}} screen={{"url":"api-console.zoho.com/client/1000.X8RT****MQ2Z","sidebarActive":"Client Secret","breadcrumb":"API Console / Awwtomation / Client Secret","bodyTitle":"Awwtomation","bodySubtitle":"Server-based Applications","tabs":{"items":["Client Details","Client Secret","Settings"],"active":"Client Secret"},"elements":[{"kind":"kv","title":"Client Secret","rows":[["Client ID","1000.X8RT****MQ2Z"],["Client Secret","4c1f****b07e"]]},{"kind":"note","text":"The Client ID stays the same in every data center; with Multi-DC on, Zoho can give each data center its own secret."}]}} />
+
+</Step>
+
+<Step>
+
+### Paste both values into Awwtomation, sign in and pick the portal
+
+In Awwtomation, paste the values into **Client ID** and **Client secret**. Only if you created the client outside zoho.com, open **More options** and type that data center into **Zoho data center**, for example `EU`, `IN` or `AU`. Click **Sign in with Zoho** and accept the permissions. If you have several Zoho Projects portals, Zoho asks you to choose one on its consent screen: choose the one you want here, because the sign-in only works for that one. Awwtomation then lists the portal: pick it and the workspace it belongs in.
+
+</Step>
+
+</Steps>
+
+## Add Zoho Projects to Awwtomation
+
+<Callout type="info" title="One-click sign-in">
+  Awwtomation can connect Zoho Projects through its own Zoho app. When the form says **One click, no setup**, click **Connect Zoho**, sign in and approve: there is nothing to copy and the credential steps above do not apply. When it says **Coming soon: one-click**, fill in the form below. To use an app you control even when one click is on, open **Advanced: use your own app** and enter its details there.
+</Callout>
+
+In the Awwtomation app, open **Marketplace** and pick **Zoho Projects** to open **Connect Zoho Projects**.
+
+**Your app.** Fill in the form:
+
+<ConnectFields slug="zoho-projects" />
+
+<CallbackUrl slug="zoho-projects" />
+
+**Accounts.** The form has no workspace step: you choose the portals to connect, and the workspace each one goes in, after you sign in.
+
+**Connect.** Click **Sign in with Zoho**, sign in to Zoho Projects and approve the request. Zoho Projects signs in with OAuth, so an Owner or Admin has to connect it.
+
+### Choose the portals to connect
+
+After you sign in, Awwtomation lists the portals this login can reach under **Select portals to connect**. Tick the ones you want, choose a workspace for each (or **New workspace…**), then click **Connect**. Each portal becomes its own connection, so you can share and limit them separately. [How one sign-in covers several accounts](/docs/concepts/connections/#one-sign-in-several-accounts).
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. A connection made in one click may only hold read permission at Zoho Projects; the switch then shows **Grant write access at Zoho Projects**, which sends you to approve the extra permission first. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  When the form asks for credentials, **Set it up with my AI** gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Zoho Projects while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Scopes Awwtomation asks for
+
+Zoho Projects shows these scopes on its consent screen when you approve the connection.
+
+<Scopes slug="zoho-projects" notes={[{"scope":"ZohoFiles.files.READ","why":"Reads files attached in Zoho Projects."},{"scope":"ZohoProjects.bugs.READ","why":"Reads bugs in Zoho Projects."},{"scope":"ZohoProjects.bulk.READ","why":"Reads bulk in Zoho Projects."},{"scope":"ZohoProjects.clients.READ","why":"Reads clients in Zoho Projects."},{"scope":"ZohoProjects.custom_fields.READ","why":"Reads custom fields in Zoho Projects."},{"scope":"ZohoProjects.documents.READ","why":"Reads documents in Zoho Projects."},{"scope":"ZohoProjects.events.READ","why":"Reads events in Zoho Projects."},{"scope":"ZohoProjects.extensions.READ","why":"Reads extensions in Zoho Projects."},{"scope":"ZohoProjects.forums.READ","why":"Reads forums in Zoho Projects."},{"scope":"ZohoProjects.integrations.READ","why":"Reads integrations in Zoho Projects."},{"scope":"ZohoProjects.leave.READ","why":"Reads leave in Zoho Projects."},{"scope":"ZohoProjects.milestones.READ","why":"Reads milestones in Zoho Projects."},{"scope":"ZohoProjects.portals.READ","why":"Reads portals in Zoho Projects."},{"scope":"ZohoProjects.projectgroups.READ","why":"Reads projectgroups in Zoho Projects."},{"scope":"ZohoProjects.projects.READ","why":"Reads projects in Zoho Projects."},{"scope":"ZohoProjects.skillset.READ","why":"Reads skillset in Zoho Projects."},{"scope":"ZohoProjects.status.READ","why":"Reads status in Zoho Projects."},{"scope":"ZohoProjects.tags.READ","why":"Reads tags in Zoho Projects."},{"scope":"ZohoProjects.tasklists.READ","why":"Reads tasklists in Zoho Projects."},{"scope":"ZohoProjects.tasks.READ","why":"Reads tasks in Zoho Projects."},{"scope":"ZohoProjects.teams.READ","why":"Reads teams in Zoho Projects."},{"scope":"ZohoProjects.timesheets.READ","why":"Reads timesheets in Zoho Projects."},{"scope":"ZohoProjects.users.READ","why":"Reads users in Zoho Projects."},{"scope":"ZohoSearch.securesearch.READ","why":"Search across Zoho Projects."},{"scope":"WorkDrive.files.ALL","why":"Documents in Zoho WorkDrive, used by the documents tools."},{"scope":"WorkDrive.workspace.ALL","why":"Documents in Zoho WorkDrive, used by the documents tools."},{"scope":"Workdrive.team.ALL","why":"Reads files attached in Zoho Projects."},{"scope":"ZohoProjects.bugs.CREATE","why":"Creates bugs in Zoho Projects."},{"scope":"ZohoProjects.bugs.DELETE","why":"Deletes bugs in Zoho Projects."},{"scope":"ZohoProjects.bugs.UPDATE","why":"Changes bugs in Zoho Projects."},{"scope":"ZohoProjects.clients.CREATE","why":"Creates clients in Zoho Projects."},{"scope":"ZohoProjects.clients.DELETE","why":"Deletes clients in Zoho Projects."},{"scope":"ZohoProjects.clients.UPDATE","why":"Changes clients in Zoho Projects."},{"scope":"ZohoProjects.custom_fields.CREATE","why":"Creates custom fields in Zoho Projects."},{"scope":"ZohoProjects.custom_fields.DELETE","why":"Deletes custom fields in Zoho Projects."},{"scope":"ZohoProjects.custom_fields.UPDATE","why":"Changes custom fields in Zoho Projects."},{"scope":"ZohoProjects.custom_functions.custom","why":"Uses custom functions in Zoho Projects."},{"scope":"ZohoProjects.documents.CREATE","why":"Creates documents in Zoho Projects."},{"scope":"ZohoProjects.documents.DELETE","why":"Deletes documents in Zoho Projects."},{"scope":"ZohoProjects.documents.UPDATE","why":"Changes documents in Zoho Projects."},{"scope":"ZohoProjects.events.CREATE","why":"Creates events in Zoho Projects."},{"scope":"ZohoProjects.events.DELETE","why":"Deletes events in Zoho Projects."},{"scope":"ZohoProjects.events.UPDATE","why":"Changes events in Zoho Projects."},{"scope":"ZohoProjects.extensions.CREATE","why":"Creates extensions in Zoho Projects."},{"scope":"ZohoProjects.extensions.DELETE","why":"Deletes extensions in Zoho Projects."},{"scope":"ZohoProjects.extensions.UPDATE","why":"Changes extensions in Zoho Projects."},{"scope":"ZohoProjects.forums.CREATE","why":"Creates forums in Zoho Projects."},{"scope":"ZohoProjects.forums.DELETE","why":"Deletes forums in Zoho Projects."},{"scope":"ZohoProjects.forums.UPDATE","why":"Changes forums in Zoho Projects."},{"scope":"ZohoProjects.leave.CREATE","why":"Creates leave in Zoho Projects."},{"scope":"ZohoProjects.leave.DELETE","why":"Deletes leave in Zoho Projects."},{"scope":"ZohoProjects.leave.UPDATE","why":"Changes leave in Zoho Projects."},{"scope":"ZohoProjects.milestones.CREATE","why":"Creates milestones in Zoho Projects."},{"scope":"ZohoProjects.milestones.DELETE","why":"Deletes milestones in Zoho Projects."},{"scope":"ZohoProjects.milestones.UPDATE","why":"Changes milestones in Zoho Projects."},{"scope":"ZohoProjects.portals.CREATE","why":"Creates portals in Zoho Projects."},{"scope":"ZohoProjects.portals.DELETE","why":"Deletes portals in Zoho Projects."},{"scope":"ZohoProjects.portals.UPDATE","why":"Changes portals in Zoho Projects."},{"scope":"ZohoProjects.projectgroups.CREATE","why":"Creates projectgroups in Zoho Projects."},{"scope":"ZohoProjects.projectgroups.DELETE","why":"Deletes projectgroups in Zoho Projects."},{"scope":"ZohoProjects.projectgroups.UPDATE","why":"Changes projectgroups in Zoho Projects."},{"scope":"ZohoProjects.projects.CREATE","why":"Creates projects in Zoho Projects."},{"scope":"ZohoProjects.projects.DELETE","why":"Deletes projects in Zoho Projects."},{"scope":"ZohoProjects.projects.UPDATE","why":"Changes projects in Zoho Projects."},{"scope":"ZohoProjects.skillset.CREATE","why":"Creates skillset in Zoho Projects."},{"scope":"ZohoProjects.skillset.DELETE","why":"Deletes skillset in Zoho Projects."},{"scope":"ZohoProjects.skillset.UPDATE","why":"Changes skillset in Zoho Projects."},{"scope":"ZohoProjects.status.CREATE","why":"Creates status in Zoho Projects."},{"scope":"ZohoProjects.tags.CREATE","why":"Creates tags in Zoho Projects."},{"scope":"ZohoProjects.tags.DELETE","why":"Deletes tags in Zoho Projects."},{"scope":"ZohoProjects.tags.UPDATE","why":"Changes tags in Zoho Projects."},{"scope":"ZohoProjects.tasklists.CREATE","why":"Creates tasklists in Zoho Projects."},{"scope":"ZohoProjects.tasklists.DELETE","why":"Deletes tasklists in Zoho Projects."},{"scope":"ZohoProjects.tasklists.UPDATE","why":"Changes tasklists in Zoho Projects."},{"scope":"ZohoProjects.tasks.CREATE","why":"Creates tasks in Zoho Projects."},{"scope":"ZohoProjects.tasks.DELETE","why":"Deletes tasks in Zoho Projects."},{"scope":"ZohoProjects.tasks.UPDATE","why":"Changes tasks in Zoho Projects."},{"scope":"ZohoProjects.teams.CREATE","why":"Creates teams in Zoho Projects."},{"scope":"ZohoProjects.teams.DELETE","why":"Deletes teams in Zoho Projects."},{"scope":"ZohoProjects.teams.UPDATE","why":"Changes teams in Zoho Projects."},{"scope":"ZohoProjects.timesheets.CREATE","why":"Creates timesheets in Zoho Projects."},{"scope":"ZohoProjects.timesheets.DELETE","why":"Deletes timesheets in Zoho Projects."},{"scope":"ZohoProjects.timesheets.UPDATE","why":"Changes timesheets in Zoho Projects."},{"scope":"ZohoProjects.users.CREATE","why":"Creates users in Zoho Projects."},{"scope":"ZohoProjects.users.DELETE","why":"Deletes users in Zoho Projects."},{"scope":"ZohoProjects.users.UPDATE","why":"Changes users in Zoho Projects."}]} />
+
+## Check the connection
+
+Awwtomation shows Zoho Projects as Connected under your portal's name, and asking for your open tasks lists them.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"\"Zoho did not accept the Client ID and Client secret for the United States data center\"","cause":"The client was created in another data center's console, such as api-console.zoho.eu, while **Zoho data center** was left empty, or one of the values was mistyped.","fix":"Type that data center (EU, IN, AU, JP, CA, SA, UK, AE, SG or CN) into **Zoho data center** under **More options**, or turn on Multi-DC on the client's **Settings** tab. Recopy both values from the **Client Secret** tab."},{"problem":"\"Zoho rejected the redirect URI\"","cause":"The client's **Authorized Redirect URI** does not exactly match Awwtomation's callback.","fix":"Open the client in the API Console, correct **Authorized Redirect URI** on the **Client Details** tab to `https://app.awwtomation.com/api/providers/zoho-projects/callback`, save, and connect again."},{"problem":"\"The Zoho sign-in expired before it could be completed\"","cause":"Zoho's authorization codes last two minutes, and the consent screen was left open too long.","fix":"Click **Sign in with Zoho** again and accept the consent screen without waiting."},{"problem":"\"This Zoho account has no Zoho Projects portal\"","cause":"You signed in with a Zoho account that has no Zoho Projects portal in that data center.","fix":"Sign in with the Zoho account you use for Zoho Projects."},{"problem":"\"This Zoho sign-in no longer reaches the chosen Zoho Projects portal\"","cause":"Your user was removed from the portal, or the portal was closed.","fix":"Connect again and pick a portal you still belong to."},{"problem":"\"Zoho Projects refused to list your portals\"","cause":"A permission was unticked on Zoho's consent screen, or the account does not use Zoho Projects.","fix":"Connect again and accept every permission on the consent screen."},{"problem":"A working connection stops with \"Zoho no longer accepts this connection's authorization\"","cause":"The refresh token was revoked, the password changed, or more than 20 connections were made for the same Zoho user, which makes Zoho retire the oldest.","fix":"Disconnect and reconnect Zoho Projects."},{"problem":"A tool says this portal has used its API credits for today","cause":"Zoho Projects counts API credits per portal per day, by edition and number of users, and resets them at midnight in its data center's time zone. Reading one record costs 1 credit and a list costs 3 or more, rising the deeper it reaches.","fix":"Wait for the reset, filter lists rather than paging deep, or ask your Zoho Projects super admin to buy more credits. **Setup, Developer Space, APIs** shows what has been used."},{"problem":"429 Too Many Requests","cause":"Zoho allows each API 200 calls per 2 minutes.","fix":"Wait for the time Zoho names, and use per_page up to 200 instead of many small pages."}]} />
+
+## Related links
+
+- [Zoho Projects API documentation](https://projects.zoho.com/api-docs)
+- [Zoho Projects credentials screen](https://api-console.zoho.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

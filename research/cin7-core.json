@@ -1,0 +1,158 @@
+{
+  "slug": "cin7-core",
+  "credentialSummary": "Your Cin7 Core Account ID and the Key of an API application you add under Integrations, API. Both sit on the same page.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Cin7 Core account (trial accounts work too). This is Cin7 Core, formerly DEAR Inventory, not Cin7 Omni",
+    "A Cin7 Core user who can open Integrations, usually an administrator"
+  ],
+  "console": {
+    "name": "Cin7 Core",
+    "entryUrl": "https://inventory.dearsystems.com/ExternalAPI",
+    "theme": "light",
+    "brand": "#0B3B8C",
+    "sidebarDark": true,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search products, sales, purchases",
+      "account": "Acme Wholesale",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "House"
+      },
+      {
+        "label": "Sale",
+        "icon": "ShoppingCart"
+      },
+      {
+        "label": "Purchase",
+        "icon": "Truck"
+      },
+      {
+        "label": "Inventory",
+        "icon": "Boxes"
+      },
+      {
+        "label": "Production",
+        "icon": "Factory"
+      },
+      {
+        "label": "Reports",
+        "icon": "ChartColumn"
+      },
+      {
+        "label": "Integrations",
+        "icon": "Plug",
+        "section": "Settings"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings",
+        "section": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Integrations, then API",
+      "body": "In Cin7 Core, open **Integrations** and choose **API**. The direct link is `inventory.dearsystems.com/ExternalAPI`.",
+      "url": "https://inventory.dearsystems.com/ExternalAPI",
+      "screen": {
+        "url": "inventory.dearsystems.com/ExternalAPI",
+        "sidebarActive": "Integrations",
+        "breadcrumb": "Integrations / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Applications that can reach this company's data through the Cin7 Core API.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "+",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Application",
+              "Key",
+              ""
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Shopify sync",
+                  "sub": "Created 4 Feb 2026"
+                },
+                "••••••••-••••",
+                "Delete"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Your Account ID is shown at the top of this page."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Add an API application for Awwtomation",
+      "body": "Click **+**, name the application **Awwtomation** and save. Each application gets its own Key and its own rate limit, so a separate one keeps Awwtomation from slowing your other integrations.",
+      "url": "https://inventory.dearsystems.com/ExternalAPI"
+    },
+    {
+      "title": "Copy the Account ID and the Key",
+      "body": "Copy the **Account ID** from the top of the page and the new application's **Key**. Treat both like a password: together they open your Cin7 Core company.",
+      "url": "https://inventory.dearsystems.com/ExternalAPI"
+    },
+    {
+      "title": "Paste both into Awwtomation",
+      "body": "In Awwtomation, open the Cin7 Core connector, put the Account ID in **Account ID** and the Key in **Application Key**, then click **Connect**."
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Full company access",
+      "why": "Cin7 Core API applications have no scope checkboxes. One key reaches products, stock, sales, purchases and settings for that company. Awwtomation still starts the connection read-only."
+    }
+  ],
+  "verify": "Awwtomation shows Cin7 Core as Connected with your company name. Asking for stock on hand returns your products and locations.",
+  "troubleshooting": [
+    {
+      "problem": "401 or 403 Incorrect credentials",
+      "cause": "The Account ID and Key come from different companies, or the API application was deleted.",
+      "fix": "Open Integrations, API in the company you want to connect and copy both values from that one page again."
+    },
+    {
+      "problem": "Account ID rejected before connecting",
+      "cause": "Something other than the Account ID was pasted, such as the company name.",
+      "fix": "The Account ID is a GUID like 704ef231-cd93-49c9-a201-26b4b5d0d35b, shown at the top of Integrations, API."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Cin7 Core allows 60 calls a minute per API application, and another integration may be sharing the same key.",
+      "fix": "Give Awwtomation its own API application. Requests that hit the limit are retried automatically."
+    },
+    {
+      "problem": "You use Cin7 Omni",
+      "cause": "Cin7 Omni is a different product with a different API.",
+      "fix": "Use the Cin7 Omni connector in Awwtomation instead."
+    }
+  ],
+  "apiBaseUrl": "https://inventory.dearsystems.com/ExternalApi/v2",
+  "rateLimits": "60 calls a minute per API application",
+  "sources": [
+    "https://dearinventory.docs.apiary.io/",
+    "https://inventory.dearsystems.com/ExternalAPI"
+  ]
+}

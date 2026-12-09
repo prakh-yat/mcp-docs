@@ -1,0 +1,52 @@
+{
+  "slug": "manychat",
+  "credentialSummary": "The Manychat API key from Settings, API. The API is part of Manychat Pro.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": ["A Manychat account on Pro", "Admin access to the account's Settings"],
+  "console": {
+    "name": "Manychat",
+    "entryUrl": "https://app.manychat.com",
+    "theme": "light",
+    "brand": "#0084FF",
+    "sidebarDark": true,
+    "topbar": { "search": true, "searchPlaceholder": "Search contacts", "account": "Acme Studio", "actions": ["Help"] },
+    "nav": [
+      { "label": "Home", "icon": "House" },
+      { "label": "Contacts", "icon": "Users" },
+      { "label": "Automation", "icon": "Zap" },
+      { "label": "Live Chat", "icon": "MessageSquare" },
+      { "label": "Broadcasting", "icon": "Megaphone" },
+      { "label": "Settings", "icon": "Settings", "section": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Settings, then API",
+      "body": "In Manychat, open **Settings** and choose **API**.",
+      "url": "https://app.manychat.com",
+      "screen": {
+        "url": "app.manychat.com",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Use the API key to connect Manychat to other applications.",
+        "elements": [
+          { "kind": "toolbar", "buttons": [{ "label": "Generate your API Key", "primary": true, "mark": true }] },
+          { "kind": "kv", "title": "API key", "rows": [["API key", "1234567:••••••••••••"]] }
+        ]
+      }
+    },
+    { "title": "Generate and copy the API key", "body": "Click **Generate your API Key** if none is shown, then copy it.", "url": "https://app.manychat.com" },
+    { "title": "Paste it into Awwtomation", "body": "In Awwtomation, open the Manychat connector, paste the key into **API key** and click **Connect**." }
+  ],
+  "scopeNotes": [{ "scope": "Account access", "why": "The key reaches one Manychat account's subscribers, tags, fields and flows, and can send messages. Awwtomation still starts the connection read-only." }],
+  "verify": "Awwtomation shows Manychat as Connected with your account name. Asking for your tags or flows lists them.",
+  "troubleshooting": [
+    { "problem": "401 or 403", "cause": "The key was regenerated, or the account is not on Pro.", "fix": "Copy the current key from Settings, API and check the plan." },
+    { "problem": "Message not sent outside 24 hours", "cause": "Messenger and Instagram only allow free messages within 24 hours of the subscriber's last message.", "fix": "Send an automation built with an approved message tag or template instead." }
+  ],
+  "apiBaseUrl": "https://api.manychat.com",
+  "rateLimits": "Per method, mostly 10 a second",
+  "sources": ["https://api.manychat.com/swagger"]
+}

@@ -1,0 +1,65 @@
+{
+  "slug": "starshipit",
+  "credentialSummary": "Your Starshipit API Key and Subscription Key, both generated under Settings, API.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Starshipit account with at least one courier enabled, so rates and labels have a carrier to use",
+    "A Starshipit user who can open Settings"
+  ],
+  "console": {
+    "name": "Starshipit",
+    "entryUrl": "https://app.starshipit.com",
+    "theme": "light",
+    "brand": "#0066F7",
+    "sidebarDark": false,
+    "topbar": { "search": true, "searchPlaceholder": "Search orders", "account": "Acme Outdoors", "actions": ["Help"] },
+    "nav": [
+      { "label": "New", "icon": "Inbox" },
+      { "label": "Printed", "icon": "Printer" },
+      { "label": "Shipped", "icon": "Truck" },
+      { "label": "Tracking", "icon": "MapPin" },
+      { "label": "Reports", "icon": "ChartColumn" },
+      { "label": "Settings", "icon": "Settings", "section": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Settings, then API",
+      "body": "In Starshipit, open **Settings** and choose **API**.",
+      "url": "https://app.starshipit.com",
+      "screen": {
+        "url": "app.starshipit.com",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Settings / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Keys that let other applications create orders, print labels and read tracking.",
+        "elements": [
+          { "kind": "kv", "title": "API keys", "rows": [["API Key", "••••••••••••••••"], ["Subscription Key", "••••••••••••••••"]] },
+          { "kind": "toolbar", "buttons": [{ "label": "Generate", "primary": true, "mark": true }] }
+        ]
+      }
+    },
+    {
+      "title": "Generate and copy both keys",
+      "body": "If either key is empty, click **Generate**. Copy the **API Key** and the **Subscription Key**. Generating a new key stops the old one working.",
+      "url": "https://app.starshipit.com"
+    },
+    {
+      "title": "Paste both into Awwtomation",
+      "body": "In Awwtomation, open the Starshipit connector, paste the **API Key** and the **Subscription Key**, then click **Connect**."
+    }
+  ],
+  "scopeNotes": [
+    { "scope": "Full account access", "why": "Starshipit keys have no scopes. They reach orders, labels, rates, manifests and products. Awwtomation still starts the connection read-only." }
+  ],
+  "verify": "Awwtomation shows Starshipit as Connected. Asking for unshipped orders returns your recent orders.",
+  "troubleshooting": [
+    { "problem": "401 Unauthorized", "cause": "One of the two keys is wrong, or a key was regenerated after you copied it.", "fix": "Copy both again from Settings, API." },
+    { "problem": "429 Too Many Requests", "cause": "Starshipit's Developer subscription allows 2 requests a second.", "fix": "Requests over the limit are retried. Ask Starshipit about the Production subscription for heavier use." },
+    { "problem": "No rates come back", "cause": "No courier is enabled in Starshipit, or none serves the destination.", "fix": "Enable a courier under Settings, Couriers, then ask again." }
+  ],
+  "apiBaseUrl": "https://api.starshipit.com/api",
+  "rateLimits": "2 requests a second (Developer), 20 a second (Production)",
+  "sources": ["https://api-docs.starshipit.com/"]
+}

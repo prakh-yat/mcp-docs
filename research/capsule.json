@@ -1,0 +1,111 @@
+{
+  "slug": "capsule",
+  "credentialSummary": "A Capsule personal access token from My Preferences, API Authentication Tokens.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": [
+    "A Capsule CRM account",
+    "The Capsule user the AI should act as: the token carries that user's permissions"
+  ],
+  "console": {
+    "name": "Capsule",
+    "entryUrl": "https://capsulecrm.com",
+    "theme": "light",
+    "brand": "#4F46E5",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search Capsule",
+      "account": "Sam Lee",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "House"
+      },
+      {
+        "label": "Contacts",
+        "icon": "Users"
+      },
+      {
+        "label": "Sales Pipeline",
+        "icon": "Filter"
+      },
+      {
+        "label": "Projects",
+        "icon": "Folder"
+      },
+      {
+        "label": "Calendar & Tasks",
+        "icon": "Calendar"
+      },
+      {
+        "label": "My Preferences",
+        "icon": "Settings",
+        "section": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open My Preferences, then API Authentication Tokens",
+      "body": "In Capsule, click your name in the top right, choose **My Preferences**, then **API Authentication Tokens**.",
+      "url": "https://capsulecrm.com",
+      "screen": {
+        "url": "your-account.capsulecrm.com",
+        "sidebarActive": "My Preferences",
+        "breadcrumb": "My Preferences / API Authentication Tokens",
+        "bodyTitle": "API Authentication Tokens",
+        "bodySubtitle": "Personal access tokens that act as you in Capsule's API.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Generate new API token",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Generate and copy a token",
+      "body": "Click **Generate New API Token**, name it Awwtomation, tick the **write** scope if the AI should make changes, and copy the token. Capsule shows it only once.",
+      "url": "https://capsulecrm.com"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Capsule CRM connector, paste the token into **Personal access token** and click **Connect**."
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Your user's access",
+      "why": "The token acts as you, with your Capsule permissions. Awwtomation still starts the connection read-only."
+    }
+  ],
+  "verify": "Awwtomation shows Capsule CRM as Connected with your account name. Asking for open opportunities lists them.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The token was revoked or copied incompletely.",
+      "fix": "Generate a new token under My Preferences, API Authentication Tokens."
+    },
+    {
+      "problem": "403 on settings changes",
+      "cause": "Pipelines, boards, stages and similar need an Administrator.",
+      "fix": "Connect with an Administrator's token for setup work."
+    }
+  ],
+  "apiBaseUrl": "https://api.capsulecrm.com/api/v2",
+  "rateLimits": null,
+  "sources": [
+    "https://developer.capsulecrm.com/v2"
+  ]
+}

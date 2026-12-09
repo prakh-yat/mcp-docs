@@ -1,0 +1,134 @@
+{
+  "slug": "unleashed",
+  "credentialSummary": "Your Unleashed API ID and API Key from Integrations, Unleashed API Access. Only the account owner can open that page.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "An Unleashed account (trial accounts work too)",
+    "The account owner's login: Unleashed only shows API credentials to the account owner"
+  ],
+  "console": {
+    "name": "Unleashed",
+    "entryUrl": "https://go.unleashedsoftware.com/v2",
+    "theme": "light",
+    "brand": "#E4173E",
+    "sidebarDark": true,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search",
+      "account": "Acme Ltd",
+      "actions": [
+        "Help"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Dashboard",
+        "icon": "House"
+      },
+      {
+        "label": "Inventory",
+        "icon": "Boxes"
+      },
+      {
+        "label": "Purchases",
+        "icon": "Truck"
+      },
+      {
+        "label": "Sales",
+        "icon": "ShoppingCart"
+      },
+      {
+        "label": "Production",
+        "icon": "Factory"
+      },
+      {
+        "label": "Reports",
+        "icon": "ChartColumn"
+      },
+      {
+        "label": "Integrations",
+        "icon": "Plug",
+        "section": "Settings"
+      },
+      {
+        "label": "Settings",
+        "icon": "Settings",
+        "section": "Settings"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Unleashed API Access",
+      "body": "Sign in as the **account owner**, open **Integrations** in the menu and choose **Unleashed API Access**.",
+      "url": "https://go.unleashedsoftware.com/v2",
+      "screen": {
+        "url": "go.unleashedsoftware.com/v2",
+        "sidebarActive": "Integrations",
+        "breadcrumb": "Integrations / Unleashed API Access",
+        "bodyTitle": "Unleashed API Access",
+        "bodySubtitle": "Credentials for connecting other applications to this company.",
+        "elements": [
+          {
+            "kind": "kv",
+            "title": "API access",
+            "rows": [
+              [
+                "API ID",
+                "a798eaba-64a5-4a56-8bbe-1585040cd225"
+              ],
+              [
+                "API Key",
+                "••••••••••••••••"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Only the account owner can see this page."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the API ID and the API Key",
+      "body": "Copy both values. They are a login for your Unleashed company, so keep them private.",
+      "url": "https://go.unleashedsoftware.com/v2"
+    },
+    {
+      "title": "Paste both into Awwtomation",
+      "body": "In Awwtomation, open the Unleashed connector, put the API ID in **API ID** and the key in **API Key**, then click **Connect**."
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "Full company access",
+      "why": "Unleashed API credentials have no scopes. One pair reaches products, stock, orders and settings for the company. Awwtomation still starts the connection read-only."
+    }
+  ],
+  "verify": "Awwtomation shows Unleashed as Connected with your company name. Asking for stock on hand returns your products and warehouses.",
+  "troubleshooting": [
+    {
+      "problem": "403 Forbidden",
+      "cause": "The API ID and API Key do not match, or the key was regenerated after you copied it.",
+      "fix": "Copy both again from Integrations, Unleashed API Access as the account owner."
+    },
+    {
+      "problem": "You cannot find Unleashed API Access",
+      "cause": "Only the account owner sees API credentials.",
+      "fix": "Ask the account owner to open the page and connect, or to share the two values with you privately."
+    },
+    {
+      "problem": "A list shows only 200 records",
+      "cause": "Unleashed returns 200 records a page by default.",
+      "fix": "Ask for the next page, or a larger page size up to 1000."
+    }
+  ],
+  "apiBaseUrl": "https://api.unleashedsoftware.com",
+  "rateLimits": null,
+  "sources": [
+    "https://apidocs.unleashedsoftware.com/AuthenticationHelp",
+    "https://apidocs.unleashedsoftware.com/Pagination"
+  ]
+}

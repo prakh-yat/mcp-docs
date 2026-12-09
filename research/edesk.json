@@ -1,0 +1,49 @@
+{
+  "slug": "edesk",
+  "credentialSummary": "An eDesk API token generated at dashboard.edesk.com/api-token.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": ["An eDesk account", "An eDesk user allowed to generate API tokens"],
+  "console": {
+    "name": "eDesk",
+    "entryUrl": "https://dashboard.edesk.com/api-token",
+    "theme": "light",
+    "brand": "#3D7BFF",
+    "sidebarDark": true,
+    "topbar": { "search": true, "searchPlaceholder": "Search tickets", "account": "Acme Retail", "actions": ["Help"] },
+    "nav": [
+      { "label": "Tickets", "icon": "Inbox" },
+      { "label": "Orders", "icon": "ShoppingCart" },
+      { "label": "Contacts", "icon": "Users" },
+      { "label": "Reports", "icon": "ChartColumn" },
+      { "label": "API token", "icon": "KeyRound", "section": "Settings" },
+      { "label": "Settings", "icon": "Settings", "section": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API token page",
+      "body": "Sign in to eDesk and open `dashboard.edesk.com/api-token`.",
+      "url": "https://dashboard.edesk.com/api-token",
+      "screen": {
+        "url": "dashboard.edesk.com/api-token",
+        "sidebarActive": "API token",
+        "breadcrumb": "Settings / API token",
+        "bodyTitle": "API token",
+        "bodySubtitle": "Tokens for connecting eDesk to other applications.",
+        "elements": [{ "kind": "toolbar", "buttons": [{ "label": "Generate token", "primary": true, "mark": true }] }]
+      }
+    },
+    { "title": "Generate and copy a token", "body": "Generate a token and copy it. Treat it like a password.", "url": "https://dashboard.edesk.com/api-token" },
+    { "title": "Paste it into Awwtomation", "body": "In Awwtomation, open the eDesk connector, paste the token into **API token** and click **Connect**." }
+  ],
+  "scopeNotes": [{ "scope": "Account access", "why": "An eDesk token reaches the account's tickets, orders and settings. Awwtomation still starts the connection read-only." }],
+  "verify": "Awwtomation shows eDesk as Connected with your account name. Asking for open tickets returns them.",
+  "troubleshooting": [
+    { "problem": "401 Unauthorized", "cause": "The token was revoked or copied incompletely.", "fix": "Generate a new token at dashboard.edesk.com/api-token." },
+    { "problem": "Reply refused by the marketplace", "cause": "Amazon and eBay reject links, attachments or certain wording.", "fix": "Send plain text without links, or check the channel's messaging rules." }
+  ],
+  "apiBaseUrl": "https://api.edesk.com/v1",
+  "rateLimits": null,
+  "sources": ["https://developers.edesk.com/reference/authentication"]
+}

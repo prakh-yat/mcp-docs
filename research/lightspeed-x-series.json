@@ -1,0 +1,54 @@
+{
+  "slug": "lightspeed-x-series",
+  "credentialSummary": "Your store address and a personal token you create in Lightspeed under Setup, then Personal tokens.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": ["A Lightspeed Retail (X-Series) store on a plan that includes personal tokens (Plus and above)", "An admin user in that store, since only admins can create personal tokens"],
+  "console": {
+    "name": "Lightspeed Retail",
+    "entryUrl": "https://secure.retail.lightspeed.app",
+    "theme": "light",
+    "brand": "#e81c1c",
+    "sidebarDark": true,
+    "topbar": { "search": true, "searchPlaceholder": "Search", "account": "Acme Store", "actions": ["Help"] },
+    "nav": [
+      { "label": "Home", "icon": "Home" },
+      { "label": "Sell", "icon": "ShoppingCart" },
+      { "label": "Sales", "icon": "Receipt" },
+      { "label": "Catalog", "icon": "Package" },
+      { "label": "Inventory", "icon": "Boxes" },
+      { "label": "Customers", "icon": "Users" },
+      { "label": "Setup", "icon": "Settings", "section": "Setup" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Setup, then Personal tokens",
+      "body": "Sign in to your store as an admin. Open **Setup** and choose **Personal tokens**.",
+      "url": "https://secure.retail.lightspeed.app",
+      "screen": {
+        "url": "acmestore.retail.lightspeed.app/setup/personal_tokens",
+        "sidebarActive": "Setup",
+        "breadcrumb": "Setup / Personal tokens",
+        "bodyTitle": "Personal tokens",
+        "bodySubtitle": "Tokens that let a script or app act as you.",
+        "elements": [
+          { "kind": "toolbar", "buttons": [{ "label": "Add personal token", "primary": true, "mark": true }] },
+          { "kind": "table", "head": ["Name", "Expires", "Created"], "rows": [["Reporting script", "31 Mar 2027", "2 Dec 2026"]] }
+        ]
+      }
+    },
+    { "title": "Add a token and copy it", "body": "Click **Add personal token**, name it **Awwtomation**, pick an expiry date and save. Copy the token straight away: it is shown once." },
+    { "title": "Paste the store address and token into Awwtomation", "body": "In Awwtomation, open the Lightspeed Retail X-Series connector. Paste the address you sign in at (for example `acmestore.retail.lightspeed.app`) into **Store address** and the token into **Personal token**, then click **Connect**." }
+  ],
+  "scopeNotes": [{ "scope": "Personal token", "why": "Acts as the admin who created it, across the whole store. Awwtomation still starts the connection read-only. Give the token an expiry date and create a new one when it lapses." }],
+  "verify": "Awwtomation shows Lightspeed Retail X-Series as Connected with your store name. Asking for today's sales lists them.",
+  "troubleshooting": [
+    { "problem": "401 Unauthorized", "cause": "The token expired, was deleted, or belongs to another store.", "fix": "Create a new token under Setup, Personal tokens, and reconnect with the same store's address." },
+    { "problem": "No store answers at that address", "cause": "The store address is mistyped.", "fix": "Copy the address from your browser while signed in to Lightspeed, for example acmestore.retail.lightspeed.app." },
+    { "problem": "No Personal tokens page under Setup", "cause": "Your plan does not include personal tokens, or you are not an admin.", "fix": "Sign in as an admin, or ask Lightspeed about a plan that includes them." }
+  ],
+  "apiBaseUrl": "https://{domain_prefix}.retail.lightspeed.app/api/2026-10",
+  "rateLimits": null,
+  "sources": ["https://x-series-api.lightspeedhq.com/docs/authorization", "https://x-series-api.lightspeedhq.com/reference"]
+}

@@ -1,0 +1,88 @@
+---
+title: "Capsule CRM"
+description: "Connect Capsule CRM to manage contacts, opportunities, projects, tasks and notes across your pipelines. Step-by-step MCP setup for Claude and ChatGPT."
+slug: "capsule"
+authKind: "credentials"
+category: "CRM & Sales"
+providerDocsUrl: "https://developer.capsulecrm.com/v2"
+tagline: "Connect Capsule CRM to manage contacts, opportunities, projects, tasks and notes across your pipelines."
+---
+A Capsule personal access token from My Preferences, API Authentication Tokens.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.capsulecrm.com/api/v2"}]} />
+
+## What you need
+
+- A Capsule CRM account
+- The Capsule user the AI should act as: the token carries that user's permissions
+
+## Get your Capsule CRM credentials
+
+<Steps>
+
+<Step>
+
+### Open My Preferences, then API Authentication Tokens
+
+In Capsule, click your name in the top right, choose **My Preferences**, then **API Authentication Tokens**.
+
+[Go to this page in Capsule CRM](https://capsulecrm.com)
+
+<StepScreen console={{"name":"Capsule","theme":"light","brand":"#4F46E5","sidebarDark":false,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Contacts","icon":"Users"},{"label":"Sales Pipeline","icon":"Filter"},{"label":"Projects","icon":"Folder"},{"label":"Calendar & Tasks","icon":"Calendar"},{"label":"My Preferences","icon":"Settings","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search Capsule","account":"Sam Lee","actions":["Help"]}}} screen={{"url":"your-account.capsulecrm.com","sidebarActive":"My Preferences","breadcrumb":"My Preferences / API Authentication Tokens","bodyTitle":"API Authentication Tokens","bodySubtitle":"Personal access tokens that act as you in Capsule's API.","elements":[{"kind":"toolbar","buttons":[{"label":"Generate new API token","primary":true,"mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Generate and copy a token
+
+Click **Generate New API Token**, name it Awwtomation, tick the **write** scope if the AI should make changes, and copy the token. Capsule shows it only once.
+
+[Go to this page in Capsule CRM](https://capsulecrm.com)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Capsule CRM connector, paste the token into **Personal access token** and click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Capsule CRM to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Capsule CRM** to open **Connect Capsule CRM**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="capsule" />
+
+**Check and connect.** As you paste, the form checks the credential with Capsule CRM and shows the account it reached, and whether the key can make changes or is read-only. **Connect Capsule CRM** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Capsule CRM while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Capsule CRM as Connected with your account name. Asking for open opportunities lists them.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The token was revoked or copied incompletely.","fix":"Generate a new token under My Preferences, API Authentication Tokens."},{"problem":"403 on settings changes","cause":"Pipelines, boards, stages and similar need an Administrator.","fix":"Connect with an Administrator's token for setup work."}]} />
+
+## Related links
+
+- [Capsule CRM API documentation](https://developer.capsulecrm.com/v2)
+- [Capsule CRM credentials screen](https://capsulecrm.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

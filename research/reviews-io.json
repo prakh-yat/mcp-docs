@@ -1,0 +1,49 @@
+{
+  "slug": "reviews-io",
+  "credentialSummary": "Your REVIEWS.io Store ID and API Key from Integrations, API in the REVIEWS.io dashboard.",
+  "difficulty": "easy",
+  "timeEstimate": "1 min",
+  "prerequisites": ["A REVIEWS.io account", "A dashboard user who can open Integrations"],
+  "console": {
+    "name": "REVIEWS.io",
+    "entryUrl": "https://dash.reviews.io",
+    "theme": "light",
+    "brand": "#111111",
+    "sidebarDark": true,
+    "topbar": { "search": true, "searchPlaceholder": "Search reviews", "account": "Acme Store", "actions": ["Help"] },
+    "nav": [
+      { "label": "Dashboard", "icon": "House" },
+      { "label": "Reviews", "icon": "Star" },
+      { "label": "Invitations", "icon": "Send" },
+      { "label": "Widgets", "icon": "LayoutGrid" },
+      { "label": "Integrations", "icon": "Plug", "section": "Settings" },
+      { "label": "Settings", "icon": "Settings", "section": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Integrations, then API",
+      "body": "In the REVIEWS.io dashboard, open **Integrations** and choose **API**.",
+      "url": "https://dash.reviews.io",
+      "screen": {
+        "url": "dash.reviews.io",
+        "sidebarActive": "Integrations",
+        "breadcrumb": "Integrations / API",
+        "bodyTitle": "API",
+        "bodySubtitle": "Credentials for connecting your store's reviews to other applications.",
+        "elements": [{ "kind": "kv", "title": "API credentials", "rows": [["Store ID", "acme-store"], ["API Key", "••••••••••••••••"]] }]
+      }
+    },
+    { "title": "Copy the Store ID and API Key", "body": "Copy both values. The API Key works like a password.", "url": "https://dash.reviews.io" },
+    { "title": "Paste both into Awwtomation", "body": "In Awwtomation, open the REVIEWS.io connector, fill in **Store ID** and **API Key**, then click **Connect**." }
+  ],
+  "scopeNotes": [{ "scope": "Store access", "why": "One key reaches one store's reviews, invitations and settings. Awwtomation still starts the connection read-only." }],
+  "verify": "Awwtomation shows REVIEWS.io as Connected with your Store ID. Asking for your latest product reviews returns them.",
+  "troubleshooting": [
+    { "problem": "401 Unauthorized", "cause": "The Store ID and API Key do not match.", "fix": "Copy both again from Integrations, API." },
+    { "problem": "Invitation rejected", "cause": "That order_id was already invited.", "fix": "Each order can be invited once; check list_product_invitations." }
+  ],
+  "apiBaseUrl": "https://api.reviews.io",
+  "rateLimits": null,
+  "sources": ["https://developer.reviews.io/"]
+}

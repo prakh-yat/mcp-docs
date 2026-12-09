@@ -1,0 +1,88 @@
+---
+title: "REVIEWS.io"
+description: "Connect REVIEWS.io to read product and company reviews, send review invitations, tag reviews and pull ratings. MCP setup guide for Claude and ChatGPT."
+slug: "reviews-io"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developer.reviews.io/"
+tagline: "Connect REVIEWS.io to read product and company reviews, send review invitations, tag reviews and pull ratings."
+---
+Your REVIEWS.io Store ID and API Key from Integrations, API in the REVIEWS.io dashboard.
+
+<FactRow items={[{"label":"Setup time","value":"1 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.reviews.io"}]} />
+
+## What you need
+
+- A REVIEWS.io account
+- A dashboard user who can open Integrations
+
+## Get your REVIEWS.io credentials
+
+<Steps>
+
+<Step>
+
+### Open Integrations, then API
+
+In the REVIEWS.io dashboard, open **Integrations** and choose **API**.
+
+[Go to this page in REVIEWS.io](https://dash.reviews.io)
+
+<StepScreen console={{"name":"REVIEWS.io","theme":"light","brand":"#111111","sidebarDark":true,"nav":[{"label":"Dashboard","icon":"House"},{"label":"Reviews","icon":"Star"},{"label":"Invitations","icon":"Send"},{"label":"Widgets","icon":"LayoutGrid"},{"label":"Integrations","icon":"Plug","section":"Settings"},{"label":"Settings","icon":"Settings","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search reviews","account":"Acme Store","actions":["Help"]}}} screen={{"url":"dash.reviews.io","sidebarActive":"Integrations","breadcrumb":"Integrations / API","bodyTitle":"API","bodySubtitle":"Credentials for connecting your store's reviews to other applications.","elements":[{"kind":"kv","title":"API credentials","rows":[["Store ID","acme-store"],["API Key","••••••••••••••••"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Store ID and API Key
+
+Copy both values. The API Key works like a password.
+
+[Go to this page in REVIEWS.io](https://dash.reviews.io)
+
+</Step>
+
+<Step>
+
+### Paste both into Awwtomation
+
+In Awwtomation, open the REVIEWS.io connector, fill in **Store ID** and **API Key**, then click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add REVIEWS.io to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **REVIEWS.io** to open **Connect REVIEWS.io**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="reviews-io" />
+
+**Check and connect.** As you paste, the form checks the credential with REVIEWS.io and shows the account it reached, and whether the key can make changes or is read-only. **Connect REVIEWS.io** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in REVIEWS.io while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows REVIEWS.io as Connected with your Store ID. Asking for your latest product reviews returns them.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The Store ID and API Key do not match.","fix":"Copy both again from Integrations, API."},{"problem":"Invitation rejected","cause":"That order_id was already invited.","fix":"Each order can be invited once; check list_product_invitations."}]} />
+
+## Related links
+
+- [REVIEWS.io API documentation](https://developer.reviews.io/)
+- [REVIEWS.io credentials screen](https://dash.reviews.io)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

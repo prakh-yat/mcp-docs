@@ -1,0 +1,52 @@
+{
+  "slug": "gelato",
+  "credentialSummary": "A Gelato API key created in the API portal of the Gelato dashboard.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": ["A Gelato account", "A billing method on the account if the AI will place orders"],
+  "console": {
+    "name": "Gelato",
+    "entryUrl": "https://dashboard.gelato.com",
+    "theme": "light",
+    "brand": "#111111",
+    "sidebarDark": false,
+    "topbar": { "search": true, "searchPlaceholder": "Search", "account": "Acme Prints", "actions": ["Help"] },
+    "nav": [
+      { "label": "Home", "icon": "House" },
+      { "label": "Orders", "icon": "Inbox" },
+      { "label": "Stores", "icon": "Store" },
+      { "label": "Catalog", "icon": "LayoutGrid" },
+      { "label": "Developer", "icon": "Code", "section": "Settings" },
+      { "label": "Settings", "icon": "Settings", "section": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open the API portal",
+      "body": "Sign in to the Gelato dashboard and open the **API portal**, where API keys are created and managed.",
+      "url": "https://dashboard.gelato.com",
+      "screen": {
+        "url": "dashboard.gelato.com",
+        "sidebarActive": "Developer",
+        "breadcrumb": "Developer / API keys",
+        "bodyTitle": "API keys",
+        "bodySubtitle": "Keys that let other applications place and manage orders on this account.",
+        "elements": [
+          { "kind": "toolbar", "buttons": [{ "label": "Create API key", "primary": true, "mark": true }] },
+          { "kind": "table", "head": ["Name", "Created", ""], "rows": [[{ "t": "Storefront", "sub": "••••••••" }, "12 Mar 2026", "Revoke"]] }
+        ]
+      }
+    },
+    { "title": "Create a key for Awwtomation", "body": "Create a new API key, name it Awwtomation and copy it. Treat it like a password.", "url": "https://dashboard.gelato.com" },
+    { "title": "Paste it into Awwtomation", "body": "In Awwtomation, open the Gelato connector, paste the key into **API key** and click **Connect**." }
+  ],
+  "scopeNotes": [{ "scope": "Full account access", "why": "A Gelato API key can create and manage orders and store products for the account. Awwtomation still starts the connection read-only." }],
+  "verify": "Awwtomation shows Gelato as Connected. Asking for the product catalogs lists Gelato's catalogs such as posters and t-shirts.",
+  "troubleshooting": [
+    { "problem": "401 Unauthorized", "cause": "The key was copied incompletely or revoked.", "fix": "Create a new key in the API portal and paste it again." },
+    { "problem": "Order rejected for a duplicate reference", "cause": "orderReferenceId must be unique per order.", "fix": "Use a new reference, such as your store's order number." }
+  ],
+  "apiBaseUrl": "https://order.gelatoapis.com",
+  "rateLimits": null,
+  "sources": ["https://dashboard.gelato.com/docs/"]
+}

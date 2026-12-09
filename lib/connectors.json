@@ -321,6 +321,46 @@
     "platformManaged": false
   },
   {
+    "slug": "aircall",
+    "id": "AIRCALL",
+    "name": "Aircall",
+    "displayName": "Aircall",
+    "toolPrefix": "aircall",
+    "authKind": "credentials",
+    "logo": "aircall.png",
+    "tagline": "Connect Aircall to review calls and AI summaries, manage users, numbers and contacts, send SMS and run dialer campaigns.",
+    "intro": "Connect Aircall with an API ID and API token from the API Keys section of Company Settings in the Aircall dashboard (admins only). No OAuth app or redirect URL. The connection covers calls and AI insights, users, teams, numbers, contacts, tags, SMS and WhatsApp conversations, dialer campaigns, analytics exports and webhooks.",
+    "docsUrl": "https://developer.aircall.io/api-references/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiId",
+        "label": "API ID",
+        "type": "text",
+        "placeholder": "Your Aircall API ID",
+        "help": "In the Aircall dashboard open your Company Settings, find API Keys and click Add a new API key. Copy the API ID.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "apiToken",
+        "label": "API token",
+        "type": "password",
+        "placeholder": "Your Aircall API token",
+        "help": "The API token shown with it, only once. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "airtable",
     "id": "AIRTABLE",
     "name": "Airtable",
@@ -2386,6 +2426,36 @@
     }
   },
   {
+    "slug": "capsule",
+    "id": "CAPSULE",
+    "name": "Capsule CRM",
+    "displayName": "Capsule CRM",
+    "toolPrefix": "capsule",
+    "authKind": "credentials",
+    "logo": "capsule.png",
+    "tagline": "Connect Capsule CRM to manage contacts, opportunities, projects, tasks and notes across your pipelines.",
+    "intro": "Connect Capsule with a personal access token from My Preferences, then API Authentication Tokens in Capsule. No OAuth app or redirect URL. The connection works as the user who made the token and covers contacts, opportunities, pipelines, projects, tasks, notes, tracks, goals, tags, custom fields and filters.",
+    "docsUrl": "https://developer.capsulecrm.com/v2",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiToken",
+        "label": "Personal access token",
+        "type": "password",
+        "placeholder": "Paste your Capsule token",
+        "help": "In Capsule open your name (top right) → My Preferences → API Authentication Tokens and click Generate New API Token. Tick the write scope if the AI should make changes, then copy the token (shown once). Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "chargebee",
     "id": "CHARGEBEE",
     "name": "Chargebee",
@@ -2417,6 +2487,46 @@
         "type": "password",
         "placeholder": "live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
         "help": "Chargebee → Settings → Configure Chargebee → API Keys & Webhooks → API Keys → create/copy a Full-Access key. Stored encrypted; used server-side only. A read-only key works too but will reject writes.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "cin7-core",
+    "id": "CIN7_CORE",
+    "name": "Cin7 Core",
+    "displayName": "Cin7 Core",
+    "toolPrefix": "cin7core",
+    "authKind": "credentials",
+    "logo": "cin7-core.svg",
+    "tagline": "Connect Cin7 Core to check stock by location, manage products, run sales from quote to invoice, and receive purchases.",
+    "intro": "Connect Cin7 Core with your Account ID and an Application Key, both on one screen in Cin7 Core: Integrations, then API, then the + button to add an application. No OAuth app or redirect URL. The connection is locked to that one company and covers products and stock, customers and suppliers, sales from quote to payment, purchases from order to invoice, stock adjustments, transfers and takes, assemblies, production, finance, CRM and webhooks.",
+    "docsUrl": "https://dearinventory.docs.apiary.io/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "accountId",
+        "label": "Account ID",
+        "type": "text",
+        "placeholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+        "help": "In Cin7 Core open Integrations → API. The Account ID is shown at the top of that page.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "applicationKey",
+        "label": "Application Key",
+        "type": "password",
+        "placeholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+        "help": "On the same page, click + to add an API application, name it Awwtomation, and copy its Key. Stored encrypted and used server-side only.",
         "required": true,
         "value": null,
         "options": null
@@ -3811,6 +3921,36 @@
     "platformManaged": false
   },
   {
+    "slug": "edesk",
+    "id": "EDESK",
+    "name": "eDesk",
+    "displayName": "eDesk",
+    "toolPrefix": "edesk",
+    "authKind": "credentials",
+    "logo": "edesk.png",
+    "tagline": "Connect eDesk to work marketplace and store support tickets, reply to customers, and see the orders behind them.",
+    "intro": "Connect eDesk with an API token from dashboard.edesk.com/api-token. No OAuth app or redirect URL. The connection covers tickets and messages across your sales channels, the orders behind them, order notes and tracking links, contacts, templates, tags, users, channels and reports.",
+    "docsUrl": "https://developers.edesk.com/reference/authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiToken",
+        "label": "API token",
+        "type": "password",
+        "placeholder": "Paste your eDesk API token",
+        "help": "Sign in to eDesk and open dashboard.edesk.com/api-token, then generate and copy a token. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "eleven-labs",
     "id": "ELEVENLABS",
     "name": "ElevenLabs",
@@ -4648,6 +4788,36 @@
     "platformManaged": false
   },
   {
+    "slug": "gelato",
+    "id": "GELATO",
+    "name": "Gelato",
+    "displayName": "Gelato",
+    "toolPrefix": "gelato",
+    "authKind": "credentials",
+    "logo": "gelato.svg",
+    "tagline": "Connect Gelato to quote and place print on demand orders, browse products and prices, and manage store products.",
+    "intro": "Connect Gelato with an API key from the API portal in the Gelato dashboard. No OAuth app or redirect URL. The connection covers quoting and placing print-on-demand orders, order status and shipping addresses, the product catalog with prices, stock and shipment methods, and store products and templates.",
+    "docsUrl": "https://dashboard.gelato.com/docs/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Gelato API key",
+        "help": "In the Gelato dashboard open the API portal and create or copy an API key. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "ghost",
     "id": "GHOST",
     "name": "Ghost",
@@ -5468,6 +5638,54 @@
     ],
     "hasAccountPicker": false,
     "platformManaged": false
+  },
+  {
+    "slug": "google-forms",
+    "id": "GOOGLE_FORMS",
+    "name": "Google Forms",
+    "displayName": "Google Forms",
+    "toolPrefix": "google_forms",
+    "authKind": "oauth",
+    "logo": "google-forms.svg",
+    "tagline": "Connect Google Forms to read responses, build and edit forms, and publish or close them from your AI.",
+    "intro": "Connect Google Forms with your own Google Cloud OAuth client. Enable the Google Forms API and the Google Drive API in your project, paste the client ID and secret, and authorize once. There is no form to pick: the connection reaches the forms the Google account you authorize with can open. One important step: if your project's Audience is set to External, publish the app before connecting, or Google will expire the connection after 7 days.",
+    "docsUrl": "https://developers.google.com/workspace/forms/api/guides",
+    "connectButtonLabel": "Authorize with Google",
+    "redirect": null,
+    "callbackPath": "/api/providers/google/callback",
+    "scopes": [
+      "https://www.googleapis.com/auth/forms.body",
+      "https://www.googleapis.com/auth/forms.responses.readonly",
+      "https://www.googleapis.com/auth/drive.metadata.readonly"
+    ],
+    "fields": [
+      {
+        "key": "clientId",
+        "label": "OAuth Client ID",
+        "type": "text",
+        "placeholder": "1234567890-abc.apps.googleusercontent.com",
+        "help": "Google Cloud Console → Google Auth Platform → Clients → Create client → Web application, with the callback URL above under Authorized redirect URIs. On the same project enable the Google Forms API and the Google Drive API (APIs & Services → Library). Drive is what lets the AI find a form by name.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "clientSecret",
+        "label": "OAuth Client Secret",
+        "type": "password",
+        "placeholder": "GOCSPX-…",
+        "help": "Shown when you create the client. Stored encrypted here, used server-side only. In Google Auth Platform → Audience, if the status says \"Testing\", click \"Publish app\" first: testing-mode refresh tokens expire after 7 days. Publishing needs no Google review; it adds a one-time \"Google hasn't verified this app\" screen, where you click Advanced and continue.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false,
+    "oneClickVia": {
+      "family": "google",
+      "vendor": "Google"
+    }
   },
   {
     "slug": "google-gemini",
@@ -6875,6 +7093,46 @@
     "platformManaged": false
   },
   {
+    "slug": "jungle-scout",
+    "id": "JUNGLE_SCOUT",
+    "name": "Jungle Scout",
+    "displayName": "Jungle Scout",
+    "toolPrefix": "junglescout",
+    "authKind": "credentials",
+    "logo": "jungle-scout.svg",
+    "tagline": "Connect Jungle Scout to research Amazon products and keywords, estimate sales and check search volume and share of voice.",
+    "intro": "Connect Jungle Scout with an API key name and key from the Developer page in Jungle Scout. API access depends on your Jungle Scout plan. No OAuth app or redirect URL. The connection covers the product database, keywords by ASIN and by keyword, sales estimates, historical search volume and share of voice.",
+    "docsUrl": "https://developer.junglescout.com/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "keyName",
+        "label": "Key name",
+        "type": "text",
+        "placeholder": "awwtomation",
+        "help": "In Jungle Scout open Settings → Developer (members.junglescout.com/#/developer), create an API key and note the name you gave it.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste the API key",
+        "help": "Jungle Scout shows the key only once, when you create it. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "justuno",
     "id": "JUSTUNO",
     "name": "Justuno",
@@ -6936,6 +7194,76 @@
         "type": "password",
         "placeholder": "Your Kajabi Public API Client Secret",
         "help": "From the same Create User API Key screen, copy the Client Secret. Stored encrypted and used server-side only to mint a short-lived access token (the OAuth2 client_credentials grant).",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "karbon",
+    "id": "KARBON",
+    "name": "Karbon",
+    "displayName": "Karbon",
+    "toolPrefix": "karbon",
+    "authKind": "credentials",
+    "logo": "karbon.png",
+    "tagline": "Connect Karbon to manage clients, work items, time, invoices and payments for your accounting practice.",
+    "intro": "Connect Karbon with your API application's Application ID and Access Key, from Settings, then API Applications in Karbon (Business and Enterprise plans). No OAuth app or redirect URL. The connection covers clients, work items, templates, notes, time and timesheets, invoices and payments, users, teams, custom fields, files and webhooks.",
+    "docsUrl": "https://developers.karbonhq.com/guides/authentication/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "applicationId",
+        "label": "Application ID",
+        "type": "password",
+        "placeholder": "Your Karbon Application ID",
+        "help": "In Karbon open Settings → API Applications. The Application ID identifies your firm's API application.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "accessKey",
+        "label": "Access Key",
+        "type": "password",
+        "placeholder": "Your Karbon Access Key",
+        "help": "On the same page, copy the Access Key for the application. Both are stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "keepa",
+    "id": "KEEPA",
+    "name": "Keepa",
+    "displayName": "Keepa",
+    "toolPrefix": "keepa",
+    "authKind": "credentials",
+    "logo": "keepa.png",
+    "tagline": "Connect Keepa to read Amazon price and sales rank history, search products and deals, and track price drops.",
+    "intro": "Connect Keepa with your private API access key from keepa.com, under API. It needs a paid Keepa API subscription. No OAuth app or redirect URL. The connection covers Amazon product prices, sales rank and offer history, product search and the product finder, categories and best sellers, deals, sellers and price tracking.",
+    "docsUrl": "https://keepa.com/#!api",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API access key",
+        "type": "password",
+        "placeholder": "Paste your Keepa private API access key",
+        "help": "Sign in at keepa.com, open API in the top menu and copy your private API access key. Stored encrypted and used server-side only.",
         "required": true,
         "value": null,
         "options": null
@@ -7321,6 +7649,46 @@
     "platformManaged": false
   },
   {
+    "slug": "lightspeed-x-series",
+    "id": "LIGHTSPEED_X_SERIES",
+    "name": "Lightspeed Retail X-Series",
+    "displayName": "Lightspeed Retail X-Series",
+    "toolPrefix": "lightspeed",
+    "authKind": "credentials",
+    "logo": "lightspeed-x-series.svg",
+    "tagline": "Connect Lightspeed Retail X-Series to see sales, products, stock and customers across your stores from your AI.",
+    "intro": "Connect Lightspeed Retail (X-Series) with your store address and a personal token from Setup, then Personal tokens. No developer app or redirect URL. Covers sales, products, stock, customers, purchase orders, promotions, gift cards, store credit, outlets and registers.",
+    "docsUrl": "https://x-series-api.lightspeedhq.com/docs/authorization",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "domainPrefix",
+        "label": "Store address",
+        "type": "text",
+        "placeholder": "mystore.retail.lightspeed.app",
+        "help": "The address you sign in to Lightspeed at, or just its first part (mystore).",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "personalToken",
+        "label": "Personal token",
+        "type": "password",
+        "placeholder": "Your personal token",
+        "help": "In Lightspeed open Setup → Personal tokens, add a token with a name and expiry date, and copy it (shown once). Admin users only; personal tokens are on Plus plans and above. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "linear",
     "id": "LINEAR",
     "name": "Linear",
@@ -7465,6 +7833,56 @@
       "singular": "ad account",
       "plural": "ad accounts"
     }
+  },
+  {
+    "slug": "linnworks",
+    "id": "LINNWORKS",
+    "name": "Linnworks",
+    "displayName": "Linnworks",
+    "toolPrefix": "linnworks",
+    "authKind": "credentials",
+    "logo": "linnworks.png",
+    "tagline": "Connect Linnworks to manage orders, inventory, stock, purchase orders and returns across your sales channels.",
+    "intro": "Connect Linnworks with a System Integration app of your own: its Application ID and Application Secret from developer.linnworks.com, and the installation token Linnworks shows when you install the app on your account. No redirect URL. The connection covers orders, inventory, stock, purchase orders, returns, warehouse transfers, listings and shipping.",
+    "docsUrl": "https://apidocs.linnworks.net/docs/generating-an-api-key",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "applicationId",
+        "label": "Application ID",
+        "type": "text",
+        "placeholder": "00000000-0000-0000-0000-000000000000",
+        "help": "At developer.linnworks.com create an application of type System Integration and copy its Application ID.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "applicationSecret",
+        "label": "Application Secret",
+        "type": "password",
+        "placeholder": "00000000-0000-0000-0000-000000000000",
+        "help": "On the same application page, copy the Application Secret.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "installationToken",
+        "label": "Installation token",
+        "type": "password",
+        "placeholder": "00000000-0000-0000-0000-000000000000",
+        "help": "Open the app's Installation URL, install it on your Linnworks account, and copy the token Linnworks shows at the end. All three are stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
   },
   {
     "slug": "livechat",
@@ -7825,6 +8243,36 @@
         "placeholder": "mg.example.com",
         "help": "Used when a tool isn't told which domain to act on. Leave it empty if you have one sending domain. Fill it in if you paste a Domain Sending Key, which can only send mail for its own domain.",
         "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "manychat",
+    "id": "MANYCHAT",
+    "name": "Manychat",
+    "displayName": "Manychat",
+    "toolPrefix": "manychat",
+    "authKind": "credentials",
+    "logo": "manychat.png",
+    "tagline": "Connect Manychat to find subscribers, tag them, set fields, send messages and trigger automations.",
+    "intro": "Connect Manychat with the API key from Settings, then API in Manychat. The API needs a Manychat Pro account. No OAuth app or redirect URL. The connection covers subscribers (find, create, update, tag, set fields), sending messages and flows, tags, custom and bot fields, growth tools and account info.",
+    "docsUrl": "https://api.manychat.com/swagger",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Manychat API key",
+        "help": "In Manychat open Settings → API and generate or copy the API key. Stored encrypted and used server-side only.",
+        "required": true,
         "value": null,
         "options": null
       }
@@ -8312,6 +8760,64 @@
         "help": "Also open workbooks in SharePoint and Teams, and ones other people shared with you. In many organizations an administrator must approve this once.",
         "required": false,
         "value": "all_files",
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false,
+    "oneClickVia": {
+      "family": "microsoft",
+      "vendor": "Microsoft"
+    }
+  },
+  {
+    "slug": "microsoft-planner",
+    "id": "MICROSOFT_PLANNER",
+    "name": "Microsoft Planner",
+    "displayName": "Microsoft Planner",
+    "toolPrefix": "planner",
+    "authKind": "oauth",
+    "logo": "microsoft-planner.svg",
+    "tagline": "Connect Microsoft Planner to see plans and tasks, assign work, update progress and keep boards tidy from your AI.",
+    "intro": "Connect Microsoft Planner by signing in with your work or school Microsoft account: you approve access on Microsoft's own page, so your password is never shared. Covers the plans in your Microsoft 365 groups and Teams, their buckets and tasks, task descriptions and checklists. Personal Microsoft accounts are not supported by Planner.",
+    "docsUrl": "https://learn.microsoft.com/en-us/graph/planner-concept-overview",
+    "connectButtonLabel": "Sign in with Microsoft",
+    "redirect": {
+      "label": "Redirect URI (Web)",
+      "help": "In your app registration open Authentication, select Add Redirect URI, choose Web, enter this exact URL and select Configure. It must match exactly, or Microsoft refuses the sign-in. Every Microsoft connector uses this same URL.",
+      "path": "/api/providers/microsoft/callback"
+    },
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "clientId",
+        "label": "Application (client) ID",
+        "type": "text",
+        "placeholder": "00001111-aaaa-2222-bbbb-3333cccc4444",
+        "help": "Only for your own app. In the Microsoft Entra admin center (entra.microsoft.com) open Entra ID, App registrations, New registration, pick Multiple Entra ID tenants under Supported account types (or Single tenant only, and fill in the Directory (tenant) ID below) and select Register, then copy the Application (client) ID from Overview. Under API permissions add Microsoft Graph delegated Tasks.ReadWrite.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "clientSecret",
+        "label": "Client secret Value",
+        "type": "password",
+        "placeholder": "The secret's Value (not its Secret ID)",
+        "help": "In the app registration open Certificates & secrets, Client secrets, New client secret, then Add, and copy the Value column right away (it is shown once). Stored encrypted and used only on our server.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "tenant",
+        "label": "Directory (tenant) ID",
+        "type": "text",
+        "placeholder": "Leave empty unless your app is single tenant",
+        "help": "Only for an app registered as Single tenant only. Copy it from the app's Overview page.",
+        "required": false,
+        "value": null,
         "options": null
       }
     ],
@@ -11143,6 +11649,46 @@
     "platformManaged": false
   },
   {
+    "slug": "reviews-io",
+    "id": "REVIEWS_IO",
+    "name": "REVIEWS.io",
+    "displayName": "REVIEWS.io",
+    "toolPrefix": "reviewsio",
+    "authKind": "credentials",
+    "logo": "reviews-io.png",
+    "tagline": "Connect REVIEWS.io to read product and company reviews, send review invitations, tag reviews and pull ratings.",
+    "intro": "Connect REVIEWS.io with your Store ID and API Key, both under Integrations, then API in the REVIEWS.io dashboard. No OAuth app or redirect URL. The connection covers product and company reviews, questions, ratings and stats, review nuggets and UGC, email and SMS invitations, review tags, surveys and webhooks.",
+    "docsUrl": "https://developer.reviews.io/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "store",
+        "label": "Store ID",
+        "type": "text",
+        "placeholder": "your-store-id",
+        "help": "In the REVIEWS.io dashboard open Integrations → API. The Store ID is shown at the top.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "apiKey",
+        "label": "API Key",
+        "type": "password",
+        "placeholder": "Paste your API Key",
+        "help": "On the same page, copy the API Key. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "rewardful",
     "id": "REWARDFUL",
     "name": "Rewardful",
@@ -11706,6 +12252,46 @@
     "platformManaged": false
   },
   {
+    "slug": "sendle",
+    "id": "SENDLE",
+    "name": "Sendle",
+    "displayName": "Sendle",
+    "toolPrefix": "sendle",
+    "authKind": "credentials",
+    "logo": "sendle.png",
+    "tagline": "Connect Sendle to quote parcel delivery, book and cancel orders, handle returns, manifest and track parcels.",
+    "intro": "Connect Sendle with your Sendle ID and API key, both on Settings, then the API tab in the Sendle dashboard (accept the API terms and click Enable API access the first time). No OAuth app or redirect URL. The connection is locked to that Sendle account and covers quotes, booking and cancelling orders, returns, tracking and manifests.",
+    "docsUrl": "https://developers.sendle.com/reference",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "sendleId",
+        "label": "Sendle ID",
+        "type": "text",
+        "placeholder": "your_sendle_id",
+        "help": "In the Sendle dashboard open Settings → API, accept the API terms and click Enable API access. Your Sendle ID is shown with the API key.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Sendle API key",
+        "help": "On the same API tab, copy the API key. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "sentry",
     "id": "SENTRY",
     "name": "Sentry",
@@ -11909,6 +12495,36 @@
       "family": "microsoft",
       "vendor": "Microsoft"
     }
+  },
+  {
+    "slug": "shippit",
+    "id": "SHIPPIT",
+    "name": "Shippit",
+    "displayName": "Shippit",
+    "toolPrefix": "shippit",
+    "authKind": "credentials",
+    "logo": "shippit.png",
+    "tagline": "Connect Shippit to quote carriers, create and book orders, fetch labels, and track deliveries across Australia.",
+    "intro": "Connect Shippit with your API key from Settings, then Integrations in Shippit. No OAuth app or redirect URL. The connection is locked to that merchant account and covers carrier quotes, orders, labels, booking, tracking, proof of delivery, delivery estimates, merchant settings, the product catalogue and webhooks.",
+    "docsUrl": "https://developer.shippit.com/dev_guide/using_apis/using_apis.html",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Shippit API key",
+        "help": "In Shippit open Settings → Integrations and copy the API key. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
   },
   {
     "slug": "shippo",
@@ -12841,6 +13457,36 @@
     "platformManaged": false
   },
   {
+    "slug": "sprout-social",
+    "id": "SPROUT_SOCIAL",
+    "name": "Sprout Social",
+    "displayName": "Sprout Social",
+    "toolPrefix": "sproutsocial",
+    "authKind": "credentials",
+    "logo": "sprout-social.png",
+    "tagline": "Connect Sprout Social to pull profile and post analytics, read inbox messages and listening, and draft posts.",
+    "intro": "Connect Sprout Social with an API token from Settings, then Global Features, then API in Sprout. Sprout's API comes with its Advanced plan. No OAuth app or redirect URL. The connection covers your profiles, profile and post analytics, inbox messages, listening topics, publishing posts and cases.",
+    "docsUrl": "https://api.sproutsocial.com/docs/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiToken",
+        "label": "API token",
+        "type": "password",
+        "placeholder": "Paste your Sprout API token",
+        "help": "In Sprout open Settings → Global Features → API, accept the API terms if asked, then create and copy an API token. Stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "spyfu",
     "id": "SPYFU",
     "name": "SpyFu",
@@ -13008,6 +13654,46 @@
         "placeholder": "pubkey-XXXXXXXXXXXXXXXXXXXXXXXXXXXX",
         "help": "At the top of the same page. It lets the AI read what shoppers see on your store and submit reviews, and helps if your store still uses older keys.",
         "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "starshipit",
+    "id": "STARSHIPIT",
+    "name": "Starshipit",
+    "displayName": "Starshipit",
+    "toolPrefix": "starshipit",
+    "authKind": "credentials",
+    "logo": "starshipit.png",
+    "tagline": "Connect Starshipit to manage orders, print labels and packing slips, compare courier rates, manifest and track shipments.",
+    "intro": "Connect Starshipit with your API Key and Subscription Key, both generated under Settings, then API in Starshipit. No OAuth app or redirect URL. The connection covers orders, labels and packing slips, courier rates, manifests, tracking, the address book and products.",
+    "docsUrl": "https://api-docs.starshipit.com/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API Key",
+        "type": "password",
+        "placeholder": "Paste your Starshipit API Key",
+        "help": "In Starshipit open Settings → API and copy the API Key (generate one if none is shown).",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "subscriptionKey",
+        "label": "Subscription Key",
+        "type": "password",
+        "placeholder": "Paste your Subscription Key",
+        "help": "On the same page, copy the Subscription Key. Both are stored encrypted and used server-side only.",
+        "required": true,
         "value": null,
         "options": null
       }
@@ -14258,6 +14944,46 @@
         "placeholder": "Optional",
         "help": "Only for a key limited to named collections, which cannot be checked without one.",
         "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "unleashed",
+    "id": "UNLEASHED",
+    "name": "Unleashed",
+    "displayName": "Unleashed",
+    "toolPrefix": "unleashed",
+    "authKind": "credentials",
+    "logo": "unleashed.png",
+    "tagline": "Connect Unleashed to check stock on hand, manage products and customers, and run sales and purchase orders.",
+    "intro": "Connect Unleashed with your API ID and API Key, both on one screen: Integrations, then Unleashed API Access. Only the account owner can open that page. No OAuth app or redirect URL. The connection is locked to that one company and covers products and stock on hand, customers, sales orders through to invoices and credit notes, purchase orders and supplier returns, assemblies, stock adjustments, counts and transfers, and webhooks.",
+    "docsUrl": "https://apidocs.unleashedsoftware.com/AuthenticationHelp",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiId",
+        "label": "API ID",
+        "type": "text",
+        "placeholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+        "help": "In Unleashed open Integrations → Unleashed API Access (account owners only) and copy the API ID.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "apiKey",
+        "label": "API Key",
+        "type": "password",
+        "placeholder": "Paste your API Key",
+        "help": "The API Key on the same page. It signs each request and is never sent itself. Stored encrypted and used server-side only.",
+        "required": true,
         "value": null,
         "options": null
       }
@@ -16177,6 +16903,155 @@
     "accountNoun": {
       "singular": "organization",
       "plural": "organizations"
+    },
+    "oneClickVia": {
+      "family": "zoho",
+      "vendor": "Zoho"
+    }
+  },
+  {
+    "slug": "zoho-projects",
+    "id": "ZOHO_PROJECTS",
+    "name": "Zoho Projects",
+    "displayName": "Zoho Projects",
+    "toolPrefix": "zoho_projects",
+    "authKind": "oauth",
+    "logo": "zoho-projects.svg",
+    "tagline": "Connect Zoho Projects to manage projects, tasks, issues, milestones and time logs from your AI.",
+    "intro": "Sign in with Zoho, then pick the Zoho Projects portal to connect. No password is ever shared and every Zoho data center works. Your AI can then work with projects, task lists, tasks, issues, milestones, time logs and people, within what your Zoho user may do.",
+    "docsUrl": "https://projects.zoho.com/api-docs",
+    "connectButtonLabel": "Sign in with Zoho",
+    "redirect": {
+      "label": "Authorized Redirect URI",
+      "help": "At api-console.zoho.com choose \"Server-based Applications\", set any homepage URL, and paste this exact URL as the Authorized Redirect URI.",
+      "path": "/api/providers/zoho-projects/callback"
+    },
+    "callbackPath": "/api/providers/zoho-projects/callback",
+    "scopes": [
+      "ZohoFiles.files.READ",
+      "ZohoProjects.bugs.READ",
+      "ZohoProjects.bulk.READ",
+      "ZohoProjects.clients.READ",
+      "ZohoProjects.custom_fields.READ",
+      "ZohoProjects.documents.READ",
+      "ZohoProjects.events.READ",
+      "ZohoProjects.extensions.READ",
+      "ZohoProjects.forums.READ",
+      "ZohoProjects.integrations.READ",
+      "ZohoProjects.leave.READ",
+      "ZohoProjects.milestones.READ",
+      "ZohoProjects.portals.READ",
+      "ZohoProjects.projectgroups.READ",
+      "ZohoProjects.projects.READ",
+      "ZohoProjects.skillset.READ",
+      "ZohoProjects.status.READ",
+      "ZohoProjects.tags.READ",
+      "ZohoProjects.tasklists.READ",
+      "ZohoProjects.tasks.READ",
+      "ZohoProjects.teams.READ",
+      "ZohoProjects.timesheets.READ",
+      "ZohoProjects.users.READ",
+      "ZohoSearch.securesearch.READ",
+      "WorkDrive.files.ALL",
+      "WorkDrive.workspace.ALL",
+      "Workdrive.team.ALL",
+      "ZohoProjects.bugs.CREATE",
+      "ZohoProjects.bugs.DELETE",
+      "ZohoProjects.bugs.UPDATE",
+      "ZohoProjects.clients.CREATE",
+      "ZohoProjects.clients.DELETE",
+      "ZohoProjects.clients.UPDATE",
+      "ZohoProjects.custom_fields.CREATE",
+      "ZohoProjects.custom_fields.DELETE",
+      "ZohoProjects.custom_fields.UPDATE",
+      "ZohoProjects.custom_functions.custom",
+      "ZohoProjects.documents.CREATE",
+      "ZohoProjects.documents.DELETE",
+      "ZohoProjects.documents.UPDATE",
+      "ZohoProjects.events.CREATE",
+      "ZohoProjects.events.DELETE",
+      "ZohoProjects.events.UPDATE",
+      "ZohoProjects.extensions.CREATE",
+      "ZohoProjects.extensions.DELETE",
+      "ZohoProjects.extensions.UPDATE",
+      "ZohoProjects.forums.CREATE",
+      "ZohoProjects.forums.DELETE",
+      "ZohoProjects.forums.UPDATE",
+      "ZohoProjects.leave.CREATE",
+      "ZohoProjects.leave.DELETE",
+      "ZohoProjects.leave.UPDATE",
+      "ZohoProjects.milestones.CREATE",
+      "ZohoProjects.milestones.DELETE",
+      "ZohoProjects.milestones.UPDATE",
+      "ZohoProjects.portals.CREATE",
+      "ZohoProjects.portals.DELETE",
+      "ZohoProjects.portals.UPDATE",
+      "ZohoProjects.projectgroups.CREATE",
+      "ZohoProjects.projectgroups.DELETE",
+      "ZohoProjects.projectgroups.UPDATE",
+      "ZohoProjects.projects.CREATE",
+      "ZohoProjects.projects.DELETE",
+      "ZohoProjects.projects.UPDATE",
+      "ZohoProjects.skillset.CREATE",
+      "ZohoProjects.skillset.DELETE",
+      "ZohoProjects.skillset.UPDATE",
+      "ZohoProjects.status.CREATE",
+      "ZohoProjects.tags.CREATE",
+      "ZohoProjects.tags.DELETE",
+      "ZohoProjects.tags.UPDATE",
+      "ZohoProjects.tasklists.CREATE",
+      "ZohoProjects.tasklists.DELETE",
+      "ZohoProjects.tasklists.UPDATE",
+      "ZohoProjects.tasks.CREATE",
+      "ZohoProjects.tasks.DELETE",
+      "ZohoProjects.tasks.UPDATE",
+      "ZohoProjects.teams.CREATE",
+      "ZohoProjects.teams.DELETE",
+      "ZohoProjects.teams.UPDATE",
+      "ZohoProjects.timesheets.CREATE",
+      "ZohoProjects.timesheets.DELETE",
+      "ZohoProjects.timesheets.UPDATE",
+      "ZohoProjects.users.CREATE",
+      "ZohoProjects.users.DELETE",
+      "ZohoProjects.users.UPDATE"
+    ],
+    "fields": [
+      {
+        "key": "clientId",
+        "label": "Client ID",
+        "type": "text",
+        "placeholder": "1000.XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+        "help": "The \"Client ID\" on your app's Client Secret tab.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "clientSecret",
+        "label": "Client secret",
+        "type": "password",
+        "placeholder": "your app's client secret",
+        "help": "The \"Client Secret\" on the same tab. Stored encrypted and used only on the server.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "dataCenter",
+        "label": "Zoho data center",
+        "type": "text",
+        "placeholder": "Leave empty for zoho.com",
+        "help": null,
+        "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": true,
+    "platformManaged": false,
+    "accountNoun": {
+      "singular": "portal",
+      "plural": "portals"
     },
     "oneClickVia": {
       "family": "zoho",

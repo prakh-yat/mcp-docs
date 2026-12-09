@@ -1,0 +1,382 @@
+{
+  "slug": "google-forms",
+  "credentialSummary": "You end up pasting the OAuth Client ID and Client Secret of a Web application client you register in the Google Cloud console under Google Auth Platform > Clients. When Awwtomation's own Google app is switched on for Forms, you sign in with Google instead and skip these steps.",
+  "difficulty": "moderate",
+  "timeEstimate": "12 min",
+  "prerequisites": [
+    "A Google account that can create Google Cloud projects, with no billing account required for the Forms or Drive API",
+    "Both the Google Forms API and the Google Drive API enabled on the same project, because the Forms API has no way to list or find forms by name",
+    "The OAuth app moved to In production on the Audience page, because Testing-mode refresh tokens expire after 7 days",
+    "Awwtomation's callback URL copied from the connect form, to paste under Authorized redirect URIs"
+  ],
+  "console": {
+    "name": "Google Cloud console",
+    "entryUrl": "https://console.cloud.google.com/auth/clients",
+    "theme": "light",
+    "brand": "#0B57D0",
+    "sidebarDark": false,
+    "topbar": {
+      "search": true,
+      "searchPlaceholder": "Search (/) for resources, docs, products, and more",
+      "account": "acme-mcp-prod",
+      "actions": [
+        "Cloud Shell",
+        "Help",
+        "Notifications"
+      ]
+    },
+    "nav": [
+      {
+        "label": "Enabled APIs & services",
+        "icon": "Layers",
+        "section": "APIs & Services"
+      },
+      {
+        "label": "Library",
+        "icon": "Boxes",
+        "section": "APIs & Services"
+      },
+      {
+        "label": "Credentials",
+        "icon": "Key",
+        "section": "APIs & Services"
+      },
+      {
+        "label": "Overview",
+        "icon": "House",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Branding",
+        "icon": "Palette",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Audience",
+        "icon": "Users",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Clients",
+        "icon": "KeyRound",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Data access",
+        "icon": "Shield",
+        "section": "Google Auth Platform"
+      },
+      {
+        "label": "Verification center",
+        "icon": "BadgeCheck",
+        "section": "Google Auth Platform"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Enable the Forms API and the Drive API",
+      "body": "Pick or create a project in the top bar, then open **APIs & Services > Library**. Search for **Google Forms API** and click **Enable**, then come back and do the same for **Google Drive API**.",
+      "url": "https://console.cloud.google.com/apis/library/forms.googleapis.com",
+      "screen": {
+        "url": "console.cloud.google.com/apis/library/forms.googleapis.com",
+        "sidebarActive": "Library",
+        "breadcrumb": "APIs & Services / Library / Google Forms API",
+        "bodyTitle": "Google Forms API",
+        "bodySubtitle": "Creates and edits Google Forms and reads their responses.",
+        "elements": [
+          {
+            "kind": "toolbar",
+            "buttons": [
+              {
+                "label": "Enable",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Try this API",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "kv",
+            "title": "Details",
+            "rows": [
+              [
+                "Service name",
+                "forms.googleapis.com"
+              ],
+              [
+                "Project",
+                "acme-mcp-prod"
+              ],
+              [
+                "Status",
+                "Not enabled"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Repeat at console.cloud.google.com/apis/library/drive.googleapis.com for the Drive API."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Fill in the Google Auth Platform branding",
+      "body": "Open **Google Auth Platform > Branding**. On a project that has never been configured, enter **App name**, **User support email**, set **Audience** to **External**, add a **Developer contact email**, and click **Create**.",
+      "url": "https://console.cloud.google.com/auth/branding",
+      "screen": null
+    },
+    {
+      "title": "Publish the app",
+      "body": "Open **Google Auth Platform > Audience**. If **Publishing status** reads **Testing**, click **Publish app** and confirm.",
+      "url": "https://console.cloud.google.com/auth/audience",
+      "screen": {
+        "url": "console.cloud.google.com/auth/audience",
+        "sidebarActive": "Audience",
+        "breadcrumb": "Google Auth Platform / Audience",
+        "bodyTitle": "Audience",
+        "bodySubtitle": "Choose who can authorize this app to access their account data.",
+        "elements": [
+          {
+            "kind": "banner",
+            "tone": "warn",
+            "text": "While publishing status is Testing, refresh tokens for test users expire 7 days after consent."
+          },
+          {
+            "kind": "panel",
+            "title": "Publishing status",
+            "fields": [
+              {
+                "label": "User type",
+                "value": "External",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Publishing status",
+                "value": "Testing",
+                "placeholder": null,
+                "mono": false
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Publish app",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Test users",
+              "Added"
+            ],
+            "rows": [
+              [
+                "ops@acme.com",
+                "Mar 4, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Once published this reads In production and the test-user list no longer applies."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Create a Web application OAuth client",
+      "body": "Open **Google Auth Platform > Clients** and click **Create client**. Set **Application type** to **Web application**, name it `Awwtomation`, click **Add URI** under **Authorized redirect URIs**, paste the callback URL from the Awwtomation connect form, and click **Create**.",
+      "url": "https://console.cloud.google.com/auth/clients/create",
+      "screen": {
+        "url": "console.cloud.google.com/auth/clients/create",
+        "sidebarActive": "Clients",
+        "breadcrumb": "Google Auth Platform / Clients / Create client",
+        "bodyTitle": "Create OAuth client ID",
+        "bodySubtitle": "A client ID identifies a single app to Google's OAuth servers.",
+        "elements": [
+          {
+            "kind": "panel",
+            "title": "Create OAuth client ID",
+            "fields": [
+              {
+                "label": "Application type",
+                "value": "Web application",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Name",
+                "value": "Awwtomation",
+                "placeholder": null,
+                "mono": false
+              },
+              {
+                "label": "Authorized JavaScript origins",
+                "value": "",
+                "placeholder": "https://www.example.com",
+                "mono": true
+              },
+              {
+                "label": "Authorized redirect URIs",
+                "value": "https://app.awwtomation.com/api/providers/google/callback",
+                "placeholder": null,
+                "mono": true
+              }
+            ],
+            "checks": [],
+            "buttons": [
+              {
+                "label": "Create",
+                "primary": true,
+                "mark": true
+              },
+              {
+                "label": "Cancel",
+                "primary": false
+              }
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "Google matches the redirect URI character for character, including the trailing slash."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copy the Client ID and Client Secret",
+      "body": "Copy the **Client ID** and **Client secret** from the **OAuth client created** dialog before closing it.",
+      "url": null,
+      "screen": {
+        "url": "console.cloud.google.com/auth/clients",
+        "sidebarActive": "Clients",
+        "breadcrumb": "Google Auth Platform / Clients",
+        "bodyTitle": "Clients",
+        "elements": [
+          {
+            "kind": "modal",
+            "title": "OAuth client created",
+            "fields": [
+              {
+                "label": "Client ID",
+                "value": "5031****-a7q2.apps.googleusercontent.com",
+                "mono": true
+              },
+              {
+                "label": "Client secret",
+                "value": "GOCSPX-****4a2f",
+                "mono": true
+              }
+            ],
+            "buttons": [
+              {
+                "label": "Download JSON",
+                "primary": false
+              },
+              {
+                "label": "OK",
+                "primary": true,
+                "mark": true
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Type",
+              "Client ID",
+              "Creation date"
+            ],
+            "rows": [
+              [
+                {
+                  "t": "Awwtomation",
+                  "sub": "Web application"
+                },
+                "Web",
+                "5031****-a7q2",
+                "Mar 4, 2026"
+              ]
+            ]
+          },
+          {
+            "kind": "note",
+            "text": "After this dialog closes the console shows only the last four characters of the secret."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Paste both values into Awwtomation and authorize",
+      "body": "Enter the **OAuth Client ID** and **OAuth Client Secret** in Awwtomation and click connect. Approve the Forms and Drive permissions on Google's consent screen.",
+      "url": null,
+      "screen": null
+    }
+  ],
+  "scopeNotes": [
+    {
+      "scope": "https://www.googleapis.com/auth/forms.body",
+      "why": "Reads and edits form structure: questions, sections, settings and publish state. Writes stay off in Awwtomation until an owner or admin allows them."
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/forms.responses.readonly",
+      "why": "Reads submitted responses. The API cannot change or delete responses."
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/drive.metadata.readonly",
+      "why": "Lists your forms by name and date. It reads file names and dates only, never file contents."
+    },
+    {
+      "scope": "Google Drive API (enabled)",
+      "why": "Serves find-by-name. Without it list_forms fails with a 403 accessNotConfigured even though the OAuth scope was granted."
+    }
+  ],
+  "verify": "Awwtomation shows Google Forms as Connected with your Google account's email, and asking for your latest forms lists them by name.",
+  "troubleshooting": [
+    {
+      "problem": "Error 400: redirect_uri_mismatch",
+      "cause": "The Authorized redirect URI in the client does not exactly match the callback Awwtomation sends, usually a missing trailing slash or http instead of https.",
+      "fix": "Open the client under Google Auth Platform > Clients and paste the callback URL straight from the Awwtomation connect form. Changes can take a few minutes to propagate."
+    },
+    {
+      "problem": "Connection works for about a week then returns invalid_grant",
+      "cause": "The project is still in Testing, so Google expired the refresh token seven days after consent.",
+      "fix": "Go to Google Auth Platform > Audience, click Publish app, then disconnect and reconnect in Awwtomation to mint a fresh refresh token."
+    },
+    {
+      "problem": "403 accessNotConfigured or \"Google Drive API has not been used in project\"",
+      "cause": "Only the Forms API was enabled on the project.",
+      "fix": "Enable the Google Drive API in APIs & Services > Library on the same project, then retry. It can take a minute to take effect."
+    },
+    {
+      "problem": "\"Google hasn't verified this app\" warning on the consent screen",
+      "cause": "The client is published but not through Google's verification review, which is expected for an internal-use client.",
+      "fix": "Click Advanced, then Go to <app name> (unsafe), and continue. Complete App name, user support email and developer contact under Google Auth Platform > Branding if the screen is blocked instead of warned."
+    },
+    {
+      "problem": "Client secret is gone",
+      "cause": "Google hashes the secret and shows only the last four characters after the creation dialog closes.",
+      "fix": "Open the client under Clients, click Add Secret, then update Awwtomation and reconnect."
+    }
+  ],
+  "apiBaseUrl": "https://forms.googleapis.com/v1/forms",
+  "rateLimits": null,
+  "sources": [
+    "https://support.google.com/cloud/answer/15549257?hl=en",
+    "https://support.google.com/cloud/answer/15548748?hl=en",
+    "https://support.google.com/cloud/answer/15549945?hl=en",
+    "https://developers.google.com/workspace/guides/create-credentials",
+    "https://developers.google.com/workspace/forms/api/guides",
+    "https://developers.google.com/workspace/forms/api/limits"
+  ]
+}

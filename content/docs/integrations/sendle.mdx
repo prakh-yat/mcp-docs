@@ -1,0 +1,88 @@
+---
+title: "Sendle"
+description: "Connect Sendle to quote parcel delivery, book and cancel orders, handle returns, manifest and track parcels. Step-by-step MCP setup for Claude and ChatGPT."
+slug: "sendle"
+authKind: "credentials"
+category: "Shipping & Fulfilment"
+providerDocsUrl: "https://developers.sendle.com/reference"
+tagline: "Connect Sendle to quote parcel delivery, book and cancel orders, handle returns, manifest and track parcels."
+---
+Your Sendle ID and API key from Settings, API in the Sendle dashboard.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://api.sendle.com/api"}]} />
+
+## What you need
+
+- A Sendle account in Australia, the US or Canada
+- A payment method on the account, so booked orders can be charged
+
+## Get your Sendle credentials
+
+<Steps>
+
+<Step>
+
+### Open Settings, then API
+
+In the Sendle dashboard, open **Settings** and choose the **API** tab. Accept the API licensing and usage terms and click **Enable API access** to see your **Sendle ID** and **API key**.
+
+[Go to this page in Sendle](https://app.sendle.com/dashboard)
+
+<StepScreen console={{"name":"Sendle","theme":"light","brand":"#FF6800","sidebarDark":true,"nav":[{"label":"Send a parcel","icon":"Send"},{"label":"Parcels","icon":"Package"},{"label":"Returns","icon":"Undo2"},{"label":"Settings","icon":"Settings","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search parcels","account":"Acme Store","actions":["Help"]}}} screen={{"url":"app.sendle.com/dashboard","sidebarActive":"Settings","breadcrumb":"Settings / API","bodyTitle":"API","bodySubtitle":"Connect Sendle to your store and other tools.","elements":[{"kind":"kv","title":"API","rows":[["Sendle ID","acme_store"],["API key","••••••••••••••••"]]},{"kind":"toolbar","buttons":[{"label":"Enable API access","mark":true}]}]}} />
+
+</Step>
+
+<Step>
+
+### Copy the Sendle ID and API key
+
+Copy both values. Generating a new key retires the old one.
+
+[Go to this page in Sendle](https://app.sendle.com/dashboard)
+
+</Step>
+
+<Step>
+
+### Paste both into Awwtomation
+
+In Awwtomation, open the Sendle connector, fill in **Sendle ID** and **API key**, then click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Sendle to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Sendle** to open **Connect Sendle**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="sendle" />
+
+**Check and connect.** As you paste, the form checks the credential with Sendle and shows the account it reached, and whether the key can make changes or is read-only. **Connect Sendle** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Sendle while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Sendle as Connected with your Sendle ID. Asking for a quote to a postcode returns Sendle's products and prices.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The Sendle ID and API key do not match, or the key was regenerated.","fix":"Copy both again from Settings, API."},{"problem":"Order rejected for payment","cause":"The account has no payment method or credit for booking.","fix":"Add a payment method in the Sendle dashboard, then book again."}]} />
+
+## Related links
+
+- [Sendle API documentation](https://developers.sendle.com/reference)
+- [Sendle credentials screen](https://app.sendle.com/dashboard)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

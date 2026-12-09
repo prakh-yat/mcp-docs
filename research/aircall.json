@@ -1,0 +1,49 @@
+{
+  "slug": "aircall",
+  "credentialSummary": "An Aircall API ID and API token from the API Keys section of Company Settings in the Aircall dashboard (admins only).",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": ["An Aircall account", "An Aircall admin, who is the only role that can create API keys"],
+  "console": {
+    "name": "Aircall",
+    "entryUrl": "https://dashboard.aircall.io",
+    "theme": "light",
+    "brand": "#00B388",
+    "sidebarDark": false,
+    "topbar": { "search": true, "searchPlaceholder": "Search", "account": "Acme Support", "actions": ["Help"] },
+    "nav": [
+      { "label": "Activity", "icon": "Phone" },
+      { "label": "Users", "icon": "Users" },
+      { "label": "Teams", "icon": "UsersRound" },
+      { "label": "Numbers", "icon": "Hash" },
+      
+      { "label": "Settings", "icon": "Settings", "section": "Settings" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Open Company Settings, then API Keys",
+      "body": "In the Aircall dashboard, open your **Company Settings** page and find the **API Keys** section.",
+      "url": "https://dashboard.aircall.io",
+      "screen": {
+        "url": "dashboard.aircall.io",
+        "sidebarActive": "Settings",
+        "breadcrumb": "Company Settings / API Keys",
+        "bodyTitle": "API Keys",
+        "bodySubtitle": "Keys for connecting Aircall to your own tools.",
+        "elements": [{ "kind": "toolbar", "buttons": [{ "label": "Add a new API key", "primary": true, "mark": true }] }]
+      }
+    },
+    { "title": "Add a key and copy both values", "body": "Click **Add a new API key**, then copy the **API ID** and the **API token**. The token is shown only once.", "url": "https://dashboard.aircall.io" },
+    { "title": "Paste both into Awwtomation", "body": "In Awwtomation, open the Aircall connector, fill in **API ID** and **API token**, then click **Connect**." }
+  ],
+  "scopeNotes": [{ "scope": "Company access", "why": "An Aircall API key reaches the whole company's calls, users and numbers, and can place calls and send texts. Awwtomation still starts the connection read-only." }],
+  "verify": "Awwtomation shows Aircall as Connected with your company name. Asking for today's calls lists them.",
+  "troubleshooting": [
+    { "problem": "401 Unauthorized", "cause": "The API ID and token do not match, or the key was deleted.", "fix": "Add a new API key and copy both values straight away." },
+    { "problem": "429 Too Many Requests", "cause": "Aircall allows 120 requests a minute per company.", "fix": "Requests over the limit are retried; ask for fewer pages at once." }
+  ],
+  "apiBaseUrl": "https://api.aircall.io",
+  "rateLimits": "120 requests a minute per company",
+  "sources": ["https://developer.aircall.io/api-references/"]
+}

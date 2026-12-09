@@ -1,0 +1,50 @@
+{
+  "slug": "linnworks",
+  "credentialSummary": "The Application ID and Application Secret of a System Integration app you create at developer.linnworks.com, and the installation token Linnworks shows when you install that app on your account.",
+  "difficulty": "moderate",
+  "timeEstimate": "5 min",
+  "prerequisites": ["A Linnworks account, signed in as the account holder", "Access to developer.linnworks.com with the same login"],
+  "console": {
+    "name": "Linnworks Developer",
+    "entryUrl": "https://developer.linnworks.com",
+    "theme": "light",
+    "brand": "#13183a",
+    "sidebarDark": true,
+    "topbar": { "search": false, "account": "ops@acme.example", "actions": ["Help"] },
+    "nav": [
+      { "label": "Applications", "icon": "Boxes" },
+      { "label": "Documentation", "icon": "Book" }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Create a System Integration app",
+      "body": "Sign in at **developer.linnworks.com** with your Linnworks account holder email. Create a new application, give it a name such as **Awwtomation**, choose **System Integration** as the type and save.",
+      "url": "https://developer.linnworks.com",
+      "screen": {
+        "url": "developer.linnworks.com/applications",
+        "sidebarActive": "Applications",
+        "breadcrumb": "Applications / New",
+        "bodyTitle": "New application",
+        "bodySubtitle": "Applications let you use the Linnworks API.",
+        "elements": [
+          { "kind": "kv", "title": "Application", "rows": [["Name", "Awwtomation"], ["Type", "System Integration"]] },
+          { "kind": "toolbar", "buttons": [{ "label": "Save", "primary": true, "mark": true }] }
+        ]
+      }
+    },
+    { "title": "Copy the Application ID and Secret", "body": "The application page shows the **Application ID** and **Application Secret**. Copy both.", "url": "https://developer.linnworks.com" },
+    { "title": "Install the app and copy the token", "body": "Open the application's **Installation URL**, sign in to Linnworks and install it. Linnworks shows an **installation token** at the end: copy it." },
+    { "title": "Paste all three into Awwtomation", "body": "In Awwtomation, open the Linnworks connector, fill in **Application ID**, **Application Secret** and **Installation token**, then click **Connect**." }
+  ],
+  "scopeNotes": [{ "scope": "Installed app", "why": "The token gives the app the access of the account it was installed on. Awwtomation still starts the connection read-only. Uninstall the app in Linnworks to cut access at once." }],
+  "verify": "Awwtomation shows Linnworks as Connected with your account's user. Asking for today's open orders lists them.",
+  "troubleshooting": [
+    { "problem": "Linnworks did not accept the credentials", "cause": "A value was copied from another app, or the installation token belongs to a different install.", "fix": "Copy the ID and secret again from developer.linnworks.com, and reinstall the app from its Installation URL to get a fresh token." },
+    { "problem": "A value is not a GUID", "cause": "Extra text was copied with the value.", "fix": "Each value looks like 1a2b3c4d-1234-5678-9abc-0123456789ab. Paste just that." },
+    { "problem": "429 Too Many Requests", "cause": "Each Linnworks call has its own per-minute limit, shown in its description.", "fix": "Wait a minute, and use bigger pages instead of many small calls." }
+  ],
+  "apiBaseUrl": "https://eu-ext.linnworks.net/api",
+  "rateLimits": "Per call, shown on each endpoint in Linnworks' reference (for example 150 a minute).",
+  "sources": ["https://apidocs.linnworks.net/docs/generating-an-api-key", "https://apidocs.linnworks.net/docs/system-integration-setup", "https://apidocs.linnworks.net/reference/authentication"]
+}

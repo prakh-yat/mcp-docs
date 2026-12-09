@@ -1,0 +1,88 @@
+---
+title: "Gelato"
+description: "Connect Gelato to quote and place print on demand orders, browse products and prices, and manage store products. MCP setup guide for Claude and ChatGPT."
+slug: "gelato"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://dashboard.gelato.com/docs/"
+tagline: "Connect Gelato to quote and place print on demand orders, browse products and prices, and manage store products."
+---
+A Gelato API key created in the API portal of the Gelato dashboard.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"},{"label":"API base URL","value":"https://order.gelatoapis.com"}]} />
+
+## What you need
+
+- A Gelato account
+- A billing method on the account if the AI will place orders
+
+## Get your Gelato credentials
+
+<Steps>
+
+<Step>
+
+### Open the API portal
+
+Sign in to the Gelato dashboard and open the **API portal**, where API keys are created and managed.
+
+[Go to this page in Gelato](https://dashboard.gelato.com)
+
+<StepScreen console={{"name":"Gelato","theme":"light","brand":"#111111","sidebarDark":false,"nav":[{"label":"Home","icon":"House"},{"label":"Orders","icon":"Inbox"},{"label":"Stores","icon":"Store"},{"label":"Catalog","icon":"LayoutGrid"},{"label":"Developer","icon":"Code","section":"Settings"},{"label":"Settings","icon":"Settings","section":"Settings"}],"topbar":{"search":true,"searchPlaceholder":"Search","account":"Acme Prints","actions":["Help"]}}} screen={{"url":"dashboard.gelato.com","sidebarActive":"Developer","breadcrumb":"Developer / API keys","bodyTitle":"API keys","bodySubtitle":"Keys that let other applications place and manage orders on this account.","elements":[{"kind":"toolbar","buttons":[{"label":"Create API key","primary":true,"mark":true}]},{"kind":"table","head":["Name","Created",""],"rows":[[{"t":"Storefront","sub":"••••••••"},"12 Mar 2026","Revoke"]]}]}} />
+
+</Step>
+
+<Step>
+
+### Create a key for Awwtomation
+
+Create a new API key, name it Awwtomation and copy it. Treat it like a password.
+
+[Go to this page in Gelato](https://dashboard.gelato.com)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Gelato connector, paste the key into **API key** and click **Connect**.
+
+</Step>
+
+</Steps>
+
+## Add Gelato to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Gelato** to open **Connect Gelato**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="gelato" />
+
+**Check and connect.** As you paste, the form checks the credential with Gelato and shows the account it reached, and whether the key can make changes or is read-only. **Connect Gelato** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Gelato while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Gelato as Connected. Asking for the product catalogs lists Gelato's catalogs such as posters and t-shirts.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"The key was copied incompletely or revoked.","fix":"Create a new key in the API portal and paste it again."},{"problem":"Order rejected for a duplicate reference","cause":"orderReferenceId must be unique per order.","fix":"Use a new reference, such as your store's order number."}]} />
+
+## Related links
+
+- [Gelato API documentation](https://dashboard.gelato.com/docs/)
+- [Gelato credentials screen](https://dashboard.gelato.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)
