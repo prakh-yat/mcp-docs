@@ -1,6 +1,7 @@
 import "./global.css";
 import type { Metadata, Viewport } from "next";
 import { Archivo, Figtree, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import { SITE_URL, absoluteUrl } from "@/lib/urls";
 import { JsonLd } from "@/components/json-ld";
@@ -115,6 +116,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           {children}
         </RootProvider>
+        <Script id="tawk-chat-widget" strategy="lazyOnload">{`
+          window.Tawk_API = window.Tawk_API || {};
+          window.Tawk_LoadStart = new Date();
+          const tawkScript = document.createElement("script");
+          tawkScript.async = true;
+          tawkScript.src = "https://embed.tawk.to/6b1a87bf0ada1a43cb42ea56/1k9fq4hff";
+          tawkScript.charset = "UTF-8";
+          tawkScript.crossOrigin = "anonymous";
+          document.head.appendChild(tawkScript);
+        `}</Script>
       </body>
     </html>
   );
