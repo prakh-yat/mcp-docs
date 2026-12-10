@@ -1,0 +1,67 @@
+{
+  "slug": "shipbob",
+  "credentialSummary": "A Personal Access Token from your ShipBob dashboard.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A ShipBob merchant account, signed in as its main (root) user",
+    "Optional: a ShipBob sandbox account at webstage.shipbob.dev for testing"
+  ],
+  "console": {
+    "name": "ShipBob dashboard",
+    "entryUrl": "https://web.shipbob.com/app/merchant/#/Integrations/token-management",
+    "theme": "light",
+    "brand": "#175cff"
+  },
+  "steps": [
+    {
+      "title": "Open API Tokens in ShipBob",
+      "body": "Sign in to ShipBob (web.shipbob.com) as the account's main user. Open Integrations, then API Tokens. For a test account, sign in at webstage.shipbob.dev instead.",
+      "url": "https://web.shipbob.com/app/merchant/#/Integrations/token-management"
+    },
+    {
+      "title": "Generate a token",
+      "body": "Select Generate New Token, give it a name such as Awwtomation, and copy the token. It does not expire and reaches the whole account, so keep it private.",
+      "url": "https://developer.shipbob.com/2026-07/auth"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the ShipBob connector, paste the token into **Personal Access Token** and click **Connect**. Leave **Environment** on Automatic: Awwtomation tries production, then the sandbox. **Channel id** under More options can stay empty; Awwtomation picks the channel that can create orders."
+    }
+  ],
+  "verify": "Awwtomation shows ShipBob as Connected with your channel name, and adds (sandbox) for a test account. Ask the AI to list your latest ShipBob orders to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "ShipBob did not accept the token: it was deleted, copied incompletely, or made in the other environment.",
+      "fix": "Generate a new token under Integrations, API Tokens and reconnect. Set Environment to Sandbox for a webstage.shipbob.dev token."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The token cannot read the channel list, usually because it was not made by the account's main user.",
+      "fix": "Sign in as the main user, generate a new token and reconnect."
+    },
+    {
+      "problem": "Channel id not accepted",
+      "cause": "The channel id entered under More options is not one this token can use.",
+      "fix": "Leave Channel id empty, or copy an id from the channel list in ShipBob."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "ShipBob allows about 150 requests a minute per user and app.",
+      "fix": "Wait a minute and retry."
+    },
+    {
+      "problem": "410 Gone",
+      "cause": "ShipBob retired the version the connector uses.",
+      "fix": "Nothing is wrong with your token. Tell the Awwtomation team."
+    }
+  ],
+  "sources": [
+    "https://developer.shipbob.com/2026-07/auth",
+    "https://developer.shipbob.com/2026-07/sandbox/setup",
+    "https://developer.shipbob.com/2026-07/rate-limit",
+    "https://developer.shipbob.com/2026-07/errors",
+    "https://developer.shipbob.com/2026-07/versioning"
+  ]
+}

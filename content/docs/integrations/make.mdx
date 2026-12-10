@@ -1,0 +1,94 @@
+---
+title: "Make"
+description: "Connect Make to see your scenarios, runs and failed executions, check operations usage, and run, schedule and edit scenarios, webhooks and data stores."
+slug: "make"
+authKind: "credentials"
+category: "Developer & Infrastructure"
+providerDocsUrl: "https://developers.make.com/api-documentation/authentication/create-authentication-token"
+tagline: "Connect Make to see your scenarios, runs and failed executions, check operations usage, and run, schedule and edit scenarios, webhooks and data stores."
+---
+An API token from your Make profile, with the scopes your AI may use.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Make account (any plan) that can sign in to the Make web app
+- Access to the organization and teams whose scenarios the AI should see
+
+## Get your Make credentials
+
+<Steps>
+
+<Step>
+
+### Open the API tab in your Make profile
+
+Sign in to Make. Click your avatar at the bottom left, open **Profile**, then the **API** tab, and choose **Add token**.
+
+[Go to this page in Make](https://developers.make.com/api-documentation/authentication/create-authentication-token)
+
+</Step>
+
+<Step>
+
+### Choose the scopes and save
+
+Give the token a label, such as Awwtomation. Tick **organizations:read**, which every token needs, and the other scopes your AI may use: the **:read** scopes to look at scenarios, runs, connections, webhooks and data stores, the **:write** scopes to change them, and **scenarios:run** to run scenarios. For a read-only connection tick only **:read** scopes. Click **Save**.
+
+[Go to this page in Make](https://developers.make.com/api-documentation/authentication/api-scopes-overview)
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Copy the token straight away: Make shows it only once. Scopes cannot be changed later, so make a new token if you need another scope.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Make connector, fill in the field and click **Connect**. Awwtomation checks the connection with Make straight away.
+
+</Step>
+
+</Steps>
+
+## Add Make to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Make** to open **Connect Make**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="make" />
+
+**Check and connect.** As you paste, the form checks the credential with Make and shows the account it reached, and whether the key can make changes or is read-only. **Connect Make** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Make while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Make as Connected with your name, email and zone (for example eu2.make.com). Ask the AI to list your scenarios to try it. Leave **Zone** under More options on Automatic: Awwtomation finds the zone that accepts the token.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Make did not accept the token in any zone: it was deleted, copied incompletely, or the Zone chosen under More options is not the one the token was made in.","fix":"Make a new token in your Make profile, on the API tab, paste it again and leave Zone on Automatic."},{"problem":"403 Forbidden","cause":"Make knows the token but it is missing the organizations:read scope, or a tool needs a scope the token does not have.","fix":"Make a new token with organizations:read and the scopes you need, then reconnect."},{"problem":"429 Too Many Requests","cause":"The organization reached Make's request limit per minute (60 on Core, 120 on Pro, 240 on Teams, 1000 on Enterprise).","fix":"Wait a minute and connect again."}]} />
+
+## Related links
+
+- [Make API documentation](https://developers.make.com/api-documentation/authentication/create-authentication-token)
+- [Make credentials screen](https://developers.make.com/api-documentation/authentication/create-authentication-token)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

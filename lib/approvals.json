@@ -2320,5 +2320,44 @@
       "If the app owner's Zoom role later loses admin rights, Zoom removes the admin scopes from the app on its own.",
       "Zoom's rate limits are per Zoom account and shared by every app installed on it, and each user can create or update 100 meetings or webinars a day."
     ]
+  },
+  "northbeam": {
+    "required": true,
+    "kind": "paid-plan",
+    "summary": "You need a paid Northbeam account. Northbeam has no free plan or self-serve trial, so access starts with its sales team. With an account, Northbeam reviews nothing: you make the API key yourself.",
+    "waitTime": "None if your company already uses Northbeam and you can open Settings, API Keys. Otherwise it is a sales conversation with Northbeam.",
+    "cost": "Set in your contract with Northbeam. API access has no separate charge.",
+    "blocks": "Without a Northbeam account there is nowhere to make an API key or find the Data Client ID.",
+    "canStartMeanwhile": "If your company has Northbeam, ask a teammate who can open Settings, API Keys to make a key and copy the Data Client ID.",
+    "howToApply": "Talk to your Northbeam account manager, or to Northbeam sales at northbeam.io if your company is not a customer yet.",
+    "gotchas": [
+      "The Data Client ID is a second value on the same settings page, and both are needed."
+    ]
+  },
+  "triple-whale": {
+    "required": true,
+    "kind": "paid-plan",
+    "summary": "Triple Whale includes API access on its paid plans. On a paid plan you make the key yourself under Data, APIs; nothing is reviewed.",
+    "waitTime": "None on a paid plan. If the API page is missing, Triple Whale Customer Success turns it on.",
+    "cost": "Included in the paid Triple Whale plan.",
+    "blocks": "On a free account there is no API page, so no key can be made.",
+    "canStartMeanwhile": "Ask the shop's Triple Whale admin to generate a key under Data, APIs, and note the shop's Shop ID.",
+    "howToApply": "Upgrade the shop to a paid Triple Whale plan, or contact Triple Whale Customer Success if API keys are not available on your plan.",
+    "gotchas": [
+      "A key reads one shop, so the Shop ID must match the shop the key was made for."
+    ]
+  },
+  "plausible": {
+    "required": true,
+    "kind": "paid-plan",
+    "summary": "The Plausible Stats API needs a Business plan, and it is included in the 30-day free trial. Adding or changing sites, goals and guests needs a Sites API key, which comes with Enterprise plans. Self-hosted Plausible has no plan limits.",
+    "waitTime": "None: you make the key yourself under Account settings, API Keys.",
+    "cost": "Part of the Plausible Business plan for stats, or the Enterprise plan for managing sites.",
+    "blocks": "On a Growth plan the API refuses every call. With a Stats API key, the tools that change sites, goals or guests are refused.",
+    "canStartMeanwhile": "Start the 30-day free trial to make a Stats API key and try the connection.",
+    "howToApply": "Upgrade in Plausible under Account settings, Subscription, or contact Plausible about an Enterprise plan for the Sites API.",
+    "gotchas": [
+      "A Stats API key can still list sites, goals and guests; only changes need the Sites API key."
+    ]
   }
 }

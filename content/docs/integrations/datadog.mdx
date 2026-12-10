@@ -1,0 +1,86 @@
+---
+title: "Datadog"
+description: "Connect Datadog to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "datadog"
+authKind: "credentials"
+category: "Developer & Infrastructure"
+providerDocsUrl: "https://docs.datadoghq.com/account_management/api-app-keys/"
+tagline: "Connect Datadog to see which monitors are alerting, search logs and traces, chart metrics, follow incidents, SLOs and test results, and mute alerts or open incidents."
+---
+An API key and an application key from Datadog's Organization Settings.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Datadog account in the organization your AI should see
+- A role that can create API keys and application keys (Datadog Admin or Standard by default)
+
+## Get your Datadog credentials
+
+<Steps>
+
+<Step>
+
+### Make an API key
+
+Sign in to Datadog. Open your account menu at the bottom left, choose **Organization Settings**, then the **API Keys** tab. Click **New Key**, name it Awwtomation and click **Create API Key**. Click the new key and copy its value. This goes in the **API key** field.
+
+[Go to this page in Datadog](https://docs.datadoghq.com/account_management/api-app-keys/)
+
+</Step>
+
+<Step>
+
+### Make an application key
+
+In **Organization Settings**, open **Application Keys** and click **New Key**. Name it Awwtomation and create it. Copy the key straight away: Datadog may show it only once. It acts as you, with your role's permissions. For a read-only connection, make it as a user with the Datadog Read Only role, or limit its scopes to the read permissions. This goes in the **Application key** field.
+
+[Go to this page in Datadog](https://docs.datadoghq.com/account_management/api-app-keys/)
+
+</Step>
+
+<Step>
+
+### Paste both keys into Awwtomation
+
+In Awwtomation, open the Datadog connector, paste the two keys and click **Connect**. Leave **Datadog site** under More options on Automatic: Awwtomation tries every Datadog site and keeps the one that accepts the API key. Awwtomation checks both keys with Datadog straight away.
+
+</Step>
+
+</Steps>
+
+## Add Datadog to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Datadog** to open **Connect Datadog**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="datadog" />
+
+**Check and connect.** As you paste, the form checks the credential with Datadog and shows the account it reached, and whether the key can make changes or is read-only. **Connect Datadog** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Datadog while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Datadog as Connected with your organization's name, the site (for example EU1) and the user the application key acts as. Ask the AI which monitors are alerting to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Datadog did not accept the API key on any site: it was revoked, copied incompletely, it is a client token (starts with pub) rather than an API key, or the Datadog site chosen under More options is not yours. A key made a moment ago can also take a short while to work.","fix":"Copy the API key again from Organization Settings, API Keys, leave Datadog site on Automatic and reconnect."},{"problem":"403 Forbidden","cause":"Datadog accepted the API key but refused the application key, or a tool needs a permission the key's user (or the key's scopes) does not have. Some newer Datadog features also answer 403 until they are enabled for the organization.","fix":"Make a new application key in Organization Settings, Application Keys, in the same organization as the API key, as a user whose role has the permissions you need, then reconnect."},{"problem":"429 Too Many Requests","cause":"Datadog's rate limit for that endpoint was reached.","fix":"Wait for the time in the X-RateLimit-Reset header, often under a minute, and try again."}]} />
+
+## Related links
+
+- [Datadog API documentation](https://docs.datadoghq.com/account_management/api-app-keys/)
+- [Datadog credentials screen](https://docs.datadoghq.com/account_management/api-app-keys/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

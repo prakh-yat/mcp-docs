@@ -1,0 +1,60 @@
+{
+  "slug": "lemlist",
+  "credentialSummary": "An API key from your lemlist team settings.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A lemlist account that belongs to a team"
+  ],
+  "console": {
+    "name": "lemlist",
+    "entryUrl": "https://app.lemlist.com/settings/integrations",
+    "theme": "light",
+    "brand": "#316BFF"
+  },
+  "steps": [
+    {
+      "title": "Open the Integrations settings",
+      "body": "Sign in to lemlist (app.lemlist.com), click your profile picture in the bottom left corner and choose Settings, then open the Integrations tab.",
+      "url": "https://app.lemlist.com/settings/integrations"
+    },
+    {
+      "title": "Generate the API key",
+      "body": "Click Generate a new API key and copy it right away: lemlist shows it only once. The key acts as you, with your permissions in the team. lemlist keys have no read-only kind; to block changes, choose read-only access for the connection in Awwtomation. Stored encrypted and used only on our servers.",
+      "url": "https://developer.lemlist.com/api-reference/getting-started/authentication"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the lemlist connector, paste the key into the **API key** field and click **Connect**. Awwtomation checks the key with lemlist straight away."
+    }
+  ],
+  "verify": "Awwtomation shows lemlist as Connected with your team name. Ask the AI to list your lemlist campaigns to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "lemlist did not accept the key: it was regenerated, deleted or copied incompletely.",
+      "fix": "Generate a new key in Settings, Integrations and reconnect."
+    },
+    {
+      "problem": "400 Bad Request",
+      "cause": "lemlist could not read the key or match it to a team, often because part of it was not copied.",
+      "fix": "Copy the whole key again from Settings, Integrations and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key's user is blocked or no longer a member of the team.",
+      "fix": "Ask a current team member to generate a new key, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "lemlist allows 20 requests every 2 seconds per key.",
+      "fix": "Wait a minute and connect again."
+    }
+  ],
+  "sources": [
+    "https://developer.lemlist.com/api-reference/getting-started/authentication",
+    "https://developer.lemlist.com/api-reference/getting-started/errors",
+    "https://developer.lemlist.com/api-reference/getting-started/rate-limits",
+    "https://developer.lemlist.com/api-reference/openapi/v2.json"
+  ]
+}

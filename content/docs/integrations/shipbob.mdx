@@ -1,0 +1,86 @@
+---
+title: "ShipBob"
+description: "Connect ShipBob to follow orders and shipments, check stock in each fulfillment center, send in inventory, handle returns and read your bills."
+slug: "shipbob"
+authKind: "credentials"
+category: "Shipping & Fulfilment"
+providerDocsUrl: "https://developer.shipbob.com/2026-07/auth"
+tagline: "Connect ShipBob to follow orders and shipments, check stock in each fulfillment center, send in inventory, handle returns and read your bills."
+---
+A Personal Access Token from your ShipBob dashboard.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A ShipBob merchant account, signed in as its main (root) user
+- Optional: a ShipBob sandbox account at webstage.shipbob.dev for testing
+
+## Get your ShipBob credentials
+
+<Steps>
+
+<Step>
+
+### Open API Tokens in ShipBob
+
+Sign in to ShipBob (web.shipbob.com) as the account's main user. Open Integrations, then API Tokens. For a test account, sign in at webstage.shipbob.dev instead.
+
+[Go to this page in ShipBob](https://web.shipbob.com/app/merchant/#/Integrations/token-management)
+
+</Step>
+
+<Step>
+
+### Generate a token
+
+Select Generate New Token, give it a name such as Awwtomation, and copy the token. It does not expire and reaches the whole account, so keep it private.
+
+[Go to this page in ShipBob](https://developer.shipbob.com/2026-07/auth)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the ShipBob connector, paste the token into **Personal Access Token** and click **Connect**. Leave **Environment** on Automatic: Awwtomation tries production, then the sandbox. **Channel id** under More options can stay empty; Awwtomation picks the channel that can create orders.
+
+</Step>
+
+</Steps>
+
+## Add ShipBob to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **ShipBob** to open **Connect ShipBob**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="shipbob" />
+
+**Check and connect.** As you paste, the form checks the credential with ShipBob and shows the account it reached, and whether the key can make changes or is read-only. **Connect ShipBob** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in ShipBob while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows ShipBob as Connected with your channel name, and adds (sandbox) for a test account. Ask the AI to list your latest ShipBob orders to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"ShipBob did not accept the token: it was deleted, copied incompletely, or made in the other environment.","fix":"Generate a new token under Integrations, API Tokens and reconnect. Set Environment to Sandbox for a webstage.shipbob.dev token."},{"problem":"403 Forbidden","cause":"The token cannot read the channel list, usually because it was not made by the account's main user.","fix":"Sign in as the main user, generate a new token and reconnect."},{"problem":"Channel id not accepted","cause":"The channel id entered under More options is not one this token can use.","fix":"Leave Channel id empty, or copy an id from the channel list in ShipBob."},{"problem":"429 Too Many Requests","cause":"ShipBob allows about 150 requests a minute per user and app.","fix":"Wait a minute and retry."},{"problem":"410 Gone","cause":"ShipBob retired the version the connector uses.","fix":"Nothing is wrong with your token. Tell the Awwtomation team."}]} />
+
+## Related links
+
+- [ShipBob API documentation](https://developer.shipbob.com/2026-07/auth)
+- [ShipBob credentials screen](https://web.shipbob.com/app/merchant/#/Integrations/token-management)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

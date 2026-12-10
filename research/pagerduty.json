@@ -1,0 +1,71 @@
+{
+  "slug": "pagerduty",
+  "credentialSummary": "A PagerDuty API key: a General Access key made by an Admin or the Account Owner, or a User Token made by any user.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A PagerDuty account",
+    "An Admin or Account Owner role for a General Access key, or any user role for a User Token"
+  ],
+  "console": {
+    "name": "PagerDuty",
+    "entryUrl": "https://app.pagerduty.com/",
+    "theme": "light",
+    "brand": "#04ac38"
+  },
+  "steps": [
+    {
+      "title": "Create a General Access key",
+      "body": "Sign in to PagerDuty, open **Integrations**, then **Developer Tools**, then **API Access Keys**, and click **Create New API Key**. Give it a description such as Awwtomation. Leave **Read-only API Key** unticked if your AI may acknowledge, resolve or open incidents; tick it for a connection that only reads. Click **Create Key** and copy the key straight away: PagerDuty shows it only once. Only Admins and the Account Owner see this page.",
+      "url": "https://docs.pagerduty.com/account-admin/api-access-keys"
+    },
+    {
+      "title": "Or create a User Token",
+      "body": "If you are not an Admin, open your user icon, then **My Profile**, then **User Settings**. Under **API Access**, click **Create API User Token**, give it a description, click **Create Key** and copy it. A User Token acts with your own role, and the changes your AI makes are recorded against you.",
+      "url": "https://docs.pagerduty.com/account-admin/api-access-keys"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the PagerDuty connector, fill in the field and click **Connect**. Paste the key into **API key**. With a General Access key, also open the advanced options and enter **Your PagerDuty email**, the email you sign in with: PagerDuty needs it to record new incidents, notes and status updates against a person. Leave **Region** on Automatic: Awwtomation finds out whether your account is in the US or the EU. Awwtomation checks the connection with PagerDuty straight away."
+    }
+  ],
+  "verify": "Awwtomation shows PagerDuty as Connected with your account address (for example yourcompany.pagerduty.com), or your name on it for a User Token. Ask the AI which incidents are open, or who is on call right now, to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "PagerDuty did not accept the key: it was deleted, copied incompletely, or it is a service's Integration Key rather than an API key.",
+      "fix": "Create a new General Access key or User Token and reconnect. Integration Keys (32 characters) are only for sending events."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "PagerDuty knows the key but refused the request: the key is read-only, the user's role cannot make that change, or the plan does not include the feature.",
+      "fix": "Create a key with Read-only API Key unticked, or a User Token for a user with a responder role or higher, then reconnect."
+    },
+    {
+      "problem": "No user on this PagerDuty account has the email",
+      "cause": "The email in Your PagerDuty email does not belong to a user on this account.",
+      "fix": "Enter the email you sign in to PagerDuty with, or leave the field empty."
+    },
+    {
+      "problem": "400 Bad Request when creating incidents or notes",
+      "cause": "PagerDuty needs a user's email (the From header) on these changes, and a General Access key has none.",
+      "fix": "Reconnect with Your PagerDuty email filled in, or use a User Token."
+    },
+    {
+      "problem": "404 Not Found",
+      "cause": "Region is set to the wrong PagerDuty region for this account.",
+      "fix": "Set Region to Automatic and reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "PagerDuty limits each key to about 960 requests a minute.",
+      "fix": "Wait a minute and retry."
+    }
+  ],
+  "sources": [
+    "https://docs.pagerduty.com/account-admin/api-access-keys",
+    "https://docs.pagerduty.com/developer/authentication",
+    "https://developer.pagerduty.com/api-reference",
+    "https://github.com/PagerDuty/api-schema"
+  ]
+}

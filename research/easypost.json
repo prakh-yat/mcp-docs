@@ -1,0 +1,66 @@
+{
+  "slug": "easypost",
+  "credentialSummary": "An API key from your EasyPost account: a test key (free, pretend labels) or a production key (real postage).",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "An EasyPost account (app.easypost.com)",
+    "A ship-from address and a wallet or payment method in EasyPost, which it asks for before it shows production keys"
+  ],
+  "console": {
+    "name": "EasyPost",
+    "entryUrl": "https://app.easypost.com/account/settings?tab=api-keys",
+    "theme": "light",
+    "brand": "#164DFF"
+  },
+  "steps": [
+    {
+      "title": "Open your API keys",
+      "body": "Sign in to EasyPost at app.easypost.com. Open **Account Settings**, then the **API Keys** tab.",
+      "url": "https://app.easypost.com/account/settings?tab=api-keys"
+    },
+    {
+      "title": "Pick a test or production key",
+      "body": "Copy your **Test** key to try things for free: labels, pickups and insurance made with it are not real. Copy your **Production** key to buy real postage, which is charged to your EasyPost account. To make a new key, select **Add Additional API Key** and choose Test or Production. Test keys start with EZTK and production keys with EZAK.",
+      "url": "https://docs.easypost.com/docs/authentication"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the EasyPost connector, paste the key into **API key** and click **Connect**. Awwtomation checks the connection with EasyPost straight away. The account name shows (test mode) or (production) so you can see which key is connected."
+    }
+  ],
+  "verify": "Awwtomation shows EasyPost as Connected with your account name and (test mode) or (production). Ask the AI for your recent shipments to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "EasyPost did not accept the key: it was disabled, deleted or copied incompletely.",
+      "fix": "Copy a key again from Account Settings, API Keys in EasyPost and reconnect."
+    },
+    {
+      "problem": "402 Payment Required",
+      "cause": "The EasyPost account has no payment method or not enough money in its wallet.",
+      "fix": "Add a payment method or funds under Billing in EasyPost, then connect again."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "EasyPost accepted the key but refused access, for example because the key is disabled.",
+      "fix": "Check the key is enabled under Account Settings, API Keys, or use another key."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "EasyPost is limiting requests from the account.",
+      "fix": "Wait a minute and connect again."
+    },
+    {
+      "problem": "Account, carrier or billing tools are refused",
+      "cause": "A test key is connected. EasyPost serves users, API keys, carrier accounts and billing to production keys only.",
+      "fix": "Reconnect with a production key to use those tools."
+    }
+  ],
+  "sources": [
+    "https://docs.easypost.com/docs/authentication",
+    "https://docs.easypost.com/docs/errors",
+    "https://docs.easypost.com/docs/users",
+    "https://docs.easypost.com/llms-full.txt"
+  ]
+}

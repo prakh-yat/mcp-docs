@@ -1,0 +1,66 @@
+{
+  "slug": "triple-whale",
+  "credentialSummary": "An API key from Triple Whale (Data, APIs) and the Shop ID it should read.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Triple Whale account with access to the shop you want to connect",
+    "Permission to generate API keys (if you cannot, Triple Whale Customer Success can turn it on)"
+  ],
+  "console": {
+    "name": "Triple Whale",
+    "entryUrl": "https://app.triplewhale.com/api-keys",
+    "theme": "light",
+    "brand": "#033855"
+  },
+  "steps": [
+    {
+      "title": "Copy your Shop ID",
+      "body": "Open Triple Whale and look at the address bar. Copy the value after ?shop-id=, which for a Shopify store is its myshopify.com address, like example.myshopify.com. You can also paste the whole address into the Shop ID field.",
+      "url": "https://app.triplewhale.com"
+    },
+    {
+      "title": "Generate an API key",
+      "body": "In Triple Whale open Data, then APIs, and select Generate API Key. Add a Name, set an Expiration (keys expire after 90 days unless you choose Never or another date), and select the scopes: Summary Page: Read and Pixel Attribution: Read for reports, Customer PII: Read to see customer details in SQL results, and the Write scopes (Orders, Products, Customers, Subscriptions, Ads, Email/SMS, PPS, Compliance) for any data you want to send in. Select Generate API Key and copy the key from the popup. It is shown once.",
+      "url": "https://app.triplewhale.com/api-keys"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Triple Whale connector, paste the key into API key and the shop into Shop ID, and click **Connect**. Awwtomation checks the key and that it can open the shop straight away. The connection starts read-only."
+    }
+  ],
+  "verify": "Awwtomation shows Triple Whale as Connected with your shop name, like Triple Whale: example.myshopify.com. Ask the AI for last week's revenue and ad spend to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "The key was mistyped, revoked, rotated or expired, or it lacks the scope a tool needs (for example Summary Page: Read).",
+      "fix": "In Data, APIs edit the key to add the scope, or generate a new key and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The Shop ID is missing or malformed, or the person who made the key cannot open that shop.",
+      "fix": "Copy the shop-id from the Triple Whale address bar again, and make the key with a user who can open that shop."
+    },
+    {
+      "problem": "500 Internal Server Error",
+      "cause": "Usually a Shop ID that is not a shop on the account.",
+      "fix": "Check the Shop ID matches the one in the address bar, then reconnect."
+    },
+    {
+      "problem": "Customer details show as blocked",
+      "cause": "The key does not have the Customer PII: Read scope.",
+      "fix": "Edit the key in Data, APIs to add Customer PII: Read."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Triple Whale rate-limited the key.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://triplewhale.readme.io/reference/creating-and-managing-triple-whale-api-keys",
+    "https://triplewhale.readme.io/reference/validate-your-triple-whale-api-key",
+    "https://triplewhale.readme.io/reference/troubleshooting-common-triple-whale-api-errors",
+    "https://triplewhale.readme.io/reference/get-summary-page-data"
+  ]
+}

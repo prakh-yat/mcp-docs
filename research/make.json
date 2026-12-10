@@ -1,0 +1,60 @@
+{
+  "slug": "make",
+  "credentialSummary": "An API token from your Make profile, with the scopes your AI may use.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Make account (any plan) that can sign in to the Make web app",
+    "Access to the organization and teams whose scenarios the AI should see"
+  ],
+  "console": {
+    "name": "Make",
+    "entryUrl": "https://developers.make.com/api-documentation/authentication/create-authentication-token",
+    "theme": "light",
+    "brand": "#8200FA"
+  },
+  "steps": [
+    {
+      "title": "Open the API tab in your Make profile",
+      "body": "Sign in to Make. Click your avatar at the bottom left, open **Profile**, then the **API** tab, and choose **Add token**.",
+      "url": "https://developers.make.com/api-documentation/authentication/create-authentication-token"
+    },
+    {
+      "title": "Choose the scopes and save",
+      "body": "Give the token a label, such as Awwtomation. Tick **organizations:read**, which every token needs, and the other scopes your AI may use: the **:read** scopes to look at scenarios, runs, connections, webhooks and data stores, the **:write** scopes to change them, and **scenarios:run** to run scenarios. For a read-only connection tick only **:read** scopes. Click **Save**.",
+      "url": "https://developers.make.com/api-documentation/authentication/api-scopes-overview"
+    },
+    {
+      "title": "Copy the token",
+      "body": "Copy the token straight away: Make shows it only once. Scopes cannot be changed later, so make a new token if you need another scope."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Make connector, fill in the field and click **Connect**. Awwtomation checks the connection with Make straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Make as Connected with your name, email and zone (for example eu2.make.com). Ask the AI to list your scenarios to try it. Leave **Zone** under More options on Automatic: Awwtomation finds the zone that accepts the token.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Make did not accept the token in any zone: it was deleted, copied incompletely, or the Zone chosen under More options is not the one the token was made in.",
+      "fix": "Make a new token in your Make profile, on the API tab, paste it again and leave Zone on Automatic."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "Make knows the token but it is missing the organizations:read scope, or a tool needs a scope the token does not have.",
+      "fix": "Make a new token with organizations:read and the scopes you need, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "The organization reached Make's request limit per minute (60 on Core, 120 on Pro, 240 on Teams, 1000 on Enterprise).",
+      "fix": "Wait a minute and connect again."
+    }
+  ],
+  "sources": [
+    "https://developers.make.com/api-documentation/authentication/create-authentication-token",
+    "https://developers.make.com/api-documentation/authentication/api-scopes-overview",
+    "https://developers.make.com/api-documentation/getting-started/rate-limiting",
+    "https://developers.make.com/api-documentation/api-reference/users/me"
+  ]
+}

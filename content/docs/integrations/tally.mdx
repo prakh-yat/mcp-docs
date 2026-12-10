@@ -1,0 +1,86 @@
+---
+title: "Tally"
+description: "Connect Tally to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "tally"
+authKind: "credentials"
+category: "Forms & Surveys"
+providerDocsUrl: "https://developers.tally.so/api-reference/api-keys"
+tagline: "Connect Tally to read form submissions with each answer beside its question, build and publish forms, check form analytics, and manage workspaces, webhooks and invites."
+---
+An API key from your Tally account settings.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Tally account (any plan; creating workspaces and using folders needs Tally Pro)
+- Membership of the Tally organization whose forms you want to use
+
+## Get your Tally credentials
+
+<Steps>
+
+<Step>
+
+### Open API keys in Tally
+
+Sign in to Tally (tally.so), open **Settings**, then **API keys**. A key acts as you, in the organization you create it in.
+
+[Go to this page in Tally](https://tally.so/settings/api-keys)
+
+</Step>
+
+<Step>
+
+### Create and copy the key
+
+Select **Create API key** and copy the key straight away: Tally shows it only once. It starts with tly-. If you lose it, create a new one.
+
+[Go to this page in Tally](https://developers.tally.so/api-reference/api-keys)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Tally connector, paste the key into **API key** and click **Connect**. Awwtomation checks the key with Tally straight away. Stored encrypted and used only on our servers.
+
+</Step>
+
+</Steps>
+
+## Add Tally to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Tally** to open **Connect Tally**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="tally" />
+
+**Check and connect.** As you paste, the form checks the credential with Tally and shows the account it reached, and whether the key can make changes or is read-only. **Connect Tally** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Tally while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Tally as Connected with your name. Ask the AI to list your forms or summarise a form's latest submissions to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Tally did not accept the key: it was deleted, copied incompletely, or the person who made it left the organization.","fix":"Create a new key under Settings, API keys in Tally and reconnect."},{"problem":"403 Forbidden","cause":"The key's user cannot reach this resource, or the call needs a paid plan (workspaces and folders need Tally Pro).","fix":"Check that the key's user is still in the organization and has access, or upgrade the plan, then reconnect."},{"problem":"404 Not Found","cause":"Tally could not find the user for this key.","fix":"Create a new key under Settings, API keys and paste it again."},{"problem":"429 Too Many Requests","cause":"Tally allows 100 requests a minute per key.","fix":"Wait a minute and try again."}]} />
+
+## Related links
+
+- [Tally API documentation](https://developers.tally.so/api-reference/api-keys)
+- [Tally credentials screen](https://tally.so/settings/api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

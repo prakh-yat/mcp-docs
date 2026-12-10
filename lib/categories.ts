@@ -425,5 +425,18 @@ export const CONNECTOR_CATEGORY: Record<string, Category> = {
   ashby: "People & HR",
   seek: "People & HR",
   lever: "People & HR",
-  "bamboo-hr": "People & HR"
+  "bamboo-hr": "People & HR",
+  "triple-whale": "Analytics & SEO",
+  northbeam: "Analytics & SEO",
+  skio: "Ecommerce & Marketplaces",
+  shipbob: "Shipping & Fulfilment",
+  easypost: "Shipping & Fulfilment",
+  close: "CRM & Sales",
+  make: "Developer & Infrastructure",
+  lemlist: "Email, SMS & Marketing",
+  fathom: "Productivity & Docs",
+  tally: "Forms & Surveys",
+  datadog: "Developer & Infrastructure",
+  plausible: "Analytics & SEO",
+  pagerduty: "Developer & Infrastructure"
 };

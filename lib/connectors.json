@@ -3040,6 +3040,36 @@
     }
   },
   {
+    "slug": "close",
+    "id": "CLOSE",
+    "name": "Close",
+    "displayName": "Close",
+    "toolPrefix": "close",
+    "authKind": "credentials",
+    "logo": "close.svg",
+    "tagline": "Connect Close to search and update leads, contacts and opportunities, log calls, notes, emails and SMS, and manage tasks, sequences, custom fields and smart views.",
+    "intro": "Connect Close with an API key. The AI can then search and update leads, contacts and opportunities, log calls, notes, emails and SMS, manage tasks, sequences, custom fields, smart views, reports and webhooks.",
+    "docsUrl": "https://developer.close.com/api/overview/api-key-authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Close API key",
+        "help": "In Close, open Settings, then Developer, then API Keys, and click + New API Key. Name it, choose its access level, and copy the key. Close shows it only once.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "cloudflare",
     "id": "CLOUDFLARE",
     "name": "Cloudflare",
@@ -3582,6 +3612,56 @@
       "singular": "workspace",
       "plural": "workspaces"
     }
+  },
+  {
+    "slug": "datadog",
+    "id": "DATADOG",
+    "name": "Datadog",
+    "displayName": "Datadog",
+    "toolPrefix": "datadog",
+    "authKind": "credentials",
+    "logo": "datadog.svg",
+    "tagline": "Connect Datadog to see which monitors are alerting, search logs and traces, chart metrics, follow incidents, SLOs and test results, and mute alerts or open incidents.",
+    "intro": "Paste a Datadog API key and an application key. Your AI can then read monitors, logs, metrics, events, incidents, dashboards, SLOs, hosts and test results, and, once you allow write actions, mute alerts, open incidents and change monitors.",
+    "docsUrl": "https://docs.datadoghq.com/account_management/api-app-keys/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Datadog API key",
+        "help": "In Datadog open Organization Settings (your account menu at the bottom left), then API Keys. Click New Key, name it, then click the key and copy its value. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "appKey",
+        "label": "Application key",
+        "type": "password",
+        "placeholder": "Paste your Datadog application key",
+        "help": "In Organization Settings open Application Keys and click New Key. Copy the key right away: Datadog may show it only once. It acts as you, with your role's permissions.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "site",
+        "label": "Datadog site",
+        "type": "select",
+        "placeholder": null,
+        "help": "Leave on Automatic: Awwtomation tries every Datadog site and keeps the one that accepts the API key. The site is in the address you open Datadog at, for example app.datadoghq.eu is EU1.",
+        "required": false,
+        "value": "auto",
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
   },
   {
     "slug": "data-for-seo",
@@ -4194,6 +4274,36 @@
     "platformManaged": false
   },
   {
+    "slug": "easypost",
+    "id": "EASYPOST",
+    "name": "EasyPost",
+    "displayName": "EasyPost",
+    "toolPrefix": "easypost",
+    "authKind": "credentials",
+    "logo": "easypost.svg",
+    "tagline": "Connect EasyPost to compare carrier rates, buy and refund shipping labels, track packages and book pickups, with a free test mode to try it first.",
+    "intro": "Paste an EasyPost API key. Your AI can then compare carrier rates, buy and refund labels, track packages, schedule pickups, and handle batches, insurance, claims and reports. A test key keeps everything free and pretend.",
+    "docsUrl": "https://docs.easypost.com/docs/authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "EZAK... or EZTK...",
+        "help": "In EasyPost (app.easypost.com) open Account Settings, then the API Keys tab. Copy your Test key to try things for free, or your Production key to buy real labels. Select Add Additional API Key to make a new one. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "ebay",
     "id": "EBAY",
     "name": "eBay",
@@ -4773,6 +4883,36 @@
         "type": "password",
         "placeholder": "key_id:key_secret",
         "help": "On fal.ai open Dashboard, Keys (fal.ai/dashboard/keys) and choose Add key. The API preset runs models and reads history and assets. Pick FULL or READONLY if your AI should also read billing and spend. Copy the whole key, both parts and the colon; it is shown only once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "fathom",
+    "id": "FATHOM",
+    "name": "Fathom",
+    "displayName": "Fathom",
+    "toolPrefix": "fathom",
+    "authKind": "credentials",
+    "logo": "fathom.svg",
+    "tagline": "Connect Fathom to find your recorded calls by date, team, recorder or customer, read their summaries, action items and transcripts, and push new meetings to your other tools.",
+    "intro": "Paste an API key from Fathom. Your AI can then find your recorded meetings, read their summaries, action items and transcripts, and list your teams.",
+    "docsUrl": "https://developers.fathom.ai",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Your Fathom API key",
+        "help": "In Fathom open User Settings, find the API Access section, and generate an API key. Copy it. Stored encrypted and used only on our servers.",
         "required": true,
         "value": null,
         "options": null
@@ -8709,6 +8849,36 @@
     }
   },
   {
+    "slug": "lemlist",
+    "id": "LEMLIST",
+    "name": "lemlist",
+    "displayName": "lemlist",
+    "toolPrefix": "lemlist",
+    "authKind": "credentials",
+    "logo": "lemlist.svg",
+    "tagline": "Connect lemlist to run outreach campaigns, add and manage leads, read results and replies, send messages, enrich contacts and search the People Database.",
+    "intro": "Connect lemlist with an API key. The AI can then read and manage campaigns, sequences, senders, schedules and leads, read results and the inbox, send messages, enrich contacts, search the People Database and manage webhooks and unsubscribes.",
+    "docsUrl": "https://developer.lemlist.com/api-reference/getting-started/authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your lemlist API key",
+        "help": "In lemlist, click your profile picture at the bottom left, open Settings, then the Integrations tab, and click Generate a new API key. Copy it right away: lemlist shows it only once.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "lemon-squeezy",
     "id": "LEMON_SQUEEZY",
     "name": "Lemon Squeezy",
@@ -9518,6 +9688,46 @@
         "help": "Shown next to the API key (click Show). Regenerating it disconnects this connection. Both are stored encrypted and used server-side only.",
         "required": true,
         "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "make",
+    "id": "MAKE",
+    "name": "Make",
+    "displayName": "Make",
+    "toolPrefix": "make",
+    "authKind": "credentials",
+    "logo": "make.svg",
+    "tagline": "Connect Make to see your scenarios, runs and failed executions, check operations usage, and run, schedule and edit scenarios, webhooks and data stores.",
+    "intro": "Paste an API token from your Make profile. Your AI can then read your scenarios, their runs and logs, find failed runs, check usage, and, once you allow write actions, run, start, stop and edit scenarios, webhooks and data stores.",
+    "docsUrl": "https://developers.make.com/api-documentation/authentication/create-authentication-token",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiToken",
+        "label": "API token",
+        "type": "password",
+        "placeholder": "Paste your Make API token",
+        "help": "In Make click your avatar at the bottom left, open Profile, then the API tab, and choose Add token. Give it a label, tick the scopes your AI may use (organizations:read is always needed), and click Save. Copy the token right away: Make shows it only once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "zone",
+        "label": "Zone",
+        "type": "select",
+        "placeholder": null,
+        "help": "Leave on Automatic: Awwtomation tries every Make zone and keeps the one that accepts the token. The zone is the start of the address you open Make at, for example eu2.make.com.",
+        "required": false,
+        "value": "auto",
         "options": null
       }
     ],
@@ -10991,6 +11201,46 @@
     }
   },
   {
+    "slug": "northbeam",
+    "id": "NORTHBEAM",
+    "name": "Northbeam",
+    "displayName": "Northbeam",
+    "toolPrefix": "northbeam",
+    "authKind": "credentials",
+    "logo": "northbeam.svg",
+    "tagline": "Connect Northbeam to pull attribution reports by model and window, see spend, revenue and acquisition cost by channel and campaign, and send orders and offline ad spend into Northbeam.",
+    "intro": "Paste an API key and the Data Client ID from Northbeam. Your AI can then pull attribution reports by model and window, list metrics and breakdowns, and send orders and spend from other platforms.",
+    "docsUrl": "https://docs.northbeam.io/reference",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Your Northbeam API key",
+        "help": "In Northbeam (dashboard.northbeam.io) open Settings, then API Keys, and choose Create new API key. Copy the key. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "dataClientId",
+        "label": "Data Client ID",
+        "type": "text",
+        "placeholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+        "help": "Shown on the same API Keys page in Northbeam. It names your Northbeam account and goes with every call.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "nosto",
     "id": "NOSTO",
     "name": "Nosto",
@@ -11962,6 +12212,56 @@
     "platformManaged": false
   },
   {
+    "slug": "pagerduty",
+    "id": "PAGERDUTY",
+    "name": "PagerDuty",
+    "displayName": "PagerDuty",
+    "toolPrefix": "pagerduty",
+    "authKind": "credentials",
+    "logo": "pagerduty.svg",
+    "tagline": "Connect PagerDuty to see open incidents and who is on call, acknowledge, resolve and open incidents, add notes and status updates, and review services, schedules and incident metrics.",
+    "intro": "Paste a PagerDuty REST API key. Your AI can then read incidents, alerts and timelines, see who is on call, look at services, schedules and incident metrics, and, once you allow write actions, acknowledge, resolve, reassign and open incidents, add notes and status updates, and send events. Those writes page or message real people.",
+    "docsUrl": "https://docs.pagerduty.com/developer/authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your PagerDuty REST API key",
+        "help": "An Admin or the Account Owner opens Integrations, then Developer Tools, then API Access Keys, and clicks Create New API Key. Give it a description, leave Read-only API Key unticked if your AI may make changes, and click Create Key. Copy it right away: PagerDuty shows it only once. Or any user opens their avatar, My Profile, User Settings and clicks Create API User Token, which acts with that user's role. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "email",
+        "label": "Your PagerDuty email",
+        "type": "text",
+        "placeholder": "you@example.com",
+        "help": "Only for a General Access key: the email you sign in to PagerDuty with. PagerDuty needs a user's email on writes it records against a person, such as new incidents, notes and status updates. A User Token uses its own user's email, so leave this empty.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "region",
+        "label": "Region",
+        "type": "select",
+        "placeholder": null,
+        "help": "Leave on Automatic: Awwtomation tries both PagerDuty service regions and keeps the one your account is in. EU accounts open PagerDuty at an address ending in .eu.pagerduty.com.",
+        "required": false,
+        "value": "auto",
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "pandadoc",
     "id": "PANDADOC",
     "name": "PandaDoc",
@@ -12410,6 +12710,56 @@
         "placeholder": "Your Placid API token",
         "help": "In Placid open your project, then API Tokens in the left menu, and copy the token. Each token belongs to one project. Stored encrypted and used only on our servers.",
         "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "plausible",
+    "id": "PLAUSIBLE",
+    "name": "Plausible Analytics",
+    "displayName": "Plausible Analytics",
+    "toolPrefix": "plausible",
+    "authKind": "credentials",
+    "logo": "plausible.svg",
+    "tagline": "Connect Plausible Analytics to read visitors, pages, sources and goal conversions for your sites, see who is on them right now, and add sites, goals and guests.",
+    "intro": "Paste a Plausible API key. Your AI can then read visitors, pages, sources, goals and conversions for your sites, see who is on them right now, and, with a Sites API key, add sites, goals and guests.",
+    "docsUrl": "https://plausible.io/docs/stats-api",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Your Plausible API key",
+        "help": "In Plausible click your account name, open Account settings, then API Keys, and choose New API Key. Pick Stats API to read stats, or Sites API (Enterprise plans) to also add and change sites, goals, custom properties and guests. With a Stats API key those change tools are refused. Copy the key: it is shown once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "siteId",
+        "label": "Default site domain",
+        "type": "text",
+        "placeholder": "example.com",
+        "help": "Optional. The site your AI uses when it does not name one, exactly as in your Plausible site list. Awwtomation also checks the key with it when Plausible will not list sites, such as on a self-hosted server.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "baseUrl",
+        "label": "Self-hosted address",
+        "type": "text",
+        "placeholder": "https://plausible.example.com",
+        "help": "Only for self-hosted Plausible: the address you open it at. Leave empty for plausible.io. Self-hosted Community Edition has no Sites API, so add a default site domain too.",
+        "required": false,
         "value": null,
         "options": null
       }
@@ -14277,6 +14627,56 @@
     }
   },
   {
+    "slug": "shipbob",
+    "id": "SHIPBOB",
+    "name": "ShipBob",
+    "displayName": "ShipBob",
+    "toolPrefix": "shipbob",
+    "authKind": "credentials",
+    "logo": "shipbob.svg",
+    "tagline": "Connect ShipBob to follow orders and shipments, check stock in each fulfillment center, send in inventory, handle returns and read your bills.",
+    "intro": "Paste a Personal Access Token from your ShipBob dashboard. Your AI can then follow orders and shipments, check stock, send in inventory, handle returns and read your ShipBob bills.",
+    "docsUrl": "https://developer.shipbob.com/2026-07/auth",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "Personal Access Token",
+        "type": "password",
+        "placeholder": "Paste your ShipBob token",
+        "help": "In ShipBob (web.shipbob.com) open Integrations, then API Tokens, and select Generate New Token. Name it, create it and copy the token. Sign in as the account's main user to make it. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "environment",
+        "label": "Environment",
+        "type": "select",
+        "placeholder": null,
+        "help": "Leave on Automatic: we try your token on production, then on the sandbox. Choose Sandbox for a ShipBob test account.",
+        "required": false,
+        "value": "auto",
+        "options": null
+      },
+      {
+        "key": "channelId",
+        "label": "Channel id",
+        "type": "text",
+        "placeholder": "Leave empty",
+        "help": "Leave empty: we use the token's own channel, which can create orders. Enter a channel id only to create orders under one of your store channels instead.",
+        "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "shippit",
     "id": "SHIPPIT",
     "name": "Shippit",
@@ -14861,6 +15261,36 @@
         "type": "password",
         "placeholder": "Your Similarweb API key",
         "help": "In Similarweb, open Settings → Account → the API section, choose “Standard API / Batch API” and click “Generate a new API key”. A Similarweb subscription with API access is required; some data (App Intelligence, certain keyword/demographics endpoints) needs the matching add-on. The key is sent as the `api_key` query param, stored encrypted, and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "skio",
+    "id": "SKIO",
+    "name": "Skio",
+    "displayName": "Skio",
+    "toolPrefix": "skio",
+    "authKind": "credentials",
+    "logo": "skio.png",
+    "tagline": "Connect Skio to find subscribers and manage their Shopify subscriptions: pause, skip, cancel, reschedule, swap products, chase failed payments and read daily subscription revenue.",
+    "intro": "Connect Skio with an API token from your Skio dashboard. Covers subscriptions, subscribers, orders, products, selling plans, dunning, revenue metrics and every change Skio's API allows.",
+    "docsUrl": "https://code.skio.com",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API token",
+        "type": "password",
+        "placeholder": "Paste your Skio API token",
+        "help": "In your Skio dashboard: API & Integrations, API. Enter a name, click Generate API key, then Copy. Skio shows it once. Stored encrypted.",
         "required": true,
         "value": null,
         "options": null
@@ -15813,6 +16243,36 @@
     }
   },
   {
+    "slug": "tally",
+    "id": "TALLY",
+    "name": "Tally",
+    "displayName": "Tally",
+    "toolPrefix": "tally",
+    "authKind": "credentials",
+    "logo": "tally.svg",
+    "tagline": "Connect Tally to read form submissions with each answer beside its question, build and publish forms, check form analytics, and manage workspaces, webhooks and invites.",
+    "intro": "Paste a Tally API key. Your AI can then read your forms and their submissions, check form analytics, build and publish forms, and manage workspaces, webhooks and invites.",
+    "docsUrl": "https://developers.tally.so/api-reference/api-keys",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "tly-...",
+        "help": "In Tally open Settings, then API keys, and select Create API key. Copy the key straight away: Tally shows it only once. The key acts as you, in the organization you made it in. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "tapfiliate",
     "id": "TAPFILIATE",
     "name": "Tapfiliate",
@@ -16653,6 +17113,46 @@
         "type": "password",
         "placeholder": "Your Trello token",
         "help": "On the same API key page, click the \"Token\" link (\"you can manually generate a Token\") and Allow. Or visit https://trello.com/1/authorize?expiration=never&scope=read,write,account&response_type=token&key=YOUR_KEY . Copy the token. It's sent as the token query param, stored encrypted, and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "triple-whale",
+    "id": "TRIPLE_WHALE",
+    "name": "Triple Whale",
+    "displayName": "Triple Whale",
+    "toolPrefix": "triplewhale",
+    "authKind": "credentials",
+    "logo": "triple-whale.svg",
+    "tagline": "Connect Triple Whale to read your Summary Page metrics, Pixel attribution and customer journeys, run SQL on your store data, and send in orders, ad spend and offline events.",
+    "intro": "Paste a Triple Whale API key and the Shop ID it should read. Your AI can then read your Summary Page metrics, Pixel attribution and customer journeys, run SQL on your Triple Whale data, and send in orders, ad spend and other data.",
+    "docsUrl": "https://triplewhale.readme.io/reference/creating-and-managing-triple-whale-api-keys",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Triple Whale API key",
+        "help": "In Triple Whale open Data, then APIs (app.triplewhale.com/api-keys), and select Generate API Key. Name it, pick an expiration (keys expire after 90 days unless you choose otherwise), and tick the scopes: Summary Page: Read and Pixel Attribution: Read for reports, Customer PII: Read to see customer details in SQL, and the Write scopes of the data you want to send in. Generate it and copy the key; it is shown once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "shop",
+        "label": "Shop ID",
+        "type": "text",
+        "placeholder": "example.myshopify.com",
+        "help": "The shop-id in your Triple Whale address bar: open Triple Whale and copy the value after ?shop-id= (for a Shopify store, its myshopify.com address). You can also paste the whole address. The person who made the key must be able to open this shop.",
         "required": true,
         "value": null,
         "options": null

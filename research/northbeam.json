@@ -1,0 +1,69 @@
+{
+  "slug": "northbeam",
+  "credentialSummary": "An API key and the Data Client ID from your Northbeam account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A paid Northbeam account",
+    "Access to Settings, API Keys in the Northbeam dashboard"
+  ],
+  "console": {
+    "name": "Northbeam",
+    "entryUrl": "https://dashboard.northbeam.io/settings/api-keys",
+    "theme": "light",
+    "brand": "#161616"
+  },
+  "steps": [
+    {
+      "title": "Open API Keys in Northbeam",
+      "body": "Sign in to the Northbeam dashboard (dashboard.northbeam.io) and open Settings, then API Keys.",
+      "url": "https://dashboard.northbeam.io/settings/api-keys"
+    },
+    {
+      "title": "Create a key",
+      "body": "Click **Create new API key**. Northbeam shows two values: the API key (sent as Authorization) and the Data Client ID (sent as Data-Client-ID). Copy both. Northbeam suggests separate keys for reporting and for sending orders, so make one just for Awwtomation.",
+      "url": "https://docs.northbeam.io/docs/orders-api"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Northbeam connector, paste the key into **API key** and the client id into **Data Client ID**, and click **Connect**. Awwtomation checks the connection with Northbeam straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Northbeam as Connected, named after the end of your Data Client ID. Ask the AI to list your attribution models to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Northbeam did not accept the API key or the Data Client ID: one was copied incompletely, or the key was deleted.",
+      "fix": "Create a new key under Settings, API Keys and paste both values again, each in its own field."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key and the Data Client ID come from different accounts, or API access is not turned on for the account.",
+      "fix": "Copy both values from the same row on the API Keys page, or ask your Northbeam contact to turn on API access."
+    },
+    {
+      "problem": "404 Not Found",
+      "cause": "Northbeam could not find an account for this Data Client ID.",
+      "fix": "Check the Data Client ID on the API Keys page and paste it again."
+    },
+    {
+      "problem": "422 Unprocessable Entity",
+      "cause": "A value is malformed, or none of the requested attribution models is enabled on the account.",
+      "fix": "Paste the values again. For reports, pick models from the list Northbeam returns."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Northbeam limits exports to 60 a minute and order uploads to 30 MB a minute per key.",
+      "fix": "Wait a minute and try again."
+    }
+  ],
+  "sources": [
+    "https://docs.northbeam.io/llms.txt",
+    "https://docs.northbeam.io/docs/orders-api",
+    "https://docs.northbeam.io/docs/northbeam-api-data-exports-overview",
+    "https://docs.northbeam.io/docs/northbeam-api-data-export-rate-limits-1",
+    "https://docs.northbeam.io/docs/exporting-data",
+    "https://docs.northbeam.io/docs/spend-api",
+    "https://docs.northbeam.io/reference/get_attribution-models-1"
+  ]
+}

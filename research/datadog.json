@@ -1,0 +1,56 @@
+{
+  "slug": "datadog",
+  "credentialSummary": "An API key and an application key from Datadog's Organization Settings.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Datadog account in the organization your AI should see",
+    "A role that can create API keys and application keys (Datadog Admin or Standard by default)"
+  ],
+  "console": {
+    "name": "Datadog",
+    "entryUrl": "https://docs.datadoghq.com/account_management/api-app-keys/",
+    "theme": "light",
+    "brand": "#632CA6"
+  },
+  "steps": [
+    {
+      "title": "Make an API key",
+      "body": "Sign in to Datadog. Open your account menu at the bottom left, choose **Organization Settings**, then the **API Keys** tab. Click **New Key**, name it Awwtomation and click **Create API Key**. Click the new key and copy its value. This goes in the **API key** field.",
+      "url": "https://docs.datadoghq.com/account_management/api-app-keys/"
+    },
+    {
+      "title": "Make an application key",
+      "body": "In **Organization Settings**, open **Application Keys** and click **New Key**. Name it Awwtomation and create it. Copy the key straight away: Datadog may show it only once. It acts as you, with your role's permissions. For a read-only connection, make it as a user with the Datadog Read Only role, or limit its scopes to the read permissions. This goes in the **Application key** field.",
+      "url": "https://docs.datadoghq.com/account_management/api-app-keys/"
+    },
+    {
+      "title": "Paste both keys into Awwtomation",
+      "body": "In Awwtomation, open the Datadog connector, paste the two keys and click **Connect**. Leave **Datadog site** under More options on Automatic: Awwtomation tries every Datadog site and keeps the one that accepts the API key. Awwtomation checks both keys with Datadog straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Datadog as Connected with your organization's name, the site (for example EU1) and the user the application key acts as. Ask the AI which monitors are alerting to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Datadog did not accept the API key on any site: it was revoked, copied incompletely, it is a client token (starts with pub) rather than an API key, or the Datadog site chosen under More options is not yours. A key made a moment ago can also take a short while to work.",
+      "fix": "Copy the API key again from Organization Settings, API Keys, leave Datadog site on Automatic and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "Datadog accepted the API key but refused the application key, or a tool needs a permission the key's user (or the key's scopes) does not have. Some newer Datadog features also answer 403 until they are enabled for the organization.",
+      "fix": "Make a new application key in Organization Settings, Application Keys, in the same organization as the API key, as a user whose role has the permissions you need, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Datadog's rate limit for that endpoint was reached.",
+      "fix": "Wait for the time in the X-RateLimit-Reset header, often under a minute, and try again."
+    }
+  ],
+  "sources": [
+    "https://docs.datadoghq.com/account_management/api-app-keys/",
+    "https://docs.datadoghq.com/getting_started/site/",
+    "https://docs.datadoghq.com/api/latest/authentication/",
+    "https://docs.datadoghq.com/api/latest/rate-limits/"
+  ]
+}

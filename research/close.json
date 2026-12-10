@@ -1,0 +1,64 @@
+{
+  "slug": "close",
+  "credentialSummary": "An API key from your Close account, made under Settings, Developer, API Keys.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Close account whose role can manage its own API keys (most roles can; Restricted Users can only make read-only keys)"
+  ],
+  "console": {
+    "name": "Close",
+    "entryUrl": "https://app.close.com/settings/developer/api-keys/",
+    "theme": "light",
+    "brand": "#1463FF"
+  },
+  "steps": [
+    {
+      "title": "Open API Keys in Close",
+      "body": "Sign in to Close (app.close.com) and open Settings, then Developer, then API Keys. The key will act as you, with your role's permissions, in the organization you are signed in to.",
+      "url": "https://app.close.com/settings/developer/api-keys/"
+    },
+    {
+      "title": "Create the API key",
+      "body": "Click + New API Key and give it a name such as Awwtomation. Choose the access level Read, write, and delete so the AI can create and update records, or Read only for a read-only connection. Create it and copy the key straight away: Close shows it only once.",
+      "url": "https://help.close.com/docs/api-keys-oauth"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Close connector, paste the key into the **API key** field and click **Connect**. Awwtomation checks the key with Close straight away. Stored encrypted and used only on our servers."
+    }
+  ],
+  "verify": "Awwtomation shows Close as Connected with your organization name and email. Ask the AI to list your newest leads to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Close did not accept the key: it was deleted, its user left the organization, or it was copied incompletely.",
+      "fix": "Make a new key in Close under Settings, Developer, API Keys, and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "Close accepted the key but refused to show the account, usually because the key's user is no longer active in the organization.",
+      "fix": "Check the user is still active in Close, or make a new key and reconnect."
+    },
+    {
+      "problem": "400 Bad Request",
+      "cause": "The pasted value is not a whole Close API key.",
+      "fix": "Copy the whole key again and paste it into the API key field."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Close is rate-limiting this key or organization.",
+      "fix": "Wait a minute and connect again."
+    },
+    {
+      "problem": "Writes are refused",
+      "cause": "The key was made with the Read only access level.",
+      "fix": "Make a new key with Read, write, and delete and reconnect, or keep the connection read-only."
+    }
+  ],
+  "sources": [
+    "https://developer.close.com/api/overview/api-key-authentication",
+    "https://help.close.com/docs/api-keys-oauth",
+    "https://developer.close.com/api/overview/rate-limits"
+  ]
+}

@@ -1,0 +1,86 @@
+---
+title: "Fathom"
+description: "Connect Fathom to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "fathom"
+authKind: "credentials"
+category: "Productivity & Docs"
+providerDocsUrl: "https://developers.fathom.ai"
+tagline: "Connect Fathom to find your recorded calls by date, team, recorder or customer, read their summaries, action items and transcripts, and push new meetings to your other tools."
+---
+An API key from your Fathom account (the AI meeting notetaker at fathom.video, not Fathom Analytics).
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Fathom account on any plan (API access is included on all plans)
+- An active Fathom user: a key stops working when its user is deactivated
+
+## Get your Fathom credentials
+
+<Steps>
+
+<Step>
+
+### Open API Access in Fathom
+
+Sign in to Fathom (fathom.video), open **User Settings** and go to the **API Access** section.
+
+[Go to this page in Fathom](https://fathom.video/customize#api-access-header)
+
+</Step>
+
+<Step>
+
+### Generate an API key
+
+Generate an API key and copy it. The key belongs to you: it sees the meetings you recorded and the ones shared with you or your team, never other people's private meetings. For every meeting shared across the company, use the key of an admin with view access to all shared calls.
+
+[Go to this page in Fathom](https://developers.fathom.ai/quickstart)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Fathom connector, paste the key into **API key** and click **Connect**. Awwtomation checks the connection with Fathom straight away.
+
+</Step>
+
+</Steps>
+
+## Add Fathom to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Fathom** to open **Connect Fathom**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="fathom" />
+
+**Check and connect.** As you paste, the form checks the credential with Fathom and shows the account it reached, and whether the key can make changes or is read-only. **Connect Fathom** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Fathom while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Fathom as Connected, named after your company's email domain. Ask the AI to list your meetings from last week to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Fathom did not accept the key: it was revoked, copied incompletely, or belongs to a user who was deactivated.","fix":"Generate a new key in User Settings, API Access and reconnect."},{"problem":"403 Forbidden","cause":"Fathom accepted the key but refused access, usually because its user was deactivated or removed from the team.","fix":"Ask a Fathom admin to reactivate the user, or connect with a key from an active user."},{"problem":"400 Bad Request or 422 Unprocessable","cause":"Fathom refused the key as entered, for example with extra text or spaces around it.","fix":"Copy the API key again on its own and reconnect."},{"problem":"429 Too Many Requests","cause":"Fathom allows 60 calls a minute per key, and 30 a minute for summaries and transcripts.","fix":"Wait a minute and connect again."},{"problem":"Connected, but no meetings","cause":"The key sees only meetings its user recorded or that are shared with them or their team.","fix":"Record a call, share meetings with this user, or connect with an admin's key."}]} />
+
+## Related links
+
+- [Fathom API documentation](https://developers.fathom.ai)
+- [Fathom credentials screen](https://fathom.video/customize#api-access-header)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,62 @@
+{
+  "slug": "tally",
+  "credentialSummary": "An API key from your Tally account settings.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Tally account (any plan; creating workspaces and using folders needs Tally Pro)",
+    "Membership of the Tally organization whose forms you want to use"
+  ],
+  "console": {
+    "name": "Tally",
+    "entryUrl": "https://tally.so/settings/api-keys",
+    "theme": "light",
+    "brand": "#0070D7"
+  },
+  "steps": [
+    {
+      "title": "Open API keys in Tally",
+      "body": "Sign in to Tally (tally.so), open **Settings**, then **API keys**. A key acts as you, in the organization you create it in.",
+      "url": "https://tally.so/settings/api-keys"
+    },
+    {
+      "title": "Create and copy the key",
+      "body": "Select **Create API key** and copy the key straight away: Tally shows it only once. It starts with tly-. If you lose it, create a new one.",
+      "url": "https://developers.tally.so/api-reference/api-keys"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Tally connector, paste the key into **API key** and click **Connect**. Awwtomation checks the key with Tally straight away. Stored encrypted and used only on our servers."
+    }
+  ],
+  "verify": "Awwtomation shows Tally as Connected with your name. Ask the AI to list your forms or summarise a form's latest submissions to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Tally did not accept the key: it was deleted, copied incompletely, or the person who made it left the organization.",
+      "fix": "Create a new key under Settings, API keys in Tally and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key's user cannot reach this resource, or the call needs a paid plan (workspaces and folders need Tally Pro).",
+      "fix": "Check that the key's user is still in the organization and has access, or upgrade the plan, then reconnect."
+    },
+    {
+      "problem": "404 Not Found",
+      "cause": "Tally could not find the user for this key.",
+      "fix": "Create a new key under Settings, API keys and paste it again."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Tally allows 100 requests a minute per key.",
+      "fix": "Wait a minute and try again."
+    }
+  ],
+  "sources": [
+    "https://developers.tally.so/api-reference/api-keys",
+    "https://developers.tally.so/api-reference/introduction",
+    "https://developers.tally.so/api-reference/versioning",
+    "https://developers.tally.so/api-reference/changelog",
+    "https://developers.tally.so/api-reference/endpoint/users/me/get"
+  ]
+}

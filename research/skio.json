@@ -1,0 +1,60 @@
+{
+  "slug": "skio",
+  "credentialSummary": "An API token from your Skio dashboard.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Shopify store with Skio installed",
+    "Access to the Skio dashboard for that store"
+  ],
+  "console": {
+    "name": "Skio dashboard",
+    "entryUrl": "https://dashboard.skio.com",
+    "theme": "light",
+    "brand": "#462379"
+  },
+  "steps": [
+    {
+      "title": "Open the API page",
+      "body": "Sign in to the Skio dashboard and go to API & Integrations, then API.",
+      "url": "https://help.skio.com/docs/using-the-skio-api"
+    },
+    {
+      "title": "Generate the API token",
+      "body": "Enter a name for the key, for example Awwtomation, and click Generate API key. Press Copy straight away: Skio shows the key only once. The key reaches only this store's data.",
+      "url": "https://help.skio.com/docs/using-the-skio-api"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Skio connector, paste the key into the API token field and click **Connect**. Awwtomation checks the connection with Skio straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Skio as Connected, with your store's currency and time zone. Ask the AI to list a few of your subscriptions to try it.",
+  "troubleshooting": [
+    {
+      "problem": "Skio didn't accept this API token (401)",
+      "cause": "The token is wrong, was copied with extra text, or was deleted in Skio. A deleted token can keep working for up to 10 minutes, then stops.",
+      "fix": "Generate a new token under API & Integrations, API, copy it in full and reconnect."
+    },
+    {
+      "problem": "Skio accepted the token but refused access (403)",
+      "cause": "Skio is no longer installed on the store, or the store's Skio account is not active.",
+      "fix": "Check that Skio is installed and active on the store, then generate a new token and reconnect."
+    },
+    {
+      "problem": "Skio is limiting requests right now (429)",
+      "cause": "The store went over Skio's limit of 30,000 requests a minute.",
+      "fix": "Wait a minute and connect again."
+    },
+    {
+      "problem": "Skio is having trouble right now (5xx)",
+      "cause": "Skio had a temporary problem on its side.",
+      "fix": "Try again later."
+    }
+  ],
+  "sources": [
+    "https://help.skio.com/docs/using-the-skio-api",
+    "https://code.skio.com",
+    "https://code.skio.com/rest-api/"
+  ]
+}

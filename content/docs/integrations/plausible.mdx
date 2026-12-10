@@ -1,0 +1,87 @@
+---
+title: "Plausible Analytics"
+description: "Connect Plausible Analytics to Claude, ChatGPT and other MCP clients with Awwtomation. Covers the plan it needs, API credentials and common errors."
+slug: "plausible"
+authKind: "credentials"
+category: "Analytics & SEO"
+providerDocsUrl: "https://plausible.io/docs/stats-api"
+tagline: "Connect Plausible Analytics to read visitors, pages, sources and goal conversions for your sites, see who is on them right now, and add sites, goals and guests."
+---
+An API key from your Plausible account: a Stats API key to read stats, or a Sites API key to also manage sites.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Plausible account on a plan with the Stats API (Business plans, or the 30-day free trial)
+- The Owner, Admin, Editor or Billing role in the team that owns your sites
+- For adding or changing sites, goals, custom properties and guests: a Sites API key, which comes with Enterprise plans
+
+## Get your Plausible Analytics credentials
+
+<Steps>
+
+<Step>
+
+### Open API Keys in Plausible
+
+Sign in to Plausible (plausible.io) and pick the team that owns your sites in the menu at the top right. Click your account name, open Account settings, then API Keys. A key only reaches the sites of the team it was made for.
+
+[Go to this page in Plausible Analytics](https://plausible.io/settings/api-keys)
+
+</Step>
+
+<Step>
+
+### Create a key
+
+Click **New API Key**, give it a name and choose **Stats API** to read stats. If your Enterprise plan includes it, choose **Sites API** instead so your AI can also add and change sites, goals, custom properties and guests. Click **Create API Key** and copy the key: it is shown only once.
+
+[Go to this page in Plausible Analytics](https://plausible.io/docs/stats-api)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Plausible Analytics connector and paste the key into **API key**. You can also fill in **Default site domain** (such as example.com, exactly as in your Plausible site list) so your AI uses that site when it does not name one. On a self-hosted Plausible, open More options, enter **Self-hosted address**, and fill in Default site domain too. Click **Connect**. Awwtomation checks the key with Plausible straight away.
+
+</Step>
+
+</Steps>
+
+## Add Plausible Analytics to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Plausible Analytics** to open **Connect Plausible Analytics**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="plausible" />
+
+**Check and connect.** As you paste, the form checks the credential with Plausible Analytics and shows the account it reached, and whether the key can make changes or is read-only. **Connect Plausible Analytics** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Plausible Analytics while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Plausible Analytics as Connected, named after your team and your sites. Ask the AI for last week's visitors and top pages to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Plausible did not accept the key: it was deleted or copied incompletely, or it was made for a different team than the one that owns the default site domain.","fix":"Select the right team in Plausible, create a new key under Account settings, API Keys, and reconnect."},{"problem":"402 Payment Required","cause":"The plan does not include the Stats API, or the subscription has lapsed.","fix":"The Stats API comes with Business plans and the free trial. Check the plan in Plausible, then reconnect."},{"problem":"404 Not Found","cause":"The self-hosted address is wrong, the server is Plausible Community Edition (which has no site list), or the default site domain is not one of the key's sites.","fix":"Check the self-hosted address. On Community Edition, fill in Default site domain. Enter the domain exactly as it appears in your Plausible site list."},{"problem":"401 when your AI adds or changes a site, goal or guest","cause":"A Stats API key can read stats and list sites, goals and guests, but Plausible refuses it for changes.","fix":"Create a Sites API key (Enterprise plans) and reconnect with it."},{"problem":"429 Too Many Requests","cause":"Business plans allow 600 requests an hour per team, shared by every key.","fix":"Wait a while and try again."}]} />
+
+## Related links
+
+- [Plausible Analytics API documentation](https://plausible.io/docs/stats-api)
+- [Plausible Analytics credentials screen](https://plausible.io/settings/api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

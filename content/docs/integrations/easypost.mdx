@@ -1,0 +1,86 @@
+---
+title: "EasyPost"
+description: "Connect EasyPost to compare carrier rates, buy and refund shipping labels, track packages and book pickups, with a free test mode to try it first."
+slug: "easypost"
+authKind: "credentials"
+category: "Shipping & Fulfilment"
+providerDocsUrl: "https://docs.easypost.com/docs/authentication"
+tagline: "Connect EasyPost to compare carrier rates, buy and refund shipping labels, track packages and book pickups, with a free test mode to try it first."
+---
+An API key from your EasyPost account: a test key (free, pretend labels) or a production key (real postage).
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- An EasyPost account (app.easypost.com)
+- A ship-from address and a wallet or payment method in EasyPost, which it asks for before it shows production keys
+
+## Get your EasyPost credentials
+
+<Steps>
+
+<Step>
+
+### Open your API keys
+
+Sign in to EasyPost at app.easypost.com. Open **Account Settings**, then the **API Keys** tab.
+
+[Go to this page in EasyPost](https://app.easypost.com/account/settings?tab=api-keys)
+
+</Step>
+
+<Step>
+
+### Pick a test or production key
+
+Copy your **Test** key to try things for free: labels, pickups and insurance made with it are not real. Copy your **Production** key to buy real postage, which is charged to your EasyPost account. To make a new key, select **Add Additional API Key** and choose Test or Production. Test keys start with EZTK and production keys with EZAK.
+
+[Go to this page in EasyPost](https://docs.easypost.com/docs/authentication)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the EasyPost connector, paste the key into **API key** and click **Connect**. Awwtomation checks the connection with EasyPost straight away. The account name shows (test mode) or (production) so you can see which key is connected.
+
+</Step>
+
+</Steps>
+
+## Add EasyPost to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **EasyPost** to open **Connect EasyPost**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="easypost" />
+
+**Check and connect.** As you paste, the form checks the credential with EasyPost and shows the account it reached, and whether the key can make changes or is read-only. **Connect EasyPost** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in EasyPost while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows EasyPost as Connected with your account name and (test mode) or (production). Ask the AI for your recent shipments to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"EasyPost did not accept the key: it was disabled, deleted or copied incompletely.","fix":"Copy a key again from Account Settings, API Keys in EasyPost and reconnect."},{"problem":"402 Payment Required","cause":"The EasyPost account has no payment method or not enough money in its wallet.","fix":"Add a payment method or funds under Billing in EasyPost, then connect again."},{"problem":"403 Forbidden","cause":"EasyPost accepted the key but refused access, for example because the key is disabled.","fix":"Check the key is enabled under Account Settings, API Keys, or use another key."},{"problem":"429 Too Many Requests","cause":"EasyPost is limiting requests from the account.","fix":"Wait a minute and connect again."},{"problem":"Account, carrier or billing tools are refused","cause":"A test key is connected. EasyPost serves users, API keys, carrier accounts and billing to production keys only.","fix":"Reconnect with a production key to use those tools."}]} />
+
+## Related links
+
+- [EasyPost API documentation](https://docs.easypost.com/docs/authentication)
+- [EasyPost credentials screen](https://app.easypost.com/account/settings?tab=api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,86 @@
+---
+title: "Skio"
+description: "Connect Skio to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "skio"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://code.skio.com"
+tagline: "Connect Skio to find subscribers and manage their Shopify subscriptions: pause, skip, cancel, reschedule, swap products, chase failed payments and read daily subscription revenue."
+---
+An API token from your Skio dashboard.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Shopify store with Skio installed
+- Access to the Skio dashboard for that store
+
+## Get your Skio credentials
+
+<Steps>
+
+<Step>
+
+### Open the API page
+
+Sign in to the Skio dashboard and go to API & Integrations, then API.
+
+[Go to this page in Skio](https://help.skio.com/docs/using-the-skio-api)
+
+</Step>
+
+<Step>
+
+### Generate the API token
+
+Enter a name for the key, for example Awwtomation, and click Generate API key. Press Copy straight away: Skio shows the key only once. The key reaches only this store's data.
+
+[Go to this page in Skio](https://help.skio.com/docs/using-the-skio-api)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Skio connector, paste the key into the API token field and click **Connect**. Awwtomation checks the connection with Skio straight away.
+
+</Step>
+
+</Steps>
+
+## Add Skio to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Skio** to open **Connect Skio**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="skio" />
+
+**Check and connect.** As you paste, the form checks the credential with Skio and shows the account it reached, and whether the key can make changes or is read-only. **Connect Skio** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Skio while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Skio as Connected, with your store's currency and time zone. Ask the AI to list a few of your subscriptions to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Skio didn't accept this API token (401)","cause":"The token is wrong, was copied with extra text, or was deleted in Skio. A deleted token can keep working for up to 10 minutes, then stops.","fix":"Generate a new token under API & Integrations, API, copy it in full and reconnect."},{"problem":"Skio accepted the token but refused access (403)","cause":"Skio is no longer installed on the store, or the store's Skio account is not active.","fix":"Check that Skio is installed and active on the store, then generate a new token and reconnect."},{"problem":"Skio is limiting requests right now (429)","cause":"The store went over Skio's limit of 30,000 requests a minute.","fix":"Wait a minute and connect again."},{"problem":"Skio is having trouble right now (5xx)","cause":"Skio had a temporary problem on its side.","fix":"Try again later."}]} />
+
+## Related links
+
+- [Skio API documentation](https://code.skio.com)
+- [Skio credentials screen](https://dashboard.skio.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

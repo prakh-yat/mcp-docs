@@ -1,0 +1,66 @@
+{
+  "slug": "fathom",
+  "credentialSummary": "An API key from your Fathom account (the AI meeting notetaker at fathom.video, not Fathom Analytics).",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Fathom account on any plan (API access is included on all plans)",
+    "An active Fathom user: a key stops working when its user is deactivated"
+  ],
+  "console": {
+    "name": "Fathom",
+    "entryUrl": "https://fathom.video/customize#api-access-header",
+    "theme": "light",
+    "brand": "#00BEFF"
+  },
+  "steps": [
+    {
+      "title": "Open API Access in Fathom",
+      "body": "Sign in to Fathom (fathom.video), open **User Settings** and go to the **API Access** section.",
+      "url": "https://fathom.video/customize#api-access-header"
+    },
+    {
+      "title": "Generate an API key",
+      "body": "Generate an API key and copy it. The key belongs to you: it sees the meetings you recorded and the ones shared with you or your team, never other people's private meetings. For every meeting shared across the company, use the key of an admin with view access to all shared calls.",
+      "url": "https://developers.fathom.ai/quickstart"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Fathom connector, paste the key into **API key** and click **Connect**. Awwtomation checks the connection with Fathom straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Fathom as Connected, named after your company's email domain. Ask the AI to list your meetings from last week to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Fathom did not accept the key: it was revoked, copied incompletely, or belongs to a user who was deactivated.",
+      "fix": "Generate a new key in User Settings, API Access and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "Fathom accepted the key but refused access, usually because its user was deactivated or removed from the team.",
+      "fix": "Ask a Fathom admin to reactivate the user, or connect with a key from an active user."
+    },
+    {
+      "problem": "400 Bad Request or 422 Unprocessable",
+      "cause": "Fathom refused the key as entered, for example with extra text or spaces around it.",
+      "fix": "Copy the API key again on its own and reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Fathom allows 60 calls a minute per key, and 30 a minute for summaries and transcripts.",
+      "fix": "Wait a minute and connect again."
+    },
+    {
+      "problem": "Connected, but no meetings",
+      "cause": "The key sees only meetings its user recorded or that are shared with them or their team.",
+      "fix": "Record a call, share meetings with this user, or connect with an admin's key."
+    }
+  ],
+  "sources": [
+    "https://developers.fathom.ai/quickstart",
+    "https://developers.fathom.ai/api-overview",
+    "https://developers.fathom.ai/faq",
+    "https://developers.fathom.ai/api-reference/openapi.yaml"
+  ]
+}

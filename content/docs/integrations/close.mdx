@@ -1,0 +1,85 @@
+---
+title: "Close"
+description: "Connect Close to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "close"
+authKind: "credentials"
+category: "CRM & Sales"
+providerDocsUrl: "https://developer.close.com/api/overview/api-key-authentication"
+tagline: "Connect Close to search and update leads, contacts and opportunities, log calls, notes, emails and SMS, and manage tasks, sequences, custom fields and smart views."
+---
+An API key from your Close account, made under Settings, Developer, API Keys.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Close account whose role can manage its own API keys (most roles can; Restricted Users can only make read-only keys)
+
+## Get your Close credentials
+
+<Steps>
+
+<Step>
+
+### Open API Keys in Close
+
+Sign in to Close (app.close.com) and open Settings, then Developer, then API Keys. The key will act as you, with your role's permissions, in the organization you are signed in to.
+
+[Go to this page in Close](https://app.close.com/settings/developer/api-keys/)
+
+</Step>
+
+<Step>
+
+### Create the API key
+
+Click + New API Key and give it a name such as Awwtomation. Choose the access level Read, write, and delete so the AI can create and update records, or Read only for a read-only connection. Create it and copy the key straight away: Close shows it only once.
+
+[Go to this page in Close](https://help.close.com/docs/api-keys-oauth)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Close connector, paste the key into the **API key** field and click **Connect**. Awwtomation checks the key with Close straight away. Stored encrypted and used only on our servers.
+
+</Step>
+
+</Steps>
+
+## Add Close to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Close** to open **Connect Close**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="close" />
+
+**Check and connect.** As you paste, the form checks the credential with Close and shows the account it reached, and whether the key can make changes or is read-only. **Connect Close** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Close while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Close as Connected with your organization name and email. Ask the AI to list your newest leads to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Close did not accept the key: it was deleted, its user left the organization, or it was copied incompletely.","fix":"Make a new key in Close under Settings, Developer, API Keys, and reconnect."},{"problem":"403 Forbidden","cause":"Close accepted the key but refused to show the account, usually because the key's user is no longer active in the organization.","fix":"Check the user is still active in Close, or make a new key and reconnect."},{"problem":"400 Bad Request","cause":"The pasted value is not a whole Close API key.","fix":"Copy the whole key again and paste it into the API key field."},{"problem":"429 Too Many Requests","cause":"Close is rate-limiting this key or organization.","fix":"Wait a minute and connect again."},{"problem":"Writes are refused","cause":"The key was made with the Read only access level.","fix":"Make a new key with Read, write, and delete and reconnect, or keep the connection read-only."}]} />
+
+## Related links
+
+- [Close API documentation](https://developer.close.com/api/overview/api-key-authentication)
+- [Close credentials screen](https://app.close.com/settings/developer/api-keys/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)
