@@ -1,0 +1,86 @@
+---
+title: "Kaufland"
+description: "Connect Kaufland to Claude, ChatGPT and other MCP clients with Awwtomation. Covers seller approval, API credentials and common errors."
+slug: "kaufland"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://sellerapi.kaufland.com/?page=rest-api"
+tagline: "Connect your Kaufland seller account to follow orders, ship and refund order units, change prices and stock, handle returns and buyer tickets, and run sales reports."
+---
+A Client Key and Secret Key from your Kaufland Seller Portal.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Kaufland seller account with access to the Seller Portal (sellerportal.kaufland.de)
+- At least one storefront set up, such as Kaufland.de
+
+## Get your Kaufland credentials
+
+<Steps>
+
+<Step>
+
+### Open the API settings in the Seller Portal
+
+Sign in to the Kaufland Seller Portal (sellerportal.kaufland.de). Open Settings, then Shop settings, then API.
+
+[Go to this page in Kaufland](https://sellerportal.kaufland.de/settings/api)
+
+</Step>
+
+<Step>
+
+### Generate the keys
+
+Select Generate new API keys. If the portal asks which software interface you use, pick the option for your own or other software. Copy the Client Key (32 characters) and the Secret Key (64 characters). Copy the Secret Key before you leave the page: Kaufland does not show it again. Generating a new pair can stop an older pair working in other tools.
+
+[Go to this page in Kaufland](https://sellerapi.kaufland.com/?page=rest-api)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Kaufland connector, paste the keys into **Client Key** and **Secret Key** and click **Connect**. Leave **Default storefront** under More options on Automatic: Awwtomation uses DE when you sell there, else your first storefront. Your AI can always name another storefront in a request.
+
+</Step>
+
+</Steps>
+
+## Add Kaufland to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Kaufland** to open **Connect Kaufland**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="kaufland" />
+
+**Check and connect.** As you paste, the form checks the credential with Kaufland and shows the account it reached, and whether the key can make changes or is read-only. **Connect Kaufland** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Kaufland while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Kaufland as Connected with your default warehouse name and your storefronts, such as Kaufland: Lager Berlin (DE, AT). Ask the AI which order units are waiting to be shipped to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized: Client Key not recognised","cause":"Kaufland has no account for this Client Key: it was copied incompletely or replaced by a newer pair.","fix":"Copy the Client Key again from Settings, Shop settings, API, or generate a new pair and paste both keys."},{"problem":"401 Unauthorized: the Secret Key does not belong to the Client Key","cause":"The Secret Key was copied from another pair, copied incompletely, or the pair was regenerated.","fix":"Paste the Secret Key generated together with this Client Key. If it is lost, generate a new pair and paste both."},{"problem":"Kaufland refused the request time","cause":"The clock on Awwtomation's server is off. This is unlikely and has nothing to do with your keys.","fix":"Try again in a minute. Tell the Awwtomation team if it keeps happening."},{"problem":"403 Forbidden: account no longer active","cause":"Kaufland has deactivated the seller account.","fix":"Contact your Kaufland seller manager, then connect again."},{"problem":"This seller has no storefront of that country","cause":"The Default storefront chosen under More options is not set up for this seller.","fix":"Choose Automatic, or one of the storefronts the message lists."},{"problem":"429 Too Many Requests","cause":"Kaufland allows about 111 requests a second per seller, shared with every other tool using the account.","fix":"Wait a minute and retry."},{"problem":"500 or 503 from Kaufland","cause":"Kaufland is having trouble on its side.","fix":"Try again later."}]} />
+
+## Related links
+
+- [Kaufland API documentation](https://sellerapi.kaufland.com/?page=rest-api)
+- [Kaufland credentials screen](https://sellerportal.kaufland.de/settings/api)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

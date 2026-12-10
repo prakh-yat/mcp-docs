@@ -2359,5 +2359,47 @@
     "gotchas": [
       "A Stats API key can still list sites, goals and guests; only changes need the Sites API key."
     ]
+  },
+  "bigbuy": {
+    "required": true,
+    "kind": "paid-plan",
+    "summary": "API access comes with a paid BigBuy pack that includes it (Ecommerce or higher). BigBuy reviews nothing: with the right pack, you make the API key yourself in the control panel.",
+    "waitTime": "None once the pack is active: the key is in your BigBuy control panel straight away.",
+    "cost": "Part of a paid BigBuy pack. Check bigbuy.eu for the current pack prices.",
+    "blocks": "Every call. On a free account or a pack without API access, BigBuy refuses the key.",
+    "canStartMeanwhile": "Sign up for a BigBuy sandbox account and test the connection against the sandbox, which has its own key.",
+    "howToApply": "Upgrade in BigBuy to a pack that includes the API, then open My account, Control panel, Synchronise with BigBuy, API.",
+    "gotchas": [
+      "The sandbox and production keys are different. Leave Environment on Automatic and Awwtomation finds the right one.",
+      "BigBuy limits some calls hard: new-product lists twice an hour and full stock lists ten times an hour."
+    ]
+  },
+  "kaufland": {
+    "required": true,
+    "kind": "seller-approval",
+    "summary": "You need to be a seller on Kaufland's marketplace. Only accepted sellers get a Seller Portal login, where the Client Key and Secret Key are made. Once you have a login, making the keys needs no further approval.",
+    "waitTime": "Kaufland publishes no turnaround for new seller registrations. For a seller who already has a login, there is no wait.",
+    "cost": "No fee for API access. Ask Kaufland about the terms for selling on its marketplace.",
+    "blocks": "The whole connection, since the keys are made inside the Seller Portal.",
+    "canStartMeanwhile": "Nothing on your own: the Seller API is for registered sellers.",
+    "howToApply": "Register as a seller at kaufland.de/sell or the Kaufland Global Marketplace page for your country. If you already sell there, open the Seller Portal, Settings, Shop API.",
+    "gotchas": [
+      "The Secret Key is shown in full only once. Copy it straight away or make a new pair.",
+      "Kaufland has storefronts in several countries. Awwtomation picks your main one and the AI can name another."
+    ]
+  },
+  "flxpoint": {
+    "required": true,
+    "kind": "paid-plan",
+    "summary": "Flxpoint has no free plan: API access comes with a paid Flxpoint subscription. Tokens are made inside your Flxpoint account.",
+    "waitTime": "None if your company already uses Flxpoint. Otherwise it is a conversation with Flxpoint sales.",
+    "cost": "Part of your Flxpoint subscription. Check flxpoint.com/pricing for the current plans.",
+    "blocks": "Every call. Without a Flxpoint account there is nowhere to make an API token.",
+    "canStartMeanwhile": "If your company has Flxpoint, ask an admin to make an Account API token for you.",
+    "howToApply": "Talk to Flxpoint at flxpoint.com, or ask Flxpoint support where to generate an Account API token in your account.",
+    "gotchas": [
+      "Account tokens reach the whole account. Source and Channel tokens reach only one supplier or one sales channel.",
+      "Inventory Source customers reach their data through Flxpoint, so they use this connector too."
+    ]
   }
 }

@@ -1,0 +1,78 @@
+{
+  "slug": "kaufland",
+  "credentialSummary": "A Client Key and Secret Key from your Kaufland Seller Portal.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Kaufland seller account with access to the Seller Portal (sellerportal.kaufland.de)",
+    "At least one storefront set up, such as Kaufland.de"
+  ],
+  "console": {
+    "name": "Kaufland Seller Portal",
+    "entryUrl": "https://sellerportal.kaufland.de/settings/api",
+    "theme": "light",
+    "brand": "#e10915"
+  },
+  "steps": [
+    {
+      "title": "Open the API settings in the Seller Portal",
+      "body": "Sign in to the Kaufland Seller Portal (sellerportal.kaufland.de). Open Settings, then Shop settings, then API.",
+      "url": "https://sellerportal.kaufland.de/settings/api"
+    },
+    {
+      "title": "Generate the keys",
+      "body": "Select Generate new API keys. If the portal asks which software interface you use, pick the option for your own or other software. Copy the Client Key (32 characters) and the Secret Key (64 characters). Copy the Secret Key before you leave the page: Kaufland does not show it again. Generating a new pair can stop an older pair working in other tools.",
+      "url": "https://sellerapi.kaufland.com/?page=rest-api"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Kaufland connector, paste the keys into **Client Key** and **Secret Key** and click **Connect**. Leave **Default storefront** under More options on Automatic: Awwtomation uses DE when you sell there, else your first storefront. Your AI can always name another storefront in a request."
+    }
+  ],
+  "verify": "Awwtomation shows Kaufland as Connected with your default warehouse name and your storefronts, such as Kaufland: Lager Berlin (DE, AT). Ask the AI which order units are waiting to be shipped to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized: Client Key not recognised",
+      "cause": "Kaufland has no account for this Client Key: it was copied incompletely or replaced by a newer pair.",
+      "fix": "Copy the Client Key again from Settings, Shop settings, API, or generate a new pair and paste both keys."
+    },
+    {
+      "problem": "401 Unauthorized: the Secret Key does not belong to the Client Key",
+      "cause": "The Secret Key was copied from another pair, copied incompletely, or the pair was regenerated.",
+      "fix": "Paste the Secret Key generated together with this Client Key. If it is lost, generate a new pair and paste both."
+    },
+    {
+      "problem": "Kaufland refused the request time",
+      "cause": "The clock on Awwtomation's server is off. This is unlikely and has nothing to do with your keys.",
+      "fix": "Try again in a minute. Tell the Awwtomation team if it keeps happening."
+    },
+    {
+      "problem": "403 Forbidden: account no longer active",
+      "cause": "Kaufland has deactivated the seller account.",
+      "fix": "Contact your Kaufland seller manager, then connect again."
+    },
+    {
+      "problem": "This seller has no storefront of that country",
+      "cause": "The Default storefront chosen under More options is not set up for this seller.",
+      "fix": "Choose Automatic, or one of the storefronts the message lists."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Kaufland allows about 111 requests a second per seller, shared with every other tool using the account.",
+      "fix": "Wait a minute and retry."
+    },
+    {
+      "problem": "500 or 503 from Kaufland",
+      "cause": "Kaufland is having trouble on its side.",
+      "fix": "Try again later."
+    }
+  ],
+  "sources": [
+    "https://sellerapi.kaufland.com/?page=rest-api",
+    "https://sellerapi.kaufland.com/?page=getting-started",
+    "https://sellerapi.kaufland.com/?page=error-responses",
+    "https://sellerapi.kaufland.com/?page=rate-limits",
+    "https://sellerapi.kaufland.com/swagger.json",
+    "https://sellerportal.kaufland.de/settings/api"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "prodigi",
+  "credentialSummary": "An API key from the API settings of your Prodigi dashboard (live), or of the sandbox dashboard for test orders.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Prodigi account (dashboard.prodigi.com)",
+    "A payment method on the account if the AI will submit live orders",
+    "Optional: a sandbox account (sandbox-beta-dashboard.pwinty.com) for test orders that are never printed or charged"
+  ],
+  "console": {
+    "name": "Prodigi dashboard",
+    "entryUrl": "https://dashboard.prodigi.com",
+    "theme": "light",
+    "brand": "#000000"
+  },
+  "steps": [
+    {
+      "title": "Open API settings in Prodigi",
+      "body": "Sign in to the Prodigi dashboard (dashboard.prodigi.com). Open Settings with the gear icon at the top right, then API settings. For test orders, sign in to the sandbox dashboard (sandbox-beta-dashboard.pwinty.com) and open the same page there.",
+      "url": "https://dashboard.prodigi.com"
+    },
+    {
+      "title": "Copy the API key",
+      "body": "Show the API key and copy it. A live key places real orders that are printed, shipped and charged; a sandbox key only places test orders. Keep it private: it reaches the whole account.",
+      "url": "https://www.prodigi.com/print-api/docs/reference"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Prodigi connector, paste the key into **API key** and click **Connect**. Leave **Environment** on Automatic: a key starting live_ or sandbox_ says which it is, and any other key is tried as live, then as sandbox. The account name ends in (live) or (sandbox)."
+    }
+  ],
+  "verify": "Awwtomation shows Prodigi as Connected with your account email and (live) or (sandbox). Ask the AI to list your latest Prodigi orders or to search the catalogue for canvas prints to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Prodigi did not accept the key: it was regenerated, copied incompletely, or comes from the other dashboard.",
+      "fix": "Copy the key again from Settings, then API settings, and reconnect. A sandbox key comes from sandbox-beta-dashboard.pwinty.com."
+    },
+    {
+      "problem": "test_ key refused",
+      "cause": "Prodigi's current version does not accept keys starting test_.",
+      "fix": "Copy the key from the sandbox dashboard instead."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "Prodigi accepted the key but refused access, for example because the account is not active.",
+      "fix": "Check the account in the Prodigi dashboard, copy the key again and reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Prodigi allows about 1,000 requests per 20 minutes for each key.",
+      "fix": "Wait a few minutes and connect again."
+    },
+    {
+      "problem": "Support ticket refused on a test connection",
+      "cause": "Order issues can only be reported with a live key.",
+      "fix": "Report it from a live connection, or email support@prodigi.com."
+    }
+  ],
+  "sources": [
+    "https://www.prodigi.com/print-api/docs/reference",
+    "https://www.prodigi.com/print-api/docs/openapi.yml",
+    "https://www.prodigi.com/faq/print-api/"
+  ]
+}

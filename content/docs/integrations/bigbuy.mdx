@@ -1,0 +1,86 @@
+---
+title: "BigBuy"
+description: "Connect BigBuy to Claude, ChatGPT and other MCP clients with Awwtomation. Covers the plan it needs, API credentials and common errors."
+slug: "bigbuy"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://www.bigbuy.eu/academy/en/?p=620"
+tagline: "Connect BigBuy to browse the European dropshipping catalog by category, check wholesale prices and stock, price shipping, and check, place and track orders that BigBuy ships."
+---
+An API key from the Synchronise with BigBuy tab of your BigBuy control panel.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A BigBuy account on a paid pack that includes API access (Ecommerce or higher)
+- Optional: the sandbox key listed beside the production key, for testing
+
+## Get your BigBuy credentials
+
+<Steps>
+
+<Step>
+
+### Open the control panel in BigBuy
+
+Sign in at bigbuy.eu. Open My account, then Control panel, and open the Synchronise with BigBuy tab.
+
+[Go to this page in BigBuy](https://www.bigbuy.eu/)
+
+</Step>
+
+<Step>
+
+### Copy the API key
+
+In the API key section, show the key and copy the production key. A sandbox key for testing is listed next to it. If no key is shown, check that your pack includes API access, or ask BigBuy support for a key.
+
+[Go to this page in BigBuy](https://www.bigbuy.eu/academy/en/?p=620)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the BigBuy connector, paste the key into **API key** and click **Connect**. Leave **Environment** under More options on Automatic: Awwtomation tries production, then the sandbox. Choose Sandbox only to connect the sandbox key on purpose.
+
+</Step>
+
+</Steps>
+
+## Add BigBuy to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **BigBuy** to open **Connect BigBuy**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="bigbuy" />
+
+**Check and connect.** As you paste, the form checks the credential with BigBuy and shows the account it reached, and whether the key can make changes or is read-only. **Connect BigBuy** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in BigBuy while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows BigBuy as Connected with the end of your key and the environment, such as (production) or (sandbox). Ask the AI to list BigBuy's top-level categories to try it. Connections start read-only, so placing orders needs an owner or admin to allow write actions.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"BigBuy did not accept the key: it was replaced, copied incompletely, or belongs to the other environment.","fix":"Copy the key again from My account, Control panel, Synchronise with BigBuy and reconnect. Leave Environment on Automatic, or set Sandbox for a sandbox key."},{"problem":"403 Forbidden","cause":"The account's pack does not include API access.","fix":"Move to a BigBuy pack with API access (Ecommerce or higher), then connect again."},{"problem":"404 Not Found when connecting","cause":"BigBuy found no account for the key on the host it was tried on.","fix":"Copy the key again and check the Environment setting."},{"problem":"429 Too Many Requests","cause":"BigBuy limits each call on its own. The large catalog lists allow only a few calls an hour; orders and shipping allow one call a second.","fix":"Wait for the time the error names, then retry. Ask for one category or a smaller page instead of the whole catalog."}]} />
+
+## Related links
+
+- [BigBuy API documentation](https://www.bigbuy.eu/academy/en/?p=620)
+- [BigBuy credentials screen](https://www.bigbuy.eu/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

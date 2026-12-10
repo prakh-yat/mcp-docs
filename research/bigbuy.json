@@ -1,0 +1,62 @@
+{
+  "slug": "bigbuy",
+  "credentialSummary": "An API key from the Synchronise with BigBuy tab of your BigBuy control panel.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A BigBuy account on a paid pack that includes API access (Ecommerce or higher)",
+    "Optional: the sandbox key listed beside the production key, for testing"
+  ],
+  "console": {
+    "name": "BigBuy control panel",
+    "entryUrl": "https://www.bigbuy.eu/",
+    "theme": "light",
+    "brand": "#FFC629"
+  },
+  "steps": [
+    {
+      "title": "Open the control panel in BigBuy",
+      "body": "Sign in at bigbuy.eu. Open My account, then Control panel, and open the Synchronise with BigBuy tab.",
+      "url": "https://www.bigbuy.eu/"
+    },
+    {
+      "title": "Copy the API key",
+      "body": "In the API key section, show the key and copy the production key. A sandbox key for testing is listed next to it. If no key is shown, check that your pack includes API access, or ask BigBuy support for a key.",
+      "url": "https://www.bigbuy.eu/academy/en/?p=620"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the BigBuy connector, paste the key into **API key** and click **Connect**. Leave **Environment** under More options on Automatic: Awwtomation tries production, then the sandbox. Choose Sandbox only to connect the sandbox key on purpose."
+    }
+  ],
+  "verify": "Awwtomation shows BigBuy as Connected with the end of your key and the environment, such as (production) or (sandbox). Ask the AI to list BigBuy's top-level categories to try it. Connections start read-only, so placing orders needs an owner or admin to allow write actions.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "BigBuy did not accept the key: it was replaced, copied incompletely, or belongs to the other environment.",
+      "fix": "Copy the key again from My account, Control panel, Synchronise with BigBuy and reconnect. Leave Environment on Automatic, or set Sandbox for a sandbox key."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The account's pack does not include API access.",
+      "fix": "Move to a BigBuy pack with API access (Ecommerce or higher), then connect again."
+    },
+    {
+      "problem": "404 Not Found when connecting",
+      "cause": "BigBuy found no account for the key on the host it was tried on.",
+      "fix": "Copy the key again and check the Environment setting."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "BigBuy limits each call on its own. The large catalog lists allow only a few calls an hour; orders and shipping allow one call a second.",
+      "fix": "Wait for the time the error names, then retry. Ask for one category or a smaller page instead of the whole catalog."
+    }
+  ],
+  "sources": [
+    "https://api.bigbuy.eu/rest/doc",
+    "https://api.bigbuy.eu/rest/doc.json",
+    "https://www.bigbuy.eu/public/doc/Guia_API_BigBuy_EN.pdf",
+    "https://www.bigbuy.eu/academy/en/?p=620",
+    "https://help.woosa.com/en/articles/70028-how-to-authorize-bigbuy-in-the-plugin-settings"
+  ]
+}

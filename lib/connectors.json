@@ -1610,6 +1610,46 @@
     }
   },
   {
+    "slug": "bigbuy",
+    "id": "BIGBUY",
+    "name": "BigBuy",
+    "displayName": "BigBuy",
+    "toolPrefix": "bigbuy",
+    "authKind": "credentials",
+    "logo": "bigbuy.svg",
+    "tagline": "Connect BigBuy to browse the European dropshipping catalog by category, check wholesale prices and stock, price shipping, and check, place and track orders that BigBuy ships.",
+    "intro": "Paste the API key from your BigBuy control panel. Your AI can then browse the BigBuy catalog, check stock and prices, price shipping, check and place orders, and track them.",
+    "docsUrl": "https://www.bigbuy.eu/academy/en/?p=620",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your BigBuy API key",
+        "help": "In BigBuy (bigbuy.eu) sign in, open My account, then Control panel, and open the Synchronise with BigBuy tab. Show the API key and copy the production key. API access needs a paid BigBuy pack (Ecommerce or higher). Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "environment",
+        "label": "Environment",
+        "type": "select",
+        "placeholder": null,
+        "help": "Leave on Automatic: we try your key on production, then on the sandbox. Choose Sandbox to connect BigBuy's test environment with its own sandbox key.",
+        "required": false,
+        "value": "auto",
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "bigcommerce",
     "id": "BIGCOMMERCE",
     "name": "BigCommerce",
@@ -5186,6 +5226,36 @@
     "platformManaged": false
   },
   {
+    "slug": "flxpoint",
+    "id": "FLXPOINT",
+    "name": "Flxpoint",
+    "displayName": "Flxpoint",
+    "toolPrefix": "flxpoint",
+    "authKind": "credentials",
+    "logo": "flxpoint.png",
+    "tagline": "Connect Flxpoint to follow store orders, the purchase orders sent to your suppliers and their tracking, update stock and prices, route orders, and manage products, listings and returns across your dropship sources and sales channels.",
+    "intro": "Paste a Flxpoint API token. Your AI can then follow orders from your stores, the purchase orders Flxpoint sends your suppliers, tracking, stock and prices, products and listings, returns and supplier invoices. API access comes with a paid Flxpoint plan.",
+    "docsUrl": "https://www.apihelpcenter.flxpoint.com/docs/getting-started/authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API token",
+        "type": "password",
+        "placeholder": "Paste your Flxpoint API token",
+        "help": "In Flxpoint (app.flxpoint.com) open View All Sources, open the source, and on Basic Info find API Access; select Grant Access if there is no token yet, then copy it. For a channel do the same under View All Channels. An Account token reaches the whole account; ask Flxpoint support if you do not have one. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "framer",
     "id": "FRAMER",
     "name": "Framer",
@@ -8340,6 +8410,56 @@
         "help": "On the same page, copy the Access Key for the application. Both are stored encrypted and used server-side only.",
         "required": true,
         "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "kaufland",
+    "id": "KAUFLAND",
+    "name": "Kaufland",
+    "displayName": "Kaufland",
+    "toolPrefix": "kaufland",
+    "authKind": "credentials",
+    "logo": "kaufland.svg",
+    "tagline": "Connect your Kaufland seller account to follow orders, ship and refund order units, change prices and stock, handle returns and buyer tickets, and run sales reports.",
+    "intro": "Paste the Client Key and Secret Key from your Kaufland Seller Portal. Your AI can then follow orders, ship and refund order units, manage offers, prices and stock, handle returns and tickets, and run reports.",
+    "docsUrl": "https://sellerapi.kaufland.com/?page=rest-api",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "clientKey",
+        "label": "Client Key",
+        "type": "text",
+        "placeholder": "32 letters and numbers",
+        "help": "In the Kaufland Seller Portal open Settings, then Shop settings, then API, and select Generate new API keys. If it asks which software you use, pick the option for your own or other software. Copy the Client Key.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "secretKey",
+        "label": "Secret Key",
+        "type": "password",
+        "placeholder": "64 letters and numbers",
+        "help": "Shown with the Client Key. Copy it before you leave the page: Kaufland does not show it again. Stored encrypted and used only on our servers to sign requests.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "storefront",
+        "label": "Default storefront",
+        "type": "select",
+        "placeholder": null,
+        "help": "Leave on Automatic: we use DE when you sell there, else your first storefront. Your AI can always name another storefront in a request.",
+        "required": false,
+        "value": "auto",
         "options": null
       }
     ],
@@ -13162,6 +13282,46 @@
     }
   },
   {
+    "slug": "prodigi",
+    "id": "PRODIGI",
+    "name": "Prodigi",
+    "displayName": "Prodigi",
+    "toolPrefix": "prodigi",
+    "authKind": "credentials",
+    "logo": "prodigi.svg",
+    "tagline": "Connect Prodigi to search the print-on-demand catalogue, price and place print orders, follow production and tracking, and manage artwork, mockups, saved products and connected stores.",
+    "intro": "Paste a Prodigi API key. Your AI can then search the print catalogue, price and place print orders, follow production and tracking, manage artwork, mockups and saved products, and handle connected stores and invoices. A sandbox key keeps every order a test.",
+    "docsUrl": "https://www.prodigi.com/print-api/docs/reference",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Prodigi API key",
+        "help": "Sign in to the Prodigi dashboard (dashboard.prodigi.com), open Settings (the gear icon, top right), go to API settings and copy the API key. For test orders, copy the key from the sandbox dashboard (sandbox-beta-dashboard.pwinty.com) instead. Paste it as shown: we work out whether it is live or sandbox. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "environment",
+        "label": "Environment",
+        "type": "select",
+        "placeholder": null,
+        "help": "Leave on Automatic: a key starting live_ or sandbox_ says which it is, and any other key is tried as live, then as sandbox.",
+        "required": false,
+        "value": "auto",
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "quickbooks",
     "id": "QUICKBOOKS",
     "name": "QuickBooks",
@@ -15660,6 +15820,46 @@
         "help": "Only if your private key is encrypted.",
         "required": false,
         "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "spreadconnect",
+    "id": "SPREADCONNECT",
+    "name": "Spreadconnect",
+    "displayName": "Spreadconnect",
+    "toolPrefix": "spreadconnect",
+    "authKind": "credentials",
+    "logo": "spreadconnect.svg",
+    "tagline": "Connect Spreadconnect to browse print-on-demand product types, turn your designs into articles, check stock, and place, confirm and track orders that Spreadshirt prints and ships.",
+    "intro": "Paste the API key of a Spreadconnect API integration. Your AI can then browse product types, build articles from your designs, check stock, place and track print-on-demand orders, and manage webhooks.",
+    "docsUrl": "https://api.spreadconnect.app/docs#tag/Authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Spreadconnect API key",
+        "help": null,
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "environment",
+        "label": "Environment",
+        "type": "select",
+        "placeholder": null,
+        "help": null,
+        "required": false,
+        "value": "production",
         "options": null
       }
     ],

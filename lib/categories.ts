@@ -438,5 +438,10 @@ export const CONNECTOR_CATEGORY: Record<string, Category> = {
   tally: "Forms & Surveys",
   datadog: "Developer & Infrastructure",
   plausible: "Analytics & SEO",
-  pagerduty: "Developer & Infrastructure"
+  pagerduty: "Developer & Infrastructure",
+  prodigi: "Ecommerce & Marketplaces",
+  bigbuy: "Ecommerce & Marketplaces",
+  kaufland: "Ecommerce & Marketplaces",
+  spreadconnect: "Ecommerce & Marketplaces",
+  flxpoint: "Ecommerce & Marketplaces"
 };

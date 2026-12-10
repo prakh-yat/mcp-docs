@@ -1,0 +1,104 @@
+---
+title: "Spreadconnect"
+description: "Connect Spreadconnect to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "spreadconnect"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://api.spreadconnect.app/docs#tag/Authentication"
+tagline: "Connect Spreadconnect to browse print-on-demand product types, turn your designs into articles, check stock, and place, confirm and track orders that Spreadshirt prints and ships."
+---
+The API key of a Spreadconnect API integration, from the Spreadconnect app.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Spreadconnect account (login.spreadconnect.app). Registering is free.
+- For testing without real orders: a separate Spreadconnect staging account (login.spreadconnect-staging.app)
+
+## Get your Spreadconnect credentials
+
+<Steps>
+
+<Step>
+
+### Log in to Spreadconnect
+
+Log in to the Spreadconnect app at login.spreadconnect.app, or register an account there. Spreadconnect suggests adding a payment method only when you are ready for real orders, so test orders are never printed by mistake.
+
+[Go to this page in Spreadconnect](https://login.spreadconnect.app)
+
+</Step>
+
+<Step>
+
+### Create an API integration
+
+Open Integrations in the left-hand menu (Connect Integration) and select Connect under Spreadconnect API. Spreadconnect sets up the integration and takes you to its Dashboard. If you already have an API integration, open that one instead.
+
+[Go to this page in Spreadconnect](https://api.spreadconnect.app/docs#tag/Authentication)
+
+</Step>
+
+<Step>
+
+### Copy the API key
+
+The API key is shown on the integration's Dashboard, and also on its Integration Settings page. Copy the whole key. It belongs to this one integration: articles, orders, stock and webhooks are all scoped to it. Keep it private.
+
+</Step>
+
+<Step>
+
+### Optional: use a staging account to test
+
+Spreadconnect's staging environment is a separate test system where orders are never produced or shipped. Your usual login does not work there: register at login.spreadconnect-staging.app, create an API integration the same way, and copy its key. In Awwtomation, set Environment to Staging under the advanced settings.
+
+[Go to this page in Spreadconnect](https://login.spreadconnect-staging.app/register)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Spreadconnect connector and paste the key into API key. Leave Environment on Production for your live account, or choose Staging for a staging key, then click **Connect**. Awwtomation checks the key with Spreadconnect straight away.
+
+</Step>
+
+</Steps>
+
+## Add Spreadconnect to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Spreadconnect** to open **Connect Spreadconnect**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="spreadconnect" />
+
+**Check and connect.** As you paste, the form checks the credential with Spreadconnect and shows the account it reached, and whether the key can make changes or is read-only. **Connect Spreadconnect** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Spreadconnect while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Spreadconnect as Connected with your integration's name, for example Spreadconnect: My Shop, with (staging) at the end for a staging account. Ask the AI to list your Spreadconnect articles to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Spreadconnect did not accept the key: it was copied incompletely, the integration was removed, or the key was changed.","fix":"Open the integration's Dashboard or Integration Settings in the Spreadconnect app, copy the key again and reconnect."},{"problem":"This is a Spreadconnect staging key (or: This is a live Spreadconnect key)","cause":"The key belongs to the other environment. Staging and production are separate accounts with separate keys.","fix":"Set Environment to match the key (Staging for a key from login.spreadconnect-staging.app, Production otherwise) and connect again."},{"problem":"403 Forbidden","cause":"Spreadconnect accepted the key but refused access, usually because the integration is no longer active.","fix":"Check the integration in the Spreadconnect app, copy its key again and reconnect."},{"problem":"404 Not Found","cause":"Spreadconnect could not find the integration for this key.","fix":"Copy the key again from Integration Settings and reconnect."},{"problem":"429 Too Many Requests","cause":"Spreadconnect allows 60 calls a minute for each integration.","fix":"Wait a minute and connect again."},{"problem":"5xx error","cause":"Spreadconnect is having trouble right now.","fix":"Try again later."}]} />
+
+## Related links
+
+- [Spreadconnect API documentation](https://api.spreadconnect.app/docs#tag/Authentication)
+- [Spreadconnect credentials screen](https://login.spreadconnect.app)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

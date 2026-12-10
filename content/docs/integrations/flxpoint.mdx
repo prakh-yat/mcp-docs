@@ -1,0 +1,86 @@
+---
+title: "Flxpoint"
+description: "Connect Flxpoint to Claude, ChatGPT and other MCP clients with Awwtomation. Covers the plan it needs, API credentials and common errors."
+slug: "flxpoint"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://www.apihelpcenter.flxpoint.com/docs/getting-started/authentication"
+tagline: "Connect Flxpoint to follow store orders, the purchase orders sent to your suppliers and their tracking, update stock and prices, route orders, and manage products, listings and returns across your dropship sources and sales channels."
+---
+An API token from your Flxpoint account: a Source or Channel token made in the app, or an Account token for the whole account.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A paid Flxpoint plan (there is no free plan, and API access comes with the paid plans)
+- A Flxpoint user who can configure sources or channels
+
+## Get your Flxpoint credentials
+
+<Steps>
+
+<Step>
+
+### Pick the token type
+
+Flxpoint has three kinds of API token. An Account token reaches the whole account: orders, sources, channels, products, listings, routing and settings. A Source token reaches one source (a supplier or warehouse): its inventory, fulfillment requests, shipments and invoices. A Channel token reaches one channel (a store or marketplace): its listings, orders, shipments and returns. Use an Account token if you have one.
+
+[Go to this page in Flxpoint](https://www.apihelpcenter.flxpoint.com/docs/getting-started/authentication)
+
+</Step>
+
+<Step>
+
+### Get the API token
+
+In Flxpoint (app.flxpoint.com) open View All Sources and open the source. On Basic Info find API Access, select Grant Access if there is no token yet, and copy the token. For a channel do the same under View All Channels, then Sales Channels (B2C) or Reseller Channels (B2B). Flxpoint does not publish where Account tokens are issued: ask Flxpoint support if you do not have one. Regenerating a token stops the old one at once.
+
+[Go to this page in Flxpoint](https://help.flxpoint.com/kb/api-edi-developer/api-authentication)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Flxpoint connector, paste the token into **API token** and click **Connect**. Awwtomation checks the token with Flxpoint straight away and shows which kind it is.
+
+</Step>
+
+</Steps>
+
+## Add Flxpoint to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Flxpoint** to open **Connect Flxpoint**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="flxpoint" />
+
+**Check and connect.** As you paste, the form checks the credential with Flxpoint and shows the account it reached, and whether the key can make changes or is read-only. **Connect Flxpoint** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Flxpoint while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Flxpoint as Connected with your company name for an Account token, or as a source or channel token ending in the token's last four characters. Ask the AI to list your recent Flxpoint orders or fulfillment requests to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Flxpoint did not accept the token: it was regenerated, copied incompletely, or the account's plan does not include API access.","fix":"Copy the token again from API Access on the source or channel's Basic Info screen, check the Flxpoint plan, and reconnect."},{"problem":"403 Forbidden","cause":"Flxpoint accepted the token but refused the checks, usually because the plan does not include API access.","fix":"Make sure the account is on a paid Flxpoint plan, then reconnect with a fresh token."},{"problem":"Connected, but some tools answer 401 or 403","cause":"Each Flxpoint resource accepts only some token types. A Source token cannot read orders or listings, and a Channel token cannot read inventory or fulfillment requests.","fix":"Connect an Account token to reach everything, or add a second connection with the other token type."},{"problem":"429 Too Many Requests","cause":"Flxpoint allows 2 requests a second per token.","fix":"Wait a moment and retry. Awwtomation waits for the time Flxpoint asks."}]} />
+
+## Related links
+
+- [Flxpoint API documentation](https://www.apihelpcenter.flxpoint.com/docs/getting-started/authentication)
+- [Flxpoint credentials screen](https://app.flxpoint.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

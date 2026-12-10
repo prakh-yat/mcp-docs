@@ -1,0 +1,80 @@
+{
+  "slug": "spreadconnect",
+  "credentialSummary": "The API key of a Spreadconnect API integration, from the Spreadconnect app.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Spreadconnect account (login.spreadconnect.app). Registering is free.",
+    "For testing without real orders: a separate Spreadconnect staging account (login.spreadconnect-staging.app)"
+  ],
+  "console": {
+    "name": "Spreadconnect",
+    "entryUrl": "https://login.spreadconnect.app",
+    "theme": "light",
+    "brand": "#6022DD"
+  },
+  "steps": [
+    {
+      "title": "Log in to Spreadconnect",
+      "body": "Log in to the Spreadconnect app at login.spreadconnect.app, or register an account there. Spreadconnect suggests adding a payment method only when you are ready for real orders, so test orders are never printed by mistake.",
+      "url": "https://login.spreadconnect.app"
+    },
+    {
+      "title": "Create an API integration",
+      "body": "Open Integrations in the left-hand menu (Connect Integration) and select Connect under Spreadconnect API. Spreadconnect sets up the integration and takes you to its Dashboard. If you already have an API integration, open that one instead.",
+      "url": "https://api.spreadconnect.app/docs#tag/Authentication"
+    },
+    {
+      "title": "Copy the API key",
+      "body": "The API key is shown on the integration's Dashboard, and also on its Integration Settings page. Copy the whole key. It belongs to this one integration: articles, orders, stock and webhooks are all scoped to it. Keep it private."
+    },
+    {
+      "title": "Optional: use a staging account to test",
+      "body": "Spreadconnect's staging environment is a separate test system where orders are never produced or shipped. Your usual login does not work there: register at login.spreadconnect-staging.app, create an API integration the same way, and copy its key. In Awwtomation, set Environment to Staging under the advanced settings.",
+      "url": "https://login.spreadconnect-staging.app/register"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Spreadconnect connector and paste the key into API key. Leave Environment on Production for your live account, or choose Staging for a staging key, then click **Connect**. Awwtomation checks the key with Spreadconnect straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Spreadconnect as Connected with your integration's name, for example Spreadconnect: My Shop, with (staging) at the end for a staging account. Ask the AI to list your Spreadconnect articles to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Spreadconnect did not accept the key: it was copied incompletely, the integration was removed, or the key was changed.",
+      "fix": "Open the integration's Dashboard or Integration Settings in the Spreadconnect app, copy the key again and reconnect."
+    },
+    {
+      "problem": "This is a Spreadconnect staging key (or: This is a live Spreadconnect key)",
+      "cause": "The key belongs to the other environment. Staging and production are separate accounts with separate keys.",
+      "fix": "Set Environment to match the key (Staging for a key from login.spreadconnect-staging.app, Production otherwise) and connect again."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "Spreadconnect accepted the key but refused access, usually because the integration is no longer active.",
+      "fix": "Check the integration in the Spreadconnect app, copy its key again and reconnect."
+    },
+    {
+      "problem": "404 Not Found",
+      "cause": "Spreadconnect could not find the integration for this key.",
+      "fix": "Copy the key again from Integration Settings and reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Spreadconnect allows 60 calls a minute for each integration.",
+      "fix": "Wait a minute and connect again."
+    },
+    {
+      "problem": "5xx error",
+      "cause": "Spreadconnect is having trouble right now.",
+      "fix": "Try again later."
+    }
+  ],
+  "sources": [
+    "https://api.spreadconnect.app/docs#tag/Authentication",
+    "https://api.spreadconnect.app/docs#tag/Rate-limits",
+    "https://api.spreadconnect.app/docs#tag/Subscriptions/Simulate-Events",
+    "https://faq.spreadconnect.app/hc/en-gb/articles/360020927339-How-do-I-get-started-with-the-API"
+  ]
+}

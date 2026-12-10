@@ -1,0 +1,87 @@
+---
+title: "Prodigi"
+description: "Connect Prodigi to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "prodigi"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://www.prodigi.com/print-api/docs/reference"
+tagline: "Connect Prodigi to search the print-on-demand catalogue, price and place print orders, follow production and tracking, and manage artwork, mockups, saved products and connected stores."
+---
+An API key from the API settings of your Prodigi dashboard (live), or of the sandbox dashboard for test orders.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Prodigi account (dashboard.prodigi.com)
+- A payment method on the account if the AI will submit live orders
+- Optional: a sandbox account (sandbox-beta-dashboard.pwinty.com) for test orders that are never printed or charged
+
+## Get your Prodigi credentials
+
+<Steps>
+
+<Step>
+
+### Open API settings in Prodigi
+
+Sign in to the Prodigi dashboard (dashboard.prodigi.com). Open Settings with the gear icon at the top right, then API settings. For test orders, sign in to the sandbox dashboard (sandbox-beta-dashboard.pwinty.com) and open the same page there.
+
+[Go to this page in Prodigi](https://dashboard.prodigi.com)
+
+</Step>
+
+<Step>
+
+### Copy the API key
+
+Show the API key and copy it. A live key places real orders that are printed, shipped and charged; a sandbox key only places test orders. Keep it private: it reaches the whole account.
+
+[Go to this page in Prodigi](https://www.prodigi.com/print-api/docs/reference)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Prodigi connector, paste the key into **API key** and click **Connect**. Leave **Environment** on Automatic: a key starting live_ or sandbox_ says which it is, and any other key is tried as live, then as sandbox. The account name ends in (live) or (sandbox).
+
+</Step>
+
+</Steps>
+
+## Add Prodigi to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Prodigi** to open **Connect Prodigi**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="prodigi" />
+
+**Check and connect.** As you paste, the form checks the credential with Prodigi and shows the account it reached, and whether the key can make changes or is read-only. **Connect Prodigi** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Prodigi while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Prodigi as Connected with your account email and (live) or (sandbox). Ask the AI to list your latest Prodigi orders or to search the catalogue for canvas prints to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Prodigi did not accept the key: it was regenerated, copied incompletely, or comes from the other dashboard.","fix":"Copy the key again from Settings, then API settings, and reconnect. A sandbox key comes from sandbox-beta-dashboard.pwinty.com."},{"problem":"test_ key refused","cause":"Prodigi's current version does not accept keys starting test_.","fix":"Copy the key from the sandbox dashboard instead."},{"problem":"403 Forbidden","cause":"Prodigi accepted the key but refused access, for example because the account is not active.","fix":"Check the account in the Prodigi dashboard, copy the key again and reconnect."},{"problem":"429 Too Many Requests","cause":"Prodigi allows about 1,000 requests per 20 minutes for each key.","fix":"Wait a few minutes and connect again."},{"problem":"Support ticket refused on a test connection","cause":"Order issues can only be reported with a live key.","fix":"Report it from a live connection, or email support@prodigi.com."}]} />
+
+## Related links
+
+- [Prodigi API documentation](https://www.prodigi.com/print-api/docs/reference)
+- [Prodigi credentials screen](https://dashboard.prodigi.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)
