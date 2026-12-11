@@ -1,0 +1,86 @@
+---
+title: "Trendyol"
+description: "Connect Trendyol to Claude, ChatGPT and other MCP clients with Awwtomation. Covers seller approval, API credentials and common errors."
+slug: "trendyol"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developers.trendyol.com/docs/2-authorization"
+tagline: "Connect your Trendyol seller account to follow orders and packages, update prices and stock, manage products, handle returns and customer questions, and read your account statement."
+---
+Your Seller ID, API Key and API Secret from the Trendyol Seller Panel.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- An approved Trendyol seller account
+- The master user (admin) login of the Seller Panel (partner.trendyol.com): other users cannot see the integration page
+
+## Get your Trendyol credentials
+
+<Steps>
+
+<Step>
+
+### Open Entegrasyon Bilgileri in the Seller Panel
+
+Sign in to the Trendyol Seller Panel (partner.trendyol.com) with the master user. Open your account menu, then Hesap Bilgilerim (Account information), then the Entegrasyon Bilgileri (Integration information) tab.
+
+[Go to this page in Trendyol](https://partner.trendyol.com/account/info?tab=integrationInformation)
+
+</Step>
+
+<Step>
+
+### Copy the three values
+
+Copy Satıcı ID (Seller ID), API Key and API Secret. Use the live values shown in the Seller Panel. Trendyol's stage test environment has different values and only answers IP addresses Trendyol has whitelisted, so Awwtomation connects to the live service only.
+
+[Go to this page in Trendyol](https://developers.trendyol.com/docs/2-authorization)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Trendyol connector, paste the values into **Seller ID**, **API Key** and **API Secret** and click **Connect**. Awwtomation checks the connection with Trendyol straight away. The connection starts read-only: an owner or admin can allow write actions later.
+
+</Step>
+
+</Steps>
+
+## Add Trendyol to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Trendyol** to open **Connect Trendyol**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="trendyol" />
+
+**Check and connect.** As you paste, the form checks the credential with Trendyol and shows the account it reached, and whether the key can make changes or is read-only. **Connect Trendyol** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Trendyol while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Trendyol as Connected as Trendyol seller followed by your Seller ID. Ask the AI which packages are waiting to be prepared to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Trendyol did not accept the API Key and API Secret: they were renewed, copied incompletely, or are the stage test values.","fix":"Copy the API Key and API Secret again from Hesap Bilgilerim, Entegrasyon Bilgileri and connect again."},{"problem":"403 Forbidden","cause":"The Seller ID does not belong to the same account as the API Key, or the account has no access to the service.","fix":"Copy the Seller ID, API Key and API Secret from the same Entegrasyon Bilgileri page and connect again."},{"problem":"404 Not Found","cause":"Trendyol found no seller with this Seller ID.","fix":"Copy Satıcı ID again from Entegrasyon Bilgileri. It is only digits."},{"problem":"400 Bad Request","cause":"A value was pasted into the wrong field or with extra text.","fix":"Paste each value whole into its own field and connect again."},{"problem":"I cannot see Entegrasyon Bilgileri","cause":"Only the master user of the seller account can see the integration page.","fix":"Sign in with the master user, or ask the account owner for the three values."},{"problem":"429 Too Many Requests","cause":"Trendyol allows 50 requests per 10 seconds to each service, and less on some, such as about one address request an hour.","fix":"Wait a moment and try again. Large jobs run in steps."}]} />
+
+## Related links
+
+- [Trendyol API documentation](https://developers.trendyol.com/docs/2-authorization)
+- [Trendyol credentials screen](https://partner.trendyol.com/account/info?tab=integrationInformation)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

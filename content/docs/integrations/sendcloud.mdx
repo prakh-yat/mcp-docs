@@ -1,0 +1,94 @@
+---
+title: "Sendcloud"
+description: "Connect Sendcloud to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "sendcloud"
+authKind: "credentials"
+category: "Shipping & Fulfilment"
+providerDocsUrl: "https://sendcloud.dev/docs/getting-started/authentication"
+tagline: "Connect Sendcloud to compare shipping options and prices, create labels across 160+ carriers, track parcels, handle returns and pickups, find service points and file claims."
+---
+The Public key and Secret key of a Sendcloud API integration.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Sendcloud account where you can add integrations
+- A sender address set up in Sendcloud before you create labels
+
+## Get your Sendcloud credentials
+
+<Steps>
+
+<Step>
+
+### Open Integrations
+
+Sign in to the Sendcloud panel (app.sendcloud.com) and open Settings, then Integrations.
+
+[Go to this page in Sendcloud](https://app.sendcloud.com/v2/settings/integrations/manage)
+
+</Step>
+
+<Step>
+
+### Create a Sendcloud API integration
+
+Find Sendcloud API in the list and click Connect. Give the integration a name, such as Awwtomation, and tick Service Points if you want service point carriers. Leave Use OAuth2 authentication as it is: Awwtomation works either way. Click Save.
+
+[Go to this page in Sendcloud](https://sendcloud.dev/docs/getting-started/how-to-create-your-api-keys)
+
+</Step>
+
+<Step>
+
+### Copy the Public key and Secret key
+
+Sendcloud shows a Public key and a Secret key for the new integration. Copy both. The Secret key is shown only once: if you lose it, create a new Sendcloud API integration. Stored encrypted and used only on our servers.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Sendcloud connector, paste the Public key and the Secret key into their fields and click **Connect**. Awwtomation checks the keys with Sendcloud straight away.
+
+</Step>
+
+</Steps>
+
+## Add Sendcloud to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Sendcloud** to open **Connect Sendcloud**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="sendcloud" />
+
+**Check and connect.** As you paste, the form checks the credential with Sendcloud and shows the account it reached, and whether the key can make changes or is read-only. **Connect Sendcloud** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Sendcloud while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Sendcloud as Connected with your organization name. Ask the AI to list your recent shipments to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Sendcloud did not accept the keys: they were mistyped, swapped, or the integration was deleted.","fix":"Copy both keys again from Settings, Integrations, Sendcloud API, or create a new Sendcloud API integration, and reconnect."},{"problem":"403 Forbidden on returns, pickups or support","cause":"Returns, the return portal, pickups, support claims and some carriers depend on the Sendcloud plan and on carrier setup.","fix":"Check the plan and the carrier settings in Sendcloud. Everything else keeps working."},{"problem":"Service point carriers return 403","cause":"The Service Points option is off for the integration.","fix":"In Settings, Integrations, open the Sendcloud API integration and tick Service Points."},{"problem":"402 Payment Required when creating a label","cause":"Sendcloud needs a payment method on the account before it buys labels.","fix":"Add a payment method in the Sendcloud panel under Settings, Billing."},{"problem":"429 Too Many Requests","cause":"Sendcloud allows about 1,000 reads and 100 writes per minute.","fix":"Wait a minute and retry."}]} />
+
+## Related links
+
+- [Sendcloud API documentation](https://sendcloud.dev/docs/getting-started/authentication)
+- [Sendcloud credentials screen](https://app.sendcloud.com/v2/settings/integrations/manage)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

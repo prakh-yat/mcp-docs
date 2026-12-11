@@ -1,0 +1,84 @@
+---
+title: "Back Market"
+description: "Connect Back Market to Claude, ChatGPT and other MCP clients with Awwtomation. Covers seller approval, API credentials and common errors."
+slug: "back-market"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://api.backmarket.dev/"
+tagline: "Connect your Back Market seller account to follow and ship orders, change listing prices and stock, see who wins the Backbox, answer customer care folders, refund buyers, and handle buyback orders."
+---
+An API token from your Back Market Back Office (Options, Integrations).
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A seller account that Back Market has approved, with access to the Back Office
+- No other tool currently relying on a direct API connection to the same seller account, or readiness to reconnect it: Back Market allows one direct API integration per seller account at a time
+
+## Get your Back Market credentials
+
+<Steps>
+
+<Step>
+
+### Open Integrations in the Back Office
+
+Sign in to the Back Market Back Office and open Options, then Integrations. Europe uses backmarket.fr, the United States backmarket.com, and Japan and Australia backmarket.co.jp.
+
+[Go to this page in Back Market](https://www.backmarket.fr/bo-seller/onboarding/options/integrations)
+
+</Step>
+
+<Step>
+
+### Create the API token
+
+Select Add a new integration, choose the direct API connection option (some accounts show it as Other integration) and confirm. Copy the token that appears. Back Market allows one direct API integration per seller account at a time, so creating a new token can stop another tool's token working.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Back Market connector, paste the token into API token and leave Marketplace on Automatic (or choose Europe, United States or Asia Pacific). Under advanced settings, Default market picks the country whose prices and currency are used. Click **Connect**. Awwtomation checks the token straight away by reading one listing, and finds the platform it belongs to.
+
+</Step>
+
+</Steps>
+
+## Add Back Market to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Back Market** to open **Connect Back Market**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="back-market" />
+
+**Check and connect.** As you paste, the form checks the credential with Back Market and shows the account it reached, and whether the key can make changes or is read-only. **Connect Back Market** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Back Market while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Back Market as Connected with your seller number and platform, for example Back Market: seller 12345 (Europe). Ask the AI to list your listings that are out of stock to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Back Market did not accept the token: it was copied incompletely, belongs to another platform than the one chosen, or was replaced when a new direct API integration was created for the account.","fix":"Copy the current token from Options, Integrations, set Marketplace to Automatic and reconnect. If another tool created a newer integration, decide which tool keeps the connection."},{"problem":"403 Forbidden","cause":"Either Back Market's firewall (Cloudflare) blocked the request, or the seller account is not approved or active.","fix":"Wait a minute and connect again. If it keeps happening, check the account's status in the Back Office or contact Back Market seller support."},{"problem":"429 Too Many Requests","cause":"Back Market blocks a seller for about 10 seconds after some 200 requests in 10 seconds.","fix":"Wait a minute and try again."},{"problem":"500 or 503 errors","cause":"Back Market is having trouble on its side.","fix":"Try again later."}]} />
+
+## Related links
+
+- [Back Market API documentation](https://api.backmarket.dev/)
+- [Back Market credentials screen](https://www.backmarket.fr/bo-seller/onboarding/options/integrations)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

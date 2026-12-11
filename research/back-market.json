@@ -1,0 +1,61 @@
+{
+  "slug": "back-market",
+  "credentialSummary": "An API token from your Back Market Back Office (Options, Integrations).",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A seller account that Back Market has approved, with access to the Back Office",
+    "No other tool currently relying on a direct API connection to the same seller account, or readiness to reconnect it: Back Market allows one direct API integration per seller account at a time"
+  ],
+  "console": {
+    "name": "Back Market Back Office",
+    "entryUrl": "https://www.backmarket.fr/bo-seller/onboarding/options/integrations",
+    "theme": "light",
+    "brand": "#000000"
+  },
+  "steps": [
+    {
+      "title": "Open Integrations in the Back Office",
+      "body": "Sign in to the Back Market Back Office and open Options, then Integrations. Europe uses backmarket.fr, the United States backmarket.com, and Japan and Australia backmarket.co.jp.",
+      "url": "https://www.backmarket.fr/bo-seller/onboarding/options/integrations"
+    },
+    {
+      "title": "Create the API token",
+      "body": "Select Add a new integration, choose the direct API connection option (some accounts show it as Other integration) and confirm. Copy the token that appears. Back Market allows one direct API integration per seller account at a time, so creating a new token can stop another tool's token working."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Back Market connector, paste the token into API token and leave Marketplace on Automatic (or choose Europe, United States or Asia Pacific). Under advanced settings, Default market picks the country whose prices and currency are used. Click **Connect**. Awwtomation checks the token straight away by reading one listing, and finds the platform it belongs to."
+    }
+  ],
+  "verify": "Awwtomation shows Back Market as Connected with your seller number and platform, for example Back Market: seller 12345 (Europe). Ask the AI to list your listings that are out of stock to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Back Market did not accept the token: it was copied incompletely, belongs to another platform than the one chosen, or was replaced when a new direct API integration was created for the account.",
+      "fix": "Copy the current token from Options, Integrations, set Marketplace to Automatic and reconnect. If another tool created a newer integration, decide which tool keeps the connection."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "Either Back Market's firewall (Cloudflare) blocked the request, or the seller account is not approved or active.",
+      "fix": "Wait a minute and connect again. If it keeps happening, check the account's status in the Back Office or contact Back Market seller support."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Back Market blocks a seller for about 10 seconds after some 200 requests in 10 seconds.",
+      "fix": "Wait a minute and try again."
+    },
+    {
+      "problem": "500 or 503 errors",
+      "cause": "Back Market is having trouble on its side.",
+      "fix": "Try again later."
+    }
+  ],
+  "sources": [
+    "https://api.backmarket.dev/",
+    "https://api.backmarket.dev/bundled_openapi.yaml",
+    "https://nango.dev/docs/api-integrations/back-market/connect.md",
+    "https://support.edesk.com/connecting-back-market-to-edesk",
+    "https://help.sellercloud.com/omnichannel-ecommerce/back-market-api-account-integration/"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "slug": "sendcloud",
+  "credentialSummary": "The Public key and Secret key of a Sendcloud API integration.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Sendcloud account where you can add integrations",
+    "A sender address set up in Sendcloud before you create labels"
+  ],
+  "console": {
+    "name": "Sendcloud",
+    "entryUrl": "https://app.sendcloud.com/v2/settings/integrations/manage",
+    "theme": "light",
+    "brand": "#1d96ff"
+  },
+  "steps": [
+    {
+      "title": "Open Integrations",
+      "body": "Sign in to the Sendcloud panel (app.sendcloud.com) and open Settings, then Integrations.",
+      "url": "https://app.sendcloud.com/v2/settings/integrations/manage"
+    },
+    {
+      "title": "Create a Sendcloud API integration",
+      "body": "Find Sendcloud API in the list and click Connect. Give the integration a name, such as Awwtomation, and tick Service Points if you want service point carriers. Leave Use OAuth2 authentication as it is: Awwtomation works either way. Click Save.",
+      "url": "https://sendcloud.dev/docs/getting-started/how-to-create-your-api-keys"
+    },
+    {
+      "title": "Copy the Public key and Secret key",
+      "body": "Sendcloud shows a Public key and a Secret key for the new integration. Copy both. The Secret key is shown only once: if you lose it, create a new Sendcloud API integration. Stored encrypted and used only on our servers."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Sendcloud connector, paste the Public key and the Secret key into their fields and click **Connect**. Awwtomation checks the keys with Sendcloud straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Sendcloud as Connected with your organization name. Ask the AI to list your recent shipments to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Sendcloud did not accept the keys: they were mistyped, swapped, or the integration was deleted.",
+      "fix": "Copy both keys again from Settings, Integrations, Sendcloud API, or create a new Sendcloud API integration, and reconnect."
+    },
+    {
+      "problem": "403 Forbidden on returns, pickups or support",
+      "cause": "Returns, the return portal, pickups, support claims and some carriers depend on the Sendcloud plan and on carrier setup.",
+      "fix": "Check the plan and the carrier settings in Sendcloud. Everything else keeps working."
+    },
+    {
+      "problem": "Service point carriers return 403",
+      "cause": "The Service Points option is off for the integration.",
+      "fix": "In Settings, Integrations, open the Sendcloud API integration and tick Service Points."
+    },
+    {
+      "problem": "402 Payment Required when creating a label",
+      "cause": "Sendcloud needs a payment method on the account before it buys labels.",
+      "fix": "Add a payment method in the Sendcloud panel under Settings, Billing."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Sendcloud allows about 1,000 reads and 100 writes per minute.",
+      "fix": "Wait a minute and retry."
+    }
+  ],
+  "sources": [
+    "https://sendcloud.dev/docs/getting-started/authentication",
+    "https://sendcloud.dev/docs/getting-started/how-to-create-your-api-keys",
+    "https://sendcloud.dev/docs/getting-started/rate-limits",
+    "https://sendcloud.dev/docs/getting-started/creating-test-labels"
+  ]
+}

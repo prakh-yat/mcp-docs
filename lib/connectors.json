@@ -1411,6 +1411,56 @@
     }
   },
   {
+    "slug": "back-market",
+    "id": "BACK_MARKET",
+    "name": "Back Market",
+    "displayName": "Back Market",
+    "toolPrefix": "backmarket",
+    "authKind": "credentials",
+    "logo": "back-market.svg",
+    "tagline": "Connect your Back Market seller account to follow and ship orders, change listing prices and stock, see who wins the Backbox, answer customer care folders, refund buyers, and handle buyback orders.",
+    "intro": "Paste the API token from your Back Market Back Office. Your AI can then follow orders, change listing prices and stock, answer customer care folders, and handle buyback orders.",
+    "docsUrl": "https://api.backmarket.dev/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "token",
+        "label": "API token",
+        "type": "password",
+        "placeholder": "The token from Options, Integrations",
+        "help": "In the Back Market Back Office open Options, then Integrations, and select Add a new integration. Choose a direct API connection, confirm, and copy the token. Back Market allows one direct API integration at a time, so a new token can end the one another tool uses. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "platform",
+        "label": "Marketplace",
+        "type": "select",
+        "placeholder": null,
+        "help": "Leave on Automatic: we find the platform your token belongs to. Europe is backmarket.fr, United States backmarket.com, Asia Pacific backmarket.co.jp.",
+        "required": false,
+        "value": "auto",
+        "options": null
+      },
+      {
+        "key": "market",
+        "label": "Default market",
+        "type": "select",
+        "placeholder": null,
+        "help": "The market whose prices, currency and language calls use. Automatic picks France in Europe, the United States, or Japan. Your AI can always name another market of the same platform.",
+        "required": false,
+        "value": "auto",
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "bamboo-hr",
     "id": "BAMBOOHR",
     "name": "BambooHR",
@@ -10764,6 +10814,56 @@
     "platformManaged": false
   },
   {
+    "slug": "mirakl",
+    "id": "MIRAKL",
+    "name": "Mirakl",
+    "displayName": "Mirakl",
+    "toolPrefix": "mirakl",
+    "authKind": "credentials",
+    "logo": "mirakl.svg",
+    "tagline": "Connect your seller shop on a marketplace that runs on Mirakl, like Best Buy, Lowe's or Carrefour, to accept and ship orders, update offers, prices and stock, handle returns and answer customer messages.",
+    "intro": "Connect your seller shop on a marketplace that runs on Mirakl (like Best Buy, Lowe's, Carrefour or Decathlon) with the marketplace address and your shop API key. Your AI can then work with orders, offers, prices and stock, returns, customer messages and invoices.",
+    "docsUrl": "https://developer.mirakl.com/content/product/mmp/rest/seller/openapi3",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "baseUrl",
+        "label": "Marketplace Mirakl address",
+        "type": "text",
+        "placeholder": "https://yourmarketplace-prod.mirakl.net",
+        "help": "The address of the marketplace's Mirakl back office, where you sign in to manage your shop, like https://yourmarketplace-prod.mirakl.net. The marketplace's seller guide lists it.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "apiKey",
+        "label": "Shop API key",
+        "type": "password",
+        "placeholder": "Paste your shop API key",
+        "help": null,
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "shopId",
+        "label": "Shop ID",
+        "type": "text",
+        "placeholder": "2001",
+        "help": "Only if your key reaches several shops: the shop to use by default. Leave empty to use the key's default shop.",
+        "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "miro",
     "id": "MIRO",
     "name": "Miro",
@@ -14462,6 +14562,46 @@
     "platformManaged": false
   },
   {
+    "slug": "sendcloud",
+    "id": "SENDCLOUD",
+    "name": "Sendcloud",
+    "displayName": "Sendcloud",
+    "toolPrefix": "sendcloud",
+    "authKind": "credentials",
+    "logo": "sendcloud.svg",
+    "tagline": "Connect Sendcloud to compare shipping options and prices, create labels across 160+ carriers, track parcels, handle returns and pickups, find service points and file claims.",
+    "intro": "Paste the Public key and Secret key of a Sendcloud API integration. Your AI can then compare shipping options and prices, create labels, track parcels, handle returns and pickups, find service points, and work with imported shop orders and support claims.",
+    "docsUrl": "https://sendcloud.dev/docs/getting-started/authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "publicKey",
+        "label": "Public key",
+        "type": "text",
+        "placeholder": "Paste the Public key",
+        "help": "In the Sendcloud panel open Settings, then Integrations (app.sendcloud.com/v2/settings/integrations/manage). Find Sendcloud API, click Connect, give it a name and Save: the Public key and Secret key appear. Tick Service Points there too if you want service point carriers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "secretKey",
+        "label": "Secret key",
+        "type": "password",
+        "placeholder": "Paste the Secret key",
+        "help": "Shown next to the Public key when the integration is created. Sendcloud shows it only once: if it is lost, create a new Sendcloud API integration. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "sendfox",
     "id": "SENDFOX",
     "name": "SendFox",
@@ -15398,6 +15538,56 @@
       "family": "shopify",
       "vendor": "Shopify"
     }
+  },
+  {
+    "slug": "shopware",
+    "id": "SHOPWARE",
+    "name": "Shopware",
+    "displayName": "Shopware",
+    "toolPrefix": "shopware",
+    "authKind": "credentials",
+    "logo": "shopware.svg",
+    "tagline": "Connect your Shopware 6 shop to follow orders and change their status, manage products, prices and stock, customers, categories and promotions.",
+    "intro": "Paste your shop address and the keys of a Shopware integration. Your AI can then follow orders and change their status, manage products, prices and stock, customers, categories and promotions, and reach everything else in the Shopware administration.",
+    "docsUrl": "https://docs.shopware.com/en/shopware-6/configuration/settings/system/integrationen/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "shopUrl",
+        "label": "Shop address",
+        "type": "text",
+        "placeholder": "https://shop.example.com",
+        "help": "The public HTTPS address your shop opens at, including any folder Shopware is installed in (for example https://example.com/shop). Pasting the administration address works too.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "accessKeyId",
+        "label": "Access key ID",
+        "type": "text",
+        "placeholder": "SWIA...",
+        "help": "In the Shopware administration open Settings, System, Integrations and select Create integration. Give it a name, switch Administrator on (or choose a role), and copy the Access key ID.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "secretAccessKey",
+        "label": "Secret access key",
+        "type": "password",
+        "placeholder": "Shown once, when the integration is created",
+        "help": "Shown with the Access key ID. Copy it before you save the integration: Shopware does not show it again. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
   },
   {
     "slug": "similarweb",
@@ -17313,6 +17503,56 @@
         "type": "password",
         "placeholder": "Your Trello token",
         "help": "On the same API key page, click the \"Token\" link (\"you can manually generate a Token\") and Allow. Or visit https://trello.com/1/authorize?expiration=never&scope=read,write,account&response_type=token&key=YOUR_KEY . Copy the token. It's sent as the token query param, stored encrypted, and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "trendyol",
+    "id": "TRENDYOL",
+    "name": "Trendyol",
+    "displayName": "Trendyol",
+    "toolPrefix": "trendyol",
+    "authKind": "credentials",
+    "logo": "trendyol.svg",
+    "tagline": "Connect your Trendyol seller account to follow orders and packages, update prices and stock, manage products, handle returns and customer questions, and read your account statement.",
+    "intro": "Paste your Seller ID, API Key and API Secret from the Trendyol Seller Panel. Your AI can then follow orders and packages, manage products, prices and stock, handle returns and customer questions, and read your account statement.",
+    "docsUrl": "https://developers.trendyol.com/docs/2-authorization",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "sellerId",
+        "label": "Seller ID",
+        "type": "text",
+        "placeholder": "For example 123456",
+        "help": "Sign in to the Trendyol Seller Panel (partner.trendyol.com) as the master user, open your account menu, then Hesap Bilgilerim (Account information), then the Entegrasyon Bilgileri (Integration information) tab. Copy Satıcı ID (Seller ID).",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "apiKey",
+        "label": "API Key",
+        "type": "text",
+        "placeholder": "API Key from Entegrasyon Bilgileri",
+        "help": "On the same Entegrasyon Bilgileri page, copy API Key. Only the master user (admin) of the seller account can see this page.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "apiSecret",
+        "label": "API Secret",
+        "type": "password",
+        "placeholder": "API Secret from Entegrasyon Bilgileri",
+        "help": "On the same page, copy API Secret. Stored encrypted and used only on our servers.",
         "required": true,
         "value": null,
         "options": null

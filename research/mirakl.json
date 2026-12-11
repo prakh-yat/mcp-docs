@@ -1,0 +1,62 @@
+{
+  "slug": "mirakl",
+  "credentialSummary": "Your marketplace's Mirakl address and the shop API key from its seller back office.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "An approved seller shop on a marketplace that runs on Mirakl (for example Best Buy, Lowe's, Carrefour or Decathlon)",
+    "A sign-in to that marketplace's Mirakl seller back office"
+  ],
+  "console": {
+    "name": "Mirakl seller back office",
+    "entryUrl": "https://developer.mirakl.com/content/product/mmp/rest/seller/openapi3",
+    "theme": "light",
+    "brand": "#03182F"
+  },
+  "steps": [
+    {
+      "title": "Find the marketplace address",
+      "body": "Sign in to the marketplace's seller back office, the Mirakl site where you manage your shop, orders and offers. Copy the address from your browser up to the first slash, like https://yourmarketplace-prod.mirakl.net. Some marketplaces use their own domain; the marketplace's seller guide names it."
+    },
+    {
+      "title": "Copy the shop API key",
+      "body": "In the back office open the menu under your name, then My user settings, then API key. Copy the key, or generate one if there is none. Generating a new key stops the old one, so update any other tool that uses it.",
+      "url": "https://developer.mirakl.com/content/product/mmp/rest/seller/openapi3"
+    },
+    {
+      "title": "Shop ID, only for several shops",
+      "body": "If your user manages more than one shop on this marketplace, note the ID of the shop to use by default. Leave the field empty otherwise; the AI can still name another shop on each call."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Mirakl connector, enter the marketplace address and the API key (and the Shop ID if you need it), then click **Connect**. Awwtomation reads your shop's account to check the connection."
+    }
+  ],
+  "verify": "Awwtomation shows Mirakl as Connected with your shop name and the marketplace address. Ask the AI which orders are waiting for acceptance to try it.",
+  "troubleshooting": [
+    {
+      "problem": "The marketplace did not accept this API key",
+      "cause": "The key was regenerated, copied incompletely, or belongs to another marketplace.",
+      "fix": "Copy the key again from My user settings, API key in this marketplace's back office and reconnect."
+    },
+    {
+      "problem": "Did not answer like a Mirakl marketplace",
+      "cause": "The address is the marketplace's public store, not its Mirakl back office.",
+      "fix": "Use the address of the seller back office you sign in to, like https://yourmarketplace-prod.mirakl.net."
+    },
+    {
+      "problem": "Refused to show that shop",
+      "cause": "The Shop ID does not belong to this key's user.",
+      "fix": "Check the Shop ID in the back office, or leave it empty to use the key's default shop."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Mirakl limits how often each call can be made per shop.",
+      "fix": "Wait the time Mirakl gives, then retry. For many changes use the price and stock imports."
+    }
+  ],
+  "sources": [
+    "https://developer.mirakl.com/content/product/mmp/rest/seller/openapi3",
+    "https://www.mirakl.com/"
+  ]
+}

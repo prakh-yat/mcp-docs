@@ -443,5 +443,10 @@ export const CONNECTOR_CATEGORY: Record<string, Category> = {
   bigbuy: "Ecommerce & Marketplaces",
   kaufland: "Ecommerce & Marketplaces",
   spreadconnect: "Ecommerce & Marketplaces",
-  flxpoint: "Ecommerce & Marketplaces"
+  flxpoint: "Ecommerce & Marketplaces",
+  mirakl: "Ecommerce & Marketplaces",
+  sendcloud: "Shipping & Fulfilment",
+  shopware: "Ecommerce & Marketplaces",
+  trendyol: "Ecommerce & Marketplaces",
+  "back-market": "Ecommerce & Marketplaces"
 };

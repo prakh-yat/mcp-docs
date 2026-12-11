@@ -1,0 +1,70 @@
+{
+  "slug": "trendyol",
+  "credentialSummary": "Your Seller ID, API Key and API Secret from the Trendyol Seller Panel.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "An approved Trendyol seller account",
+    "The master user (admin) login of the Seller Panel (partner.trendyol.com): other users cannot see the integration page"
+  ],
+  "console": {
+    "name": "Trendyol Seller Panel",
+    "entryUrl": "https://partner.trendyol.com/account/info?tab=integrationInformation",
+    "theme": "light",
+    "brand": "#F27A1A"
+  },
+  "steps": [
+    {
+      "title": "Open Entegrasyon Bilgileri in the Seller Panel",
+      "body": "Sign in to the Trendyol Seller Panel (partner.trendyol.com) with the master user. Open your account menu, then Hesap Bilgilerim (Account information), then the Entegrasyon Bilgileri (Integration information) tab.",
+      "url": "https://partner.trendyol.com/account/info?tab=integrationInformation"
+    },
+    {
+      "title": "Copy the three values",
+      "body": "Copy Satıcı ID (Seller ID), API Key and API Secret. Use the live values shown in the Seller Panel. Trendyol's stage test environment has different values and only answers IP addresses Trendyol has whitelisted, so Awwtomation connects to the live service only.",
+      "url": "https://developers.trendyol.com/docs/2-authorization"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Trendyol connector, paste the values into **Seller ID**, **API Key** and **API Secret** and click **Connect**. Awwtomation checks the connection with Trendyol straight away. The connection starts read-only: an owner or admin can allow write actions later."
+    }
+  ],
+  "verify": "Awwtomation shows Trendyol as Connected as Trendyol seller followed by your Seller ID. Ask the AI which packages are waiting to be prepared to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Trendyol did not accept the API Key and API Secret: they were renewed, copied incompletely, or are the stage test values.",
+      "fix": "Copy the API Key and API Secret again from Hesap Bilgilerim, Entegrasyon Bilgileri and connect again."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The Seller ID does not belong to the same account as the API Key, or the account has no access to the service.",
+      "fix": "Copy the Seller ID, API Key and API Secret from the same Entegrasyon Bilgileri page and connect again."
+    },
+    {
+      "problem": "404 Not Found",
+      "cause": "Trendyol found no seller with this Seller ID.",
+      "fix": "Copy Satıcı ID again from Entegrasyon Bilgileri. It is only digits."
+    },
+    {
+      "problem": "400 Bad Request",
+      "cause": "A value was pasted into the wrong field or with extra text.",
+      "fix": "Paste each value whole into its own field and connect again."
+    },
+    {
+      "problem": "I cannot see Entegrasyon Bilgileri",
+      "cause": "Only the master user of the seller account can see the integration page.",
+      "fix": "Sign in with the master user, or ask the account owner for the three values."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Trendyol allows 50 requests per 10 seconds to each service, and less on some, such as about one address request an hour.",
+      "fix": "Wait a moment and try again. Large jobs run in steps."
+    }
+  ],
+  "sources": [
+    "https://developers.trendyol.com/docs/2-authorization",
+    "https://developers.trendyol.com/docs/1-servis-limitleri",
+    "https://developers.trendyol.com/docs/3-canl%C4%B1-test-ortam-bilgileri"
+  ]
+}

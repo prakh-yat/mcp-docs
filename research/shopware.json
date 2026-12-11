@@ -1,0 +1,69 @@
+{
+  "slug": "shopware",
+  "credentialSummary": "Your shop address and the Access key ID and Secret access key of a Shopware integration.",
+  "difficulty": "easy",
+  "timeEstimate": "4 min",
+  "prerequisites": [
+    "A Shopware 6 shop that opens on the internet over HTTPS",
+    "An administration login that may create integrations (Settings, System, Integrations)"
+  ],
+  "console": {
+    "name": "Shopware Administration",
+    "entryUrl": "https://docs.shopware.com/en/shopware-6/configuration/settings/system/integrationen/",
+    "theme": "light",
+    "brand": "#0069fc"
+  },
+  "steps": [
+    {
+      "title": "Open Integrations in the administration",
+      "body": "Sign in to your Shopware administration (usually your shop address followed by /admin) and open Settings, then System, then Integrations.",
+      "url": "https://docs.shopware.com/en/shopware-6/configuration/settings/system/integrationen/"
+    },
+    {
+      "title": "Create the integration",
+      "body": "Select Create integration and give it a name such as Awwtomation. Switch Administrator on so every tool works, or choose a role instead to limit what your AI can do (a role with read permissions only suits a read-only connection)."
+    },
+    {
+      "title": "Copy the Access key ID and Secret access key",
+      "body": "Shopware shows the Access key ID (it starts with SWIA) and the Secret access key. Copy both before you save: the secret is shown only once. If you lose it, edit the integration and regenerate the keys."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Shopware connector. Enter your Shop address (the address your storefront opens at, including any folder Shopware is installed in), paste the Access key ID and the Secret access key, and click **Connect**. Awwtomation checks the keys with your shop straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Shopware as Connected with your shop's name and Shopware version. Ask the AI for your latest orders to try it.",
+  "troubleshooting": [
+    {
+      "problem": "Shopware did not accept the Access key ID and Secret access key",
+      "cause": "The integration was deleted, its keys were regenerated, or the secret was copied incompletely.",
+      "fix": "Create a new integration in Settings, System, Integrations and paste both new values."
+    },
+    {
+      "problem": "The integration is not allowed to do this (403)",
+      "cause": "Administrator is switched off for the integration and its role lacks the permission.",
+      "fix": "Edit the integration in Settings, System, Integrations and switch Administrator on, or add the permission to its role."
+    },
+    {
+      "problem": "No Shopware 6 API at that address",
+      "cause": "The shop address points somewhere else, or Shopware is installed in a folder that was left out.",
+      "fix": "Enter the address your storefront opens at, including the folder, for example https://example.com/shop."
+    },
+    {
+      "problem": "Awwtomation cannot reach the shop",
+      "cause": "The shop is offline, has no HTTPS, or only opens on a private network.",
+      "fix": "Make sure the shop opens on the internet over HTTPS, then connect again."
+    },
+    {
+      "problem": "Too many requests (429)",
+      "cause": "The shop or its hosting limited the number of requests.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://docs.shopware.com/en/shopware-6/configuration/settings/system/integrationen/",
+    "https://developer.shopware.com/docs/guides/development/integrations-api/",
+    "https://developer.shopware.com/docs/guides/development/integrations-api/auth-api-requests.html",
+    "https://github.com/shopware/admin-api-reference"
+  ]
+}

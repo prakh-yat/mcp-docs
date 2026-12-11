@@ -2401,5 +2401,47 @@
       "Account tokens reach the whole account. Source and Channel tokens reach only one supplier or one sales channel.",
       "Inventory Source customers reach their data through Flxpoint, so they use this connector too."
     ]
+  },
+  "mirakl": {
+    "required": true,
+    "kind": "seller-approval",
+    "summary": "You need to be an accepted seller on a marketplace that runs on Mirakl, such as Best Buy, Carrefour, Decathlon or Fnac Darty. Each marketplace operator accepts its own sellers. Once you have a seller back office login, you make the shop API key yourself.",
+    "waitTime": "Each marketplace sets its own seller onboarding time, and Mirakl publishes none. For a seller who already has a login, there is no wait.",
+    "cost": "No fee for API access. Each marketplace sets its own selling terms and commissions.",
+    "blocks": "The whole connection, since the shop API key is made inside that marketplace's seller back office.",
+    "canStartMeanwhile": "Nothing on your own: the Seller API is for accepted sellers of each marketplace.",
+    "howToApply": "Apply on the marketplace's own seller page. If you already sell there, open its seller back office, then your user settings, API key.",
+    "gotchas": [
+      "Each marketplace has its own Mirakl address and its own key. Connect once per marketplace.",
+      "Some keys reach several shops. Awwtomation picks one as the default and the AI can name another."
+    ]
+  },
+  "trendyol": {
+    "required": true,
+    "kind": "seller-approval",
+    "summary": "You need an approved Trendyol seller account. Only the account's master user can see the Seller ID, API Key and API Secret in the Seller Panel.",
+    "waitTime": "Trendyol publishes no turnaround for new seller applications. For an approved seller, there is no wait.",
+    "cost": "No fee for API access. Trendyol's commissions apply to sales.",
+    "blocks": "The whole connection, since the keys are shown only in the Seller Panel.",
+    "canStartMeanwhile": "Nothing on your own: the API is for approved sellers.",
+    "howToApply": "Apply at partner.trendyol.com. If you already sell there, sign in as the master user and open Account Info, Integration Information.",
+    "gotchas": [
+      "Only the master user sees the keys; other users do not.",
+      "Trendyol's stage environment needs your IP address whitelisted by Trendyol, so Awwtomation connects to production only."
+    ]
+  },
+  "back-market": {
+    "required": true,
+    "kind": "seller-approval",
+    "summary": "You need an approved Back Market seller account. The API token is made in the Back Office, and Back Market allows one direct API integration per seller account at a time.",
+    "waitTime": "Back Market publishes no turnaround for new seller applications. For an approved seller, there is no wait.",
+    "cost": "No fee for API access. Back Market's commissions apply to sales.",
+    "blocks": "The whole connection, since the token is made inside the Back Office.",
+    "canStartMeanwhile": "Nothing on your own: the API is for approved sellers.",
+    "howToApply": "Apply on Back Market's seller page. If you already sell there, open the Back Office, Options, Integrations and add a direct API connection.",
+    "gotchas": [
+      "Only one direct API integration is allowed at a time, so connecting Awwtomation can replace another tool's integration.",
+      "Back Market runs separate platforms for Europe, the US and Asia Pacific. Awwtomation finds the right one."
+    ]
   }
 }
