@@ -1,11 +1,11 @@
 {
   "slug": "tawk",
-  "credentialSummary": "You end up pasting a single tawk.to REST API key, created under your profile's REST API Keys tab once tawk.to approves your beta access request.",
+  "credentialSummary": "You end up pasting a single tawk.to REST API key, created under Edit Profile, Rest API Keys once tawk.to has enabled REST API access for your account.",
   "difficulty": "moderate",
-  "timeEstimate": "5 min, after tawk.to approves your access request",
+  "timeEstimate": "5 min, after tawk.to enables REST API access for your account",
   "prerequisites": [
-    "A tawk.to account (the REST API is free, but gated)",
-    "REST API beta access approved by tawk.to. You submit a request form and wait for a manual approval email",
+    "A tawk.to account (the REST API is free, but key creation is enabled on request)",
+    "REST API access enabled by tawk.to. You submit the REST API access request form (or ask tawk.to support) and wait for approval",
     "Desktop or laptop browser. tawk.to says the REST API Keys screen is not available in the mobile apps",
     "The tawk.to email address of the user who will hold the key (asked for on the request form)"
   ],
@@ -71,20 +71,20 @@
   },
   "steps": [
     {
-      "title": "Request REST API beta access",
-      "body": "Open the **REST API Access Request Form** and fill in the **tawk.to email address of the user requiring access**. Pick **Internal purposes** or **To build a publicly available integration**, then click **Request access**.",
+      "title": "Request REST API access",
+      "body": "tawk.to's REST API is in Alpha and creating keys is off until tawk.to enables it. Open the **REST API access request form** and fill in the **tawk.to email address of the user requiring access**. Pick **Internal purposes**, then click **Request access**. You can also ask tawk.to support in live chat.",
       "url": "https://www.tawk.to/rest-api-beta-access-request/",
       "screen": {
         "url": "www.tawk.to/rest-api-beta-access-request/",
         "sidebarActive": null,
         "breadcrumb": null,
-        "bodyTitle": "REST API Beta",
+        "bodyTitle": "REST API Access",
         "bodySubtitle": "Request access to the tawk.to REST API.",
         "elements": [
           {
             "kind": "banner",
             "tone": "warn",
-            "text": "The REST API is off by default. tawk.to reviews every request by hand."
+            "text": "REST API key creation is off by default. tawk.to enables it on request."
           },
           {
             "kind": "panel",
@@ -142,7 +142,7 @@
           },
           {
             "kind": "note",
-            "text": "Approval arrives by email with a username, a password and a link to the REST API documentation."
+            "text": "Once approved, Rest API Keys shows up in your profile settings."
           }
         ]
       }
@@ -232,8 +232,8 @@
       }
     },
     {
-      "title": "Create a key under REST API Keys",
-      "body": "In Account Settings, click **REST API Keys** in the left menu. Click **Create Key**.",
+      "title": "Create a key under Rest API Keys",
+      "body": "In the left menu of Edit Profile, click **Rest API Keys**. Click **Create Key**. The new key appears in the list.",
       "url": null,
       "screen": {
         "url": "dashboard.tawk.to/#/profile/rest-api-keys",
@@ -255,7 +255,7 @@
           {
             "kind": "banner",
             "tone": "info",
-            "text": "This tab only appears on accounts with approved REST API access."
+            "text": "This tab only appears once tawk.to has enabled REST API access for your account."
           },
           {
             "kind": "toolbar",
@@ -316,7 +316,7 @@
     },
     {
       "title": "Copy the key into Awwtomation",
-      "body": "Copy the new key from the list. Paste it into the **REST API key** field on the Awwtomation tawk.to connect form.",
+      "body": "Copy the new key from the list. Paste it into the **REST API key** field on the Awwtomation tawk.to connect form. Keep the key on the server side only: anyone who has it can call the API as you.",
       "url": null,
       "screen": {
         "url": "dashboard.tawk.to/#/profile/rest-api-keys",
@@ -391,20 +391,25 @@
   "scopeNotes": [
     {
       "scope": "Account-wide (no scope picker)",
-      "why": "tawk.to REST API keys carry the permissions of the agent who created them across every property they belong to. There is no per-endpoint scope selection, so create the key from an account that only has the properties you want Awwtomation to reach."
+      "why": "A tawk.to REST API key acts as the user who created it, with that user's access to every property they belong to. There is no per-method scope selection for keys (OAuth scopes apply only to OAuth apps), so create the key from an account that only has the properties you want Awwtomation to reach."
     }
   ],
-  "verify": "Awwtomation shows tawk.to as Connected and the agent, chat, ticket, property-member, widget and Knowledge Base tools appear. Under the hood Awwtomation calls POST https://api.tawk.to/v1/agent.me and gets back your agent record.",
+  "verify": "Awwtomation shows tawk.to as Connected, labelled with your first property, and the chat, ticket, contact, member, widget, tab, Knowledge Base, webhook and metrics tools appear. Under the hood Awwtomation calls POST https://api.tawk.to/v1/agent.me and then property.list.",
   "troubleshooting": [
     {
-      "problem": "There is no REST API Keys tab in Account Settings",
-      "cause": "Your account has not been granted REST API beta access, or you are signed in as a different tawk.to user than the one named on the request form.",
-      "fix": "Re-check the approval email, sign in as the exact tawk.to email you listed on the request form, or submit the REST API Access Request Form again at https://www.tawk.to/rest-api-beta-access-request/."
+      "problem": "There is no Rest API Keys tab in Edit Profile",
+      "cause": "REST API access has not been enabled for your account yet, or you are signed in as a different tawk.to user than the one named on the request form.",
+      "fix": "Wait for tawk.to's approval, sign in as the exact tawk.to email you listed on the request form, or ask tawk.to support in live chat to enable REST API key creation."
     },
     {
       "problem": "401 Unauthorized on every call",
       "cause": "The key was deleted, or it is being sent as a bearer token instead of HTTP Basic with the key as the username.",
-      "fix": "Confirm the key still exists in REST API Keys and re-paste it into Awwtomation. Awwtomation handles the Basic auth encoding, so paste the raw key with no 'Bearer' prefix and no trailing spaces."
+      "fix": "Confirm the key still exists under Rest API Keys and re-paste it into Awwtomation. Awwtomation handles the Basic auth encoding, so paste the raw key with no 'Bearer' prefix and no trailing spaces."
+    },
+    {
+      "problem": "429 Too Many Requests even though the key is correct",
+      "cause": "Either the user's points budget is used up (all their keys and OAuth apps share it), or tawk.to has blocked the IP address after repeated calls with a wrong or deleted key.",
+      "fix": "Wait the number of seconds in the Retry-After header. An IP block lifts by itself within 15 minutes and tawk.to cannot lift it sooner, so delete old keys only after switching every integration to the new one."
     },
     {
       "problem": "Calls work for one website but not another",
@@ -423,12 +428,12 @@
     }
   ],
   "apiBaseUrl": "https://api.tawk.to/v1",
-  "rateLimits": "tawk.to does not publish REST API rate limits. Their guidance is to plan for retries with backoff in case of temporary errors.",
+  "rateLimits": "Every request costs points from the user's budget, shared by all their API keys and authorized OAuth apps: by default 20 points a second, 240 a minute and 1,200 an hour (sliding windows); an OAuth app is also capped at 300 a minute. Most methods cost 1 point; contact.person.list, contact.organization.list and contact.timeline.list cost 2; contact.person.search and knowledge-base.article.search cost 3; chat.list, ticket.list and every metrics.* method cost 5. A limited call answers 429 with { ok: false, error: \"rate_limited\" } and a Retry-After header. Bodies over 200 KiB get 413 payload_too_large.",
   "sources": [
+    "https://docs.tawk.to/",
     "https://help.tawk.to/article/rest-api",
     "https://www.tawk.to/rest-api-beta-access-request/",
     "https://help.tawk.to/article/how-to-edit-your-account-settings",
-    "https://help.tawk.to/article/understanding-reporting",
     "https://help.tawk.to/category/dashboard-101"
   ]
 }

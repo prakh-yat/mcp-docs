@@ -1940,16 +1940,17 @@
   "tawk": {
     "required": true,
     "kind": "partner-application",
-    "summary": "tawk.to's REST API is not self-serve: it is available by request only, and you must be approved through tawk.to's REST API Beta access request form before the REST API Keys screen appears in your account.",
-    "waitTime": "Not published. tawk.to states only that once the request is approved you receive a username, password and a link to the REST API documentation; no SLA or turnaround figure is given on either the help article or the request form.",
+    "summary": "tawk.to's REST API is in Alpha and key creation is enabled on request: ask through tawk.to's REST API access request form or support, and the REST API Keys screen appears in your account once it is turned on.",
+    "waitTime": "Not published. tawk.to gives no turnaround for enabling REST API access; once it is on, there is no further wait.",
     "cost": "No charge is stated. Neither the REST API help article nor the beta access request form names a fee or a plan requirement, and tawk.to publishes no API pricing.",
-    "blocks": "Everything on the REST API: listing properties, reading and managing conversations, agents, tickets and knowledge base entries. Until approval you cannot even generate a key - the 'REST API Keys' item does not appear under Edit Profile, and the API documentation URL is only sent to approved requesters.",
+    "blocks": "Everything on the REST API: properties, chats, tickets, contacts, members, widgets, webhooks, metrics and the Knowledge Base. Until access is enabled the REST API Keys item does not appear under Edit Profile.",
     "canStartMeanwhile": "The tawk.to JavaScript API (Tawk_API) works immediately on any account with no approval - widget control, visitor attributes, tags, and event hooks such as onChatStarted/onChatEnded. Webhooks configured per property in Administration also work without applying, so inbound event-driven integrations can be built while you wait.",
-    "howToApply": "Submit the form at https://www.tawk.to/rest-api-beta-access-request/. After approval, go to your dashboard, click your profile image (top right) > Edit Profile > REST API Keys > Create Key. Existing tawk.to partners can instead ask their account representative.",
+    "howToApply": "Submit the form at https://www.tawk.to/rest-api-beta-access-request/ or ask tawk.to support. Once enabled, click your profile image (top right), then Edit Profile, REST API Keys, Create Key.",
     "gotchas": [
-      "It is a beta/partner programme, not a self-serve console - a plausible business use case in the form matters more than technical detail.",
-      "Approval is granted per account, so a key issued to one tawk.to account does not cover another workspace you administer.",
-      "Do not confuse the JavaScript API (public, documented at developer.tawk.to) with the REST API - the public developer portal documents only the former, which is why people assume the REST API is open."
+      "The API is in Alpha: tawk.to gives no SLA and method names may still change.",
+      "Access is enabled per account, so a key from one tawk.to account does not cover another you administer.",
+      "The full method reference is public at docs.tawk.to; the JavaScript widget API at developer.tawk.to is a different thing.",
+      "Repeated calls with a wrong or deleted key can get your IP blocked for up to 15 minutes."
     ]
   },
   "tiktok": {

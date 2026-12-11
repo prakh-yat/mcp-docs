@@ -17531,7 +17531,7 @@
     "authKind": "credentials",
     "logo": "tawk.png",
     "tagline": "Connect tawk.to to manage live chat agents, chats, tickets, members, chat widgets, and knowledge base articles.",
-    "intro": "Connect tawk.to with a single REST API key: no OAuth app, redirect URL, client secret, or re-authentication. The MCP can read your agent, properties, chats and tickets with typed tools, and call ANY tawk.to REST method (create properties, manage members and webhooks, widgets, Knowledge Base articles, chat statistics, …) through one universal tawk_call tool, locked to your account. Note: tawk.to's REST API is invite-only beta. Request access first (it's approved in ~24–48h), then create your key in the dashboard.",
+    "intro": "Connect tawk.to with a single REST API key: no OAuth app, redirect URL, client secret, or re-authentication. The MCP gets typed tools for every method in tawk.to's REST API: chats and transcripts, tickets, contacts and organizations, properties and members, chat widgets, dashboard tabs, the Knowledge Base, webhooks and chat and ticket metrics, locked to your account. Note: tawk.to's REST API is in Alpha and key creation is enabled on request. Request access first, then create your key in the dashboard.",
     "docsUrl": "https://help.tawk.to/article/rest-api",
     "connectButtonLabel": null,
     "redirect": null,
@@ -17543,7 +17543,7 @@
         "label": "REST API key",
         "type": "password",
         "placeholder": "Your tawk.to REST API key",
-        "help": "First request REST API access at help.tawk.to/article/rest-api (approved in ~24–48h). Then in tawk.to go to Profile → Edit Profile → REST API Keys → Create Key and paste the key here. Sent as HTTP Basic auth (key as username, empty password) and stored encrypted; used server-side only.",
+        "help": "First request REST API access through the request form linked from help.tawk.to/article/rest-api; once approved, Rest API Keys appears in your profile. In the tawk.to dashboard click your profile image (lower left), then Edit Profile, Rest API Keys, Create Key, and paste the key here. It acts as your user, with your access. Sent as HTTP Basic auth (key as username, empty password), stored encrypted and used server-side only.",
         "required": true,
         "value": null,
         "options": null
