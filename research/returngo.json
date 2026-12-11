@@ -1,0 +1,60 @@
+{
+  "slug": "returngo",
+  "credentialSummary": "The API key from your ReturnGO dashboard and your shop address (for example mystore.myshopify.com).",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A ReturnGO account on the Pro plan or above (API access is not part of the Premium plan)",
+    "Access to the ReturnGO dashboard as the store owner or an admin"
+  ],
+  "console": {
+    "name": "ReturnGO dashboard",
+    "entryUrl": "https://app.returngo.ai/dashboard/settings/integrations/api",
+    "theme": "light",
+    "brand": "#1ECAB8"
+  },
+  "steps": [
+    {
+      "title": "Copy the API key",
+      "body": "Sign in to the ReturnGO dashboard and open Settings, then API. Copy the API key, or create one if the page has none. Each store owner has one key, and it works for every store that owner has in ReturnGO.",
+      "url": "https://app.returngo.ai/dashboard/settings/integrations/api"
+    },
+    {
+      "title": "Copy your shop address",
+      "body": "At the top of the ReturnGO dashboard, click the copy icon next to your store name. This copies the shop address, for example mystore.myshopify.com, even though it is not shown on screen. If your shop has more than one portal (for example a warranty portal), note the portal name shown there too."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the ReturnGO connector. Paste the key into **API key** and the address into **Shop**. Only for a second portal: open More options and fill in **Portal name**. Click **Connect**. Awwtomation checks the key against your shop straight away."
+    }
+  ],
+  "verify": "Awwtomation shows ReturnGO as Connected with your shop address. Ask the AI to list your newest pending returns to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized, or a message that ReturnGO did not accept the API key",
+      "cause": "The key is missing, was copied incompletely, or was replaced by a new one.",
+      "fix": "Copy the key again from Settings, then API in the ReturnGO dashboard and reconnect."
+    },
+    {
+      "problem": "403 Forbidden: ReturnGO accepted the key but not for this shop",
+      "cause": "The shop address is mistyped, or it belongs to a different ReturnGO owner than the key.",
+      "fix": "Click the copy icon next to your store name at the top of the dashboard, paste that address into Shop, and use the key of the account that owns the store."
+    },
+    {
+      "problem": "No API page in Settings",
+      "cause": "API access comes with the Pro plan and above.",
+      "fix": "Upgrade the ReturnGO plan or ask ReturnGO support, then create the key."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "ReturnGO allows 5 calls a second and 2000 calls a day per key by default.",
+      "fix": "Wait a minute and try again. ReturnGO support can raise the limit."
+    }
+  ],
+  "sources": [
+    "https://support.returngo.ai/returngo-api-overview",
+    "https://static.returngo.ai/api-doc/returngo-api-swagger.html",
+    "https://support.returngo.ai/using-the-returngo-api-for-transactions",
+    "https://returngo.ai/pricing/"
+  ]
+}

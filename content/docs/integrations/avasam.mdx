@@ -1,0 +1,84 @@
+---
+title: "Avasam"
+description: "Run your Avasam dropshipping: search sourced products with live stock and prices, read orders and tracking, and place supplier orders."
+slug: "avasam"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://help.avasam.com/docs/seller-api"
+tagline: "Run your Avasam dropshipping: search sourced products with live stock and prices, read orders and tracking, and place supplier orders."
+---
+A consumer key and a secret key from your Avasam seller account.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- An Avasam seller account (the free plan works; each plan caps the orders you can place a month)
+- Access to Settings, User Management in Avasam
+
+## Get your Avasam credentials
+
+<Steps>
+
+<Step>
+
+### Open the API keys
+
+Sign in to Avasam (app.avasam.com) as a seller. Open **Settings**, select **User Management**, then select the **API keys** button in the top right corner of the screen.
+
+[Go to this page in Avasam](https://help.avasam.com/docs/seller-api#creating-an-api-key-to-use-the-avasam-api)
+
+</Step>
+
+<Step>
+
+### Generate the keys
+
+If you have no key yet, select **Generate key**; Avasam returns you to the user list. Select the eye icons to reveal the **consumer key** and the **secret key**. To check what the key may do, select the API key user's name and look at its access rights: the default rights cover products and orders. Select **Save** if you change anything.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Avasam connector, paste the consumer key into **Consumer key** and the secret key into **Secret key**, and click **Connect**. Awwtomation signs in to Avasam and reads one of your sourced products straight away. The keys are stored encrypted and used only on our servers.
+
+</Step>
+
+</Steps>
+
+## Add Avasam to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Avasam** to open **Connect Avasam**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="avasam" />
+
+**Check and connect.** As you paste, the form checks the credential with Avasam and shows the account it reached, and whether the key can make changes or is read-only. **Connect Avasam** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Avasam while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Avasam as Connected with your seller account and the number of products you have sourced. Ask the AI to list your recent Avasam orders to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"Avasam did not accept the consumer key and secret key","cause":"The key was deleted or regenerated, or one of the values was copied incompletely. Avasam answers wrong keys with an error message rather than a 401.","fix":"In Avasam open Settings, User Management, API keys, reveal both keys with the eye icons, and paste each into its own field again."},{"problem":"403 Forbidden","cause":"The keys work, but the API key user's access rights do not include products or orders.","fix":"In Settings, User Management, select the API key user, turn on the rights for products and orders, save, and connect again."},{"problem":"429 Too Many Requests","cause":"Avasam limits each account to about 200 calls a minute.","fix":"Wait a minute and try again."},{"problem":"Avasam is having trouble right now (error 5xx)","cause":"Avasam's servers had an error.","fix":"Try again later. If an order was being placed, check your Avasam orders before trying again."}]} />
+
+## Related links
+
+- [Avasam API documentation](https://help.avasam.com/docs/seller-api)
+- [Avasam credentials screen](https://app.avasam.com/seller/login/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

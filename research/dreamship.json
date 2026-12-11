@@ -1,0 +1,70 @@
+{
+  "slug": "dreamship",
+  "credentialSummary": "The API key of your Dreamship account, from Settings, then API, in the Dreamship app.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Dreamship account (app.dreamship.com). Registering is free.",
+    "For real orders: a payment method or balance on the Dreamship account. Test orders need neither."
+  ],
+  "console": {
+    "name": "Dreamship",
+    "entryUrl": "https://app.dreamship.com",
+    "theme": "light",
+    "brand": "#312E81"
+  },
+  "steps": [
+    {
+      "title": "Log in to Dreamship",
+      "body": "Log in to the Dreamship app at app.dreamship.com, or register an account there.",
+      "url": "https://app.dreamship.com"
+    },
+    {
+      "title": "Open the API settings",
+      "body": "Open Settings and choose API. This page holds your API key, and also the webhook settings for Dreamship's order and catalog updates.",
+      "url": "https://app.dreamship.com/app/settings/api/"
+    },
+    {
+      "title": "Copy the API key",
+      "body": "Copy the whole API key shown on the page. It can read and place orders for the whole account, so keep it private."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Dreamship connector, paste the key into API key and click **Connect**. Awwtomation checks the key with Dreamship straight away by reading your shops."
+    },
+    {
+      "title": "Try it with a test order",
+      "body": "Orders sent with test_order set are never billed or fulfilled, but they show on your Dreamship dashboard. Ask your AI to place a test order first. Real orders are printed, shipped and charged to your account once Dreamship accepts them."
+    }
+  ],
+  "verify": "Awwtomation shows Dreamship as Connected with your first shop's name, for example Dreamship: My Store, or the last four characters of the key when there are no shops yet. Ask the AI to list your Dreamship orders or catalog categories to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Dreamship did not accept the key: it was copied incompletely, or it was replaced.",
+      "fix": "Open Settings, then API, in the Dreamship app, copy the key again and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "Dreamship accepted the key but refused access, usually because the account is suspended or not yet confirmed.",
+      "fix": "Check the account in the Dreamship app, copy the key again and reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Dreamship allows 60 calls a minute.",
+      "fix": "Wait a minute and connect again."
+    },
+    {
+      "problem": "5xx error",
+      "cause": "Dreamship is having trouble right now.",
+      "fix": "Try again later."
+    }
+  ],
+  "sources": [
+    "https://docs.dreamship.com/reference/authentication",
+    "https://docs.dreamship.com/reference/rate-limits",
+    "https://docs.dreamship.com/reference/versioning",
+    "https://docs.dreamship.com/reference/webhooks",
+    "https://docs.dreamship.com/reference/createorder"
+  ]
+}

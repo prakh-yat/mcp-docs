@@ -1,0 +1,78 @@
+{
+  "slug": "dhl",
+  "credentialSummary": "Any of three DHL logins: a free API key from an app in the DHL Developer Portal (tracking and service points), a DHL Paket business customer user and password (Parcel DE labels), and a MyDHL API username, password and account number from DHL Express.",
+  "difficulty": "moderate",
+  "timeEstimate": "10 min",
+  "prerequisites": [
+    "A free DHL Developer Portal account (developer.dhl.com) for the API key",
+    "For DHL Paket labels: a DHL Paket business customer contract and a user of the Post & DHL business customer portal. Production use needs DHL to approve your app for Parcel DE Shipping, usually within 1 to 3 working days. The sandbox works without a contract.",
+    "For DHL Express: an active DHL Express account. DHL Express sends the MyDHL API username and password after you request access; they are separate from the portal API key."
+  ],
+  "console": {
+    "name": "DHL Developer Portal",
+    "entryUrl": "https://developer.dhl.com/user/apps",
+    "theme": "light",
+    "brand": "#FFCC00"
+  },
+  "steps": [
+    {
+      "title": "Create a DHL app for tracking",
+      "body": "Sign in to the DHL Developer Portal (developer.dhl.com) or register for free. Open Shipment Tracking - Unified and click Get Access. Name the app, add Shipment Tracking - Unified and, for service point searches, Location Finder - Unified, then create it. Tracking access is granted at once with 250 calls a day.",
+      "url": "https://developer.dhl.com/api-reference/shipment-tracking"
+    },
+    {
+      "title": "Copy the DHL API key",
+      "body": "Open My Apps, select your app and click Show under Credentials. Copy the API Key (the portal also calls it the Consumer Key). This is the DHL API key field. Stored encrypted and used only on our servers.",
+      "url": "https://developer.dhl.com/user/apps"
+    },
+    {
+      "title": "Optional: add Parcel DE Shipping for DHL Paket labels",
+      "body": "On the Parcel DE Shipping (Post & Parcel Germany) page click Get Access and add the API to the same app. The sandbox is available straight away; production is approved by DHL by hand. In the connector fill in Parcel DE user name and Parcel DE password with a user of the Post & DHL business customer portal (a system user is best), and choose Production in Parcel DE environment. To try the sandbox instead, choose Sandbox and use the sandbox user and password shown on the Parcel DE Shipping page. Only if Parcel DE Shipping sits in a different app, put that app's key in Parcel DE API key under More options.",
+      "url": "https://developer.dhl.com/api-reference/parcel-de-shipping-post-parcel-germany-v2"
+    },
+    {
+      "title": "Optional: get MyDHL API access for DHL Express",
+      "body": "On the MyDHL API (DHL Express) page click Get Access and follow the on-boarding with your DHL Express account number. Your DHL Express contact then sends a MyDHL API username and password, first for the test service and later for production. Fill in MyDHL API username, MyDHL API password and DHL Express account number, and choose Test or Production in MyDHL API environment to match the credentials.",
+      "url": "https://developer.dhl.com/api-reference/dhl-express-mydhl-api"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the DHL connector, fill in the fields for the products you use (any one is enough) and click **Connect**. Awwtomation checks each product with DHL straight away."
+    }
+  ],
+  "verify": "Awwtomation shows DHL as Connected with the products it reached, for example DHL: Tracking, Location Finder, Parcel DE. Ask the AI to track a DHL parcel to try it.",
+  "troubleshooting": [
+    {
+      "problem": "DHL did not accept the API key",
+      "cause": "The key was copied incompletely, or the app does not include Shipment Tracking - Unified.",
+      "fix": "In My Apps open the app, check it lists Shipment Tracking - Unified, click Show under Credentials and copy the API Key again."
+    },
+    {
+      "problem": "DHL did not accept the Parcel DE user name, password or API key",
+      "cause": "The user or password is wrong for the chosen environment, or for production the app is not yet approved for Parcel DE Shipping.",
+      "fix": "Check Parcel DE environment, copy the business customer portal user and password again, and wait for DHL's approval email before using Production."
+    },
+    {
+      "problem": "DHL accepted the details but refused Parcel DE Shipping",
+      "cause": "The app does not include Parcel DE Shipping for this environment, or the portal user lacks the right for the billing number.",
+      "fix": "Add Parcel DE Shipping to the app in the DHL Developer Portal, and check the user's rights in the business customer portal."
+    },
+    {
+      "problem": "DHL Express did not accept the MyDHL API username and password",
+      "cause": "Test and production use different MyDHL API credentials, and the environment choice does not match them.",
+      "fix": "Choose Test or Production in MyDHL API environment to match the credentials DHL Express sent, then reconnect."
+    },
+    {
+      "problem": "DHL is limiting requests right now",
+      "cause": "The free tracking key allows 250 calls a day and one call every 5 seconds; the MyDHL API test service allows 500 calls a day.",
+      "fix": "Wait and try again. Ask DHL in the portal for a higher limit if you track many parcels."
+    }
+  ],
+  "sources": [
+    "https://developer.dhl.com/api-reference/shipment-tracking",
+    "https://developer.dhl.com/api-reference/location-finder",
+    "https://developer.dhl.com/api-reference/parcel-de-shipping-post-parcel-germany-v2",
+    "https://developer.dhl.com/api-reference/dhl-express-mydhl-api",
+    "https://support-developer.dhl.com/support/solutions/articles/47001177011-how-to-create-an-app-"
+  ]
+}

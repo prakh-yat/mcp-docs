@@ -2513,5 +2513,47 @@
       "Sandbox and production are separate accounts with separate tokens.",
       "Buying a shipment charges the organization's InPost account."
     ]
+  },
+  "revolut-merchant": {
+    "required": true,
+    "kind": "seller-approval",
+    "summary": "Production keys need a Revolut Business account with a Merchant account that Revolut has reviewed and approved for accepting payments. The sandbox works without approval.",
+    "waitTime": "Revolut reviews Merchant account applications and publishes no fixed time. For an approved merchant, there is no wait.",
+    "cost": "No fee for API access. Revolut's card processing fees apply to payments.",
+    "blocks": "Production payments, refunds and payouts. Sandbox keys work for testing in the meantime.",
+    "canStartMeanwhile": "Make a sandbox account in the Revolut Business sandbox and connect it with the Sandbox environment.",
+    "howToApply": "In Revolut Business open Merchant and apply for a Merchant account. Once approved, open the API Console and copy the Secret API key.",
+    "gotchas": [
+      "Production and sandbox keys look the same; pick the right environment or leave it on Automatic.",
+      "If you added a signing key to your API key, paste its private key under More options or Revolut refuses the requests."
+    ]
+  },
+  "ordoro": {
+    "required": true,
+    "kind": "paid-plan",
+    "summary": "API access needs Ordoro Shipping Premium, or an Inventory or Dropshipping Advanced or Premium plan. On lower plans there is no API Keys page.",
+    "waitTime": "None once the account is on an eligible plan.",
+    "cost": "Set by your Ordoro plan.",
+    "blocks": "The whole connection, since the API key is made on the API Keys page.",
+    "canStartMeanwhile": "Check your plan under Account Settings in Ordoro.",
+    "howToApply": "Upgrade the Ordoro plan in Account Settings, then open API Keys and create a key.",
+    "gotchas": [
+      "Buying labels through the API charges your postage, just as in the app.",
+      "Copy the Client Secret when you create the key; Ordoro shows it once."
+    ]
+  },
+  "returngo": {
+    "required": true,
+    "kind": "paid-plan",
+    "summary": "ReturnGO's API comes with the Pro plan or Enterprise. The Premium plan has no API access.",
+    "waitTime": "None once the shop is on an eligible plan.",
+    "cost": "Set by your ReturnGO plan; Pro starts at about $297 a month.",
+    "blocks": "The whole connection, since the API key is made in the ReturnGO dashboard.",
+    "canStartMeanwhile": "Check your plan in the ReturnGO dashboard.",
+    "howToApply": "Upgrade to Pro or Enterprise in ReturnGO, then open Settings, API and copy the key.",
+    "gotchas": [
+      "Changing a return's status can trigger refunds, store credit or exchange orders through your shop's rules.",
+      "The shop address is your store's address, such as mystore.myshopify.com."
+    ]
   }
 }

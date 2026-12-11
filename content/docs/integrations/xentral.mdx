@@ -1,0 +1,92 @@
+---
+title: "Xentral"
+description: "Connect Xentral to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "xentral"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developer.xentral.com/reference/authentication"
+tagline: "Connect Xentral to see stock across warehouses, take, release and ship sales orders, create invoices, credit notes and returns, buy from suppliers and manage products and customers in your ERP."
+---
+Your Xentral address and a personal access token made in your Xentral instance.
+
+<FactRow items={[{"label":"Setup time","value":"4 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Xentral instance (cloud on xentral.biz or your own domain)
+- Admin rights in Xentral: only admins can create personal access tokens
+
+## Get your Xentral credentials
+
+<Steps>
+
+<Step>
+
+### Copy your Xentral address
+
+Open Xentral in your browser and copy the address at the top, for example https://yourcompany.xentral.biz. Only the start of it is needed; your instance name alone (yourcompany) works too. If your Xentral runs on your own domain, copy that address.
+
+</Step>
+
+<Step>
+
+### Create a personal access token
+
+In Xentral select your user icon at the top right, then Account settings. Open Developer Settings, then Personal Access Tokens, and select Create token. Give it a name (for example Awwtomation, at most 50 characters), pick a duration (30, 60, 90 or 180 days) and choose the scopes: Admin read for a read-only connection, or Admin to let your AI create and change records. Select Create.
+
+[Go to this page in Xentral](https://developer.xentral.com/reference/authentication)
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Xentral shows the token only once. Copy it straight away. It stops working at the end of the duration you chose; Xentral emails a reminder 14 and 3 days before. Stored encrypted and used only on our servers.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Xentral connector, enter your address in **Xentral address**, paste the token into **Personal access token** and click **Connect**. Awwtomation checks the connection with Xentral straight away by reading your projects.
+
+</Step>
+
+</Steps>
+
+## Add Xentral to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Xentral** to open **Connect Xentral**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="xentral" />
+
+**Check and connect.** As you paste, the form checks the credential with Xentral and shows the account it reached, and whether the key can make changes or is read-only. **Connect Xentral** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Xentral while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Xentral as Connected with your instance address. Ask the AI to list your newest sales orders to try it. Connections start read-only; allow write actions only if you want the AI to create or change orders, stock or invoices in your live ERP.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Xentral did not accept the token: it was copied incompletely, it expired (tokens last at most 180 days) or it was deleted.","fix":"Create a new token under Account settings, Developer Settings, Personal Access Tokens and reconnect."},{"problem":"403 Forbidden","cause":"The token's scopes do not allow the call, or the Xentral module behind it is not active.","fix":"Give the token the Admin read scope (or Admin for write actions). Creating and editing tokens needs admin rights."},{"problem":"404 Not Found","cause":"The address is not a Xentral instance, or it has a typo.","fix":"Enter the address you open Xentral at, like https://yourcompany.xentral.biz, with nothing after it."},{"problem":"Could not reach the address","cause":"The address is private, has no HTTPS, or is not open to the internet.","fix":"Use the public HTTPS address of your Xentral instance."},{"problem":"429 Too Many Requests","cause":"Xentral allows 100 requests a minute per instance.","fix":"Wait a minute and try again."}]} />
+
+## Related links
+
+- [Xentral API documentation](https://developer.xentral.com/reference/authentication)
+- [Xentral credentials screen](https://developer.xentral.com/reference/authentication)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

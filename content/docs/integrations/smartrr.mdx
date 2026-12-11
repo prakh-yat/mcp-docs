@@ -1,0 +1,84 @@
+---
+title: "Smartrr"
+description: "Connect Smartrr to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "smartrr"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://help.smartrr.com/en/collections/19818742-for-developers"
+tagline: "Connect Smartrr to find subscribers and manage their Shopify subscriptions: pause, skip, cancel, reschedule, swap products, retry failed payments, add loyalty points and read subscription numbers."
+---
+An access token (API key) from the Smartrr admin in your Shopify store.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- Smartrr installed on your Shopify store
+- Access to the Smartrr admin with permission to create API keys
+
+## Get your Smartrr credentials
+
+<Steps>
+
+<Step>
+
+### Open the API Keys tab
+
+In your Shopify admin open the Smartrr app. In the left menu, under Configuration, select Integrations, then open the API Keys tab and select Create Key.
+
+[Go to this page in Smartrr](https://help.smartrr.com/en/collections/19818742-for-developers)
+
+</Step>
+
+<Step>
+
+### Create the access token
+
+Enter a Token Nickname and an Application Nickname, for example Awwtomation. Set the permissions: Read and Write on Subscriptions, Customers and Webhooks lets the AI make changes; Read alone is enough for a read-only connection. Press Create and copy the key.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Smartrr connector, paste the key into **Access token** and click **Connect**. Awwtomation checks the connection with Smartrr straight away and shows your store's name.
+
+</Step>
+
+</Steps>
+
+## Add Smartrr to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Smartrr** to open **Connect Smartrr**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="smartrr" />
+
+**Check and connect.** As you paste, the form checks the credential with Smartrr and shows the account it reached, and whether the key can make changes or is read-only. **Connect Smartrr** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Smartrr while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Smartrr as Connected with your store name and Shopify domain. Ask the AI to list your active subscriptions to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Smartrr did not accept the access token: it was deleted or copied incompletely. Smartrr can also answer an unknown token with a server error, which Awwtomation reports the same way.","fix":"Create a new key in the Smartrr admin under Integrations, API Keys and reconnect."},{"problem":"403 Forbidden","cause":"The key does not have permission for the area the request touches, for example Subscriptions, Customers or Webhooks.","fix":"Edit the key's permissions in Integrations, API Keys (set the areas you need to Read and Write), or create a new key, then reconnect."},{"problem":"404 Not Found","cause":"Smartrr could not find a store for this key.","fix":"Create a new key from the store you want to connect and reconnect."},{"problem":"429 Too Many Requests","cause":"Smartrr is limiting requests for the store.","fix":"Wait a minute and try again."}]} />
+
+## Related links
+
+- [Smartrr API documentation](https://help.smartrr.com/en/collections/19818742-for-developers)
+- [Smartrr credentials screen](https://help.smartrr.com/en/collections/19818742-for-developers)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

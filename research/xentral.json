@@ -1,0 +1,69 @@
+{
+  "slug": "xentral",
+  "credentialSummary": "Your Xentral address and a personal access token made in your Xentral instance.",
+  "difficulty": "moderate",
+  "timeEstimate": "4 min",
+  "prerequisites": [
+    "A Xentral instance (cloud on xentral.biz or your own domain)",
+    "Admin rights in Xentral: only admins can create personal access tokens"
+  ],
+  "console": {
+    "name": "Xentral",
+    "entryUrl": "https://developer.xentral.com/reference/authentication",
+    "theme": "light",
+    "brand": "#9088d5"
+  },
+  "steps": [
+    {
+      "title": "Copy your Xentral address",
+      "body": "Open Xentral in your browser and copy the address at the top, for example https://yourcompany.xentral.biz. Only the start of it is needed; your instance name alone (yourcompany) works too. If your Xentral runs on your own domain, copy that address."
+    },
+    {
+      "title": "Create a personal access token",
+      "body": "In Xentral select your user icon at the top right, then Account settings. Open Developer Settings, then Personal Access Tokens, and select Create token. Give it a name (for example Awwtomation, at most 50 characters), pick a duration (30, 60, 90 or 180 days) and choose the scopes: Admin read for a read-only connection, or Admin to let your AI create and change records. Select Create.",
+      "url": "https://developer.xentral.com/reference/authentication"
+    },
+    {
+      "title": "Copy the token",
+      "body": "Xentral shows the token only once. Copy it straight away. It stops working at the end of the duration you chose; Xentral emails a reminder 14 and 3 days before. Stored encrypted and used only on our servers."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Xentral connector, enter your address in **Xentral address**, paste the token into **Personal access token** and click **Connect**. Awwtomation checks the connection with Xentral straight away by reading your projects."
+    }
+  ],
+  "verify": "Awwtomation shows Xentral as Connected with your instance address. Ask the AI to list your newest sales orders to try it. Connections start read-only; allow write actions only if you want the AI to create or change orders, stock or invoices in your live ERP.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Xentral did not accept the token: it was copied incompletely, it expired (tokens last at most 180 days) or it was deleted.",
+      "fix": "Create a new token under Account settings, Developer Settings, Personal Access Tokens and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The token's scopes do not allow the call, or the Xentral module behind it is not active.",
+      "fix": "Give the token the Admin read scope (or Admin for write actions). Creating and editing tokens needs admin rights."
+    },
+    {
+      "problem": "404 Not Found",
+      "cause": "The address is not a Xentral instance, or it has a typo.",
+      "fix": "Enter the address you open Xentral at, like https://yourcompany.xentral.biz, with nothing after it."
+    },
+    {
+      "problem": "Could not reach the address",
+      "cause": "The address is private, has no HTTPS, or is not open to the internet.",
+      "fix": "Use the public HTTPS address of your Xentral instance."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Xentral allows 100 requests a minute per instance.",
+      "fix": "Wait a minute and try again."
+    }
+  ],
+  "sources": [
+    "https://developer.xentral.com/reference/authentication",
+    "https://developer.xentral.com/reference/rate-limiting",
+    "https://developer.xentral.com/reference/intro",
+    "https://github.com/xentral/api-spec-public"
+  ]
+}

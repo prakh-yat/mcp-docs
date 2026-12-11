@@ -1487,6 +1487,46 @@
     "platformManaged": false
   },
   {
+    "slug": "avasam",
+    "id": "AVASAM",
+    "name": "Avasam",
+    "displayName": "Avasam",
+    "toolPrefix": "avasam",
+    "authKind": "credentials",
+    "logo": "avasam.png",
+    "tagline": "Run your Avasam dropshipping: search sourced products with live stock and prices, read orders and tracking, and place supplier orders.",
+    "intro": "Connect your Avasam seller account with a consumer key and secret key: generate them in Avasam and paste both here, about two minutes. Your AI can then search your sourced products, check stock and prices, read orders and tracking, and place dropship orders.",
+    "docsUrl": "https://help.avasam.com/docs/seller-api",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "consumerKey",
+        "label": "Consumer key",
+        "type": "text",
+        "placeholder": "Shown under API Keys in Avasam",
+        "help": null,
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "secretKey",
+        "label": "Secret key",
+        "type": "password",
+        "placeholder": "Shown next to the consumer key",
+        "help": "Shown next to the consumer key; select its eye icon to reveal it. Stored encrypted and used only on our servers to get short-lived access.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "awin",
     "id": "AWIN",
     "name": "Awin",
@@ -4094,6 +4134,116 @@
     "platformManaged": false
   },
   {
+    "slug": "dhl",
+    "id": "DHL",
+    "name": "DHL",
+    "displayName": "DHL",
+    "toolPrefix": "dhl",
+    "authKind": "credentials",
+    "logo": "dhl.svg",
+    "tagline": "Track any DHL parcel and find Packstation lockers and service points, create DHL Paket labels in Germany, and price, ship and book pickups with DHL Express.",
+    "intro": "Add a free DHL API key to track any DHL shipment and find service points. Add your DHL Paket business customer user to create German parcel labels, and your MyDHL API login to price and ship with DHL Express. Any one is enough to connect.",
+    "docsUrl": "https://developer.dhl.com/api-reference/shipment-tracking",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "DHL API key",
+        "type": "password",
+        "placeholder": "API Key of your DHL app",
+        "help": null,
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "parcelUsername",
+        "label": "Parcel DE user name",
+        "type": "text",
+        "placeholder": "Business customer portal user",
+        "help": "Optional, for DHL Paket labels. A user of the Post & DHL business customer portal (a system user is best). For the sandbox use user-valid.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "parcelPassword",
+        "label": "Parcel DE password",
+        "type": "password",
+        "placeholder": "Password of that user",
+        "help": "The password of the business customer portal user. For the sandbox use the password shown on the Parcel DE Shipping page of the DHL Developer Portal.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "parcelEnvironment",
+        "label": "Parcel DE environment",
+        "type": "select",
+        "placeholder": null,
+        "help": "Real shipments, charged to your DHL Paket account.",
+        "required": false,
+        "value": "production",
+        "options": null
+      },
+      {
+        "key": "parcelApiKey",
+        "label": "Parcel DE API key",
+        "type": "password",
+        "placeholder": "Only if Parcel DE is in another app",
+        "help": "Optional. Only when Parcel DE Shipping is in a different DHL Developer Portal app than the DHL API key above.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "expressUsername",
+        "label": "MyDHL API username",
+        "type": "text",
+        "placeholder": "MyDHL API username",
+        "help": "Optional, for DHL Express. DHL Express sends the MyDHL API username and password to Express account holders after you request access in the DHL Developer Portal.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "expressPassword",
+        "label": "MyDHL API password",
+        "type": "password",
+        "placeholder": "MyDHL API password",
+        "help": null,
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "expressAccountNumber",
+        "label": "DHL Express account number",
+        "type": "text",
+        "placeholder": "123456789",
+        "help": "Your DHL Express account number, usually 9 digits. Used as the shipper account on rates, shipments and pickups.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "expressEnvironment",
+        "label": "MyDHL API environment",
+        "type": "select",
+        "placeholder": null,
+        "help": "Real shipments, charged to your Express account.",
+        "required": false,
+        "value": "production",
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "digitalocean",
     "id": "DIGITALOCEAN",
     "name": "DigitalOcean",
@@ -4262,6 +4412,36 @@
         "placeholder": "live",
         "help": "Type \"test\" if you pasted a test-mode (sandbox) key, or \"live\" for a production key. Defaults to live. If the mode does not match the key, we tell you which one to use.",
         "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "dreamship",
+    "id": "DREAMSHIP",
+    "name": "Dreamship",
+    "displayName": "Dreamship",
+    "toolPrefix": "dreamship",
+    "authKind": "credentials",
+    "logo": "dreamship.svg",
+    "tagline": "Connect Dreamship to browse its print-on-demand catalog, price and place test or real orders, follow production and tracking, and manage your products and shops.",
+    "intro": "Paste your Dreamship API key. Your AI can then browse the print-on-demand catalog, price orders, place test and real orders, follow production and tracking, and manage products and shops.",
+    "docsUrl": "https://docs.dreamship.com/reference/authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Dreamship API key",
+        "help": null,
+        "required": true,
         "value": null,
         "options": null
       }
@@ -7992,6 +8172,46 @@
         "type": "password",
         "placeholder": "Paste your Ideogram API key",
         "help": "In the Ideogram app open your avatar, then Settings, API (or go to ideogram.ai/platform). Choose Create key, name it, and copy it right away: it is shown only once. Add credits under Wallet & Billing first, or calls will be refused. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "idosell",
+    "id": "IDOSELL",
+    "name": "IdoSell",
+    "displayName": "IdoSell",
+    "toolPrefix": "idosell",
+    "authKind": "credentials",
+    "logo": "idosell.svg",
+    "tagline": "Connect your IdoSell shop to follow and update orders, parcels, payments, returns and complaints, and to manage products, texts, prices, stock, customers, vouchers and promotions.",
+    "intro": "Connect IdoSell (formerly IAI-Shop), the hosted shop platform, with your panel address and an Admin API key. Your AI can then follow and update orders, parcels, payments and returns, manage products, texts, prices and stock, customers, vouchers and promotions.",
+    "docsUrl": "https://idosell.readme.io/docs/access-to-the-api",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "panelUrl",
+        "label": "Panel address",
+        "type": "text",
+        "placeholder": "client12345.idosell.com",
+        "help": "The address you sign in to your IdoSell panel at, such as client12345.idosell.com. Your shop's own panel domain works too.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "apiKey",
+        "label": "Admin API key",
+        "type": "password",
+        "placeholder": "Paste your Admin API key",
+        "help": null,
         "required": true,
         "value": null,
         "options": null
@@ -12376,6 +12596,46 @@
     "platformManaged": false
   },
   {
+    "slug": "ordoro",
+    "id": "ORDORO",
+    "name": "Ordoro",
+    "displayName": "Ordoro",
+    "toolPrefix": "ordoro",
+    "authKind": "credentials",
+    "logo": "ordoro.svg",
+    "tagline": "Connect Ordoro to manage orders from all your sales channels, compare carrier rates, buy shipping labels, keep stock right in every warehouse and run dropshipping and purchase orders.",
+    "intro": "Paste an Ordoro API key's Client ID and Client Secret. Your AI can then read and manage orders from all your sales channels, compare carrier rates, buy and void labels, keep stock right per warehouse, and handle dropshipping, purchase orders and returns.",
+    "docsUrl": "https://support.ordoro.com/how-to-create-an-api-key-for-ordoro/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "clientId",
+        "label": "Client ID",
+        "type": "text",
+        "placeholder": "Your Ordoro API key's Client ID",
+        "help": "In Ordoro open the menu under your company name, then Account Settings, API Keys. Select Add an API Key, give it a name and select Create New API Key, then Edit next to it to see the Client ID and Client Secret. Copy the Client ID here.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "clientSecret",
+        "label": "Client Secret",
+        "type": "password",
+        "placeholder": "Your Ordoro API key's Client Secret",
+        "help": "From the same API key in Ordoro (Account Settings, API Keys, Edit). Treat it like a password. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "otterly",
     "id": "OTTERLY",
     "name": "OtterlyAI",
@@ -14329,6 +14589,56 @@
     "platformManaged": false
   },
   {
+    "slug": "returngo",
+    "id": "RETURNGO",
+    "name": "ReturnGO",
+    "displayName": "ReturnGO",
+    "toolPrefix": "returngo",
+    "authKind": "credentials",
+    "logo": "returngo.png",
+    "tagline": "Connect ReturnGO to find, approve, inspect and close returns, exchanges and warranty claims, and track return shipments and refunds for your store.",
+    "intro": "Paste your ReturnGO API key and your shop address. Your AI can then find and read returns, create returns, approve, reject, receive, inspect and close them, add notes, update return shipments and tracking, settle refunds, and manage webhooks.",
+    "docsUrl": "https://support.returngo.ai/returngo-api-overview",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Your ReturnGO API key",
+        "help": "In the ReturnGO dashboard open Settings, then API, and copy the API key (create one if there is none). Each store owner has one key, and it works for all of that owner's stores. API access comes with the Pro plan and above. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "shopName",
+        "label": "Shop",
+        "type": "text",
+        "placeholder": "mystore.myshopify.com",
+        "help": "At the top of the ReturnGO dashboard, click the copy icon next to your store name: that copies the shop address. Paste it here. A Shopify store handle or admin link works too.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "portal",
+        "label": "Portal name",
+        "type": "text",
+        "placeholder": "Warranty_Portal",
+        "help": "Only for shops with more than one ReturnGO portal (for example a returns portal and a warranty portal). Leave blank to use the first portal. The portal name is shown next to the store name at the top of the dashboard.",
+        "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "reverb",
     "id": "REVERB",
     "name": "Reverb",
@@ -14401,6 +14711,56 @@
         "placeholder": "Paste your API Key",
         "help": "On the same page, copy the API Key. Stored encrypted and used server-side only.",
         "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "revolut-merchant",
+    "id": "REVOLUT_MERCHANT",
+    "name": "Revolut Merchant",
+    "displayName": "Revolut Merchant",
+    "toolPrefix": "revolut",
+    "authKind": "credentials",
+    "logo": "revolut-merchant.svg",
+    "tagline": "Connect Revolut Merchant to look up orders and payments, take, capture and refund payments, charge saved cards, manage customers and subscriptions, pay out to your Business account, answer disputes and run settlement reports.",
+    "intro": "Paste a Secret API key from the Revolut API Console. Your AI can then look up orders and payments, take and refund payments, charge saved cards, manage customers and subscriptions, pay out to your Business account, answer disputes, run settlement reports and manage webhooks.",
+    "docsUrl": "https://developer.revolut.com/docs/guides/api-console/create-key",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "secretKey",
+        "label": "Secret API key",
+        "type": "password",
+        "placeholder": null,
+        "help": "In the Revolut API Console (developer.revolut.com/console) pick Production or Sandbox at the top right, open API keys and click New. Choose the Merchant products with Read, or Write to take and refund payments, name the key and click Create, then copy it: it is shown once. Sandbox accounts also have a ready-made key.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "environment",
+        "label": "Environment",
+        "type": "select",
+        "placeholder": null,
+        "help": "Leave on Automatic: we try your key on production, then on the sandbox. Choose one to skip the check.",
+        "required": false,
+        "value": "auto",
+        "options": null
+      },
+      {
+        "key": "signingKey",
+        "label": "Signing private key (only if the key has one)",
+        "type": "textarea",
+        "placeholder": "-----BEGIN PRIVATE KEY-----",
+        "help": "Only if you added a signing key to this API key in the API Console: paste the Ed25519 private key file (private.pem). It is stored encrypted and used only to sign requests. Merchant keys do not need one unless you added it.",
+        "required": false,
         "value": null,
         "options": null
       }
@@ -16080,6 +16440,36 @@
     "platformManaged": false
   },
   {
+    "slug": "smartrr",
+    "id": "SMARTRR",
+    "name": "Smartrr",
+    "displayName": "Smartrr",
+    "toolPrefix": "smartrr",
+    "authKind": "credentials",
+    "logo": "smartrr.png",
+    "tagline": "Connect Smartrr to find subscribers and manage their Shopify subscriptions: pause, skip, cancel, reschedule, swap products, retry failed payments, add loyalty points and read subscription numbers.",
+    "intro": "Connect Smartrr with an access token from your Smartrr admin. Covers subscriptions, subscribers, orders, bills and failed payments, products, selling plans, loyalty points and rewards, cancellation flows, webhooks and every change Smartrr's API allows.",
+    "docsUrl": "https://help.smartrr.com/en/collections/19818742-for-developers",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "accessToken",
+        "label": "Access token",
+        "type": "password",
+        "placeholder": "Paste your Smartrr access token",
+        "help": "In the Smartrr admin: Integrations (under Configuration), then the API Keys tab, Create Key. Name it Awwtomation, set the permissions (Read and Write on Subscriptions, Customers and Webhooks for full use), press Create and copy the key. Stored encrypted.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "smartsheet",
     "id": "SMARTSHEET",
     "name": "Smartsheet",
@@ -16768,6 +17158,46 @@
         "placeholder": "sk_live_… or rk_live_…",
         "help": "Stripe Dashboard → Developers → API keys. Use a Secret key (sk_…) for full access, or a Restricted key (rk_…) to limit scope. Stored encrypted; used server-side only. The connection is locked to this key's account.",
         "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "sumup",
+    "id": "SUMUP",
+    "name": "SumUp",
+    "displayName": "SumUp",
+    "toolPrefix": "sumup",
+    "authKind": "credentials",
+    "logo": "sumup.svg",
+    "tagline": "Read SumUp transactions, payouts and sales, take online payments, send payments to your card readers, issue refunds and manage customers and your team.",
+    "intro": "Paste a SumUp secret API key. Your AI can then read your transactions, payouts, receipts and sales, take online payments, send payments to your card readers, issue refunds and manage customers and your team.",
+    "docsUrl": "https://developer.sumup.com/tools/authorization/api-keys/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "sup_sk_...",
+        "help": "In the SumUp Dashboard (me.sumup.com) open your profile, then Settings, For Developers, Toolkit, API Keys, and select Create. Copy the secret key (it starts with sup_sk_) when it is shown. A key from a sandbox merchant account moves no real money. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "merchantCode",
+        "label": "Merchant code",
+        "type": "text",
+        "placeholder": "MK10CL2A",
+        "help": "Optional. Leave empty to use the merchant account the key belongs to. Fill it in (like MK10CL2A) only when the key reaches several accounts and you want another one by default.",
+        "required": false,
         "value": null,
         "options": null
       }
@@ -19601,6 +20031,46 @@
         "placeholder": "5ea6f6bd-7815-4b8a-9135-28b2d7ba6722",
         "help": "Leave blank: it is read from your keys. Only set it if the management tools say they need it. It is on the Grok Console under Settings, Team.",
         "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "xentral",
+    "id": "XENTRAL",
+    "name": "Xentral",
+    "displayName": "Xentral",
+    "toolPrefix": "xentral",
+    "authKind": "credentials",
+    "logo": "xentral.svg",
+    "tagline": "Connect Xentral to see stock across warehouses, take, release and ship sales orders, create invoices, credit notes and returns, buy from suppliers and manage products and customers in your ERP.",
+    "intro": "Enter your Xentral address and paste a personal access token. Your AI can then read and manage products and stock, sales orders, delivery notes, invoices, credit notes and returns, customers, suppliers and purchase orders in your Xentral ERP.",
+    "docsUrl": "https://developer.xentral.com/reference/authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "instanceUrl",
+        "label": "Xentral address",
+        "type": "text",
+        "placeholder": "https://yourcompany.xentral.biz",
+        "help": "The address in your browser when you use Xentral, like https://yourcompany.xentral.biz. Your instance name alone (yourcompany) works too. A custom domain is fine.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "apiToken",
+        "label": "Personal access token",
+        "type": "password",
+        "placeholder": "Paste your Xentral personal access token",
+        "help": "In Xentral select your user icon (top right), then Account settings, Developer Settings, Personal Access Tokens, and Create token. Name it (for example Awwtomation), pick a duration (up to 180 days) and the scopes: Admin read for read-only, or Admin to let your AI make changes. Select Create and copy the token; Xentral shows it only once. Making tokens needs admin rights. Stored encrypted and used only on our servers.",
+        "required": true,
         "value": null,
         "options": null
       }

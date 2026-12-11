@@ -1,0 +1,58 @@
+{
+  "slug": "idosell",
+  "credentialSummary": "Your IdoSell panel address and an Admin API key made in the panel.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "An IdoSell shop (a free demo panel works) and a panel account that may manage API access keys"
+  ],
+  "console": {
+    "name": "IdoSell administration panel",
+    "entryUrl": "https://idosell.readme.io/docs/access-to-the-api",
+    "theme": "light",
+    "brand": "#1AAC7A"
+  },
+  "steps": [
+    {
+      "title": "Note your panel address",
+      "body": "Sign in to your IdoSell panel and copy the address from your browser, such as client12345.idosell.com. If you reach the panel through your shop's own domain, that address works too. This goes in the Panel address field."
+    },
+    {
+      "title": "Create the Admin API key",
+      "body": "In the panel open Administration, then API, then Access keys to Admin API, and add a new key. For each area (PIM products, OMS orders, CRM customers, CMS content, SYSTEM settings, WMS warehouse) choose read, or read and write so your AI can make changes. Leave the address limit off. Save and copy the key. This goes in the Admin API key field.",
+      "url": "https://idosell.readme.io/docs/access-to-the-api"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the IdoSell connector, fill in Panel address and Admin API key and click **Connect**. Awwtomation checks the connection with IdoSell straight away and names your company and shops."
+    }
+  ],
+  "verify": "Awwtomation shows IdoSell as Connected with your company name and panel address. Ask the AI to list today's new orders to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "IdoSell did not accept the key: it was deleted, turned off, copied incompletely, or made in a different panel.",
+      "fix": "Copy the key again from Access keys to Admin API, check the panel address, and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key has no read access to SYSTEM or OMS, or it is limited to some addresses.",
+      "fix": "Edit the key, give it read (and write) access to the areas you need, remove the address limit, and reconnect."
+    },
+    {
+      "problem": "404 Not Found",
+      "cause": "The panel address is not an IdoSell panel.",
+      "fix": "Enter the address you sign in to IdoSell at, such as client12345.idosell.com."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "IdoSell is limiting requests from this key.",
+      "fix": "Wait a minute and try again."
+    }
+  ],
+  "sources": [
+    "https://idosell.readme.io/docs/access-to-the-api",
+    "https://idosell.readme.io/docs/getting-started",
+    "https://idosell.readme.io/reference"
+  ]
+}

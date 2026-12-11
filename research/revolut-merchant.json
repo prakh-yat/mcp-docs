@@ -1,0 +1,62 @@
+{
+  "slug": "revolut-merchant",
+  "credentialSummary": "A Secret API key with Merchant access, made in the Revolut API Console.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Revolut Business account with a Merchant account (approved for accepting payments) for production, or a free Revolut sandbox account for testing",
+    "The Manage API permission on the Revolut Business account"
+  ],
+  "console": {
+    "name": "Revolut API Console",
+    "entryUrl": "https://developer.revolut.com/console",
+    "theme": "light",
+    "brand": "#191c1f"
+  },
+  "steps": [
+    {
+      "title": "Open the API Console",
+      "body": "Sign in at developer.revolut.com/console with your Revolut Business account. Use the account switcher in the top right corner to pick your Production account, or your Sandbox account for testing.",
+      "url": "https://developer.revolut.com/console"
+    },
+    {
+      "title": "Create a Secret API key",
+      "body": "Open API keys and click New. Select the Merchant products and set them to Read, or to Write if your AI should take, capture and refund payments. Click Continue, name the key and click Create, then copy the key straight away: it is shown only once. Sandbox accounts also come with a ready-made full-access key. Stored encrypted and used only on our servers.",
+      "url": "https://developer.revolut.com/docs/guides/api-console/create-key"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Revolut Merchant connector, paste the key into **Secret API key** and click **Connect**. Leave **Environment** on Automatic: Awwtomation tries the key on production, then on the sandbox. Only if you added a signing key to this API key, paste its private key file into **Signing private key** under More options."
+    }
+  ],
+  "verify": "Awwtomation shows Revolut Merchant as Connected, labelled production or sandbox. Ask the AI to list your latest Revolut orders to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Revolut did not accept the key: it was revoked, expired, copied incompletely, or it has a signing key and no private key was given.",
+      "fix": "Create a new key in the Revolut API Console and reconnect, adding the private signing key under More options if the key has one."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key does not have permission for the Merchant products.",
+      "fix": "In the API Console give the key Read or Write on the Merchant products, or create a new key, then reconnect."
+    },
+    {
+      "problem": "404 Not Found",
+      "cause": "The key does not belong to an account with a Merchant account.",
+      "fix": "Check the Merchant account is set up and approved in Revolut Business, then create the key from that account."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Revolut is limiting requests from this key.",
+      "fix": "Wait a minute and try again."
+    }
+  ],
+  "sources": [
+    "https://developer.revolut.com/docs/guides/api-console/introduction",
+    "https://developer.revolut.com/docs/guides/api-console/create-key",
+    "https://developer.revolut.com/docs/guides/api-console/make-a-request",
+    "https://developer.revolut.com/docs/guides/merchant/reference/versioning/api-versions",
+    "https://developer.revolut.com/docs/api/merchant.yaml"
+  ]
+}

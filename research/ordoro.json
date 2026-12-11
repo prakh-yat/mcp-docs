@@ -1,0 +1,54 @@
+{
+  "slug": "ordoro",
+  "credentialSummary": "An API key's Client ID and Client Secret from your Ordoro account.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "An Ordoro account on a plan with API access: Shipping Premium, or an Inventory or Dropshipping Advanced or Premium plan",
+    "An Ordoro user that can open Account Settings"
+  ],
+  "console": {
+    "name": "Ordoro",
+    "entryUrl": "https://app.ordoro.com/",
+    "theme": "light",
+    "brand": "#6eb43a"
+  },
+  "steps": [
+    {
+      "title": "Open API Keys in Ordoro",
+      "body": "Sign in to Ordoro (app.ordoro.com). Open the menu under your company name in the top right, choose Account Settings, then API Keys. If there is no API Keys page, your plan does not include API access yet.",
+      "url": "https://support.ordoro.com/how-to-create-an-api-key-for-ordoro/"
+    },
+    {
+      "title": "Create an API key",
+      "body": "Click Add an API Key, give it a name such as Awwtomation, and click Create New API Key. Then click Edit next to the new key to see its Client ID and Client Secret. Treat the Client Secret like a password."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Ordoro connector, paste the key's Client ID into **Client ID** and its Client Secret into **Client Secret**, and click **Connect**. Awwtomation checks the key with Ordoro straight away."
+    }
+  ],
+  "verify": "Awwtomation shows Ordoro as Connected with your company name. Ask the AI which Ordoro orders are awaiting fulfillment to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Ordoro did not accept the Client ID and Client Secret: the key was deleted, or one of the values was copied incompletely or swapped.",
+      "fix": "Open Account Settings, API Keys in Ordoro, click Edit next to the key, copy both values again (or make a new key) and reconnect."
+    },
+    {
+      "problem": "402 or 403 Forbidden",
+      "cause": "The Ordoro plan does not include API access.",
+      "fix": "API access comes with Shipping Premium and the Inventory or Dropshipping Advanced and Premium plans. Change the plan in Ordoro or ask support@ordoro.com, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Ordoro allows about 500 requests a minute per account and this account went over it.",
+      "fix": "Wait a minute and connect again."
+    }
+  ],
+  "sources": [
+    "https://support.ordoro.com/how-to-create-an-api-key-for-ordoro/",
+    "https://docs.ordoro.com/",
+    "https://www.ordoro.com/pricing"
+  ]
+}

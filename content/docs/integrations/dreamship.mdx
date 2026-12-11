@@ -1,0 +1,102 @@
+---
+title: "Dreamship"
+description: "Connect Dreamship to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "dreamship"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://docs.dreamship.com/reference/authentication"
+tagline: "Connect Dreamship to browse its print-on-demand catalog, price and place test or real orders, follow production and tracking, and manage your products and shops."
+---
+The API key of your Dreamship account, from Settings, then API, in the Dreamship app.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Dreamship account (app.dreamship.com). Registering is free.
+- For real orders: a payment method or balance on the Dreamship account. Test orders need neither.
+
+## Get your Dreamship credentials
+
+<Steps>
+
+<Step>
+
+### Log in to Dreamship
+
+Log in to the Dreamship app at app.dreamship.com, or register an account there.
+
+[Go to this page in Dreamship](https://app.dreamship.com)
+
+</Step>
+
+<Step>
+
+### Open the API settings
+
+Open Settings and choose API. This page holds your API key, and also the webhook settings for Dreamship's order and catalog updates.
+
+[Go to this page in Dreamship](https://app.dreamship.com/app/settings/api/)
+
+</Step>
+
+<Step>
+
+### Copy the API key
+
+Copy the whole API key shown on the page. It can read and place orders for the whole account, so keep it private.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Dreamship connector, paste the key into API key and click **Connect**. Awwtomation checks the key with Dreamship straight away by reading your shops.
+
+</Step>
+
+<Step>
+
+### Try it with a test order
+
+Orders sent with test_order set are never billed or fulfilled, but they show on your Dreamship dashboard. Ask your AI to place a test order first. Real orders are printed, shipped and charged to your account once Dreamship accepts them.
+
+</Step>
+
+</Steps>
+
+## Add Dreamship to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Dreamship** to open **Connect Dreamship**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="dreamship" />
+
+**Check and connect.** As you paste, the form checks the credential with Dreamship and shows the account it reached, and whether the key can make changes or is read-only. **Connect Dreamship** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Dreamship while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Dreamship as Connected with your first shop's name, for example Dreamship: My Store, or the last four characters of the key when there are no shops yet. Ask the AI to list your Dreamship orders or catalog categories to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Dreamship did not accept the key: it was copied incompletely, or it was replaced.","fix":"Open Settings, then API, in the Dreamship app, copy the key again and reconnect."},{"problem":"403 Forbidden","cause":"Dreamship accepted the key but refused access, usually because the account is suspended or not yet confirmed.","fix":"Check the account in the Dreamship app, copy the key again and reconnect."},{"problem":"429 Too Many Requests","cause":"Dreamship allows 60 calls a minute.","fix":"Wait a minute and connect again."},{"problem":"5xx error","cause":"Dreamship is having trouble right now.","fix":"Try again later."}]} />
+
+## Related links
+
+- [Dreamship API documentation](https://docs.dreamship.com/reference/authentication)
+- [Dreamship credentials screen](https://app.dreamship.com)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

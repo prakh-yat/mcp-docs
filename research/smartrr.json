@@ -1,0 +1,61 @@
+{
+  "slug": "smartrr",
+  "credentialSummary": "An access token (API key) from the Smartrr admin in your Shopify store.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "Smartrr installed on your Shopify store",
+    "Access to the Smartrr admin with permission to create API keys"
+  ],
+  "console": {
+    "name": "Smartrr admin",
+    "entryUrl": "https://help.smartrr.com/en/collections/19818742-for-developers",
+    "theme": "light",
+    "brand": "#3b1e33"
+  },
+  "steps": [
+    {
+      "title": "Open the API Keys tab",
+      "body": "In your Shopify admin open the Smartrr app. In the left menu, under Configuration, select Integrations, then open the API Keys tab and select Create Key.",
+      "url": "https://help.smartrr.com/en/collections/19818742-for-developers"
+    },
+    {
+      "title": "Create the access token",
+      "body": "Enter a Token Nickname and an Application Nickname, for example Awwtomation. Set the permissions: Read and Write on Subscriptions, Customers and Webhooks lets the AI make changes; Read alone is enough for a read-only connection. Press Create and copy the key."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Smartrr connector, paste the key into **Access token** and click **Connect**. Awwtomation checks the connection with Smartrr straight away and shows your store's name."
+    }
+  ],
+  "verify": "Awwtomation shows Smartrr as Connected with your store name and Shopify domain. Ask the AI to list your active subscriptions to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Smartrr did not accept the access token: it was deleted or copied incompletely. Smartrr can also answer an unknown token with a server error, which Awwtomation reports the same way.",
+      "fix": "Create a new key in the Smartrr admin under Integrations, API Keys and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key does not have permission for the area the request touches, for example Subscriptions, Customers or Webhooks.",
+      "fix": "Edit the key's permissions in Integrations, API Keys (set the areas you need to Read and Write), or create a new key, then reconnect."
+    },
+    {
+      "problem": "404 Not Found",
+      "cause": "Smartrr could not find a store for this key.",
+      "fix": "Create a new key from the store you want to connect and reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Smartrr is limiting requests for the store.",
+      "fix": "Wait a minute and try again."
+    }
+  ],
+  "sources": [
+    "https://help.smartrr.com/en/collections/19818742-for-developers",
+    "https://help.smartrr.com/en/articles/17749859-gorgias-x-smartrr-integration",
+    "https://help.smartrr.com/en/articles/17749858-blueprint-x-smartrr-integration",
+    "https://help.smartrr.com/en/articles/17749865-webhooks",
+    "https://api.smartrr.com/docs/redoc/"
+  ]
+}

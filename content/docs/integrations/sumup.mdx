@@ -1,0 +1,96 @@
+---
+title: "SumUp"
+description: "Read SumUp transactions, payouts and sales, take online payments, send payments to your card readers, issue refunds and manage customers and your team."
+slug: "sumup"
+authKind: "credentials"
+category: "Finance & Billing"
+providerDocsUrl: "https://developer.sumup.com/tools/authorization/api-keys/"
+tagline: "Read SumUp transactions, payouts and sales, take online payments, send payments to your card readers, issue refunds and manage customers and your team."
+---
+A secret API key (starts with sup_sk_) from the SumUp Dashboard, and optionally a merchant code.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A SumUp merchant account you can sign in to at me.sumup.com, as the owner or an admin
+- Optional: a sandbox merchant account, if you want to try things without real money
+
+## Get your SumUp credentials
+
+<Steps>
+
+<Step>
+
+### Open API Keys in the SumUp Dashboard
+
+Sign in at me.sumup.com. Open your profile, then Settings, For Developers, Toolkit, API Keys. If this is your first key, the page only shows your public key (sup_pk_); that one cannot be used here.
+
+[Go to this page in SumUp](https://me.sumup.com/settings/api-keys)
+
+</Step>
+
+<Step>
+
+### Create a secret API key
+
+Select Create, give the key a name such as Awwtomation, and copy the secret key that starts with sup_sk_. Copy it straight away and keep it private: it acts for your whole merchant account, with full access.
+
+[Go to this page in SumUp](https://developer.sumup.com/tools/authorization/api-keys/)
+
+</Step>
+
+<Step>
+
+### Want to test first? Use a sandbox merchant account
+
+In the SumUp Dashboard open Settings, For Developers, Sandboxes and create a sandbox merchant account. Switch to it and make an API key there in the same way. A sandbox key uses the same address as a live key, but its payments move no real money and SumUp's test cards work. Refunds and reader payments on a live key move real money.
+
+[Go to this page in SumUp](https://me.sumup.com/settings/developer?tab=sandboxes)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the SumUp connector, paste the key into **API key** and click **Connect**. Leave **Merchant code** (under advanced) empty unless your key reaches several merchant accounts and you want a different one by default. Awwtomation checks the key with SumUp straight away and shows your business name.
+
+</Step>
+
+</Steps>
+
+## Add SumUp to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **SumUp** to open **Connect SumUp**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="sumup" />
+
+**Check and connect.** As you paste, the form checks the credential with SumUp and shows the account it reached, and whether the key can make changes or is read-only. **Connect SumUp** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in SumUp while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows SumUp as Connected with your business name (and "sandbox" for a sandbox account). Ask the AI to list your latest transactions to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"SumUp did not accept the key: it was deleted, copied incompletely, or it is the public key (sup_pk_) instead of a secret one.","fix":"Create a new secret key (sup_sk_) under Settings, For Developers, API Keys and reconnect."},{"problem":"403 Forbidden","cause":"The account or your role does not include the feature, for example online payments, card readers or team management.","fix":"Make the key while signed in as the owner or an admin, or ask SumUp to enable the feature, then reconnect."},{"problem":"The key does not reach that merchant code","cause":"The merchant code typed under advanced belongs to an account this key cannot act for.","fix":"Leave Merchant code empty, or make the key while signed in to the right merchant account."},{"problem":"Payments in the sandbox do not show in the live account","cause":"Sandbox and live merchant accounts are separate, each with its own keys.","fix":"Connect the live account's key for real data, or keep the sandbox key for testing."},{"problem":"429 Too Many Requests","cause":"SumUp is limiting requests for the account.","fix":"Wait a minute and try again."}]} />
+
+## Related links
+
+- [SumUp API documentation](https://developer.sumup.com/tools/authorization/api-keys/)
+- [SumUp credentials screen](https://me.sumup.com/settings/api-keys)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

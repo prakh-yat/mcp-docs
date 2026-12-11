@@ -1,0 +1,72 @@
+{
+  "slug": "sumup",
+  "credentialSummary": "A secret API key (starts with sup_sk_) from the SumUp Dashboard, and optionally a merchant code.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A SumUp merchant account you can sign in to at me.sumup.com, as the owner or an admin",
+    "Optional: a sandbox merchant account, if you want to try things without real money"
+  ],
+  "console": {
+    "name": "SumUp Dashboard",
+    "entryUrl": "https://me.sumup.com/settings/api-keys",
+    "theme": "light",
+    "brand": "#000000"
+  },
+  "steps": [
+    {
+      "title": "Open API Keys in the SumUp Dashboard",
+      "body": "Sign in at me.sumup.com. Open your profile, then Settings, For Developers, Toolkit, API Keys. If this is your first key, the page only shows your public key (sup_pk_); that one cannot be used here.",
+      "url": "https://me.sumup.com/settings/api-keys"
+    },
+    {
+      "title": "Create a secret API key",
+      "body": "Select Create, give the key a name such as Awwtomation, and copy the secret key that starts with sup_sk_. Copy it straight away and keep it private: it acts for your whole merchant account, with full access.",
+      "url": "https://developer.sumup.com/tools/authorization/api-keys/"
+    },
+    {
+      "title": "Want to test first? Use a sandbox merchant account",
+      "body": "In the SumUp Dashboard open Settings, For Developers, Sandboxes and create a sandbox merchant account. Switch to it and make an API key there in the same way. A sandbox key uses the same address as a live key, but its payments move no real money and SumUp's test cards work. Refunds and reader payments on a live key move real money.",
+      "url": "https://me.sumup.com/settings/developer?tab=sandboxes"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the SumUp connector, paste the key into **API key** and click **Connect**. Leave **Merchant code** (under advanced) empty unless your key reaches several merchant accounts and you want a different one by default. Awwtomation checks the key with SumUp straight away and shows your business name."
+    }
+  ],
+  "verify": "Awwtomation shows SumUp as Connected with your business name (and \"sandbox\" for a sandbox account). Ask the AI to list your latest transactions to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "SumUp did not accept the key: it was deleted, copied incompletely, or it is the public key (sup_pk_) instead of a secret one.",
+      "fix": "Create a new secret key (sup_sk_) under Settings, For Developers, API Keys and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The account or your role does not include the feature, for example online payments, card readers or team management.",
+      "fix": "Make the key while signed in as the owner or an admin, or ask SumUp to enable the feature, then reconnect."
+    },
+    {
+      "problem": "The key does not reach that merchant code",
+      "cause": "The merchant code typed under advanced belongs to an account this key cannot act for.",
+      "fix": "Leave Merchant code empty, or make the key while signed in to the right merchant account."
+    },
+    {
+      "problem": "Payments in the sandbox do not show in the live account",
+      "cause": "Sandbox and live merchant accounts are separate, each with its own keys.",
+      "fix": "Connect the live account's key for real data, or keep the sandbox key for testing."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "SumUp is limiting requests for the account.",
+      "fix": "Wait a minute and try again."
+    }
+  ],
+  "sources": [
+    "https://developer.sumup.com/tools/authorization/api-keys/",
+    "https://developer.sumup.com/online-payments/",
+    "https://developer.sumup.com/tools/errors/",
+    "https://developer.sumup.com/api/memberships/list/",
+    "https://github.com/sumup/openapi"
+  ]
+}

@@ -458,5 +458,15 @@ export const CONNECTOR_CATEGORY: Record<string, Category> = {
   reverb: "Ecommerce & Marketplaces",
   ankorstore: "Ecommerce & Marketplaces",
   "royal-mail": "Shipping & Fulfilment",
-  inpost: "Shipping & Fulfilment"
+  inpost: "Shipping & Fulfilment",
+  xentral: "Ecommerce & Marketplaces",
+  "revolut-merchant": "Finance & Billing",
+  sumup: "Finance & Billing",
+  dhl: "Shipping & Fulfilment",
+  avasam: "Ecommerce & Marketplaces",
+  idosell: "Ecommerce & Marketplaces",
+  smartrr: "Ecommerce & Marketplaces",
+  ordoro: "Shipping & Fulfilment",
+  returngo: "Ecommerce & Marketplaces",
+  dreamship: "Ecommerce & Marketplaces"
 };

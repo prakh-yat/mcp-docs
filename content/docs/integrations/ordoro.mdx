@@ -1,0 +1,84 @@
+---
+title: "Ordoro"
+description: "Connect Ordoro to Claude, ChatGPT and other MCP clients with Awwtomation. Covers the plan it needs, API credentials and common errors."
+slug: "ordoro"
+authKind: "credentials"
+category: "Shipping & Fulfilment"
+providerDocsUrl: "https://support.ordoro.com/how-to-create-an-api-key-for-ordoro/"
+tagline: "Connect Ordoro to manage orders from all your sales channels, compare carrier rates, buy shipping labels, keep stock right in every warehouse and run dropshipping and purchase orders."
+---
+An API key's Client ID and Client Secret from your Ordoro account.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- An Ordoro account on a plan with API access: Shipping Premium, or an Inventory or Dropshipping Advanced or Premium plan
+- An Ordoro user that can open Account Settings
+
+## Get your Ordoro credentials
+
+<Steps>
+
+<Step>
+
+### Open API Keys in Ordoro
+
+Sign in to Ordoro (app.ordoro.com). Open the menu under your company name in the top right, choose Account Settings, then API Keys. If there is no API Keys page, your plan does not include API access yet.
+
+[Go to this page in Ordoro](https://support.ordoro.com/how-to-create-an-api-key-for-ordoro/)
+
+</Step>
+
+<Step>
+
+### Create an API key
+
+Click Add an API Key, give it a name such as Awwtomation, and click Create New API Key. Then click Edit next to the new key to see its Client ID and Client Secret. Treat the Client Secret like a password.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Ordoro connector, paste the key's Client ID into **Client ID** and its Client Secret into **Client Secret**, and click **Connect**. Awwtomation checks the key with Ordoro straight away.
+
+</Step>
+
+</Steps>
+
+## Add Ordoro to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Ordoro** to open **Connect Ordoro**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="ordoro" />
+
+**Check and connect.** As you paste, the form checks the credential with Ordoro and shows the account it reached, and whether the key can make changes or is read-only. **Connect Ordoro** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Ordoro while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Ordoro as Connected with your company name. Ask the AI which Ordoro orders are awaiting fulfillment to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Ordoro did not accept the Client ID and Client Secret: the key was deleted, or one of the values was copied incompletely or swapped.","fix":"Open Account Settings, API Keys in Ordoro, click Edit next to the key, copy both values again (or make a new key) and reconnect."},{"problem":"402 or 403 Forbidden","cause":"The Ordoro plan does not include API access.","fix":"API access comes with Shipping Premium and the Inventory or Dropshipping Advanced and Premium plans. Change the plan in Ordoro or ask support@ordoro.com, then reconnect."},{"problem":"429 Too Many Requests","cause":"Ordoro allows about 500 requests a minute per account and this account went over it.","fix":"Wait a minute and connect again."}]} />
+
+## Related links
+
+- [Ordoro API documentation](https://support.ordoro.com/how-to-create-an-api-key-for-ordoro/)
+- [Ordoro credentials screen](https://app.ordoro.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)
