@@ -1,0 +1,86 @@
+---
+title: "Ankorstore"
+description: "Run your Ankorstore brand: accept and ship wholesale orders, update stock and prices, import products, and follow retailers and payouts."
+slug: "ankorstore"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://ankorstore.github.io/api-docs/"
+tagline: "Run your Ankorstore brand: accept and ship wholesale orders, update stock and prices, import products, and follow retailers and payouts."
+---
+A Client ID and Client Secret from a private app in your Ankorstore brand account, plus the environment (production or sandbox).
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- An Ankorstore brand account (Ankorstore reviews new brands before they can sell)
+- Access to Account, Integrations in that brand account
+
+## Get your Ankorstore credentials
+
+<Steps>
+
+<Step>
+
+### Create a private app
+
+Sign in to your Ankorstore brand account and open Account, then Integrations, and the Private Apps tab. Select Create a new application and give it a name such as Awwtomation. For a test account use the sandbox at www.public.ankorstore-sandbox.com instead: it has its own account and credentials.
+
+[Go to this page in Ankorstore](https://www.ankorstore.com/account/integrations)
+
+</Step>
+
+<Step>
+
+### Copy the Client ID and Client Secret
+
+Ankorstore shows the app's Client ID and Client Secret. Copy both. Awwtomation trades them for short-lived access itself; you never paste a token.
+
+[Go to this page in Ankorstore](https://ankorstore.github.io/api-docs/#tag/Ankorstore_Authentication)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Ankorstore connector, choose the Environment (Production or Sandbox), paste the Client ID and the Client Secret into their fields and click **Connect**. Awwtomation checks the connection with Ankorstore straight away and shows your brand's name.
+
+</Step>
+
+</Steps>
+
+## Add Ankorstore to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Ankorstore** to open **Connect Ankorstore**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="ankorstore" />
+
+**Check and connect.** As you paste, the form checks the credential with Ankorstore and shows the account it reached, and whether the key can make changes or is read-only. **Connect Ankorstore** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Ankorstore while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Ankorstore as Connected with your brand's name. Ask the AI which new orders are waiting for you to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Ankorstore did not accept the Client ID and Client Secret: the app was deleted, the secret was copied incompletely, or the credentials belong to the other environment.","fix":"Check the app in Account, Integrations, paste both values again, and make sure the Environment matches where the app was created."},{"problem":"403 Forbidden or not a brand","cause":"The credentials belong to an account that is not a brand, or the brand is not allowed to use that feature yet.","fix":"Create the app from your brand account. Some features, such as Ankorstore shipping labels, need the brand to be live."},{"problem":"429 Too Many Requests","cause":"Ankorstore limits sign-ins to 60 an hour per app and requests to 600 a minute.","fix":"Wait a few minutes and retry."}]} />
+
+## Related links
+
+- [Ankorstore API documentation](https://ankorstore.github.io/api-docs/)
+- [Ankorstore credentials screen](https://www.ankorstore.com/account/integrations)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

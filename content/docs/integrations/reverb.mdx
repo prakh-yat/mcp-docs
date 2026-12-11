@@ -1,0 +1,84 @@
+---
+title: "Reverb"
+description: "Connect your Reverb shop to manage music gear listings, ship and refund orders, answer messages and offers, and follow your payouts."
+slug: "reverb"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://www.reverb-api.com/docs/authentication"
+tagline: "Connect your Reverb shop to manage music gear listings, ship and refund orders, answer messages and offers, and follow your payouts."
+---
+A personal access token from your Reverb account (My Profile, API & Integrations).
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Reverb account, with a shop for the seller tools (listings, orders, payouts)
+- Being signed in to reverb.com in your browser
+
+## Get your Reverb credentials
+
+<Steps>
+
+<Step>
+
+### Open API & Integrations
+
+Sign in to reverb.com, open the user menu and choose My Profile, then the API & Integrations tab.
+
+[Go to this page in Reverb](https://reverb.com/my/api_settings)
+
+</Step>
+
+<Step>
+
+### Generate a token with every scope
+
+Select Generate New Token and give it a name such as Awwtomation. Tick every scope: public, read_feedback, write_feedback, read_listings, write_listings, read_lists, write_lists, read_messages, write_messages, read_offers, write_offers, read_orders, write_orders, read_profile, write_profile, read_reviews, write_reviews and read_payouts. Each tool needs its own scope, so a token without one makes that tool fail. For a read-only connection, tick public and the read_ scopes only. Copy the token. Reverb tokens do not expire; delete the token on the same page to revoke it.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Reverb connector and paste the token into Personal access token. Leave Environment (under More options) on Live unless the token comes from sandbox.reverb.com. Click **Connect**. Awwtomation checks the token straight away by reading your account and shop.
+
+</Step>
+
+</Steps>
+
+## Add Reverb to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Reverb** to open **Connect Reverb**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="reverb" />
+
+**Check and connect.** As you paste, the form checks the credential with Reverb and shows the account it reached, and whether the key can make changes or is read-only. **Connect Reverb** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Reverb while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Reverb as Connected with your shop name, for example Reverb: The Gear Barn. Ask the AI which of your orders are waiting to be shipped to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Reverb did not accept the token: it was copied incompletely, deleted, or made on the sandbox while Environment is set to Live (or the other way round).","fix":"Generate a new token under My Profile, API & Integrations, check the Environment choice and reconnect."},{"problem":"403 Forbidden","cause":"The token lacks the scope a tool needs (read_profile for connecting, write_orders for shipping, read_payouts for payouts, and so on), or the feature is not turned on for the shop (Direct Offers, Price Guide).","fix":"Generate a new token with every scope ticked and reconnect. For Direct Offers, ask Reverb to enable them for the shop."},{"problem":"406 Not Acceptable","cause":"The item's state does not allow the action, for example deleting a listing that is not a draft.","fix":"End a live listing instead of deleting it, or check the order's status first."},{"problem":"429 Too Many Requests","cause":"Reverb allows about 2,000 reads and 600 writes a minute.","fix":"Wait a minute and try again."},{"problem":"500 or 503 errors","cause":"Reverb is having trouble on its side.","fix":"Try again later."}]} />
+
+## Related links
+
+- [Reverb API documentation](https://www.reverb-api.com/docs/authentication)
+- [Reverb credentials screen](https://reverb.com/my/api_settings)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

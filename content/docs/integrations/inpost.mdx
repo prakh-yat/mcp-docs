@@ -1,0 +1,101 @@
+---
+title: "InPost"
+description: "Connect InPost to find Paczkomat lockers, create shipments and buy labels, download labels, track parcels and book courier pickups in Poland and Italy."
+slug: "inpost"
+authKind: "credentials"
+category: "Shipping & Fulfilment"
+providerDocsUrl: "https://dokumentacja-inpost.atlassian.net/wiki/spaces/PL/pages/28639247"
+tagline: "Connect InPost to find Paczkomat lockers, create shipments and buy labels, download labels, track parcels and book courier pickups in Poland and Italy."
+---
+A ShipX API token from InPost Manager Paczek, plus the Environment it belongs to.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- An InPost business account in Manager Paczek (manager.paczkomaty.pl) with the company and invoice details filled in
+- For courier services, an InPost courier contract and its customer number; locker shipments need funds on the account or a contract
+- For testing, a separate account in the sandbox panel (sandbox-manager.paczkomaty.pl)
+
+## Get your InPost credentials
+
+<Steps>
+
+<Step>
+
+### Sign in to Manager Paczek
+
+Open InPost Manager Paczek and sign in with your business account. For a test connection use the sandbox panel instead, where you can create a free test account.
+
+[Go to this page in InPost](https://manager.paczkomaty.pl)
+
+</Step>
+
+<Step>
+
+### Check your company details
+
+Open My account, then Data, and make sure the company address and the invoice details are complete. InPost only generates API access once both are filled in.
+
+</Step>
+
+<Step>
+
+### Generate the ShipX token
+
+In My account open the API tab and expand ShipX API. Select Generate. If you have an InPost courier contract, tick the box and enter your customer number from the contract; for lockers only, select Generate without it. Then select Show token and copy the token. You can have up to 10 tokens.
+
+</Step>
+
+<Step>
+
+### Note the Organization ID (optional)
+
+Under My account, Organization settings, InPost shows your Organization ID. Awwtomation finds it from the token, so you only need it when one token reaches several organizations.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the InPost connector and paste the token into **ShipX API token**. Set **Environment** to Poland (production), or to a sandbox if the token came from the sandbox panel. If needed, enter the **Organization ID** under More options. Click **Connect**. Awwtomation checks the connection with InPost straight away.
+
+</Step>
+
+</Steps>
+
+## Add InPost to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **InPost** to open **Connect InPost**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="inpost" />
+
+**Check and connect.** As you paste, the form checks the credential with InPost and shows the account it reached, and whether the key can make changes or is read-only. **Connect InPost** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in InPost while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows InPost as Connected with your organization's name. Ask the AI to list your recent shipments or find the nearest parcel locker to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"InPost did not accept the token: it was removed, copied incompletely, or it belongs to the other environment (a sandbox token used against production, or the reverse).","fix":"Copy the token again with Show token under My account, API, ShipX API, and check the Environment matches the panel it came from."},{"problem":"403 Forbidden","cause":"The token does not reach the Organization ID that was entered.","fix":"Check the Organization ID under My account, Organization settings, or leave the field blank so Awwtomation finds it."},{"problem":"404 Not Found","cause":"No organization with that ID exists for this token.","fix":"Correct the Organization ID or leave it blank."},{"problem":"The token reaches several organizations","cause":"One token can see more than one organization, so Awwtomation cannot pick one.","fix":"Type the Organization ID you want into the Organization ID field and connect again."},{"problem":"The token reaches no organization","cause":"The company or invoice details were not complete when the token was generated.","fix":"Complete My account, Data in Manager Paczek, generate the ShipX token again and reconnect."},{"problem":"429 Too Many Requests","cause":"InPost is limiting requests for the account.","fix":"Wait a minute and connect again."}]} />
+
+## Related links
+
+- [InPost API documentation](https://dokumentacja-inpost.atlassian.net/wiki/spaces/PL/pages/28639247)
+- [InPost credentials screen](https://manager.paczkomaty.pl)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

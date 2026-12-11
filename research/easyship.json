@@ -1,0 +1,66 @@
+{
+  "slug": "easyship",
+  "credentialSummary": "An API access token from an Easyship API integration (version 2024-09). Production tokens start with prod_ and sandbox tokens with sand_.",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "An Easyship account (app.easyship.com). Every plan includes the API; on the Free plan rate, address validation, tax and duty, HS code and outside tracking calls are billed per call."
+  ],
+  "console": {
+    "name": "Easyship",
+    "entryUrl": "https://app.easyship.com/connect",
+    "theme": "light",
+    "brand": "#1A2A36"
+  },
+  "steps": [
+    {
+      "title": "Create an API integration",
+      "body": "Sign in to Easyship (app.easyship.com). In the sidebar open Connect, click New Integration, then API Integration at the bottom of the page. Give it a name, choose the API version 2024-09, and click Connect.",
+      "url": "https://developers.easyship.com/reference/scopes"
+    },
+    {
+      "title": "Choose the scopes",
+      "body": "Open the new API integration under Connect. Under the API Access Token, click Edit and tick the scopes your AI should use, for example shipments, rates, labels, trackings, pickups and addresses, each with read and, if it may change things, write. Click Save.",
+      "url": "https://developers.easyship.com/reference/scopes"
+    },
+    {
+      "title": "Copy the token",
+      "body": "Copy the API Access Token. A production token starts with prod_ and buys real labels; a sandbox token starts with sand_ and only makes sample labels, so it is a safe way to try things first.",
+      "url": "https://developers.easyship.com/docs/sandbox"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Easyship connector, paste the token into API access token and click **Connect**. Awwtomation checks it with Easyship straight away and shows whether it is a production or sandbox connection."
+    }
+  ],
+  "verify": "Awwtomation shows Easyship as Connected, with the company name and (production) or (sandbox). Ask the AI to list your recent Easyship shipments to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Easyship did not accept the token: it was copied incompletely, regenerated, or the API integration was deleted.",
+      "fix": "Open Connect in Easyship, select the API integration, copy the API Access Token again and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The token works but lacks the scope this call needs, for example public.shipment:write or public.rate:read.",
+      "fix": "Open the API integration under Connect, click Edit next to the scopes, tick the missing scope and save. No reconnect is needed."
+    },
+    {
+      "problem": "402 Payment Required",
+      "cause": "The account balance is too low to buy the label, or the plan limit was reached.",
+      "fix": "Add credit or a payment method in Easyship, or upgrade the plan, then try again."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Easyship allows 60 calls a minute in production and 6 a minute in the sandbox.",
+      "fix": "Wait a minute and try again."
+    }
+  ],
+  "sources": [
+    "https://developers.easyship.com/reference/scopes",
+    "https://developers.easyship.com/docs/sandbox",
+    "https://developers.easyship.com/reference/errors",
+    "https://developers.easyship.com/reference/rate-limit",
+    "https://www.easyship.com/plans"
+  ]
+}

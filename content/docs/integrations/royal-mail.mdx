@@ -1,0 +1,94 @@
+---
+title: "Royal Mail Click & Drop"
+description: "Connect Royal Mail Click & Drop to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "royal-mail"
+authKind: "credentials"
+category: "Shipping & Fulfilment"
+providerDocsUrl: "https://api.parcel.royalmail.com/"
+tagline: "Connect Royal Mail Click & Drop to create and look up orders, check services and prices, print labels, manifest the day's parcels and handle bulk customs consignments."
+---
+The Auth Key of a Click & Drop API integration in Royal Mail Click & Drop.
+
+<FactRow items={[{"label":"Setup time","value":"2 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Royal Mail Click & Drop account where you can add integrations
+- For labels and manifests through Awwtomation: a Royal Mail Online Business Account (OBA). Other accounts can import and read orders and print labels in Click & Drop
+
+## Get your Royal Mail Click & Drop credentials
+
+<Steps>
+
+<Step>
+
+### Open Integrations
+
+Sign in to Click & Drop and open Settings, then Integrations.
+
+[Go to this page in Royal Mail Click & Drop](https://business.parcel.royalmail.com/)
+
+</Step>
+
+<Step>
+
+### Add a Click & Drop API integration
+
+Click Add a new integration and choose Click & Drop API. Give it a name, such as Awwtomation, and save it.
+
+[Go to this page in Royal Mail Click & Drop](https://help.parcel.royalmail.com/hc/en-gb/articles/360011462338)
+
+</Step>
+
+<Step>
+
+### Copy the Auth Key
+
+Open the integration you just made in the Integrations list. Click & Drop shows its Auth Key. Copy it. If you ever delete the integration and add a new one, it gets a new key and you reconnect with that.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Royal Mail Click & Drop connector, paste the key into the **Auth Key** field and click **Connect**. Awwtomation checks the key with Royal Mail straight away. The connection starts read-only: allow write actions only when you want your AI to create orders or labels, because labels commit real postage on your Royal Mail account.
+
+</Step>
+
+</Steps>
+
+## Add Royal Mail Click & Drop to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Royal Mail Click & Drop** to open **Connect Royal Mail Click & Drop**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="royal-mail" />
+
+**Check and connect.** As you paste, the form checks the credential with Royal Mail Click & Drop and shows the account it reached, and whether the key can make changes or is read-only. **Connect Royal Mail Click & Drop** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Royal Mail Click & Drop while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Royal Mail Click & Drop as Connected with your shipping account name. Ask the AI to list your recent Click & Drop orders to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Royal Mail did not accept the Auth Key: it was copied only in part, or the integration was deleted.","fix":"In Click & Drop open Settings, Integrations, your Click & Drop API integration, copy the Auth Key again and reconnect. If the integration is gone, add a new one."},{"problem":"403 Forbidden when connecting","cause":"Royal Mail answers 403 when the key does not match an integration on the account.","fix":"Copy the Auth Key again from the Click & Drop API integration, on its own, and reconnect."},{"problem":"403 Forbidden on labels or manifests","cause":"Royal Mail allows labels and manifests through the API only for Online Business Account (OBA) customers.","fix":"Print labels and manifest in Click & Drop itself, or ask Royal Mail about an OBA. Orders, services and customs keep working."},{"problem":"403 Forbidden on orders with full details or deleting orders","cause":"Those calls are reserved for ChannelShipper accounts.","fix":"Use the order list and order lookup tools instead, and cancel orders in Click & Drop."},{"problem":"429 Too Many Requests","cause":"Royal Mail is limiting requests from this key.","fix":"Wait a minute and retry."}]} />
+
+## Related links
+
+- [Royal Mail Click & Drop API documentation](https://api.parcel.royalmail.com/)
+- [Royal Mail Click & Drop credentials screen](https://business.parcel.royalmail.com/)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

@@ -1,0 +1,87 @@
+---
+title: "Veeqo"
+description: "Connect Veeqo to manage orders from all your stores, keep stock right in every warehouse, compare carrier rates, buy shipping labels and track parcels."
+slug: "veeqo"
+authKind: "credentials"
+category: "Shipping & Fulfilment"
+providerDocsUrl: "https://help.veeqo.com/en/articles/3826041-api-key"
+tagline: "Connect Veeqo to manage orders from all your stores, keep stock right in every warehouse, compare carrier rates, buy shipping labels and track parcels."
+---
+An API key made on a user in your Veeqo account. Some accounts need Veeqo support to turn API keys on first.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Veeqo account where you can manage users (Settings, Users)
+- API keys turned on for the account. If the API key section is missing on the user page, ask Veeqo support (helpme@support.veeqo.com or the chat in the Veeqo app) to turn it on
+- A payment method in Veeqo, only if you want your AI to buy shipping labels
+
+## Get your Veeqo credentials
+
+<Steps>
+
+<Step>
+
+### Open your users
+
+Sign in to Veeqo at app.veeqo.com. Open **Settings**, then **Users**. Veeqo suggests a separate user for each integration so its activity is easy to follow: select **Add New User** to make one, or use an existing user. The key acts as that user, with that user's permissions.
+
+[Go to this page in Veeqo](https://app.veeqo.com/employees)
+
+</Step>
+
+<Step>
+
+### Generate the API key
+
+Select **Edit** next to the user and scroll to the **API key** section. Select **Generate API Key** (or **Regenerate API Key** if one exists, which stops the old key working). Copy the key from the popup, then select **I've copied my key**. Veeqo shows it only once. No API key section? Ask Veeqo support to turn on API access for your account, then come back to this step.
+
+[Go to this page in Veeqo](https://help.veeqo.com/en/articles/3826041-api-key)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Veeqo connector, paste the key into **API key** and click **Connect**. Awwtomation checks the connection with Veeqo straight away and shows your company name. Connections start read-only; allow write actions only if you want your AI to change orders and stock or buy labels, which are charged to your Veeqo account.
+
+</Step>
+
+</Steps>
+
+## Add Veeqo to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Veeqo** to open **Connect Veeqo**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="veeqo" />
+
+**Check and connect.** As you paste, the form checks the credential with Veeqo and shows the account it reached, and whether the key can make changes or is read-only. **Connect Veeqo** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Veeqo while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Veeqo as Connected with your company name. Ask the AI for your orders waiting to ship to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Veeqo did not accept the key: it was regenerated, copied incompletely, or API access is not turned on for the account.","fix":"Generate a new key under Settings, Users, Edit, API key and reconnect. If there is no API key section, ask Veeqo support to turn on API access."},{"problem":"403 Forbidden","cause":"Veeqo accepted the key but the user's role or the plan does not allow the call. Suppliers, purchase orders and stock updates need a paid plan; Rate Shopping is for US accounts.","fix":"Make the key on a user with an admin role, or check the Veeqo plan, then reconnect."},{"problem":"429 Too Many Requests","cause":"Veeqo allows about 5 requests a second, with short bursts up to 100.","fix":"Wait a few seconds and try again."},{"problem":"No API key section on the user page","cause":"API keys are not turned on for this Veeqo account.","fix":"Contact Veeqo support at helpme@support.veeqo.com or through the chat in the Veeqo app and ask for API access."}]} />
+
+## Related links
+
+- [Veeqo API documentation](https://help.veeqo.com/en/articles/3826041-api-key)
+- [Veeqo credentials screen](https://app.veeqo.com/employees)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

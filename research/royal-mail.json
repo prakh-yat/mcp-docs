@@ -1,0 +1,69 @@
+{
+  "slug": "royal-mail",
+  "credentialSummary": "The Auth Key of a Click & Drop API integration in Royal Mail Click & Drop.",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Royal Mail Click & Drop account where you can add integrations",
+    "For labels and manifests through Awwtomation: a Royal Mail Online Business Account (OBA). Other accounts can import and read orders and print labels in Click & Drop"
+  ],
+  "console": {
+    "name": "Royal Mail Click & Drop",
+    "entryUrl": "https://business.parcel.royalmail.com/",
+    "theme": "light",
+    "brand": "#DA202A"
+  },
+  "steps": [
+    {
+      "title": "Open Integrations",
+      "body": "Sign in to Click & Drop and open Settings, then Integrations.",
+      "url": "https://business.parcel.royalmail.com/"
+    },
+    {
+      "title": "Add a Click & Drop API integration",
+      "body": "Click Add a new integration and choose Click & Drop API. Give it a name, such as Awwtomation, and save it.",
+      "url": "https://help.parcel.royalmail.com/hc/en-gb/articles/360011462338"
+    },
+    {
+      "title": "Copy the Auth Key",
+      "body": "Open the integration you just made in the Integrations list. Click & Drop shows its Auth Key. Copy it. If you ever delete the integration and add a new one, it gets a new key and you reconnect with that."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Royal Mail Click & Drop connector, paste the key into the **Auth Key** field and click **Connect**. Awwtomation checks the key with Royal Mail straight away. The connection starts read-only: allow write actions only when you want your AI to create orders or labels, because labels commit real postage on your Royal Mail account."
+    }
+  ],
+  "verify": "Awwtomation shows Royal Mail Click & Drop as Connected with your shipping account name. Ask the AI to list your recent Click & Drop orders to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Royal Mail did not accept the Auth Key: it was copied only in part, or the integration was deleted.",
+      "fix": "In Click & Drop open Settings, Integrations, your Click & Drop API integration, copy the Auth Key again and reconnect. If the integration is gone, add a new one."
+    },
+    {
+      "problem": "403 Forbidden when connecting",
+      "cause": "Royal Mail answers 403 when the key does not match an integration on the account.",
+      "fix": "Copy the Auth Key again from the Click & Drop API integration, on its own, and reconnect."
+    },
+    {
+      "problem": "403 Forbidden on labels or manifests",
+      "cause": "Royal Mail allows labels and manifests through the API only for Online Business Account (OBA) customers.",
+      "fix": "Print labels and manifest in Click & Drop itself, or ask Royal Mail about an OBA. Orders, services and customs keep working."
+    },
+    {
+      "problem": "403 Forbidden on orders with full details or deleting orders",
+      "cause": "Those calls are reserved for ChannelShipper accounts.",
+      "fix": "Use the order list and order lookup tools instead, and cancel orders in Click & Drop."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Royal Mail is limiting requests from this key.",
+      "fix": "Wait a minute and retry."
+    }
+  ],
+  "sources": [
+    "https://help.parcel.royalmail.com/hc/en-gb/articles/360011462338",
+    "https://api.parcel.royalmail.com/",
+    "https://api.parcel.royalmail.com/swagger/v1/swagger.json"
+  ]
+}

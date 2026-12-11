@@ -1,0 +1,66 @@
+{
+  "slug": "vtex",
+  "credentialSummary": "Your VTEX account name plus an App Key and its App Token, generated in the VTEX Admin.",
+  "difficulty": "moderate",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "A VTEX store and an Admin user who can manage API keys and roles (usually the account owner or an admin)",
+    "A role that holds the License Manager resources your AI should use, such as Catalog, Orders, Logistics and Pricing (or the Owner role for everything)"
+  ],
+  "console": {
+    "name": "VTEX Admin",
+    "entryUrl": "https://help.vtex.com/en/docs/tutorials/generated-keys",
+    "theme": "light",
+    "brand": "#FF0060"
+  },
+  "steps": [
+    {
+      "title": "Find your account name",
+      "body": "Your account name is the first part of your VTEX Admin address: mystore in https://mystore.myvtex.com/admin. Pasting the whole admin address also works."
+    },
+    {
+      "title": "Generate an App Key",
+      "body": "In the VTEX Admin click your profile avatar (the first letter of your email), then Account Settings, API Keys. On the Generated tab click + Generate Key, enter a name in Key identification, select the roles your AI should have, and click Generate. The App Key starts with vtexappkey-.",
+      "url": "https://help.vtex.com/en/docs/tutorials/generated-keys"
+    },
+    {
+      "title": "Copy the App Token",
+      "body": "VTEX shows a single-access link (share.vtex.com/credentials/...) valid for 24 hours. Click Copy, open the link in your browser, then click Copy again to copy the App Token. It is shown only once, so paste it straight into Awwtomation or save it somewhere safe.",
+      "url": "https://help.vtex.com/en/docs/tutorials/generated-keys"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the VTEX connector, fill in **Account name**, **App Key** and **App Token** and click **Connect**. Leave **Environment** (under More options) on vtexcommercestable unless VTEX asked you to use vtexcommercebeta. Awwtomation checks the keys with VTEX straight away. Stored encrypted and used only on our servers."
+    }
+  ],
+  "verify": "Awwtomation shows VTEX as Connected with your store name and account name. Ask the AI to list your latest orders to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "VTEX did not accept the App Key and App Token: the key was deleted or deactivated, its token was renewed, or one of the values was copied incompletely.",
+      "fix": "In Account Settings, API Keys check the key is Active, or generate a new key (or renew its token) and reconnect with both values."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The key works but none of its roles holds the License Manager resource the request needs.",
+      "fix": "In Account Settings, Roles add the resource (for example Brands under Catalog, or View order under OMS) to a role, give that role to the key under Account Settings, API Keys, Edit, and reconnect."
+    },
+    {
+      "problem": "404 Not Found",
+      "cause": "No VTEX store answers on that account name and environment, or the module (Intelligent Search, B2B, Reviews, Subscriptions) is not installed on the account.",
+      "fix": "Check the account name in your admin address and leave Environment on vtexcommercestable, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "VTEX rate-limited the account.",
+      "fix": "Wait a moment and retry."
+    }
+  ],
+  "sources": [
+    "https://developers.vtex.com/docs/guides/api-authentication-using-application-keys",
+    "https://help.vtex.com/en/docs/tutorials/generated-keys",
+    "https://help.vtex.com/en/docs/tutorials/api-keys",
+    "https://developers.vtex.com/docs/api-reference",
+    "https://github.com/vtex/openapi-schemas"
+  ]
+}

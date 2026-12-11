@@ -1,0 +1,95 @@
+---
+title: "Easyship"
+description: "Connect Easyship to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "easyship"
+authKind: "credentials"
+category: "Shipping & Fulfilment"
+providerDocsUrl: "https://developers.easyship.com/reference/scopes"
+tagline: "Connect Easyship to compare rates from hundreds of couriers, create shipments and labels, estimate duties and taxes, book pickups, track parcels and insure shipments."
+---
+An API access token from an Easyship API integration (version 2024-09). Production tokens start with prod_ and sandbox tokens with sand_.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- An Easyship account (app.easyship.com). Every plan includes the API; on the Free plan rate, address validation, tax and duty, HS code and outside tracking calls are billed per call.
+
+## Get your Easyship credentials
+
+<Steps>
+
+<Step>
+
+### Create an API integration
+
+Sign in to Easyship (app.easyship.com). In the sidebar open Connect, click New Integration, then API Integration at the bottom of the page. Give it a name, choose the API version 2024-09, and click Connect.
+
+[Go to this page in Easyship](https://developers.easyship.com/reference/scopes)
+
+</Step>
+
+<Step>
+
+### Choose the scopes
+
+Open the new API integration under Connect. Under the API Access Token, click Edit and tick the scopes your AI should use, for example shipments, rates, labels, trackings, pickups and addresses, each with read and, if it may change things, write. Click Save.
+
+[Go to this page in Easyship](https://developers.easyship.com/reference/scopes)
+
+</Step>
+
+<Step>
+
+### Copy the token
+
+Copy the API Access Token. A production token starts with prod_ and buys real labels; a sandbox token starts with sand_ and only makes sample labels, so it is a safe way to try things first.
+
+[Go to this page in Easyship](https://developers.easyship.com/docs/sandbox)
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Easyship connector, paste the token into API access token and click **Connect**. Awwtomation checks it with Easyship straight away and shows whether it is a production or sandbox connection.
+
+</Step>
+
+</Steps>
+
+## Add Easyship to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Easyship** to open **Connect Easyship**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="easyship" />
+
+**Check and connect.** As you paste, the form checks the credential with Easyship and shows the account it reached, and whether the key can make changes or is read-only. **Connect Easyship** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Easyship while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Easyship as Connected, with the company name and (production) or (sandbox). Ask the AI to list your recent Easyship shipments to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Easyship did not accept the token: it was copied incompletely, regenerated, or the API integration was deleted.","fix":"Open Connect in Easyship, select the API integration, copy the API Access Token again and reconnect."},{"problem":"403 Forbidden","cause":"The token works but lacks the scope this call needs, for example public.shipment:write or public.rate:read.","fix":"Open the API integration under Connect, click Edit next to the scopes, tick the missing scope and save. No reconnect is needed."},{"problem":"402 Payment Required","cause":"The account balance is too low to buy the label, or the plan limit was reached.","fix":"Add credit or a payment method in Easyship, or upgrade the plan, then try again."},{"problem":"429 Too Many Requests","cause":"Easyship allows 60 calls a minute in production and 6 a minute in the sandbox.","fix":"Wait a minute and try again."}]} />
+
+## Related links
+
+- [Easyship API documentation](https://developers.easyship.com/reference/scopes)
+- [Easyship credentials screen](https://app.easyship.com/connect)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

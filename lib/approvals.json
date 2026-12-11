@@ -2443,5 +2443,75 @@
       "Only one direct API integration is allowed at a time, so connecting Awwtomation can replace another tool's integration.",
       "Back Market runs separate platforms for Europe, the US and Asia Pacific. Awwtomation finds the right one."
     ]
+  },
+  "veeqo": {
+    "required": true,
+    "kind": "developer-account",
+    "summary": "Some Veeqo accounts have API access switched off. If the API key section is missing from your user page in Veeqo, Veeqo support has to turn API access on first. Once it is on, you make the key yourself.",
+    "waitTime": "Veeqo publishes none. It is usually a short support conversation. If you can already see the API key section, there is no wait.",
+    "cost": "No fee for API access. Veeqo itself is free for Amazon sellers.",
+    "blocks": "The whole connection, since the key is made on a Veeqo user page.",
+    "canStartMeanwhile": "Ask a Veeqo admin whether the API key section shows under Settings, Users, your user.",
+    "howToApply": "Contact Veeqo support through the chat in the Veeqo app or at helpme@support.veeqo.com and ask them to enable API access.",
+    "gotchas": [
+      "The key acts with the permissions of the Veeqo user it is made on.",
+      "Buying a shipping label through the API charges the account, exactly as in the app."
+    ]
+  },
+  "lightspeed-ecom": {
+    "required": true,
+    "kind": "paid-plan",
+    "summary": "API keys need a Lightspeed eCom (C-Series) Advanced or Professional plan. On lower plans, Developers is missing from Store Settings.",
+    "waitTime": "None once the store is on an eligible plan.",
+    "cost": "Set by your Lightspeed eCom plan.",
+    "blocks": "The whole connection, since the API key and secret are made under Store Settings, Developers.",
+    "canStartMeanwhile": "Check your plan under Settings, Subscription, or ask Lightspeed to upgrade it.",
+    "howToApply": "Upgrade the store's plan in the Lightspeed eCom back office or through your Lightspeed account manager.",
+    "gotchas": [
+      "Lightspeed eCom is the online store product. The point-of-sale product is Lightspeed Retail (X-Series), a separate connector.",
+      "Each key has its own permissions; turn on write permissions for the data the AI should change."
+    ]
+  },
+  "katana": {
+    "required": true,
+    "kind": "paid-plan",
+    "summary": "Katana's API needs a Professional plan or higher. With one, you make the API key yourself under Settings, API.",
+    "waitTime": "None once the account is on an eligible plan.",
+    "cost": "Set by your Katana plan.",
+    "blocks": "The whole connection, since API keys can only be made on an eligible plan.",
+    "canStartMeanwhile": "Check your plan under Settings, Subscription in Katana.",
+    "howToApply": "Upgrade the Katana plan in Settings, or talk to Katana's team about plans.",
+    "gotchas": [
+      "Katana allows 60 API requests a minute; long jobs are slowed down rather than failed.",
+      "Changes made through the API sync to connected shops, just as edits in the app do."
+    ]
+  },
+  "ankorstore": {
+    "required": true,
+    "kind": "seller-approval",
+    "summary": "You need an Ankorstore brand account. Ankorstore reviews brands before they can sell on the marketplace. Once approved, you make the API credentials yourself.",
+    "waitTime": "A few days for Ankorstore's brand review. For an approved brand, there is no wait.",
+    "cost": "No fee for API access. Ankorstore's commission applies to orders.",
+    "blocks": "The whole connection, since the API credentials are made inside the brand account.",
+    "canStartMeanwhile": "Apply as a brand, or test with a separate sandbox account.",
+    "howToApply": "Apply as a brand at ankorstore.com. If you already sell there, open Account, Integrations, Private Apps and create the credentials.",
+    "gotchas": [
+      "Sandbox credentials only work with the Sandbox environment, and production credentials only with Production.",
+      "Confirming an order with Ankorstore shipping can charge the brand a shipping fee."
+    ]
+  },
+  "inpost": {
+    "required": true,
+    "kind": "developer-account",
+    "summary": "ShipX needs an InPost business account in Manager Paczek with company and invoice details. Courier services also need an InPost courier contract.",
+    "waitTime": "Locker shipments can start as soon as the business account exists. A courier contract is arranged with InPost sales.",
+    "cost": "No fee for API access. Shipments are charged at your InPost rates.",
+    "blocks": "The whole connection, since the ShipX token is made in Manager Paczek.",
+    "canStartMeanwhile": "Use the sandbox environment with a separate sandbox account.",
+    "howToApply": "Register a business account at manager.paczkomaty.pl, then open My account, API and generate the ShipX token.",
+    "gotchas": [
+      "Sandbox and production are separate accounts with separate tokens.",
+      "Buying a shipment charges the organization's InPost account."
+    ]
   }
 }

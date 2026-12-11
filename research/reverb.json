@@ -1,0 +1,68 @@
+{
+  "slug": "reverb",
+  "credentialSummary": "A personal access token from your Reverb account (My Profile, API & Integrations).",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "A Reverb account, with a shop for the seller tools (listings, orders, payouts)",
+    "Being signed in to reverb.com in your browser"
+  ],
+  "console": {
+    "name": "Reverb, My Profile, API & Integrations",
+    "entryUrl": "https://reverb.com/my/api_settings",
+    "theme": "light",
+    "brand": "#F6870F"
+  },
+  "steps": [
+    {
+      "title": "Open API & Integrations",
+      "body": "Sign in to reverb.com, open the user menu and choose My Profile, then the API & Integrations tab.",
+      "url": "https://reverb.com/my/api_settings"
+    },
+    {
+      "title": "Generate a token with every scope",
+      "body": "Select Generate New Token and give it a name such as Awwtomation. Tick every scope: public, read_feedback, write_feedback, read_listings, write_listings, read_lists, write_lists, read_messages, write_messages, read_offers, write_offers, read_orders, write_orders, read_profile, write_profile, read_reviews, write_reviews and read_payouts. Each tool needs its own scope, so a token without one makes that tool fail. For a read-only connection, tick public and the read_ scopes only. Copy the token. Reverb tokens do not expire; delete the token on the same page to revoke it."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Reverb connector and paste the token into Personal access token. Leave Environment (under More options) on Live unless the token comes from sandbox.reverb.com. Click **Connect**. Awwtomation checks the token straight away by reading your account and shop."
+    }
+  ],
+  "verify": "Awwtomation shows Reverb as Connected with your shop name, for example Reverb: The Gear Barn. Ask the AI which of your orders are waiting to be shipped to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Reverb did not accept the token: it was copied incompletely, deleted, or made on the sandbox while Environment is set to Live (or the other way round).",
+      "fix": "Generate a new token under My Profile, API & Integrations, check the Environment choice and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The token lacks the scope a tool needs (read_profile for connecting, write_orders for shipping, read_payouts for payouts, and so on), or the feature is not turned on for the shop (Direct Offers, Price Guide).",
+      "fix": "Generate a new token with every scope ticked and reconnect. For Direct Offers, ask Reverb to enable them for the shop."
+    },
+    {
+      "problem": "406 Not Acceptable",
+      "cause": "The item's state does not allow the action, for example deleting a listing that is not a draft.",
+      "fix": "End a live listing instead of deleting it, or check the order's status first."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Reverb allows about 2,000 reads and 600 writes a minute.",
+      "fix": "Wait a minute and try again."
+    },
+    {
+      "problem": "500 or 503 errors",
+      "cause": "Reverb is having trouble on its side.",
+      "fix": "Try again later."
+    }
+  ],
+  "sources": [
+    "https://www.reverb-api.com/docs/authentication",
+    "https://www.reverb-api.com/docs/personal-token-scopes-1",
+    "https://www.reverb-api.com/docs/oauth-scopes",
+    "https://www.reverb-api.com/docs/http-headers",
+    "https://www.reverb-api.com/docs/error-handling",
+    "https://www.reverb-api.com/docs/rate-limiting-and-terms-of-service",
+    "https://www.reverb-api.com/docs/testing-on-sandbox"
+  ]
+}

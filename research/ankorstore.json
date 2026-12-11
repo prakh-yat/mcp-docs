@@ -1,0 +1,54 @@
+{
+  "slug": "ankorstore",
+  "credentialSummary": "A Client ID and Client Secret from a private app in your Ankorstore brand account, plus the environment (production or sandbox).",
+  "difficulty": "easy",
+  "timeEstimate": "3 min",
+  "prerequisites": [
+    "An Ankorstore brand account (Ankorstore reviews new brands before they can sell)",
+    "Access to Account, Integrations in that brand account"
+  ],
+  "console": {
+    "name": "Ankorstore",
+    "entryUrl": "https://www.ankorstore.com/account/integrations",
+    "theme": "light",
+    "brand": "#000000"
+  },
+  "steps": [
+    {
+      "title": "Create a private app",
+      "body": "Sign in to your Ankorstore brand account and open Account, then Integrations, and the Private Apps tab. Select Create a new application and give it a name such as Awwtomation. For a test account use the sandbox at www.public.ankorstore-sandbox.com instead: it has its own account and credentials.",
+      "url": "https://www.ankorstore.com/account/integrations"
+    },
+    {
+      "title": "Copy the Client ID and Client Secret",
+      "body": "Ankorstore shows the app's Client ID and Client Secret. Copy both. Awwtomation trades them for short-lived access itself; you never paste a token.",
+      "url": "https://ankorstore.github.io/api-docs/#tag/Ankorstore_Authentication"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Ankorstore connector, choose the Environment (Production or Sandbox), paste the Client ID and the Client Secret into their fields and click **Connect**. Awwtomation checks the connection with Ankorstore straight away and shows your brand's name."
+    }
+  ],
+  "verify": "Awwtomation shows Ankorstore as Connected with your brand's name. Ask the AI which new orders are waiting for you to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Ankorstore did not accept the Client ID and Client Secret: the app was deleted, the secret was copied incompletely, or the credentials belong to the other environment.",
+      "fix": "Check the app in Account, Integrations, paste both values again, and make sure the Environment matches where the app was created."
+    },
+    {
+      "problem": "403 Forbidden or not a brand",
+      "cause": "The credentials belong to an account that is not a brand, or the brand is not allowed to use that feature yet.",
+      "fix": "Create the app from your brand account. Some features, such as Ankorstore shipping labels, need the brand to be live."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Ankorstore limits sign-ins to 60 an hour per app and requests to 600 a minute.",
+      "fix": "Wait a few minutes and retry."
+    }
+  ],
+  "sources": [
+    "https://ankorstore.github.io/api-docs/",
+    "https://ankorstore.github.io/api-docs/#tag/Ankorstore_Authentication"
+  ]
+}

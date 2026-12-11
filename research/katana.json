@@ -1,0 +1,56 @@
+{
+  "slug": "katana",
+  "credentialSummary": "An API key from your Katana account (Settings, API).",
+  "difficulty": "easy",
+  "timeEstimate": "2 min",
+  "prerequisites": [
+    "A Katana account on the Professional plan or higher (API access is not included in lower plans)",
+    "A Katana user who can open Settings"
+  ],
+  "console": {
+    "name": "Katana",
+    "entryUrl": "https://factory.katanamrp.com",
+    "theme": "light",
+    "brand": "#092332"
+  },
+  "steps": [
+    {
+      "title": "Open the API settings",
+      "body": "Sign in to Katana and open **Settings**, then **API**. The API keys list shows the keys already made for this account.",
+      "url": "https://developer.katanamrp.com/docs/getting-started"
+    },
+    {
+      "title": "Create a key",
+      "body": "Select **+ Add new API key**. Give it a name such as Awwtomation so you can find it later, then copy the key from the pop-up. A key reaches the whole Katana account.",
+      "url": "https://developer.katanamrp.com/reference/api-authentication"
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the Katana connector, paste the key into **API key** and click **Connect**. Awwtomation checks it with Katana straight away and shows your company name."
+    }
+  ],
+  "verify": "Awwtomation shows Katana as Connected with your company name. Ask the AI to list your Katana locations or your latest sales orders to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "Katana did not accept the key: it was deleted, copied incompletely, or the account is not on a plan with API access.",
+      "fix": "Check the plan is Professional or higher, make a new key under Settings, API and reconnect."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "Katana accepted the key but the plan does not include API access, or a feature the call needs is not turned on.",
+      "fix": "Upgrade to Professional or higher, or turn the feature on in Katana, then reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "Katana allows 60 requests per minute per account, shared with any other integration using the API.",
+      "fix": "Wait a minute and try again."
+    }
+  ],
+  "sources": [
+    "https://developer.katanamrp.com/docs/getting-started",
+    "https://developer.katanamrp.com/reference/api-authentication",
+    "https://developer.katanamrp.com/reference/api-rate-limiting",
+    "https://developer.katanamrp.com/reference/api-pagination"
+  ]
+}

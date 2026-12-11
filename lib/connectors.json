@@ -973,6 +973,56 @@
     "platformManaged": false
   },
   {
+    "slug": "ankorstore",
+    "id": "ANKORSTORE",
+    "name": "Ankorstore",
+    "displayName": "Ankorstore",
+    "toolPrefix": "ankorstore",
+    "authKind": "credentials",
+    "logo": "ankorstore.svg",
+    "tagline": "Run your Ankorstore brand: accept and ship wholesale orders, update stock and prices, import products, and follow retailers and payouts.",
+    "intro": "Connect Ankorstore with your brand's Client ID and Client Secret: create an app in your Ankorstore account and paste both here, about three minutes. It reaches your orders and shipping, products, stock and prices, retailers, payouts and promo codes. The connection is locked to your brand.",
+    "docsUrl": "https://ankorstore.github.io/api-docs/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "environment",
+        "label": "Environment",
+        "type": "select",
+        "placeholder": null,
+        "help": "Production is your live brand account. The sandbox is a separate test platform with its own account and credentials.",
+        "required": false,
+        "value": "production",
+        "options": null
+      },
+      {
+        "key": "clientId",
+        "label": "Client ID",
+        "type": "text",
+        "placeholder": "Shown when you create the app",
+        "help": "In Ankorstore open Account, then Integrations, and the Private Apps tab. Select Create a new application, give it a name, and copy the Client ID.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "clientSecret",
+        "label": "Client Secret",
+        "type": "password",
+        "placeholder": "Shown with the Client ID",
+        "help": "Shown with the Client ID when the app is created. Stored encrypted and used only on our servers to get short-lived access.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "anthropic",
     "id": "ANTHROPIC",
     "name": "Anthropic (Claude)",
@@ -1360,6 +1410,76 @@
         "help": "In Attio, open the menu next to your workspace name, then Workspace settings, Developers, New access token. Name it, set its scopes, and copy the token. Only workspace admins can make one.",
         "required": true,
         "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "australia-post",
+    "id": "AUSTRALIA_POST",
+    "name": "Australia Post",
+    "displayName": "Australia Post",
+    "toolPrefix": "auspost",
+    "authKind": "credentials",
+    "logo": "australia-post.svg",
+    "tagline": "Price parcels and letters at Australia Post retail rates, and with an eParcel, StarTrack or MyPost Business contract create shipments, print labels, lodge orders, track parcels and book pickups.",
+    "intro": "Add a free postage calculator key to price parcels and letters, and your contract's Shipping and Tracking key to create shipments, labels and orders, track parcels and book pickups. Either one is enough to connect.",
+    "docsUrl": "https://developers.auspost.com.au/apis/shipping-and-tracking/info/integration/creating-key",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "pacApiKey",
+        "label": "PAC API key",
+        "type": "password",
+        "placeholder": "Postage calculator key",
+        "help": null,
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "apiKey",
+        "label": "Shipping and Tracking API key",
+        "type": "password",
+        "placeholder": "API key",
+        "help": "Optional. Needs an eParcel, StarTrack or MyPost Business contract. Australia Post emails the testbed key; make a production key under Projects in the Developer Centre (developers.auspost.com.au) once Australia Post has checked your integration.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "password",
+        "label": "Shipping and Tracking API password",
+        "type": "password",
+        "placeholder": "API password",
+        "help": "The secret you set when you made the key (for the testbed it is in the welcome pack).",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "accountNumber",
+        "label": "Account number",
+        "type": "text",
+        "placeholder": "0001234567",
+        "help": "Your charge account number. Australia Post numbers are 10 digits (leading zeros are added for you); StarTrack numbers are 8 digits.",
+        "required": false,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "environment",
+        "label": "Environment",
+        "type": "select",
+        "placeholder": null,
+        "help": "Real shipments and charges.",
+        "required": false,
+        "value": "production",
         "options": null
       }
     ],
@@ -4385,6 +4505,36 @@
         "type": "password",
         "placeholder": "EZAK... or EZTK...",
         "help": "In EasyPost (app.easypost.com) open Account Settings, then the API Keys tab. Copy your Test key to try things for free, or your Production key to buy real labels. Select Add Additional API Key to make a new one. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "easyship",
+    "id": "EASYSHIP",
+    "name": "Easyship",
+    "displayName": "Easyship",
+    "toolPrefix": "easyship",
+    "authKind": "credentials",
+    "logo": "easyship.svg",
+    "tagline": "Connect Easyship to compare rates from hundreds of couriers, create shipments and labels, estimate duties and taxes, book pickups, track parcels and insure shipments.",
+    "intro": "Paste the API access token of an Easyship API integration. Your AI can then compare rates from hundreds of couriers, create shipments and labels, estimate duties and taxes, book pickups, track parcels, and manage boxes, products, insurance and webhooks.",
+    "docsUrl": "https://developers.easyship.com/reference/scopes",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiToken",
+        "label": "API access token",
+        "type": "password",
+        "placeholder": "prod_... or sand_...",
+        "help": "In the Easyship dashboard (app.easyship.com) open Connect, click New Integration, then API Integration at the bottom. Name it, pick version 2024-09, tick the scopes you want and click Connect, then copy the API Access Token. A sand_ token connects to the sandbox, where labels are free samples.",
         "required": true,
         "value": null,
         "options": null
@@ -7905,6 +8055,56 @@
     }
   },
   {
+    "slug": "inpost",
+    "id": "INPOST",
+    "name": "InPost",
+    "displayName": "InPost",
+    "toolPrefix": "inpost",
+    "authKind": "credentials",
+    "logo": "inpost.svg",
+    "tagline": "Connect InPost to find Paczkomat lockers, create shipments and buy labels, download labels, track parcels and book courier pickups in Poland and Italy.",
+    "intro": "Paste your InPost ShipX API token. Your AI can then find parcel lockers, create shipments and buy labels, download labels, track parcels and order courier pickups. A sandbox token keeps everything free and pretend.",
+    "docsUrl": "https://dokumentacja-inpost.atlassian.net/wiki/spaces/PL/pages/28639247",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "token",
+        "label": "ShipX API token",
+        "type": "password",
+        "placeholder": "eyJ...",
+        "help": "In InPost Manager Paczek (manager.paczkomaty.pl) open My account, then API. Expand ShipX API and choose Show token to copy it, or Generate if there is none yet (your company and invoice details under My account, Data must be filled in first). Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "environment",
+        "label": "Environment",
+        "type": "select",
+        "placeholder": null,
+        "help": "Production buys real labels. Choose a sandbox for a token made in the test panel (sandbox-manager.paczkomaty.pl): sandbox tokens only work there.",
+        "required": false,
+        "value": "production",
+        "options": null
+      },
+      {
+        "key": "organizationId",
+        "label": "Organization ID",
+        "type": "text",
+        "placeholder": "Leave blank to find it",
+        "help": "Leave blank: we find the organization from the token. Only needed when one token reaches several organizations. It is shown in Manager Paczek under My account, Organization settings.",
+        "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "insightly",
     "id": "INSIGHTLY",
     "name": "Insightly",
@@ -8458,6 +8658,36 @@
         "type": "password",
         "placeholder": "Your Karbon Access Key",
         "help": "On the same page, copy the Access Key for the application. Both are stored encrypted and used server-side only.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "katana",
+    "id": "KATANA",
+    "name": "Katana",
+    "displayName": "Katana",
+    "toolPrefix": "katana",
+    "authKind": "credentials",
+    "logo": "katana.png",
+    "tagline": "Connect Katana to see stock in every location, take and ship sales orders, buy from suppliers, plan and record production, and manage products, materials, recipes, batches and serial numbers for your manufacturing business.",
+    "intro": "Paste a Katana API key. Your AI can then read and manage your products, materials and recipes, stock in every location, sales, purchase and manufacturing orders, customers and suppliers. API access comes with a Katana Professional plan or higher.",
+    "docsUrl": "https://developer.katanamrp.com/reference/api-authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Paste your Katana API key",
+        "help": "In Katana open Settings, then API, and on API keys select + Add new API key. Copy the key from the pop-up (you can name it Awwtomation). API access needs a Katana Professional plan or higher. Stored encrypted and used only on our servers.",
         "required": true,
         "value": null,
         "options": null
@@ -9144,6 +9374,66 @@
         "type": "text",
         "placeholder": "you@company.com",
         "help": "Lever puts each change under a person's name. Enter the teammate it should be, usually you. Leave it empty and the AI asks when it needs one.",
+        "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "lightspeed-ecom",
+    "id": "LIGHTSPEED_ECOM",
+    "name": "Lightspeed eCom",
+    "displayName": "Lightspeed eCom",
+    "toolPrefix": "lightspeedecom",
+    "authKind": "credentials",
+    "logo": "lightspeed-ecom.svg",
+    "tagline": "Connect Lightspeed eCom (C-Series), formerly SEOshop / WebshopApp, the online store, to follow orders and shipments, change prices and stock, and manage products, customers, reviews and discounts from your AI.",
+    "intro": "Connect Lightspeed eCom (C-Series), formerly SEOshop / WebshopApp, the online store platform, with an API key and secret from your back office. Your AI can then follow orders and shipments, manage products, prices and stock, customers, reviews and discounts. Using Lightspeed Retail (X-Series) for your shop counters? That is the Lightspeed Retail X-Series connector.",
+    "docsUrl": "https://developers.lightspeedhq.com/ecom/introduction/authentication/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "text",
+        "placeholder": "32 letters and numbers",
+        "help": "In your Lightspeed eCom back office open Settings, then Store Settings, then Developers, and click New API key. Name it, Save, turn on the switch under Settings, tick the permissions your AI may use, and Save again. Copy the API key under Details.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "apiSecret",
+        "label": "API secret",
+        "type": "password",
+        "placeholder": "32 letters and numbers",
+        "help": "Under Details, click Show next to API secret and copy it. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "cluster",
+        "label": "Cluster",
+        "type": "select",
+        "placeholder": null,
+        "help": "Leave on Automatic: we try Lightspeed's EU servers, then the US ones, and keep the one that knows your key. Shops on shoplightspeed.com are usually US, webshopapp.com EU.",
+        "required": false,
+        "value": "auto",
+        "options": null
+      },
+      {
+        "key": "language",
+        "label": "Language",
+        "type": "text",
+        "placeholder": "en",
+        "help": null,
         "required": false,
         "value": null,
         "options": null
@@ -14039,6 +14329,46 @@
     "platformManaged": false
   },
   {
+    "slug": "reverb",
+    "id": "REVERB",
+    "name": "Reverb",
+    "displayName": "Reverb",
+    "toolPrefix": "reverb",
+    "authKind": "credentials",
+    "logo": "reverb.png",
+    "tagline": "Connect your Reverb shop to manage music gear listings, ship and refund orders, answer messages and offers, and follow your payouts.",
+    "intro": "Paste a personal access token from your Reverb account. Your AI can then manage your listings, ship and refund orders, answer messages and offers, and read your payouts.",
+    "docsUrl": "https://www.reverb-api.com/docs/authentication",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "token",
+        "label": "Personal access token",
+        "type": "password",
+        "placeholder": "The token from API & Integrations",
+        "help": null,
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "environment",
+        "label": "Environment",
+        "type": "select",
+        "placeholder": null,
+        "help": "Leave on Live. Choose Sandbox only for a token made on sandbox.reverb.com, Reverb's test site.",
+        "required": false,
+        "value": "production",
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "reviews-io",
     "id": "REVIEWS_IO",
     "name": "REVIEWS.io",
@@ -14176,6 +14506,36 @@
         "placeholder": "merch_...",
         "help": "Only used to price protection quotes, so your AI does not have to ask. It starts with merch_ and is shown in the Route dashboard.",
         "required": false,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
+    "slug": "royal-mail",
+    "id": "ROYAL_MAIL",
+    "name": "Royal Mail Click & Drop",
+    "displayName": "Royal Mail Click & Drop",
+    "toolPrefix": "royalmail",
+    "authKind": "credentials",
+    "logo": "royal-mail.png",
+    "tagline": "Connect Royal Mail Click & Drop to create and look up orders, check services and prices, print labels, manifest the day's parcels and handle bulk customs consignments.",
+    "intro": "Paste the Auth Key of a Click & Drop API integration. Your AI can then create and look up orders, check services and prices, print labels, manifest the day's parcels and handle bulk customs consignments.",
+    "docsUrl": "https://api.parcel.royalmail.com/",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "Auth Key",
+        "type": "password",
+        "placeholder": "Paste the Click & Drop Auth Key",
+        "help": "In Click & Drop open Settings, then Integrations, and click Add a new integration. Choose Click & Drop API, give it a name and save. Open the integration you made and copy its Auth Key. Stored encrypted and used only on our servers.",
+        "required": true,
         "value": null,
         "options": null
       }
@@ -18026,6 +18386,36 @@
     "platformManaged": false
   },
   {
+    "slug": "veeqo",
+    "id": "VEEQO",
+    "name": "Veeqo",
+    "displayName": "Veeqo",
+    "toolPrefix": "veeqo",
+    "authKind": "credentials",
+    "logo": "veeqo.svg",
+    "tagline": "Connect Veeqo to manage orders from all your stores, keep stock right in every warehouse, compare carrier rates, buy shipping labels and track parcels.",
+    "intro": "Paste a Veeqo API key. Your AI can then read and manage orders from all your stores, check and set stock per warehouse, compare carrier rates, buy labels, track parcels, and handle customers, suppliers and purchase orders.",
+    "docsUrl": "https://help.veeqo.com/en/articles/3826041-api-key",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "apiKey",
+        "label": "API key",
+        "type": "password",
+        "placeholder": "Your Veeqo API key",
+        "help": "In Veeqo open Settings, then Users. Select Edit on a user (Veeqo suggests a separate user for each integration), scroll to the API key section and select Generate API key. It is shown once. No API key section? Ask Veeqo support to turn on API access. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
+  },
+  {
     "slug": "vercel",
     "id": "VERCEL",
     "name": "Vercel",
@@ -18093,6 +18483,66 @@
       "family": "vimeo",
       "vendor": "Vimeo"
     }
+  },
+  {
+    "slug": "vtex",
+    "id": "VTEX",
+    "name": "VTEX",
+    "displayName": "VTEX",
+    "toolPrefix": "vtex",
+    "authKind": "credentials",
+    "logo": "vtex.svg",
+    "tagline": "Connect your VTEX store to follow and invoice orders, manage products, SKUs, prices, stock and promotions, look up customers, and simulate carts.",
+    "intro": "Paste your VTEX account name and an App Key with its App Token. Your AI can then follow and handle orders, manage products, SKUs, prices, stock and promotions, look up customers, and reach everything else in your VTEX store.",
+    "docsUrl": "https://developers.vtex.com/docs/guides/api-authentication-using-application-keys",
+    "connectButtonLabel": null,
+    "redirect": null,
+    "callbackPath": null,
+    "scopes": null,
+    "fields": [
+      {
+        "key": "accountName",
+        "label": "Account name",
+        "type": "text",
+        "placeholder": "mystore",
+        "help": "The name in your VTEX admin address: mystore in https://mystore.myvtex.com/admin. Pasting the admin address works too.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "appKey",
+        "label": "App Key",
+        "type": "text",
+        "placeholder": "vtexappkey-mystore-ABCDEF",
+        "help": "In the VTEX Admin click your profile avatar, then Account Settings, API Keys. On the Generated tab click Generate Key, name it, pick the roles your AI should have, and click Generate. The App Key starts with vtexappkey-.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "appToken",
+        "label": "App Token",
+        "type": "password",
+        "placeholder": "Shown once, when the key is created",
+        "help": "VTEX gives a single-access link (share.vtex.com/credentials/...) when the key is generated. Open it, click Copy and paste the token here: it is shown only once. Stored encrypted and used only on our servers.",
+        "required": true,
+        "value": null,
+        "options": null
+      },
+      {
+        "key": "environment",
+        "label": "Environment",
+        "type": "select",
+        "placeholder": null,
+        "help": "Leave on vtexcommercestable. Pick vtexcommercebeta only if VTEX asked you to test against the beta environment.",
+        "required": false,
+        "value": "vtexcommercestable",
+        "options": null
+      }
+    ],
+    "hasAccountPicker": false,
+    "platformManaged": false
   },
   {
     "slug": "vwo",

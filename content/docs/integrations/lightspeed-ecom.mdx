@@ -1,0 +1,92 @@
+---
+title: "Lightspeed eCom"
+description: "Connect Lightspeed eCom to Claude, ChatGPT and other MCP clients with Awwtomation. Covers the plan it needs, API credentials and common errors."
+slug: "lightspeed-ecom"
+authKind: "credentials"
+category: "Ecommerce & Marketplaces"
+providerDocsUrl: "https://developers.lightspeedhq.com/ecom/introduction/authentication/"
+tagline: "Connect Lightspeed eCom (C-Series), formerly SEOshop / WebshopApp, the online store, to follow orders and shipments, change prices and stock, and manage products, customers, reviews and discounts from your AI."
+---
+An API key and API secret from your Lightspeed eCom (C-Series, formerly SEOshop / WebshopApp) back office. This is the online store product, not Lightspeed Retail X-Series.
+
+<FactRow items={[{"label":"Setup time","value":"3 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- A Lightspeed eCom (C-Series) shop on the Advanced or Professional plan: lower plans have no Developers page
+- Access to the shop's back office as an admin
+
+## Get your Lightspeed eCom credentials
+
+<Steps>
+
+<Step>
+
+### Create an API key
+
+In your Lightspeed eCom back office open Settings, then Store Settings, then Developers, and click New API key. Give it a name, such as Awwtomation, and click Save.
+
+[Go to this page in Lightspeed eCom](https://ecom-support.lightspeedhq.com/hc/en-us/articles/1260804034770)
+
+</Step>
+
+<Step>
+
+### Turn the key on and choose its permissions
+
+Under Settings on the key's page, turn on the switch to enable the key. Tick read for each area your AI may see (products, orders, customers, content, settings, tracking), and write for the areas it may change. Read only is enough for a read-only connection. Click Save.
+
+</Step>
+
+<Step>
+
+### Copy the API key and API secret
+
+Under Details, copy the API key. Click Show next to API secret and copy it too. Each shop has one API key unless Lightspeed support adds more.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Lightspeed eCom connector, paste the API key and the API secret, and click **Connect**. Leave Cluster on Automatic: Awwtomation tries Lightspeed's EU servers, then the US ones, and keeps the one that knows your key. Under More options, set Language to one of your shop's languages if it is not English (en). Awwtomation checks the connection with Lightspeed straight away.
+
+</Step>
+
+</Steps>
+
+## Add Lightspeed eCom to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Lightspeed eCom** to open **Connect Lightspeed eCom**. The form starts with the **Before you start** note shown on this page; click **Continue anyway** once you have what it asks for.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="lightspeed-ecom" />
+
+**Check and connect.** As you paste, the form checks the credential with Lightspeed eCom and shows the account it reached, and whether the key can make changes or is read-only. **Connect Lightspeed eCom** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Lightspeed eCom while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Lightspeed eCom as Connected with your store's name and EU or US. Ask the AI to list your latest orders to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Lightspeed did not accept the API key and secret: the key is switched off, was deleted or replaced, or a value was copied incompletely.","fix":"Open the key under Settings, Store Settings, Developers, check its switch is on, copy both values again (click Show for the secret) and reconnect."},{"problem":"403 Forbidden","cause":"The key is on but its permission boxes do not allow this area.","fix":"Tick read (and write, to make changes) for the area on the key's page, click Save and try again."},{"problem":"404 Not Found when connecting","cause":"The Language is not one of the shop's active languages.","fix":"Set Language to an active shop language, such as en, nl, de or fr (us is English for the US), and connect again."},{"problem":"Developers is missing from Store Settings","cause":"The shop's plan does not include API access.","fix":"Upgrade to the Advanced or Professional plan, or ask Lightspeed support."},{"problem":"429 Too Many Requests","cause":"The shop's API limit is used up: 300 calls per 5 minutes, 3000 per hour and 12000 per day per key.","fix":"Wait for the limit to reset and continue more slowly."}]} />
+
+## Related links
+
+- [Lightspeed eCom API documentation](https://developers.lightspeedhq.com/ecom/introduction/authentication/)
+- [Lightspeed eCom credentials screen](https://ecom-support.lightspeedhq.com/hc/en-us/articles/1260804034770)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

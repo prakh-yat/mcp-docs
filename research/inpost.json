@@ -1,0 +1,79 @@
+{
+  "slug": "inpost",
+  "credentialSummary": "A ShipX API token from InPost Manager Paczek, plus the Environment it belongs to.",
+  "difficulty": "moderate",
+  "timeEstimate": "5 min",
+  "prerequisites": [
+    "An InPost business account in Manager Paczek (manager.paczkomaty.pl) with the company and invoice details filled in",
+    "For courier services, an InPost courier contract and its customer number; locker shipments need funds on the account or a contract",
+    "For testing, a separate account in the sandbox panel (sandbox-manager.paczkomaty.pl)"
+  ],
+  "console": {
+    "name": "InPost Manager Paczek",
+    "entryUrl": "https://manager.paczkomaty.pl",
+    "theme": "light",
+    "brand": "#ffcb04"
+  },
+  "steps": [
+    {
+      "title": "Sign in to Manager Paczek",
+      "body": "Open InPost Manager Paczek and sign in with your business account. For a test connection use the sandbox panel instead, where you can create a free test account.",
+      "url": "https://manager.paczkomaty.pl"
+    },
+    {
+      "title": "Check your company details",
+      "body": "Open My account, then Data, and make sure the company address and the invoice details are complete. InPost only generates API access once both are filled in."
+    },
+    {
+      "title": "Generate the ShipX token",
+      "body": "In My account open the API tab and expand ShipX API. Select Generate. If you have an InPost courier contract, tick the box and enter your customer number from the contract; for lockers only, select Generate without it. Then select Show token and copy the token. You can have up to 10 tokens."
+    },
+    {
+      "title": "Note the Organization ID (optional)",
+      "body": "Under My account, Organization settings, InPost shows your Organization ID. Awwtomation finds it from the token, so you only need it when one token reaches several organizations."
+    },
+    {
+      "title": "Paste it into Awwtomation",
+      "body": "In Awwtomation, open the InPost connector and paste the token into **ShipX API token**. Set **Environment** to Poland (production), or to a sandbox if the token came from the sandbox panel. If needed, enter the **Organization ID** under More options. Click **Connect**. Awwtomation checks the connection with InPost straight away."
+    }
+  ],
+  "verify": "Awwtomation shows InPost as Connected with your organization's name. Ask the AI to list your recent shipments or find the nearest parcel locker to try it.",
+  "troubleshooting": [
+    {
+      "problem": "401 Unauthorized",
+      "cause": "InPost did not accept the token: it was removed, copied incompletely, or it belongs to the other environment (a sandbox token used against production, or the reverse).",
+      "fix": "Copy the token again with Show token under My account, API, ShipX API, and check the Environment matches the panel it came from."
+    },
+    {
+      "problem": "403 Forbidden",
+      "cause": "The token does not reach the Organization ID that was entered.",
+      "fix": "Check the Organization ID under My account, Organization settings, or leave the field blank so Awwtomation finds it."
+    },
+    {
+      "problem": "404 Not Found",
+      "cause": "No organization with that ID exists for this token.",
+      "fix": "Correct the Organization ID or leave it blank."
+    },
+    {
+      "problem": "The token reaches several organizations",
+      "cause": "One token can see more than one organization, so Awwtomation cannot pick one.",
+      "fix": "Type the Organization ID you want into the Organization ID field and connect again."
+    },
+    {
+      "problem": "The token reaches no organization",
+      "cause": "The company or invoice details were not complete when the token was generated.",
+      "fix": "Complete My account, Data in Manager Paczek, generate the ShipX token again and reconnect."
+    },
+    {
+      "problem": "429 Too Many Requests",
+      "cause": "InPost is limiting requests for the account.",
+      "fix": "Wait a minute and connect again."
+    }
+  ],
+  "sources": [
+    "https://dokumentacja-inpost.atlassian.net/wiki/spaces/PL/pages/28639247",
+    "https://dokumentacja-inpost.atlassian.net/wiki/spaces/PL/pages/18153477",
+    "https://dokumentacja-inpost.atlassian.net/wiki/spaces/PL/pages/451903492",
+    "https://inpost.pl/sites/default/files/2022-03/instrukcja-konfiguracji-api-shipx.pdf"
+  ]
+}

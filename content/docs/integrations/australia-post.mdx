@@ -1,0 +1,94 @@
+---
+title: "Australia Post"
+description: "Connect Australia Post to Claude, ChatGPT and other MCP clients with Awwtomation. Step-by-step API credential setup, plus fixes for common errors."
+slug: "australia-post"
+authKind: "credentials"
+category: "Shipping & Fulfilment"
+providerDocsUrl: "https://developers.auspost.com.au/apis/shipping-and-tracking/info/integration/creating-key"
+tagline: "Price parcels and letters at Australia Post retail rates, and with an eParcel, StarTrack or MyPost Business contract create shipments, print labels, lodge orders, track parcels and book pickups."
+---
+A free PAC API key for postage prices, and for contract shipping a Shipping and Tracking API key, its password and your account number. Either one is enough.
+
+<FactRow items={[{"label":"Setup time","value":"5 min"},{"label":"Auth","value":"API credentials"}]} />
+
+## What you need
+
+- For postage prices: an email address to register for a free PAC API key
+- For shipments, labels, orders and tracking: an Australia Post eParcel, StarTrack or MyPost Business contract with Shipping and Tracking API access. Australia Post first issues a testbed key, then a production key once it has checked your integration
+
+## Get your Australia Post credentials
+
+<Steps>
+
+<Step>
+
+### Get a free PAC API key (optional)
+
+Open the Postage Assessment Calculator registration page in the Australia Post Developer Centre, fill in your details and submit. The key arrives by email. Copy it into the **PAC API key** field. Skip this if you only want contract shipping.
+
+[Go to this page in Australia Post](https://developers.auspost.com.au/apis/pacpcs-registration)
+
+</Step>
+
+<Step>
+
+### Get your Shipping and Tracking key (optional)
+
+This needs a business contract. For the testbed, use the key, password and account number from the welcome pack Australia Post emailed you. For production, accept the invitation email, log in to the Developer Centre, open the **Projects** tab and select **Create API Key**. Name the key and create a secret: the secret is the password. Copy both into **Shipping and Tracking API key** and **Shipping and Tracking API password**.
+
+[Go to this page in Australia Post](https://developers.auspost.com.au/apis/shipping-and-tracking/info/integration/creating-key)
+
+</Step>
+
+<Step>
+
+### Add your account number and environment
+
+Enter your charge account number in **Account number**: 10 digits for Australia Post (leading zeros are added for you), 8 digits for StarTrack. Under **Environment** choose **Testbed** for a testbed key or **Production** for a production key.
+
+</Step>
+
+<Step>
+
+### Paste it into Awwtomation
+
+In Awwtomation, open the Australia Post connector, fill in the fields for the products you use and click **Connect**. Awwtomation checks each product with Australia Post straight away. Stored encrypted and used only on our servers.
+
+</Step>
+
+</Steps>
+
+## Add Australia Post to Awwtomation
+
+In the Awwtomation app, open **Marketplace** and pick **Australia Post** to open **Connect Australia Post**.
+
+**Workspace.** Choose an existing workspace or create a new one. A workspace holds one MCP per platform.
+
+**Credentials.** Fill in the form:
+
+<ConnectFields slug="australia-post" />
+
+**Check and connect.** As you paste, the form checks the credential with Australia Post and shows the account it reached, and whether the key can make changes or is read-only. **Connect Australia Post** unlocks once the check passes; if the check cannot run at all, you can **Save anyway**. Members see **Send for approval** instead and choose who reviews it.
+
+New connections start read-only. An Owner or Admin turns on **Allow write actions** on the connection's **Configure** page when the AI should be able to make changes. [How write access works](/docs/concepts/access-modes/#the-connections-write-switch).
+
+<Callout type="idea" title="Not the one holding the keys?">
+  **Set it up with my AI** in the form gives you a prompt for Claude in Chrome, ChatGPT, Comet or Gemini in Chrome that does the clicking in Australia Post while you type your own passwords. **Send to a colleague** makes a one-time **Link for a colleague** that opens this form for the same workspace. [More on handing off setup](/docs/get-started/first-integration/#let-someone-else-do-the-setup).
+</Callout>
+
+## Check the connection
+
+Awwtomation shows Australia Post as Connected, with your account name and number and which products are connected (Shipping and Tracking, Postage calculator, or both). Ask the AI for a postage quote or your recent shipments to try it.
+
+## Troubleshooting
+
+The errors people hit most often while connecting, with the cause and the fix.
+
+<Troubleshooting items={[{"problem":"401 Unauthorized","cause":"Australia Post did not accept the Shipping and Tracking key and password. Testbed and production keys are different, so a testbed key with Production selected (or the other way round) fails.","fix":"Check the Environment choice, copy the key and password again, and reconnect."},{"problem":"Account not found or refused","cause":"The account number is wrong, unpadded for a StarTrack account, or not linked to this key's organisation.","fix":"Use the 10 digit Australia Post number or the 8 digit StarTrack number for the contract this key belongs to. On the testbed use the number from the welcome pack."},{"problem":"Postage calculator tools say the PAC key is missing","cause":"The connection only has Shipping and Tracking credentials.","fix":"Register for a free PAC API key and reconnect with it in the PAC API key field."},{"problem":"429 Too Many Requests","cause":"Australia Post limits how often shipments, labels and tracking can be read.","fix":"Wait a minute and retry, asking for several ids in one call."}]} />
+
+## Related links
+
+- [Australia Post API documentation](https://developers.auspost.com.au/apis/shipping-and-tracking/info/integration/creating-key)
+- [Australia Post credentials screen](https://developers.auspost.com.au)
+- [Pick an AI client to connect](/docs/get-started/choosing-a-client/)
+- [Read-only and full access](/docs/concepts/access-modes/)

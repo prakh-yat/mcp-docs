@@ -448,5 +448,15 @@ export const CONNECTOR_CATEGORY: Record<string, Category> = {
   sendcloud: "Shipping & Fulfilment",
   shopware: "Ecommerce & Marketplaces",
   trendyol: "Ecommerce & Marketplaces",
-  "back-market": "Ecommerce & Marketplaces"
+  "back-market": "Ecommerce & Marketplaces",
+  vtex: "Ecommerce & Marketplaces",
+  veeqo: "Shipping & Fulfilment",
+  easyship: "Shipping & Fulfilment",
+  "lightspeed-ecom": "Ecommerce & Marketplaces",
+  "australia-post": "Shipping & Fulfilment",
+  katana: "Ecommerce & Marketplaces",
+  reverb: "Ecommerce & Marketplaces",
+  ankorstore: "Ecommerce & Marketplaces",
+  "royal-mail": "Shipping & Fulfilment",
+  inpost: "Shipping & Fulfilment"
 };
